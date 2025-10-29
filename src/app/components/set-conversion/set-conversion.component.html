@@ -1,0 +1,126 @@
+<div class="card">
+  <div class="card-header">
+    💎 Item Set Collection
+  </div>
+  <div class="card-body">
+    <!-- Summary -->
+    <div class="summary-section mb-lg">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3>Set Tokens: <span class="text-warning font-mono">{{setTokens}}</span></h3>
+          <p class="text-secondary text-sm">Earned from defeating milestone bosses (every 25 levels)</p>
+        </div>
+        <div class="text-right">
+          <h3>Sets Collected: <span class="font-mono" [class.text-success]="hasAllSets()">{{getCompleteSetsCount()}} / {{getSets().length}}</span></h3>
+          <p class="text-secondary text-sm">Collect all 6 pieces of a set to count as complete</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Sets Collected Message -->
+    <div *ngIf="hasAllSets()" class="mb-lg p-md" style="background: rgba(34, 197, 94, 0.2); border-radius: var(--border-radius); border: 2px solid #22c55e;">
+      <h3 class="text-success">✅ You have collected all the sets!</h3>
+      <p class="text-secondary mb-0">Congratulations! You've completed your set collection. All {{getSets().length}} sets at your command.</p>
+    </div>
+
+    <!-- Help Text -->
+    <div class="mb-lg p-md" style="background: rgba(59, 130, 246, 0.1); border-radius: var(--border-radius); border: 1px solid var(--primary);">
+      <h4 class="text-primary">ℹ️ How Set Collection Works</h4>
+      <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+        <li><strong>Get sets from bosses</strong> - Every 25 levels (25, 50, 75, etc.), you fight a boss that drops a set item</li>
+        <li><strong>Missing a piece?</strong> - Use Set Tokens to buy individual pieces you don't have</li>
+        <li><strong>Green border</strong> - You own this piece (it's in your vault)</li>
+        <li><strong>Red border</strong> - You don't own this piece yet</li>
+        <li><strong>Equip instantly</strong> - Click "Equip" to wear a piece you own</li>
+        <li><strong>Set bonuses</strong> - Equip 2, 4, or 6 pieces for powerful bonuses</li>
+      </ul>
+    </div>
+
+    <!-- Sets Grid -->
+    <div class="sets-container">
+      <div *ngFor="let set of getSets()" class="set-section mb-xl">
+        <!-- Set Header -->
+        <div class="set-header mb-md" [class.complete]="isSetComplete(set.id)">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="mb-xs">{{set.name}}</h3>
+              <p class="text-secondary text-sm mb-xs">{{set.description}}</p>
+              <p class="text-sm">
+                <span class="text-primary">Collected: {{getCollectedPiecesCount(set.id)}} / {{set.slots.length}}</span>
+                <span class="ml-md text-success">Equipped: {{getEquippedPiecesCount(set.id)}} / {{set.slots.length}}</span>
+              </p>
+            </div>
+            <div *ngIf="isSetComplete(set.id)" class="complete-badge">
+              ✓ Complete
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Pieces Grid -->
+        <div class="pieces-grid mb-md">
+          <div *ngFor="let slot of set.slots" class="piece-slot">
+            <div class="item-container" [class.owned]="hasSetPiece(set.id, slot)" [class.not-owned]="!hasSetPiece(set.id, slot)">
+              <!-- If owned, show the item -->
+              <div *ngIf="hasSetPiece(set.id, slot)" class="item-display">
+                <div class="hover-container">
+                  <app-inventory-slot [item]="getSetPieceForTooltip(set.id, slot)"></app-inventory-slot>
+                  <div class="hover-tooltip">
+                    <ng-container *ngIf="getSetPieceForTooltip(set.id, slot) as itemData">
+                      <app-tooltip [item]="itemData"></app-tooltip>
+                    </ng-container>
+                  </div>
+                </div>
+                <div class="item-name">{{slot}}</div>
+              </div>
+
+              <!-- If not owned, show placeholder -->
+              <div *ngIf="!hasSetPiece(set.id, slot)" class="item-placeholder">
+                <div class="placeholder-icon">?</div>
+                <div class="item-name">{{slot}}</div>
+                <div class="text-sm text-muted">Not Collected</div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="action-button mt-sm">
+              <!-- If owned and equipped -->
+              <button *ngIf="hasSetPiece(set.id, slot) && isEquipped(set.id, slot)"
+                      class="btn btn-sm btn-success" disabled>
+                ✓ Equipped
+              </button>
+
+              <!-- If owned but not equipped -->
+              <button *ngIf="hasSetPiece(set.id, slot) && !isEquipped(set.id, slot)"
+                      class="btn btn-sm btn-primary"
+                      (click)="equipPiece(set.id, slot)">
+                ⚔️ Equip
+              </button>
+
+              <!-- If not owned -->
+              <button *ngIf="!hasSetPiece(set.id, slot)"
+                      class="btn btn-sm btn-warning"
+                      [disabled]="!canBuyPiece(set.id, slot)"
+                      (click)="buyPiece(set.id, slot)">
+                <span *ngIf="canBuyPiece(set.id, slot)">💰 Buy ({{getPieceCost(set)}} tokens)</span>
+                <span *ngIf="!canBuyPiece(set.id, slot)">Need {{getPieceCost(set)}} tokens</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Bonuses -->
+        <div class="set-bonuses">
+          <h4 class="text-warning mb-sm">Set Bonuses:</h4>
+          <div class="bonus-list">
+            <div *ngFor="let bonusInfo of getSetBonusInfo(set.id)"
+                 class="bonus-item"
+                 [class.active-bonus]="bonusInfo.isActive">
+              <span *ngIf="bonusInfo.isActive">✓ </span>{{bonusInfo.description}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

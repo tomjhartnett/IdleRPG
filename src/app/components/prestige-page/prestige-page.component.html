@@ -1,10 +1,21 @@
 <div class="prestige-page">
-  <h1 class="page-title">Prestige Paths</h1>
+  <h1 class="page-title">⭐ Prestige Paths</h1>
+
+  <div class="prestige-xp-display">
+    <div class="xp-stat">
+      <span class="label">Total Prestige XP Earned:</span>
+      <span class="value">{{ totalPrestigeXP }}</span>
+    </div>
+    <div class="xp-stat">
+      <span class="label">Available to Spend:</span>
+      <span class="value available">{{ availableXP }}</span>
+    </div>
+  </div>
 
   <p class="intro">
-    Once you’ve grown strong, choose one of five Prestige Paths to unlock powerful passives!
-    You earn 1 Prestige XP per monster kill.
-    Spend XP to unlock three tiers of perks—one choice per tier—and specialize your hero’s build forever.
+    Earn 1 Prestige XP per monster kill from the start!
+    Spend XP to unlock tiers in any of the five Prestige Paths.
+    Each tier unlocks powerful passive abilities—choose one per tier to specialize your build.
   </p>
 
   <!-- path selection -->
@@ -12,23 +23,42 @@
     <div class="path-card" *ngFor="let p of paths" (click)="selectPath(p.id)">
       <h3>{{ p.name }}</h3>
       <p>{{ p.description }}</p>
+      <div class="path-progress">
+        <div class="progress-info">
+          <span>Tier {{ p.tierIndex }} / 3</span>
+          <span class="xp-spent">{{ p.xpSpent }} XP spent</span>
+        </div>
+        <button class="unlock-btn" (click)="unlockTier(p.id); $event.stopPropagation()"
+                [disabled]="p.tierIndex >= 3 || availableXP < p.xpToNext">
+          {{ p.tierIndex >= 3 ? 'Maxed' : 'Unlock Next (' + p.xpToNext + ' XP)' }}
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- path detail -->
   <div *ngIf="current" class="path-detail">
-    <button (click)="deselectPath()">← Choose Another Path</button>
-<!--    <button (click)="resetProgress()">Reset Tree Progress</button>-->
-    <h2>{{ current.name }}</h2>
-    <p class="xp-display">Prestige XP: {{ current.xp }} / {{ current.xpToNext }}</p>
+    <button class="back-btn" (click)="deselectPath()">← Choose Another Path</button>
+    <h2>{{ current.name }} - {{ current.description }}</h2>
+
+    <div class="path-xp-bar">
+      <div class="xp-info">
+        <span>Tier {{ current.tierIndex }} / 3</span>
+        <span class="xp-spent">{{ current.xpSpent }} XP invested</span>
+      </div>
+      <button class="unlock-tier-btn" (click)="unlockTier(current.id)"
+              [disabled]="current.tierIndex >= 3 || availableXP < current.xpToNext">
+        {{ current.tierIndex >= 3 ? 'All Tiers Unlocked!' : 'Unlock Tier ' + (current.tierIndex + 1) + ' (' + current.xpToNext + ' XP)' }}
+      </button>
+    </div>
 
     <div class="tiers">
       <div class="tier" *ngFor="let tier of current.tiers; let i = index">
         <h4>
           Tier {{ i + 1 }}
-          <small class="xp-needed">
-            (requires {{ xpRequiredForTier(i) }} XP)
-          </small>
+          <span class="tier-status" [class.unlocked]="current.tierIndex > i" [class.locked]="current.tierIndex <= i">
+            {{ current.tierIndex > i ? '✓ Unlocked' : '🔒 Locked' }}
+          </span>
         </h4>
         <div class="options">
           <div
@@ -45,6 +75,7 @@
       </div>
     </div>
 
-    <button class="reset-btn" (click)="resetProgress()">Reset Path Progress</button>
+    <button class="reset-btn" (click)="resetProgress()">Reset & Refund Path ({{ current.xpSpent }} XP)</button>
   </div>
 </div>
+

@@ -1,167 +1,25 @@
-.combat-container {
+.combat-page-layout {
   display: flex;
-  justify-content: space-between;
-  padding: 20px;
-  background-color: #f0f0f0;
-}
-
-.combat-section {
-  width: 33.33%;
-  box-sizing: border-box;
-  text-align: center;
-}
-
-.player-section, .monster-section {
-  background-color: #e6f7ff;
-}
-
-.attack-section {
-  background-color: #fff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.name {
-  font-size: 20px;
-  font-weight: bold;
-  padding: 3px;
-}
-
-.mana-bar {
-  background-color: #ddd;
-  height: 20px;
-  width: 100%;
-  position: relative;
-  margin-top: 5px;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--bg-primary);
+  height: calc(100vh - 120px);
   overflow: hidden;
 }
 
-.health-bar {
-  background-color: #ddd;
-  height: 20px;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
+.left-panel {
+  flex: 0 0 25%;
+  min-width: 250px;
+  max-width: 25%;
+  overflow-y: auto;
 }
 
-.rewards {
+.right-panel {
+  flex: 0 0 75%;
+  min-width: 600px;
+  max-width: 75%;
+  overflow-y: auto;
   display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
 }
-
-.health-bar div {
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: #ff5555;
-  transition: width 0.3s ease;
-}
-
-.mana-bar div {
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: blue;
-  transition: width 0.3s ease;
-}
-
-.health-text {
-  color: #333;
-}
-
-.attack-list {
-  width: 80%;
-}
-
-.attack-list div.fade-out {
-  opacity: 0.5;
-}
-
-.damage {
-  font-weight: bold;
-}
-
-.arrow {
-  font-size: 18px;
-}
-
-.quarters {
-  width: 25%;
-}
-
-.item-picture {
-  height: 100px;
-  width: 100px;
-}
-
-.dodge {
-  font-style: italic;
-  color: #999;
-  animation: dodge-shake 250ms ease-in-out;
-  opacity: 0.7;
-}
-
-.crit {
-  font-style: italic;
-  color: #b33a00;
-  text-shadow: 0 0 5px #ff9966;
-  animation: crit-pop 300ms ease-out;
-}
-
-.bestiary-section {
-  background-color: #f8f8f8;
-  padding: 8px 12px;
-  font-size: 13px;
-  border-top: 1px solid #ccc;
-  margin-top: 8px;
-}
-
-.bestiary-section table {
-  border-collapse: collapse;
-  margin-top: 8px;
-}
-
-.bestiary-section th,
-.bestiary-section td {
-  padding: 4px 6px;
-  text-align: left;
-  font-weight: normal;
-}
-
-.bestiary-section th {
-  font-weight: bold;
-  border-bottom: 1px solid #bbb;
-}
-
-.attack-entry {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ccc;
-  background-color: #fff;
-  width: 100%;
-}
-
-.left-column, .right-column {
-  flex: 1;
-  padding: 4px 8px;
-}
-
-.left-column {
-  text-align: left;
-}
-
-.right-column {
-  text-align: right;
-}
-
-.damage {
-  font-weight: bold;
-}
-
-.arrow {
-  font-size: 18px;
-}
-

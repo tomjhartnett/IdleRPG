@@ -4,6 +4,7 @@ import {ItemFilterService} from "../../services/item-filter.service";
 import {RelicManagerService} from "../../services/relic-manager.service";
 import {Subscription} from "rxjs";
 import {PlayerManagementService} from "../../services/player-management.service";
+import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
 @Component({
   selector: 'app-header',
@@ -12,6 +13,7 @@ import {PlayerManagementService} from "../../services/player-management.service"
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   @Output() pageChange: EventEmitter<string> = new EventEmitter<string>();
+  @Output() returnToMenu: EventEmitter<void> = new EventEmitter<void>();
   smithingAlert = false;
   relicAlert    = false;
   prestigeAlert = false;
@@ -64,7 +66,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private relicService: RelicManagerService,
     private combatService: CombatManagerService,
     private itemFilterService: ItemFilterService,
-    private playerService: PlayerManagementService
+    private playerService: PlayerManagementService,
+    private saveSlotManager: SaveSlotManagerService
   ) {
   }
 
@@ -76,17 +79,24 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (page === 'prestige') this.prestigeAlert = false;
   }
 
-  toggleTestingMode() {
+  onReturnToMenu() {
+    this.returnToMenu.emit();
+  }
+
+  async toggleTestingMode() {
     this.combatService.is_testing_mode = !this.combatService.is_testing_mode;
     this.itemFilterService.setFiltering(true);
     this.itemFilterService.setAutoEquip(true);
+    await this.saveSlotManager.toggleAutoMode();
   }
 
-  toggleFastMode() {
+  async toggleFastMode() {
     this.combatService.is_slow_test_mode = !this.combatService.is_slow_test_mode;
+    await this.saveSlotManager.toggleFastMode();
   }
 
-  toggleTooltipPercents() {
+  async toggleTooltipPercents() {
     this.combatService.showPercents = !this.combatService.showPercents;
+    await this.saveSlotManager.toggleShowPercents();
   }
 }

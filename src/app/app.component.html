@@ -1,18 +1,40 @@
-<app-header (pageChange)="changePage($event)"></app-header>
-<div class="columns">
-  <div class="inventory">
-    <div class="columns">
+<app-main-menu *ngIf="!inGame && !showDevPage"></app-main-menu>
+
+<app-dev-page *ngIf="showDevPage"></app-dev-page>
+
+<div *ngIf="inGame" class="game-container">
+  <app-header (pageChange)="changePage($event)" (returnToMenu)="returnToMenu()"></app-header>
+  <div class="columns">
+    <div class="inventory">
       <app-player-stats></app-player-stats>
       <app-inventory></app-inventory>
-<!--      <app-skills></app-skills>-->
+      <app-tooltip [showPercents]="showPercents" class="hover-tooltip" *ngIf="showTooltip" [item]="hoverItem" [mouseX]="mouseX" [mouseY]="mouseY"></app-tooltip>
     </div>
-    <app-tooltip [showPercents]="showPercents" class="left" *ngIf="showTooltip" [item]="hoverItem"></app-tooltip>
-<!--    <app-skill-tooltip class="left" *ngIf="showSkillTooltip" [skill]="hoverSkill"></app-skill-tooltip>-->
-  </div>
-  <div class="rest">
-    <app-combat-page *ngIf="currentPage==='home'"></app-combat-page>
-    <app-smithing *ngIf="currentPage==='smithing'"></app-smithing>
-    <app-relic-page *ngIf="currentPage==='relics'"></app-relic-page>
-    <app-prestige-page *ngIf="currentPage==='prestige'"></app-prestige-page>
+    <div class="rest">
+      <!-- Combat Page -->
+      <app-combat-page *ngIf="currentPage==='home'" [mouseX]="mouseX" [mouseY]="mouseY"></app-combat-page>
+
+      <!-- Bestiary Page -->
+      <app-player-bestiary *ngIf="currentPage==='bestiary'"></app-player-bestiary>
+
+      <!-- Item Sets Page -->
+      <app-set-conversion *ngIf="currentPage==='sets'"></app-set-conversion>
+
+      <!-- Research Bank Page -->
+      <app-research-bank *ngIf="currentPage==='research'"></app-research-bank>
+
+      <!-- Loadout Manager Page -->
+      <app-loadout-manager *ngIf="currentPage==='loadouts'"></app-loadout-manager>
+
+      <!-- Smithing Page -->
+      <app-smithing *ngIf="currentPage==='smithing'"></app-smithing>
+
+      <!-- Relics Page -->
+      <app-relic-page *ngIf="currentPage==='relics'"></app-relic-page>
+
+      <!-- Prestige Page -->
+      <app-prestige-page *ngIf="currentPage==='prestige'"></app-prestige-page>
+    </div>
   </div>
 </div>
+

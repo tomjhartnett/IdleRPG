@@ -14,6 +14,10 @@ export class ItemFilterService {
   get isAutoEquiping() {
     return this._isAutoEquiping;
   }
+  _autoUpgradeSetItems = true; // Default to true - always upgrade set items
+  get autoUpgradeSetItems() {
+    return this._autoUpgradeSetItems;
+  }
 
   _weights: {stat: Stat, weight: number}[] = [];
 
@@ -25,6 +29,25 @@ export class ItemFilterService {
     for(let key of Object.keys(Stat)) {
       if(!this._weights.map(w => w.stat).includes(Stat[key as keyof typeof Stat])) {
         this._weights.push({stat: Stat[key as keyof typeof Stat], weight: 1});
+      }
+    }
+
+    // Load saved auto-equip state from settings
+    const settingsJson = localStorage.getItem('idleRpg_settings');
+    if (settingsJson) {
+      try {
+        const settings = JSON.parse(settingsJson);
+        if (settings.itemFilter?.onlyUpgrades !== undefined) {
+          this._isAutoEquiping = settings.itemFilter.onlyUpgrades;
+        }
+        if (settings.itemFilter?.isFiltering !== undefined) {
+          this._isFiltering = settings.itemFilter.isFiltering;
+        }
+        if (settings.itemFilter?.autoUpgradeSetItems !== undefined) {
+          this._autoUpgradeSetItems = settings.itemFilter.autoUpgradeSetItems;
+        }
+      } catch (e) {
+        console.error('Failed to load item filter settings:', e);
       }
     }
   }
@@ -40,6 +63,10 @@ export class ItemFilterService {
 
   setAutoEquip(isAutoEquiping: boolean) {
     this._isAutoEquiping = isAutoEquiping;
+  }
+
+  setAutoUpgradeSetItems(autoUpgrade: boolean) {
+    this._autoUpgradeSetItems = autoUpgrade;
   }
 
   scoreItem(item: Item): number {
@@ -59,6 +86,68 @@ export class ItemFilterService {
     }
     item.lastUpdatedWeight = totalScore;
     return totalScore;
+  }
+
+  /**
+   * Check if newItem can upgrade a set item in equipped inventory
+   * Returns the set item to upgrade, or null if no upgrade possible
+   */
+  canUpgradeSetItem(newItem: Item, equippedItems: Map<string, Item>): Item | null {
+    const equippedInSlot = equippedItems.get(newItem.slot);
+
+    // Check if equipped item is a set item and new item is higher level
+    if (equippedInSlot?.setId &&
+        newItem.level > equippedInSlot.level &&
+        newItem.slot === equippedInSlot.slot &&
+        newItem.rarity === equippedInSlot.rarity) {
+      return equippedInSlot;
+    }
+
+    return null;
+  }
+
+  /**
+   * Upgrade a set item with stats from a higher level item
+   * Destroys newItem and transfers its level to setItem
+   */
+  upgradeSetItem(setItem: Item, newItem: Item): void {
+    if (!setItem.setId) {
+      console.error('Cannot upgrade non-set item');
+      return;
+    }
+
+    if (newItem.level <= setItem.level) {
+      console.error('New item must be higher level');
+      return;
+    }
+
+    if (newItem.slot !== setItem.slot) {
+      console.error('Items must be same slot');
+      return;
+    }
+
+    if (newItem.rarity !== setItem.rarity) {
+      console.error('Items must be same rarity');
+      return;
+    }
+
+    // Upgrade the set item to the new item's level
+    setItem.level = newItem.level;
+
+    // Update stats to match new level (scale existing stats proportionally)
+    const levelRatio = newItem.level / (newItem.level - 1); // Approximate scaling
+    setItem.stats = setItem.stats.map(stat => ({
+      stat: stat.stat,
+      amount: Math.round(stat.amount * levelRatio)
+    }));
+
+    // Update max stats similarly
+    setItem.maxStats = setItem.maxStats.map(stat => ({
+      stat: stat.stat,
+      amount: Math.round(stat.amount * levelRatio)
+    }));
+
+    console.log(`Upgraded set item ${setItem.name} from level ${newItem.level - 1} to ${newItem.level}`);
   }
 }
 

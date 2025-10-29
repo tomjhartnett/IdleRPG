@@ -1,5 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {Item} from "../../models/item.model";
+import {ITEM_SETS} from "../../models/item-set.model";
 
 @Component({
   selector: 'app-tooltip',
@@ -10,6 +11,9 @@ export class TooltipComponent implements OnInit {
 
   @Input() item!: Item;
   @Input() showPercents = false;
+  @Input() equippedSetPieces?: number; // How many pieces of this set are equipped
+  @Input() mouseX?: number;
+  @Input() mouseY?: number;
 
   get itemLevel(): number {
     return this.item ? Math.round(this.item.level): 0;
@@ -17,6 +21,20 @@ export class TooltipComponent implements OnInit {
 
   get avgPercent(): number {
     return this.item.averagePercent;
+  }
+
+  get isSetItem(): boolean {
+    return !!this.item.setId;
+  }
+
+  get setInfo() {
+    if (!this.item.setId) return null;
+    const set = ITEM_SETS.find(s => s.id === this.item.setId);
+    return set;
+  }
+
+  get setEquippedCount(): number {
+    return this.equippedSetPieces || 0;
   }
 
   constructor() { }

@@ -13,6 +13,12 @@
       Automatically equip upgrades? (except Main Hand)
     </label>
   </div>
+  <div class="checkbox">
+    <label>
+      <input type="checkbox" [ngModel]="autoUpgradeSetItems" (change)="toggleAutoUpgradeSetItems()">
+      Auto-absorb items to upgrade set items? (Set items NEVER discarded)
+    </label>
+  </div>
 
   <br>
   <br>

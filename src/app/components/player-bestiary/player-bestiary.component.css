@@ -1,3 +1,43 @@
+.bestiary-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+}
+
+.bestiary-help {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid var(--primary-light);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.bestiary-help p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.bestiary-help strong {
+  color: var(--primary-light);
+}
+
+.small-text {
+  font-size: 0.8rem;
+  margin-top: var(--spacing-xs) !important;
+  color: var(--text-muted);
+}
+
+.bestiary-title {
+  text-align: center;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
 .bestiary-table {
   width: 100%;
   border-collapse: collapse;
@@ -7,38 +47,44 @@
 .bestiary-table th,
 .bestiary-table td {
   text-align: center;
-  padding: 4px 8px;
+  padding: var(--spacing-xs) var(--spacing-sm);
   box-sizing: border-box;
   word-wrap: break-word;
+  color: var(--text-secondary);
 }
 
-/* Column widths based on 2-2-1-2 distribution */
+.bestiary-table th {
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+.bestiary-table tr:hover {
+  background: var(--bg-hover);
+}
+
+/* Column widths */
 .bestiary-table th:nth-child(1),
 .bestiary-table td:nth-child(1) {
-  width: 30%; /* Affix */
+  width: 30%;
 }
 
 .bestiary-table th:nth-child(2),
 .bestiary-table td:nth-child(2) {
-  width: 25%; /* Stat */
+  width: 25%;
 }
 
 .bestiary-table th:nth-child(3),
 .bestiary-table td:nth-child(3) {
-  width: 10%; /* Count */
+  width: 10%;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .bestiary-table th:nth-child(4),
 .bestiary-table td:nth-child(4) {
-  width: 25%; /* Bonus */
-}
-
-.bestiary-title {
-  text-align: center;
-  margin-bottom: 10px;
-}
-
-.bestiary-table th {
-  font-weight: bold;
-  border-bottom: 1px solid #bbb;
+  width: 35%;
+  color: var(--success);
+  font-family: monospace;
 }

@@ -1,31 +1,64 @@
 <div class="header-container">
   <div class="left-section">
-    <mat-icon class="icon-buttons" (click)="setPage('home')" title="Home">home</mat-icon>
-    <!-- Smithing: hidden until unlocked, then flashes once -->
-    <mat-icon
+    <!-- Combat -->
+    <button class="icon-buttons" [class.active]="currentPage === 'home'" (click)="setPage('home')" aria-label="Combat">
+      <mat-icon>sports_martial_arts</mat-icon>
+    </button>
+
+    <!-- Character/Bestiary -->
+    <button class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary">
+      <mat-icon>menu_book</mat-icon>
+    </button>
+
+    <!-- Item Sets -->
+    <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets">
+      <mat-icon>diamond</mat-icon>
+    </button>
+
+    <!-- Research Bank -->
+    <button class="icon-buttons" [class.active]="currentPage === 'research'" (click)="setPage('research')" aria-label="Research Bank">
+      <mat-icon>science</mat-icon>
+    </button>
+
+    <!-- Loadouts button hidden - merged with Item Sets page -->
+
+    <!-- Smithing -->
+    <button
       *ngIf="smithingUnlocked"
       class="icon-buttons"
+      [class.active]="currentPage === 'smithing'"
       [ngClass]="{ flash: smithingAlert }"
       (click)="setPage('smithing')"
-      title="Smithing"
-    >construction</mat-icon>
-    <mat-icon
+      aria-label="Smithing"
+    >
+      <mat-icon>construction</mat-icon>
+    </button>
+
+    <!-- Relics -->
+    <button
       *ngIf="relicsUnlocked"
       class="icon-buttons"
+      [class.active]="currentPage === 'relics'"
       [ngClass]="{ flash: relicAlert }"
       (click)="setPage('relics')"
-      title="Relics"
-    >extension</mat-icon>
-<!--    <mat-icon-->
-<!--      *ngIf="prestigeUnlocked"-->
-<!--      class="icon-buttons"-->
-<!--      [ngClass]="{ flash: prestigeAlert }"-->
-<!--      (click)="setPage('prestige')"-->
-<!--      title="Prestige"-->
-<!--    >-->
-<!--      star-->
-<!--    </mat-icon>-->
+      aria-label="Relics"
+    >
+      <mat-icon>extension</mat-icon>
+    </button>
+
+    <!-- Prestige -->
+    <button
+      *ngIf="prestigeUnlocked"
+      class="icon-buttons"
+      [class.active]="currentPage === 'prestige'"
+      [ngClass]="{ flash: prestigeAlert }"
+      (click)="setPage('prestige')"
+      aria-label="Prestige"
+    >
+      <mat-icon>star</mat-icon>
+    </button>
   </div>
+
   <div class="right-section">
     <div class="testing-toggle">
       <label>
@@ -46,6 +79,8 @@
       </label>
     </div>
     <span class="welcome-text">Welcome, Hero</span>
+    <button class="menu-button" (click)="onReturnToMenu()">Menu</button>
     <button class="logout-button">Logout</button>
   </div>
 </div>
+

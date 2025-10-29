@@ -1,0 +1,74 @@
+<div class="comparison-container">
+  <!-- Item Comparison (when combat ends) -->
+  <div *ngIf="rewardItem && !combatActive" class="comparison-content">
+    <div class="win-message">You win! Here's your prize.</div>
+
+    <!-- Side-by-side item comparison -->
+    <div class="items-row">
+      <div class="item-box"
+           (mouseenter)="hoveredItem = rewardItem"
+           (mouseleave)="hoveredItem = null">
+        <div class="item-label">New Item</div>
+        <app-inventory-slot [item]="rewardItem"></app-inventory-slot>
+      </div>
+
+      <div *ngIf="rewardEquivalent" class="item-box"
+           (mouseenter)="hoveredItem = rewardEquivalent"
+           (mouseleave)="hoveredItem = null">
+        <div class="item-label">Current Item</div>
+        <app-inventory-slot [item]="rewardEquivalent"></app-inventory-slot>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-buttons">
+      <button class="equip-button" (click)="equip()">Equip</button>
+      <button class="discard-button" (click)="discardForSkill()">Discard for skill point</button>
+    </div>
+
+    <!-- Stat comparison summary -->
+    <div *ngIf="rewardEquivalent" class="stat-summary">
+      <div class="summary-title">Stat Changes:</div>
+      <div class="stat-changes">
+        <!-- Armor comparison -->
+        <div *ngIf="getArmorDiff() !== null" class="stat-line">
+          <span class="stat-name">Armor:</span>
+          <span class="stat-change" [ngClass]="getChangeClass(getArmorDiff()!)">
+            {{ getCurrentArmor() }} → {{ getNewArmor() }} ({{ formatDiff(getArmorDiff()!) }})
+          </span>
+        </div>
+
+        <!-- Damage comparison -->
+        <div *ngIf="getDamageDiff() !== null" class="stat-line">
+          <span class="stat-name">Damage:</span>
+          <span class="stat-change" [ngClass]="getChangeClass(getDamageDiff()!)">
+            {{ getCurrentDamage() }} → {{ getNewDamage() }} ({{ formatDiff(getDamageDiff()!) }})
+          </span>
+        </div>
+
+        <!-- Individual stat comparisons -->
+        <div *ngFor="let stat of getStatComparisons()" class="stat-line">
+          <span class="stat-name">{{ stat.name }}:</span>
+          <span class="stat-change" [ngClass]="getChangeClass(stat.diff)">
+            {{ stat.current }} → {{ stat.new }} ({{ formatDiff(stat.diff) }})
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loss Message -->
+  <div *ngIf="playerCurrentHP <= 0" class="loss-message">
+    <span>You lose! Click to try again.</span>
+    <button (click)="retry()">Try Again</button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!rewardItem && playerCurrentHP > 0" class="empty-state">
+    <p>Item comparisons will appear here after combat</p>
+  </div>
+</div>
+
+<!-- Hover tooltip area (external, shows when hovering items) -->
+<app-tooltip *ngIf="hoveredItem" [item]="hoveredItem" [showPercents]="showPercents" [mouseX]="mouseX" [mouseY]="mouseY"></app-tooltip>
+

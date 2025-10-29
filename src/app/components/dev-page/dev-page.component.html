@@ -1,0 +1,182 @@
+<div class="dev-page-container">
+  <header class="dev-header">
+    <h1>⚙️ Balance Test Suite</h1>
+    <button class="btn-menu" (click)="returnToMenu()">← Back to Menu</button>
+  </header>
+
+  <div class="dev-content">
+    <!-- Configuration Panel -->
+    <section class="config-panel">
+      <h2>Test Configuration</h2>
+
+      <div class="config-group">
+        <label>
+          Target Level:
+          <input type="number" [(ngModel)]="config.targetLevel" min="1" max="1000" [disabled]="isRunning">
+        </label>
+      </div>
+
+      <div class="config-group">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="config.headlessMode" [disabled]="isRunning">
+          Headless Mode (runs at max speed, no graphics)
+        </label>
+      </div>
+
+      <div class="config-group">
+        <h3>Classes to Test:</h3>
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="config.testWarrior" [disabled]="isRunning">
+          ⚔️ Warrior
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="config.testRogue" [disabled]="isRunning">
+          🗡️ Rogue
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="config.testMage" [disabled]="isRunning">
+          🔮 Mage
+        </label>
+      </div>
+
+      <div class="config-group">
+        <label>
+          RNG Seed (for reproducibility):
+          <input type="number" [(ngModel)]="config.rngSeed" [disabled]="isRunning">
+          <button class="btn-small" (click)="randomizeSeed()" [disabled]="isRunning">🎲 Randomize</button>
+        </label>
+      </div>
+
+      <div class="control-buttons">
+        <button class="btn-primary" (click)="runTests()" [disabled]="isRunning" *ngIf="!isRunning">
+          ▶️ Run Tests
+        </button>
+        <button class="btn-warning" (click)="pauseTests()" [disabled]="!isRunning || isPaused" *ngIf="isRunning && !isPaused">
+          ⏸️ Pause
+        </button>
+        <button class="btn-success" (click)="resumeTests()" [disabled]="!isPaused" *ngIf="isPaused">
+          ▶️ Resume
+        </button>
+        <button class="btn-danger" (click)="cancelTests()" [disabled]="!isRunning" *ngIf="isRunning">
+          ⏹️ Cancel
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Display -->
+    <section class="progress-panel" *ngIf="isRunning">
+      <h2>Test Progress</h2>
+      <div class="elapsed-time">Elapsed: {{ getElapsedTime() }}</div>
+
+      <div class="progress-item" *ngIf="config.testWarrior">
+        <div class="progress-label">⚔️ Warrior: Level {{ currentProgress.get('warrior') || 0 }} / {{ config.targetLevel }}</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getProgressPercentage('warrior')"></div>
+        </div>
+      </div>
+
+      <div class="progress-item" *ngIf="config.testRogue">
+        <div class="progress-label">🗡️ Rogue: Level {{ currentProgress.get('rogue') || 0 }} / {{ config.targetLevel }}</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getProgressPercentage('rogue')"></div>
+        </div>
+      </div>
+
+      <div class="progress-item" *ngIf="config.testMage">
+        <div class="progress-label">🔮 Mage: Level {{ currentProgress.get('mage') || 0 }} / {{ config.targetLevel }}</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getProgressPercentage('mage')"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Display -->
+    <section class="results-panel" *ngIf="results.length > 0">
+      <h2>Test Results</h2>
+
+      <div class="export-buttons">
+        <button class="btn-export" (click)="exportToJSON()">📥 Export JSON</button>
+        <button class="btn-export" (click)="copyToClipboard()">📋 Copy to Clipboard</button>
+        <button class="btn-export" (click)="downloadMarkdownReport()">📄 Download Report</button>
+      </div>
+
+      <!-- Summary Table -->
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Time (s)</th>
+            <th>Final Lvl</th>
+            <th>Total Kills</th>
+            <th>Kill Rate</th>
+            <th>Avg DPS</th>
+            <th>Deaths</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let result of results">
+            <td><strong>{{ result.className | titlecase }}</strong></td>
+            <td>{{ result.timeElapsed.toFixed(2) }}</td>
+            <td>{{ result.finalLevel }}</td>
+            <td>{{ result.totalKills }}</td>
+            <td>{{ result.killRate.toFixed(2) }}/s</td>
+            <td>{{ result.averageDPS.toFixed(0) }}</td>
+            <td>{{ result.deathCount }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Detailed Results -->
+      <div class="detailed-results">
+        <div class="class-result" *ngFor="let result of results">
+          <h3>{{ result.className | titlecase }} Details</h3>
+
+          <div class="result-section">
+            <h4>Final Stats</h4>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Strength:</span>
+                <span class="stat-value">{{ result.finalStats.strength }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Agility:</span>
+                <span class="stat-value">{{ result.finalStats.agility }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Intellect:</span>
+                <span class="stat-value">{{ result.finalStats.intellect }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Stamina:</span>
+                <span class="stat-value">{{ result.finalStats.stamina }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Spirit:</span>
+                <span class="stat-value">{{ result.finalStats.spirit }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-section">
+            <h4>Gear Distribution</h4>
+            <div class="gear-distribution">
+              <div class="gear-item" *ngFor="let entry of result.gearDistribution | keyvalue">
+                <span class="gear-rarity" [class]="entry.key.toLowerCase()">{{ entry.key }}:</span>
+                <span class="gear-count">{{ entry.value }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-section">
+            <h4>Progression</h4>
+            <div class="progression-stats">
+              <p><strong>Skill Points:</strong> {{ result.skillPoints }}</p>
+              <p><strong>Relics Progressed:</strong> {{ result.relicLevels.length }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+

@@ -1,0 +1,103 @@
+<div class="card">
+  <div class="card-header">
+    🔬 Bestiary Research Bank
+  </div>
+  <div class="card-body">
+    <div class="flex justify-between items-center mb-md">
+      <div>
+        <h3>Kill Credits: <span class="text-success font-mono">{{ researchCredits }}</span></h3>
+      </div>
+    </div>
+
+    <h4 class="mt-lg mb-md">Available Upgrades</h4>
+
+    <div class="grid grid-cols-2 gap-md">
+      <!-- Combat Mastery -->
+      <div class="card">
+        <h4 class="text-danger">⚔️ Combat Mastery</h4>
+        <p class="text-muted">Increases all damage dealt</p>
+        <div class="flex justify-between mb-sm">
+          <span>Level: {{ getUpgradeLevel('combatMastery') }} / 10</span>
+          <span class="text-success">+{{ getUpgradeBonus('combatMastery') }}% Damage</span>
+        </div>
+        <div class="progress mb-md">
+          <div class="progress-bar progress-bar-danger" [style.width.%]="getUpgradeLevel('combatMastery') * 10"></div>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-mono">Cost: {{ getCost('combatMastery') }} credits</span>
+          <button class="btn btn-danger btn-sm"
+                  [disabled]="!canAfford('combatMastery') || getUpgradeLevel('combatMastery') >= 10"
+                  (click)="purchaseUpgrade('combatMastery')">Upgrade</button>
+        </div>
+      </div>
+
+      <!-- Defensive Training -->
+      <div class="card">
+        <h4 class="text-primary">🛡️ Defensive Training</h4>
+        <p class="text-muted">Increases armor and damage reduction</p>
+        <div class="flex justify-between mb-sm">
+          <span>Level: {{ getUpgradeLevel('defensiveTraining') }} / 10</span>
+          <span class="text-success">+{{ getUpgradeBonus('defensiveTraining') }}% Defense</span>
+        </div>
+        <div class="progress mb-md">
+          <div class="progress-bar" [style.width.%]="getUpgradeLevel('defensiveTraining') * 10"></div>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-mono">Cost: {{ getCost('defensiveTraining') }} credits</span>
+          <button class="btn btn-primary btn-sm"
+                  [disabled]="!canAfford('defensiveTraining') || getUpgradeLevel('defensiveTraining') >= 10"
+                  (click)="purchaseUpgrade('defensiveTraining')">Upgrade</button>
+        </div>
+      </div>
+
+      <!-- Treasure Hunter -->
+      <div class="card">
+        <h4 class="text-warning">💰 Treasure Hunter</h4>
+        <p class="text-muted">Increases gold gained from kills</p>
+        <div class="flex justify-between mb-sm">
+          <span>Level: {{ getUpgradeLevel('treasureHunter') }} / 10</span>
+          <span class="text-success">+{{ getUpgradeBonus('treasureHunter') }}% Gold</span>
+        </div>
+        <div class="progress mb-md">
+          <div class="progress-bar progress-bar-warning" [style.width.%]="getUpgradeLevel('treasureHunter') * 10"></div>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-mono">Cost: {{ getCost('treasureHunter') }} credits</span>
+          <button class="btn btn-warning btn-sm"
+                  [disabled]="!canAfford('treasureHunter') || getUpgradeLevel('treasureHunter') >= 10"
+                  (click)="purchaseUpgrade('treasureHunter')">Upgrade</button>
+        </div>
+      </div>
+
+      <!-- Quick Learner -->
+      <div class="card">
+        <h4 class="text-info">📚 Quick Learner</h4>
+        <p class="text-muted">Increases experience gained</p>
+        <div class="flex justify-between mb-sm">
+          <span>Level: {{ getUpgradeLevel('quickLearner') }} / 10</span>
+          <span class="text-success">+{{ getUpgradeBonus('quickLearner') }}% EXP</span>
+        </div>
+        <div class="progress mb-md">
+          <div class="progress-bar progress-bar-success" [style.width.%]="getUpgradeLevel('quickLearner') * 10"></div>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-mono">Cost: {{ getCost('quickLearner') }} credits</span>
+          <button class="btn btn-success btn-sm"
+                  [disabled]="!canAfford('quickLearner') || getUpgradeLevel('quickLearner') >= 10"
+                  (click)="purchaseUpgrade('quickLearner')">Upgrade</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-lg p-md" style="background: rgba(16, 185, 129, 0.1); border-radius: var(--border-radius); border: 1px solid var(--success);">
+      <h4 class="text-success">ℹ️ How It Works</h4>
+      <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+        <li>Earn 1 credit for every monster killed</li>
+        <li>Spend credits on permanent upgrades that survive rebirth</li>
+        <li>Upgrade costs increase exponentially (5 × 2^level)</li>
+        <li>All upgrades cap at level 10</li>
+      </ul>
+    </div>
+  </div>
+</div>
+

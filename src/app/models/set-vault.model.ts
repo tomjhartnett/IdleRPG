@@ -1,0 +1,212 @@
+/**
+ * Set Item Vault System
+ *
+ * Stores the highest level version of each set piece collected by the player.
+ * Allows swapping between equipped and vaulted set items.
+ * Auto-upgrades set items when higher level non-set items are equipped.
+ */
+
+import { Item } from './item.model';
+
+/**
+ * Vault storage structure: setId -> slot -> Item
+ */
+export interface SetVaultData {
+  [setId: string]: {
+    [slot: string]: Item | null;
+  };
+}
+
+/**
+ * Complete vault with metadata
+ */
+export interface SetVault {
+  sets: SetVaultData;
+  lastModified: number;
+}
+
+/**
+ * Create empty vault
+ */
+export function createEmptyVault(): SetVault {
+  return {
+    sets: {},
+    lastModified: Date.now()
+  };
+}
+
+/**
+ * Add or upgrade a set item in the vault
+ * Returns true if item was added/upgraded
+ */
+export function addOrUpgradeSetItem(vault: SetVault, item: Item): boolean {
+  if (!item.setId) {
+    return false; // Not a set item
+  }
+
+  // Initialize set storage if needed
+  if (!vault.sets[item.setId]) {
+    vault.sets[item.setId] = {};
+  }
+
+  const existingItem = vault.sets[item.setId][item.slot];
+
+  // Add if slot is empty or upgrade if higher level
+  if (!existingItem || item.level > existingItem.level) {
+    vault.sets[item.setId][item.slot] = deepCopyItem(item);
+    vault.lastModified = Date.now();
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Get a set item from the vault
+ * Returns a deep copy to prevent external modification
+ */
+export function getSetItem(vault: SetVault, setId: string, slot: string): Item | null {
+  if (!vault.sets[setId]) {
+    return null;
+  }
+  const item = vault.sets[setId][slot];
+  return item ? deepCopyItem(item) : null;
+}
+
+/**
+ * Get all items for a specific set
+ * Returns deep copies to prevent external modification
+ */
+export function getSetItems(vault: SetVault, setId: string): Map<string, Item> {
+  const items = new Map<string, Item>();
+
+  if (vault.sets[setId]) {
+    Object.entries(vault.sets[setId]).forEach(([slot, item]) => {
+      if (item) {
+        items.set(slot, deepCopyItem(item));
+      }
+    });
+  }
+
+  return items;
+}
+
+/**
+ * Get all set IDs stored in vault
+ */
+export function getStoredSetIds(vault: SetVault): string[] {
+  return Object.keys(vault.sets);
+}
+
+/**
+ * Swap a vaulted set item with equipped item
+ * Returns the item that was unequipped (to potentially vault)
+ */
+export function swapSetItem(
+  vault: SetVault,
+  setId: string,
+  slot: string,
+  equippedItem: Item | null
+): Item | null {
+  const vaultedItem = getSetItem(vault, setId, slot);
+
+  if (!vaultedItem) {
+    return null; // Nothing in vault to swap
+  }
+
+  // Put vaulted item in play
+  const itemToEquip = deepCopyItem(vaultedItem);
+
+  // If equipped item is a set item, update vault
+  if (equippedItem && equippedItem.setId) {
+    addOrUpgradeSetItem(vault, equippedItem);
+  }
+
+  return itemToEquip;
+}
+
+/**
+ * Upgrade vault set item to new level if higher
+ * Used when a non-set item is equipped in a slot that has a set item
+ */
+export function upgradeVaultSetItemLevel(
+  vault: SetVault,
+  setId: string,
+  slot: string,
+  newLevel: number
+): boolean {
+  // Access vault directly to modify in place
+  if (!vault.sets[setId] || !vault.sets[setId][slot]) {
+    return false;
+  }
+
+  const vaultedItem = vault.sets[setId][slot]!;
+
+  if (newLevel > vaultedItem.level) {
+    // Upgrade the set item to the new level
+    // This maintains set bonuses while benefiting from higher level stats
+    vaultedItem.level = newLevel;
+
+    // Recalculate stats for new level
+    // Note: This assumes the item has methods to recalculate stats
+    // The actual implementation will depend on item generation logic
+    vault.lastModified = Date.now();
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Deep copy an item (prevent reference issues)
+ */
+function deepCopyItem(item: Item): Item {
+  // Use JSON to create a completely independent copy
+  const serialized = JSON.stringify(item);
+  const copy = JSON.parse(serialized);
+
+  // Restore the prototype chain to maintain methods
+  Object.setPrototypeOf(copy, Object.getPrototypeOf(item));
+
+  return copy;
+}
+
+/**
+ * Serialize vault for storage
+ */
+export function serializeVault(vault: SetVault): any {
+  return {
+    sets: vault.sets,
+    lastModified: vault.lastModified
+  };
+}
+
+/**
+ * Deserialize vault from storage
+ */
+export function deserializeVault(data: any): SetVault {
+  if (!data || !data.sets) {
+    return createEmptyVault();
+  }
+
+  const vault: SetVault = {
+    sets: {},
+    lastModified: data.lastModified || Date.now()
+  };
+
+  // Restore items with prototypes
+  Object.entries(data.sets).forEach(([setId, slots]: [string, any]) => {
+    vault.sets[setId] = {};
+
+    Object.entries(slots).forEach(([slot, itemData]: [string, any]) => {
+      if (itemData) {
+        // Restore item prototype chain
+        const item = Object.assign(Object.create(Item.prototype), itemData);
+        vault.sets[setId][slot] = item;
+      }
+    });
+  });
+
+  return vault;
+}
+

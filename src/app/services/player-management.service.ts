@@ -6,6 +6,7 @@ import {ItemGeneratorService} from "./item-generator.service";
 import {Skill} from "../models/skill.model";
 import {Subject, take} from "rxjs";
 import {Relic, RelicManagerService} from "./relic-manager.service";
+import {createEmptyVault, SetVault} from "../models/set-vault.model";
 
 @Injectable({
   providedIn: 'root'
@@ -16,10 +17,26 @@ export class PlayerManagementService {
   showSkillTooltip = false;
   _hoverSkill!: Skill;
   bestiary: Record<string, number> = {};  // key = suffix, value = count
+  highestMonsterLevelKilled = 0;  // Anti-farming: only count kills above this level
   gold = 0;
   smithingUnlocked = false;
   relicsUnlocked   = false;
   prestigeUnlocked   = false;
+
+  // Set Conversion System
+  setTokens = 0;
+
+  // Research Bank System
+  researchCredits = 0;
+  researchUpgrades: Record<string, number> = {
+    combatMastery: 0,
+    defensiveTraining: 0,
+    treasureHunter: 0,
+    quickLearner: 0
+  };
+
+  // Set Vault System
+  setVault: SetVault = createEmptyVault();
 
   player: Player;
 
@@ -69,6 +86,50 @@ export class PlayerManagementService {
 
     this.relicService.ascended$
       .subscribe(() => this.updatePlayerRelicBonuses());
+
+    // Initialize bonuses
+    this.updateAllBonuses();
+  }
+
+  /**
+   * Update all player bonuses from all sources
+   * Call this after any prestige, research, or other system change
+   */
+  public updateAllBonuses(): void {
+    this.applyResearchBonuses();
+    this.updateSetBonuses();
+    // Prestige bonuses are updated separately when prestige changes via updatePlayerPrestigeBonuses
+    // Relic bonuses are updated by subscription
+    // Bestiary bonuses are updated when kills happen
+  }
+
+  /**
+   * Calculate and apply set bonuses from currently equipped items
+   */
+  private updateSetBonuses(): void {
+    const { getActiveSetBonuses, calculateSetStatBonuses, ITEM_SETS } = require('../models/item-set.model');
+
+    // Get active set bonuses
+    const activeBonuses = getActiveSetBonuses(this.player.inventorySet.slots, ITEM_SETS);
+
+    // Calculate stat bonuses
+    const statBonuses = calculateSetStatBonuses(activeBonuses);
+
+    // Convert Map to our bonus format
+    const setBonuses: Partial<Record<string, {flat: number, percent: number}>> = {};
+    statBonuses.forEach((value: {flat: number, percent: number}, stat: string) => {
+      setBonuses[stat] = value;
+    });
+
+    this.player.setBonuses = setBonuses;
+  }
+
+  /**
+   * Apply prestige bonuses calculated by PrestigeService
+   * This is called externally to avoid circular dependency
+   */
+  public applyPrestigeBonuses(bonuses: Partial<Record<string, {flat: number, percent: number}>>): void {
+    this.player.prestigeBonuses = bonuses;
   }
 
   /** Call this anytime player.level might have increased */
@@ -117,14 +178,52 @@ export class PlayerManagementService {
       const bonusRebirthLevels = Math.floor(phoenixLevels / 5);
       const startLevel = 1 + bonusRebirthLevels;
 
+      // Create new player with upgraded weapon
       this.player = new Player(new InventorySet([this.itemGeneratorService.upgradeWeapon(oldWeapon as Weapon, newRarity)]), startLevel);
+
+      // Auto-equip best set items from vault at rebirth level
+      const vault = this.setVault;
+      const playerLevel = Math.floor(startLevel);
+      const inventory = this.player.inventorySet;
+      const slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Off Hand'];
+
+      for (const slot of slots) {
+        // Find highest level set item in vault for this slot
+        let bestItem: any = null;
+        let bestLevel = 0;
+
+        for (const setId of Object.keys(vault.sets)) {
+          const setSlots = vault.sets[setId];
+          const item = setSlots[slot];
+
+          if (item && item.level > bestLevel) {
+            bestItem = item;
+            bestLevel = item.level;
+          }
+        }
+
+        // Regenerate set item at rebirth level with proper stats
+        if (bestItem && bestItem.setId && bestItem.setName) {
+          const regeneratedItem = this.itemGeneratorService.generateSetItem(
+            playerLevel,
+            bestItem.setId,
+            bestItem.setName,
+            slot,
+            'Mythic'
+          );
+          inventory.slots.set(slot, regeneratedItem);
+        }
+      }
+
+      console.log(`🔄 REBIRTH! Auto-equipped best set items at level ${playerLevel}`);
     }
   }
 
   registerMonsterKill(monsterName: string, monsterLevel: number): void {
     this.addGold(1);
 
-    if (monsterLevel <= this.bestiaryKillCount) return;
+    // Anti-farming: only count kills above our previous best
+    if (monsterLevel <= this.highestMonsterLevelKilled) return;
 
     const suffixMatch = Object.keys(MONSTER_AFFIX_BONUSES).find(suffix =>
       monsterName.includes(suffix)
@@ -132,6 +231,10 @@ export class PlayerManagementService {
 
     if (!suffixMatch) return;
 
+    // Update the highest level threshold
+    this.highestMonsterLevelKilled = monsterLevel;
+
+    // Increment the count for this affix
     if (!this.bestiary[suffixMatch]) {
       this.bestiary[suffixMatch] = 0;
     }
@@ -250,5 +353,104 @@ export class PlayerManagementService {
     if(this.playerSet.lastEquipedItem) {
       this.playerSet.addItem(this.playerSet.lastEquipedItem);
     }
+  }
+
+  /**
+   * Award set tokens (from milestone boss kills)
+   */
+  awardSetTokens(amount: number): void {
+    this.setTokens += amount;
+    console.log(`+${amount} Set Tokens! Total: ${this.setTokens}`);
+  }
+
+  /**
+   * Award research credits (from all monster kills)
+   */
+  awardResearchCredits(amount: number): void {
+    this.researchCredits += amount;
+  }
+
+  /**
+   * Spend set tokens
+   */
+  spendSetTokens(amount: number): boolean {
+    if (this.setTokens < amount) return false;
+    this.setTokens -= amount;
+    return true;
+  }
+
+
+  /**
+   * Get cost for next level of a research upgrade
+   */
+  getResearchUpgradeCost(upgradeKey: string): number {
+    const level = this.researchUpgrades[upgradeKey] || 0;
+    // Exponential cost: 5 * 2^level
+    return 5 * Math.pow(2, level);
+  }
+
+  /**
+   * Purchase a research upgrade
+   */
+  purchaseResearchUpgrade(upgradeKey: string): boolean {
+    const cost = this.getResearchUpgradeCost(upgradeKey);
+    if (this.researchCredits < cost) return false;
+
+    this.researchCredits -= cost;
+    this.researchUpgrades[upgradeKey] = (this.researchUpgrades[upgradeKey] || 0) + 1;
+
+    // Apply the bonus to player
+    this.updateAllBonuses();
+    return true;
+  }
+
+  /**
+   * Apply all research bonuses to player
+   */
+  private applyResearchBonuses(): void {
+    const bonuses: Partial<Record<string, {flat: number, percent: number}>> = {};
+
+    // Combat Mastery: +5% damage per level
+    const combatLevel = this.researchUpgrades['combatMastery'] || 0;
+    if (combatLevel > 0) {
+      this.accumulate(bonuses, 'Strength', 0, combatLevel * 0.05);
+      this.accumulate(bonuses, 'Intellect', 0, combatLevel * 0.05);
+    }
+
+    // Defensive Training: +5% defense per level (armor and HP)
+    const defenseLevel = this.researchUpgrades['defensiveTraining'] || 0;
+    if (defenseLevel > 0) {
+      this.accumulate(bonuses, 'Armor', 0, defenseLevel * 0.05);
+      this.accumulate(bonuses, 'Stamina', 0, defenseLevel * 0.05);
+    }
+
+    // Treasure Hunter: +10% gold per level (handled in combat rewards, not stat bonuses)
+    // Quick Learner: +10% exp per level (handled in combat rewards, not stat bonuses)
+
+    this.player.researchBonuses = bonuses;
+  }
+
+  /**
+   * Update player prestige bonuses
+   * Called by PrestigeService when prestige changes
+   */
+  public updatePlayerPrestigeBonuses(bonuses: Partial<Record<string, {flat: number, percent: number}>>): void {
+    this.player.prestigeBonuses = bonuses;
+  }
+
+  /**
+   * Get research bonus multiplier for gold
+   */
+  public getResearchGoldMultiplier(): number {
+    const level = this.researchUpgrades['treasureHunter'] || 0;
+    return 1 + (level * 0.10); // +10% per level
+  }
+
+  /**
+   * Get research bonus multiplier for exp
+   */
+  public getResearchExpMultiplier(): number {
+    const level = this.researchUpgrades['quickLearner'] || 0;
+    return 1 + (level * 0.10); // +10% per level
   }
 }

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { InventorySlotComponent } from './inventory-slot.component';
+import { Weapon } from '../../models/item.model';
 
 describe('InventorySlotComponent', () => {
   let component: InventorySlotComponent;
@@ -8,12 +9,17 @@ describe('InventorySlotComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ InventorySlotComponent ]
+      declarations: [ InventorySlotComponent ],
+      schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(InventorySlotComponent);
     component = fixture.componentInstance;
+
+    // Provide a mock item to avoid template errors
+    component.item = new Weapon('Test', 'Main Hand', 'img', 10, 20, 1.5, 15, 25, 1.2, 'Sword', 5, [], [], 'Common');
+
     fixture.detectChanges();
   });
 

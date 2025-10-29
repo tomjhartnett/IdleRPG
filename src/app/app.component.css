@@ -1,11 +1,21 @@
+.game-container {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
 .columns {
   display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
 }
 
 .inventory {
-  width: 40%;
+  width: 25%;
+  display: flex;
+  gap: var(--spacing-md);
 }
 
 .rest {
   flex-grow: 1;
 }
+

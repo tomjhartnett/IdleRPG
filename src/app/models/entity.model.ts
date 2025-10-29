@@ -98,6 +98,9 @@ export class Player extends Entity {
   ];
   bestiaryBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
   relicBonuses:    Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
+  prestigeBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
+  researchBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
+  setBonuses:      Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
 
   get xpToNextLevel() {
     return Math.round(10 * Math.pow(this.level, 1.4));
@@ -179,9 +182,16 @@ export class Player extends Entity {
     const b = this.bestiaryBonuses?.[stat] ?? { flat: 0, percent: 0 };
     // 2) relics
     const r = this.relicBonuses?.[stat]    ?? { flat: 0, percent: 0 };
+    // 3) prestige
+    const p = this.prestigeBonuses?.[stat] ?? { flat: 0, percent: 0 };
+    // 4) research
+    const res = this.researchBonuses?.[stat] ?? { flat: 0, percent: 0 };
+    // 5) set bonuses
+    const s = this.setBonuses?.[stat] ?? { flat: 0, percent: 0 };
+
     return {
-      flat:    b.flat    + r.flat,
-      percent: b.percent + r.percent
+      flat:    b.flat    + r.flat    + p.flat    + res.flat    + s.flat,
+      percent: b.percent + r.percent + p.percent + res.percent + s.percent
     };
   }
 

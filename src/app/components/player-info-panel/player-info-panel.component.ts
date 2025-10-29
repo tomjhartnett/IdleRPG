@@ -1,0 +1,113 @@
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Item } from '../../models/item.model';
+
+@Component({
+  selector: 'app-player-info-panel',
+  templateUrl: './player-info-panel.component.html',
+  styleUrls: ['./player-info-panel.component.css']
+})
+export class PlayerInfoPanelComponent {
+  @Input() rewardItem: Item | null | undefined = null;
+  @Input() rewardEquivalent: Item | null | undefined = null;
+  @Input() combatActive: boolean = true;
+  @Input() playerCurrentHP: number = 0;
+  @Input() showPercents: boolean = false;
+  @Input() mouseX: number = 0;
+  @Input() mouseY: number = 0;
+
+  @Output() equipClicked = new EventEmitter<void>();
+  @Output() discardClicked = new EventEmitter<void>();
+  @Output() retryClicked = new EventEmitter<void>();
+
+  hoveredItem: Item | null = null;
+
+  equip(): void {
+    this.equipClicked.emit();
+  }
+
+  discardForSkill(): void {
+    this.discardClicked.emit();
+  }
+
+  retry(): void {
+    this.retryClicked.emit();
+  }
+
+  getArmorDiff(): number | null {
+    if (!this.rewardItem || !this.rewardEquivalent) return null;
+    const newArmor = (this.rewardItem as any).armor || 0;
+    const currentArmor = (this.rewardEquivalent as any).armor || 0;
+    if (newArmor === 0 && currentArmor === 0) return null;
+    return newArmor - currentArmor;
+  }
+
+  getNewArmor(): number {
+    return (this.rewardItem as any)?.armor || 0;
+  }
+
+  getCurrentArmor(): number {
+    return (this.rewardEquivalent as any)?.armor || 0;
+  }
+
+  getDamageDiff(): number | null {
+    if (!this.rewardItem || !this.rewardEquivalent) return null;
+    const newMin = (this.rewardItem as any).minDamage || 0;
+    const newMax = (this.rewardItem as any).maxDamage || 0;
+    const currentMin = (this.rewardEquivalent as any).minDamage || 0;
+    const currentMax = (this.rewardEquivalent as any).maxDamage || 0;
+    if (newMin === 0 && newMax === 0 && currentMin === 0 && currentMax === 0) return null;
+    const newAvg = (newMin + newMax) / 2;
+    const currentAvg = (currentMin + currentMax) / 2;
+    return Math.round(newAvg - currentAvg);
+  }
+
+  getNewDamage(): string {
+    if (!this.rewardItem) return '0';
+    const min = (this.rewardItem as any).minDamage || 0;
+    const max = (this.rewardItem as any).maxDamage || 0;
+    return `${min}-${max}`;
+  }
+
+  getCurrentDamage(): string {
+    if (!this.rewardEquivalent) return '0';
+    const min = (this.rewardEquivalent as any).minDamage || 0;
+    const max = (this.rewardEquivalent as any).maxDamage || 0;
+    return `${min}-${max}`;
+  }
+
+  getStatComparisons(): { name: string, current: number, new: number, diff: number }[] {
+    if (!this.rewardItem || !this.rewardEquivalent) return [];
+    const stats = ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit'];
+    const comparisons: { name: string, current: number, new: number, diff: number }[] = [];
+    for (const stat of stats) {
+      const newValue = this.getStatValue(this.rewardItem, stat);
+      const currentValue = this.getStatValue(this.rewardEquivalent, stat);
+      if (newValue !== 0 || currentValue !== 0) {
+        comparisons.push({
+          name: stat,
+          current: currentValue,
+          new: newValue,
+          diff: newValue - currentValue
+        });
+      }
+    }
+    return comparisons;
+  }
+
+  private getStatValue(item: Item, statName: string): number {
+    const stat = item.stats?.find(s => s.stat === statName);
+    return stat?.amount || 0;
+  }
+
+  formatDiff(diff: number): string {
+    if (diff > 0) return `+${diff}`;
+    return `${diff}`;
+  }
+
+  getChangeClass(diff: number): string {
+    if (diff > 0) return 'positive';
+    if (diff < 0) return 'negative';
+    return 'neutral';
+  }
+}
+

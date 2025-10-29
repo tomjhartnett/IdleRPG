@@ -1,14 +1,47 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CombatPageComponent } from './combat-page.component';
+import { CombatManagerService } from '../../services/combat-manager.service';
+import { PlayerManagementService } from '../../services/player-management.service';
+import { Player, Monster } from '../../models/entity.model';
+import { Weapon } from '../../models/item.model';
+import { InventorySet } from '../../models/inventory-set.model';
 
 describe('CombatPageComponent', () => {
   let component: CombatPageComponent;
   let fixture: ComponentFixture<CombatPageComponent>;
+  let mockCombatService: jasmine.SpyObj<CombatManagerService>;
+  let mockPlayerService: jasmine.SpyObj<PlayerManagementService>;
 
   beforeEach(async () => {
+    const mockPlayer = new Player(new InventorySet(), 1);
+    const mockMonster = new Monster(1, 'Common', 0, 1);
+    const mockWeapon = new Weapon('Sword', 'Main Hand', 'img', 10, 20, 1.5, 15, 25, 1.2, 'Sword', 1, [], [], 'Common');
+
+    mockCombatService = jasmine.createSpyObj('CombatManagerService',
+      ['nextMonster'],
+      {
+        _currentMonster: mockMonster,
+        _currentMonsterWeapon: mockWeapon,
+        combatActive: true,
+        recentAttacks: []
+      }
+    );
+
+    mockPlayerService = jasmine.createSpyObj('PlayerManagementService',
+      [],
+      {
+        player: mockPlayer
+      }
+    );
+
     await TestBed.configureTestingModule({
-      declarations: [ CombatPageComponent ]
+      declarations: [ CombatPageComponent ],
+      providers: [
+        { provide: CombatManagerService, useValue: mockCombatService },
+        { provide: PlayerManagementService, useValue: mockPlayerService }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
 

@@ -1,0 +1,102 @@
+<div class="main-menu" *ngIf="!showClassSelection">
+  <div class="menu-container">
+    <h1 class="game-title">Idle RPG</h1>
+
+    <div class="dev-tools-button">
+      <button class="btn-dev" (click)="goToDevTools()">⚙️ Dev Tools</button>
+    </div>
+
+    <div class="save-slots">
+      <h2>Save Slots</h2>
+
+      <div class="slot-list">
+        <div *ngFor="let slot of saveSlots" class="save-slot"
+             [class.empty]="!slot.exists"
+             (click)="slot.exists ? onLoadGame(slot.slot) : onNewGame(slot.slot)">
+
+          <div class="slot-header">
+            <span class="slot-number">Slot {{ slot.slot + 1 }}</span>
+            <button *ngIf="slot.exists"
+                    class="delete-btn"
+                    (click)="onDeleteSave(slot.slot, $event)"
+                    title="Delete Save">
+              ×
+            </button>
+          </div>
+
+          <div class="slot-content">
+            <div *ngIf="slot.exists" class="save-info">
+              <div class="save-title">{{ getSlotTitle(slot) }}</div>
+              <div class="save-date">{{ formatDate(slot.metadata!.timestamp) }}</div>
+            </div>
+
+            <div *ngIf="!slot.exists" class="empty-slot">
+              <span class="new-game-text">+ New Game</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="class-selection" *ngIf="showClassSelection">
+  <div class="selection-container">
+    <h1>Choose Your Class</h1>
+
+    <div class="class-list">
+      <div *ngFor="let classDefine of availableClasses" class="class-card">
+
+        <h2 class="class-name">{{ classDefine.name }}</h2>
+        <p class="class-description">{{ classDefine.description }}</p>
+
+        <div class="class-stats">
+          <h3>Base Stats</h3>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-name">Strength:</span>
+              <span class="stat-value" [class.primary]="'strength' === classDefine.primaryStat.toLowerCase()">
+                {{ classDefine.baseStats.strength }}
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-name">Agility:</span>
+              <span class="stat-value" [class.primary]="'agility' === classDefine.primaryStat.toLowerCase()">
+                {{ classDefine.baseStats.agility }}
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-name">Intellect:</span>
+              <span class="stat-value" [class.primary]="'intellect' === classDefine.primaryStat.toLowerCase()">
+                {{ classDefine.baseStats.intellect }}
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-name">Stamina:</span>
+              <span class="stat-value" [class.primary]="'stamina' === classDefine.primaryStat.toLowerCase()">
+                {{ classDefine.baseStats.stamina }}
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-name">Spirit:</span>
+              <span class="stat-value" [class.primary]="'spirit' === classDefine.primaryStat.toLowerCase()">
+                {{ classDefine.baseStats.spirit }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-primary">
+          <strong>Primary Stat:</strong> {{ classDefine.primaryStat }}
+        </div>
+
+        <button class="select-class-btn" (click)="onClassSelected(classDefine.id)">
+          Select {{ classDefine.name }}
+        </button>
+      </div>
+    </div>
+
+    <button class="cancel-btn" (click)="onCancelClassSelection()">Back</button>
+  </div>
+</div>
+

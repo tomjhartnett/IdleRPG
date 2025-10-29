@@ -22,75 +22,83 @@ export interface Relic {
   providedIn: 'root'
 })
 export class RelicManagerService {
-  private relics: Relic[] = [
-    {
-      id: 'r1', name: 'Totem of Precision', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Crit', perLevel: 0.10, effectLabel: '% Crit Chance', ascended: false
-    },
-    {
-      id: 'r2', name: 'Idol of Fortitude', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Armor', perLevel: 0.10, effectLabel: '% Armor', ascended: false
-    },
-    {
-      id: 'r3', name: 'Sunstone Relic', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Strength', perLevel: 0.5, effectLabel: 'Strength', ascended: false
-    },
-    {
-      id: 'r4', name: 'Moonlace Charm', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Dodge', perLevel: 0.10, effectLabel: '% Dodge Chance', ascended: false
-    },
-    {
-      id: 'r5', name: 'Greed Coin', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Gold', perLevel: 0.5, effectLabel: '% Gold/Kill', ascended: false
-    },
-    {
-      id: 'r8', name: 'Scroll of Learning', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'EXP', perLevel: 0.10, effectLabel: '% EXP Gain', ascended: false
-    },
-    {
-      id: 'r9', name: 'Phoenix Feather', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Rebirth', perLevel: 0.2, effectLabel: 'Level on Rebirth', ascended: false
-    },
-    {
-      id: 'r10', name: 'Ember Crest', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'CritDmg', perLevel: 0.20, effectLabel: '% Crit Damage', ascended: false
-    },
-    {
-      id: 'r11', name: 'Keystone of Swiftness', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'AtkSpeed', perLevel: 0.001, effectLabel: 's Attack Speed', ascended: false
-    },
-    {
-      id: 'r12', name: 'Vial of Vitality', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'MaxHP', perLevel: 0.10, effectLabel: '% Max HP', ascended: false
-    },
-    {
-      id: 'r13', name: 'Shard of Shielding', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'DR', perLevel: 0.10, effectLabel: '% Damage Reduction', ascended: false
-    },
-    {
-      id: 'r14', name: 'Seal of Essence', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Spirit', perLevel: 0.5, effectLabel: 'Spirit', ascended: false
-    },
-    {
-      id: 'r15', name: 'Banner of Titans', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'Stamina', perLevel: 0.10, effectLabel: '% Stamina', ascended: false
-    },
-    {
-      id: 'r16', name: 'Codex of Fortune', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'RareDrop', perLevel: 0.05, effectLabel: '% Rare Drop', ascended: false
-    },
-    {
-      id: 'r20', name: 'Keystone of Mastery', level: 1, xp: 0, xpToNext: this.getXpToNext(1),
-      effectKey: 'DPS', perLevel: 0.10, effectLabel: '% DPS', ascended: false
-    },
-  ];
-
-
-  private relics$ = new BehaviorSubject<Relic[]>([...this.relics]);
+  private relics: Relic[];
+  private relics$: BehaviorSubject<Relic[]>;
   private equippedId: string | null = null;
   private equipped$ = new BehaviorSubject<string | null>(this.equippedId);
   private ascendedSubject = new Subject<Relic>();
   public ascended$: Observable<Relic> = this.ascendedSubject.asObservable();
+
+  constructor() {
+    // Initialize relics with proper xpToNext values
+    // Calculate xpToNext for level 1: Math.round(10 * 1^1.4) = 10
+    const initialXpToNext = 10;
+
+    this.relics = [
+      {
+        id: 'r1', name: 'Totem of Precision', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Crit', perLevel: 0.10, effectLabel: '% Crit Chance', ascended: false
+      },
+      {
+        id: 'r2', name: 'Idol of Fortitude', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Armor', perLevel: 0.10, effectLabel: '% Armor', ascended: false
+      },
+      {
+        id: 'r3', name: 'Sunstone Relic', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Strength', perLevel: 0.5, effectLabel: 'Strength', ascended: false
+      },
+      {
+        id: 'r4', name: 'Moonlace Charm', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Dodge', perLevel: 0.10, effectLabel: '% Dodge Chance', ascended: false
+      },
+      {
+        id: 'r5', name: 'Greed Coin', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Gold', perLevel: 0.5, effectLabel: '% Gold/Kill', ascended: false
+      },
+      {
+        id: 'r8', name: 'Scroll of Learning', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'EXP', perLevel: 0.10, effectLabel: '% EXP Gain', ascended: false
+      },
+      {
+        id: 'r9', name: 'Phoenix Feather', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Rebirth', perLevel: 0.2, effectLabel: 'Level on Rebirth', ascended: false
+      },
+      {
+        id: 'r10', name: 'Ember Crest', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'CritDmg', perLevel: 0.20, effectLabel: '% Crit Damage', ascended: false
+      },
+      {
+        id: 'r11', name: 'Keystone of Swiftness', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'AtkSpeed', perLevel: 0.001, effectLabel: 's Attack Speed', ascended: false
+      },
+      {
+        id: 'r12', name: 'Vial of Vitality', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'MaxHP', perLevel: 0.10, effectLabel: '% Max HP', ascended: false
+      },
+      {
+        id: 'r13', name: 'Shard of Shielding', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'DR', perLevel: 0.10, effectLabel: '% Damage Reduction', ascended: false
+      },
+      {
+        id: 'r14', name: 'Seal of Essence', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Spirit', perLevel: 0.5, effectLabel: 'Spirit', ascended: false
+      },
+      {
+        id: 'r15', name: 'Banner of Titans', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'Stamina', perLevel: 0.10, effectLabel: '% Stamina', ascended: false
+      },
+      {
+        id: 'r16', name: 'Codex of Fortune', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'RareDrop', perLevel: 0.05, effectLabel: '% Rare Drop', ascended: false
+      },
+      {
+        id: 'r20', name: 'Keystone of Mastery', level: 1, xp: 0, xpToNext: initialXpToNext,
+        effectKey: 'DPS', perLevel: 0.10, effectLabel: '% DPS', ascended: false
+      },
+    ];
+
+    this.relics$ = new BehaviorSubject<Relic[]>([...this.relics]);
+  }
 
   /** XP required for next level */
   private getXpToNext(level: number): number {
@@ -110,9 +118,14 @@ export class RelicManagerService {
     return Math.round(10 * Math.pow(mapped, 1.4));
   }
 
-  /** returns the currently‐equipped relic’s ID (or null) */
+  /** returns the currently‐equipped relic's ID (or null) */
   getEquippedSync(): string | null {
     return this.equippedId;
+  }
+
+  /** Get relics array synchronously (for saving) */
+  getRelicsSync(): Relic[] {
+    return [...this.relics];
   }
 
   /** Get live list of all relics */

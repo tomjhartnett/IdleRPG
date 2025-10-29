@@ -12,10 +12,10 @@ export interface PrestigePath {
   id: string;
   name: string;
   description: string;
-  xp: number;
-  xpToNext: number;
-  tierIndex: number;              // 0–3 (0 = not yet tier1)
-  selectedOptions: string[];      // length == tierIndex, storing chosen option IDs
+  xpSpent: number;              // XP spent on this path
+  xpToNext: number;             // XP needed for next tier
+  tierIndex: number;            // 0–3 (0 = not yet tier1)
+  selectedOptions: string[];    // length == tierIndex, storing chosen option IDs
   tiers: [PrestigeTier, PrestigeTier, PrestigeTier];
 }
 
@@ -23,12 +23,24 @@ export interface PrestigePath {
   providedIn: 'root'
 })
 export class PrestigeService {
+  // Total prestige XP earned (from all monster kills)
+  private totalPrestigeXP: number = 0;
+
+  // Total prestige XP spent across all paths
+  private get totalSpent(): number {
+    return this.paths.reduce((sum, p) => sum + p.xpSpent, 0);
+  }
+
+  // Available prestige XP to spend
+  public get availableXP(): number {
+    return this.totalPrestigeXP - this.totalSpent;
+  }
   private paths: PrestigePath[] = [
     {
       id: 'blademaster',
       name: 'Blademaster',
       description: 'Burst‑damage specialist',
-      xp: 0,
+      xpSpent: 0,
       xpToNext: 100,
       tierIndex: 0,
       selectedOptions: [],
@@ -54,7 +66,7 @@ export class PrestigeService {
       id: 'juggernaut',
       name: 'Juggernaut',
       description: 'Endurance & defense',
-      xp: 0,
+      xpSpent: 0,
       xpToNext: 100,
       tierIndex: 0,
       selectedOptions: [],
@@ -80,7 +92,7 @@ export class PrestigeService {
       id: 'arcanist',
       name: 'Arcanist',
       description: 'Spell‑casting specialist',
-      xp: 0,
+      xpSpent: 0,
       xpToNext: 100,
       tierIndex: 0,
       selectedOptions: [],
@@ -106,7 +118,7 @@ export class PrestigeService {
       id: 'stalker',
       name: 'Stalker',
       description: 'Stealth and evasion',
-      xp: 0,
+      xpSpent: 0,
       xpToNext: 100,
       tierIndex: 0,
       selectedOptions: [],
@@ -132,7 +144,7 @@ export class PrestigeService {
       id: 'collector',
       name: 'Collector',
       description: 'Loot and resource focus',
-      xp: 0,
+      xpSpent: 0,
       xpToNext: 100,
       tierIndex: 0,
       selectedOptions: [],
@@ -163,6 +175,16 @@ export class PrestigeService {
     return this.paths;
   }
 
+  /** Get total prestige XP earned */
+  getTotalPrestigeXP(): number {
+    return this.totalPrestigeXP;
+  }
+
+  /** Get available (unspent) prestige XP */
+  getAvailableXP(): number {
+    return this.availableXP;
+  }
+
   /** Return the currently selected path (or undefined) */
   getCurrentPath(): PrestigePath | undefined {
     return this.currentPath;
@@ -172,22 +194,42 @@ export class PrestigeService {
   selectPath(id: string): void {
     const p = this.paths.find(x => x.id === id);
     if (!p) return;
-    // clone so editing doesn’t mutate the template list until confirmed
     this.currentPath = { ...p, selectedOptions: [...p.selectedOptions] };
   }
 
-  /** Award XP toward the selected path */
+  /**
+   * Award prestige XP (from monster kills)
+   * This tracks total earned, not tied to any specific path
+   */
   addXp(amount: number): void {
-    if (!this.currentPath) return;
-    const p = this.paths.find(x => x.id === this.currentPath!.id)!;
-    p.xp += amount;
-    while (p.tierIndex < 3 && p.xp >= p.xpToNext) {
-      p.xp -= p.xpToNext;
-      p.tierIndex++;
-      p.xpToNext *= 2;
+    this.totalPrestigeXP += amount;
+  }
+
+  /**
+   * Spend prestige XP on a path to unlock a tier
+   * Returns true if successful, false if not enough XP available
+   */
+  spendXpOnPath(pathId: string): boolean {
+    const p = this.paths.find(x => x.id === pathId);
+    if (!p) return false;
+
+    // Check if we can afford the next tier
+    if (this.availableXP < p.xpToNext) return false;
+
+    // Check if already at max tier
+    if (p.tierIndex >= 3) return false;
+
+    // Spend the XP
+    p.xpSpent += p.xpToNext;
+    p.tierIndex++;
+    p.xpToNext *= 2;
+
+    // Update current path if this is the active one
+    if (this.currentPath && this.currentPath.id === pathId) {
+      this.currentPath = { ...p, selectedOptions: [...p.selectedOptions] };
     }
-    // keep currentPath in sync
-    this.currentPath = { ...p, selectedOptions: [...p.selectedOptions] };
+
+    return true;
   }
 
   /**
@@ -208,15 +250,121 @@ export class PrestigeService {
     this.currentPath = undefined;
   }
 
+  /**
+   * Refund all XP spent on a specific path
+   * Returns XP back to the pool
+   */
+  resetPath(pathId: string): void {
+    const p = this.paths.find(x => x.id === pathId);
+    if (!p) return;
+
+    p.xpSpent = 0;
+    p.xpToNext = 100;
+    p.tierIndex = 0;
+    p.selectedOptions = [];
+
+    if (this.currentPath && this.currentPath.id === pathId) {
+      this.currentPath = { ...p, selectedOptions: [] };
+    }
+  }
+
   /** Wipes XP, tiers, and choices for the selected path */
   resetProgress(): void {
     if (!this.currentPath) return;
-    const p = this.paths.find(x => x.id === this.currentPath!.id)!;
-    p.xp             = 0;
-    p.xpToNext       = 100;
-    p.tierIndex      = 0;
-    p.selectedOptions = [];
-    // keep you on this path, but with fresh progress
-    this.currentPath = { ...p, selectedOptions: [] };
+    this.resetPath(this.currentPath.id);
+  }
+
+  /** Save/Load support */
+  getSaveData(): any {
+    return {
+      totalPrestigeXP: this.totalPrestigeXP,
+      paths: this.paths.map(p => ({
+        id: p.id,
+        xpSpent: p.xpSpent,
+        xpToNext: p.xpToNext,
+        tierIndex: p.tierIndex,
+        selectedOptions: [...p.selectedOptions]
+      })),
+      currentPathId: this.currentPath?.id
+    };
+  }
+
+  loadSaveData(data: any): void {
+    if (!data) return;
+
+    this.totalPrestigeXP = data.totalPrestigeXP || 0;
+
+    if (data.paths) {
+      data.paths.forEach((savedPath: any) => {
+        const p = this.paths.find(x => x.id === savedPath.id);
+        if (p) {
+          p.xpSpent = savedPath.xpSpent || 0;
+          p.xpToNext = savedPath.xpToNext || 100;
+          p.tierIndex = savedPath.tierIndex || 0;
+          p.selectedOptions = savedPath.selectedOptions || [];
+        }
+      });
+    }
+
+    if (data.currentPathId) {
+      this.selectPath(data.currentPathId);
+    }
+  }
+
+
+  /**
+   * Calculate all prestige bonuses from selected options
+   * Returns bonuses in format compatible with Player.prestigeBonuses
+   */
+  calculatePrestigeBonuses(): Partial<Record<string, {flat: number, percent: number}>> {
+    const bonuses: Partial<Record<string, {flat: number, percent: number}>> = {};
+
+    // For now, give a simple tier-based bonus
+    // In a full implementation, would parse each selected option and apply specific bonuses
+    this.paths.forEach(path => {
+      if (path.tierIndex > 0) {
+        // Each tier gives a 5% stat bonus
+        const percentBonus = path.tierIndex * 0.05;
+
+        // Blademaster: Strength and Agility
+        if (path.id === 'blademaster') {
+          this.accumulateBonus(bonuses, 'Strength', 0, percentBonus);
+          this.accumulateBonus(bonuses, 'Agility', 0, percentBonus);
+        }
+        // Juggernaut: Stamina and Armor
+        else if (path.id === 'juggernaut') {
+          this.accumulateBonus(bonuses, 'Stamina', 0, percentBonus);
+          this.accumulateBonus(bonuses, 'Armor', 0, percentBonus);
+        }
+        // Arcanist: Intellect and Spirit
+        else if (path.id === 'arcanist') {
+          this.accumulateBonus(bonuses, 'Intellect', 0, percentBonus);
+          this.accumulateBonus(bonuses, 'Spirit', 0, percentBonus);
+        }
+        // Stalker: Agility and Dodge
+        else if (path.id === 'stalker') {
+          this.accumulateBonus(bonuses, 'Agility', 0, percentBonus);
+          this.accumulateBonus(bonuses, 'Dodge', 0, percentBonus);
+        }
+      }
+    });
+
+    return bonuses;
+  }
+
+  /**
+   * Helper to accumulate bonuses
+   */
+  private accumulateBonus(
+    map: Partial<Record<string, {flat: number, percent: number}>>,
+    key: string,
+    flat: number,
+    percent: number
+  ): void {
+    const prev = map[key] || {flat: 0, percent: 0};
+    map[key] = {
+      flat: prev.flat + flat,
+      percent: prev.percent + percent
+    };
   }
 }

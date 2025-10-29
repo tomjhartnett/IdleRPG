@@ -1,8 +1,33 @@
-<div class="item-tooltip">
+<div class="item-tooltip" *ngIf="item" [ngStyle]="{
+  'left': mouseX ? (mouseX + 10) + 'px' : '0',
+  'top': mouseY ? (mouseY + 10) + 'px' : '0',
+  'position': 'fixed',
+  'z-index': '99999'
+}">
   <div class="tooltip-row title" [ngStyle]="{color: item.color}">
     {{ item.name }}<span *ngIf="item.reinforceLevel && item.reinforceLevel > 0"> +{{ item.reinforceLevel }}</span>
   </div>
   <div class="tooltip-row item-level-color">Item Level {{itemLevel}}</div>
+
+  <!-- Set Item Information -->
+  <div *ngIf="isSetItem && setInfo" class="set-info">
+    <div class="tooltip-row set-name" [ngStyle]="{color: item.color}">
+      {{ setInfo.name }}
+    </div>
+    <div class="tooltip-row set-pieces">
+      ({{ setEquippedCount }}/6 equipped)
+    </div>
+    <div class="set-bonuses">
+      <div *ngFor="let bonus of setInfo.bonuses" class="tooltip-row"
+           [ngClass]="{'set-bonus-active': setEquippedCount >= bonus.pieces, 'set-bonus-inactive': setEquippedCount < bonus.pieces}">
+        <span class="bonus-pieces">({{ bonus.pieces }})</span>
+        <span *ngFor="let mod of bonus.modifiers; let last = last">
+          {{ mod.description }}<span *ngIf="!last">, </span>
+        </span>
+      </div>
+    </div>
+  </div>
+
   <div *ngIf="!showPercents">
     <div *ngFor="let line of item.tooltipLines">
       <div class="aside-text-container">

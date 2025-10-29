@@ -1,9 +1,14 @@
 .columns {
-  padding: 1px;
+  padding: var(--spacing-sm);
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
 }
 
 .main {
   display: flex;
+  gap: var(--spacing-sm);
 }
 
 .block {

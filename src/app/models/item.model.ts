@@ -9,6 +9,10 @@ export abstract class Item {
   lastUpdatedWeight: number = 0;
   reinforceLevel: number = 0;
 
+  // Set item properties
+  setId?: string;        // ID of the set this item belongs to
+  setName?: string;      // Display name of the set
+
   get reinforceMultiplier(): number {
     return 1 + 0.1 * (this.reinforceLevel || 0); // 10% per level
   }
@@ -66,6 +70,11 @@ export abstract class Item {
   abstract get averagePercent(): number;
 
   get color(): string {
+    // Set items have a special pink/magenta color
+    if (this.setId) {
+      return "#ff69b4"; // Hot pink for set items
+    }
+
     switch (this.rarity) {
       case 'Common': return "#dedee8";
       case 'Uncommon': return "#4fc75d";
@@ -150,9 +159,10 @@ export abstract class DefensiveItem extends Item {
     level: number,
     stats: { stat: string; amount: number }[],
     maxStats: { stat: string; amount: number }[],
-    rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common"
+    rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common",
+    reinforceLevel?: number
   ) {
-    super(name, slot, imagePath, level, stats, maxStats, rarity);
+    super(name, slot, imagePath, level, stats, maxStats, rarity, reinforceLevel);
     this._armor = armor;
     this._maxArmor = maxArmor;
   }
@@ -175,9 +185,10 @@ export class Armor extends DefensiveItem {
     level: number,
     stats: { stat: string; amount: number }[],
     maxStats: { stat: string; amount: number }[],
-    rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common"
+    rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common",
+    reinforceLevel?: number
   ) {
-    super(name, slot, imagePath, armor, maxArmor, level, stats, maxStats, rarity);
+    super(name, slot, imagePath, armor, maxArmor, level, stats, maxStats, rarity, reinforceLevel);
     this.armorType = armorType;
   }
 }
@@ -197,9 +208,10 @@ export class Shield extends DefensiveItem {
     level: number,
     stats: { stat: string; amount: number }[],
     maxStats: { stat: string; amount: number }[],
-    rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common"
+    rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common",
+    reinforceLevel?: number
   ) {
-    super(name, slot, imagePath, armor, maxArmor, level, stats, maxStats, rarity);
+    super(name, slot, imagePath, armor, maxArmor, level, stats, maxStats, rarity, reinforceLevel);
   }
 }
 
@@ -264,8 +276,8 @@ export class Weapon extends Item {
     return parseFloat(this.maxDPSPercent);
   }
 
-  constructor(name: string, slot: string, imagePath: string, minDamage: number, maxDamage: number, attackSpeed: number, maxMinDamage: number, maxMaxDamage: number, maxAttackSpeed: number, weaponType: string, level: number, stats: {stat: string, amount: number}[], maxStats: {stat: string, amount: number}[], rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common") {
-    super(name, slot, imagePath, level, stats, maxStats, rarity);
+  constructor(name: string, slot: string, imagePath: string, minDamage: number, maxDamage: number, attackSpeed: number, maxMinDamage: number, maxMaxDamage: number, maxAttackSpeed: number, weaponType: string, level: number, stats: {stat: string, amount: number}[], maxStats: {stat: string, amount: number}[], rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common", reinforceLevel?: number) {
+    super(name, slot, imagePath, level, stats, maxStats, rarity, reinforceLevel);
     this._minDamage = minDamage;
     this._maxDamage = maxDamage;
     this._attackSpeed = attackSpeed;

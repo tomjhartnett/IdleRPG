@@ -1,25 +1,32 @@
 .stat-container {
-  background-color: #333;
-  color: #fff;
-  padding: 10px;
-  border: 1px solid #666;
-  border-radius: 5px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
   width: 300px;
+  box-shadow: var(--shadow-md);
 }
 
 .stat-row {
-  margin-bottom: 5px;
+  margin-bottom: var(--spacing-xs);
   font-size: 14px;
+  color: var(--text-secondary);
 }
 
 .attacks {
-  padding: 4px;
-  border: 1px solid #666;
-  border-radius: 5px;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background: var(--bg-secondary);
+  margin-top: var(--spacing-sm);
 }
 
 .red {
-  background-color: #ff5555;
+  background-color: var(--danger);
+  color: white;
+  padding: 2px 6px;
+  border-radius: var(--border-radius-sm);
 }
 
 .rows {

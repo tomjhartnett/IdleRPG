@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {Item} from "../../models/item.model";
+import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
 @Component({
   selector: 'app-combat-page',
@@ -9,7 +10,8 @@ import {Item} from "../../models/item.model";
   styleUrls: ['./combat-page.component.css']
 })
 export class CombatPageComponent implements OnInit {
-  showTooltip = false;
+  @Input() mouseX: number = 0;
+  @Input() mouseY: number = 0;
 
   get combatActive(): boolean {
     return this.combatManagerService.combatActive;
@@ -87,15 +89,19 @@ export class CombatPageComponent implements OnInit {
 
   constructor(
     private playerManagementService: PlayerManagementService,
-    private combatManagerService: CombatManagerService
+    private combatManagerService: CombatManagerService,
+    private saveSlotManager: SaveSlotManagerService
   ) { }
 
   ngOnInit(): void {
   }
 
-  equip() {
+  async equip() {
     if(this.combatManagerService._rewardItem) {
       this.playerManagementService.player.equipItem(this.combatManagerService._rewardItem);
+
+      // Save after equipping item (await to ensure it completes)
+      await this.saveSlotManager.saveCurrentSlot();
     }
     this.combatManagerService.generateMonster();
   }

@@ -1,6 +1,8 @@
 import {Injectable} from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 import {RelicManagerService} from "./relic-manager.service";
+import {isSlotUnlocked, getUnlockedSlots} from "../models/slot-unlock.model";
+import {ITEM_SETS, getRandomSet, getAvailableSets} from "../models/item-set.model";
 
 @Injectable({
   providedIn: 'root'
@@ -37,17 +39,24 @@ export class ItemGeneratorService {
 
   generateItem(level: number, rarity?: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" | "Random", slot?: string, avoidWeapon?: boolean, minRarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common"): Item {
     if (!rarity || rarity === "Random") {
-      rarity = this.getRandomRarity(minRarity, this.relicService.totalRareDropBonus * 100); // uses Common as fallback min
-      // e.g. at lvl100 → 0.0005*100*100 = 5 → +5% Rare drop chance
+      rarity = this.getRandomRarity(minRarity, this.relicService.totalRareDropBonus * 100);
     }
 
     let item: Item;
     if (!slot) {
+      // All slots available - just pick randomly
       slot = this.slots[this._getRandomInt(this.slots.length)];
     }
-    while(avoidWeapon && slot == "Main Hand") {
-      slot = this.slots[this._getRandomInt(this.slots.length)];
+
+    if (avoidWeapon && slot == "Main Hand") {
+      const availableSlots = this.slots.filter(s => s !== "Main Hand" && s !== "Off Hand");
+      // Only reroll if we have non-weapon slots available
+      if (availableSlots.length > 0) {
+        slot = availableSlots[this._getRandomInt(availableSlots.length)];
+      }
+      // If no non-weapon slots available, keep Main Hand (better than crashing)
     }
+
     if (slot == "Main Hand") {
       const type = this.mainHandTypes[this._getRandomInt(this.mainHandTypes.length)];
       const weaponStats = this.getWeaponStats(level, rarity);
@@ -327,6 +336,14 @@ export class ItemGeneratorService {
     }
   }
 
+  /**
+   * Get stat skew for set items (2.0x multiplier - best in slot)
+   * Set items get 100% stat bonus (better than Mythic's 85%)
+   */
+  getSetItemSkewPercent(): number {
+    return 100; // 2.0x multiplier (level * 2.0)
+  }
+
   getRandomName(identifier: string, stats?: {stat: string, amount: number}[], rarity?: string): string {
     const rarityPrefix = this.getPrefixForRarity(rarity);
     const base = this._getRandomItemName(identifier);
@@ -405,7 +422,11 @@ export class ItemGeneratorService {
   }
 
   _getRandomItemName(identifier: string) {
-    const adjs = this._itemName.get(identifier)!;
+    const adjs = this._itemName.get(identifier);
+    if (!adjs || adjs.length === 0) {
+      console.warn(`No item names found for identifier: ${identifier}`);
+      return identifier; // Return the identifier itself as fallback
+    }
     return adjs[this._getRandomInt(adjs.length)];
   }
 
@@ -417,5 +438,217 @@ export class ItemGeneratorService {
   maxImages = 2;
   getRandomImage(identifier: string) {
     return `${identifier}_${this._getRandomInt(this.maxImages)+1}.jpg`;
+  }
+
+  /**
+   * Generate a set item from a specific set
+   * Set items have superior stats (2.0x base) with focused stat bonuses
+   */
+  generateSetItem(
+    level: number,
+    setId: string,
+    setName: string,
+    slot: string = 'Chest',
+    rarity?: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic"
+  ): Item {
+    // Ensure slot is defined
+    const itemSlot = slot || 'Chest';
+
+    // Determine focused stat based on set
+    const focusedStat = this.getSetFocusedStat(setId);
+
+    // Generate base Mythic-quality item but with better stats
+    const baseRarity = "Mythic";
+    const mythicSkew = this.getRaritySkewPercent(baseRarity); // 85
+    const setSkew = this.getSetItemSkewPercent(); // 100
+
+    let item: Item;
+
+    // Generate the appropriate item type
+    if (itemSlot === "Main Hand") {
+      const weaponStats = this.getSetWeaponStats(level, focusedStat);
+      const type = this.mainHandTypes[this._getRandomInt(this.mainHandTypes.length)];
+      item = new Weapon(
+        this.getSetItemName(setName, itemSlot),
+        itemSlot,
+        this.getRandomImage(type),
+        weaponStats.minDamage,
+        weaponStats.maxDamage,
+        weaponStats.attackSpeed,
+        weaponStats.maxMinDamage,
+        weaponStats.maxMaxDamage,
+        weaponStats.maxAttackSpeed,
+        type,
+        level,
+        weaponStats.stats,
+        weaponStats.maxStats,
+        baseRarity
+      );
+    } else if (itemSlot === "Off Hand") {
+      const type = 'Shield';
+      const armorStats = this.getSetShieldStats(level, focusedStat);
+      item = new Shield(
+        this.getSetItemName(setName, itemSlot),
+        itemSlot,
+        this.getRandomImage(type),
+        armorStats.armor,
+        armorStats.maxArmor,
+        level,
+        armorStats.stats,
+        armorStats.maxStats,
+        baseRarity
+      );
+    } else {
+      const armorStats = this.getSetArmorStats(level, itemSlot, focusedStat);
+      item = new Armor(
+        this.getSetItemName(setName, itemSlot),
+        itemSlot,
+        this.getRandomImage(itemSlot),
+        armorStats.armor,
+        armorStats.maxArmor,
+        this.getRandomArmorType(),
+        level,
+        armorStats.stats,
+        armorStats.maxStats,
+        baseRarity
+      );
+    }
+
+    // Add set properties
+    item.setId = setId;
+    item.setName = setName;
+
+    return item;
+  }
+
+  /**
+   * Get focused stat for a set
+   */
+  private getSetFocusedStat(setId: string): string {
+    const focusMap: Record<string, string> = {
+      'berserker_rage': 'Strength',
+      'guardian_bulwark': 'Stamina',
+      'shadow_dance': 'Agility',
+      'arcane_ascendance': 'Intellect',
+      'zealot_fervor': 'Spirit',
+      'storm_weaver': 'Intellect',
+      'titan_grip': 'Strength'
+    };
+    return focusMap[setId] || 'Strength';
+  }
+
+  /**
+   * Get set item name based on slot
+   */
+  private getSetItemName(setName: string, slot: string): string {
+    const slotNames: Record<string, string> = {
+      'Head': 'Helm',
+      'Neck': 'Amulet',
+      'Shoulders': 'Pauldrons',
+      'Back': 'Cloak',
+      'Chest': 'Chestplate',
+      'Wrists': 'Bracers',
+      'Hands': 'Gauntlets',
+      'Waist': 'Belt',
+      'Legs': 'Legguards',
+      'Feet': 'Boots',
+      'Finger': 'Ring',
+      'Trinket': 'Trinket',
+      'Main Hand': 'Blade',
+      'Off Hand': 'Bulwark'
+    };
+    return `${setName} ${slotNames[slot] || slot}`;
+  }
+
+  /**
+   * Generate weapon stats for set items with focused stat bonus
+   */
+  private getSetWeaponStats(level: number, focusedStat: string) {
+    const setSkew = this.getSetItemSkewPercent(); // 100
+
+    // Damage scaling for set weapons
+    const baseDamage = 2 * level;
+    const minDamage = Math.round(baseDamage * (1 + setSkew / 100));
+    const maxDamage = Math.round(baseDamage * 1.5 * (1 + setSkew / 100));
+    const attackSpeed = 1.0; // Fixed for consistency
+
+    // Stats with focused bonus
+    const stats: { stat: string, amount: number }[] = [];
+    const maxStats: { stat: string, amount: number }[] = [];
+    const statNames = ["Strength", "Stamina", "Agility", "Intellect", "Spirit"];
+
+    statNames.forEach(stat => {
+      const isFocused = stat === focusedStat;
+      const multiplier = isFocused ? 2.0 : 1.0;
+      const amount = Math.round(level * (1 + setSkew / 100) * multiplier);
+      const maxAmount = Math.round(level * (1 + setSkew / 100) * multiplier);
+
+      stats.push({ stat, amount });
+      maxStats.push({ stat, amount: maxAmount });
+    });
+
+    return {
+      minDamage,
+      maxDamage,
+      attackSpeed,
+      maxMinDamage: Math.round(baseDamage * (1 + (1.5 * setSkew) / 100)),
+      maxMaxDamage: Math.round(baseDamage * 1.5 * (1 + (3.0 * setSkew) / 100)),
+      maxAttackSpeed: 0.8,
+      stats,
+      maxStats
+    };
+  }
+
+  /**
+   * Generate shield stats for set items with focused stat bonus
+   */
+  private getSetShieldStats(level: number, focusedStat: string) {
+    const setSkew = this.getSetItemSkewPercent();
+    const armor = Math.round(level * 2 * (1 + setSkew / 100));
+    const maxArmor = Math.round(level * 2 * (1 + (1.5 * setSkew) / 100));
+
+    const stats: { stat: string, amount: number }[] = [];
+    const maxStats: { stat: string, amount: number }[] = [];
+    const statNames = ["Strength", "Stamina", "Agility", "Intellect", "Spirit"];
+
+    statNames.forEach(stat => {
+      const isFocused = stat === focusedStat;
+      const multiplier = isFocused ? 2.0 : 1.0;
+      const amount = Math.round(level * (1 + setSkew / 100) * multiplier);
+      const maxAmount = Math.round(level * (1 + setSkew / 100) * multiplier);
+
+      stats.push({ stat, amount });
+      maxStats.push({ stat, amount: maxAmount });
+    });
+
+    return { armor, maxArmor, stats, maxStats };
+  }
+
+  /**
+   * Generate armor stats for set items with focused stat bonus
+   */
+  private getSetArmorStats(level: number, slot: string, focusedStat: string) {
+    const setSkew = this.getSetItemSkewPercent();
+    const armor = Math.round(level * 2 * (1 + setSkew / 100));
+    const maxArmor = Math.round(level * 2 * (1 + (1.5 * setSkew) / 100));
+
+    const stats: { stat: string, amount: number }[] = [];
+    const maxStats: { stat: string, amount: number }[] = [];
+    const statNames = ["Strength", "Stamina", "Agility", "Intellect", "Spirit"];
+
+    statNames.forEach(stat => {
+      const isFocused = stat === focusedStat;
+      const multiplier = isFocused ? 2.0 : 1.0;
+      const amount = Math.round(level * (1 + setSkew / 100) * multiplier);
+      const maxAmount = Math.round(level * (1 + setSkew / 100) * multiplier);
+
+      stats.push({ stat, amount });
+      maxStats.push({ stat, amount: maxAmount });
+    });
+
+    console.log(`[SET ARMOR] Level ${level}, Slot ${slot}, Focused: ${focusedStat}`);
+    console.log(`[SET ARMOR] Stats:`, stats);
+
+    return { armor, maxArmor, stats, maxStats };
   }
 }

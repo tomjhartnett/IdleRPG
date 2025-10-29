@@ -6,6 +6,9 @@ import {Item, Weapon} from "../models/item.model";
 import {ItemFilterService} from "./item-filter.service";
 import {RelicManagerService} from "./relic-manager.service";
 import {PrestigeService} from "./prestige.service";
+import {isBossLevel, isRegularBossLevel, isMilestoneBossLevel, getMilestoneBoss, getBossRewards, awardBossRewards} from "../models/milestone-boss.model";
+import {canDropSetItem, getSetForDrop, getSlotForSetDrop, countSetItems, getOwnedSetIds, getOwnedSlotsForSet} from "../models/set-drop.model";
+import {ITEM_SETS} from "../models/item-set.model";
 
 @Injectable({
   providedIn: 'root'
@@ -28,6 +31,9 @@ export class CombatManagerService {
   private monsterGenerated = false;
   lastMonsterHpRatio: number = 1;
   totalKills = 0;
+
+  // Callback for saving after kills (set by AppComponent to avoid circular dependency)
+  onKillCallback?: () => void;
 
   get defaultTick(): number {
     return this.is_testing_mode && !this.is_slow_test_mode ? 1 : 1000;
@@ -152,7 +158,7 @@ export class CombatManagerService {
     const playerDmgPercent = playerHpLost / this.playerManagementService.player.maxHp;
 
     const rawRatio = monsterDmgPercent / Math.max(playerDmgPercent, 0.01);
-    console.log('scaling', rawRatio)
+    // Removed console.log to reduce spam
     this.lastMonsterHpRatio = Math.min(2, Math.max(0.5, (this.lastMonsterHpRatio + rawRatio) / 2));
 
     this.combatEnded = true;
@@ -163,53 +169,281 @@ export class CombatManagerService {
 
     const player = this.playerManagementService.player;
 
-    if (player.currentHp <= 0) {
-      if (!this.is_testing_mode)
-        return;
-      else {
-        this.playerManagementService.player.heal();
-        this.playerManagementService.player.healMana();
-        if(this.playerManagementService.canUpgradeWeapon) {
-          this.playerManagementService.upgradeWeapon();
-          this.generateMonster();
-        } else {
-          this.generateMonster();
-        }
-      }
+    // Handle player death in testing mode
+    const playerDied = player.currentHp <= 0;
+    if (playerDied && !this.is_testing_mode) {
+      // Player died and not in testing mode - combat ends with no rewards
+      return;
     }
 
+    // Register the kill regardless of whether player died
     this.totalKills++;
     this.playerManagementService.registerMonsterKill(
       this._currentMonster.name,
       this._currentMonster.level
     );
 
+    // Save after each kill (via callback to avoid circular dependency)
+    if (this.onKillCallback) {
+      this.onKillCallback();
+    }
+
     const weapon   = player.inventorySet.slots.get('Main Hand');
     const wLevel   = Math.max(1, weapon?.level ?? player.level);
     const mLevel   = this._currentMonster.level;
 
-    // if player’s weapon is weaker than the monster, boost exp by (mLevel/wLevel), capped at 3×
+    // IMPORTANT: Check for boss rewards BEFORE adding exp
+    // (adding exp might level up the player, changing milestone status)
+    const currentLevel = player.level;
+    const isMilestone = isMilestoneBossLevel(currentLevel);
+
+    // if player's weapon is weaker than the monster, boost exp by (mLevel/wLevel), capped at 3×
     const expMultiplier = wLevel < mLevel
       ? Math.min(3, mLevel / wLevel)
       : 1;
 
     const baseExp = Math.round(this._currentMonster.xpAwarded * expMultiplier);
     const relicExpBonus = this.relicService.totalExpBonusPercent;
-    const finalExp = Math.round(baseExp * (1 + relicExpBonus));
+    const researchExpMultiplier = this.playerManagementService.getResearchExpMultiplier();
+    const finalExp = Math.round(baseExp * (1 + relicExpBonus) * researchExpMultiplier);
     player.addExp(finalExp);
+
     this.relicService.addExp(finalExp);
     this.prestigeService.addXp(1);
 
+    // Award research credits on every kill (1 credit per kill)
+    this.playerManagementService.awardResearchCredits(1);
+
+    // Check for boss rewards (using level BEFORE exp was added)
+    if (isMilestone) {
+      console.log(`🎯 Milestone boss at level ${currentLevel}!`);
+      // Award set tokens and skill points for milestone bosses
+      const boss = getMilestoneBoss(currentLevel);
+      if (boss) {
+        const bossRewards = getBossRewards(boss, false); // isFirstClear = false for now
+        const result = awardBossRewards(
+          bossRewards,
+          this.playerManagementService.gold,
+          player.skillPoints
+        );
+
+        console.log(`🎁 Boss rewards:`, result);
+
+        // Award the rewards
+        if (result.setTokens > 0) {
+          this.playerManagementService.awardSetTokens(result.setTokens);
+        }
+
+        const skillPointsGained = result.skillPoints - player.skillPoints;
+        for (let i = 0; i < skillPointsGained; i++) {
+          this.playerManagementService.addSkillPoint();
+        }
+
+        const goldGained = result.gold - this.playerManagementService.gold;
+        if (goldGained > 0) {
+          // Apply research gold multiplier
+          const researchGoldMultiplier = this.playerManagementService.getResearchGoldMultiplier();
+          const finalGold = Math.round(goldGained * researchGoldMultiplier);
+          this.playerManagementService.addGold(finalGold);
+        }
+      }
+    }
+
     this.playerManagementService.checkUnlocks();
+
+    // If player died in testing mode, heal and continue
+    if (playerDied && this.is_testing_mode) {
+      this.playerManagementService.player.heal();
+      this.playerManagementService.player.healMana();
+      if(this.playerManagementService.canUpgradeWeapon) {
+        this.playerManagementService.upgradeWeapon();
+        this.generateMonster();
+      } else {
+        this.generateMonster();
+      }
+      return; // Exit after healing and generating new monster
+    }
 
     const mainHand = player.inventorySet.slots.get('Main Hand')! as Weapon;
     const slot = mainHand.level * 3 < player.level ? 'Main Hand' : undefined;
     const avoidWeapon = mainHand.level >= player.level;
     const minDropRarity = this.itemGeneratorService.getMinDropRarity(this._currentMonster.rarity);
 
-    this._rewardItem = this.itemGeneratorService.generateItem(Math.max(this._currentMonster.level, player.level), "Random", slot, avoidWeapon, minDropRarity); // use as min rarity);
+    // Check if this is a boss level and try to drop set item
+    let droppedSetItem = false;
+    if (isBossLevel(player.level)) {
+      const vault = this.playerManagementService.setVault;
+      const vaultedSetIds = Object.keys(vault.sets);
 
-    if (!this.isPaused && this.itemFilterService.isFiltering) {
+      // Check if all sets are complete (each set has all 6 pieces)
+      const allSlotsNeeded = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Off Hand'];
+      const allSetsComplete = vaultedSetIds.length >= ITEM_SETS.length &&
+        vaultedSetIds.every(setId => {
+          const setSlots = vault.sets[setId];
+          const set = ITEM_SETS.find(s => s.id === setId);
+          return set && set.slots.every(slot => setSlots && setSlots[slot]);
+        });
+
+      if (allSetsComplete) {
+        // All sets complete - drop boosted level set item to upgrade existing pieces
+        console.log(`✨ ALL SETS COMPLETE! Dropping +10 level set item for upgrades`);
+
+        // Pick a random set and random slot
+        const randomSet = ITEM_SETS[Math.floor(Math.random() * ITEM_SETS.length)];
+        const randomSlot = randomSet.slots[Math.floor(Math.random() * randomSet.slots.length)];
+
+        // Generate item at player level + 10
+        this._rewardItem = this.itemGeneratorService.generateSetItem(
+          player.level + 10,
+          randomSet.id,
+          randomSet.name,
+          randomSlot,
+          randomSet.tier
+        );
+
+        droppedSetItem = true;
+        console.log(`🎉 BOSS DEFEATED! Boosted set item dropped: ${this._rewardItem.name} (Lv${player.level + 10})`);
+      } else {
+        // Not all sets complete - try to drop a new set piece
+        const setItemCount = vaultedSetIds.length;
+        const dropInfo = canDropSetItem(player.level, setItemCount);
+
+        if (dropInfo.canDrop) {
+          // Get sets player doesn't own yet
+          const setToDrop = getSetForDrop(player.level, undefined, vaultedSetIds);
+
+          if (setToDrop) {
+            // Check which slots player has for this set in vault
+            const ownedSlotsForSet = vault.sets[setToDrop.id] ? Object.keys(vault.sets[setToDrop.id]) : [];
+
+            // Get a slot they don't have yet for this set
+            const slotToDrop = getSlotForSetDrop(setToDrop, ownedSlotsForSet);
+
+            // Generate the set item
+            this._rewardItem = this.itemGeneratorService.generateSetItem(
+              player.level,
+              setToDrop.id,
+              setToDrop.name,
+              slotToDrop,
+              setToDrop.tier
+            );
+
+            droppedSetItem = true;
+            console.log(`🎉 BOSS DEFEATED! New set piece dropped: ${this._rewardItem.name}`);
+          }
+        } else if (!dropInfo.canDrop && dropInfo.reason) {
+          console.log(`Boss defeated but no set drop: ${dropInfo.reason}`);
+        }
+      }
+    }
+
+    // If no set item was dropped, generate normal loot
+    if (!droppedSetItem) {
+      this._rewardItem = this.itemGeneratorService.generateItem(
+        Math.max(this._currentMonster.level, player.level),
+        "Random",
+        slot,
+        avoidWeapon,
+        minDropRarity
+      );
+    }
+
+    if (!this.isPaused && this.itemFilterService.isFiltering && this._rewardItem) {
+      // NEVER discard set items - always add to vault or upgrade
+      if (this._rewardItem.setId) {
+        const { addOrUpgradeSetItem } = require('../models/set-vault.model');
+        addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
+        console.log(`✨ Set item added/upgraded in vault: ${this._rewardItem.name}`);
+
+        // Continue to next monster
+        this.currentTimeout = setTimeout(() => {
+          if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
+            this.playerManagementService.upgradeWeapon();
+          }
+          this.generateMonster();
+        }, this.defaultTick);
+        return;
+      }
+
+      // Check for set item upgrade in vault if reward is higher level non-set item
+      if (this.itemFilterService.autoUpgradeSetItems && !this._rewardItem.setId) {
+        const vault = this.playerManagementService.setVault;
+        const player = this.playerManagementService.player;
+        let upgradedVaultItem = false;
+
+        // Check all sets in vault for this slot
+        for (const setId of Object.keys(vault.sets)) {
+          const setSlots = vault.sets[setId];
+          const vaultItem = setSlots[this._rewardItem.slot];
+
+          if (vaultItem && vaultItem.setId && vaultItem.setName && this._rewardItem.level > vaultItem.level) {
+            // Regenerate the set item at the new level with proper stats
+            const newLevel = Math.floor(this._rewardItem.level);
+            const regeneratedItem = this.itemGeneratorService.generateSetItem(
+              newLevel,
+              vaultItem.setId,
+              vaultItem.setName,
+              vaultItem.slot,
+              'Mythic'
+            );
+
+            // Replace the vault item with the regenerated one
+            vault.sets[setId][this._rewardItem.slot] = regeneratedItem;
+
+            // ALSO update the equipped item if it's from the same set/slot
+            const equippedItem = player.inventorySet.slots.get(this._rewardItem.slot);
+            if (equippedItem && equippedItem.setId === setId && equippedItem.slot === vaultItem.slot && equippedItem.setId && equippedItem.setName) {
+              // Regenerate the equipped item too
+              const equippedRegenerated = this.itemGeneratorService.generateSetItem(
+                newLevel,
+                equippedItem.setId,
+                equippedItem.setName,
+                this._rewardItem.slot, // Use reward slot which is guaranteed to be defined
+                'Mythic'
+              );
+              player.inventorySet.slots.set(this._rewardItem.slot, equippedRegenerated);
+              player.inventorySet.updateObservable.next(true);
+              console.log(`✨ Also upgraded equipped set item to Lv${newLevel}`);
+            }
+
+            console.log(`♻️ Absorbed ${this._rewardItem.name} to upgrade vault set item ${regeneratedItem.name} to Lv${newLevel}`);
+            upgradedVaultItem = true;
+            break;
+          }
+        }
+
+        if (upgradedVaultItem) {
+          // Continue without equipping
+          this.currentTimeout = setTimeout(() => {
+            if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
+              this.playerManagementService.upgradeWeapon();
+            }
+            this.generateMonster();
+          }, this.defaultTick);
+          return;
+        }
+      }
+
+      // Check for equipped set item upgrade
+      if (this.itemFilterService.autoUpgradeSetItems) {
+        const setUpgradeTarget = this.itemFilterService.canUpgradeSetItem(this._rewardItem, player.inventorySet.slots);
+        if (setUpgradeTarget) {
+          // Auto-upgrade the equipped set item
+          console.log(`♻️ Upgrading equipped set item ${setUpgradeTarget.name} to Lv${this._rewardItem.level}`);
+          this.itemFilterService.upgradeSetItem(setUpgradeTarget, this._rewardItem);
+
+          // Continue without adding new item
+          this.currentTimeout = setTimeout(() => {
+            if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
+              this.playerManagementService.upgradeWeapon();
+            }
+            this.generateMonster();
+          }, this.defaultTick);
+          return;
+        }
+      }
+
+      // Normal item filter logic
       this.itemFilterService.scoreItem(this._rewardItem);
       const oldItem = player.inventorySet.slots.get(this._rewardItem.slot);
       if (oldItem) {
@@ -233,8 +467,15 @@ export class CombatManagerService {
           if (this._rewardItem instanceof Weapon && parseFloat(this._rewardItem.DPS) > (parseFloat(mainHand.DPS) * ratio)) {
             // Auto-equip & continue
             this.autoEquipRewardName = this._rewardItem.name;
-            if (this._rewardItem?.name === this.autoEquipRewardName) {
-              player.inventorySet.addItem(this._rewardItem!);
+            if (this._rewardItem?.name === this.autoEquipRewardName && this._rewardItem) {
+              // If it's a set item, add to vault
+              if (this._rewardItem.setId) {
+                const { addOrUpgradeSetItem } = require('../models/set-vault.model');
+                addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
+                console.log(`✨ Set item added to vault: ${this._rewardItem.name}`);
+              }
+              player.inventorySet.addItem(this._rewardItem);
+              this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
             }
             if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
               this.playerManagementService.upgradeWeapon();
@@ -250,8 +491,15 @@ export class CombatManagerService {
         // Auto-equip & continue
         this.autoEquipRewardName = this._rewardItem.name;
         this.currentTimeout = setTimeout(() => {
-          if (this._rewardItem?.name === this.autoEquipRewardName) {
-            player.inventorySet.addItem(this._rewardItem!);
+          if (this._rewardItem?.name === this.autoEquipRewardName && this._rewardItem) {
+            // If it's a set item, add to vault
+            if (this._rewardItem.setId) {
+              const { addOrUpgradeSetItem } = require('../models/set-vault.model');
+              addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
+              console.log(`✨ Set item added to vault: ${this._rewardItem.name}`);
+            }
+            player.inventorySet.addItem(this._rewardItem);
+            this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
           }
           if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
             this.playerManagementService.upgradeWeapon();
@@ -320,6 +568,12 @@ export class CombatManagerService {
     this.monsterGenerated = true;
 
     this.currentTimeout = undefined;
+
+    // Force Boss rarity every 25 levels (guaranteed bosses)
+    if (!rarity && isBossLevel(player.level)) {
+      rarity = "Boss";
+      console.log(`⚔️ BOSS ENCOUNTER at level ${player.level}!`);
+    }
 
     if (!rarity) {
       rarity = this.getRarity();

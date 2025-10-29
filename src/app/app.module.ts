@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import {FormsModule} from "@angular/forms";
+import { AppRoutingModule } from './app-routing.module';
 
 import { AppComponent } from './app.component';
 import { InventoryComponent } from './components/inventory/inventory.component';
@@ -18,6 +20,14 @@ import {MatIconModule} from "@angular/material/icon";
 import {SmithingComponent} from "./components/smithing/smithing.component";
 import {RelicPageComponent} from "./components/relic-page/relic-page.component";
 import {PrestigePageComponent} from "./components/prestige-page/prestige-page.component";
+import {MainMenuComponent} from "./components/main-menu/main-menu.component";
+import {DevPageComponent} from "./components/dev-page/dev-page.component";
+import { TabsComponent } from './components/tabs/tabs.component';
+import { SetConversionComponent } from './components/set-conversion/set-conversion.component';
+import { ResearchBankComponent } from './components/research-bank/research-bank.component';
+import { LoadoutManagerComponent } from './components/loadout-manager/loadout-manager.component';
+import { CombatDisplayComponent } from './components/combat-display/combat-display.component';
+import { PlayerInfoPanelComponent } from './components/player-info-panel/player-info-panel.component';
 
 @NgModule({
   declarations: [
@@ -35,13 +45,23 @@ import {PrestigePageComponent} from "./components/prestige-page/prestige-page.co
     HeaderComponent,
     SmithingComponent,
     RelicPageComponent,
-    PrestigePageComponent
+    PrestigePageComponent,
+    MainMenuComponent,
+    DevPageComponent,
+    TabsComponent,
+    SetConversionComponent,
+    ResearchBankComponent,
+    LoadoutManagerComponent,
+    CombatDisplayComponent,
+    PlayerInfoPanelComponent
   ],
   imports: [
     BrowserModule,
+    CommonModule,
     FormsModule,
     BrowserAnimationsModule,
-    MatIconModule
+    MatIconModule,
+    AppRoutingModule
   ],
   providers: [],
   exports: [
