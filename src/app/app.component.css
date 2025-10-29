@@ -7,15 +7,21 @@
   display: flex;
   gap: var(--spacing-md);
   padding: var(--spacing-md);
+  min-height: calc(100vh - 80px);
 }
 
 .inventory {
-  width: 25%;
+  flex: 0 0 auto;
+  min-width: 450px;
+  max-width: 550px;
   display: flex;
   gap: var(--spacing-md);
+  overflow-x: hidden;
 }
 
 .rest {
-  flex-grow: 1;
+  flex: 1 1 auto;
+  min-width: 0; /* Allow flex item to shrink below content size */
+  overflow: hidden;
 }
 

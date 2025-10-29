@@ -5,6 +5,7 @@ import { CombatManagerService } from './combat-manager.service';
 import { RelicManagerService } from './relic-manager.service';
 import { PrestigeService } from './prestige.service';
 import { ItemGeneratorService } from './item-generator.service';
+import { TutorialService } from './tutorial.service';
 import { take } from 'rxjs';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
 import { serializeVault, deserializeVault, SetVault } from '../models/set-vault.model';
@@ -19,7 +20,8 @@ export class GameSaveService extends SaveLoadService {
     private combatService: CombatManagerService,
     private relicService: RelicManagerService,
     private prestigeService: PrestigeService,
-    private itemGenerator: ItemGeneratorService
+    private itemGenerator: ItemGeneratorService,
+    private tutorialService: TutorialService
   ) {
     super();
   }
@@ -57,6 +59,24 @@ export class GameSaveService extends SaveLoadService {
 
       prestigePath: null,
 
+      // Set Conversion & Research Bank - RESET FOR NEW GAME
+      setTokens: 0,
+      researchCredits: 0,
+      researchUpgrades: {
+        combatMastery: 0,
+        defensiveTraining: 0,
+        treasureHunter: 0,
+        quickLearner: 0
+      },
+
+      // Set Vault - EMPTY FOR NEW GAME
+      setVault: {
+        collectedSets: [],
+        setItems: {}
+      },
+
+      loadouts: [],
+
       activeModifiers: [],
       modifierSnapshot: null
     };
@@ -78,6 +98,9 @@ export class GameSaveService extends SaveLoadService {
     this.combatService.totalKills = 0;
     this.combatService.clearAllTimeouts();
     this.combatService.combatEnded = true;
+
+    // Reset tutorials so they appear for new character
+    this.tutorialService.resetTutorials();
 
     // Generate first monster and start combat
     this.combatService.generateMonster();

@@ -7,6 +7,7 @@ import {Skill} from "../models/skill.model";
 import {Subject, take} from "rxjs";
 import {Relic, RelicManagerService} from "./relic-manager.service";
 import {createEmptyVault, SetVault} from "../models/set-vault.model";
+import {TutorialService} from "./tutorial.service";
 
 @Injectable({
   providedIn: 'root'
@@ -74,7 +75,8 @@ export class PlayerManagementService {
 
   constructor(
     private itemGeneratorService: ItemGeneratorService,
-    private relicService: RelicManagerService
+    private relicService: RelicManagerService,
+    private tutorialService: TutorialService
   ) {
     let items: Item[] = [];
     items.push(itemGeneratorService.generateItem(3, "Epic", "Main Hand"));

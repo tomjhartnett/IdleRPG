@@ -1,0 +1,288 @@
+.tutorial-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100000;
+  pointer-events: none;
+}
+
+.overlay-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.spotlight {
+  position: fixed;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  z-index: 100001;
+  pointer-events: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 255, 255, 0.8), 0 0 80px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Global tutorial highlight - applied to the actual element */
+::ng-deep .tutorial-highlight {
+  animation: tutorial-pulse 1.5s ease-in-out infinite !important;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.5) !important;
+  border: 2px solid rgba(59, 130, 246, 0.9) !important;
+  position: relative !important;
+  z-index: 100000 !important;
+}
+
+@keyframes tutorial-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.6), 0 0 30px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 1), 0 0 60px rgba(59, 130, 246, 0.6);
+  }
+}
+
+.pointer-arrow {
+  position: fixed;
+  font-size: 32px;
+  color: var(--primary);
+  z-index: 100002;
+  animation: bounce 1s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+.arrow-right {
+  transform: translateY(-50%);
+}
+
+.arrow-left {
+  transform: translateY(-50%) rotate(180deg);
+  left: auto !important;
+  right: calc(100% - var(--left) + 10px);
+}
+
+.arrow-bottom {
+  transform: translateX(-50%) rotate(90deg);
+  top: auto !important;
+  bottom: calc(100% - var(--top) + 10px);
+}
+
+.arrow-top {
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(10px);
+  }
+}
+
+.tutorial-tooltip {
+  position: fixed;
+  background: var(--bg-card);
+  border: 2px solid var(--primary);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--primary-rgb), 0.5);
+  padding: var(--spacing-md);
+  max-width: 400px;
+  min-width: 300px;
+  z-index: 100003;
+  pointer-events: auto;
+  animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.position-top {
+  transform: translate(-50%, -100%);
+  margin-top: -20px;
+}
+
+.position-bottom {
+  transform: translate(-50%, 0);
+  margin-top: 20px;
+}
+
+.position-left {
+  transform: translate(-100%, -50%);
+  margin-left: -20px;
+}
+
+.position-right {
+  transform: translate(0, -50%);
+  margin-left: 20px;
+}
+
+.tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.tooltip-title {
+  margin: 0;
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.step-counter {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-secondary);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: var(--spacing-md);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.tooltip-content {
+  margin-bottom: var(--spacing-md);
+}
+
+.tooltip-content p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tooltip-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-xs);
+}
+
+.tooltip-actions button {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
+}
+
+.btn-skip {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-skip:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.keyboard-hints {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  padding-top: var(--spacing-xs);
+  border-top: 1px solid var(--border-color);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.keyboard-hints span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+kbd {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .tutorial-tooltip {
+    max-width: 90vw;
+    min-width: unset;
+    left: 50% !important;
+    top: auto !important;
+    bottom: 20px !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+  }
+
+  .pointer-arrow {
+    display: none;
+  }
+
+  .tooltip-actions {
+    flex-wrap: wrap;
+  }
+
+  .keyboard-hints {
+    display: none;
+  }
+}
+

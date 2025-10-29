@@ -19,7 +19,29 @@ export class PlayerInfoPanelComponent {
   @Output() discardClicked = new EventEmitter<void>();
   @Output() retryClicked = new EventEmitter<void>();
 
-  hoveredItem: Item | null = null;
+  hoveredItem: Item | null | undefined = null;
+
+  get shouldShowComparison(): boolean {
+    // Only show comparison if:
+    // 1. There's a reward item
+    // 2. Combat is not active
+    // 3. Player won (HP > 0)
+    // 4. Items are different (not comparing item to itself)
+    if (!this.rewardItem || this.combatActive || this.playerCurrentHP <= 0) {
+      return false;
+    }
+
+    // If there's no equivalent item, show (new slot)
+    if (!this.rewardEquivalent) {
+      return true;
+    }
+
+    // Check if they're the same item (by name and level to catch the flash bug)
+    const sameItem = this.rewardItem.name === this.rewardEquivalent.name &&
+                     this.rewardItem.level === this.rewardEquivalent.level;
+
+    return !sameItem;
+  }
 
   equip(): void {
     this.equipClicked.emit();

@@ -28,6 +28,7 @@ import { ResearchBankComponent } from './components/research-bank/research-bank.
 import { LoadoutManagerComponent } from './components/loadout-manager/loadout-manager.component';
 import { CombatDisplayComponent } from './components/combat-display/combat-display.component';
 import { PlayerInfoPanelComponent } from './components/player-info-panel/player-info-panel.component';
+import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
 
 @NgModule({
   declarations: [
@@ -53,7 +54,8 @@ import { PlayerInfoPanelComponent } from './components/player-info-panel/player-
     ResearchBankComponent,
     LoadoutManagerComponent,
     CombatDisplayComponent,
-    PlayerInfoPanelComponent
+    PlayerInfoPanelComponent,
+    TutorialOverlayComponent
   ],
   imports: [
     BrowserModule,

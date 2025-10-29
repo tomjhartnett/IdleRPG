@@ -2,13 +2,26 @@
 
 <app-dev-page *ngIf="showDevPage"></app-dev-page>
 
+<!-- Tutorial Overlay (shows on top of everything) -->
+<app-tutorial-overlay></app-tutorial-overlay>
+
 <div *ngIf="inGame" class="game-container">
   <app-header (pageChange)="changePage($event)" (returnToMenu)="returnToMenu()"></app-header>
+
+  <!-- Global tooltip for inventory items - follows mouse, doesn't affect layout -->
+  <app-tooltip
+    *ngIf="showTooltip"
+    [showPercents]="showPercents"
+    [item]="hoverItem"
+    [mouseX]="mouseX"
+    [mouseY]="mouseY"
+    style="position: fixed; z-index: 10000; pointer-events: none;">
+  </app-tooltip>
+
   <div class="columns">
     <div class="inventory">
       <app-player-stats></app-player-stats>
       <app-inventory></app-inventory>
-      <app-tooltip [showPercents]="showPercents" class="hover-tooltip" *ngIf="showTooltip" [item]="hoverItem" [mouseX]="mouseX" [mouseY]="mouseY"></app-tooltip>
     </div>
     <div class="rest">
       <!-- Combat Page -->

@@ -98,7 +98,12 @@ export class CombatPageComponent implements OnInit {
 
   async equip() {
     if(this.combatManagerService._rewardItem) {
-      this.playerManagementService.player.equipItem(this.combatManagerService._rewardItem);
+      // Clear reward FIRST to prevent comparison flash
+      const itemToEquip = this.combatManagerService._rewardItem;
+      this.combatManagerService._rewardItem = undefined;
+
+      // Now equip the item
+      this.playerManagementService.player.equipItem(itemToEquip);
 
       // Save after equipping item (await to ensure it completes)
       await this.saveSlotManager.saveCurrentSlot();
@@ -108,6 +113,8 @@ export class CombatPageComponent implements OnInit {
 
   discardForSkill() {
     this.playerManagementService.addSkillPoint();
+    // Clear reward item immediately
+    this.combatManagerService._rewardItem = undefined;
     this.retry();
   }
 

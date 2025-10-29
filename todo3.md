@@ -1,5 +1,30 @@
 # TODO 3 - Tutorial System & New Player Experience
 
+## 🧪 TESTING IN PROGRESS (October 28, 2025)
+
+### Tutorial System Foundation - READY FOR TESTING
+**Status**: ✅ Built and deployed, awaiting user feedback
+
+**What's Ready**:
+- ✅ Tutorial overlay with dark background, spotlight, bouncing arrow
+- ✅ 6 pre-configured tutorials (combat, items, smithing, relics, sets, prestige)
+- ✅ Keyboard shortcuts (Enter/Esc)
+- ✅ Progress tracking and step navigation
+- ✅ Auto-triggers at levels 1, 3, 5, 10, 25, 50
+
+**Critical Bug Fixed**:
+- ✅ Save slot isolation: New games no longer inherit sets/prestige from other saves
+
+**Testing Document**: See `USER_TESTING.md` for full testing checklist
+
+**Current Focus**: Gathering user feedback on:
+- Visual design (overlay darkness, colors, animations)
+- Tutorial timing and triggers
+- Content clarity and helpfulness
+- UX and controls (keyboard, buttons, navigation)
+
+---
+
 ## 🔄 Recent Changes (October 28, 2025)
 
 ### Set Collection System Overhaul ✅

@@ -7,6 +7,7 @@ import { CombatManagerService } from "./services/combat-manager.service";
 import { GameSaveService } from "./services/game-save.service";
 import { SaveSlotManagerService } from "./services/save-slot-manager.service";
 import { PlayerClass } from "./models/class.model";
+import { TutorialService } from "./services/tutorial.service";
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 
@@ -53,8 +54,15 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   async changePage(page: string): Promise<void> {
+    const wasOnCombatPage = this.currentPage === 'home';
     this.currentPage = page;
     this.combatManagerService.isPaused = this.currentPage !== 'home';
+
+    // If returning to combat page, restart combat
+    if (!wasOnCombatPage && this.currentPage === 'home' && this.inGame) {
+      console.log('Returning to combat page - restarting combat');
+      this.combatManagerService.combatStart();
+    }
 
     // Save when changing pages (await to ensure it completes)
     if (this.inGame) {
@@ -75,7 +83,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private combatManagerService: CombatManagerService,
     private gameSaveService: GameSaveService,
     private saveSlotManager: SaveSlotManagerService,
-    private router: Router
+    private router: Router,
+    private tutorialService: TutorialService
   ) {
   }
 
@@ -87,6 +96,14 @@ export class AppComponent implements OnInit, OnDestroy {
         await this.saveSlotManager.saveCurrentSlot();
       }
     };
+
+    // Subscribe to tutorial page navigation
+    this.tutorialService.getPageNavigation().pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(page => {
+      console.log(`📄 Tutorial requested page change to: ${page}`);
+      this.changePage(page);
+    });
 
     // Handle route changes for URL-based save slots
     this.router.events.pipe(

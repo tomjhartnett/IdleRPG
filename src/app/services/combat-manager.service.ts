@@ -9,6 +9,7 @@ import {PrestigeService} from "./prestige.service";
 import {isBossLevel, isRegularBossLevel, isMilestoneBossLevel, getMilestoneBoss, getBossRewards, awardBossRewards} from "../models/milestone-boss.model";
 import {canDropSetItem, getSetForDrop, getSlotForSetDrop, countSetItems, getOwnedSetIds, getOwnedSlotsForSet} from "../models/set-drop.model";
 import {ITEM_SETS} from "../models/item-set.model";
+import {TutorialService} from "./tutorial.service";
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,8 @@ import {ITEM_SETS} from "../models/item-set.model";
 export class CombatManagerService {
   is_testing_mode = false;
   is_slow_test_mode = true;
+  private savedFastModeState = false;
+  private fastModePausedForTutorial = false;
 
   showPercents = false;
   isPaused = false;
@@ -56,7 +59,8 @@ export class CombatManagerService {
     private playerManagementService: PlayerManagementService,
     private itemFilterService: ItemFilterService,
     private relicService: RelicManagerService,
-    private prestigeService: PrestigeService
+    private prestigeService: PrestigeService,
+    private tutorialService: TutorialService
   ) {
     if(this.is_testing_mode) {
       this.itemFilterService.setFiltering(true);
@@ -85,6 +89,12 @@ export class CombatManagerService {
   }
 
   combatStart() {
+    // Don't start combat if paused (player on different page)
+    if (this.isPaused) {
+      console.log('Combat paused - not starting');
+      return;
+    }
+
     this.monsterGenerated = false;
     this.clearAllTimeouts();
     this.timeouts.forEach(t => clearTimeout(t));
@@ -96,6 +106,13 @@ export class CombatManagerService {
     const combatId = Date.now();
     this.combatEnded = false;
     this.currentCombat = combatId;
+
+    // Trigger first combat tutorial on very first battle
+    if (this.totalKills === 0 && player.level === 1) {
+      setTimeout(() => {
+        this.tutorialService.checkAndTriggerTutorial(1, 'firstCombat');
+      }, 1000); // Delay 1 second so player can see the combat UI first
+    }
 
     for (let attack of this.monsterAttacks) {
       this.setCombatTimeout(() => {
@@ -206,10 +223,30 @@ export class CombatManagerService {
     const relicExpBonus = this.relicService.totalExpBonusPercent;
     const researchExpMultiplier = this.playerManagementService.getResearchExpMultiplier();
     const finalExp = Math.round(baseExp * (1 + relicExpBonus) * researchExpMultiplier);
+
+    // Track level before and after adding exp for tutorial triggers
+    const oldLevel = player.level;
     player.addExp(finalExp);
+    const newLevel = player.level;
 
     this.relicService.addExp(finalExp);
     this.prestigeService.addXp(1);
+
+    // Trigger tutorials based on level-ups
+    if (oldLevel !== newLevel) {
+      this.tutorialService.checkAndTriggerTutorial(newLevel);
+
+      // Check for specific level unlocks
+      if (newLevel === 5 && !this.playerManagementService.smithingUnlocked) {
+        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
+      }
+      if (newLevel === 10 && !this.playerManagementService.relicsUnlocked) {
+        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstRelicEquip');
+      }
+      if (newLevel === 50 && !this.playerManagementService.prestigeUnlocked) {
+        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstPrestigeView');
+      }
+    }
 
     // Award research credits on every kill (1 credit per kill)
     this.playerManagementService.awardResearchCredits(1);
@@ -330,6 +367,9 @@ export class CombatManagerService {
 
             droppedSetItem = true;
             console.log(`🎉 BOSS DEFEATED! New set piece dropped: ${this._rewardItem.name}`);
+
+            // Trigger set item tutorial on first set drop
+            this.tutorialService.checkAndTriggerTutorial(player.level, 'firstSetItem');
           }
         } else if (!dropInfo.canDrop && dropInfo.reason) {
           console.log(`Boss defeated but no set drop: ${dropInfo.reason}`);
@@ -346,6 +386,21 @@ export class CombatManagerService {
         avoidWeapon,
         minDropRarity
       );
+    }
+
+    // Trigger item tutorial after first victory (level 1-2)
+    if (this.totalKills === 1 && player.level <= 2 && this._rewardItem) {
+      // Turn OFF filtering temporarily so player sees the item choice
+      const wasFiltering = this.itemFilterService.isFiltering;
+      this.itemFilterService.setFiltering(false);
+
+      // Show item tutorial after a short delay
+      setTimeout(() => {
+        this.tutorialService.checkAndTriggerTutorial(player.level, 'firstItemEquip');
+      }, 500);
+
+      // After tutorial completes, restore filtering if it was on
+      // (Player will need to manually equip/discard first item as part of tutorial)
     }
 
     if (!this.isPaused && this.itemFilterService.isFiltering && this._rewardItem) {
@@ -490,7 +545,9 @@ export class CombatManagerService {
       } else if (isUpgrade) {
         // Auto-equip & continue
         this.autoEquipRewardName = this._rewardItem.name;
-        this.currentTimeout = setTimeout(() => {
+
+        // In fast mode, equip immediately (synchronously) to avoid race conditions
+        if (!this.is_slow_test_mode) {
           if (this._rewardItem?.name === this.autoEquipRewardName && this._rewardItem) {
             // If it's a set item, add to vault
             if (this._rewardItem.setId) {
@@ -503,11 +560,29 @@ export class CombatManagerService {
           }
           if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
             this.playerManagementService.upgradeWeapon();
-            this.generateMonster();
-          } else {
-            this.generateMonster();
           }
-        }, this.defaultTick);
+          this.generateMonster();
+        } else {
+          // Normal mode - use timeout for visual feedback
+          this.currentTimeout = setTimeout(() => {
+            if (this._rewardItem?.name === this.autoEquipRewardName && this._rewardItem) {
+              // If it's a set item, add to vault
+              if (this._rewardItem.setId) {
+                const { addOrUpgradeSetItem } = require('../models/set-vault.model');
+                addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
+                console.log(`✨ Set item added to vault: ${this._rewardItem.name}`);
+              }
+              player.inventorySet.addItem(this._rewardItem);
+              this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
+            }
+            if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
+              this.playerManagementService.upgradeWeapon();
+              this.generateMonster();
+            } else {
+              this.generateMonster();
+            }
+          }, this.defaultTick);
+        }
       } else {
         // Item is worse — skip and continue automatically
         this.currentTimeout = setTimeout(() => {
@@ -559,6 +634,12 @@ export class CombatManagerService {
   }
 
   generateMonster(level: number = this.playerManagementService.player.level, rarity?: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss") {
+    // Don't generate monsters if paused (player on different page)
+    if (this.isPaused) {
+      console.log('Combat paused - not generating monster');
+      return;
+    }
+
     const player = this.playerManagementService.player;
     if ((!player || player.currentHp <= 0) && !this.combatEnded) {
       console.log("can't generate monster: player dead or invalid");
@@ -623,6 +704,23 @@ export class CombatManagerService {
       return "Uncommon"
     } else {
       return "Common"
+    }
+  }
+
+  pauseFastModeForTutorial(): void {
+    if (!this.is_slow_test_mode && !this.fastModePausedForTutorial) {
+      console.log('⏸️ Pausing fast mode for tutorial');
+      this.savedFastModeState = this.is_slow_test_mode;
+      this.is_slow_test_mode = true;
+      this.fastModePausedForTutorial = true;
+    }
+  }
+
+  resumeFastModeAfterTutorial(): void {
+    if (this.fastModePausedForTutorial) {
+      console.log('▶️ Resuming fast mode after tutorial');
+      this.is_slow_test_mode = this.savedFastModeState;
+      this.fastModePausedForTutorial = false;
     }
   }
 }

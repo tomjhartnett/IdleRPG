@@ -3,15 +3,16 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: var(--spacing-sm);
+  padding: var(--spacing-xs);
   background: var(--bg-card);
   border-radius: var(--border-radius);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-md);
+  max-width: 100%;
 }
 
 .title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: var(--spacing-xs);
@@ -23,22 +24,27 @@
   padding: var(--spacing-xs);
   background: rgba(0, 0, 0, 0.2);
   border-radius: var(--border-radius-sm);
+  font-size: 13px;
 }
 
 .checkbox label {
   cursor: pointer;
   user-select: none;
+  word-break: break-word;
 }
 
 .checkbox input[type="checkbox"] {
   margin-right: var(--spacing-xs);
   cursor: pointer;
   accent-color: var(--primary);
+  flex-shrink: 0;
 }
 
 .row {
   margin-top: var(--spacing-xs);
   display: flex;
+  width: 100%;
+  max-width: 400px;
   gap: var(--spacing-xs);
   align-items: center;
   color: var(--text-secondary);

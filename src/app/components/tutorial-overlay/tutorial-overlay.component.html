@@ -1,0 +1,89 @@
+<div *ngIf="currentTutorial && currentStep" class="tutorial-overlay">
+  <!-- Darkened background -->
+  <div class="overlay-backdrop"></div>
+
+  <!-- Spotlight on target element -->
+  <div *ngIf="highlightRect"
+       class="spotlight"
+       [style.top.px]="highlightRect.top"
+       [style.left.px]="highlightRect.left"
+       [style.width.px]="highlightRect.width"
+       [style.height.px]="highlightRect.height">
+  </div>
+
+  <!-- Animated arrow pointing to element -->
+  <div *ngIf="highlightRect"
+       class="pointer-arrow"
+       [class.arrow-top]="currentStep.position === 'top'"
+       [class.arrow-bottom]="currentStep.position === 'bottom'"
+       [class.arrow-left]="currentStep.position === 'left'"
+       [class.arrow-right]="currentStep.position === 'right'"
+       [style.top.px]="highlightRect.top + highlightRect.height / 2"
+       [style.left.px]="highlightRect.right + 10">
+    ▶
+  </div>
+
+  <!-- Tooltip box -->
+  <div class="tutorial-tooltip"
+       [style.top]="tooltipPosition.top"
+       [style.left]="tooltipPosition.left"
+       [class.position-top]="currentStep.position === 'top'"
+       [class.position-bottom]="currentStep.position === 'bottom'"
+       [class.position-left]="currentStep.position === 'left'"
+       [class.position-right]="currentStep.position === 'right'">
+
+    <!-- Header -->
+    <div class="tooltip-header">
+      <h3 class="tooltip-title">{{ currentStep.title }}</h3>
+      <div class="step-counter">Step {{ currentStepIndex + 1 }} / {{ totalSteps }}</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="progressPercent"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="tooltip-content">
+      <p>{{ currentStep.description }}</p>
+    </div>
+
+    <!-- Actions -->
+    <div class="tooltip-actions">
+      <button
+        *ngIf="canGoPrevious"
+        class="btn-secondary"
+        (click)="previous()">
+        ← Previous
+      </button>
+
+      <button
+        *ngIf="currentTutorial.skippable"
+        class="btn-skip"
+        (click)="skip()">
+        Skip Tutorial
+      </button>
+
+      <button
+        *ngIf="!isLastStep"
+        class="btn-primary"
+        (click)="next()">
+        Next →
+      </button>
+
+      <button
+        *ngIf="isLastStep"
+        class="btn-primary"
+        (click)="next()">
+        Finish ✓
+      </button>
+    </div>
+
+    <!-- Keyboard hints -->
+    <div class="keyboard-hints">
+      <span><kbd>Enter</kbd> Next</span>
+      <span *ngIf="currentTutorial.skippable"><kbd>Esc</kbd> Skip</span>
+    </div>
+  </div>
+</div>
+

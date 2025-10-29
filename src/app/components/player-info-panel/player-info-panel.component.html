@@ -1,6 +1,6 @@
 <div class="comparison-container">
-  <!-- Item Comparison (when combat ends) -->
-  <div *ngIf="rewardItem && !combatActive" class="comparison-content">
+  <!-- Item Comparison (when combat ends AND PLAYER WINS AND items are different) -->
+  <div *ngIf="shouldShowComparison" class="comparison-content">
     <div class="win-message">You win! Here's your prize.</div>
 
     <!-- Side-by-side item comparison -->
@@ -9,14 +9,14 @@
            (mouseenter)="hoveredItem = rewardItem"
            (mouseleave)="hoveredItem = null">
         <div class="item-label">New Item</div>
-        <app-inventory-slot [item]="rewardItem"></app-inventory-slot>
+        <app-inventory-slot [item]="rewardItem!"></app-inventory-slot>
       </div>
 
       <div *ngIf="rewardEquivalent" class="item-box"
            (mouseenter)="hoveredItem = rewardEquivalent"
            (mouseleave)="hoveredItem = null">
         <div class="item-label">Current Item</div>
-        <app-inventory-slot [item]="rewardEquivalent"></app-inventory-slot>
+        <app-inventory-slot [item]="rewardEquivalent!"></app-inventory-slot>
       </div>
     </div>
 
