@@ -3,7 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { ItemFilterComponent } from './item-filter.component';
 import { ItemFilterService } from '../../services/item-filter.service';
 import { SaveSlotManagerService } from '../../services/save-slot-manager.service';
+import { TutorialService } from '../../services/tutorial.service';
+import { PrestigeService } from '../../services/prestige.service';
 import { of, BehaviorSubject } from 'rxjs';
+import { createTutorialServiceMock } from '../../testing/tutorial-service.mock';
 
 describe('ItemFilterComponent', () => {
   let component: ItemFilterComponent;
@@ -41,12 +44,20 @@ describe('ItemFilterComponent', () => {
       }
     });
 
+    const tutorialServiceMock = createTutorialServiceMock();
+
+    const prestigeServiceMock = {
+      addXp: jasmine.createSpy('addXp')
+    };
+
     await TestBed.configureTestingModule({
       declarations: [ ItemFilterComponent ],
       imports: [ FormsModule ],
       providers: [
         { provide: ItemFilterService, useValue: filterSpy },
-        { provide: SaveSlotManagerService, useValue: saveSpy }
+        { provide: SaveSlotManagerService, useValue: saveSpy },
+        { provide: TutorialService, useValue: tutorialServiceMock },
+        { provide: PrestigeService, useValue: prestigeServiceMock }
       ]
     })
     .compileComponents();

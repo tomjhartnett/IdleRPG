@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
+import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from './header.component';
 import { SaveSlotManagerService } from '../../services/save-slot-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -41,7 +42,7 @@ describe('HeaderComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [ HeaderComponent ],
-      imports: [ RouterTestingModule ],
+      imports: [ RouterTestingModule, MatIconModule ],
       providers: [
         { provide: SaveSlotManagerService, useValue: saveSpy },
         { provide: PlayerManagementService, useValue: playerSpy },

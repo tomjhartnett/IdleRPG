@@ -10,17 +10,19 @@ import {
 
 describe('SlotUnlockModel', () => {
 
+describe('SlotUnlockModel', () => {
   describe('SLOT_UNLOCK_LEVELS', () => {
     it('should define unlock levels for progression slots', () => {
-      expect(SLOT_UNLOCK_LEVELS['Off Hand']).toBe(5);
-      expect(SLOT_UNLOCK_LEVELS['Head']).toBe(10);
-      expect(SLOT_UNLOCK_LEVELS['Chest']).toBe(15);
-      expect(SLOT_UNLOCK_LEVELS['Legs']).toBe(20);
-      expect(SLOT_UNLOCK_LEVELS['Feet']).toBe(25);
-      expect(SLOT_UNLOCK_LEVELS['Hands']).toBe(30);
-      expect(SLOT_UNLOCK_LEVELS['Finger']).toBe(35);
-      expect(SLOT_UNLOCK_LEVELS['Neck']).toBe(45);
-      expect(SLOT_UNLOCK_LEVELS['Trinket']).toBe(50);
+      // All slots now unlock at level 1
+      expect(SLOT_UNLOCK_LEVELS['Off Hand']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Head']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Chest']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Legs']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Feet']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Hands']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Finger']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Neck']).toBe(1);
+      expect(SLOT_UNLOCK_LEVELS['Trinket']).toBe(1);
     });
 
     it('should have level 1 for starting slots', () => {
@@ -34,7 +36,7 @@ describe('SlotUnlockModel', () => {
 
   describe('isSlotUnlocked', () => {
     it('should return true for slots at or above required level', () => {
-      expect(isSlotUnlocked('Off Hand', 5)).toBe(true);
+      expect(isSlotUnlocked('Off Hand', 1)).toBe(true);
       expect(isSlotUnlocked('Off Hand', 6)).toBe(true);
       expect(isSlotUnlocked('Head', 10)).toBe(true);
       expect(isSlotUnlocked('Trinket', 50)).toBe(true);
@@ -42,10 +44,11 @@ describe('SlotUnlockModel', () => {
     });
 
     it('should return false for slots below required level', () => {
-      expect(isSlotUnlocked('Off Hand', 4)).toBe(false);
-      expect(isSlotUnlocked('Head', 9)).toBe(false);
-      expect(isSlotUnlocked('Chest', 14)).toBe(false);
-      expect(isSlotUnlocked('Trinket', 49)).toBe(false);
+      // All slots unlock at 1, so only level 0 would be false
+      expect(isSlotUnlocked('Off Hand', 0)).toBe(false);
+      expect(isSlotUnlocked('Head', 0)).toBe(false);
+      expect(isSlotUnlocked('Chest', 0)).toBe(false);
+      expect(isSlotUnlocked('Trinket', 0)).toBe(false);
     });
 
     it('should return true for starting slots at level 1', () => {
@@ -61,26 +64,27 @@ describe('SlotUnlockModel', () => {
     });
 
     it('should work at boundary levels', () => {
-      // Exactly at unlock level
-      expect(isSlotUnlocked('Off Hand', 5)).toBe(true);
+      // All unlock at level 1
+      expect(isSlotUnlocked('Off Hand', 1)).toBe(true);
       // One below
-      expect(isSlotUnlocked('Off Hand', 4)).toBe(false);
+      expect(isSlotUnlocked('Off Hand', 0)).toBe(false);
       // One above
-      expect(isSlotUnlocked('Off Hand', 6)).toBe(true);
+      expect(isSlotUnlocked('Off Hand', 2)).toBe(true);
     });
   });
 
   describe('getSlotUnlockLevel', () => {
     it('should return correct unlock levels', () => {
-      expect(getSlotUnlockLevel('Off Hand')).toBe(5);
-      expect(getSlotUnlockLevel('Head')).toBe(10);
-      expect(getSlotUnlockLevel('Chest')).toBe(15);
-      expect(getSlotUnlockLevel('Legs')).toBe(20);
-      expect(getSlotUnlockLevel('Feet')).toBe(25);
-      expect(getSlotUnlockLevel('Hands')).toBe(30);
-      expect(getSlotUnlockLevel('Finger')).toBe(35);
-      expect(getSlotUnlockLevel('Neck')).toBe(45);
-      expect(getSlotUnlockLevel('Trinket')).toBe(50);
+      // All slots unlock at level 1
+      expect(getSlotUnlockLevel('Off Hand')).toBe(1);
+      expect(getSlotUnlockLevel('Head')).toBe(1);
+      expect(getSlotUnlockLevel('Chest')).toBe(1);
+      expect(getSlotUnlockLevel('Legs')).toBe(1);
+      expect(getSlotUnlockLevel('Feet')).toBe(1);
+      expect(getSlotUnlockLevel('Hands')).toBe(1);
+      expect(getSlotUnlockLevel('Finger')).toBe(1);
+      expect(getSlotUnlockLevel('Neck')).toBe(1);
+      expect(getSlotUnlockLevel('Trinket')).toBe(1);
     });
 
     it('should return 1 for starting slots', () => {
@@ -94,73 +98,67 @@ describe('SlotUnlockModel', () => {
   });
 
   describe('getUnlockedSlots', () => {
-    it('should return only starting slots at level 1', () => {
+    it('should return all slots at level 1', () => {
       const unlocked = getUnlockedSlots(1);
+      expect(unlocked.length).toBe(ALL_SLOTS.length);
       expect(unlocked).toContain('Main Hand');
-      expect(unlocked).toContain('Shoulders');
-      expect(unlocked).toContain('Back');
-      expect(unlocked).toContain('Waist');
-      expect(unlocked).toContain('Wrists');
-      expect(unlocked).not.toContain('Off Hand');
-      expect(unlocked).not.toContain('Head');
-    });
-
-    it('should include Off Hand at level 5', () => {
-      const unlocked = getUnlockedSlots(5);
-      expect(unlocked).toContain('Off Hand');
-      expect(unlocked).not.toContain('Head');
-    });
-
-    it('should include Head at level 10', () => {
-      const unlocked = getUnlockedSlots(10);
       expect(unlocked).toContain('Off Hand');
       expect(unlocked).toContain('Head');
-      expect(unlocked).not.toContain('Chest');
+      expect(unlocked).toContain('Chest');
+      expect(unlocked).toContain('Legs');
+      expect(unlocked).toContain('Feet');
+      expect(unlocked).toContain('Hands');
+      expect(unlocked).toContain('Finger');
+      expect(unlocked).toContain('Neck');
+      expect(unlocked).toContain('Trinket');
     });
 
-    it('should include all slots at level 50+', () => {
-      const unlocked = getUnlockedSlots(50);
-      expect(unlocked.length).toBe(ALL_SLOTS.length);
+    it('should include all slots at any level', () => {
+      const unlocked5 = getUnlockedSlots(5);
+      const unlocked10 = getUnlockedSlots(10);
+      const unlocked50 = getUnlockedSlots(50);
+
+      expect(unlocked5.length).toBe(ALL_SLOTS.length);
+      expect(unlocked10.length).toBe(ALL_SLOTS.length);
+      expect(unlocked50.length).toBe(ALL_SLOTS.length);
 
       // Verify all slots are present
       ALL_SLOTS.forEach(slot => {
-        expect(unlocked).toContain(slot);
+        expect(unlocked50).toContain(slot);
       });
     });
 
-    it('should progressively unlock slots', () => {
+    it('should maintain all slots unlocked at all levels', () => {
       const level1 = getUnlockedSlots(1);
       const level10 = getUnlockedSlots(10);
       const level25 = getUnlockedSlots(25);
 
-      expect(level10.length).toBeGreaterThan(level1.length);
-      expect(level25.length).toBeGreaterThan(level10.length);
+      expect(level1.length).toBe(level10.length);
+      expect(level10.length).toBe(level25.length);
+    });
     });
   });
 
   describe('getLockedSlots', () => {
-    it('should return most slots locked at level 1', () => {
+    it('should return no locked slots at level 1', () => {
       const locked = getLockedSlots(1);
-      expect(locked).toContain('Off Hand');
-      expect(locked).toContain('Head');
-      expect(locked).toContain('Chest');
-      expect(locked).toContain('Trinket');
-      expect(locked).not.toContain('Main Hand');
-      expect(locked).not.toContain('Shoulders');
-    });
-
-    it('should return empty array at level 50+', () => {
-      const locked = getLockedSlots(50);
       expect(locked.length).toBe(0);
     });
 
-    it('should decrease as level increases', () => {
+    it('should return empty array at all levels', () => {
+      expect(getLockedSlots(1).length).toBe(0);
+      expect(getLockedSlots(10).length).toBe(0);
+      expect(getLockedSlots(50).length).toBe(0);
+    });
+
+    it('should remain empty as level increases', () => {
       const level1 = getLockedSlots(1);
       const level10 = getLockedSlots(10);
       const level25 = getLockedSlots(25);
 
-      expect(level10.length).toBeLessThan(level1.length);
-      expect(level25.length).toBeLessThan(level10.length);
+      expect(level1.length).toBe(0);
+      expect(level10.length).toBe(0);
+      expect(level25.length).toBe(0);
     });
 
     it('should be inverse of unlocked slots', () => {
@@ -182,39 +180,44 @@ describe('SlotUnlockModel', () => {
   });
 
   describe('getSlotsUnlockingAtLevel', () => {
-    it('should return Off Hand for level 5', () => {
+    it('should return no slots for level 5 (already unlocked at 1)', () => {
       const slots = getSlotsUnlockingAtLevel(5);
-      expect(slots).toContain('Off Hand');
-      expect(slots.length).toBe(1);
-    });
-
-    it('should return Head for level 10', () => {
-      const slots = getSlotsUnlockingAtLevel(10);
-      expect(slots).toContain('Head');
-      expect(slots.length).toBe(1);
-    });
-
-    it('should return multiple slots for level 1', () => {
-      const slots = getSlotsUnlockingAtLevel(1);
-      expect(slots).toContain('Main Hand');
-      expect(slots).toContain('Shoulders');
-      expect(slots).toContain('Back');
-      expect(slots).toContain('Waist');
-      expect(slots).toContain('Wrists');
-      expect(slots.length).toBe(5);
-    });
-
-    it('should return empty array for levels with no unlocks', () => {
-      const slots = getSlotsUnlockingAtLevel(7);
       expect(slots.length).toBe(0);
     });
 
-    it('should cover all unlock milestones', () => {
+    it('should return no slots for level 10 (already unlocked at 1)', () => {
+      const slots = getSlotsUnlockingAtLevel(10);
+      expect(slots.length).toBe(0);
+    });
+
+    it('should return all slots for level 1', () => {
+      const slots = getSlotsUnlockingAtLevel(1);
+      expect(slots.length).toBe(ALL_SLOTS.length);
+      expect(slots).toContain('Main Hand');
+      expect(slots).toContain('Off Hand');
+      expect(slots).toContain('Head');
+      expect(slots).toContain('Chest');
+      ALL_SLOTS.forEach(slot => {
+        expect(slots).toContain(slot);
+      });
+    });
+
+    it('should return empty array for levels with no unlocks', () => {
+      expect(getSlotsUnlockingAtLevel(7).length).toBe(0);
+      expect(getSlotsUnlockingAtLevel(10).length).toBe(0);
+      expect(getSlotsUnlockingAtLevel(50).length).toBe(0);
+    });
+
+    it('should only have unlocks at level 1', () => {
       const unlockLevels = [1, 5, 10, 15, 20, 25, 30, 35, 45, 50];
 
       unlockLevels.forEach(level => {
         const slots = getSlotsUnlockingAtLevel(level);
-        expect(slots.length).toBeGreaterThan(0);
+        if (level === 1) {
+          expect(slots.length).toBe(ALL_SLOTS.length);
+        } else {
+          expect(slots.length).toBe(0);
+        }
       });
     });
   });

@@ -164,7 +164,14 @@ export class PlayerManagementService {
     const oldWeapon = this.playerSet.slots.get('Main Hand');
     if(oldWeapon) {
       const oldRarity = oldWeapon.rarity;
-      let newRarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Uncommon";
+
+      // Mythic is terminal - never fall through to the "Uncommon" default below,
+      // which would silently downgrade the weapon five tiers.
+      if (oldRarity == "Mythic") {
+        return;
+      }
+
+      let newRarity: "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Uncommon";
       if(oldRarity == "Legendary") {
         newRarity = "Mythic";
       } else if(oldRarity == "Epic") {

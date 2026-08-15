@@ -1,12 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { CombatManagerService } from '../../services/combat-manager.service';
-import { PlayerManagementService } from '../../services/player-management.service';
-import { ItemGeneratorService } from '../../services/item-generator.service';
-import { RelicManagerService } from '../../services/relic-manager.service';
-import { Player } from '../../models/entity.model';
-import { Item } from '../../models/item.model';
-import { InventorySet } from '../../models/inventory-set.model';
+import { runSimulation } from '../../simulation/sim-engine';
+import { SimClass, SimResult } from '../../simulation/sim-types';
 
 export interface TestConfig {
   targetLevel: number;
@@ -19,13 +14,17 @@ export interface TestConfig {
 
 export interface ClassTestResult {
   className: string;
+  /** Simulated in-game seconds, not wall clock. */
   timeElapsed: number;
   targetLevel: number;
   finalLevel: number;
+  highestLevel: number;
   totalKills: number;
   killRate: number;
   averageDPS: number;
   deathCount: number;
+  rebirths: number;
+  goldEarned: number;
   finalStats: {
     strength: number;
     agility: number;
@@ -36,8 +35,20 @@ export interface ClassTestResult {
   gearDistribution: Record<string, number>;
   skillPoints: number;
   relicLevels: number[];
+  warnings: string[];
+  /** Wall-clock milliseconds the simulation took. */
+  computeMs: number;
 }
 
+/**
+ * Dev balance harness.
+ *
+ * Previously this drove the live CombatManagerService in wall-clock time and polled
+ * it every 50ms, which meant a level-200 test took minutes, mutated the player's
+ * actual game state, ignored its own rngSeed, and reported averageDPS as a hardcoded
+ * 0. It now delegates to the headless simulation engine: same game math, no timers,
+ * fully seeded, and a full run completes in milliseconds without touching live state.
+ */
 @Component({
   selector: 'app-dev-page',
   templateUrl: './dev-page.component.html',
@@ -50,7 +61,7 @@ export class DevPageComponent implements OnInit {
     testRogue: true,
     testMage: true,
     headlessMode: true,
-    rngSeed: Date.now()
+    rngSeed: 1
   };
 
   isRunning = false;
@@ -59,23 +70,17 @@ export class DevPageComponent implements OnInit {
   results: ClassTestResult[] = [];
   startTime: number = 0;
 
-  constructor(
-    private router: Router,
-    private combatService: CombatManagerService,
-    private playerService: PlayerManagementService,
-    private itemGenerator: ItemGeneratorService,
-    private relicService: RelicManagerService
-  ) {}
+  constructor(private router: Router) {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   returnToMenu(): void {
     this.router.navigate(['/menu']);
   }
 
   randomizeSeed(): void {
-    this.config.rngSeed = Date.now();
+    // Kept as an explicit action so a run is reproducible unless you ask otherwise.
+    this.config.rngSeed = Math.floor(Math.random() * 2_147_483_647);
   }
 
   async runTests(): Promise<void> {
@@ -87,165 +92,61 @@ export class DevPageComponent implements OnInit {
     this.currentProgress.clear();
     this.startTime = Date.now();
 
-    const classesToTest: string[] = [];
+    const classesToTest: SimClass[] = [];
     if (this.config.testWarrior) classesToTest.push('warrior');
     if (this.config.testRogue) classesToTest.push('rogue');
     if (this.config.testMage) classesToTest.push('mage');
 
-    // Run each class test sequentially
-    for (const className of classesToTest) {
+    for (const playerClass of classesToTest) {
       if (this.isPaused) break;
 
-      this.currentProgress.set(className, 0);
-      await this.runClassTest(className);
+      this.currentProgress.set(playerClass, 0);
+
+      // Yield to the browser so the progress bar can paint between runs.
+      await this.nextFrame();
+
+      const result = runSimulation({
+        targetLevel: this.config.targetLevel,
+        seed: this.config.rngSeed,
+        playerClass,
+        maxFights: 200_000,
+        sampleEveryFights: Math.max(1, Math.floor(this.config.targetLevel / 4))
+      });
+
+      this.results.push(this.toClassResult(playerClass, result));
+      this.currentProgress.set(playerClass, result.highestLevel);
     }
 
     this.isRunning = false;
   }
 
-  private async runClassTest(className: string): Promise<void> {
-    const startTime = Date.now();
-
-    // Create a fresh player for this test
-    const testPlayer = this.createTestPlayer(className);
-
-    // Backup current game state
-    const originalPlayer = this.playerService.player;
-    const originalPaused = this.combatService.isPaused;
-    const originalOnKillCallback = this.combatService.onKillCallback;
-
-    // Set test player as active
-    this.playerService.player = testPlayer;
-
-    // Disable the kill callback to prevent auto-saves
-    this.combatService.onKillCallback = undefined;
-
-    // Enable fast mode for simulation
-    const originalAutoMode = this.combatService.is_testing_mode;
-    const originalFastMode = this.combatService.is_slow_test_mode;
-    this.combatService.is_testing_mode = true;
-    this.combatService.is_slow_test_mode = false;
-    this.combatService.isPaused = false;
-
-    const gearCounts: Record<string, number> = {
-      'Common': 0,
-      'Uncommon': 0,
-      'Rare': 0,
-      'Epic': 0,
-      'Legendary': 0,
-      'Mythic': 0
-    };
-
-    // Track initial state
-    const startingKills = this.combatService.totalKills;
-    let lastKillCount = startingKills;
-    let deathCount = 0;
-    let lastCombatEnded = false;
-
-    // Start the first combat
-    this.combatService.generateMonster();
-
-    // Wait until target level is reached
-    while (testPlayer.level < this.config.targetLevel && !this.isPaused) {
-      // Wait a bit for combat to progress
-      await this.delay(50);
-
-      // Verify player reference hasn't changed
-      if (this.playerService.player !== testPlayer) {
-        this.playerService.player = testPlayer;
-      }
-
-      // Update progress
-      this.currentProgress.set(className, testPlayer.level);
-
-      // If combat ended and player won, start next combat
-      if (this.combatService.combatEnded && !lastCombatEnded && testPlayer.currentHp > 0) {
-        // Track new loot
-        const currentKills = this.combatService.totalKills;
-        if (currentKills > lastKillCount && this.combatService._rewardItem) {
-          gearCounts[this.combatService._rewardItem.rarity]++;
-          lastKillCount = currentKills;
-        }
-
-        // Make sure our test player is still active
-        this.playerService.player = testPlayer;
-
-        // Start next combat
-        this.combatService.generateMonster();
-      }
-
-      lastCombatEnded = this.combatService.combatEnded;
-
-      // Check if player died
-      if (testPlayer.currentHp <= 0) {
-        deathCount++;
-        // Combat service will auto-restart in test mode
-      }
-    }
-
-    const timeElapsed = (Date.now() - startTime) / 1000;
-    const totalKills = this.combatService.totalKills - startingKills;
-
-    // Get relic levels
-    const relicLevels = this.relicService.getRelicsSync().map(r => r.level);
-
-    // Create result
-    const result: ClassTestResult = {
-      className: className,
-      timeElapsed: timeElapsed,
-      targetLevel: this.config.targetLevel,
-      finalLevel: testPlayer.level,
-      totalKills: totalKills,
-      killRate: totalKills / timeElapsed,
-      averageDPS: 0,
-      deathCount: deathCount,
+  private toClassResult(playerClass: SimClass, r: SimResult): ClassTestResult {
+    return {
+      className: playerClass,
+      timeElapsed: r.timeSeconds,
+      targetLevel: r.config.targetLevel,
+      finalLevel: r.finalLevel,
+      highestLevel: r.highestLevel,
+      totalKills: r.wins,
+      killRate: r.timeSeconds > 0 ? r.wins / r.timeSeconds : 0,
+      averageDPS: r.finalStats.dps,
+      deathCount: r.deaths,
+      rebirths: r.rebirths,
+      goldEarned: r.goldEarned,
       finalStats: {
-        strength: testPlayer.strength,
-        agility: testPlayer.agility,
-        intellect: testPlayer.intellect,
-        stamina: testPlayer.stamina,
-        spirit: testPlayer.spirit
+        strength: r.finalStats.strength,
+        agility: r.finalStats.agility,
+        intellect: r.finalStats.intellect,
+        stamina: r.finalStats.stamina,
+        spirit: r.finalStats.spirit
       },
-      gearDistribution: gearCounts,
-      skillPoints: testPlayer.skillPoints,
-      relicLevels: relicLevels
+      gearDistribution: r.lootByRarity,
+      skillPoints: 0,
+      relicLevels: [],
+      warnings: r.warnings,
+      computeMs: r.computeMs
     };
-
-    this.results.push(result);
-
-    // Stop combat before restoring
-    this.combatService.clearAllTimeouts();
-    this.combatService.combatEnded = true;
-
-    // Restore original game state
-    this.playerService.player = originalPlayer;
-    this.combatService.is_testing_mode = originalAutoMode;
-    this.combatService.is_slow_test_mode = originalFastMode;
-    this.combatService.isPaused = originalPaused;
-    this.combatService.onKillCallback = originalOnKillCallback;
   }
-
-  private async waitForCombat(): Promise<void> {
-    // No longer needed - we just poll for level changes
-    return Promise.resolve();
-  }
-
-  private createTestPlayer(className: string): Player {
-    // Create starting gear based on class
-    const startingGear: Item[] = [];
-
-    // Generate a starter weapon appropriate for the class
-    startingGear.push(this.itemGenerator.generateItem(1, "Common", "Main Hand"));
-
-    // Create a new player with fresh inventory
-    const player = new Player(new InventorySet(startingGear), 1);
-
-    player.currentHp = player.maxHp;
-    player.currentMana = player.maxMana;
-
-    return player;
-  }
-
 
   pauseTests(): void {
     this.isPaused = true;
@@ -262,21 +163,11 @@ export class DevPageComponent implements OnInit {
 
   exportToJSON(): void {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
-    const filename = `balance_test_${timestamp}.json`;
-
-    const data = {
-      config: this.config,
-      timestamp: new Date().toISOString(),
-      results: this.results
-    };
-
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.click();
-    window.URL.revokeObjectURL(url);
+    this.download(
+      `balance_test_${timestamp}.json`,
+      JSON.stringify({ config: this.config, timestamp: new Date().toISOString(), results: this.results }, null, 2),
+      'application/json'
+    );
   }
 
   copyToClipboard(): void {
@@ -286,9 +177,7 @@ export class DevPageComponent implements OnInit {
       results: this.results
     };
 
-    navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => {
-      alert('Results copied to clipboard!');
-    });
+    navigator.clipboard.writeText(JSON.stringify(data, null, 2));
   }
 
   generateMarkdownReport(): string {
@@ -298,17 +187,20 @@ export class DevPageComponent implements OnInit {
     markdown += `**RNG Seed**: ${this.config.rngSeed}\n\n`;
 
     markdown += '## Results Summary\n\n';
-    markdown += '| Class | Time (s) | Final Level | Total Kills | Kill Rate | Avg DPS | Deaths |\n';
-    markdown += '|-------|----------|-------------|-------------|-----------|---------|--------|\n';
+    markdown += '| Class | Sim time (s) | Peak Level | Kills | Kill Rate | DPS | Deaths | Rebirths | Gold |\n';
+    markdown += '|-------|--------------|------------|-------|-----------|-----|--------|----------|------|\n';
 
     this.results.forEach(r => {
-      markdown += `| ${r.className} | ${r.timeElapsed.toFixed(2)} | ${r.finalLevel} | ${r.totalKills} | ${r.killRate.toFixed(2)}/s | ${r.averageDPS.toFixed(0)} | ${r.deathCount} |\n`;
+      markdown += `| ${r.className} | ${r.timeElapsed} | ${r.highestLevel} | ${r.totalKills} | ` +
+        `${r.killRate.toFixed(3)}/s | ${r.averageDPS.toFixed(0)} | ${r.deathCount} | ` +
+        `${r.rebirths} | ${r.goldEarned} |\n`;
     });
 
     markdown += '\n## Detailed Stats\n\n';
 
     this.results.forEach(r => {
       markdown += `### ${r.className}\n\n`;
+      markdown += `Computed in ${r.computeMs}ms.\n\n`;
       markdown += `**Final Stats**:\n`;
       markdown += `- Strength: ${r.finalStats.strength}\n`;
       markdown += `- Agility: ${r.finalStats.agility}\n`;
@@ -316,10 +208,15 @@ export class DevPageComponent implements OnInit {
       markdown += `- Stamina: ${r.finalStats.stamina}\n`;
       markdown += `- Spirit: ${r.finalStats.spirit}\n\n`;
 
-      markdown += `**Gear Distribution**:\n`;
+      markdown += `**Loot by rarity**:\n`;
       Object.entries(r.gearDistribution).forEach(([rarity, count]) => {
         markdown += `- ${rarity}: ${count}\n`;
       });
+
+      if (r.warnings.length) {
+        markdown += `\n**Warnings**:\n`;
+        r.warnings.forEach(w => { markdown += `- ${w}\n`; });
+      }
       markdown += '\n';
     });
 
@@ -328,10 +225,11 @@ export class DevPageComponent implements OnInit {
 
   downloadMarkdownReport(): void {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
-    const filename = `balance_report_${timestamp}.md`;
+    this.download(`balance_report_${timestamp}.md`, this.generateMarkdownReport(), 'text/markdown');
+  }
 
-    const markdown = this.generateMarkdownReport();
-    const blob = new Blob([markdown], { type: 'text/markdown' });
+  private download(filename: string, contents: string, mime: string): void {
+    const blob = new Blob([contents], { type: mime });
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -340,13 +238,13 @@ export class DevPageComponent implements OnInit {
     window.URL.revokeObjectURL(url);
   }
 
-  private delay(ms: number): Promise<void> {
-    return new Promise(resolve => setTimeout(resolve, ms));
+  private nextFrame(): Promise<void> {
+    return new Promise(resolve => requestAnimationFrame(() => resolve()));
   }
 
   getProgressPercentage(className: string): number {
     const level = this.currentProgress.get(className) || 0;
-    return (level / this.config.targetLevel) * 100;
+    return Math.min(100, (level / this.config.targetLevel) * 100);
   }
 
   getElapsedTime(): string {
@@ -358,4 +256,3 @@ export class DevPageComponent implements OnInit {
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   }
 }
-

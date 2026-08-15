@@ -11,7 +11,7 @@ export interface SlotUnlock {
 
 /**
  * Level requirements for each equipment slot
- * All slots now unlocked at level 1 for better gameplay flow
+ * All slots unlocked at level 1 for better gameplay flow
  */
 export const SLOT_UNLOCK_LEVELS: Record<string, number> = {
   // All slots unlocked from the start
@@ -92,4 +92,3 @@ export function getLockedSlots(playerLevel: number): string[] {
 export function getSlotsUnlockingAtLevel(level: number): string[] {
   return ALL_SLOTS.filter(slot => getSlotUnlockLevel(slot) === level);
 }
-

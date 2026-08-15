@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import {Injectable, OnDestroy} from '@angular/core';
 import {PlayerManagementService} from "./player-management.service";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Entity, Monster, Player} from "../models/entity.model";
@@ -10,15 +10,24 @@ import {isBossLevel, isRegularBossLevel, isMilestoneBossLevel, getMilestoneBoss,
 import {canDropSetItem, getSetForDrop, getSlotForSetDrop, countSetItems, getOwnedSetIds, getOwnedSlotsForSet} from "../models/set-drop.model";
 import {ITEM_SETS} from "../models/item-set.model";
 import {TutorialService} from "./tutorial.service";
+import {FeatureUnlockService} from "./feature-unlock.service";
+import {Subscription} from "rxjs";
+import {rollAttack} from "../utils/combat-math";
 
 @Injectable({
   providedIn: 'root'
 })
-export class CombatManagerService {
+export class CombatManagerService implements OnDestroy {
   is_testing_mode = false;
   is_slow_test_mode = true;
   private savedFastModeState = false;
   private fastModePausedForTutorial = false;
+  private tutorialSubscription?: Subscription;
+
+  /** Item filtering is suppressed while the items tutorial walks the player through a drop. */
+  private savedFilteringState = false;
+  private filteringPausedForTutorialId?: string;
+  private previousTutorialId: string | null = null;
 
   showPercents = false;
   isPaused = false;
@@ -60,13 +69,51 @@ export class CombatManagerService {
     private itemFilterService: ItemFilterService,
     private relicService: RelicManagerService,
     private prestigeService: PrestigeService,
-    private tutorialService: TutorialService
+    private tutorialService: TutorialService,
+    private featureUnlockService: FeatureUnlockService
   ) {
     if(this.is_testing_mode) {
       this.itemFilterService.setFiltering(true);
       this.itemFilterService.setAutoEquip(true);
     }
+
+    // Slow combat down while a tutorial is on screen. Owning this here (rather than
+    // having TutorialService reach back into us) keeps the dependency one-way.
+    this.tutorialSubscription = this.tutorialService.getCurrentTutorial().subscribe(tutorial => {
+      if (tutorial) {
+        this.pauseFastModeForTutorial();
+      } else {
+        this.resumeFastModeAfterTutorial();
+        // Only restore filtering once the tutorial that suppressed it has actually
+        // finished - not when some earlier tutorial in the queue closes.
+        if (this.previousTutorialId &&
+            this.previousTutorialId === this.filteringPausedForTutorialId) {
+          this.restoreFilteringAfterTutorial();
+        }
+      }
+      this.previousTutorialId = tutorial ? tutorial.id : null;
+    });
+
     this.combatStart();
+  }
+
+  /**
+   * Angular calls this when the injector is destroyed, including between specs.
+   * Without it the constructor's combatStart() chain keeps rescheduling itself and
+   * holds the test browser open until Karma times out.
+   */
+  ngOnDestroy(): void {
+    this.destroy();
+  }
+
+  /** Stop timers and subscriptions. Called by tests and on teardown. */
+  destroy(): void {
+    this.tutorialSubscription?.unsubscribe();
+    this.tutorialSubscription = undefined;
+    this.clearAllTimeouts();
+    this.timeouts.forEach(t => clearTimeout(t));
+    this.timeouts = [];
+    this.combatEnded = true;
   }
 
   clearAllTimeouts() {
@@ -110,7 +157,9 @@ export class CombatManagerService {
     // Trigger first combat tutorial on very first battle
     if (this.totalKills === 0 && player.level === 1) {
       setTimeout(() => {
-        this.tutorialService.checkAndTriggerTutorial(1, 'firstCombat');
+        if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
+          this.tutorialService.checkAndTriggerTutorial(1, 'firstCombat');
+        }
       }, 1000); // Delay 1 second so player can see the combat UI first
     }
 
@@ -234,17 +283,26 @@ export class CombatManagerService {
 
     // Trigger tutorials based on level-ups
     if (oldLevel !== newLevel) {
-      this.tutorialService.checkAndTriggerTutorial(newLevel);
+      // Check for feature unlocks
+      try {
+        this.featureUnlockService.checkAndUnlock(newLevel);
+      } catch (e) {
+        console.warn('Could not check feature unlocks:', e);
+      }
 
-      // Check for specific level unlocks
-      if (newLevel === 5 && !this.playerManagementService.smithingUnlocked) {
-        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
-      }
-      if (newLevel === 10 && !this.playerManagementService.relicsUnlocked) {
-        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstRelicEquip');
-      }
-      if (newLevel === 50 && !this.playerManagementService.prestigeUnlocked) {
-        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstPrestigeView');
+      if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
+        this.tutorialService.checkAndTriggerTutorial(newLevel);
+
+        // Check for specific level unlocks
+        if (newLevel === 5 && !this.playerManagementService.smithingUnlocked) {
+          this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
+        }
+        if (newLevel === 10 && !this.playerManagementService.relicsUnlocked) {
+          this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstRelicEquip');
+        }
+        if (newLevel === 50 && !this.playerManagementService.prestigeUnlocked) {
+          this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstPrestigeView');
+        }
       }
     }
 
@@ -369,7 +427,9 @@ export class CombatManagerService {
             console.log(`🎉 BOSS DEFEATED! New set piece dropped: ${this._rewardItem.name}`);
 
             // Trigger set item tutorial on first set drop
-            this.tutorialService.checkAndTriggerTutorial(player.level, 'firstSetItem');
+            if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
+              this.tutorialService.checkAndTriggerTutorial(player.level, 'firstSetItem');
+            }
           }
         } else if (!dropInfo.canDrop && dropInfo.reason) {
           console.log(`Boss defeated but no set drop: ${dropInfo.reason}`);
@@ -390,17 +450,24 @@ export class CombatManagerService {
 
     // Trigger item tutorial after first victory (level 1-2)
     if (this.totalKills === 1 && player.level <= 2 && this._rewardItem) {
-      // Turn OFF filtering temporarily so player sees the item choice
-      const wasFiltering = this.itemFilterService.isFiltering;
-      this.itemFilterService.setFiltering(false);
+      // Suppress filtering so the player actually sees the item choice the tutorial
+      // is about to explain. Restored when that tutorial ends (see the subscription
+      // in the constructor) so it stays on for the rest of the run.
+      this.pauseFilteringForTutorial('items-and-inventory');
 
       // Show item tutorial after a short delay
       setTimeout(() => {
-        this.tutorialService.checkAndTriggerTutorial(player.level, 'firstItemEquip');
-      }, 500);
+        if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
+          this.tutorialService.checkAndTriggerTutorial(player.level, 'firstItemEquip');
+        }
 
-      // After tutorial completes, restore filtering if it was on
-      // (Player will need to manually equip/discard first item as part of tutorial)
+        // If the tutorial isn't going to run at all (already seen, skipped, or tips
+        // are off), don't leave filtering disabled for the rest of the run.
+        const status = this.tutorialService.getQueueStatus();
+        if (!status.current && !status.queue.includes('items-and-inventory')) {
+          this.restoreFilteringAfterTutorial();
+        }
+      }, 500);
     }
 
     if (!this.isPaused && this.itemFilterService.isFiltering && this._rewardItem) {
@@ -618,19 +685,8 @@ export class CombatManagerService {
   }
 
   calculateAttack(attack: {minDmg: number, maxDmg: number, attSpd: number}, critChance: number): { damage: number; wasCrit: boolean } {
-    let critDmgBonus = 1;
-    let wasCrit = false;
-
-    if (Math.floor(Math.random() * 100) + 1 <= critChance) {
-      critDmgBonus = 2 + this.relicService.totalCritDmgBonus;
-      wasCrit = true;
-    }
-
-    const base = Math.floor(Math.random() * (attack.maxDmg - attack.minDmg)) + attack.minDmg + 1;
-    return {
-      damage: base * critDmgBonus,
-      wasCrit
-    };
+    // Delegates to shared math so the simulation engine resolves damage identically.
+    return rollAttack(attack, critChance, this.relicService.totalCritDmgBonus);
   }
 
   generateMonster(level: number = this.playerManagementService.player.level, rarity?: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss") {
@@ -714,6 +770,21 @@ export class CombatManagerService {
       this.is_slow_test_mode = true;
       this.fastModePausedForTutorial = true;
     }
+  }
+
+  /** Suppress item filtering for the duration of `tutorialId`. */
+  pauseFilteringForTutorial(tutorialId: string): void {
+    if (this.filteringPausedForTutorialId) return;
+    this.savedFilteringState = this.itemFilterService.isFiltering;
+    this.filteringPausedForTutorialId = tutorialId;
+    this.itemFilterService.setFiltering(false);
+  }
+
+  /** Put item filtering back the way the player had it before the tutorial. */
+  restoreFilteringAfterTutorial(): void {
+    if (!this.filteringPausedForTutorialId) return;
+    this.itemFilterService.setFiltering(this.savedFilteringState);
+    this.filteringPausedForTutorialId = undefined;
   }
 
   resumeFastModeAfterTutorial(): void {

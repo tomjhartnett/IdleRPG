@@ -12,14 +12,29 @@ describe('SetConversionComponent', () => {
 
   beforeEach(async () => {
     const mockInventorySet = new InventorySet();
-    const mockPlayer = {
-      inventorySet: mockInventorySet
+    // Properly structure the setVault with actual set data
+    const mockSetVault = {
+      sets: {
+        'basic_warrior': { 'Main Hand': null, 'Chest': null, 'Legs': null },
+        'forest_ranger': { 'Main Hand': null, 'Head': null, 'Chest': null }
+      }
     };
 
-    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['spendSetTokens'], {
-      setTokens: 100,
+    const mockPlayer = {
       inventorySet: mockInventorySet,
-      player: mockPlayer
+      setVault: mockSetVault
+    };
+
+    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['spendSetTokens']);
+    Object.defineProperty(playerSpy, 'setTokens', { get: () => 100, configurable: true });
+    Object.defineProperty(playerSpy, 'inventorySet', { get: () => mockInventorySet, configurable: true });
+    Object.defineProperty(playerSpy, 'player', {
+      get: () => mockPlayer,
+      configurable: true
+    });
+    Object.defineProperty(playerSpy, 'setVault', {
+      get: () => mockSetVault,
+      configurable: true
     });
 
     const itemGenSpy = jasmine.createSpyObj('ItemGeneratorService', ['generateItem']);

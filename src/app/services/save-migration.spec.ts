@@ -4,6 +4,8 @@ import { PlayerManagementService } from './player-management.service';
 import { CombatManagerService } from './combat-manager.service';
 import { RelicManagerService } from './relic-manager.service';
 import { PrestigeService } from './prestige.service';
+import { TutorialService } from './tutorial.service';
+import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
 
 describe('Save Schema vNext + Migrations (P0.2)', () => {
   let service: GameSaveService;
@@ -12,13 +14,16 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
   beforeEach(() => {
     localStorage.clear();
 
+    const tutorialServiceMock = createTutorialServiceMock();
+
     TestBed.configureTestingModule({
       providers: [
         GameSaveService,
         PlayerManagementService,
         CombatManagerService,
         RelicManagerService,
-        PrestigeService
+        PrestigeService,
+        { provide: TutorialService, useValue: tutorialServiceMock }
       ]
     });
 

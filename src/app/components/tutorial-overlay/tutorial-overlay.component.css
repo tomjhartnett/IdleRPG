@@ -147,7 +147,8 @@
 
 .tooltip-title {
   margin: 0;
-  color: var(--primary);
+  /* var(--primary) is a mid blue that fails contrast on the dark tooltip background */
+  color: var(--text-primary, #f1f5f9);
   font-size: 18px;
   font-weight: 600;
 }
@@ -233,6 +234,11 @@
 .btn-skip:hover {
   background: var(--bg-secondary);
   color: var(--text-primary);
+}
+
+.btn-skip-all {
+  color: var(--text-muted);
+  border-style: dashed;
 }
 
 .keyboard-hints {

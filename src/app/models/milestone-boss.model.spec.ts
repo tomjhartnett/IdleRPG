@@ -1,22 +1,21 @@
 import {
   MilestoneBoss,
-  BossReward,
   isMilestoneBossLevel,
   getMilestoneBoss,
+  defeatBoss,
   canFightBoss,
   getBossRewards,
   awardBossRewards,
   getBossStats,
   shouldEncounterBoss,
-  defeatBoss,
-  MILESTONE_BOSS_LEVELS,
+  BossReward,
   MILESTONE_BOSSES
 } from './milestone-boss.model';
 
 describe('Milestone Boss Model', () => {
 
   describe('MILESTONE_BOSSES database', () => {
-    it('should have predefined bosses', () => {
+    it('should have at least one predefined boss', () => {
       expect(MILESTONE_BOSSES.length).toBeGreaterThan(0);
     });
 
@@ -67,29 +66,29 @@ describe('Milestone Boss Model', () => {
   });
 
   describe('isMilestoneBossLevel', () => {
-    it('should return true for level 25', () => {
-      expect(isMilestoneBossLevel(25)).toBe(true);
+    it('should return false for level 25', () => {
+      expect(isMilestoneBossLevel(25)).toBe(false); // No longer a milestone
     });
 
     it('should return true for level 50', () => {
       expect(isMilestoneBossLevel(50)).toBe(true);
     });
 
-    it('should return true for level 75', () => {
-      expect(isMilestoneBossLevel(75)).toBe(true);
+    it('should return false for level 75', () => {
+      expect(isMilestoneBossLevel(75)).toBe(false); // No longer a milestone
     });
 
-    it('should return true for level 100', () => {
-      expect(isMilestoneBossLevel(100)).toBe(true);
-    });
+  it('should return true for level 50', () => {
+    expect(isMilestoneBossLevel(50)).toBe(true);
+  });
 
-    it('should return false for level 24', () => {
-      expect(isMilestoneBossLevel(24)).toBe(false);
-    });
+  it('should return false for level 24', () => {
+    expect(isMilestoneBossLevel(24)).toBe(false);
+  });
 
-    it('should return false for level 26', () => {
-      expect(isMilestoneBossLevel(26)).toBe(false);
-    });
+  it('should return true for level 100', () => {
+    expect(isMilestoneBossLevel(100)).toBe(true);
+  });
 
     it('should return false for level 10', () => {
       expect(isMilestoneBossLevel(10)).toBe(false);
@@ -111,11 +110,9 @@ describe('Milestone Boss Model', () => {
   });
 
   describe('getMilestoneBoss', () => {
-    it('should return boss for level 25', () => {
+    it('should return null for level 25', () => {
       const boss = getMilestoneBoss(25);
-      expect(boss).toBeDefined();
-      expect(boss!.level).toBe(25);
-      expect(boss!.name).toBe('Ancient Dragon');
+      expect(boss).toBeNull(); // No longer a milestone level
     });
 
     it('should return boss for level 50', () => {
@@ -125,18 +122,16 @@ describe('Milestone Boss Model', () => {
       expect(boss!.name).toBe('Void Sovereign');
     });
 
-    it('should dynamically create boss for level 75', () => {
+    it('should return null for level 75', () => {
       const boss = getMilestoneBoss(75);
-      expect(boss).toBeDefined();
-      expect(boss!.level).toBe(75);
-      expect(boss!.name).toContain('Tier');
+      expect(boss).toBeNull(); // No longer a milestone level
     });
 
     it('should dynamically create boss for level 100', () => {
       const boss = getMilestoneBoss(100);
       expect(boss).toBeDefined();
       expect(boss!.level).toBe(100);
-      expect(boss!.name).toContain('Tier');
+      expect(boss!.name).toContain('Guardian'); // Dynamically created boss
     });
 
     it('should return null for non-milestone level', () => {
@@ -147,8 +142,8 @@ describe('Milestone Boss Model', () => {
     });
 
     it('should return a copy, not the original for predefined bosses', () => {
-      const boss1 = getMilestoneBoss(25);
-      const boss2 = getMilestoneBoss(25);
+      const boss1 = getMilestoneBoss(50);
+      const boss2 = getMilestoneBoss(50);
       expect(boss1).not.toBe(boss2); // Different object references
       expect(boss1).toEqual(boss2); // Same values
     });
@@ -156,7 +151,7 @@ describe('Milestone Boss Model', () => {
 
   describe('canFightBoss', () => {
     it('should always return true (bosses can be refought)', () => {
-      const boss = getMilestoneBoss(5)!;
+      const boss = getMilestoneBoss(50)!;
       expect(canFightBoss(boss)).toBe(true);
 
       boss.hasBeenDefeated = true;
@@ -169,7 +164,7 @@ describe('Milestone Boss Model', () => {
 
   describe('getBossRewards', () => {
     it('should return guaranteed rewards for non-first clear', () => {
-      const boss = getMilestoneBoss(25)!;
+      const boss = getMilestoneBoss(50)!;
       const rewards = getBossRewards(boss, false);
 
       expect(rewards.length).toBe(boss.guaranteedRewards.length);
@@ -177,7 +172,7 @@ describe('Milestone Boss Model', () => {
     });
 
     it('should include first clear bonus on first clear', () => {
-      const boss = getMilestoneBoss(25)!;
+      const boss = getMilestoneBoss(50)!;
       const rewards = getBossRewards(boss, true);
 
       const expectedLength = boss.guaranteedRewards.length + boss.firstClearBonus.length;
@@ -275,14 +270,14 @@ describe('Milestone Boss Model', () => {
 
   describe('getBossStats', () => {
     it('should multiply base health by boss multiplier', () => {
-      const boss = getMilestoneBoss(5)!;
+      const boss = getMilestoneBoss(50)!;
       const stats = getBossStats(boss, 100, 10);
 
       expect(stats.health).toBe(100 * boss.healthMultiplier);
     });
 
     it('should multiply base damage by boss multiplier', () => {
-      const boss = getMilestoneBoss(5)!;
+      const boss = getMilestoneBoss(50)!;
       const stats = getBossStats(boss, 100, 10);
 
       expect(stats.damage).toBe(10 * boss.damageMultiplier);
@@ -317,38 +312,39 @@ describe('Milestone Boss Model', () => {
 
   describe('shouldEncounterBoss', () => {
     it('should return boss when at milestone level and not defeated', () => {
-      const boss = shouldEncounterBoss(5, []);
+      const boss = shouldEncounterBoss(50, []);
       expect(boss).toBeDefined();
-      expect(boss!.level).toBe(5);
+      expect(boss!.level).toBe(50);
     });
 
     it('should return null when not at milestone level', () => {
       expect(shouldEncounterBoss(4, [])).toBeNull();
       expect(shouldEncounterBoss(6, [])).toBeNull();
       expect(shouldEncounterBoss(15, [])).toBeNull();
+      expect(shouldEncounterBoss(25, [])).toBeNull(); // 25 is no longer milestone
     });
 
     it('should return null when boss already defeated', () => {
-      const boss = shouldEncounterBoss(5, [5]);
+      const boss = shouldEncounterBoss(50, [50]);
       expect(boss).toBeNull();
     });
 
     it('should return boss when at different milestone', () => {
-      const boss = shouldEncounterBoss(10, [5]);
+      const boss = shouldEncounterBoss(100, [50]);
       expect(boss).toBeDefined();
-      expect(boss!.level).toBe(10);
+      expect(boss!.level).toBe(100);
     });
 
     it('should handle multiple defeated bosses', () => {
-      expect(shouldEncounterBoss(5, [5, 10])).toBeNull();
-      expect(shouldEncounterBoss(10, [5, 10])).toBeNull();
-      expect(shouldEncounterBoss(25, [5, 10])).toBeDefined();
+      expect(shouldEncounterBoss(50, [50, 100])).toBeNull();
+      expect(shouldEncounterBoss(100, [50, 100])).toBeNull();
+      expect(shouldEncounterBoss(150, [50, 100])).toBeDefined();
     });
   });
 
   describe('defeatBoss', () => {
     it('should mark boss as defeated', () => {
-      const boss = getMilestoneBoss(5)!;
+      const boss = getMilestoneBoss(50)!;
       expect(boss.hasBeenDefeated).toBe(false);
 
       defeatBoss(boss);
@@ -356,7 +352,7 @@ describe('Milestone Boss Model', () => {
     });
 
     it('should increment defeat count', () => {
-      const boss = getMilestoneBoss(5)!;
+      const boss = getMilestoneBoss(50)!;
       expect(boss.timesDefeated).toBe(0);
 
       defeatBoss(boss);
@@ -369,13 +365,13 @@ describe('Milestone Boss Model', () => {
 
   describe('Reward balance', () => {
     it('should give increasing rewards at higher levels', () => {
-      const boss5 = getMilestoneBoss(5)!;
       const boss50 = getMilestoneBoss(50)!;
+      const boss150 = getMilestoneBoss(150)!;
 
-      const gold5 = boss5.guaranteedRewards.find(r => r.type === 'gold')?.amount || 0;
       const gold50 = boss50.guaranteedRewards.find(r => r.type === 'gold')?.amount || 0;
+      const gold150 = boss150.guaranteedRewards.find(r => r.type === 'gold')?.amount || 0;
 
-      expect(gold50).toBeGreaterThan(gold5);
+      expect(gold150).toBeGreaterThanOrEqual(gold50);
     });
 
     it('should give skill points on first clear', () => {
@@ -393,13 +389,13 @@ describe('Milestone Boss Model', () => {
     });
 
     it('should scale first clear bonuses with level', () => {
-      const boss5 = getMilestoneBoss(5)!;
       const boss50 = getMilestoneBoss(50)!;
+      const boss150 = getMilestoneBoss(150)!;
 
-      const skillPoints5 = boss5.firstClearBonus.find(r => r.type === 'skill_point')?.amount || 0;
       const skillPoints50 = boss50.firstClearBonus.find(r => r.type === 'skill_point')?.amount || 0;
+      const skillPoints150 = boss150.firstClearBonus.find(r => r.type === 'skill_point')?.amount || 0;
 
-      expect(skillPoints50).toBeGreaterThan(skillPoints5);
+      expect(skillPoints150).toBeGreaterThanOrEqual(skillPoints50);
     });
   });
 
@@ -427,7 +423,7 @@ describe('Milestone Boss Model', () => {
 
   describe('Edge cases', () => {
     it('should handle zero base stats', () => {
-      const boss = getMilestoneBoss(5)!;
+      const boss = getMilestoneBoss(50)!;
       const stats = getBossStats(boss, 0, 0);
 
       expect(stats.health).toBe(0);

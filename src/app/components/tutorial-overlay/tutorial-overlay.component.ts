@@ -81,6 +81,14 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     }
   }
 
+  @HostListener('document:keydown.shift.escape', ['$event'])
+  onShiftEscapeKey(event: KeyboardEvent): void {
+    if (this.currentTutorial) {
+      event.preventDefault();
+      this.skipAll();
+    }
+  }
+
   next(): void {
     if (this.currentStep?.action) {
       this.currentStep.action();
@@ -93,8 +101,14 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   skip(): void {
-    if (confirm('Skip this tutorial? You can replay it later from Settings.')) {
+    if (confirm('Skip this tutorial? Later tutorials will still show up.')) {
       this.tutorialService.skipTutorial();
+    }
+  }
+
+  skipAll(): void {
+    if (confirm('Turn off ALL tutorials? Nothing further will pop up. Starting a new game re-enables them.')) {
+      this.tutorialService.skipAllTutorials();
     }
   }
 

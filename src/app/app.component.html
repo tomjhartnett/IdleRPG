@@ -3,7 +3,10 @@
 <app-dev-page *ngIf="showDevPage"></app-dev-page>
 
 <!-- Tutorial Overlay (shows on top of everything) -->
-<app-tutorial-overlay></app-tutorial-overlay>
+<app-tutorial-overlay *ngIf="inGame"></app-tutorial-overlay>
+
+<!-- Feature Unlock Notification (shows on top of game) -->
+<app-feature-unlock-notification *ngIf="inGame"></app-feature-unlock-notification>
 
 <div *ngIf="inGame" class="game-container">
   <app-header (pageChange)="changePage($event)" (returnToMenu)="returnToMenu()"></app-header>

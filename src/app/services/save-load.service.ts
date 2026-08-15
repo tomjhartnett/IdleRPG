@@ -58,6 +58,12 @@ export interface SaveData {
   // v2: Modifier system integration
   activeModifiers?: any[];
   modifierSnapshot?: any;
+
+  // Onboarding state. Stored per save slot so a second character gets its own
+  // tutorials and unlocks instead of inheriting the first character's.
+  // Absent on pre-v3 saves, which are treated as "tutorials not yet seen".
+  tutorialProgress?: any;
+  featureUnlocks?: any;
 }
 
 export interface SaveMetadata {

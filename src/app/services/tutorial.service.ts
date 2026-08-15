@@ -1,4 +1,4 @@
-import { Injectable, Injector } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
 export interface TutorialProgress {
@@ -42,19 +42,19 @@ export interface Tutorial {
 @Injectable({
   providedIn: 'root'
 })
-export class TutorialService {
+export class TutorialService implements OnDestroy {
   private readonly TUTORIALS: Tutorial[] = [
     {
       id: 'combat-basics',
       name: 'Combat Basics',
       triggerLevel: 1,
       triggerFlag: 'firstCombat',
-      skippable: false,
+      skippable: true,
       steps: [
         {
           id: 'combat-1',
           title: 'Welcome to Combat!',
-          description: 'This is where you battle monsters. Your character fights automatically!',
+          description: 'This is where you battle monsters. Your character fights automatically - defeat them for XP, gold, and items!',
           targetElement: '.combat-container',
           position: 'bottom'
         },
@@ -64,20 +64,6 @@ export class TutorialService {
           description: 'Watch your HP (red) and Mana (blue) bars. Don\'t let HP reach zero!',
           targetElement: '.player-section',
           position: 'right'
-        },
-        {
-          id: 'combat-3',
-          title: 'Your Enemy',
-          description: 'Defeat monsters to gain XP, gold, and items!',
-          targetElement: '.monster-section',
-          position: 'left'
-        },
-        {
-          id: 'combat-4',
-          title: 'Win Your First Battle!',
-          description: 'Wait for combat to finish. Victory grants you rewards!',
-          targetElement: '.combat-container',
-          position: 'bottom'
         }
       ]
     },
@@ -97,14 +83,7 @@ export class TutorialService {
         {
           id: 'items-2',
           title: 'Your Inventory',
-          description: 'View all your equipped items here. Better items = more power!',
-          targetElement: 'app-inventory',
-          position: 'right'
-        },
-        {
-          id: 'items-3',
-          title: 'Item Rarity',
-          description: 'Items come in rarities: Common (gray), Uncommon (green), Rare (blue), Epic (purple), Legendary (orange), Mythic (red), and Set (pink)!',
+          description: 'Your equipped gear lives here. Rarity runs Common (gray) → Uncommon (green) → Rare (blue) → Epic (purple) → Legendary (orange) → Mythic (red) → Set (pink).',
           targetElement: 'app-inventory',
           position: 'right'
         }
@@ -120,8 +99,8 @@ export class TutorialService {
         {
           id: 'smithing-1',
           title: '🔓 Smithing Unlocked!',
-          description: 'You can now upgrade your items! Click the hammer icon to access Smithing.',
-          targetElement: 'app-header button[title="Smithing"]',
+          description: 'You can now reinforce your items. Come back here any time using the hammer icon.',
+          targetElement: 'app-header button[aria-label="Smithing"]',
           position: 'bottom'
         },
         {
@@ -151,7 +130,7 @@ export class TutorialService {
           id: 'relics-1',
           title: '🔓 Relics Unlocked!',
           description: 'Relics provide powerful passive bonuses!',
-          targetElement: 'app-header button[title="Relics"]',
+          targetElement: 'app-header button[aria-label="Relics"]',
           position: 'bottom'
         },
         {
@@ -188,28 +167,28 @@ export class TutorialService {
           id: 'sets-1',
           title: '🎯 Boss Defeated!',
           description: 'You earned a SET ITEM! Set items have pink borders and special powers.',
-          targetElement: '.comparison-container',
-          position: 'right'
+          targetElement: '.summary-section',
+          position: 'bottom'
         },
         {
           id: 'sets-2',
           title: 'The Vault',
           description: 'Set items are stored in your VAULT forever. You never lose them!',
-          targetElement: 'app-header button[title="Item Sets"]',
+          targetElement: 'app-header button[aria-label="Item Sets"]',
           position: 'bottom'
         },
         {
           id: 'sets-3',
           title: 'Set Bonuses',
           description: 'Collect multiple pieces of a set for powerful bonuses at 2, 4, and 6 pieces!',
-          targetElement: '.set-info',
+          targetElement: '.set-bonuses',
           position: 'top'
         },
         {
           id: 'sets-4',
           title: 'Free Swapping',
           description: 'Swap between vault set items for free anytime!',
-          targetElement: '.set-grid',
+          targetElement: '.pieces-grid',
           position: 'top'
         }
       ]
@@ -225,50 +204,51 @@ export class TutorialService {
           id: 'prestige-1',
           title: '🔓 Prestige Unlocked!',
           description: 'You can now Prestige for ultimate power!',
-          targetElement: 'app-header button[title="Prestige"]',
+          targetElement: 'app-header button[aria-label="Prestige"]',
           position: 'bottom'
         },
         {
           id: 'prestige-2',
-          title: '⚠️ WARNING',
-          description: 'Prestiging resets your level and items, BUT grants powerful permanent bonuses!',
-          targetElement: '.prestige-warning',
+          title: 'Prestige XP',
+          description: 'You earn 1 Prestige XP per monster kill, from the very start. It is never lost - not on death, not on rebirth.',
+          targetElement: '.prestige-xp-display',
           position: 'bottom'
         },
         {
           id: 'prestige-3',
           title: 'Choose Your Path',
-          description: 'Select a prestige path: Blademaster, Juggernaut, Arcanist, or Stalker. Each has unique bonuses!',
-          targetElement: '.prestige-paths',
-          position: 'bottom'
+          description: 'Spend XP to unlock tiers in any of the five paths: Blademaster, Juggernaut, Arcanist, Stalker, or Collector.',
+          targetElement: '.path-selection',
+          position: 'top'
         },
         {
           id: 'prestige-4',
-          title: 'What You Keep',
-          description: 'You keep: Prestige bonuses, ascended relics, set vault, and research. You lose: Level, items, and gold.',
-          targetElement: '.prestige-info',
-          position: 'top'
+          title: 'Permanent Power',
+          description: 'Every tier you unlock is permanent and stacks with your relics, research, and set bonuses.',
+          targetElement: '.intro',
+          position: 'bottom'
         }
       ]
     }
   ];
+
+  /** Minimum breathing room between one tutorial ending and the next one starting. */
+  private readonly QUEUE_GAP_MS = 5000;
 
   private progressSubject = new BehaviorSubject<TutorialProgress>(this.getDefaultProgress());
   private currentTutorialSubject = new BehaviorSubject<Tutorial | null>(null);
   private currentStepIndexSubject = new BehaviorSubject<number>(0);
   private pageNavigationSubject = new Subject<string>();
   private tutorialQueue: string[] = []; // Queue of tutorial IDs waiting to start
-  private combatManagerService: any; // Lazy-loaded to avoid circular dependency
+  private queueTimeout: any = null; // Pending processQueue timer
 
-  constructor(private injector: Injector) {
+  constructor() {
     this.loadProgress();
   }
 
-  private getCombatManager(): any {
-    if (!this.combatManagerService) {
-      this.combatManagerService = this.injector.get('CombatManagerService' as any);
-    }
-    return this.combatManagerService;
+  /** Clears the pending queue timer so specs don't hold the test browser open. */
+  ngOnDestroy(): void {
+    this.clearActive();
   }
 
   getProgress(): Observable<TutorialProgress> {
@@ -298,6 +278,11 @@ export class TutorialService {
     const progress = this.progressSubject.value;
     const currentTutorial = this.currentTutorialSubject.value;
 
+    // Player turned tutorials off entirely - never queue anything again
+    if (!progress.showTips) {
+      return;
+    }
+
     // Find tutorial to trigger
     const tutorial = this.TUTORIALS.find(t => {
       // Check if already completed or skipped
@@ -315,17 +300,15 @@ export class TutorialService {
         return false;
       }
 
-      // Check level trigger
-      if (t.triggerLevel && level >= t.triggerLevel) {
-        return true;
-      }
+      // Every declared trigger must be satisfied. A tutorial that declares both a
+      // level and a flag needs BOTH - otherwise reaching the level alone would
+      // announce a reward the player never actually received (e.g. the level 25
+      // set-item tutorial firing when no set item dropped).
+      const levelOk = t.triggerLevel === undefined || level >= t.triggerLevel;
+      const flagOk = t.triggerFlag === undefined ||
+        (flag === t.triggerFlag && !progress.firstTimeFlags[t.triggerFlag]);
 
-      // Check flag trigger
-      if (t.triggerFlag && flag === t.triggerFlag && !progress.firstTimeFlags[flag]) {
-        return true;
-      }
-
-      return false;
+      return levelOk && flagOk;
     });
 
     if (tutorial) {
@@ -338,11 +321,23 @@ export class TutorialService {
         this.markFirstTime(flag);
       }
 
-      // If no tutorial is currently active, start the queue
-      if (!this.currentTutorialSubject.value) {
+      // If no tutorial is currently active (and none is already waiting out the
+      // cooldown gap), start the queue
+      if (!this.currentTutorialSubject.value && !this.queueTimeout) {
         this.processQueue();
       }
     }
+  }
+
+  /** Wait out the cooldown gap before starting the next queued tutorial. */
+  private scheduleQueue(): void {
+    if (this.queueTimeout) {
+      clearTimeout(this.queueTimeout);
+    }
+    this.queueTimeout = setTimeout(() => {
+      this.queueTimeout = null;
+      this.processQueue();
+    }, this.QUEUE_GAP_MS);
   }
 
   private processQueue(): void {
@@ -368,15 +363,8 @@ export class TutorialService {
     const tutorial = this.TUTORIALS.find(t => t.id === tutorialId);
     if (!tutorial) return;
 
-    // Pause fast mode for tutorial
-    try {
-      const combatManager = this.getCombatManager();
-      if (combatManager && combatManager.pauseFastModeForTutorial) {
-        combatManager.pauseFastModeForTutorial();
-      }
-    } catch (e) {
-      console.warn('Could not pause fast mode:', e);
-    }
+    // NOTE: fast mode is paused/resumed by CombatManagerService, which subscribes to
+    // getCurrentTutorial(). Keeping that dependency one-way avoids a circular import.
 
     // Emit page navigation for page-specific tutorials
     const pageNavigationMap: Record<string, string> = {
@@ -435,18 +423,49 @@ export class TutorialService {
     this.currentTutorialSubject.next(null);
     this.currentStepIndexSubject.next(0);
 
-    // Resume fast mode after tutorial
-    try {
-      const combatManager = this.getCombatManager();
-      if (combatManager && combatManager.resumeFastModeAfterTutorial) {
-        combatManager.resumeFastModeAfterTutorial();
-      }
-    } catch (e) {
-      console.warn('Could not resume fast mode:', e);
-    }
+    // Process next tutorial in queue, after a gap so they don't stack up
+    this.scheduleQueue();
+  }
 
-    // Process next tutorial in queue
-    setTimeout(() => this.processQueue(), 500);
+  /**
+   * Turn tutorials off for good: marks every tutorial skipped, empties the queue
+   * and prevents anything new from being triggered.
+   */
+  skipAllTutorials(): void {
+    const progress = this.progressSubject.value;
+
+    for (const tutorial of this.TUTORIALS) {
+      if (!progress.completedTutorials.includes(tutorial.id) &&
+          !progress.skippedTutorials.includes(tutorial.id)) {
+        progress.skippedTutorials.push(tutorial.id);
+      }
+    }
+    progress.showTips = false;
+
+    this.progressSubject.next(progress);
+    this.saveProgress();
+
+    this.clearActive();
+  }
+
+  /**
+   * Dismiss whatever is on screen and drop the queue without recording anything
+   * as skipped (used when leaving the game for the main menu).
+   */
+  stopActiveTutorial(): void {
+    if (!this.currentTutorialSubject.value && this.tutorialQueue.length === 0) return;
+
+    this.clearActive();
+  }
+
+  private clearActive(): void {
+    this.tutorialQueue = [];
+    if (this.queueTimeout) {
+      clearTimeout(this.queueTimeout);
+      this.queueTimeout = null;
+    }
+    this.currentTutorialSubject.next(null);
+    this.currentStepIndexSubject.next(0);
   }
 
   completeTutorial(): void {
@@ -463,18 +482,8 @@ export class TutorialService {
     this.currentTutorialSubject.next(null);
     this.currentStepIndexSubject.next(0);
 
-    // Resume fast mode after tutorial
-    try {
-      const combatManager = this.getCombatManager();
-      if (combatManager && combatManager.resumeFastModeAfterTutorial) {
-        combatManager.resumeFastModeAfterTutorial();
-      }
-    } catch (e) {
-      console.warn('Could not resume fast mode:', e);
-    }
-
-    // Process next tutorial in queue
-    setTimeout(() => this.processQueue(), 500);
+    // Process next tutorial in queue, after a gap so they don't stack up
+    this.scheduleQueue();
   }
 
   markFirstTime(flag: keyof TutorialProgress['firstTimeFlags']): void {
@@ -489,12 +498,7 @@ export class TutorialService {
     this.progressSubject.next(defaultProgress);
     this.saveProgress();
 
-    // Clear the queue
-    this.tutorialQueue = [];
-
-    // Clear current tutorial
-    this.currentTutorialSubject.next(null);
-    this.currentStepIndexSubject.next(0);
+    this.clearActive();
   }
 
   setShowTips(show: boolean): void {
@@ -544,21 +548,18 @@ export class TutorialService {
     };
   }
 
+  /**
+   * Tutorial progress is persisted as part of the per-slot save payload
+   * (see GameSaveService), not in its own global localStorage key - otherwise
+   * every character on the machine would share one set of tutorials.
+   * These remain as explicit no-op seams so callers read naturally.
+   */
   private loadProgress(): void {
-    const saved = localStorage.getItem('tutorial-progress');
-    if (saved) {
-      try {
-        const progress = JSON.parse(saved);
-        this.progressSubject.next({ ...this.getDefaultProgress(), ...progress });
-      } catch (e) {
-        console.error('Failed to load tutorial progress', e);
-      }
-    }
+    // Intentionally empty: state arrives via importProgress() when a slot loads.
   }
 
   private saveProgress(): void {
-    const progress = this.progressSubject.value;
-    localStorage.setItem('tutorial-progress', JSON.stringify(progress));
+    // Intentionally empty: state is written by the slot autosave.
   }
 
   // Export/Import for save system integration
@@ -567,8 +568,14 @@ export class TutorialService {
   }
 
   importProgress(progress: Partial<TutorialProgress>): void {
-    const current = this.progressSubject.value;
-    this.progressSubject.next({ ...current, ...progress });
+    // Merge onto defaults, not onto whatever character was loaded before, so
+    // switching slots can't carry another character's tutorial state across.
+    const defaults = this.getDefaultProgress();
+    this.progressSubject.next({
+      ...defaults,
+      ...progress,
+      firstTimeFlags: { ...defaults.firstTimeFlags, ...(progress.firstTimeFlags ?? {}) }
+    });
     this.saveProgress();
   }
 }

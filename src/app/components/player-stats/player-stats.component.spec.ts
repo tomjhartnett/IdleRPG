@@ -3,8 +3,11 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { PlayerStatsComponent } from './player-stats.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
+import { TutorialService } from '../../services/tutorial.service';
+import { PrestigeService } from '../../services/prestige.service';
 import { Player } from '../../models/entity.model';
 import { InventorySet } from '../../models/inventory-set.model';
+import { createTutorialServiceMock } from '../../testing/tutorial-service.mock';
 
 describe('PlayerStatsComponent', () => {
   let component: PlayerStatsComponent;
@@ -31,11 +34,19 @@ describe('PlayerStatsComponent', () => {
       }
     );
 
+    const tutorialServiceMock = createTutorialServiceMock();
+
+    const prestigeServiceMock = {
+      addXp: jasmine.createSpy('addXp')
+    };
+
     await TestBed.configureTestingModule({
       declarations: [ PlayerStatsComponent ],
       providers: [
         { provide: PlayerManagementService, useValue: mockPlayerService },
-        { provide: CombatManagerService, useValue: mockCombatService }
+        { provide: CombatManagerService, useValue: mockCombatService },
+        { provide: TutorialService, useValue: tutorialServiceMock },
+        { provide: PrestigeService, useValue: prestigeServiceMock }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     })

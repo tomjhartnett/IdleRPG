@@ -238,6 +238,30 @@ export class SetConversionComponent implements OnInit {
     });
     return count;
   }
+
+  /**
+   * Get list of vault/equipped pieces for a set across all slots
+   */
+  getPiecesForSet(setId: string): Array<{slot: string, item: Item | null}> {
+    const result: Array<{slot: string, item: Item | null}> = [];
+    for (const slot of this.slots) {
+      const equipped = this.getEquippedItem(slot);
+      const vault = getSetItem(this.playerService.setVault, setId, slot);
+      result.push({ slot, item: equipped && equipped.setId === setId ? equipped : (vault || null) });
+    }
+    return result;
+  }
+
+  /**
+   * Check if player can convert (i.e. has enough tokens and at least one piece is available to convert)
+   */
+  canConvert(setId: string): boolean {
+    const pieces = this.getPiecesForSet(setId);
+    // Need at least one slot where we don't already have the item in vault
+    const missing = pieces.some(p => p.item === null);
+    const set = this.availableSets.find(s => s.id === setId);
+    if (!set) return false;
+    const cost = this.getPieceCost(set);
+    return missing && this.setTokens >= cost;
+  }
 }
-
-

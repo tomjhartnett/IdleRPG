@@ -4,6 +4,8 @@ import { PlayerManagementService } from './player-management.service';
 import { CombatManagerService } from './combat-manager.service';
 import { RelicManagerService } from './relic-manager.service';
 import { PrestigeService } from './prestige.service';
+import { TutorialService } from './tutorial.service';
+import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
 
 describe('GameSaveService', () => {
   let service: GameSaveService;
@@ -13,13 +15,16 @@ describe('GameSaveService', () => {
     // Clear localStorage before each test
     localStorage.clear();
 
+    const tutorialServiceMock = createTutorialServiceMock();
+
     TestBed.configureTestingModule({
       providers: [
         GameSaveService,
         PlayerManagementService,
         CombatManagerService,
         RelicManagerService,
-        PrestigeService
+        PrestigeService,
+        { provide: TutorialService, useValue: tutorialServiceMock }
       ]
     });
 

@@ -3,6 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import {FormsModule} from "@angular/forms";
 import { AppRoutingModule } from './app-routing.module';
+import { HttpClientModule } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 import { InventoryComponent } from './components/inventory/inventory.component';
@@ -29,6 +30,7 @@ import { LoadoutManagerComponent } from './components/loadout-manager/loadout-ma
 import { CombatDisplayComponent } from './components/combat-display/combat-display.component';
 import { PlayerInfoPanelComponent } from './components/player-info-panel/player-info-panel.component';
 import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
+import { FeatureUnlockNotificationComponent } from './components/feature-unlock-notification/feature-unlock-notification.component';
 
 @NgModule({
   declarations: [
@@ -55,7 +57,8 @@ import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial
     LoadoutManagerComponent,
     CombatDisplayComponent,
     PlayerInfoPanelComponent,
-    TutorialOverlayComponent
+    TutorialOverlayComponent,
+    FeatureUnlockNotificationComponent
   ],
   imports: [
     BrowserModule,
@@ -63,7 +66,8 @@ import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial
     FormsModule,
     BrowserAnimationsModule,
     MatIconModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule
   ],
   providers: [],
   exports: [

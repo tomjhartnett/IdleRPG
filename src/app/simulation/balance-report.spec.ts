@@ -1,0 +1,135 @@
+import { runSimulation } from './sim-engine';
+import { SimConfig, SimResult } from './sim-types';
+
+/**
+ * Balance report.
+ *
+ * This is not a pass/fail suite - sim-engine.spec.ts holds the assertions. This
+ * runs a spread of configurations and prints a readable report to the Karma log so
+ * balance changes can be eyeballed without launching the game. It is fast enough
+ * (a few hundred ms) to leave switched on.
+ *
+ * Read it with:  npx ng test --watch=false 2>&1 | grep "\[BALANCE\]"
+ */
+
+function line(text = ''): void {
+  console.log(`[BALANCE] ${text}`);
+}
+
+function pct(n: number): string {
+  return `${(n * 100).toFixed(1)}%`;
+}
+
+function summarise(label: string, r: SimResult): void {
+  const winRate = r.wins / Math.max(1, r.totalFights);
+  line(
+    `${label.padEnd(22)} peak L${String(r.highestLevel).padEnd(4)} ` +
+    `fights ${String(r.totalFights).padEnd(6)} ` +
+    `win ${pct(winRate).padEnd(7)} ` +
+    `rebirths ${String(r.rebirths).padEnd(5)} ` +
+    `gold ${String(r.goldEarned).padEnd(8)} ` +
+    `dps ${r.finalStats.dps.toFixed(0).padEnd(8)} ` +
+    `${r.computeMs}ms`
+  );
+}
+
+describe('Balance report', () => {
+  const BASE: Partial<SimConfig> = {
+    targetLevel: 60,
+    maxFights: 40_000,
+    sampleEveryFights: 250
+  };
+
+  it('prints a progression report across seeds', () => {
+    line('='.repeat(100));
+    line('PROGRESSION - target level 60, auto mode on');
+    line('='.repeat(100));
+
+    const results = [1, 2, 3, 4, 5].map(seed =>
+      runSimulation({ ...BASE, seed })
+    );
+
+    results.forEach(r => summarise(`seed ${r.config.seed}`, r));
+
+    const reached = results.filter(r => r.reachedTarget).length;
+    line(`reached target: ${reached}/${results.length}`);
+    line(`median peak level: ${median(results.map(r => r.highestLevel))}`);
+    line(`median rebirths:   ${median(results.map(r => r.rebirths))}`);
+    line(`median fights:     ${median(results.map(r => r.totalFights))}`);
+
+    expect(results.length).toBe(5);
+  });
+
+  it('prints the effect of each progression system', () => {
+    line('');
+    line('='.repeat(100));
+    line('SYSTEM CONTRIBUTION - seed 42, target level 60');
+    line('='.repeat(100));
+
+    const seed = 42;
+    const variants: Array<[string, Partial<SimConfig>]> = [
+      ['everything on', {}],
+      ['no research', { spendResearch: false }],
+      ['no smithing', { spendSmithing: false }],
+      ['no auto-equip', { autoEquip: false }],
+      ['no auto mode', { autoMode: false }]
+    ];
+
+    variants.forEach(([label, overrides]) => {
+      summarise(label, runSimulation({ ...BASE, seed, ...overrides }));
+    });
+
+    expect(true).toBe(true);
+  });
+
+  it('prints the early-game economy curve', () => {
+    line('');
+    line('='.repeat(100));
+    line('EARLY ECONOMY - seed 7, first 40 samples');
+    line('='.repeat(100));
+    line('fight   time(s)  level  gold     dps       rebirths');
+
+    const r = runSimulation({ ...BASE, seed: 7, sampleEveryFights: 25 });
+    r.samples.slice(0, 40).forEach(s => {
+      line(
+        `${String(s.fight).padEnd(8)}${String(s.timeSeconds).padEnd(9)}` +
+        `${String(s.level).padEnd(7)}${String(s.gold).padEnd(9)}` +
+        `${s.dps.toFixed(0).padEnd(10)}${s.rebirths}`
+      );
+    });
+
+    expect(r.samples.length).toBeGreaterThan(0);
+  });
+
+  it('prints every balance warning the engine raised', () => {
+    line('');
+    line('='.repeat(100));
+    line('WARNINGS');
+    line('='.repeat(100));
+
+    const seen = new Map<string, number>();
+
+    [1, 2, 3, 4, 5, 42, 7].forEach(seed => {
+      runSimulation({ ...BASE, seed }).warnings.forEach(w => {
+        // Collapse seed-specific numbers so repeats group together.
+        const key = w.replace(/\d+(\.\d+)?/g, 'N');
+        seen.set(key, (seen.get(key) ?? 0) + 1);
+      });
+    });
+
+    if (!seen.size) {
+      line('none');
+    } else {
+      [...seen.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([w, count]) => line(`x${count}  ${w}`));
+    }
+
+    expect(true).toBe(true);
+  });
+});
+
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}

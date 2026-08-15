@@ -67,10 +67,13 @@ describe('DevPageComponent', () => {
       timeElapsed: 45.2,
       targetLevel: 200,
       finalLevel: 200,
+      highestLevel: 200,
       totalKills: 2000,
       killRate: 44.25,
       averageDPS: 450,
       deathCount: 0,
+      rebirths: 3,
+      goldEarned: 12000,
       finalStats: {
         strength: 100,
         agility: 50,
@@ -84,13 +87,15 @@ describe('DevPageComponent', () => {
         'Rare': 5
       },
       skillPoints: 40,
-      relicLevels: [10, 8, 5]
+      relicLevels: [10, 8, 5],
+      warnings: [],
+      computeMs: 12
     }];
 
     const markdown = component.generateMarkdownReport();
     expect(markdown).toContain('# Balance Test Report');
     expect(markdown).toContain('warrior');
-    expect(markdown).toContain('45.20');
+    expect(markdown).toContain('45.2');
   });
 });
 

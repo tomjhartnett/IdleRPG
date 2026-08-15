@@ -1,0 +1,104 @@
+/**
+ * Types for the headless balance simulation.
+ */
+
+export type SimClass = 'warrior' | 'rogue' | 'mage';
+
+export interface SimConfig {
+  /** Stop once the player reaches this level. */
+  targetLevel: number;
+  /** Hard cap on simulated fights, so a stalled build can't loop forever. */
+  maxFights: number;
+  /** Seed for the deterministic RNG. Same seed + same config => same result. */
+  seed: number;
+  /** Class to simulate. Affects starting stat spread. */
+  playerClass: SimClass;
+  /** Emulate the "Auto" toggle: rebirth on death instead of ending the run. */
+  autoMode: boolean;
+  /** Emulate auto-equip of upgrades from loot. */
+  autoEquip: boolean;
+  /** Spend research credits greedily as they become affordable. */
+  spendResearch: boolean;
+  /** Spend gold on reinforcing the weakest-reinforced equipped item. */
+  spendSmithing: boolean;
+  /** Record a progression sample every N fights. 0 disables sampling. */
+  sampleEveryFights: number;
+}
+
+export const DEFAULT_SIM_CONFIG: SimConfig = {
+  targetLevel: 100,
+  maxFights: 200_000,
+  seed: 1,
+  playerClass: 'warrior',
+  autoMode: true,
+  autoEquip: true,
+  spendResearch: true,
+  spendSmithing: true,
+  sampleEveryFights: 100
+};
+
+/** One row of the progression curve. */
+export interface SimSample {
+  fight: number;
+  /** Simulated in-game seconds elapsed, from real attack speeds. */
+  timeSeconds: number;
+  level: number;
+  gold: number;
+  dps: number;
+  ehp: number;
+  rebirths: number;
+}
+
+export interface SimResult {
+  config: SimConfig;
+
+  /** True if targetLevel was reached before hitting maxFights. */
+  reachedTarget: boolean;
+  finalLevel: number;
+  highestLevel: number;
+
+  totalFights: number;
+  wins: number;
+  deaths: number;
+  rebirths: number;
+
+  /** Simulated in-game seconds, derived from real attack speeds. */
+  timeSeconds: number;
+  /** Wall-clock milliseconds the simulation itself took. */
+  computeMs: number;
+
+  goldEarned: number;
+  goldSpent: number;
+  finalGold: number;
+
+  researchCreditsEarned: number;
+  researchLevels: Record<string, number>;
+
+  setTokens: number;
+  setPiecesDropped: number;
+  milestoneBossesKilled: number;
+
+  lootByRarity: Record<string, number>;
+  reinforcementsBought: number;
+
+  finalStats: {
+    level: number;
+    strength: number;
+    stamina: number;
+    agility: number;
+    intellect: number;
+    spirit: number;
+    armor: number;
+    maxHp: number;
+    dps: number;
+    ehp: number;
+    critChance: number;
+    dodgeChance: number;
+  };
+
+  weaponRarity: string;
+  samples: SimSample[];
+
+  /** Balance problems detected during the run. */
+  warnings: string[];
+}

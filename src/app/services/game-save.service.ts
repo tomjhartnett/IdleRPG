@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, OnDestroy } from '@angular/core';
 import { SaveLoadService, SaveData } from './save-load.service';
 import { PlayerManagementService } from './player-management.service';
 import { CombatManagerService } from './combat-manager.service';
@@ -6,14 +6,21 @@ import { RelicManagerService } from './relic-manager.service';
 import { PrestigeService } from './prestige.service';
 import { ItemGeneratorService } from './item-generator.service';
 import { TutorialService } from './tutorial.service';
+import { FeatureUnlockService } from './feature-unlock.service';
 import { take } from 'rxjs';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
-import { serializeVault, deserializeVault, SetVault } from '../models/set-vault.model';
+import { serializeVault, deserializeVault } from '../models/set-vault.model';
+import { BackendApiService } from './backend-api.service';
+import { environment } from '../../environments/environment';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
-export class GameSaveService extends SaveLoadService {
+export class GameSaveService extends SaveLoadService implements OnDestroy {
+  private autoSaveInterval?: any;
+
 
   constructor(
     private playerService: PlayerManagementService,
@@ -21,7 +28,9 @@ export class GameSaveService extends SaveLoadService {
     private relicService: RelicManagerService,
     private prestigeService: PrestigeService,
     private itemGenerator: ItemGeneratorService,
-    private tutorialService: TutorialService
+    private tutorialService: TutorialService,
+    private featureUnlockService: FeatureUnlockService,
+    private injector: Injector
   ) {
     super();
   }
@@ -99,8 +108,9 @@ export class GameSaveService extends SaveLoadService {
     this.combatService.clearAllTimeouts();
     this.combatService.combatEnded = true;
 
-    // Reset tutorials so they appear for new character
+    // Reset tutorials and feature unlocks so both appear for the new character
     this.tutorialService.resetTutorials();
+    this.featureUnlockService.resetUnlocks();
 
     // Generate first monster and start combat
     this.combatService.generateMonster();
@@ -177,7 +187,11 @@ export class GameSaveService extends SaveLoadService {
 
       // v2: Modifier system (placeholder for future integration)
       activeModifiers: [],
-      modifierSnapshot: null
+      modifierSnapshot: null,
+
+      // Onboarding state travels with the slot, not the browser
+      tutorialProgress: this.tutorialService.exportProgress(),
+      featureUnlocks: this.featureUnlockService.getSaveData()
     };
   }
 
@@ -264,6 +278,22 @@ export class GameSaveService extends SaveLoadService {
       this.playerService.setVault = deserializeVault(saveData.setVault);
     }
 
+    // Restore onboarding state. Saves written before this was slot-scoped have
+    // neither field, so reset to defaults rather than inheriting whatever the
+    // previously-loaded character left in memory.
+    this.tutorialService.stopActiveTutorial();
+    if (saveData.tutorialProgress) {
+      this.tutorialService.importProgress(saveData.tutorialProgress);
+    } else {
+      this.tutorialService.resetTutorials();
+    }
+
+    if (saveData.featureUnlocks) {
+      this.featureUnlockService.loadSaveData(saveData.featureUnlocks);
+    } else {
+      this.featureUnlockService.resetUnlocks();
+    }
+
     // IMPORTANT: Heal player to full HP/mana after loading
     // This fixes the bug where player starts at low HP after reload
     player.heal();
@@ -278,10 +308,23 @@ export class GameSaveService extends SaveLoadService {
    * Auto-save every N seconds
    */
   startAutoSave(intervalSeconds: number = 60): void {
-    setInterval(() => {
+    this.stopAutoSave();
+    this.autoSaveInterval = setInterval(() => {
       this.save(0); // Auto-save to slot 0
       console.log('Auto-saved');
     }, intervalSeconds * 1000);
+  }
+
+  /** Stop the autosave interval. Previously it ran forever once started. */
+  stopAutoSave(): void {
+    if (this.autoSaveInterval) {
+      clearInterval(this.autoSaveInterval);
+      this.autoSaveInterval = undefined;
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.stopAutoSave();
   }
 
   /**
@@ -303,5 +346,68 @@ export class GameSaveService extends SaveLoadService {
    */
   override deleteSave(slot: number): void {
     super.deleteSave(slot);
+  }
+
+  /**
+   * Override save to perform local save (super) and optionally sync to backend
+   */
+  override save(slot: number = 0): boolean {
+    const result = super.save(slot);
+
+    // If backend integration is enabled, push the save async
+    if ((environment as any).useBackend) {
+      try {
+        // Resolve backend service via injector
+        let api: BackendApiService | null = null;
+        try { api = this.injector.get(BackendApiService); } catch { api = null; }
+        if (!api) return result;
+        const payload = this.createSaveData();
+        api.saveSave(slot, payload).pipe(
+          catchError((_err: any) => {
+            console.error('Backend save failed, will continue using local save:', _err);
+            return of(null);
+          })
+        ).subscribe(() => {});
+      } catch (err) {
+        // If backend service cannot be resolved, fall back gracefully
+        // Do not treat as fatal — local save remains primary
+      }
+    }
+
+    return result;
+  }
+
+  /**
+   * Override load to attempt to merge/replace with backend save when available
+   */
+  override load(slot: number = 0): SaveData | null {
+    const local = super.load(slot);
+
+    if ((environment as any).useBackend) {
+      try {
+        let api: BackendApiService | null = null;
+        try { api = this.injector.get(BackendApiService); } catch { api = null; }
+        if (!api) return local;
+        api.getSave(slot).pipe(catchError((_err: any) => of(null as any))).subscribe((serverResp: any) => {
+           if (!serverResp || !serverResp.payload) return;
+           try {
+             const serverSave = serverResp.payload as SaveData;
+             const serverTs = serverSave.timestamp || 0;
+             const localTs = local?.timestamp || 0;
+             if (serverTs > localTs) {
+               this.applySaveData(serverSave);
+               super.save(slot);
+               console.log(`Applied backend save for slot ${slot} (server newer).`);
+             }
+           } catch (err) {
+             console.error('Failed to apply backend save:', err);
+           }
+         });
+       } catch (err) {
+         // ignore if backend cannot be reached/resolved
+       }
+     }
+
+    return local;
   }
 }

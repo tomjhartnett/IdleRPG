@@ -16,7 +16,7 @@ export function Memoize() {
     const cacheKey = `__memoized_${propertyKey}`;
     const invalidateKey = `__memoized_${propertyKey}_invalid`;
 
-    descriptor.get = function () {
+    descriptor.get = function (this: any) {
       // Check if we have a cached value and it's still valid
       if (this[cacheKey] !== undefined && !this[invalidateKey]) {
         return this[cacheKey];
@@ -78,7 +78,7 @@ export function MemoizeWithTTL(ttlMs: number) {
     const cacheKey = `__memoized_ttl_${propertyKey}`;
     const timestampKey = `__memoized_ttl_${propertyKey}_ts`;
 
-    descriptor.get = function () {
+    descriptor.get = function (this: any) {
       const now = Date.now();
       const lastUpdate = this[timestampKey] || 0;
 

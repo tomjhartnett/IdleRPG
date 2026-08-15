@@ -1,0 +1,149 @@
+.unlock-notification {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 10001;
+  animation: slideInRight 0.5s ease-out, pulse 2s ease-in-out infinite 0.5s;
+}
+
+.unlock-content {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: 3px solid var(--accent);
+  border-radius: var(--border-radius);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.6), 0 0 40px rgba(245, 158, 11, 0.4);
+  padding: var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.unlock-icon {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rotatePulse 2s ease-in-out infinite;
+}
+
+.unlock-icon mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--bg-primary);
+}
+
+.unlock-text {
+  flex: 1;
+}
+
+.unlock-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  animation: glow 2s ease-in-out infinite;
+}
+
+.unlock-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.unlock-description {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dismiss-button {
+  flex-shrink: 0;
+  color: white;
+}
+
+.dismiss-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes rotatePulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-5deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent);
+  }
+  50% {
+    text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .unlock-notification {
+    top: 60px;
+    right: 10px;
+    left: 10px;
+  }
+
+  .unlock-content {
+    min-width: auto;
+    max-width: none;
+  }
+
+  .unlock-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .unlock-icon mat-icon {
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .unlock-name {
+    font-size: 18px;
+  }
+
+  .unlock-description {
+    font-size: 13px;
+  }
+}
+

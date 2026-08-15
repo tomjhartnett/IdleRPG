@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ItemGeneratorService } from './item-generator.service';
 import { RelicManagerService } from './relic-manager.service';
 import { Weapon, Armor, Shield } from '../models/item.model';
+import { withSeededRandom } from '../utils/combat-math';
 
 describe('ItemGeneratorService', () => {
   let service: ItemGeneratorService;
@@ -463,11 +464,16 @@ describe('ItemGeneratorService', () => {
 
   describe('Item quality', () => {
     it('should generate items with variable quality', () => {
-      const qualities = new Set();
-      for (let i = 0; i < 20; i++) {
-        const weapon = service.generateItem(5, 'Rare', 'Main Hand') as Weapon;
-        qualities.add(weapon.minDamagePercent);
-      }
+      // Seeded so this can't flake: 20 unseeded draws can legitimately collide on
+      // a single quality bucket, which used to fail the build at random.
+      const qualities = withSeededRandom(20240815, () => {
+        const seen = new Set();
+        for (let i = 0; i < 20; i++) {
+          const weapon = service.generateItem(5, 'Rare', 'Main Hand') as Weapon;
+          seen.add(weapon.minDamagePercent);
+        }
+        return seen;
+      });
       expect(qualities.size).toBeGreaterThan(1);
     });
 

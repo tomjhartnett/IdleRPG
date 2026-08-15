@@ -26,6 +26,7 @@ export class AppComponent implements OnInit, OnDestroy {
   mouseY: number = 0;
 
   private destroy$ = new Subject<void>();
+  private autoSaveInterval?: any;
 
   @HostListener('document:mousemove', ['$event'])
   onMouseMove(event: MouseEvent): void {
@@ -101,6 +102,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.tutorialService.getPageNavigation().pipe(
       takeUntil(this.destroy$)
     ).subscribe(page => {
+      if (!this.inGame) return;
       console.log(`📄 Tutorial requested page change to: ${page}`);
       this.changePage(page);
     });
@@ -117,7 +119,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.handleRouteChange();
 
     // Start autosave every 60 seconds (only saves if slot is active)
-    setInterval(async () => {
+    this.autoSaveInterval = setInterval(async () => {
       if (this.inGame) {
         await this.saveSlotManager.saveCurrentSlot();
       }
@@ -127,7 +129,8 @@ export class AppComponent implements OnInit, OnDestroy {
     const settings = this.saveSlotManager.getSettingsValue();
     this.combatManagerService.showPercents = settings.showPercents;
     this.combatManagerService.is_testing_mode = settings.autoMode;
-    this.combatManagerService.is_slow_test_mode = settings.fastMode;
+    // `fastMode: true` means fast. The engine flag is its inverse.
+    this.combatManagerService.is_slow_test_mode = !settings.fastMode;
 
     // Subscribe to settings changes
     this.saveSlotManager.getSettings().pipe(
@@ -135,7 +138,8 @@ export class AppComponent implements OnInit, OnDestroy {
     ).subscribe(settings => {
       this.combatManagerService.showPercents = settings.showPercents;
       this.combatManagerService.is_testing_mode = settings.autoMode;
-      this.combatManagerService.is_slow_test_mode = settings.fastMode;
+      // `fastMode: true` means fast. The engine flag is its inverse.
+    this.combatManagerService.is_slow_test_mode = !settings.fastMode;
     });
   }
 
@@ -143,6 +147,13 @@ export class AppComponent implements OnInit, OnDestroy {
     // Complete the destroy subject to unsubscribe from all observables
     this.destroy$.next();
     this.destroy$.complete();
+
+    // The autosave interval outlives the component otherwise - it keeps firing
+    // (and saving) after teardown, and holds the browser open in tests.
+    if (this.autoSaveInterval) {
+      clearInterval(this.autoSaveInterval);
+      this.autoSaveInterval = undefined;
+    }
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -159,6 +170,7 @@ export class AppComponent implements OnInit, OnDestroy {
       // Show dev page
       this.showDevPage = true;
       this.inGame = false;
+      this.tutorialService.stopActiveTutorial();
     } else if (url.includes('/game/')) {
       // Show game
       this.showDevPage = false;
@@ -191,6 +203,9 @@ export class AppComponent implements OnInit, OnDestroy {
       this.showDevPage = false;
       this.inGame = false;
       this.currentPage = 'home';
+
+      // Tutorials belong to an active game - don't let one bleed onto the menu
+      this.tutorialService.stopActiveTutorial();
     }
   }
 

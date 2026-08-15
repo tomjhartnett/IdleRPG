@@ -59,7 +59,10 @@ export function temperWeapon(
   }
 
   // Check if already at cap
-  if (weapon.minDamage >= weapon.maxMinDamage) {
+  const currentMinDamage = Math.ceil(weapon._minDamage * weapon.reinforceMultiplier);
+  const maxMinDamage = Math.ceil(weapon._maxMinDamage * weapon.reinforceMultiplier);
+
+  if (currentMinDamage >= maxMinDamage) {
     return {
       success: false,
       goldSpent: 0,
@@ -67,7 +70,7 @@ export function temperWeapon(
     };
   }
 
-  const cost = calculateTemperCost(weapon, weapon.minDamage, weapon.maxMinDamage);
+  const cost = calculateTemperCost(weapon, currentMinDamage, maxMinDamage);
 
   if (playerGold < cost) {
     return {
@@ -78,11 +81,12 @@ export function temperWeapon(
   }
 
   // Increase min damage by 10% of remaining gap
-  const gap = weapon.maxMinDamage - weapon.minDamage;
+  const gap = maxMinDamage - currentMinDamage;
   const increase = Math.max(1, Math.ceil(gap * 0.1));
-  const newMin = Math.min(weapon.maxMinDamage, weapon.minDamage + increase);
+  const newMin = Math.min(maxMinDamage, currentMinDamage + increase);
 
-  weapon.minDamage = newMin;
+  // Update the base min damage value (accounting for reinforce multiplier)
+  weapon._minDamage = Math.ceil(newMin / weapon.reinforceMultiplier);
 
   return {
     success: true,
@@ -107,7 +111,10 @@ export function temperArmor(
   }
 
   // Check if already at cap
-  if (armor.armor >= armor.maxArmor) {
+  const currentArmor = Math.ceil(armor._armor * armor.reinforceMultiplier);
+  const maxArmor = Math.ceil(armor._maxArmor * armor.reinforceMultiplier);
+
+  if (currentArmor >= maxArmor) {
     return {
       success: false,
       goldSpent: 0,
@@ -115,7 +122,7 @@ export function temperArmor(
     };
   }
 
-  const cost = calculateTemperCost(armor, armor.armor, armor.maxArmor);
+  const cost = calculateTemperCost(armor, currentArmor, maxArmor);
 
   if (playerGold < cost) {
     return {
@@ -126,11 +133,12 @@ export function temperArmor(
   }
 
   // Increase armor by 10% of remaining gap
-  const gap = armor.maxArmor - armor.armor;
+  const gap = maxArmor - currentArmor;
   const increase = Math.max(1, Math.ceil(gap * 0.1));
-  const newArmor = Math.min(armor.maxArmor, armor.armor + increase);
+  const newArmor = Math.min(maxArmor, currentArmor + increase);
 
-  armor.armor = newArmor;
+  // Update the base armor value (accounting for reinforce multiplier)
+  armor._armor = Math.ceil(newArmor / armor.reinforceMultiplier);
 
   return {
     success: true,
@@ -285,11 +293,15 @@ export function validateSmithingOperation(
 
   if (operation === 'temper') {
     if (item instanceof Weapon) {
-      if (item.minDamage >= item.maxMinDamage) {
+      const currentMinDamage = Math.ceil(item._minDamage * item.reinforceMultiplier);
+      const maxMinDamage = Math.ceil(item._maxMinDamage * item.reinforceMultiplier);
+      if (currentMinDamage >= maxMinDamage) {
         return { valid: false, reason: 'Already at max' };
       }
     } else if (item instanceof Armor || item instanceof Shield) {
-      if (item.armor >= item.maxArmor) {
+      const currentArmor = Math.ceil(item._armor * item.reinforceMultiplier);
+      const maxArmor = Math.ceil(item._maxArmor * item.reinforceMultiplier);
+      if (currentArmor >= maxArmor) {
         return { valid: false, reason: 'Already at max' };
       }
     } else {

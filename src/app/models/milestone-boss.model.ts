@@ -41,7 +41,6 @@ export function isMilestoneBossLevel(level: number): boolean {
 
 /**
  * Check if player is at a regular boss level (every 50 levels)
- * This is now the same as milestone bosses
  */
 export function isRegularBossLevel(level: number): boolean {
   return isMilestoneBossLevel(level);
@@ -148,7 +147,7 @@ export function awardBossRewards(
 /**
  * Milestone boss levels
  */
-export const MILESTONE_BOSS_LEVELS = [5, 10, 25, 50];
+export const MILESTONE_BOSS_LEVELS = [50, 100, 150, 200];
 
 /**
  * Milestone boss database
@@ -273,4 +272,3 @@ export function defeatBoss(boss: MilestoneBoss): void {
   boss.hasBeenDefeated = true;
   boss.timesDefeated++;
 }
-

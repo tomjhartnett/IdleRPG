@@ -127,11 +127,11 @@ describe('CombatManagerService - Set Tokens & Research Credits', () => {
   });
 
   describe('Set Tokens', () => {
-    it('should award set tokens on milestone boss kill at level 25', (done) => {
+    it('should award set tokens on milestone boss kill at level 50', (done) => {
       const initialTokens = playerService.setTokens;
 
-      // Set player to level 25 (milestone)
-      playerService.player.level = 25;
+      // Set player to level 50 (milestone)
+      playerService.player.level = 50;
       playerService.player.xp = 0;
       service._currentMonster.currentHp = 0;
       playerService.player.currentHp = playerService.player.maxHp;
@@ -207,7 +207,7 @@ describe('CombatManagerService - Set Tokens & Research Credits', () => {
       const initialCredits = playerService.researchCredits;
       const initialTokens = playerService.setTokens;
 
-      playerService.player.level = 25;
+      playerService.player.level = 50;
       playerService.player.xp = 0;
       service._currentMonster.currentHp = 0;
       playerService.player.currentHp = playerService.player.maxHp;
