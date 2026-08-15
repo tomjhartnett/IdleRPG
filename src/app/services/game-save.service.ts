@@ -8,6 +8,7 @@ import { ItemGeneratorService } from './item-generator.service';
 import { TutorialService } from './tutorial.service';
 import { FeatureUnlockService } from './feature-unlock.service';
 import { RunHistoryService } from './run-history.service';
+import { EncounterService } from './encounter.service';
 import { take } from 'rxjs';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
 import { serializeVault, deserializeVault } from '../models/set-vault.model';
@@ -32,6 +33,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     private tutorialService: TutorialService,
     private featureUnlockService: FeatureUnlockService,
     private runHistory: RunHistoryService,
+    private encounterService: EncounterService,
     private injector: Injector
   ) {
     super();
@@ -114,6 +116,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.tutorialService.resetTutorials();
     this.featureUnlockService.resetUnlocks();
     this.runHistory.reset();
+    this.encounterService.reset();
 
     // Generate first monster and start combat
     this.combatService.generateMonster();
@@ -195,7 +198,8 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       // Onboarding state travels with the slot, not the browser
       tutorialProgress: this.tutorialService.exportProgress(),
       featureUnlocks: this.featureUnlockService.getSaveData(),
-      runHistory: this.runHistory.getSaveData()
+      runHistory: this.runHistory.getSaveData(),
+      encounter: this.encounterService.getSaveData()
     };
   }
 
@@ -299,6 +303,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     }
 
     this.runHistory.loadSaveData(saveData.runHistory);
+    this.encounterService.loadSaveData(saveData.encounter);
 
     // IMPORTANT: Heal player to full HP/mana after loading
     // This fixes the bug where player starts at low HP after reload

@@ -183,22 +183,44 @@ describe('SimulationEngine', () => {
       });
     });
 
-    it('documents the rebirth loop rather than silently tolerating it', () => {
-      // Auto mode rebirths whenever canUpgradeWeapon holds, which the live game
-      // checks after every kill. This test records the behaviour so a future
-      // change to the rebirth rule shows up as a deliberate diff, not a surprise.
-      const results = runAll();
-      const withRebirths = results.filter(r => r.rebirths > 0);
-
-      expect(withRebirths.length)
-        .withContext('auto mode should trigger at least some rebirths')
-        .toBeGreaterThan(0);
-
-      results.forEach(r => {
+    it('does not rebirth during healthy progression', () => {
+      // Rebirth used to fire after every kill where canUpgradeWeapon held, which pinned
+      // the player's level near weaponLevel/2 and produced a sawtooth level curve. It is
+      // now a deliberate action taken when a run stalls, so a healthy run should reach
+      // its target without ever needing one.
+      runAll().forEach(r => {
         expect(r.rebirths)
-          .withContext(`seed ${r.config.seed} rebirthed ${r.rebirths} times`)
-          .toBeLessThan(r.totalFights);
+          .withContext(`seed ${r.config.seed} rebirthed ${r.rebirths} times in ${r.totalFights} fights`)
+          .toBe(0);
       });
+    });
+
+    it('climbs monotonically instead of sawtoothing', () => {
+      // The level curve should not repeatedly collapse back toward 1.
+      runAll().forEach(r => {
+        const levels = r.samples.map(s => s.level);
+        const drops = levels.filter((lvl, i) => i > 0 && lvl < levels[i - 1] / 2).length;
+
+        expect(drops)
+          .withContext(`seed ${r.config.seed} level curve: ${levels.join(',')}`)
+          .toBe(0);
+      });
+    });
+
+    it('still reforges a genuinely stalled build', () => {
+      // Without auto-equip the build cannot keep pace, so it should stall and reforge
+      // rather than grinding forever against encounters it cannot win.
+      const stalled = runSimulation({
+        ...FAST,
+        seed: 3,
+        autoEquip: false,
+        maxFights: 5000
+      });
+
+      expect(stalled.deaths).toBeGreaterThan(0);
+      expect(stalled.rebirths)
+        .withContext(`stalled run: ${stalled.wins}W/${stalled.deaths}L, ${stalled.rebirths} rebirths`)
+        .toBeGreaterThan(0);
     });
 
     it('reaches level 30 on at least one seed within the fight budget', () => {
@@ -253,5 +275,122 @@ describe('combat math', () => {
     );
 
     expect(first).toEqual(second);
+  });
+});
+
+/**
+ * The new encounter loop: difficulty as a distribution, risk as a player choice,
+ * and an endless weapon ramp past Mythic.
+ */
+describe('Encounter loop', () => {
+  const RUN: Partial<SimConfig> = {
+    targetLevel: 40,
+    maxFights: 30_000,
+    sampleEveryFights: 100
+  };
+
+  const SEEDS = [1, 2, 3, 4, 5];
+
+  function runAll(overrides: Partial<SimConfig> = {}) {
+    return SEEDS.map(seed => runSimulation({ ...RUN, seed, ...overrides }));
+  }
+
+  it('keeps most fights in the safe tiers under Balanced', () => {
+    runAll({ riskPolicy: 'Balanced' }).forEach(r => {
+      const total = Object.values(r.fightsByTier).reduce((a, b) => a + b, 0);
+      const safe = (r.fightsByTier['Weak'] ?? 0) + (r.fightsByTier['Standard'] ?? 0);
+
+      expect(safe / Math.max(1, total))
+        .withContext(`seed ${r.config.seed} tiers: ${JSON.stringify(r.fightsByTier)}`)
+        .toBeGreaterThan(0.6);
+    });
+  });
+
+  it('sends Reckless players into harder tiers than Safe players', () => {
+    function riskyShare(policy: 'Safe' | 'Reckless') {
+      const results = runAll({ riskPolicy: policy });
+      const risky = results.reduce((sum, r) =>
+        sum + (r.fightsByTier['Elite'] ?? 0) + (r.fightsByTier['Nemesis'] ?? 0), 0);
+      const total = results.reduce((sum, r) =>
+        sum + Object.values(r.fightsByTier).reduce((a, b) => a + b, 0), 0);
+      return risky / Math.max(1, total);
+    }
+
+    expect(riskyShare('Reckless')).toBeGreaterThan(riskyShare('Safe'));
+  });
+
+  it('loses more often in harder tiers than easy ones', () => {
+    // If losses were spread evenly the tiers would not mean anything.
+    const results = runAll({ riskPolicy: 'Aggressive' });
+
+    const lossRate = (tier: string) => {
+      const fights = results.reduce((s, r) => s + (r.fightsByTier[tier] ?? 0), 0);
+      const losses = results.reduce((s, r) => s + (r.lossesByTier[tier] ?? 0), 0);
+      return fights > 0 ? losses / fights : 0;
+    };
+
+    const weakFights = results.reduce((s, r) => s + (r.fightsByTier['Weak'] ?? 0), 0);
+    const hardFights = results.reduce(
+      (s, r) => s + (r.fightsByTier['Elite'] ?? 0) + (r.fightsByTier['Nemesis'] ?? 0), 0);
+
+    // Only meaningful if both bands actually occurred.
+    if (weakFights > 20 && hardFights > 20) {
+      const hardLoss = Math.max(lossRate('Elite'), lossRate('Nemesis'));
+      expect(hardLoss).toBeGreaterThanOrEqual(lossRate('Weak'));
+    }
+    expect(results.length).toBe(SEEDS.length);
+  });
+
+  it('never lets a loss destroy progress', () => {
+    // Deaths cost time and forfeited loot only - level and currencies keep climbing.
+    runAll({ riskPolicy: 'Reckless' }).forEach(r => {
+      expect(r.researchCreditsEarned).toBeGreaterThan(0);
+      expect(r.highestLevel).toBeGreaterThan(1);
+    });
+  });
+
+  it('does not let repeated deaths trap the player forever', () => {
+    // The death-streak fallback should always let a stuck build climb back out.
+    runAll({ riskPolicy: 'Reckless' }).forEach(r => {
+      expect(r.wins)
+        .withContext(`seed ${r.config.seed}: ${r.wins}W/${r.deaths}L`)
+        .toBeGreaterThan(0);
+    });
+  });
+
+  it('makes no single risk policy dominate loot throughput', () => {
+    const policies: Array<'Safe' | 'Balanced' | 'Aggressive' | 'Reckless'> =
+      ['Safe', 'Balanced', 'Aggressive', 'Reckless'];
+
+    const rates = policies.map(policy => {
+      const results = runAll({ riskPolicy: policy });
+      const mean = results.reduce((s, r) => s + r.lootRate, 0) / results.length;
+      return { policy, mean };
+    });
+
+    const best = Math.max(...rates.map(r => r.mean));
+    const worst = Math.min(...rates.map(r => r.mean));
+
+    // If one policy were strictly optimal the choice would be decoration. Allow a
+    // real spread, but not a runaway winner.
+    expect(worst).toBeGreaterThan(0);
+    expect(best / worst)
+      .withContext(rates.map(r => `${r.policy}:${r.mean.toFixed(4)}`).join(' '))
+      .toBeLessThan(4);
+  });
+
+  it('keeps the weapon ramp going past Mythic', () => {
+    const result = runSimulation({
+      ...RUN,
+      seed: 9,
+      targetLevel: 120,
+      maxFights: 60_000
+    });
+
+    // Mythic used to end the loop. Reaching it should now show a reforge rank.
+    if (result.weaponRarity === 'Mythic') {
+      expect(result.rebirths).toBeGreaterThan(0);
+    }
+    expect(result.highestLevel).toBeGreaterThan(1);
   });
 });

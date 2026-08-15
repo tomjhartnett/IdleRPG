@@ -2,6 +2,8 @@
  * Types for the headless balance simulation.
  */
 
+import { RiskPolicy, EncounterTier } from '../models/encounter.model';
+
 export type SimClass = 'warrior' | 'rogue' | 'mage';
 
 export interface SimConfig {
@@ -23,6 +25,10 @@ export interface SimConfig {
   spendSmithing: boolean;
   /** Record a progression sample every N fights. 0 disables sampling. */
   sampleEveryFights: number;
+  /** Encounter risk appetite. */
+  riskPolicy: RiskPolicy;
+  /** Seconds of downtime after a loss. */
+  recoverySeconds: number;
 }
 
 export const DEFAULT_SIM_CONFIG: SimConfig = {
@@ -34,7 +40,9 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
   autoEquip: true,
   spendResearch: true,
   spendSmithing: true,
-  sampleEveryFights: 100
+  sampleEveryFights: 100,
+  riskPolicy: 'Balanced',
+  recoverySeconds: 3
 };
 
 /** One row of the progression curve. */
@@ -79,6 +87,14 @@ export interface SimResult {
   milestoneBossesKilled: number;
 
   lootByRarity: Record<string, number>;
+  /** How many fights landed in each encounter tier. */
+  fightsByTier: Record<string, number>;
+  /** How many losses occurred in each encounter tier. */
+  lossesByTier: Record<string, number>;
+  /** Total loot multiplier accumulated from wins, a proxy for reward throughput. */
+  lootValueEarned: number;
+  /** Loot value per simulated second - the number balance is built around. */
+  lootRate: number;
   reinforcementsBought: number;
 
   finalStats: {

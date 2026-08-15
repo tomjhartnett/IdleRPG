@@ -67,6 +67,9 @@ export interface SaveData {
 
   /** Per-run history powering the rebirth recovery comparison. */
   runHistory?: any;
+
+  /** Player-chosen risk policy for encounter selection. */
+  encounter?: any;
 }
 
 export interface SaveMetadata {

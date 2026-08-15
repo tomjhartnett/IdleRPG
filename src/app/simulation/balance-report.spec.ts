@@ -101,6 +101,43 @@ describe('Balance report', () => {
     expect(r.samples.length).toBeGreaterThan(0);
   });
 
+  it('prints the risk policy comparison', () => {
+    line('');
+    line('='.repeat(100));
+    line('RISK POLICY - target level 60, mean of seeds 1-5');
+    line('='.repeat(100));
+    line('policy       lootRate   peak   fights  win%    deaths  tiers');
+
+    (['Safe', 'Balanced', 'Aggressive', 'Reckless'] as const).forEach(policy => {
+      const results = [1, 2, 3, 4, 5].map(seed =>
+        runSimulation({ ...BASE, seed, riskPolicy: policy }));
+
+      const mean = (pick: (r: SimResult) => number) =>
+        results.reduce((s, r) => s + pick(r), 0) / results.length;
+
+      const tiers: Record<string, number> = {};
+      results.forEach(r => Object.entries(r.fightsByTier).forEach(([t, n]) => {
+        tiers[t] = (tiers[t] ?? 0) + n;
+      }));
+      const totalFights = Object.values(tiers).reduce((a, b) => a + b, 0) || 1;
+      const tierSummary = ['Weak', 'Standard', 'Strong', 'Elite', 'Nemesis']
+        .map(t => `${t[0]}${Math.round(((tiers[t] ?? 0) / totalFights) * 100)}%`)
+        .join(' ');
+
+      line(
+        `${policy.padEnd(13)}` +
+        `${mean(r => r.lootRate).toFixed(4).padEnd(11)}` +
+        `${Math.round(mean(r => r.highestLevel)).toString().padEnd(7)}` +
+        `${Math.round(mean(r => r.totalFights)).toString().padEnd(8)}` +
+        `${(mean(r => r.wins / Math.max(1, r.totalFights)) * 100).toFixed(1).padEnd(8)}` +
+        `${Math.round(mean(r => r.deaths)).toString().padEnd(8)}` +
+        tierSummary
+      );
+    });
+
+    expect(true).toBe(true);
+  });
+
   it('prints every balance warning the engine raised', () => {
     line('');
     line('='.repeat(100));

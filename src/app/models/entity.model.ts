@@ -1,3 +1,4 @@
+import {AffixId} from "./monster-affix.model";
 import {InventorySet} from "./inventory-set.model";
 import {Item} from "./item.model";
 import {Skill} from "./skill.model";
@@ -219,6 +220,23 @@ export class Player extends Entity {
 export class Monster extends Entity {
   name = "Monster";
   rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss";
+
+  /**
+   * Combat affixes for this encounter. These change how the fight plays (armour,
+   * evasion, lifesteal, retaliation...) as opposed to the naming suffixes in
+   * MONSTER_AFFIX_BONUSES, which feed the player's Bestiary bonuses.
+   */
+  affixes: AffixId[] = [];
+
+  /**
+   * Set when an encounter tier scales this monster's health. `maxHp` is otherwise
+   * derived from level and stats, so a tier multiplier needs somewhere to live.
+   */
+  maxHpOverride?: number;
+
+  override get maxHp(): number {
+    return this.maxHpOverride ?? super.maxHp;
+  }
   MAX_MONSTER_IMAGES = 6;
   image: string = `monster_` + (this.getRandomInt(this.MAX_MONSTER_IMAGES) + 1);
   agility: number;

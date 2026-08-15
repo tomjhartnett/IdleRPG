@@ -1,0 +1,167 @@
+.encounter-panel {
+  background: var(--bg-secondary, #1e293b);
+  border: 1px solid var(--border-color, #334155);
+  border-radius: var(--border-radius, 6px);
+  padding: 12px 16px;
+  margin-top: 8px;
+}
+
+/* Identity ---------------------------------------------------------------- */
+
+.encounter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.encounter-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.monster-name {
+  color: var(--text-primary, #f1f5f9);
+  font-weight: 600;
+}
+
+.monster-meta {
+  color: var(--text-muted, #64748b);
+  font-size: 12px;
+}
+
+.tier-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+}
+
+.tier-weak     { color: #94a3b8; }
+.tier-standard { color: #38bdf8; }
+.tier-strong   { color: #a78bfa; }
+.tier-elite    { color: #fb923c; }
+.tier-nemesis  { color: #f87171; }
+
+/* Rating ------------------------------------------------------------------ */
+
+.encounter-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.danger-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.danger-favored { background: rgba(34, 197, 94, 0.18);  color: #22c55e; }
+.danger-even    { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+.danger-high    { background: rgba(248, 113, 113, 0.18); color: #f87171; }
+
+.loot-chip {
+  font-size: 12px;
+  color: #fbbf24;
+}
+
+.tier-description {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-secondary, #94a3b8);
+}
+
+/* Affixes ----------------------------------------------------------------- */
+
+.affix-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.affix {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12px;
+  cursor: help;
+}
+
+.affix-name {
+  color: #fb923c;
+  font-weight: 600;
+  min-width: 92px;
+}
+
+.affix-desc {
+  color: var(--text-secondary, #94a3b8);
+}
+
+/* Risk policy ------------------------------------------------------------- */
+
+.risk-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color, #334155);
+}
+
+.risk-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 6px;
+}
+
+.risk-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.risk-option {
+  padding: 5px 12px;
+  font-size: 12px;
+  border-radius: var(--border-radius, 6px);
+  border: 1px solid var(--border-color, #334155);
+  background: transparent;
+  color: var(--text-secondary, #94a3b8);
+  cursor: pointer;
+}
+
+.risk-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary, #f1f5f9);
+}
+
+.risk-option.active {
+  background: var(--primary, #3b82f6);
+  border-color: var(--primary, #3b82f6);
+  color: #fff;
+  font-weight: 600;
+}
+
+.risk-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted, #64748b);
+  min-height: 14px;
+}
+
+.recovery-notice {
+  margin-top: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: var(--border-radius, 6px);
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}

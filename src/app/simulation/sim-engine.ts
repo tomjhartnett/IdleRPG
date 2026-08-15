@@ -39,12 +39,42 @@ import {
 import { addOrUpgradeSetItem } from '../models/set-vault.model';
 import { canDropSetItem, getSetForDrop, getSlotForSetDrop } from '../models/set-drop.model';
 import { SimConfig, SimResult, SimSample, DEFAULT_SIM_CONFIG, SimClass } from './sim-types';
+import {
+  EncounterPlan,
+  planEncounter,
+  rollTier,
+  rollAffixes,
+  allowedTiersAfterDeaths,
+  estimateWinChance,
+  dangerFromWinChance,
+  ENCOUNTER_TIERS,
+  TIER_ORDER
+} from '../models/encounter.model';
+import {
+  AffixId,
+  affixLootBonus,
+  affixDamageReduction,
+  affixDodgeChance,
+  affixOutgoingDamageMultiplier,
+  affixAttackSpeedMultiplier,
+  affixIncomingDamageMultiplier,
+  affixLifesteal,
+  affixRetaliation,
+  affixRegenPerSecond
+} from '../models/monster-affix.model';
 
 /** In-game milliseconds per unit of attack speed, matching defaultTick at normal speed. */
 const TICK_MS = 1000;
 
 /** Guard against a fight that can never resolve (e.g. both sides at 0 dps). */
 const MAX_SWINGS_PER_FIGHT = 10_000;
+
+/**
+ * How many consecutive losses count as a stalled run worth reforging out of.
+ * Matches the point at which the encounter generator has already dropped the player
+ * to its safest tier.
+ */
+const REBIRTH_AFTER_DEATHS = 6;
 
 interface Combatant {
   attacks: AttackProfile[];
@@ -80,6 +110,12 @@ export class SimulationEngine {
   private warnings: string[] = [];
   /** Levels at which a rebirth fired, used to detect thrash. */
   private rebirthLevels: number[] = [];
+  private fightsByTier: Record<string, number> = {};
+  private lossesByTier: Record<string, number> = {};
+  private lootValueEarned = 0;
+  private consecutiveDeaths = 0;
+  private currentPlan: EncounterPlan | null = null;
+  private currentWeaponTier = 'Common';
 
   /**
    * Run a simulation. Pure with respect to global state: Math.random is restored
@@ -116,6 +152,11 @@ export class SimulationEngine {
     this.samples = [];
     this.warnings = [];
     this.rebirthLevels = [];
+    this.fightsByTier = {};
+    this.lossesByTier = {};
+    this.lootValueEarned = 0;
+    this.consecutiveDeaths = 0;
+    this.currentPlan = null;
 
     this.relicService = new RelicManagerService();
     this.itemGenerator = new ItemGeneratorService(this.relicService);
@@ -162,9 +203,20 @@ export class SimulationEngine {
 
       if (playerWon) {
         this.wins++;
+        this.consecutiveDeaths = 0;
+        this.lootValueEarned += this.currentPlan?.lootMultiplier ?? 1;
         this.awardKill(monster);
       } else {
         this.deaths++;
+        this.consecutiveDeaths++;
+
+        if (this.currentPlan) {
+          const tier = this.currentPlan.tier;
+          this.lossesByTier[tier] = (this.lossesByTier[tier] ?? 0) + 1;
+        }
+
+        // A loss costs time and yields nothing. It never destroys progress.
+        this.simTimeMs += this.config.recoverySeconds * 1000;
         if (!this.config.autoMode) {
           this.warnings.push(
             `Run ended at level ${this.players.player.level}: died with autoMode off.`
@@ -188,8 +240,75 @@ export class SimulationEngine {
 
   private spawnMonster(): Monster {
     const level = this.players.player.level;
-    const rarity = isBossLevel(level) ? 'Boss' : this.rollMonsterRarity();
-    return new Monster(level, rarity, this.wins);
+    const isBoss = isBossLevel(level);
+    const rarity = isBoss ? 'Boss' : this.rollMonsterRarity();
+    const monster = new Monster(level, rarity, this.wins);
+
+    if (isBoss) {
+      // Bosses keep their scripted difficulty.
+      this.currentPlan = null;
+      return monster;
+    }
+
+    this.currentPlan = this.planEncounterFor(monster);
+    monster.affixes = this.currentPlan.affixes;
+    monster.maxHpOverride =
+      Math.max(1, Math.round(monster.maxHp * this.currentPlan.powerMultiplier));
+    monster.currentHp = monster.maxHp;
+
+    const tier = this.currentPlan.tier;
+    this.fightsByTier[tier] = (this.fightsByTier[tier] ?? 0) + 1;
+
+    return monster;
+  }
+
+  /**
+   * Roll an encounter for this monster, honouring the risk policy and the
+   * death-streak fallback that stops a stuck build grinding an unwinnable fight.
+   */
+  private planEncounterFor(monster: Monster): EncounterPlan {
+    const player = this.players.player;
+    const stats = {
+      playerDps: this.currentDps(),
+      playerEhp: player.EHP,
+      baseMonsterHp: monster.maxHp,
+      baseMonsterDps: this.estimateMonsterDps(monster)
+    };
+
+    const allowed = allowedTiersAfterDeaths(this.consecutiveDeaths);
+
+    if (allowed.length === TIER_ORDER.length) {
+      return planEncounter(this.config.riskPolicy, Math.random, stats);
+    }
+
+    const tier = rollTier(this.config.riskPolicy, Math.random, allowed);
+    const def = ENCOUNTER_TIERS[tier];
+    const affixes = rollAffixes(def.affixCount, Math.random);
+    const winChance = estimateWinChance(
+      stats.playerDps,
+      stats.playerEhp,
+      stats.baseMonsterHp * def.powerMultiplier,
+      stats.baseMonsterDps * def.powerMultiplier,
+      affixes
+    );
+
+    return {
+      tier,
+      affixes,
+      powerMultiplier: def.powerMultiplier,
+      lootMultiplier: def.lootMultiplier + affixLootBonus(affixes),
+      danger: dangerFromWinChance(winChance),
+      estimatedWinChance: winChance
+    };
+  }
+
+  private estimateMonsterDps(monster: Monster): number {
+    const weapon = this.itemGenerator.generateItem(
+      monster.level, 'Common', 'Main Hand'
+    ) as Weapon;
+    const avg = (weapon.minDamage + weapon.maxDamage) / 2;
+    const scaled = avg * (1 + monster.percentDmgUp / 100);
+    return weapon.attackSpeed > 0 ? scaled / weapon.attackSpeed : scaled;
   }
 
   private rollMonsterRarity(): 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' {
@@ -239,7 +358,9 @@ export class SimulationEngine {
     };
 
     const critDmgBonus = this.relicService.totalCritDmgBonus;
+    const affixes: AffixId[] = monster.affixes ?? [];
     let elapsed = 0;
+    let lastSwingAt = 0;
     let swings = 0;
 
     while (player.currentHp > 0 && monster.currentHp > 0 && swings < MAX_SWINGS_PER_FIGHT) {
@@ -264,18 +385,59 @@ export class SimulationEngine {
       const attack = bestSide.attacks[bestIndex];
       const isPlayerSwing = bestSide === playerSide;
 
-      const { damage } = rollAttack(
+      const { damage, wasCrit } = rollAttack(
         attack,
         isPlayerSwing ? player.critChance : monster.critChance,
         critDmgBonus
       );
 
+      const ctx = {
+        playerHpFraction: player.maxHp > 0 ? player.currentHp / player.maxHp : 0,
+        elapsedSeconds: elapsed / 1000,
+        wasCrit,
+        playerAttackSpeed: attack.attSpd
+      };
+
+      // Regeneration is applied over the interval since the previous swing so it
+      // scales with fight length rather than swing count.
+      const regen = affixRegenPerSecond(affixes, monster.maxHp);
+      if (regen > 0 && elapsed > lastSwingAt) {
+        const seconds = (elapsed - lastSwingAt) / 1000;
+        monster.currentHp = Math.min(
+          monster.maxHp,
+          monster.currentHp + regen * seconds
+        );
+      }
+      lastSwingAt = elapsed;
+
       if (isPlayerSwing) {
-        monster.takeDamage(damage);
+        let outgoing = damage;
+        outgoing *= affixIncomingDamageMultiplier(affixes, ctx);
+        outgoing *= 1 - affixDamageReduction(affixes);
+
+        if (Math.floor(Math.random() * 100) + 1 <= affixDodgeChance(affixes)) {
+          outgoing = 0;
+        }
+
+        monster.takeDamage(Math.max(0, Math.round(outgoing)));
+
+        const thorns = affixRetaliation(affixes, monster.maxHp, ctx);
+        if (thorns > 0) {
+          player.takeDamage(Math.round(thorns));
+        }
+
         bestSide.nextAt[bestIndex] = elapsed + attack.attSpd * playerSpeedMult;
       } else {
-        player.takeDamage(damage);
-        bestSide.nextAt[bestIndex] = elapsed + attack.attSpd * TICK_MS;
+        const outgoing = damage * affixOutgoingDamageMultiplier(affixes, ctx);
+        const dealt = player.takeDamage(Math.max(0, Math.round(outgoing)));
+
+        const healed = affixLifesteal(affixes, dealt);
+        if (healed > 0) {
+          monster.currentHp = Math.min(monster.maxHp, monster.currentHp + Math.round(healed));
+        }
+
+        bestSide.nextAt[bestIndex] =
+          elapsed + attack.attSpd * TICK_MS * affixAttackSpeedMultiplier(affixes, ctx);
       }
 
       swings++;
@@ -346,7 +508,6 @@ export class SimulationEngine {
 
     this.players.checkUnlocks();
     this.handleLoot(monster);
-    this.maybeRebirth();
   }
 
   private handleLoot(monster: Monster): void {
@@ -381,8 +542,11 @@ export class SimulationEngine {
       const slot = mainHand && mainHand.level * 3 < player.level ? 'Main Hand' : undefined;
       const avoidWeapon = !!mainHand && mainHand.level >= player.level;
       const minDropRarity = this.itemGenerator.getMinDropRarity(monster.rarity);
+      // Harder encounters roll loot as though the monster were higher level, matching
+      // CombatManagerService so the simulation predicts the real reward curve.
+      const lootMultiplier = this.currentPlan?.lootMultiplier ?? 1;
       reward = this.itemGenerator.generateItem(
-        Math.max(monster.level, player.level),
+        Math.max(monster.level, player.level) * lootMultiplier,
         'Random',
         slot,
         avoidWeapon,
@@ -427,17 +591,24 @@ export class SimulationEngine {
   }
 
   /**
-   * Auto mode rebirths whenever the main hand is eligible - which the live game
-   * checks after every kill, not only on death. Modelled faithfully so the
-   * simulation reproduces the real level oscillation.
+   * Rebirth when the run has genuinely stalled.
+   *
+   * Rebirth is a deliberate player action, not something that fires after every kill.
+   * The simulation models a sensible player: reforge once the build can no longer make
+   * headway, which is what the death-streak fallback is already detecting.
    */
   private maybeRebirth(): void {
     if (!this.config.autoMode) return;
     if (!this.players.canUpgradeWeapon) return;
+    if (this.consecutiveDeaths < REBIRTH_AFTER_DEATHS) return;
 
     this.rebirthLevels.push(this.players.player.level);
     this.players.upgradeWeapon();
     this.rebirths++;
+    this.consecutiveDeaths = 0;
+
+    const weapon = this.players.player.inventorySet.slots.get('Main Hand');
+    this.currentWeaponTier = weapon?.tierLabel ?? 'Unknown';
   }
 
   // ---------------------------------------------------------------- spending
@@ -549,6 +720,12 @@ export class SimulationEngine {
       milestoneBossesKilled: this.milestoneKills,
 
       lootByRarity: { ...this.lootByRarity },
+      fightsByTier: { ...this.fightsByTier },
+      lossesByTier: { ...this.lossesByTier },
+      lootValueEarned: Math.round(this.lootValueEarned * 100) / 100,
+      lootRate: this.simTimeMs > 0
+        ? Math.round((this.lootValueEarned / (this.simTimeMs / 1000)) * 10000) / 10000
+        : 0,
       reinforcementsBought: this.reinforcements,
 
       finalStats: {

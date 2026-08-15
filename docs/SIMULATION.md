@@ -71,7 +71,54 @@ argument through the codebase. Same seed + same config => byte-identical result.
 }
 ```
 
-## What it found
+## What it found (after the encounter-loop rework)
+
+Run at target level 60, seeds 1-5, all four risk policies.
+
+### Risk policy is now a real trade-off
+
+| Policy | Loot rate | Win % | Deaths | Tier mix (Weak/Std/Strong/Elite/Nemesis) |
+|---|---|---|---|---|
+| Safe | 0.1413 | 91.1% | 15 | 53 / 43 / 4 / 0 / 0 |
+| Balanced | 0.1460 | 85.8% | 26 | 32 / 44 / 16 / 6 / 2 |
+| Aggressive | 0.1628 | 82.3% | 41 | 13 / 40 / 31 / 13 / 2 |
+| Reckless | 0.1732 | 78.9% | 44 | 5 / 23 / 39 / 23 / 10 |
+
+Riskier policies trade win rate for loot rate as intended, and the spread is 1.23x
+rather than a runaway. Reckless is currently mildly ahead for a strong auto-equipped
+build; for a weaker build the expected-value maths reverses the ordering (see the
+`expectedLootRate` tests). **Tuning lead:** if Reckless should not be the default best
+for a strong build, raise the recovery cost or lower the Elite/Nemesis loot multipliers.
+
+### Combat has a failure state again
+
+Win rate is now **78-95%** depending on policy, down from a flat 100%. Defensive stats
+and EHP now matter, and losses happen because the generator rolled a genuinely dangerous
+combination rather than because of arbitrary scaling.
+
+### The level curve is monotonic
+
+Before, the level sawtoothed (21 -> 8 -> 4 in ~75 fights) because rebirth fired after
+every kill. Now:
+
+```
+fight    25   50   75  100  125  150
+level    10   20   29   37   45   54
+```
+
+Rebirths during a healthy run: **0**. A stalled build (auto-equip disabled) still
+reforges 13 times, which is the mechanism working as intended.
+
+### What the simulation caught during development
+
+Both of these were introduced during the rework and found by the sim, not by play:
+
+- **Rebirth firing on ~80% of fights** (15,787 rebirths in 19,528 fights) after the
+  Mythic gate was removed from `canUpgradeWeapon`.
+- **DPS reported as Infinity**: `attackSpeed` is `_attackSpeed / powerMultiplier` rounded
+  to 2dp, so a high reforge rank rounded it to `0.00` and DPS divided by zero.
+
+## Earlier findings (pre-rework)
 
 Run at target level 60, seeds 1-5 and 42.
 

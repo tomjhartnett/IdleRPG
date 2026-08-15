@@ -14,6 +14,9 @@ import {FeatureUnlockService} from "./feature-unlock.service";
 import {Subscription} from "rxjs";
 import {rollAttack} from "../utils/combat-math";
 import {RunHistoryService} from "./run-history.service";
+import {EncounterService} from "./encounter.service";
+import {EncounterPlan} from "../models/encounter.model";
+import {affixDamageReduction, affixDodgeChance, affixOutgoingDamageMultiplier, affixAttackSpeedMultiplier, affixIncomingDamageMultiplier, affixLifesteal, affixRetaliation, affixRegenPerSecond} from "../models/monster-affix.model";
 
 @Injectable({
   providedIn: 'root'
@@ -32,6 +35,9 @@ export class CombatManagerService implements OnDestroy {
 
   /** Real timestamp the current fight began, for run-history timing. */
   private combatStartedAt = 0;
+
+  /** Tier and affixes rolled for the current fight. Null for scripted boss fights. */
+  currentEncounter: EncounterPlan | null = null;
 
   showPercents = false;
   isPaused = false;
@@ -75,7 +81,8 @@ export class CombatManagerService implements OnDestroy {
     private prestigeService: PrestigeService,
     private tutorialService: TutorialService,
     private featureUnlockService: FeatureUnlockService,
-    private runHistory: RunHistoryService
+    private runHistory: RunHistoryService,
+    private encounterService: EncounterService
   ) {
     if(this.is_testing_mode) {
       this.itemFilterService.setFiltering(true);
@@ -198,7 +205,47 @@ export class CombatManagerService implements OnDestroy {
     }
 
     const { damage, wasCrit } = this.calculateAttack(attack, critChance);
-    const finalDmg = target.takeDamage(damage);
+
+    const affixes = this._currentMonster.affixes ?? [];
+    const monster = this._currentMonster;
+    const playerAttacking = target instanceof Monster;
+    const ctx = {
+      playerHpFraction: player.maxHp > 0 ? player.currentHp / player.maxHp : 0,
+      elapsedSeconds: this.toGameSeconds(Date.now() - (this.combatStartedAt || Date.now())),
+      wasCrit,
+      playerAttackSpeed: attack.attSpd
+    };
+
+    let outgoing = damage;
+    if (playerAttacking) {
+      // Armoured and crit-resistant monsters blunt the player's damage.
+      outgoing *= affixIncomingDamageMultiplier(affixes, ctx);
+      outgoing *= 1 - affixDamageReduction(affixes);
+
+      // Nimble monsters dodge outright.
+      if (Math.floor(Math.random() * 100) + 1 <= affixDodgeChance(affixes)) {
+        outgoing = 0;
+      }
+    } else {
+      // Brutal hits harder, Executioner ramps up as the player weakens.
+      outgoing *= affixOutgoingDamageMultiplier(affixes, ctx);
+    }
+
+    const finalDmg = target.takeDamage(Math.max(0, Math.round(outgoing)));
+
+    if (playerAttacking) {
+      // Thorned retaliates against the attacker, scaled by weapon speed.
+      const thorns = affixRetaliation(affixes, monster.maxHp, ctx);
+      if (thorns > 0) {
+        player.takeDamage(Math.round(thorns));
+      }
+    } else if (finalDmg > 0) {
+      // Vampiric heals the monster for part of what it dealt.
+      const healed = affixLifesteal(affixes, finalDmg);
+      if (healed > 0) {
+        monster.currentHp = Math.min(monster.maxHp, monster.currentHp + Math.round(healed));
+      }
+    }
 
     this.recentAttacks.push({
       damage: finalDmg,
@@ -208,9 +255,13 @@ export class CombatManagerService implements OnDestroy {
     });
 
     if (target.currentHp > 0 && player.currentHp > 0) {
+      const baseInterval = playerAttacking
+        ? attack.attSpd * this.playerSpeedMult
+        : attack.attSpd * this.defaultTick * affixAttackSpeedMultiplier(affixes, ctx);
+
       this.setCombatTimeout(() => {
         this.doAttack(attack, critChance, target, combatId);
-      }, target instanceof Monster ? attack.attSpd * this.playerSpeedMult : attack.attSpd * this.defaultTick);
+      }, baseInterval);
     } else {
       this.endCombat();
     }
@@ -241,8 +292,13 @@ export class CombatManagerService implements OnDestroy {
 
     const player = this.playerManagementService.player;
 
-    // Handle player death in testing mode
+    // Feed the encounter service so repeated losses steer the player to safer tiers.
     const playerDied = player.currentHp <= 0;
+    if (playerDied) {
+      this.encounterService.recordLoss();
+    } else {
+      this.encounterService.recordWin();
+    }
     if (playerDied && !this.is_testing_mode) {
       // Player died and not in testing mode - combat ends with no rewards
       return;
@@ -359,17 +415,22 @@ export class CombatManagerService implements OnDestroy {
 
     this.playerManagementService.checkUnlocks();
 
-    // If player died in testing mode, heal and continue
+    // A loss costs time and the loot from that fight - never the run itself.
+    //
+    // This used to trigger a rebirth, which reset the character to level 1. Combined
+    // with the same check running after every *win*, the player's level was pinned near
+    // weaponLevel/2 and the level curve sawtoothed. Rebirth is now a deliberate choice
+    // made from the Reforge and Rebirth panel, and repeated deaths instead steer the
+    // encounter generator toward safer tiers (see EncounterService).
     if (playerDied && this.is_testing_mode) {
       this.playerManagementService.player.heal();
       this.playerManagementService.player.healMana();
-      if(this.playerManagementService.canUpgradeWeapon) {
-        this.performRebirth();
-        this.generateMonster();
-      } else {
-        this.generateMonster();
-      }
-      return; // Exit after healing and generating new monster
+
+      this.currentTimeout = setTimeout(
+        () => this.generateMonster(),
+        this.encounterService.recoverySeconds * this.defaultTick
+      );
+      return;
     }
 
     const mainHand = player.inventorySet.slots.get('Main Hand')! as Weapon;
@@ -452,8 +513,13 @@ export class CombatManagerService implements OnDestroy {
 
     // If no set item was dropped, generate normal loot
     if (!droppedSetItem) {
+      // Harder encounters roll loot as though the monster were higher level, so the
+      // extra risk is visible in the reward rather than being purely cosmetic.
+      const lootMultiplier = this.currentEncounter?.lootMultiplier ?? 1;
+      const lootLevel = Math.max(this._currentMonster.level, player.level) * lootMultiplier;
+
       this._rewardItem = this.itemGeneratorService.generateItem(
-        Math.max(this._currentMonster.level, player.level),
+        lootLevel,
         "Random",
         slot,
         avoidWeapon,
@@ -492,10 +558,7 @@ export class CombatManagerService implements OnDestroy {
 
         // Continue to next monster
         this.currentTimeout = setTimeout(() => {
-          if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-            this.performRebirth();
-          }
-          this.generateMonster();
+                    this.generateMonster();
         }, this.defaultTick);
         return;
       }
@@ -550,10 +613,7 @@ export class CombatManagerService implements OnDestroy {
         if (upgradedVaultItem) {
           // Continue without equipping
           this.currentTimeout = setTimeout(() => {
-            if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.performRebirth();
-            }
-            this.generateMonster();
+                        this.generateMonster();
           }, this.defaultTick);
           return;
         }
@@ -569,10 +629,7 @@ export class CombatManagerService implements OnDestroy {
 
           // Continue without adding new item
           this.currentTimeout = setTimeout(() => {
-            if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.performRebirth();
-            }
-            this.generateMonster();
+                        this.generateMonster();
           }, this.defaultTick);
           return;
         }
@@ -612,12 +669,7 @@ export class CombatManagerService implements OnDestroy {
               player.inventorySet.addItem(this._rewardItem);
               this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
             }
-            if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.performRebirth();
-              this.generateMonster();
-            } else {
-              this.generateMonster();
-            }
+            this.generateMonster();
           } else {
             this.generateMonster();
           }
@@ -638,10 +690,7 @@ export class CombatManagerService implements OnDestroy {
             player.inventorySet.addItem(this._rewardItem);
             this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
           }
-          if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-            this.performRebirth();
-          }
-          this.generateMonster();
+                    this.generateMonster();
         } else {
           // Normal mode - use timeout for visual feedback
           this.currentTimeout = setTimeout(() => {
@@ -655,23 +704,13 @@ export class CombatManagerService implements OnDestroy {
               player.inventorySet.addItem(this._rewardItem);
               this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
             }
-            if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.performRebirth();
-              this.generateMonster();
-            } else {
-              this.generateMonster();
-            }
+            this.generateMonster();
           }, this.defaultTick);
         }
       } else {
         // Item is worse — skip and continue automatically
         this.currentTimeout = setTimeout(() => {
-          if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-            this.performRebirth();
-            this.generateMonster();
-          } else {
-            this.generateMonster();
-          }
+          this.generateMonster();
         }, this.defaultTick);
       }
     }
@@ -730,6 +769,20 @@ export class CombatManagerService implements OnDestroy {
     }
 
     this._currentMonster = new Monster(level * this.generateOffset(), rarity, this.totalKills, this.lastMonsterHpRatio);
+
+    // Roll an encounter tier and combat affixes for this monster, honouring the risk
+    // policy. Bosses keep their own scripted difficulty and are left alone.
+    if (this._currentMonster.rarity !== "Boss") {
+      this.currentEncounter = this.encounterService.planNext({
+        playerDps: this.playerManagementService.currentDps,
+        playerEhp: player.EHP,
+        baseMonsterHp: this._currentMonster.maxHp,
+        baseMonsterDps: this.estimateMonsterDps(this._currentMonster)
+      });
+      this.applyEncounterToMonster(this.currentEncounter);
+    } else {
+      this.currentEncounter = null;
+    }
     const minRarityForItem: "Common"|"Uncommon"|"Rare"|"Epic"|"Legendary"|"Mythic" =
       (this._currentMonster.rarity === "Boss")
         ? "Mythic"
@@ -783,6 +836,30 @@ export class CombatManagerService implements OnDestroy {
       this.is_slow_test_mode = true;
       this.fastModePausedForTutorial = true;
     }
+  }
+
+  /** Rough monster DPS, used to estimate encounter danger before the fight starts. */
+  private estimateMonsterDps(monster: Monster): number {
+    const weapon = this._currentMonsterWeapon;
+    if (!weapon) return monster.level * 2;
+
+    const avg = (weapon.minDamage + weapon.maxDamage) / 2;
+    const scaled = avg * (1 + monster.percentDmgUp / 100);
+    return weapon.attackSpeed > 0 ? scaled / weapon.attackSpeed : scaled;
+  }
+
+  /**
+   * Apply the rolled encounter tier to the live monster.
+   *
+   * Only HP is scaled here; the damage and defensive sides of the tier are applied at
+   * resolution time via the affix helpers, so both this loop and the simulation share
+   * the same rules.
+   */
+  private applyEncounterToMonster(plan: EncounterPlan): void {
+    const scaledHp = Math.max(1, Math.round(this._currentMonster.maxHp * plan.powerMultiplier));
+    this._currentMonster.maxHpOverride = scaledHp;
+    this._currentMonster.currentHp = scaledHp;
+    this._currentMonster.affixes = plan.affixes;
   }
 
   /**

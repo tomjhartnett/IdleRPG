@@ -270,7 +270,10 @@ export class Weapon extends Item {
   }
 
   get attackSpeed() {
-    return parseFloat((this._attackSpeed / this.powerMultiplier).toFixed(2));
+    // Floored: at high reinforcement or reforge ranks this rounds to 0.00, and
+    // callers divide damage by it to get DPS - which yields Infinity.
+    const scaled = this._attackSpeed / this.powerMultiplier;
+    return Math.max(0.05, parseFloat(scaled.toFixed(2)));
   }
   get attackSpeedPercent(): number {
     const rolled = this.attackSpeed;

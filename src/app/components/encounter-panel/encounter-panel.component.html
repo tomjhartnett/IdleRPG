@@ -1,0 +1,52 @@
+<div class="encounter-panel">
+
+  <!-- What you are fighting -->
+  <div class="encounter-header" *ngIf="tier">
+    <div class="encounter-identity">
+      <span class="tier-badge" [class]="'tier-' + tier.toLowerCase()">{{ tier }}</span>
+      <span class="monster-name">{{ monsterName }}</span>
+      <span class="monster-meta">Lv {{ monsterLevel }} · {{ monsterRarity }}</span>
+    </div>
+    <div class="encounter-rating">
+      <span class="danger-chip" [class]="dangerClass">{{ danger }}</span>
+      <span class="loot-chip" *ngIf="lootBonusPercent !== 0">
+        Item quality {{ lootBonusPercent > 0 ? '+' : '' }}{{ lootBonusPercent }}%
+      </span>
+    </div>
+  </div>
+
+  <div class="tier-description" *ngIf="tier">{{ tierDescription }}</div>
+
+  <!-- Why it is hard -->
+  <div class="affix-list" *ngIf="affixes.length">
+    <div class="affix" *ngFor="let affix of affixes" [title]="'Counters: ' + affix.counters">
+      <span class="affix-name">{{ affix.name }}</span>
+      <span class="affix-desc">{{ affix.description }}</span>
+    </div>
+  </div>
+
+  <!-- Risk policy -->
+  <div class="risk-section">
+    <div class="risk-label">Risk policy</div>
+    <div class="risk-options">
+      <button
+        *ngFor="let option of policies"
+        class="risk-option"
+        [class.active]="policy === option.policy"
+        [title]="option.description"
+        (click)="setPolicy(option.policy)">
+        {{ option.policy }}
+      </button>
+    </div>
+    <div class="risk-hint">
+      <ng-container *ngFor="let option of policies">
+        <span *ngIf="option.policy === policy">{{ option.description }}</span>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Death fallback notice -->
+  <div class="recovery-notice" *ngIf="isRecovering">
+    Steering toward safer encounters after {{ deathStreak }} losses.
+  </div>
+</div>
