@@ -35,6 +35,18 @@ export interface RebirthPreview {
   retained: string[];
   /** Things that do not. */
   lost: string[];
+
+  /**
+   * Whether the reforge is currently allowed.
+   *
+   * The panel opens either way - a locked reforge still needs to explain itself rather
+   * than presenting a dead button with no reason.
+   */
+  unlocked: boolean;
+  /** Player level required to reforge. */
+  requiredLevel: number;
+  /** Levels still to go. 0 when unlocked. */
+  levelsRemaining: number;
 }
 
 /**

@@ -24,13 +24,19 @@
     </div>
   </div>
   <div class="rows">
+    <!-- Always shown. Dulled while locked, but still opens the panel so the player
+         can see why it is not available yet. -->
     <button
-      class="red"
-      *ngIf="canUpgradeWeapon"
-      [title]="'Reforge your weapon to ' + (nextWeaponTier || 'the next tier') + ' and restart the run'"
+      class="reforge-button"
+      [class.red]="canUpgradeWeapon"
+      [class.locked]="!canUpgradeWeapon"
+      [title]="canUpgradeWeapon
+        ? ('Reforge your weapon to ' + (nextWeaponTier || 'the next tier') + ' and restart the run')
+        : ('Reach level ' + reforgeRequiredLevel + ' to reforge (' + levelsUntilReforge + ' to go)')"
       (click)="openRebirthPreview()">
       Reforge and Rebirth
-      <span class="next-tier" *ngIf="nextWeaponTier">→ {{ nextWeaponTier }}</span>
+      <span class="next-tier" *ngIf="canUpgradeWeapon && nextWeaponTier">→ {{ nextWeaponTier }}</span>
+      <span class="lock-hint" *ngIf="!canUpgradeWeapon">Lv {{ reforgeRequiredLevel }}</span>
     </button>
     <button *ngIf="canUndoEquip" (click)="undoEquip()">Undo Last Equip?</button>
   </div>

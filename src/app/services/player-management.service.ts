@@ -68,12 +68,27 @@ export class PlayerManagementService {
   /**
    * Whether a Reforge and Rebirth is available.
    *
-   * Mythic is no longer terminal: once the rarity ladder is exhausted the weapon gains
-   * Reforge Ranks instead, so the core loop continues indefinitely.
+   * You must have caught up to your weapon: the run has to reach the weapon's item
+   * level before it can be reforged again. Without that gate the player can reforge
+   * repeatedly the moment a run starts, which trivialises the loop.
+   *
+   * Mythic is not terminal - once the rarity ladder is exhausted the weapon gains
+   * Reforge Ranks instead, so the loop continues indefinitely.
    */
   get canUpgradeWeapon(): boolean {
     const weapon = this.player.inventorySet.slots.get('Main Hand');
-    return !!weapon && weapon.level <= this.player.level * 2;
+    return !!weapon && this.player.level >= weapon.level;
+  }
+
+  /** Player level required before the next Reforge and Rebirth unlocks. */
+  get reforgeRequiredLevel(): number {
+    const weapon = this.player.inventorySet.slots.get('Main Hand');
+    return weapon ? Math.ceil(weapon.level) : 1;
+  }
+
+  /** Levels still needed before a reforge is allowed. 0 when it is available. */
+  get levelsUntilReforge(): number {
+    return Math.max(0, this.reforgeRequiredLevel - this.player.level);
   }
 
   /** What the next Reforge and Rebirth would promote the weapon to. */
@@ -124,7 +139,7 @@ export class PlayerManagementService {
     const tierSteps = nextTier.reforgeRank > weapon.reforgeRank ? 0 : 1;
     const rarityGain = tierSteps > 0 ? 1.35 : 1;          // roughly one rarity tier
     const reforgeGain =
-      (1 + 0.25 * nextTier.reforgeRank) / (1 + 0.25 * weapon.reforgeRank);
+      Math.pow(1.25, nextTier.reforgeRank) / Math.pow(1.25, weapon.reforgeRank);
     const projectedStartingDps = Math.round(currentStartingDps * rarityGain * reforgeGain);
 
     const retained: string[] = [
@@ -158,7 +173,10 @@ export class PlayerManagementService {
         projectedStartingDps
       ),
       retained,
-      lost
+      lost,
+      unlocked: this.canUpgradeWeapon,
+      requiredLevel: this.reforgeRequiredLevel,
+      levelsRemaining: this.levelsUntilReforge
     };
   }
 

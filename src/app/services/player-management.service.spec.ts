@@ -438,26 +438,66 @@ describe('PlayerManagementService', () => {
       expect(newWeapon.rarity).not.toBe(oldRarity);
     });
 
-    // Boundary tests for weapon upgrade cap
-    it('should BLOCK upgrade when weapon level > player level * 2', () => {
-      service.player.level = 10; // Cap: 20
+    // The gate: you must catch up to your weapon before reforging it again.
+    // Previously this was `weapon.level <= player.level * 2`, which let the player
+    // reforge repeatedly almost as soon as a run began.
+    it('should BLOCK upgrade while the player is below the weapon level', () => {
+      service.player.level = 10;
       const weapon = itemGenerator.generateItem(21, 'Common', 'Main Hand');
       service.player.inventorySet.addItem(weapon);
       expect(service.canUpgradeWeapon).toBe(false);
     });
 
-    it('should ALLOW upgrade when weapon level = player level * 2 EXACTLY', () => {
-      service.player.level = 10; // Cap: 20
+    it('should BLOCK upgrade at just under the weapon level', () => {
+      service.player.level = 19;
+      const weapon = itemGenerator.generateItem(20, 'Common', 'Main Hand');
+      service.player.inventorySet.addItem(weapon);
+      expect(service.canUpgradeWeapon).toBe(false);
+    });
+
+    it('should ALLOW upgrade when player level = weapon level EXACTLY', () => {
+      service.player.level = 20;
       const weapon = itemGenerator.generateItem(20, 'Common', 'Main Hand');
       service.player.inventorySet.addItem(weapon);
       expect(service.canUpgradeWeapon).toBe(true);
     });
 
-    it('should ALLOW upgrade when weapon level < player level * 2', () => {
-      service.player.level = 10; // Cap: 20
-      const weapon = itemGenerator.generateItem(19, 'Common', 'Main Hand');
+    it('should ALLOW upgrade when player level exceeds weapon level', () => {
+      service.player.level = 25;
+      const weapon = itemGenerator.generateItem(20, 'Common', 'Main Hand');
       service.player.inventorySet.addItem(weapon);
       expect(service.canUpgradeWeapon).toBe(true);
+    });
+
+    it('should report how many levels remain before a reforge unlocks', () => {
+      service.player.level = 12;
+      const weapon = itemGenerator.generateItem(20, 'Common', 'Main Hand');
+      service.player.inventorySet.addItem(weapon);
+
+      expect(service.reforgeRequiredLevel).toBe(20);
+      expect(service.levelsUntilReforge).toBe(8);
+    });
+
+    it('should report zero levels remaining once unlocked', () => {
+      service.player.level = 30;
+      const weapon = itemGenerator.generateItem(20, 'Common', 'Main Hand');
+      service.player.inventorySet.addItem(weapon);
+
+      expect(service.levelsUntilReforge).toBe(0);
+    });
+
+    it('should still build a preview while locked, explaining the gate', () => {
+      // The panel must open either way so a locked reforge can explain itself.
+      service.player.level = 5;
+      const weapon = itemGenerator.generateItem(30, 'Common', 'Main Hand');
+      service.player.inventorySet.addItem(weapon);
+
+      const preview = service.buildRebirthPreview(10, 60);
+
+      expect(preview).toBeTruthy();
+      expect(preview!.unlocked).toBe(false);
+      expect(preview!.requiredLevel).toBe(30);
+      expect(preview!.levelsRemaining).toBe(25);
     });
 
     it('should ALLOW a Mythic weapon to reforge, so the loop never terminates', () => {
@@ -499,8 +539,8 @@ describe('PlayerManagementService', () => {
       expect(reforged.reforgeRank).toBe(1);
     });
 
-    it('should ALLOW Legendary to Mythic upgrade if within level cap', () => {
-      service.player.level = 50; // Cap: 100
+    it('should ALLOW Legendary to Mythic upgrade once caught up to the weapon', () => {
+      service.player.level = 80;
       const legendary = itemGenerator.generateItem(75, 'Legendary', 'Main Hand');
       service.player.inventorySet.addItem(legendary);
       expect(service.canUpgradeWeapon).toBe(true);
@@ -521,7 +561,7 @@ describe('PlayerManagementService', () => {
     });
 
     it('should allow upgrade at max feasible level', () => {
-      service.player.level = 1000; // Cap: 2000
+      service.player.level = 2000;
       const weapon = itemGenerator.generateItem(1500, 'Rare', 'Main Hand');
       service.player.inventorySet.addItem(weapon);
       expect(service.canUpgradeWeapon).toBe(true);

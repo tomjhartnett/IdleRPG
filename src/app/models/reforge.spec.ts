@@ -50,10 +50,20 @@ describe('Reforge Rank', () => {
     expect(weapon.powerMultiplier).toBe(1);
   });
 
-  it('adds 25% power per rank', () => {
+  it('compounds 25% power per rank', () => {
     expect(makeWeapon('Mythic', 1).reforgeMultiplier).toBeCloseTo(1.25);
-    expect(makeWeapon('Mythic', 4).reforgeMultiplier).toBeCloseTo(2.00);
-    expect(makeWeapon('Mythic', 10).reforgeMultiplier).toBeCloseTo(3.50);
+    expect(makeWeapon('Mythic', 2).reforgeMultiplier).toBeCloseTo(1.5625);
+    expect(makeWeapon('Mythic', 4).reforgeMultiplier).toBeCloseTo(2.4414, 3);
+  });
+
+  it('is worth the same relative gain at every rank', () => {
+    // Additive scaling made late reforges nearly worthless (+5% at rank 15), which is
+    // a bad trade for resetting the run. Every step should be worth the same +25%.
+    for (const rank of [0, 1, 5, 15, 30]) {
+      const current = makeWeapon('Mythic', rank).reforgeMultiplier;
+      const next = makeWeapon('Mythic', rank + 1).reforgeMultiplier;
+      expect(next / current).toBeCloseTo(1.25, 5);
+    }
   });
 
   it('compounds with reinforcement rather than replacing it', () => {
@@ -61,8 +71,8 @@ describe('Reforge Rank', () => {
     weapon.reinforceLevel = 3;
 
     expect(weapon.reinforceMultiplier).toBeCloseTo(1.3);
-    expect(weapon.reforgeMultiplier).toBeCloseTo(1.5);
-    expect(weapon.powerMultiplier).toBeCloseTo(1.3 * 1.5);
+    expect(weapon.reforgeMultiplier).toBeCloseTo(1.5625);
+    expect(weapon.powerMultiplier).toBeCloseTo(1.3 * 1.5625);
   });
 
   it('scales damage and stats', () => {

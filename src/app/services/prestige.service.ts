@@ -274,6 +274,19 @@ export class PrestigeService {
     this.resetPath(this.currentPath.id);
   }
 
+  /**
+   * Wipe every path and the XP pool.
+   *
+   * resetProgress() only clears the *selected* path, so it cannot be used to hand a
+   * fresh character a clean slate. This service is providedIn:'root', so without this
+   * a new character inherited the previous one's prestige tiers.
+   */
+  resetAll(): void {
+    this.totalPrestigeXP = 0;
+    this.paths.forEach(p => this.resetPath(p.id));
+    this.currentPath = undefined;
+  }
+
   /** Save/Load support */
   getSaveData(): any {
     return {

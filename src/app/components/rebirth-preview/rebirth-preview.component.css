@@ -234,3 +234,51 @@
 .btn-confirm:hover {
   background: #d97706;
 }
+
+
+/* Locked state -------------------------------------------------------------- */
+
+.rebirth-locked {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid #f59e0b;
+  border-left: 4px solid #f59e0b;
+  border-radius: var(--border-radius, 6px);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.locked-title {
+  color: #f59e0b;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.rebirth-locked p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.rebirth-locked strong {
+  color: var(--text-primary, #f1f5f9);
+}
+
+.locked-why {
+  font-size: 12px;
+  color: var(--text-muted, #64748b);
+}
+
+.btn-confirm:disabled {
+  background: transparent;
+  border-color: var(--border-color, #334155);
+  color: var(--text-muted, #64748b);
+  cursor: not-allowed;
+  font-weight: 400;
+}
+
+.btn-confirm:disabled:hover {
+  background: transparent;
+}

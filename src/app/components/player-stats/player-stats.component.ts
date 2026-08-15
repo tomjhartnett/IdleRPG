@@ -16,6 +16,16 @@ export class PlayerStatsComponent implements OnInit {
     return this.playerManagementService.nextWeaponTier?.label ?? null;
   }
 
+  /** Player level needed before a reforge is allowed. */
+  get reforgeRequiredLevel(): number {
+    return this.playerManagementService.reforgeRequiredLevel;
+  }
+
+  /** Levels still to go before reforging unlocks. */
+  get levelsUntilReforge(): number {
+    return this.playerManagementService.levelsUntilReforge;
+  }
+
 
   get currentHp(): number {
     return this.playerManagementService.player.currentHp;

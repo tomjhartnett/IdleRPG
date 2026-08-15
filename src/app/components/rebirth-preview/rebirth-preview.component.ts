@@ -76,6 +76,10 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
   }
 
   confirm(): void {
+    // Guard as well as disabling the button: the panel can be open while a fight
+    // finishes and changes eligibility underneath it.
+    if (!this.preview?.unlocked || !this.playerService.canUpgradeWeapon) return;
+
     this.preview = null;
     this.combatService.performRebirth();
     this.combatService.resetCombatState();

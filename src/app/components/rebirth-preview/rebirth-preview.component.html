@@ -28,6 +28,22 @@
     Your weapon is reforged and carried forward. Everything else starts over.
   </p>
 
+  <!-- Locked: explain the gate rather than showing a dead button -->
+  <div class="rebirth-locked" *ngIf="!preview.unlocked">
+    <div class="locked-title">Not available yet</div>
+    <p>
+      You have to catch up to your weapon before it can be reforged again. Your weapon is
+      item level <strong>{{ preview.requiredLevel }}</strong>, so this run needs to reach
+      <strong>level {{ preview.requiredLevel }}</strong> first —
+      <strong>{{ preview.levelsRemaining }}</strong>
+      {{ preview.levelsRemaining === 1 ? 'level' : 'levels' }} to go.
+    </p>
+    <p class="locked-why">
+      Without that, you could reforge over and over the moment a run began, and the
+      weapon would outpace everything else instantly.
+    </p>
+  </div>
+
   <!-- The headline trade -->
   <div class="rebirth-headline">
     <div class="headline-col">
@@ -98,7 +114,15 @@
   </div>
 
   <div class="rebirth-actions">
-    <button class="btn-cancel" (click)="cancel()">Not yet</button>
-    <button class="btn-confirm" (click)="confirm()">Reforge and Rebirth</button>
+    <button class="btn-cancel" (click)="cancel()">
+      {{ preview.unlocked ? 'Not yet' : 'Close' }}
+    </button>
+    <button
+      class="btn-confirm"
+      [disabled]="!preview.unlocked"
+      [title]="preview.unlocked ? '' : ('Reach level ' + preview.requiredLevel + ' first')"
+      (click)="confirm()">
+      {{ preview.unlocked ? 'Reforge and Rebirth' : 'Locked until level ' + preview.requiredLevel }}
+    </button>
   </div>
 </div>

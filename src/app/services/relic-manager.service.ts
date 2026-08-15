@@ -30,11 +30,22 @@ export class RelicManagerService {
   public ascended$: Observable<Relic> = this.ascendedSubject.asObservable();
 
   constructor() {
-    // Initialize relics with proper xpToNext values
-    // Calculate xpToNext for level 1: Math.round(10 * 1^1.4) = 10
+    this.relics = RelicManagerService.createDefaultRelics();
+    this.relics$ = new BehaviorSubject<Relic[]>([...this.relics]);
+  }
+
+  /**
+   * A fresh, unlevelled set of relics.
+   *
+   * Extracted from the constructor so resetRelics() can rebuild them. This service is
+   * providedIn:'root', so without an explicit reset a new character inherited the
+   * previous character's relic levels, XP and ascensions.
+   */
+  private static createDefaultRelics(): Relic[] {
+    // xpToNext for level 1: Math.round(10 * 1^1.4) = 10
     const initialXpToNext = 10;
 
-    this.relics = [
+    return [
       {
         id: 'r1', name: 'Totem of Precision', level: 1, xp: 0, xpToNext: initialXpToNext,
         effectKey: 'Crit', perLevel: 0.10, effectLabel: '% Crit Chance', ascended: false
@@ -96,8 +107,14 @@ export class RelicManagerService {
         effectKey: 'DPS', perLevel: 0.10, effectLabel: '% DPS', ascended: false
       },
     ];
+  }
 
-    this.relics$ = new BehaviorSubject<Relic[]>([...this.relics]);
+  /** Wipe all relic progress. Called when loading a slot that has none. */
+  resetRelics(): void {
+    this.relics = RelicManagerService.createDefaultRelics();
+    this.equippedId = null;
+    this.relics$.next([...this.relics]);
+    this.equipped$.next(null);
   }
 
   /** XP required for next level */

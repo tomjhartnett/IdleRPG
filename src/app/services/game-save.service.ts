@@ -243,7 +243,13 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.playerService.bestiary = { ...saveData.bestiary };
     this.playerService.highestMonsterLevelKilled = saveData.highestMonsterLevelKilled;
 
-    // Restore relics
+    // Restore relics.
+    //
+    // These services are providedIn:'root', so their state outlives a slot change. Every
+    // subsystem below must be explicitly restored OR reset - an `if (saved) restore()`
+    // with no else silently carries the previous character's progress into the new one.
+    this.relicService.resetRelics();
+
     if (saveData.relics && saveData.relics.length > 0) {
       this.relicService.getRelics().pipe(take(1)).subscribe(currentRelics => {
         // Update each relic with saved data
@@ -264,8 +270,8 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       });
     }
 
-    // Restore prestige path
-    // Restore prestige data using service's load method
+    // Restore prestige, or clear it for a character that has none
+    this.prestigeService.resetAll();
     if (saveData.prestigePath) {
       this.prestigeService.loadSaveData(saveData.prestigePath);
     }
@@ -304,6 +310,19 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
 
     this.runHistory.loadSaveData(saveData.runHistory);
     this.encounterService.loadSaveData(saveData.encounter);
+
+    // Recompute every cached bonus block on the Player.
+    //
+    // applySaveData mutates the existing Player rather than constructing a new one, so
+    // bestiaryBonuses / relicBonuses / prestigeBonuses / researchBonuses / setBonuses
+    // still hold the previous character's values until something recomputes them. That
+    // made a freshly loaded character silently inherit the last one's stats.
+    this.playerService.player.bestiaryBonuses = {};
+    this.playerService.player.relicBonuses = {};
+    this.playerService.player.prestigeBonuses = {};
+    this.playerService.player.researchBonuses = {};
+    this.playerService.player.setBonuses = {};
+    this.playerService.updateAllBonuses();
 
     // IMPORTANT: Heal player to full HP/mana after loading
     // This fixes the bug where player starts at low HP after reload

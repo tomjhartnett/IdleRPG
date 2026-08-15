@@ -26,9 +26,15 @@ export abstract class Item {
     return 1 + 0.1 * (this.reinforceLevel || 0); // 10% per level
   }
 
-  /** Each reforge rank is worth roughly one rarity tier of power. */
+  /**
+   * Each reforge rank is worth roughly one rarity tier of power.
+   *
+   * Compounding rather than additive so every reforge is worth the same *relative*
+   * gain (+25%). Additive scaling made later reforges progressively pointless - at
+   * rank 15 the next one was worth +5%, which is a poor trade for resetting the run.
+   */
   get reforgeMultiplier(): number {
-    return 1 + 0.25 * (this.reforgeRank || 0);
+    return Math.pow(1.25, this.reforgeRank || 0);
   }
 
   /**

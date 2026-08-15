@@ -34,3 +34,38 @@
   flex-direction: column;
 }
 
+
+
+/* Reforge and Rebirth -------------------------------------------------------
+   Always visible so the player knows the mechanic exists, dulled while locked. */
+
+.reforge-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.reforge-button .next-tier {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.reforge-button.locked {
+  background: transparent;
+  border: 1px dashed var(--border-color, #334155);
+  color: var(--text-muted, #64748b);
+  cursor: pointer;
+}
+
+.reforge-button.locked:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary, #94a3b8);
+}
+
+.reforge-button .lock-hint {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
