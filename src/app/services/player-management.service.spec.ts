@@ -460,11 +460,43 @@ describe('PlayerManagementService', () => {
       expect(service.canUpgradeWeapon).toBe(true);
     });
 
-    it('should BLOCK Mythic upgrade regardless of level', () => {
+    it('should ALLOW a Mythic weapon to reforge, so the loop never terminates', () => {
+      // Previously Mythic blocked further upgrades, which ended the core rebirth loop.
+      // A Mythic weapon now gains Reforge Ranks instead.
       service.player.level = 100;
       const mythic = itemGenerator.generateItem(50, 'Mythic', 'Main Hand');
       service.player.inventorySet.addItem(mythic);
-      expect(service.canUpgradeWeapon).toBe(false);
+      expect(service.canUpgradeWeapon).toBe(true);
+    });
+
+    it('should report the next tier as a Reforge Rank once Mythic is reached', () => {
+      service.player.level = 100;
+      const mythic = itemGenerator.generateItem(50, 'Mythic', 'Main Hand');
+      service.player.inventorySet.addItem(mythic);
+
+      expect(service.nextWeaponTier).toEqual(
+        jasmine.objectContaining({ rarity: 'Mythic', reforgeRank: 1, label: 'Mythic +1' })
+      );
+    });
+
+    it('should report the next tier as a rarity while ladder remains', () => {
+      service.player.level = 100;
+      const epic = itemGenerator.generateItem(50, 'Epic', 'Main Hand');
+      service.player.inventorySet.addItem(epic);
+
+      expect(service.nextWeaponTier?.label).toBe('Legendary');
+    });
+
+    it('should increment reforge rank instead of downgrading a Mythic weapon', () => {
+      service.player.level = 100;
+      const mythic = itemGenerator.generateItem(50, 'Mythic', 'Main Hand');
+      service.player.inventorySet.addItem(mythic);
+
+      service.upgradeWeapon();
+
+      const reforged = service.player.inventorySet.slots.get('Main Hand')!;
+      expect(reforged.rarity).toBe('Mythic');
+      expect(reforged.reforgeRank).toBe(1);
     });
 
     it('should ALLOW Legendary to Mythic upgrade if within level cap', () => {

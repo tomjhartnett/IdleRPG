@@ -32,7 +32,9 @@ export class SmithingComponent implements OnInit {
 
   getUpgradeCost(item: Item): number {
     const reinforce = item.reinforceLevel || 0;
-    return item.level * (reinforce + 1);
+    // Item levels can be fractional, so round up - otherwise fractional costs leak
+    // into the gold total and it stops displaying as a whole number.
+    return Math.ceil(item.level * (reinforce + 1));
   }
 
   getBoostedStats(item: Item): { name: string; amount: number }[] {
@@ -137,7 +139,7 @@ export class SmithingComponent implements OnInit {
     const cost = this.getUpgradeCost(this.selectedItem);
     if (this.gold < cost) return;
 
-    this.playerService.gold -= cost;
+    this.playerService.gold = Math.max(0, Math.round(this.playerService.gold - cost));
     this.selectedItem.reinforceLevel = (this.selectedItem.reinforceLevel || 0) + 1;
   }
 }

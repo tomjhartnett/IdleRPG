@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { FeatureUnlockService } from './feature-unlock.service';
+import { RunHistoryService } from './run-history.service';
 import { CombatManagerService } from './combat-manager.service';
 import { PlayerManagementService } from './player-management.service';
 import { ItemGeneratorService } from './item-generator.service';
@@ -72,7 +73,8 @@ describe('CombatManagerService', () => {
         relicService,
         {} as PrestigeService,
         createTutorialServiceMock() as any,
-        TestBed.inject(FeatureUnlockService)
+        TestBed.inject(FeatureUnlockService),
+        TestBed.inject(RunHistoryService)
       );
       expect(newService.isPaused).toBe(false);
       newService.destroy();

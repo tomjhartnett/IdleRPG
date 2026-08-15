@@ -13,6 +13,8 @@ export interface SerializedItem {
   level: number;
   rarity: string;
   reinforceLevel: number;
+  /** Optional: absent on saves written before Reforge Ranks existed. */
+  reforgeRank?: number;
 
   // Set item properties
   setId?: string;
@@ -49,6 +51,7 @@ export function serializeItem(item: Item): SerializedItem {
     level: item.level,
     rarity: item.rarity,
     reinforceLevel: item.reinforceLevel,
+    reforgeRank: item.reforgeRank,
     stats: item.stats.map(s => ({ stat: s.stat, amount: s.amount })),
     maxStats: item.maxStats.map(s => ({ stat: s.stat, amount: s.amount })),
     setId: item.setId,
@@ -135,6 +138,9 @@ export function deserializeItem(data: SerializedItem): Item {
       data.reinforceLevel
     );
   }
+
+  // Reforge rank survives the rarity ladder; absent on pre-Reforge saves.
+  item.reforgeRank = data.reforgeRank ?? 0;
 
   // Restore set item properties
   if (data.setId) {

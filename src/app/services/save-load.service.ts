@@ -64,6 +64,9 @@ export interface SaveData {
   // Absent on pre-v3 saves, which are treated as "tutorials not yet seen".
   tutorialProgress?: any;
   featureUnlocks?: any;
+
+  /** Per-run history powering the rebirth recovery comparison. */
+  runHistory?: any;
 }
 
 export interface SaveMetadata {

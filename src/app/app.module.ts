@@ -10,6 +10,7 @@ import { InventoryComponent } from './components/inventory/inventory.component';
 import { TooltipComponent } from './components/tooltip/tooltip.component';
 import { InventorySlotComponent } from './components/inventory-slot/inventory-slot.component';
 import {PlayerStatsComponent} from "./components/player-stats/player-stats.component";
+import {RebirthPreviewComponent} from "./components/rebirth-preview/rebirth-preview.component";
 import {CombatPageComponent} from "./components/combat-page/combat-page.component";
 import { ItemFilterComponent } from './components/item-filter/item-filter.component';
 import {SkillsComponent} from "./components/skills/skills.component";
@@ -39,6 +40,7 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     TooltipComponent,
     InventorySlotComponent,
     PlayerStatsComponent,
+    RebirthPreviewComponent,
     CombatPageComponent,
     ItemFilterComponent,
     SkillsComponent,

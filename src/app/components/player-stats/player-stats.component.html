@@ -24,7 +24,16 @@
     </div>
   </div>
   <div class="rows">
-    <button class="red" *ngIf="canUpgradeWeapon" (click)="upgradeWeapon()">Upgrade Weapon?</button>
+    <button
+      class="red"
+      *ngIf="canUpgradeWeapon"
+      [title]="'Reforge your weapon to ' + (nextWeaponTier || 'the next tier') + ' and restart the run'"
+      (click)="openRebirthPreview()">
+      Reforge and Rebirth
+      <span class="next-tier" *ngIf="nextWeaponTier">→ {{ nextWeaponTier }}</span>
+    </button>
     <button *ngIf="canUndoEquip" (click)="undoEquip()">Undo Last Equip?</button>
   </div>
 </div>
+
+<app-rebirth-preview #rebirthPreview></app-rebirth-preview>

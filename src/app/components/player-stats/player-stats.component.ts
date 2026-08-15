@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
+import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.component";
 
 @Component({
   selector: 'app-player-stats',
@@ -8,6 +9,13 @@ import {CombatManagerService} from "../../services/combat-manager.service";
   styleUrls: ['./player-stats.component.css']
 })
 export class PlayerStatsComponent implements OnInit {
+  @ViewChild('rebirthPreview') rebirthPreview?: RebirthPreviewComponent;
+
+  /** Tier the weapon would become, shown on the button so the reward is visible up front. */
+  get nextWeaponTier(): string | null {
+    return this.playerManagementService.nextWeaponTier?.label ?? null;
+  }
+
 
   get currentHp(): number {
     return this.playerManagementService.player.currentHp;
@@ -81,12 +89,16 @@ export class PlayerStatsComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  upgradeWeapon() {
-    if (confirm("Upgrading your weapon tier will destroy the rest of your equipment and reset your character to level 1. This can be useful if your fights are taking a long time because you can't get a good weapon drop. Are you sure you want to continue?")) {
-      this.playerManagementService.upgradeWeapon();
-      this.combatManagerService.resetCombatState();
-      this.combatManagerService.generateMonster();
-    }
+  /**
+   * Open the Reforge and Rebirth preview.
+   *
+   * This replaces a bare confirm() whose only explanation was a wall of text. The panel
+   * shows the actual numbers - weapon before/after, projected starting DPS, estimated
+   * recovery time, and exactly what is kept versus lost - so the reset reads as
+   * progression rather than as data loss.
+   */
+  openRebirthPreview() {
+    this.rebirthPreview?.open();
   }
 
   undoEquip() {

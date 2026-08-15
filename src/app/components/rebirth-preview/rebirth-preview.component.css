@@ -1,0 +1,236 @@
+/* Recovery result banner ---------------------------------------------------- */
+
+.recovery-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  background: var(--bg-secondary, #1e293b);
+  border: 1px solid #22c55e;
+  border-left: 4px solid #22c55e;
+  border-radius: var(--border-radius, 6px);
+  padding: 12px 16px;
+  min-width: 340px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.recovery-banner.slower {
+  border-color: #f59e0b;
+  border-left-color: #f59e0b;
+}
+
+.recovery-headline {
+  color: var(--text-primary, #f1f5f9);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.recovery-headline strong {
+  color: #22c55e;
+}
+
+.recovery-banner.slower .recovery-headline strong {
+  color: #f59e0b;
+}
+
+.recovery-detail {
+  color: var(--text-secondary, #94a3b8);
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.recovery-dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #64748b);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.recovery-dismiss:hover {
+  color: var(--text-primary, #f1f5f9);
+}
+
+/* Confirmation panel -------------------------------------------------------- */
+
+.rebirth-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+}
+
+.rebirth-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+  width: min(560px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-secondary, #1e293b);
+  border: 1px solid var(--border-color, #334155);
+  border-radius: var(--border-radius, 8px);
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.rebirth-title {
+  margin: 0 0 4px;
+  color: var(--text-primary, #f1f5f9);
+  font-size: 22px;
+}
+
+.rebirth-subtitle {
+  margin: 0 0 20px;
+  color: var(--text-secondary, #94a3b8);
+  font-size: 13px;
+}
+
+.rebirth-headline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--border-radius, 6px);
+}
+
+.headline-col {
+  flex: 1;
+}
+
+.headline-label {
+  color: var(--text-muted, #64748b);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.headline-value {
+  color: var(--text-primary, #f1f5f9);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.headline-col.gain .headline-value {
+  color: #22c55e;
+}
+
+.headline-arrow {
+  color: var(--text-muted, #64748b);
+  font-size: 20px;
+}
+
+.delta {
+  font-size: 13px;
+  margin-left: 6px;
+  color: #22c55e;
+}
+
+/* Recovery expectation */
+
+.rebirth-recovery {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color, #334155);
+  border-radius: var(--border-radius, 6px);
+}
+
+.recovery-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.recovery-row strong {
+  color: var(--text-primary, #f1f5f9);
+}
+
+.recovery-row.highlight strong {
+  color: #38bdf8;
+}
+
+.hint {
+  color: var(--text-muted, #64748b);
+  font-weight: 400;
+  font-size: 11px;
+}
+
+/* Kept vs lost */
+
+.rebirth-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 520px) {
+  .rebirth-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rebirth-column h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rebirth-column.keep h3 { color: #22c55e; }
+.rebirth-column.lose h3 { color: #f87171; }
+
+.rebirth-column ul {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--text-secondary, #94a3b8);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Actions */
+
+.rebirth-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.rebirth-actions button {
+  padding: 9px 18px;
+  border-radius: var(--border-radius, 6px);
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid var(--border-color, #334155);
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary, #f1f5f9);
+}
+
+.btn-confirm {
+  background: #b45309;
+  border-color: #d97706;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-confirm:hover {
+  background: #d97706;
+}

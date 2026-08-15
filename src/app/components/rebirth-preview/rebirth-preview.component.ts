@@ -1,0 +1,102 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
+import { PlayerManagementService } from '../../services/player-management.service';
+import { CombatManagerService } from '../../services/combat-manager.service';
+import { RunHistoryService, RecoveryComparison } from '../../services/run-history.service';
+import { RebirthPreview, formatDuration } from '../../models/rebirth-preview.model';
+
+/**
+ * Reforge and Rebirth: confirmation preview, and the recovery result afterwards.
+ *
+ * The rebirth loop's central problem was that it was illegible - the old flow was a button
+ * labelled "Upgrade Weapon?" behind a text-only confirm(), and nothing afterwards told the
+ * player whether the reset had actually made them faster.
+ *
+ * This component covers both halves:
+ *  - before: what the weapon becomes, the projected starting DPS, what is kept, what is
+ *    lost, and roughly how long recovery should take
+ *  - after: "you reached your previous record N% faster"
+ *
+ * The result panel subscribes to RunHistoryService rather than being triggered by the
+ * button, so it also appears after automatic rebirths in Auto mode.
+ */
+@Component({
+  selector: 'app-rebirth-preview',
+  templateUrl: './rebirth-preview.component.html',
+  styleUrls: ['./rebirth-preview.component.css']
+})
+export class RebirthPreviewComponent implements OnInit, OnDestroy {
+  private destroy$ = new Subject<void>();
+
+  preview: RebirthPreview | null = null;
+  recovery: RecoveryComparison | null = null;
+
+  constructor(
+    private playerService: PlayerManagementService,
+    private combatService: CombatManagerService,
+    private runHistory: RunHistoryService
+  ) {}
+
+  ngOnInit(): void {
+    this.runHistory.getRecoveryComparison()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(recovery => this.recovery = recovery);
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  get isOpen(): boolean {
+    return this.preview !== null;
+  }
+
+  get canRebirth(): boolean {
+    return this.playerService.canUpgradeWeapon;
+  }
+
+  /**
+   * Build the preview and show the panel.
+   *
+   * Anchors to the *previous run's* peak rather than the all-time best, matching what
+   * the recovery banner measures afterwards. Anchoring to an all-time best that the
+   * current loop can no longer reach would promise a recovery that never arrives.
+   */
+  open(): void {
+    const previousRun = this.runHistory.previousRun;
+    this.preview = this.playerService.buildRebirthPreview(
+      previousRun ? previousRun.peakLevel : this.runHistory.currentPeak,
+      previousRun ? previousRun.durationSeconds : null
+    );
+  }
+
+  cancel(): void {
+    this.preview = null;
+  }
+
+  confirm(): void {
+    this.preview = null;
+    this.combatService.performRebirth();
+    this.combatService.resetCombatState();
+    this.combatService.generateMonster();
+  }
+
+  dismissRecovery(): void {
+    this.runHistory.dismissRecoveryComparison();
+  }
+
+  get dpsDelta(): number {
+    if (!this.preview) return 0;
+    return this.preview.projectedStartingDps - this.preview.currentStartingDps;
+  }
+
+  get dpsDeltaPercent(): number {
+    if (!this.preview || this.preview.currentStartingDps <= 0) return 0;
+    return Math.round((this.dpsDelta / this.preview.currentStartingDps) * 100);
+  }
+
+  duration(seconds: number | null): string {
+    return formatDuration(seconds);
+  }
+}

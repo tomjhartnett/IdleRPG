@@ -9,12 +9,39 @@ export abstract class Item {
   lastUpdatedWeight: number = 0;
   reinforceLevel: number = 0;
 
+  /**
+   * How many times this item has been reforged past the top of the rarity ladder.
+   *
+   * The rarity ladder terminates at Mythic, which would end the rebirth loop. Once a
+   * weapon is Mythic, each further rebirth raises its Reforge Rank instead, so the core
+   * loop continues indefinitely without inventing a second reset system.
+   */
+  reforgeRank: number = 0;
+
   // Set item properties
   setId?: string;        // ID of the set this item belongs to
   setName?: string;      // Display name of the set
 
   get reinforceMultiplier(): number {
     return 1 + 0.1 * (this.reinforceLevel || 0); // 10% per level
+  }
+
+  /** Each reforge rank is worth roughly one rarity tier of power. */
+  get reforgeMultiplier(): number {
+    return 1 + 0.25 * (this.reforgeRank || 0);
+  }
+
+  /**
+   * Combined power scaling from reinforcement (gold) and reforging (rebirth).
+   * All stat and damage getters scale by this.
+   */
+  get powerMultiplier(): number {
+    return this.reinforceMultiplier * this.reforgeMultiplier;
+  }
+
+  /** Display label for the item's tier, e.g. "Mythic" or "Mythic +3". */
+  get tierLabel(): string {
+    return this.reforgeRank > 0 ? `${this.rarity} +${this.reforgeRank}` : this.rarity;
   }
 
   get strength() {
@@ -24,7 +51,7 @@ export abstract class Item {
         base += stat.amount;
       }
     }
-    return Math.ceil(base * this.reinforceMultiplier);
+    return Math.ceil(base * this.powerMultiplier);
   }
   get stamina() {
     let base = 0;
@@ -33,7 +60,7 @@ export abstract class Item {
         base += stat.amount;
       }
     }
-    return Math.ceil(base * this.reinforceMultiplier);
+    return Math.ceil(base * this.powerMultiplier);
   }
   get agility() {
     let base = 0;
@@ -42,7 +69,7 @@ export abstract class Item {
         base += stat.amount;
       }
     }
-    return Math.ceil(base * this.reinforceMultiplier);
+    return Math.ceil(base * this.powerMultiplier);
   }
   get intellect() {
     let base = 0;
@@ -51,7 +78,7 @@ export abstract class Item {
         base += stat.amount;
       }
     }
-    return Math.ceil(base * this.reinforceMultiplier);
+    return Math.ceil(base * this.powerMultiplier);
   }
   get spirit() {
     let base = 0;
@@ -60,7 +87,7 @@ export abstract class Item {
         base += stat.amount;
       }
     }
-    return Math.ceil(base * this.reinforceMultiplier);
+    return Math.ceil(base * this.powerMultiplier);
   }
 
   abstract get type(): string;
@@ -102,7 +129,7 @@ export abstract class Item {
     const maxEntry = this.maxStats?.find(s => s.stat === statName);
     if (!maxEntry || !maxEntry.amount) return null;
 
-    const max = Math.ceil(maxEntry.amount * this.reinforceMultiplier);
+    const max = Math.ceil(maxEntry.amount * this.powerMultiplier);
     if (max === 0) return null;
 
     return Math.round((actual / max) * 100);
@@ -110,7 +137,7 @@ export abstract class Item {
 
   getStatValue(statName: string): number {
     const base = this.stats.find(s => s.stat === statName)?.amount || 0;
-    return Math.ceil(base * this.reinforceMultiplier);
+    return Math.ceil(base * this.powerMultiplier);
   }
 }
 
@@ -119,12 +146,12 @@ export abstract class DefensiveItem extends Item {
   _maxArmor: number;
 
   get armor(): number {
-    return Math.ceil(this._armor * this.reinforceMultiplier);
+    return Math.ceil(this._armor * this.powerMultiplier);
   }
 
   get armorPercent(): number {
     const rolled = this.armor;
-    const max = Math.ceil(this._maxArmor * this.reinforceMultiplier);
+    const max = Math.ceil(this._maxArmor * this.powerMultiplier);
     return Math.round((rolled / max) * 100);
   }
 
@@ -225,29 +252,29 @@ export class Weapon extends Item {
   weaponType: string;
 
   get minDamage() {
-    return Math.ceil(this._minDamage * this.reinforceMultiplier);
+    return Math.ceil(this._minDamage * this.powerMultiplier);
   }
   get minDamagePercent(): number {
     const rolled = this.minDamage;
-    const max = Math.ceil(this._maxMinDamage * this.reinforceMultiplier);
+    const max = Math.ceil(this._maxMinDamage * this.powerMultiplier);
     return Math.round((rolled / max) * 100);
   }
 
   get maxDamage() {
-    return Math.ceil(this._maxDamage * this.reinforceMultiplier);
+    return Math.ceil(this._maxDamage * this.powerMultiplier);
   }
   get maxDamagePercent(): number {
     const rolled = this.maxDamage;
-    const max = Math.ceil(this._maxMaxDamage * this.reinforceMultiplier);
+    const max = Math.ceil(this._maxMaxDamage * this.powerMultiplier);
     return Math.round((rolled / max) * 100);
   }
 
   get attackSpeed() {
-    return parseFloat((this._attackSpeed / this.reinforceMultiplier).toFixed(2));
+    return parseFloat((this._attackSpeed / this.powerMultiplier).toFixed(2));
   }
   get attackSpeedPercent(): number {
     const rolled = this.attackSpeed;
-    const max = parseFloat((this._maxAttackSpeed / this.reinforceMultiplier).toFixed(2));
+    const max = parseFloat((this._maxAttackSpeed / this.powerMultiplier).toFixed(2));
     return Math.round((max / rolled) * 100);
   }
 
@@ -286,4 +313,21 @@ export class Weapon extends Item {
     this._maxAttackSpeed = maxAttackSpeed;
     this.weaponType = weaponType;
   }
+}
+
+/** Rarity ladder, weakest to strongest. Mythic is the top of the ladder. */
+export const RARITY_ORDER: Item['rarity'][] =
+  ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"];
+
+/**
+ * The next rarity up, or null if already at the top.
+ *
+ * Returning null (rather than defaulting to a rarity) is deliberate: callers must
+ * decide explicitly what happens past Mythic. A previous default of "Uncommon" here
+ * would have downgraded a Mythic weapon five tiers.
+ */
+export function nextRarity(rarity: Item['rarity']): Item['rarity'] | null {
+  const index = RARITY_ORDER.indexOf(rarity);
+  if (index < 0 || index >= RARITY_ORDER.length - 1) return null;
+  return RARITY_ORDER[index + 1];
 }

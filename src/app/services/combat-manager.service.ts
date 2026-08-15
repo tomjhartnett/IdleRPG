@@ -13,6 +13,7 @@ import {TutorialService} from "./tutorial.service";
 import {FeatureUnlockService} from "./feature-unlock.service";
 import {Subscription} from "rxjs";
 import {rollAttack} from "../utils/combat-math";
+import {RunHistoryService} from "./run-history.service";
 
 @Injectable({
   providedIn: 'root'
@@ -28,6 +29,9 @@ export class CombatManagerService implements OnDestroy {
   private savedFilteringState = false;
   private filteringPausedForTutorialId?: string;
   private previousTutorialId: string | null = null;
+
+  /** Real timestamp the current fight began, for run-history timing. */
+  private combatStartedAt = 0;
 
   showPercents = false;
   isPaused = false;
@@ -70,7 +74,8 @@ export class CombatManagerService implements OnDestroy {
     private relicService: RelicManagerService,
     private prestigeService: PrestigeService,
     private tutorialService: TutorialService,
-    private featureUnlockService: FeatureUnlockService
+    private featureUnlockService: FeatureUnlockService,
+    private runHistory: RunHistoryService
   ) {
     if(this.is_testing_mode) {
       this.itemFilterService.setFiltering(true);
@@ -143,6 +148,7 @@ export class CombatManagerService implements OnDestroy {
     }
 
     this.monsterGenerated = false;
+    this.combatStartedAt = Date.now();
     this.clearAllTimeouts();
     this.timeouts.forEach(t => clearTimeout(t));
     this.timeouts = [];
@@ -249,6 +255,13 @@ export class CombatManagerService implements OnDestroy {
       this._currentMonster.level
     );
 
+    // Feed the run clock so rebirth can report recovery time in game seconds.
+    if (this.combatStartedAt) {
+      this.runHistory.advanceTime(this.toGameSeconds(Date.now() - this.combatStartedAt));
+      this.combatStartedAt = 0;
+    }
+    this.runHistory.recordKill(this.playerManagementService.player.level);
+
     // Save after each kill (via callback to avoid circular dependency)
     if (this.onKillCallback) {
       this.onKillCallback();
@@ -351,7 +364,7 @@ export class CombatManagerService implements OnDestroy {
       this.playerManagementService.player.heal();
       this.playerManagementService.player.healMana();
       if(this.playerManagementService.canUpgradeWeapon) {
-        this.playerManagementService.upgradeWeapon();
+        this.performRebirth();
         this.generateMonster();
       } else {
         this.generateMonster();
@@ -480,7 +493,7 @@ export class CombatManagerService implements OnDestroy {
         // Continue to next monster
         this.currentTimeout = setTimeout(() => {
           if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-            this.playerManagementService.upgradeWeapon();
+            this.performRebirth();
           }
           this.generateMonster();
         }, this.defaultTick);
@@ -538,7 +551,7 @@ export class CombatManagerService implements OnDestroy {
           // Continue without equipping
           this.currentTimeout = setTimeout(() => {
             if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.playerManagementService.upgradeWeapon();
+              this.performRebirth();
             }
             this.generateMonster();
           }, this.defaultTick);
@@ -557,7 +570,7 @@ export class CombatManagerService implements OnDestroy {
           // Continue without adding new item
           this.currentTimeout = setTimeout(() => {
             if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.playerManagementService.upgradeWeapon();
+              this.performRebirth();
             }
             this.generateMonster();
           }, this.defaultTick);
@@ -600,7 +613,7 @@ export class CombatManagerService implements OnDestroy {
               this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
             }
             if (this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.playerManagementService.upgradeWeapon();
+              this.performRebirth();
               this.generateMonster();
             } else {
               this.generateMonster();
@@ -626,7 +639,7 @@ export class CombatManagerService implements OnDestroy {
             this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
           }
           if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-            this.playerManagementService.upgradeWeapon();
+            this.performRebirth();
           }
           this.generateMonster();
         } else {
@@ -643,7 +656,7 @@ export class CombatManagerService implements OnDestroy {
               this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
             }
             if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-              this.playerManagementService.upgradeWeapon();
+              this.performRebirth();
               this.generateMonster();
             } else {
               this.generateMonster();
@@ -654,7 +667,7 @@ export class CombatManagerService implements OnDestroy {
         // Item is worse — skip and continue automatically
         this.currentTimeout = setTimeout(() => {
           if(this.playerManagementService.canUpgradeWeapon && this.is_testing_mode) {
-            this.playerManagementService.upgradeWeapon();
+            this.performRebirth();
             this.generateMonster();
           } else {
             this.generateMonster();
@@ -770,6 +783,34 @@ export class CombatManagerService implements OnDestroy {
       this.is_slow_test_mode = true;
       this.fastModePausedForTutorial = true;
     }
+  }
+
+  /**
+   * Close out the current run, reforge, and begin the next one.
+   *
+   * All rebirth paths funnel through here so run history is recorded exactly once per
+   * rebirth. Previously `upgradeWeapon()` was called from eight separate places.
+   */
+  performRebirth(): void {
+    this.runHistory.completeRun();
+    this.playerManagementService.upgradeWeapon();
+
+    const weapon = this.playerManagementService.player.inventorySet.slots.get('Main Hand');
+    this.runHistory.startRun(
+      this.playerManagementService.player.level,
+      this.playerManagementService.currentDps,
+      weapon?.tierLabel ?? 'Unknown'
+    );
+  }
+
+  /**
+   * Convert real elapsed milliseconds into in-game seconds.
+   * Under Fast Mode the tick is 1ms rather than 1000ms, so real time is scaled back up
+   * to keep run timings comparable across speed settings.
+   */
+  private toGameSeconds(realMs: number): number {
+    const scale = this.defaultTick === 1 ? 1000 : 1;
+    return (realMs * scale) / 1000;
   }
 
   /** Suppress item filtering for the duration of `tutorialId`. */

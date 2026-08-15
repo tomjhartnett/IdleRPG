@@ -1,0 +1,104 @@
+<!-- Result banner: shown after any rebirth, including automatic ones in Auto mode -->
+<div *ngIf="recovery" class="recovery-banner" [class.slower]="recovery.percentFaster < 0">
+  <div class="recovery-headline">
+    <ng-container *ngIf="recovery.percentFaster > 0">
+      Reached your previous record <strong>{{ recovery.percentFaster }}% faster</strong>.
+    </ng-container>
+    <ng-container *ngIf="recovery.percentFaster === 0">
+      Matched your previous record exactly.
+    </ng-container>
+    <ng-container *ngIf="recovery.percentFaster < 0">
+      Took <strong>{{ -recovery.percentFaster }}% longer</strong> to reach your previous record.
+    </ng-container>
+  </div>
+  <div class="recovery-detail">
+    Level {{ recovery.previousPeak }} —
+    {{ duration(recovery.previousTimeToPeak) }} last run
+    → {{ duration(recovery.currentTimeToPeak) }} this run
+  </div>
+  <button class="recovery-dismiss" (click)="dismissRecovery()">Dismiss</button>
+</div>
+
+<!-- Confirmation preview -->
+<div *ngIf="isOpen && preview" class="rebirth-backdrop" (click)="cancel()"></div>
+
+<div *ngIf="isOpen && preview" class="rebirth-panel">
+  <h2 class="rebirth-title">Reforge and Rebirth</h2>
+  <p class="rebirth-subtitle">
+    Your weapon is reforged and carried forward. Everything else starts over.
+  </p>
+
+  <!-- The headline trade -->
+  <div class="rebirth-headline">
+    <div class="headline-col">
+      <div class="headline-label">Weapon</div>
+      <div class="headline-value">{{ preview.currentWeaponTier }}</div>
+    </div>
+    <div class="headline-arrow">→</div>
+    <div class="headline-col gain">
+      <div class="headline-label">Becomes</div>
+      <div class="headline-value">{{ preview.nextWeaponTier }}</div>
+    </div>
+  </div>
+
+  <div class="rebirth-headline">
+    <div class="headline-col">
+      <div class="headline-label">Starting DPS</div>
+      <div class="headline-value">{{ preview.currentStartingDps | number }}</div>
+    </div>
+    <div class="headline-arrow">→</div>
+    <div class="headline-col gain">
+      <div class="headline-label">Projected</div>
+      <div class="headline-value">
+        {{ preview.projectedStartingDps | number }}
+        <span class="delta" *ngIf="dpsDeltaPercent > 0">+{{ dpsDeltaPercent }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recovery expectation -->
+  <div class="rebirth-recovery">
+    <div class="recovery-row">
+      <span>Previous best level</span>
+      <strong>{{ preview.previousPeakLevel || '—' }}</strong>
+    </div>
+    <div class="recovery-row">
+      <span>Last run took</span>
+      <strong>{{ duration(preview.previousRunSeconds) }}</strong>
+    </div>
+    <div class="recovery-row highlight">
+      <span>Estimated recovery</span>
+      <strong>{{ duration(preview.estimatedRecoverySeconds) }}</strong>
+    </div>
+    <div class="recovery-row">
+      <span>Starting level</span>
+      <strong>
+        {{ preview.projectedStartingLevel }}
+        <span class="hint" *ngIf="preview.bonusStartingLevels > 0">
+          (+{{ preview.bonusStartingLevels }} from relics)
+        </span>
+      </strong>
+    </div>
+  </div>
+
+  <!-- Kept vs lost -->
+  <div class="rebirth-columns">
+    <div class="rebirth-column keep">
+      <h3>You keep</h3>
+      <ul>
+        <li *ngFor="let item of preview.retained">{{ item }}</li>
+      </ul>
+    </div>
+    <div class="rebirth-column lose">
+      <h3>You lose</h3>
+      <ul>
+        <li *ngFor="let item of preview.lost">{{ item }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rebirth-actions">
+    <button class="btn-cancel" (click)="cancel()">Not yet</button>
+    <button class="btn-confirm" (click)="confirm()">Reforge and Rebirth</button>
+  </div>
+</div>

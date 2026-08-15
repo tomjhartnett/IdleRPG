@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {Item, Weapon} from "../models/item.model";
+import {Item, Weapon, nextRarity} from "../models/item.model";
 import {MONSTER_AFFIX_BONUSES, MonsterBonus, Player} from "../models/entity.model";
 import {InventorySet} from "../models/inventory-set.model";
 import {ItemGeneratorService} from "./item-generator.service";
@@ -8,6 +8,7 @@ import {Subject, take} from "rxjs";
 import {Relic, RelicManagerService} from "./relic-manager.service";
 import {createEmptyVault, SetVault} from "../models/set-vault.model";
 import {TutorialService} from "./tutorial.service";
+import {RebirthPreview, estimateRecoverySeconds} from "../models/rebirth-preview.model";
 
 @Injectable({
   providedIn: 'root'
@@ -64,13 +65,101 @@ export class PlayerManagementService {
     });
   }
 
+  /**
+   * Whether a Reforge and Rebirth is available.
+   *
+   * Mythic is no longer terminal: once the rarity ladder is exhausted the weapon gains
+   * Reforge Ranks instead, so the core loop continues indefinitely.
+   */
   get canUpgradeWeapon(): boolean {
     const weapon = this.player.inventorySet.slots.get('Main Hand');
-    return !!weapon && weapon.rarity != 'Mythic' && weapon.level <= this.player.level * 2;
+    return !!weapon && weapon.level <= this.player.level * 2;
+  }
+
+  /** What the next Reforge and Rebirth would promote the weapon to. */
+  get nextWeaponTier(): { rarity: Item['rarity'], reforgeRank: number, label: string } | null {
+    const weapon = this.player.inventorySet.slots.get('Main Hand');
+    if (!weapon) return null;
+
+    const next = nextRarity(weapon.rarity);
+    if (next) {
+      return { rarity: next, reforgeRank: weapon.reforgeRank, label: next };
+    }
+
+    const rank = weapon.reforgeRank + 1;
+    return { rarity: 'Mythic', reforgeRank: rank, label: `Mythic +${rank}` };
   }
 
   get bestiaryKillCount(): number {
     return Object.values(this.bestiary).reduce((sum, count) => sum + count, 0);
+  }
+
+  /** Current main-hand DPS, used for rebirth before/after comparisons. */
+  get currentDps(): number {
+    return this.attacks.reduce((sum, a) => {
+      const avg = (a.minDmg + a.maxDmg) / 2;
+      return sum + (a.attSpd > 0 ? avg / a.attSpd : 0);
+    }, 0);
+  }
+
+  /**
+   * Assemble everything the player needs to decide whether to Reforge and Rebirth.
+   * See rebirth-preview.model.ts for why this exists.
+   */
+  buildRebirthPreview(
+    previousPeakLevel: number,
+    previousRunSeconds: number | null
+  ): RebirthPreview | null {
+    const weapon = this.playerSet.slots.get('Main Hand') as Weapon | undefined;
+    const nextTier = this.nextWeaponTier;
+    if (!weapon || !nextTier) return null;
+
+    const bonusStartingLevels = Math.floor(this.relicService.totalRebirthBonus / 5);
+    const projectedStartingLevel = 1 + bonusStartingLevels;
+
+    const currentStartingDps = this.currentDps;
+
+    // The reforge rerolls the weapon at the higher tier and applies the reforge
+    // multiplier. Project the power change without mutating the live weapon.
+    const tierSteps = nextTier.reforgeRank > weapon.reforgeRank ? 0 : 1;
+    const rarityGain = tierSteps > 0 ? 1.35 : 1;          // roughly one rarity tier
+    const reforgeGain =
+      (1 + 0.25 * nextTier.reforgeRank) / (1 + 0.25 * weapon.reforgeRank);
+    const projectedStartingDps = Math.round(currentStartingDps * rarityGain * reforgeGain);
+
+    const retained: string[] = [
+      'Reforged weapon (carried into the new run)',
+      'Research Bank upgrades',
+      'Prestige XP and unlocked path tiers',
+      'Relic levels and ascended relics',
+      'Set vault and collected set pieces',
+      'Bestiary kill bonuses'
+    ];
+
+    const lost: string[] = [
+      `Character level (back to ${projectedStartingLevel})`,
+      'All equipped gear except the weapon',
+      `Gold (${Math.floor(this.gold).toLocaleString()})`,
+      'Item reinforcements on lost gear'
+    ];
+
+    return {
+      currentWeaponTier: weapon.tierLabel,
+      nextWeaponTier: nextTier.label,
+      currentStartingDps: Math.round(currentStartingDps),
+      projectedStartingDps,
+      projectedStartingLevel,
+      bonusStartingLevels,
+      previousPeakLevel,
+      previousRunSeconds,
+      estimatedRecoverySeconds: estimateRecoverySeconds(
+        previousRunSeconds,
+        currentStartingDps,
+        projectedStartingDps
+      ),
+      retained,
+      lost
+    };
   }
 
   constructor(
@@ -165,22 +254,13 @@ export class PlayerManagementService {
     if(oldWeapon) {
       const oldRarity = oldWeapon.rarity;
 
-      // Mythic is terminal - never fall through to the "Uncommon" default below,
-      // which would silently downgrade the weapon five tiers.
-      if (oldRarity == "Mythic") {
-        return;
-      }
-
-      let newRarity: "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Uncommon";
-      if(oldRarity == "Legendary") {
-        newRarity = "Mythic";
-      } else if(oldRarity == "Epic") {
-        newRarity = "Legendary";
-      } else if(oldRarity == "Rare") {
-        newRarity = "Epic";
-      } else if(oldRarity == "Uncommon") {
-        newRarity = "Rare";
-      }
+      // Climb the rarity ladder while there is ladder left; once the weapon is Mythic,
+      // each rebirth raises its Reforge Rank instead so the loop never terminates.
+      // (nextRarity never returns the old "Uncommon" default that used to silently
+      // downgrade a Mythic weapon five tiers.)
+      const promotedRarity = nextRarity(oldRarity);
+      const newRarity = promotedRarity ?? "Mythic";
+      const newReforgeRank = promotedRarity ? oldWeapon.reforgeRank : oldWeapon.reforgeRank + 1;
 
       // compute how many bonus levels to start at:
       const phoenixLevels = this.relicService.totalRebirthBonus;
@@ -188,7 +268,9 @@ export class PlayerManagementService {
       const startLevel = 1 + bonusRebirthLevels;
 
       // Create new player with upgraded weapon
-      this.player = new Player(new InventorySet([this.itemGeneratorService.upgradeWeapon(oldWeapon as Weapon, newRarity)]), startLevel);
+      const reforged = this.itemGeneratorService.upgradeWeapon(oldWeapon as Weapon, newRarity);
+      reforged.reforgeRank = newReforgeRank;
+      this.player = new Player(new InventorySet([reforged]), startLevel);
 
       // Auto-equip best set items from vault at rebirth level
       const vault = this.setVault;
@@ -255,7 +337,8 @@ export class PlayerManagementService {
   addGold(amount?: number) {
     const bonusPct = this.relicService.totalGoldBonus; // e.g. 0.0005 * level
     const finalAmt = Math.round((amount ?? 1) * (1 + bonusPct));
-    this.gold += finalAmt;
+    // Keep gold integral; boss rewards and reinforcement costs can be fractional.
+    this.gold = Math.round(this.gold + finalAmt);
   }
 
   getBonusForStat(stat: MonsterBonus["stat"]): { flat: number; percent: number } {
