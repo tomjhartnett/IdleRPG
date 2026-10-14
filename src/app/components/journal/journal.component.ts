@@ -47,8 +47,15 @@ export class JournalComponent implements OnInit, OnDestroy {
     this.countdown = `${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
   }
 
-  pct(b: Bounty): number { return Math.min(100, Math.round(100 * b.progress / b.target)); }
-  done(b: Bounty): boolean { return b.progress >= b.target; }
+  /** Progress toward the next tier (count bounties wrap; level bounties climb). */
+  cur(b: Bounty): number { return tierProgress(b); }
+  goal(b: Bounty): number { return nextTierGoal(b); }
+  pct(b: Bounty): number { return Math.min(100, Math.round(100 * tierProgress(b) / Math.max(1, nextTierGoal(b)))); }
+  /** Tiers completed and not yet claimed. */
+  ready(b: Bounty): number { return readyTiers(b); }
+  /** Total reward for every ready tier (at least one tier, so the preview is never empty). */
+  rew(b: Bounty) { return rewardFor(b, Math.max(1, readyTiers(b))); }
+  done(b: Bounty): boolean { return readyTiers(b) >= 1; }
   achPct(a: Achievement): number { return Math.round(100 * this.achievements.progress(a) / a.target); }
   trackById(_: number, x: { id: string }): string { return x.id; }
 }
