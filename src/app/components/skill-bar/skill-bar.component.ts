@@ -35,6 +35,7 @@ export class SkillBarComponent {
   constructor(private combat: CombatManagerService, private players: PlayerManagementService) {}
 
   get slots(): SkillSlot[] {
+    if (!this.players.skillsUnlocked) return [];
     const engine = this.combat.engine;
     const specs: AbilitySpec[] = engine ? engine.abilities : this.idleSpecs();
     const now = Date.now();

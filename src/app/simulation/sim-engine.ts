@@ -372,7 +372,7 @@ export class SimulationEngine {
       relicCritDmgBonus: this.players.relicsUnlocked ? this.relicService.totalCritDmgBonus : 0,
       relicSpeedReduction: this.players.relicsUnlocked ? this.relicService.totalSpeedReduction : 0,
       ...this.players.fightAbilitySetup(),
-      ...(this.config.skills ? {} : { abilities: [] })
+      ...(this.config.skills && this.players.skillsUnlocked ? {} : { abilities: [] })
     });
     engine.runToEnd(MAX_FIGHT_SECONDS);
 
