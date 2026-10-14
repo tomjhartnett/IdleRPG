@@ -15,6 +15,14 @@ describe('rankAdviceOptions', () => {
     expect(o[0].score).toBeGreaterThan(o[1].score);
   });
 
+  it('hints at the next locked feature only when nothing else is offered', () => {
+    const none: AdviceInputs = { reforge: null, research: null, smithing: null, policy: 'Safe', nextLocked: { name: 'Smithing', level: 100 } };
+    const o = rankAdviceOptions(none);
+    expect(o.map(x => x.kind)).toEqual(['keep-pushing']);
+    expect(o[0].label).toContain('Smithing unlocks at level 100');
+    expect(rankAdviceOptions({ ...none, policy: 'Balanced' }).map(x => x.kind)).toEqual(['safer-policy']);
+  });
+
   it('drops unaffordable, unavailable and already-Safe options', () => {
     const o = rankAdviceOptions({
       reforge: null,
@@ -30,6 +38,8 @@ describe('WallAdvisorService trigger', () => {
   let events: GameEventsService;
   let combat: any;
   let svc: WallAdvisorService;
+  let unlocks: any;
+  let pmsRef: any;
 
   beforeEach(() => {
     events = new GameEventsService();
@@ -49,7 +59,9 @@ describe('WallAdvisorService trigger', () => {
       gold: 0,
       playerSet: { slots: new Map() }
     };
-    svc = new WallAdvisorService(events, combat, pms, { previousRun: null, bestPeakLevel: 25 } as any, { policy: 'Balanced' } as any);
+    unlocks = { isUnlocked: () => true, getUnlockLevel: () => 100 };
+    pmsRef = pms;
+    svc = new WallAdvisorService(events, combat, pms, { previousRun: null, bestPeakLevel: 25 } as any, { policy: 'Balanced' } as any, unlocks);
   });
 
   it('speaks only after the third loss on one gate', () => {
@@ -61,6 +73,24 @@ describe('WallAdvisorService trigger', () => {
     expect(svc.advice!.cause.monsterDps).toBe(15);
     expect(svc.advice!.cause.playerEhp).toBe(500);
     expect(svc.advice!.options.map(o => o.kind)).toEqual(['safer-policy']);
+  });
+
+  it('suggests nothing locked when features are locked', () => {
+    unlocks.isUnlocked = () => false;
+    unlocks.getUnlockLevel = (k: string) => ({ smithing: 100, research: 150, prestige: 200 } as any)[k];
+    pmsRef.gold = 1000; pmsRef.researchCredits = 1000; pmsRef.canUpgradeWeapon = true;
+    pmsRef.playerSet.slots.set('Helmet', { level: 10, reinforceLevel: 0 });
+    for (let i = 0; i < WALL_ATTEMPTS; i++) events.emit({ type: 'death' });
+    expect(svc.advice!.options.map(o => o.kind)).toEqual(['safer-policy']);
+  });
+
+  it('suggests smithing and research when unlocked and affordable', () => {
+    pmsRef.gold = 1000; pmsRef.researchCredits = 1000;
+    pmsRef.playerSet.slots.set('Helmet', { level: 10, reinforceLevel: 0 });
+    for (let i = 0; i < WALL_ATTEMPTS; i++) events.emit({ type: 'death' });
+    const kinds = svc.advice!.options.map(o => o.kind);
+    expect(kinds).toContain('smithing');
+    expect(kinds).toContain('research');
   });
 
   it('restarts the count on a different gate and clears on bossClear and rebirth', () => {
