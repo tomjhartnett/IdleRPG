@@ -10,7 +10,8 @@ function make(over: { level?: number; xp?: number; speed?: number; cleared?: num
     }
   };
   const pms: any = { player, gold: 0, researchCredits: 0, awardResearchCredits(n: number) { this.researchCredits += n; } };
-  const combat: any = { totalKills: 0, speed: over.speed ?? 1, bossesClearedThisRun: over.cleared ?? [], isBossGated: false, currentBossLevel: null };
+  const rested = { v: 0 };
+  const combat: any = { get restedXp() { return rested.v; }, get restedCap() { return 1.5 * xpToNextLevelFor(player.level); }, rested$: null, setRested(v: number) { rested.v = Math.min(v, 1.5 * xpToNextLevelFor(player.level)); }, addRested(n: number) { const b = rested.v; this.setRested(b + n); return rested.v - b; }, totalKills: 0, speed: over.speed ?? 1, bossesClearedThisRun: over.cleared ?? [], isBossGated: false, currentBossLevel: null };
   const prestige: any = { addXp: jasmine.createSpy('pxp') };
   const relics: any = { addExp: jasmine.createSpy('rxp') };
   const svc = new OfflineProgressService(combat, pms, prestige, relics);
@@ -90,5 +91,27 @@ describe('OfflineProgressService', () => {
     expect(svc.getSnapshot().rates).toEqual({ kills: 1, gold: 2, xp: 3, credits: 4 });
     svc.restore({ rates: { kills: NaN, gold: 2, xp: 3, credits: 4 }, lastSeen: 9 });
     expect(svc.rates).toBeNull();
+  });
+  it('accrues rested XP at 25% of a level per away hour and persists it', () => {
+    const { svc, combat } = make({ level: 5 });
+    svc.restore({ rates: { kills: 1, gold: 0, xp: 0, credits: 0 }, lastSeen: 1 });
+    const s = svc.claim(1 + 2 * 3600_000)!;
+    const need = xpToNextLevelFor(5);
+    expect(s.restedGained).toBe(Math.floor(2 * need * 0.25));
+    expect(combat.restedXp).toBeCloseTo(2 * need * 0.25, 5);
+    expect(svc.getSnapshot().restedXp).toBeCloseTo(2 * need * 0.25, 5);
+  });
+
+  it('caps the rested pool at 1.5 levels', () => {
+    const { svc, combat } = make({ level: 5 });
+    svc.restore({ rates: { kills: 1, gold: 0, xp: 0, credits: 0 }, lastSeen: 1 });
+    svc.claim(1 + 8 * 3600_000);
+    expect(combat.restedXp).toBe(1.5 * xpToNextLevelFor(5));
+  });
+
+  it('restores a saved pool from the snapshot', () => {
+    const { svc, combat } = make({ level: 5 });
+    svc.restore({ rates: null, lastSeen: 1, restedXp: 7 });
+    expect(combat.restedXp).toBe(7);
   });
 });

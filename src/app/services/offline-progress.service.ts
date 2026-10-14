@@ -17,6 +17,7 @@ export interface OfflineRates {
 export interface OfflineSnapshot {
   rates: OfflineRates | null;
   lastSeen: number;
+  restedXp?: number;
 }
 
 export interface WelcomeBackSummary {
@@ -26,6 +27,7 @@ export interface WelcomeBackSummary {
   levels: number;
   gold: number;
   credits: number;
+  restedGained?: number;
   gated: boolean;
   bossName: string | null;
 }
@@ -44,6 +46,12 @@ export class OfflineProgressService implements OnDestroy {
   static readonly EMA_ALPHA = 0.2;
   /** A tab hidden for longer than this is settled by this service, not the live loop. */
   static readonly HIDDEN_CLAIM_MS = 120_000;
+  /** Rested pool gained per away hour, as a fraction of the XP to the next level. */
+  static readonly REST_PER_HOUR = 0.25;
+
+  get restedXp(): number { return this.combat.restedXp; }
+  get restedCap(): number { return this.combat.restedCap; }
+  get rested$() { return this.combat.rested$; }
 
   rates: OfflineRates | null = null;
   lastSeen = 0;
@@ -138,7 +146,7 @@ export class OfflineProgressService implements OnDestroy {
   }
 
   getSnapshot(): OfflineSnapshot {
-    return { rates: this.rates ? { ...this.rates } : null, lastSeen: Date.now() };
+    return { rates: this.rates ? { ...this.rates } : null, lastSeen: Date.now(), restedXp: this.combat.restedXp };
   }
 
   restore(snap: OfflineSnapshot | null | undefined): void {
@@ -147,12 +155,14 @@ export class OfflineProgressService implements OnDestroy {
     this.rates = ok ? { ...r! } : null;
     this.lastSeen = typeof snap?.lastSeen === 'number' ? snap.lastSeen : 0;
     this.last = null;
+    this.combat.setRested(snap?.restedXp ?? 0);
   }
 
   reset(): void {
     this.rates = null;
     this.lastSeen = 0;
     this.last = null;
+    this.combat.setRested(0);
   }
 
   /**
@@ -163,11 +173,21 @@ export class OfflineProgressService implements OnDestroy {
     const seen = this.lastSeen;
     this.lastSeen = now;
     this.baseline();
-    if (!seen || !this.rates) return null;
-    return this.award(seen, now);
+    if (!seen) return null;
+    const restedGained = this.accrueRested(seen, now);
+    if (!this.rates) return null;
+    return this.award(seen, now, restedGained);
   }
 
-  private award(from: number, now: number): WelcomeBackSummary | null {
+  /** Banks rested XP for the time away. Returns the amount actually gained. */
+  private accrueRested(from: number, now: number): number {
+    const away = Math.min(Math.max(0, (now - from) / 1000), OfflineProgressService.MAX_AWAY_SEC);
+    if (away <= OfflineProgressService.MIN_AWAY_SEC) return 0;
+    const need = xpToNextLevelFor(this.player.player.level);
+    return Math.floor(this.combat.addRested((away / 3600) * need * OfflineProgressService.REST_PER_HOUR));
+  }
+
+  private award(from: number, now: number, restedGained = 0): WelcomeBackSummary | null {
     const rates = this.rates!;
     const away = Math.min(Math.max(0, (now - from) / 1000), OfflineProgressService.MAX_AWAY_SEC);
     if (away <= OfflineProgressService.MIN_AWAY_SEC) return null;
@@ -195,7 +215,7 @@ export class OfflineProgressService implements OnDestroy {
     const gated = this.combat.isBossGated;
     const bossLevel = this.combat.currentBossLevel ?? p.level;
     return {
-      awaySec: away, fights, xp, levels, gold, credits, gated,
+      awaySec: away, fights, xp, levels, gold, credits, restedGained, gated,
       bossName: gated ? bossZoneForMilestone(bossLevel).bossName : null
     };
   }
@@ -211,7 +231,8 @@ export class OfflineProgressService implements OnDestroy {
     this.hiddenAt = null;
     if (hiddenAt === null || now - hiddenAt <= OfflineProgressService.HIDDEN_CLAIM_MS) return;
     // The loop catches up at most 60s per tick; settle the hidden period here.
-    const summary = this.rates ? this.award(hiddenAt, now) : null;
+    const restedGained = this.accrueRested(hiddenAt, now);
+    const summary = this.rates ? this.award(hiddenAt, now, restedGained) : null;
     this.lastSeen = now;
     this.baseline();
     if (summary && this.onWelcomeBack) this.onWelcomeBack(summary);

@@ -12,7 +12,19 @@ export type GameEvent =
   | { type: 'reinforce'; newLevel: number }
   | { type: 'setPieceGained'; setId: string }
   | { type: 'researchPurchased'; key: string; level: number }
-  | { type: 'relicAscended'; id: string };
+  | { type: 'relicAscended'; id: string }
+  | { type: 'loot'; item: LootItemInfo; outcome: LootOutcome; upgradeDelta?: number };
+
+export type LootOutcome = 'equipped' | 'discarded' | 'absorbed' | 'vaulted' | 'pending';
+
+export interface LootItemInfo {
+  name: string;
+  rarity: string;
+  level: number;
+  slot: string;
+  setId?: string;
+  iconPath: string;
+}
 
 /** Typed event bus. The engine emits; retention services subscribe. */
 @Injectable({ providedIn: 'root' })
