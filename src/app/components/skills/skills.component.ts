@@ -1,56 +1,92 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
-import {Item} from "../../models/item.model";
 import {Skill} from "../../models/skill.model";
+import {AbilityDef, abilitiesForClass, manaCostFor} from "../../engine/abilities";
 
+/** One row on the skills page. */
+export interface SkillRow {
+  def: AbilityDef;
+  rank: number;
+  locked: boolean;
+  manaCost: number;
+  canAdd: boolean;
+  /** Points the next rank costs (rank r to r + 1 costs r). */
+  cost: number;
+}
+
+/**
+ * Skills page (D7): the current class skills plus the universal ones. A skill
+ * unlocks at rank 1 for free at its level; points raise it to rank 10. Points are not
+ * refundable one by one: a full reset costs gold (PlayerManagementService.respecSkills).
+ */
 @Component({
   selector: 'app-skills',
   templateUrl: './skills.component.html',
   styleUrls: ['./skills.component.css']
 })
-export class SkillsComponent implements OnInit {
+export class SkillsComponent {
 
-  get availableSkillPoints() {
+  constructor(private playerManagementService: PlayerManagementService) { }
+
+  get availableSkillPoints(): number {
     return this.playerManagementService.player.skillPoints;
   }
 
-  get skills() {
-    return this.playerManagementService.player.skills;
+  get className(): string {
+    const id = this.playerManagementService.player.classId;
+    return id.charAt(0).toUpperCase() + id.slice(1);
   }
 
-  constructor(
-    private playerManagementService: PlayerManagementService
-  ) { }
-
-  ngOnInit(): void {
+  get skills(): SkillRow[] {
+    const pms = this.playerManagementService;
+    const p = pms.player;
+    return abilitiesForClass(p.classId).map(def => ({
+      def,
+      rank: p.skillRank(def.id),
+      locked: p.level < def.unlockLevel,
+      manaCost: manaCostFor(def, p.level),
+      canAdd: pms.canSpendSkillPoint(def.id),
+      cost: pms.skillPointCost(def.id)
+    }));
   }
 
-  addPoint(skill: Skill) {
-    if(this.availableSkillPoints > 0) {
-      skill.level++;
-      this.playerManagementService.removeSkillPoint();
-    }
+  get respecCost(): number {
+    return this.playerManagementService.skillRespecCost;
   }
 
-  removePoint(skill: Skill) {
-    if(skill.level > 0) {
-      skill.level--;
-      this.playerManagementService.addSkillPoint();
-    }
+  get canRespec(): boolean {
+    const pms = this.playerManagementService;
+    return pms.spentSkillPoints() > 0 && pms.gold >= pms.skillRespecCost;
   }
 
-  toggleEnabled(skill: Skill) {
-    skill.isEnabled = !skill.isEnabled;
+  addPoint(row: SkillRow): void {
+    this.playerManagementService.spendSkillPoint(row.def.id);
   }
 
-  setHoverSkill(skill: Skill | undefined) {
-    if (skill) {
-      this.playerManagementService._hoverSkill = skill;
-      this.playerManagementService.showSkillTooltip = true;
-    }
+  respec(): void {
+    this.playerManagementService.respecSkills();
   }
 
-  removeHoverSkill() {
+  trackById(_: number, row: SkillRow): string {
+    return row.def.id;
+  }
+
+  setHoverSkill(row: SkillRow | undefined): void {
+    if (!row) return;
+    const d = row.def;
+    const skill = new Skill(d.name, d.icon, d.maxLevel, d.description, !row.locked);
+    skill.level = row.rank;
+    skill.tooltipLines = [
+      d.description,
+      d.kind === 'passive' ? 'Passive' : `Mana ${row.manaCost} - Cooldown ${d.cooldown}s`,
+      `Per rank: ${d.perLevel}`,
+      row.locked ? `Unlocks at level ${d.unlockLevel}` : `Rank ${row.rank} / ${d.maxLevel}`
+    ];
+    this.playerManagementService._hoverSkill = skill;
+    this.playerManagementService.showSkillTooltip = true;
+  }
+
+  removeHoverSkill(): void {
     this.playerManagementService.showSkillTooltip = false;
   }
 }

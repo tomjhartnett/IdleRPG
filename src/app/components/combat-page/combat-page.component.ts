@@ -1,7 +1,11 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { RecordsService, PaceComparison } from "../../services/records.service";
+import { AchievementService } from "../../services/achievement.service";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {Item} from "../../models/item.model";
+import {rarityColor} from "../../pipes/rarity";
+import {bossZoneForMilestone, zoneForLevel} from "../../engine/zones";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
 @Component({
@@ -12,6 +16,42 @@ import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 export class CombatPageComponent implements OnInit {
   @Input() mouseX: number = 0;
   @Input() mouseY: number = 0;
+
+  /** Hero art id; another lane binds the player's class here once classes exist. */
+  private heroOverride?: string;
+  /** Hero art id: the player's class unless a parent overrides it. */
+  @Input() set heroClassId(v: string) { this.heroOverride = v; }
+  get heroClassId(): string { return this.heroOverride ?? this.playerManagementService.player?.classId ?? 'warrior'; }
+  /** Page id the advisor wants opened. */
+  @Output() navigate = new EventEmitter<string>();
+  readonly speeds = [1, 2, 5];
+
+  get selectedTitle(): string | null { return this.achievements.selectedTitle; }
+  /** This run versus the record pace for the boss just cleared. */
+  get vsBest(): PaceComparison | null {
+    const c = this.lastBossClear;
+    return c ? this.records.vsBest(c.level) : null;
+  }
+  vsBestText(p: PaceComparison): string {
+    if (p.delta === null || p.currentSeconds === null) return '';
+    const s = Math.round(Math.abs(p.delta));
+    const t = s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
+    if (p.delta === 0) return 'Best pace';
+    return p.delta > 0 ? `${t} ahead of your best` : `${t} behind your best`;
+  }
+
+  get speed(): number { return this.combatManagerService.speed; }
+  setSpeed(n: number): void { this.combatManagerService.setSpeed(n); }
+  get phase(): string { return this.combatManagerService.phase; }
+  get recoveryRemaining(): number { return this.combatManagerService.recoveryRemaining; }
+  get isBossGated(): boolean { return this.combatManagerService.isBossGated; }
+  get playerLevel(): number { return this.playerManagementService.player.level; }
+  get gateBossName(): string { return bossZoneForMilestone(this.playerLevel).bossName; }
+  get zoneName(): string { return zoneForLevel(this.playerLevel).name; }
+  get lastBossClear() { return this.combatManagerService.lastBossClear; }
+  lootKey = 0;
+  get rewardColor(): string { return this.rewardItem ? rarityColor(this.rewardItem) : 'transparent'; }
+  get monsterRarity(): string { return this.combatManagerService._currentMonster.rarity; }
 
   get combatActive(): boolean {
     return this.combatManagerService.combatActive;
@@ -90,7 +130,9 @@ export class CombatPageComponent implements OnInit {
   constructor(
     private playerManagementService: PlayerManagementService,
     private combatManagerService: CombatManagerService,
-    private saveSlotManager: SaveSlotManagerService
+    private saveSlotManager: SaveSlotManagerService,
+    private records: RecordsService,
+    private achievements: AchievementService
   ) { }
 
   ngOnInit(): void {

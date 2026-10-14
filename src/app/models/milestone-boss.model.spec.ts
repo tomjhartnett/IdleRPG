@@ -67,7 +67,7 @@ describe('Milestone Boss Model', () => {
 
   describe('isMilestoneBossLevel', () => {
     it('should return false for level 25', () => {
-      expect(isMilestoneBossLevel(25)).toBe(false); // No longer a milestone
+      expect(isMilestoneBossLevel(25)).toBe(true); // bosses every 25 levels (D5)
     });
 
     it('should return true for level 50', () => {
@@ -75,7 +75,7 @@ describe('Milestone Boss Model', () => {
     });
 
     it('should return false for level 75', () => {
-      expect(isMilestoneBossLevel(75)).toBe(false); // No longer a milestone
+      expect(isMilestoneBossLevel(75)).toBe(true); // bosses every 25 levels (D5)
     });
 
   it('should return true for level 50', () => {
@@ -112,26 +112,26 @@ describe('Milestone Boss Model', () => {
   describe('getMilestoneBoss', () => {
     it('should return null for level 25', () => {
       const boss = getMilestoneBoss(25);
-      expect(boss).toBeNull(); // No longer a milestone level
+      expect(boss).not.toBeNull(); // bosses every 25 levels (D5)
     });
 
     it('should return boss for level 50', () => {
       const boss = getMilestoneBoss(50);
       expect(boss).toBeDefined();
       expect(boss!.level).toBe(50);
-      expect(boss!.name).toBe('Void Sovereign');
+      expect(boss!.name).toBe('The Bog Mother'); // zone boss (D14)
     });
 
     it('should return null for level 75', () => {
       const boss = getMilestoneBoss(75);
-      expect(boss).toBeNull(); // No longer a milestone level
+      expect(boss).not.toBeNull(); // bosses every 25 levels (D5)
     });
 
     it('should dynamically create boss for level 100', () => {
       const boss = getMilestoneBoss(100);
       expect(boss).toBeDefined();
       expect(boss!.level).toBe(100);
-      expect(boss!.name).toContain('Guardian'); // Dynamically created boss
+      expect(boss!.name).toBe('Rimefang the Frost Wyrm'); // zone boss (D14)
     });
 
     it('should return null for non-milestone level', () => {
@@ -321,7 +321,7 @@ describe('Milestone Boss Model', () => {
       expect(shouldEncounterBoss(4, [])).toBeNull();
       expect(shouldEncounterBoss(6, [])).toBeNull();
       expect(shouldEncounterBoss(15, [])).toBeNull();
-      expect(shouldEncounterBoss(25, [])).toBeNull(); // 25 is no longer milestone
+      expect(shouldEncounterBoss(25, [])).not.toBeNull(); // bosses every 25 levels (D5)
     });
 
     it('should return null when boss already defeated', () => {

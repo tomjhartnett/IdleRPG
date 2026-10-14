@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ViewChild } from '@angular/core';
+import { HeaderComponent } from './components/header/header.component';
 import { Router, NavigationEnd } from '@angular/router';
 import { Item } from "./models/item.model";
 import { PlayerManagementService } from "./services/player-management.service";
@@ -6,10 +7,12 @@ import { Skill } from "./models/skill.model";
 import { CombatManagerService } from "./services/combat-manager.service";
 import { GameSaveService } from "./services/game-save.service";
 import { SaveSlotManagerService } from "./services/save-slot-manager.service";
-import { PlayerClass } from "./models/class.model";
+import { ClassId } from "./engine/abilities";
 import { TutorialService } from "./services/tutorial.service";
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
+import { environment } from '../environments/environment';
+import { OfflineProgressService, WelcomeBackSummary } from './services/offline-progress.service';
 
 @Component({
   selector: 'app-root',
@@ -21,17 +24,34 @@ export class AppComponent implements OnInit, OnDestroy {
   currentPage: string = 'home';
   inGame: boolean = false;
   showDevPage: boolean = false;
-  playerClass: PlayerClass = new PlayerClass();
   mouseX: number = 0;
   mouseY: number = 0;
 
   private destroy$ = new Subject<void>();
   private autoSaveInterval?: any;
 
+  /** Non-blocking banners. */
+  saveErrorMessage: string | null = null;
+  conflictActive = false;
+  /** Set when the player returns after being away; shown in the Welcome back modal. */
+  welcomeBack: WelcomeBackSummary | null = null;
+  @ViewChild(HeaderComponent) header?: HeaderComponent;
+  readonly showDevTools = !environment.production;
+
   @HostListener('document:mousemove', ['$event'])
   onMouseMove(event: MouseEvent): void {
     this.mouseX = event.clientX;
     this.mouseY = event.clientY;
+  }
+
+  /** Keyboard focus places the tooltip beside the focused element, not at the last mouse position. */
+  @HostListener('document:focusin', ['$event'])
+  onFocusIn(event: FocusEvent): void {
+    const el = event.target as HTMLElement | null;
+    if (!el || typeof el.getBoundingClientRect !== 'function') return;
+    const rect = el.getBoundingClientRect();
+    this.mouseX = rect.right;
+    this.mouseY = rect.top;
   }
 
   get showPercents(): boolean {
@@ -54,26 +74,28 @@ export class AppComponent implements OnInit, OnDestroy {
     return this.playerManagerService.showSkillTooltip;
   }
 
+  /** Open a page from inside the game (keeps the header highlight in step). */
+  goToPage(page: string): void {
+    if (this.header) this.header.setPage(page);
+    else void this.changePage(page);
+  }
+
   async changePage(page: string): Promise<void> {
     const wasOnCombatPage = this.currentPage === 'home';
     this.currentPage = page;
-    this.combatManagerService.isPaused = this.currentPage !== 'home';
+    // Combat keeps running on every page (no pause, no restart, no heal).
+    void wasOnCombatPage;
 
-    // If returning to combat page, restart combat
-    if (!wasOnCombatPage && this.currentPage === 'home' && this.inGame) {
-      console.log('Returning to combat page - restarting combat');
-      this.combatManagerService.combatStart();
-    }
-
-    // Save when changing pages (await to ensure it completes)
+    // Throttled save on page change
     if (this.inGame) {
-      await this.saveSlotManager.saveCurrentSlot();
+      this.saveSlotManager.requestSaveCurrentSlot();
     }
   }
 
   async returnToMenu(): Promise<void> {
     // Save current game and wait for it to complete
-    await this.saveSlotManager.saveCurrentSlot();
+    this.offlineProgress.stop();
+    this.saveSlotManager.flushCurrentSlot();
 
     // Navigate to menu (will trigger route change and set inGame = false)
     await this.router.navigate(['/menu']);
@@ -85,18 +107,27 @@ export class AppComponent implements OnInit, OnDestroy {
     private gameSaveService: GameSaveService,
     private saveSlotManager: SaveSlotManagerService,
     private router: Router,
-    private tutorialService: TutorialService
+    private tutorialService: TutorialService,
+    private offlineProgress: OfflineProgressService
   ) {
   }
 
   ngOnInit(): void {
     // Set up save callback for kills (to avoid circular dependency)
-    this.combatManagerService.onKillCallback = async () => {
-      // Only save if we're actually in game and have an active slot
+    this.combatManagerService.onKillCallback = () => {
+      // Throttled: the save manager collapses bursts into one write.
       if (this.inGame && this.saveSlotManager.getCurrentSlotValue() !== null) {
-        await this.saveSlotManager.saveCurrentSlot();
+        this.saveSlotManager.requestSaveCurrentSlot();
       }
     };
+
+    this.gameSaveService.saveError$.pipe(takeUntil(this.destroy$)).subscribe((err: any) => {
+      this.saveErrorMessage = typeof err === 'string' ? err : (err?.message ?? 'Saving failed. Export your save to be safe.');
+    });
+    this.gameSaveService.conflict$.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      this.conflictActive = true;
+    });
+    this.offlineProgress.onWelcomeBack = s => { this.welcomeBack = s; };
 
     // Subscribe to tutorial page navigation
     this.tutorialService.getPageNavigation().pipe(
@@ -121,25 +152,28 @@ export class AppComponent implements OnInit, OnDestroy {
     // Start autosave every 60 seconds (only saves if slot is active)
     this.autoSaveInterval = setInterval(async () => {
       if (this.inGame) {
-        await this.saveSlotManager.saveCurrentSlot();
+        this.saveSlotManager.requestSaveCurrentSlot();
       }
     }, 60000);
 
     // Apply saved settings on startup
     const settings = this.saveSlotManager.getSettingsValue();
     this.combatManagerService.showPercents = settings.showPercents;
-    this.combatManagerService.is_testing_mode = settings.autoMode;
-    // `fastMode: true` means fast. The engine flag is its inverse.
-    this.combatManagerService.is_slow_test_mode = !settings.fastMode;
+    // D3: there is no Auto toggle any more. The old fastMode setting maps to 5x.
+    let lastFastMode = settings.fastMode;
+    this.combatManagerService.setSpeed(settings.fastMode ? 5 : 1);
 
     // Subscribe to settings changes
     this.saveSlotManager.getSettings().pipe(
       takeUntil(this.destroy$)
     ).subscribe(settings => {
       this.combatManagerService.showPercents = settings.showPercents;
-      this.combatManagerService.is_testing_mode = settings.autoMode;
-      // `fastMode: true` means fast. The engine flag is its inverse.
-    this.combatManagerService.is_slow_test_mode = !settings.fastMode;
+      // Only react when the fast-mode setting itself changes, so a speed picked in
+      // the combat panel survives unrelated settings updates.
+      if (settings.fastMode !== lastFastMode) {
+        lastFastMode = settings.fastMode;
+        this.combatManagerService.setSpeed(settings.fastMode ? 5 : 1);
+      }
     });
   }
 
@@ -150,6 +184,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // The autosave interval outlives the component otherwise - it keeps firing
     // (and saving) after teardown, and holds the browser open in tests.
+    this.offlineProgress.stop();
     if (this.autoSaveInterval) {
       clearInterval(this.autoSaveInterval);
       this.autoSaveInterval = undefined;
@@ -157,10 +192,27 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('window:beforeunload', ['$event'])
-  async onBeforeUnload(event: any): Promise<void> {
+  onBeforeUnload(event?: any): void {
     if (this.inGame) {
-      await this.saveSlotManager.saveCurrentSlot();
+      this.saveSlotManager.flushCurrentSlot();
     }
+  }
+
+  dismissSaveError(): void { this.saveErrorMessage = null; }
+
+  overwriteOtherTab(): void {
+    this.gameSaveService.resolveConflictOverwrite();
+    this.conflictActive = false;
+  }
+
+  reloadPage(): void { window.location.reload(); }
+
+  closeWelcomeBack(): void { this.welcomeBack = null; }
+
+  formatAway(sec: number): string {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return h > 0 ? `${h}h ${m}m` : `${Math.max(1, m)}m`;
   }
 
   private handleRouteChange(): void {
@@ -216,6 +268,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.gameSaveService.applySaveData(data);
       this.inGame = true;
       this.currentPage = 'home';
+      this.conflictActive = false;
+      // Pay for time away (from the saved snapshot), then keep sampling rates.
+      this.welcomeBack = this.offlineProgress.claim();
+      this.offlineProgress.start();
     } else {
       // No save in this slot, redirect to menu
       this.router.navigate(['/menu']).then();
@@ -224,11 +280,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private async loadNewGame(slot: number, classId: string): Promise<void> {
     this.inGame = true;
-    this.playerClass.selectClass(classId, 1);
-    const passives = this.playerClass.getPassiveModifiers();
-    // TODO: Apply passives to player
-    console.log('Selected class:', classId, 'Passives:', passives);
+    this.playerManagerService.selectClass(classId as ClassId);
     this.currentPage = 'home';
+    this.offlineProgress.start();
 
     // Save immediately after class selection
     await this.saveSlotManager.saveCurrentSlot();

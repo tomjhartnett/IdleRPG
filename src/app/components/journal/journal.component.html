@@ -1,0 +1,62 @@
+<div class="journal">
+  <div class="tabs">
+    <button [class.active]="tab === 'bounties'" (click)="tab = 'bounties'">Bounties
+      <span class="badge" *ngIf="bounties.claimableCount">{{ bounties.claimableCount }}</span></button>
+    <button [class.active]="tab === 'achievements'" (click)="tab = 'achievements'">Achievements
+      ({{ achievements.unlockedCount }}/{{ achievements.achievements.length }})</button>
+    <button [class.active]="tab === 'records'" (click)="tab = 'records'" data-test="records-tab">Records</button>
+  </div>
+
+  <div *ngIf="tab === 'bounties'" class="bounty-list">
+    <div class="bounty" *ngFor="let b of bounties.all; trackBy: trackById" [class.daily]="b.daily" [class.complete]="done(b)">
+      <div class="b-head">
+        <span class="b-title">{{ b.description }}</span>
+        <span class="daily-badge" *ngIf="b.daily">DAILY &middot; resets in {{ countdown }}</span>
+      </div>
+      <div class="bar"><div class="fill" [style.width.%]="pct(b)"></div>
+        <span class="bar-text">{{ cur(b) | compactNumber }} / {{ goal(b) | compactNumber }}</span></div>
+      <span class="ready-chip" *ngIf="ready(b) >= 1">&times;{{ ready(b) }} ready</span>
+      <div class="b-foot">
+        <span class="reward"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold reward" width="20" height="20">{{ rew(b).gold | compactNumber }} gold, <img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research reward" width="20" height="20">{{ rew(b).credits | compactNumber }} research,
+          {{ rew(b).relicExp | compactNumber }} relic XP<span *ngIf="rew(b).setTokens">, <img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token reward" width="20" height="20">{{ rew(b).setTokens }} set token</span></span>
+        <span class="actions">
+          <button class="claim" *ngIf="done(b)" (click)="bounties.claim(b.id)">Claim &times;{{ ready(b) }}</button>
+          <span *ngIf="b.claimed" class="claimed">Claimed</span>
+          <button class="reroll" *ngIf="!done(b)" [disabled]="!bounties.canReroll(b.id)" (click)="bounties.reroll(b.id)"
+                  title="One free reroll per bounty per day">Reroll</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="tab === 'achievements'" class="title-picker" data-test="title-picker">
+    <span class="tp-label">Title</span>
+    <button type="button" class="tp-btn" [class.active]="!achievements.selectedTitle" (click)="pickTitle(null)">None</button>
+    <button type="button" class="tp-btn" *ngFor="let t of titles" [class.active]="achievements.selectedTitle === t" (click)="pickTitle(t)">{{ t }}</button>
+    <span class="tp-empty" *ngIf="!titles.length">Unlock an achievement to earn a title.</span>
+  </div>
+
+  <div *ngIf="tab === 'achievements'" class="ach-grid">
+    <div class="ach" *ngFor="let a of achievements.achievements; trackBy: trackById" [class.unlocked]="achievements.isUnlocked(a)" [class.locked]="!achievements.isUnlocked(a)">
+      <div class="a-name">{{ a.name }}</div>
+      <div class="a-desc">{{ a.description }}</div>
+      <div class="a-title" *ngIf="achievements.isUnlocked(a)">Title: {{ a.title }}</div>
+      <div class="bar small" *ngIf="!achievements.isUnlocked(a) && a.target > 1"><div class="fill" [style.width.%]="achPct(a)"></div>
+        <span class="bar-text">{{ achievements.progress(a) | compactNumber }} / {{ a.target | compactNumber }}</span></div>
+    </div>
+  </div>
+  <div *ngIf="tab === 'records'" class="records" data-test="records">
+    <dl class="rec-grid">
+      <div class="rec"><dt>Highest level</dt><dd>{{ records.highestLevel | compactNumber }}</dd></div>
+      <div class="rec"><dt>Highest reforge rank</dt><dd>{{ records.highestReforgeRank | compactNumber }}</dd></div>
+      <div class="rec"><dt>Longest win streak</dt><dd>{{ records.longestWinStreak | compactNumber }}</dd></div>
+      <div class="rec"><dt>Total kills</dt><dd>{{ records.totalKills | compactNumber }}</dd></div>
+      <div class="rec"><dt>Time played</dt><dd>{{ fmtTime(records.playSeconds) }}</dd></div>
+    </dl>
+    <h3 class="rec-title">Fastest boss clears</h3>
+    <p class="rec-empty" *ngIf="!bossTimes.length">No boss defeated yet.</p>
+    <ul class="boss-times" *ngIf="bossTimes.length">
+      <li *ngFor="let b of bossTimes"><span>Level {{ b.level }} boss</span><strong>{{ fmtTime(b.seconds) }}</strong></li>
+    </ul>
+  </div>
+</div>

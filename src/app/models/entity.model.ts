@@ -2,6 +2,64 @@ import {AffixId} from "./monster-affix.model";
 import {InventorySet} from "./inventory-set.model";
 import {Item} from "./item.model";
 import {Skill} from "./skill.model";
+import {rollCreature, zoneForLevel} from "../engine/zones";
+import {ClassId, ClassPassiveBonuses, abilitiesForClass, abilityRank, passiveBonuses} from "../engine/abilities";
+import {CLASS_SPREADS, ClassSpread} from "./class.model";
+
+/**
+ * Monster difficulty (PLAN.md D2), tuned with the balance report (docs/SIMULATION.md).
+ *
+ * - `curveScale`/`curveExponent`: regular monsters' HP and damage scale by
+ *   exp((level / curveScale) ^ curveExponent). Lower scale = harder sooner.
+ * - `bossHp`/`bossDamage`: extra HP and damage for milestone bosses (rarity 'Boss'),
+ *   on top of the curve and the Boss rarity scalar. Bosses are the wall: regular
+ *   monsters stay winnable, and the first boss a build cannot beat is where it reforges.
+ * - `bossCurveScale`: bosses also gain exp((level - 25) / bossCurveScale), so each boss
+ *   needs roughly one more reforge rank than the last (0 = off).
+ *
+ * Mutable only so the balance specs can sweep it; the game never writes it.
+ */
+export const MONSTER_TUNING = {
+  curveScale: 50,
+  curveExponent: 1,
+  bossHp: 2.8,
+  bossDamage: 2.6,
+  bossCurveScale: 75,
+  /** Monsters below this level are weaker (half strength at level 0), easing a fresh start (0 = off). */
+  earlyLevels: 30
+};
+
+export function monsterPowerCurve(level: number): number {
+  const early = MONSTER_TUNING.earlyLevels > 0 ? 0.5 + 0.5 * Math.min(1, Math.max(0, level) / MONSTER_TUNING.earlyLevels) : 1;
+  return early * Math.exp(Math.pow(Math.max(0, level) / MONSTER_TUNING.curveScale, MONSTER_TUNING.curveExponent));
+}
+
+/** Boss-only multiplier on top of monsterPowerCurve: [hp, damage]. */
+export function bossPowerMultipliers(level: number): [number, number] {
+  const t = MONSTER_TUNING;
+  const growth = t.bossCurveScale > 0 ? Math.exp(Math.max(0, level - 25) / t.bossCurveScale) : 1;
+  return [t.bossHp * growth, t.bossDamage * growth];
+}
+
+/**
+ * Reforge power (the loop's payoff): every tier of the equipped main hand (Common 0 ...
+ * Mythic 5, then +1 per reforge rank) compounds `statPercentPerTier` onto Strength,
+ * Stamina, Agility, Intellect, Spirit and Armor: bonus = (1 + p)^tier - 1. A reforge is
+ * one tier, so each one is worth the same relative boost on top of the weapon's own
+ * damage. Mutable only for the balance specs.
+ */
+export const REFORGE_TUNING = {
+  statPercentPerTier: 0.6
+};
+
+const REFORGE_STATS: string[] = ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit', 'Armor'];
+const WEAPON_TIER_ORDER = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];
+
+/** Tier index of a weapon for reforge power: rarity index plus reforge rank. */
+export function weaponTierIndex(weapon: { rarity?: string; reforgeRank?: number } | undefined | null): number {
+  if (!weapon) return 0;
+  return Math.max(0, WEAPON_TIER_ORDER.indexOf(weapon.rarity ?? 'Common')) + Math.max(0, weapon.reforgeRank ?? 0);
+}
 
 export abstract class Entity {
   abstract name: string;
@@ -88,15 +146,16 @@ export class Player extends Entity {
   inventorySet: InventorySet;
   currentMana: number;
   skillPoints: number = 0;
-  skills: Skill[] = [
-    new Skill("Healing Touch", "healing_touch", 1, "Channel your inner energy to mend wounds, restoring health upon casting.", false),
-    new Skill("Smite", "smite", 1, "Call upon divine power to unleash a righteous strike, dealing damage to your foes.", false),
-    new Skill("Masterful Strikes", "masterful_strikes", 1, "Hone your combat skills to deliver precise and devastating blows, increasing damage with all weapons.", false),
-    new Skill("Iron Defense", "iron_defense", 1, "Forge an unyielding barrier around yourself, bolstering armor and reducing incoming damage.", false),
-    new Skill("Keen Eye", "keen_eye", 1, "Sharpen your senses to spot weaknesses, increasing your chance to land critical hits.", false),
-    new Skill("Mana Surge", "mana_surge", 1, "Tap into the reservoir of arcane energy within, replenishing mana reserves upon casting.", false),
-    new Skill("Evasive Maneuvers", "evasive_maneuvers", 1, "Dance gracefully on the battlefield, evading enemy attacks with nimble footwork and quick reflexes.", false)
-  ];
+  /**
+   * Highest level this character has ever reached. A level-up pays a skill point only when it
+   * passes this peak, so re-climbing after a rebirth does not pay for the same levels again.
+   */
+  peakLevel: number = 0;
+  /** Class (D7). Drives the per-level stat spread, passives and skills. */
+  classId: ClassId = 'warrior';
+  /** Points-raised skill ranks by ability id (see engine/abilities.ts abilityRank). */
+  skillLevels: Record<string, number> = {};
+  private legacySkillView?: { key: string; skills: Skill[] };
   bestiaryBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
   relicBonuses:    Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
   prestigeBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
@@ -108,7 +167,41 @@ export class Player extends Entity {
   }
 
   get maxMana(): number {
-    return Math.round((this.level * 10) + (this.spirit * 5));
+    return Math.round(((this.level * 10) + (this.spirit * 5)) * (1 + this.classPassives.maxManaPercent));
+  }
+
+  get classSpread(): ClassSpread {
+    return CLASS_SPREADS[this.classId] ?? CLASS_SPREADS.warrior;
+  }
+
+  /** Effective rank of a skill: 0 while locked, 1 free on unlock, up to 10 with points. */
+  skillRank(id: string): number {
+    return abilityRank(id, this.level, this.skillLevels);
+  }
+
+  /** Class passives plus passive skills, as bonus channels. */
+  get classPassives(): ClassPassiveBonuses {
+    return passiveBonuses(this.classId, id => this.skillRank(id));
+  }
+
+  /**
+   * @deprecated Legacy view for game-save's old skills array. Each entry reads and
+   * writes this.skillLevels. Use skillLevels / skillRank instead.
+   */
+  get skills(): Skill[] {
+    const key = this.classId;
+    if (this.legacySkillView?.key === key) return this.legacySkillView.skills;
+    const skills = abilitiesForClass(this.classId).map(a => {
+      const view = new Skill(a.name, a.icon, a.maxLevel, a.description, true);
+      Object.defineProperty(view, 'level', {
+        get: () => this.skillLevels[a.id] ?? this.skillRank(a.id),
+        set: (v: number) => { this.skillLevels[a.id] = Math.max(1, Math.min(a.maxLevel, Math.floor(v))); },
+        enumerable: true, configurable: true
+      });
+      return view;
+    });
+    this.legacySkillView = { key, skills };
+    return skills;
   }
 
   get totalArmor(): number {
@@ -118,31 +211,31 @@ export class Player extends Entity {
   }
 
   get strength(): number {
-    const base = this.level * 5 + this.inventorySet?.strength;
+    const base = this.level * this.classSpread.strength + this.inventorySet?.strength;
     const { flat, percent } = this.getBonus("Strength");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get stamina(): number {
-    const base = this.level * 5 + this.inventorySet?.stamina;
+    const base = this.level * this.classSpread.stamina + this.inventorySet?.stamina;
     const { flat, percent } = this.getBonus("Stamina");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get agility(): number {
-    const base = this.level * 5 + this.inventorySet?.agility;
+    const base = this.level * this.classSpread.agility + this.inventorySet?.agility;
     const { flat, percent } = this.getBonus("Agility");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get intellect(): number {
-    const base = this.level * 5 + this.inventorySet?.intellect;
+    const base = this.level * this.classSpread.intellect + this.inventorySet?.intellect;
     const { flat, percent } = this.getBonus("Intellect");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get spirit(): number {
-    const base = this.level * 5 + this.inventorySet?.spirit;
+    const base = this.level * this.classSpread.spirit + this.inventorySet?.spirit;
     const { flat, percent } = this.getBonus("Spirit");
     return Math.round(base * (1 + percent) + flat);
   }
@@ -154,7 +247,7 @@ export class Player extends Entity {
     const boostedScore = baseCritScore * (1 + percent) + flat;
     const scaling = 1000 + (this.level * 40);
 
-    return 100 * (boostedScore / (boostedScore + scaling));
+    return Math.min(100, 100 * (boostedScore / (boostedScore + scaling)) + this.classPassives.critChance);
   }
 
   override get dodgeChance(): number {
@@ -164,12 +257,13 @@ export class Player extends Entity {
     const boostedScore = baseDodgeScore * (1 + percent) + flat;
     const scaling = 1000 + (this.level * 40);
 
-    return 100 * (boostedScore / (boostedScore + scaling));
+    return Math.min(75, 100 * (boostedScore / (boostedScore + scaling)) + this.classPassives.dodgeChance);
   }
 
   constructor(inventorySet: InventorySet, level: number = 1) {
     super(level);
     this.inventorySet = inventorySet;
+    this.peakLevel = level;
     this.currentHp = this.maxHp;
     this.currentMana = this.maxMana;
   }
@@ -189,11 +283,21 @@ export class Player extends Entity {
     const res = this.researchBonuses?.[stat] ?? { flat: 0, percent: 0 };
     // 5) set bonuses
     const s = this.setBonuses?.[stat] ?? { flat: 0, percent: 0 };
+    // 6) class passives and passive skills (D7)
+    const c = (this.classPassives.stats as Partial<Record<string, { flat: number; percent: number }>>)[stat] ?? { flat: 0, percent: 0 };
+    // 7) reforge power from the main hand's tier (primary stats and armor only)
+    const tier = REFORGE_STATS.includes(stat) ? this.reforgeStatPercent : 0;
 
     return {
-      flat:    b.flat    + r.flat    + p.flat    + res.flat    + s.flat,
-      percent: b.percent + r.percent + p.percent + res.percent + s.percent
+      flat:    b.flat    + r.flat    + p.flat    + res.flat    + s.flat    + c.flat,
+      percent: b.percent + r.percent + p.percent + res.percent + s.percent + c.percent + tier
     };
+  }
+
+  /** Stat percent from the main hand's tier (REFORGE_TUNING). */
+  get reforgeStatPercent(): number {
+    const tier = weaponTierIndex(this.inventorySet?.slots?.get('Main Hand') as any);
+    return Math.pow(1 + REFORGE_TUNING.statPercentPerTier, tier) - 1;
   }
 
   equipItem(item: Item) {
@@ -206,7 +310,10 @@ export class Player extends Entity {
     while(this.xp >= this.xpToNextLevel) {
       this.xp = Math.round(this.xp - this.xpToNextLevel);
       this.level++;
-      this.skillPoints++;
+      if (this.level > this.peakLevel) {
+        this.peakLevel = this.level;
+        this.skillPoints++;
+      }
       this.heal();
       this.healMana();
     }
@@ -234,8 +341,15 @@ export class Monster extends Entity {
    */
   maxHpOverride?: number;
 
+  /** Difficulty-curve and tier multipliers on HP and damage (D2). */
+  hpScale = 1;
+  damageScale = 1;
+
+  /** Zone this monster was spawned in (D14). */
+  zoneName = "";
+
   override get maxHp(): number {
-    return this.maxHpOverride ?? super.maxHp;
+    return this.maxHpOverride ?? Math.round(super.maxHp * this.hpScale);
   }
   MAX_MONSTER_IMAGES = 6;
   image: string = `monster_` + (this.getRandomInt(this.MAX_MONSTER_IMAGES) + 1);
@@ -295,17 +409,22 @@ export class Monster extends Entity {
     }
   }
 
-  constructor(level: number, rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss", totalKills = 0, lastFightHpRatio?: number) {
+  /**
+   * Difficulty comes from level, rarity and (applied later) encounter tier only (D2).
+   * The old lifetime-kill and last-fight parameters are accepted and ignored so older
+   * call sites keep compiling.
+   */
+  constructor(level: number, rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss", _legacyTotalKills?: number, _legacyLastFightHpRatio?: number) {
     super(level);
     this.rarity = rarity;
 
     const base = level * this.getRarityScalar(rarity);
-
-    // Ratio: monster damage percent / player damage percent
-    const fightMultiplier  = Math.min(3, lastFightHpRatio ?? 1);  // Max 3x scaling, default 1x
-    const scalingMultiplier = 1 + Math.pow(totalKills / 300, 1.01); // exponential scale
-
-    const difficultyMultiplier = fightMultiplier * scalingMultiplier;
+    const difficultyMultiplier = 1;
+    const curve = monsterPowerCurve(level);
+    const [bossHp, bossDamage] = rarity === "Boss" ? bossPowerMultipliers(level) : [1, 1];
+    this.hpScale = curve * bossHp;
+    this.damageScale = curve * bossDamage;
+    this.zoneName = zoneForLevel(level).name;
 
     this.strength  = Math.round(base * difficultyMultiplier);
     this.agility   = Math.round(base * difficultyMultiplier);
@@ -325,7 +444,8 @@ export class Monster extends Entity {
 
   private generateName(): string {
     const prefix = Monster.prefixes[this.getRandomInt(Monster.prefixes.length)];
-    const species = Monster.species[this.getRandomInt(Monster.species.length)];
+    // Creature names come from the zone roster for this level (D14).
+    const species = rollCreature(this.level, Math.random);
 
     // Guaranteed affix from the trackable list
     const suffixes = Object.keys(MONSTER_AFFIX_BONUSES);

@@ -37,7 +37,7 @@ describe('SetConversionComponent', () => {
       configurable: true
     });
 
-    const itemGenSpy = jasmine.createSpyObj('ItemGeneratorService', ['generateItem']);
+    const itemGenSpy = jasmine.createSpyObj('ItemGeneratorService', ['generateItem', 'generateSetItem']);
 
     await TestBed.configureTestingModule({
       declarations: [ SetConversionComponent ],
@@ -75,12 +75,59 @@ describe('SetConversionComponent', () => {
     }
   });
 
-  it('should check if player can convert', () => {
-    const sets = component.getSets();
-    if (sets.length > 0) {
-      const canConvert = component.canConvert(sets[0].id);
-      expect(typeof canConvert).toBe('boolean');
-    }
+  describe('rolling a set piece', () => {
+    let tokens: number;
+    let vault: any;
+
+    beforeEach(() => {
+      tokens = 100;
+      vault = { sets: {}, lastModified: 0 };
+      const ps: any = component.playerService;
+      Object.defineProperty(ps, 'setTokens', { get: () => tokens, configurable: true });
+      Object.defineProperty(ps, 'setVault', { get: () => vault, configurable: true });
+      ps.player.level = 40;
+      ps.spendSetTokens.and.callFake((n: number) => { if (tokens < n) return false; tokens -= n; return true; });
+      itemGenService.generateSetItem = jasmine.createSpy('generateSetItem').and.callFake(
+        (level: number, setId: string, setName: string, slot: string) => ({ name: setName + ' ' + slot, slot, setId, level, imagePath: 'x.webp' })
+      ) as any;
+    });
+
+    it('costs exactly 15 and adds one unowned piece to the vault', () => {
+      const total = component.piecesLeft;
+      const item = component.rollPiece();
+      expect(item).not.toBeNull();
+      expect(tokens).toBe(85);
+      expect(component.piecesLeft).toBe(total - 1);
+      expect(vault.sets[item!.setId!][item!.slot]).toBeTruthy();
+      expect(component.lastRoll?.name).toBe(item!.name);
+      expect(itemGenService.generateSetItem).toHaveBeenCalledWith(40, item!.setId!, jasmine.any(String), item!.slot, jasmine.any(String));
+    });
+
+    it('never rolls a piece it already owns and runs dry at 0 left', () => {
+      const total = component.piecesLeft;
+      tokens = 15 * total;
+      const seen = new Set<string>();
+      for (let i = 0; i < total; i++) {
+        const item = component.rollPiece()!;
+        const key = item.setId + '/' + item.slot;
+        expect(seen.has(key)).toBeFalse();
+        seen.add(key);
+      }
+      expect(component.piecesLeft).toBe(0);
+      expect(tokens).toBe(0);
+      tokens = 100;
+      expect(component.canRoll()).toBeFalse();
+      expect(component.rollPiece()).toBeNull();
+      expect(tokens).toBe(100);
+    });
+
+    it('is disabled with too few tokens', () => {
+      tokens = 14;
+      expect(component.canRoll()).toBeFalse();
+      expect(component.rollPiece()).toBeNull();
+      expect(tokens).toBe(14);
+      tokens = 15;
+      expect(component.canRoll()).toBeTrue();
+    });
   });
 });
-

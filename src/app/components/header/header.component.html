@@ -1,23 +1,42 @@
 <div class="header-container">
   <div class="left-section">
     <!-- Combat -->
-    <button class="icon-buttons" [class.active]="currentPage === 'home'" (click)="setPage('home')" aria-label="Combat">
+    <button class="icon-buttons" [class.active]="currentPage === 'home'" (click)="setPage('home')" aria-label="Combat" title="Combat">
       <mat-icon>sports_martial_arts</mat-icon>
+      <span class="nav-label">Combat</span>
+      <span class="loot-badge" *ngIf="lootWaiting && currentPage !== 'home'">Loot waiting</span>
+    </button>
+
+    <!-- Skills -->
+    <button class="icon-buttons" [class.active]="currentPage === 'skills'" [class.flash]="skillPointsReady > 0 && currentPage !== 'skills'" (click)="setPage('skills')" aria-label="Skills" title="Skills">
+      <mat-icon>psychology</mat-icon>
+      <span class="nav-label">Skills</span>
+      <span class="journal-badge" *ngIf="skillPointsReady > 0">{{ skillPointsReady }}</span>
     </button>
 
     <!-- Character/Bestiary -->
-    <button class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary">
+    <button class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
       <mat-icon>menu_book</mat-icon>
+      <span class="nav-label">Bestiary</span>
     </button>
 
     <!-- Item Sets -->
-    <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets">
+    <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets" title="Item Sets">
       <mat-icon>diamond</mat-icon>
+      <span class="nav-label">Sets</span>
     </button>
 
     <!-- Research Bank -->
-    <button class="icon-buttons" [class.active]="currentPage === 'research'" (click)="setPage('research')" aria-label="Research Bank">
+    <button class="icon-buttons" [class.active]="currentPage === 'research'" [class.flash]="researchAlert" (click)="setPage('research')" aria-label="Research Bank" title="Research Bank">
       <mat-icon>science</mat-icon>
+      <span class="nav-label">Research</span>
+    </button>
+
+    <!-- Journal: bounties and achievements -->
+    <button class="icon-buttons" [class.active]="currentPage === 'journal'" [class.flash]="journalClaimable > 0" (click)="setPage('journal')" aria-label="Journal" title="Journal">
+      <mat-icon>assignment</mat-icon>
+      <span class="nav-label">Journal</span>
+      <span class="journal-badge" *ngIf="journalClaimable > 0">{{ journalClaimable }}</span>
     </button>
 
     <!-- Loadouts button hidden - merged with Item Sets page -->
@@ -30,8 +49,10 @@
       [ngClass]="{ flash: smithingAlert }"
       (click)="setPage('smithing')"
       aria-label="Smithing"
+      title="Smithing"
     >
       <mat-icon>construction</mat-icon>
+      <span class="nav-label">Smithing</span>
     </button>
 
     <!-- Relics -->
@@ -42,8 +63,10 @@
       [ngClass]="{ flash: relicAlert }"
       (click)="setPage('relics')"
       aria-label="Relics"
+      title="Relics"
     >
       <mat-icon>extension</mat-icon>
+      <span class="nav-label">Relics</span>
     </button>
 
     <!-- Prestige -->
@@ -54,33 +77,38 @@
       [ngClass]="{ flash: prestigeAlert }"
       (click)="setPage('prestige')"
       aria-label="Prestige"
+      title="Prestige"
     >
       <mat-icon>star</mat-icon>
+      <span class="nav-label">Prestige</span>
     </button>
   </div>
 
   <div class="right-section">
-    <div class="testing-toggle">
-      <label>
-        <input type="checkbox" [checked]="isShowingPercents" (change)="toggleTooltipPercents()" />
-        Show Item Percents?
-      </label>
+    <app-next-goal (navigate)="setPage($event)"></app-next-goal>
+    <app-achievement-toast></app-achievement-toast>
+    <span class="player-summary" aria-label="Player summary">
+      <span class="summary-item">Lv {{ level | compactNumber }}</span>
+      <span class="summary-item gold" title="Gold"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold" width="20" height="20">{{ gold | compactNumber }} gold</span>
+      <span class="summary-item research" title="Research credits"><img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research credits" width="20" height="20">{{ researchCredits | compactNumber }} research</span>
+    </span>
+    <div class="settings-wrap">
+      <button class="icon-buttons settings-button" type="button" (click)="toggleSettings()" aria-label="Settings" title="Settings" aria-haspopup="true" [attr.aria-expanded]="settingsOpen">
+        <mat-icon>settings</mat-icon>
+      </button>
+      <div class="settings-popover" role="dialog" aria-label="Settings" *ngIf="settingsOpen">
+        <label>
+          <input type="checkbox" class="percents-toggle" [checked]="isShowingPercents" (change)="toggleTooltipPercents()" />
+          Show item roll percents
+        </label>
+        <label class="audio-row">
+          <input type="checkbox" class="sound-toggle" [checked]="audio.enabled$ | async" (change)="audio.setEnabled($any($event.target).checked)" />
+          Sound
+        </label>
+        <input type="range" class="volume-slider" min="0" max="1" step="0.05" [value]="audio.volume$ | async" (input)="audio.setVolume(+$any($event.target).value)" aria-label="Volume" />
+      </div>
     </div>
-    <div class="testing-toggle">
-      <label>
-        <input type="checkbox" [checked]="isTestingMode" (change)="toggleTestingMode()" />
-        Auto
-      </label>
-    </div>
-    <div class="testing-toggle">
-      <label>
-        <input type="checkbox" [checked]="isFastMode" (change)="toggleFastMode()" />
-        Fast Mode
-      </label>
-    </div>
-    <span class="welcome-text">Welcome, Hero</span>
     <button class="menu-button" (click)="onReturnToMenu()">Menu</button>
-    <button class="logout-button">Logout</button>
   </div>
 </div>
 

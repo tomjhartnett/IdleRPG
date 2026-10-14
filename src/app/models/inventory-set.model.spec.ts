@@ -325,3 +325,17 @@ describe('InventorySet', () => {
     });
   });
 });
+
+describe('InventorySet per-item upgrades', () => {
+  it('a new main-hand weapon keeps its own stars and smithing (none carried over)', () => {
+    const mk = (lvl: number) => new Weapon('W', 'Main Hand', 'x.webp', 10, 20, 2, 10, 20, 2, 'Sword', lvl, [], [], 'Mythic');
+    const old = mk(83); old.reforgeRank = 2; old.reinforceLevel = 26;
+    const set = new InventorySet([old]);
+    const fresh = mk(300);
+    set.addItem(fresh);
+    expect(fresh.reforgeRank).toBe(0);
+    expect(fresh.reinforceLevel).toBe(0);
+    expect(old.reforgeRank).toBe(2);
+    expect(old.reinforceLevel).toBe(26);
+  });
+});

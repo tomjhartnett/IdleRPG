@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { CombatManagerService } from '../../services/combat-manager.service';
 import { runSimulation } from '../../simulation/sim-engine';
 import { SimClass, SimResult } from '../../simulation/sim-types';
 
@@ -70,7 +71,13 @@ export class DevPageComponent implements OnInit {
   results: ClassTestResult[] = [];
   startTime: number = 0;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private combatService: CombatManagerService) {}
+
+  /** Dev tool: 1000x combat speed (ignored outside dev mode) or back to 1x. */
+  setTurbo(on: boolean): void {
+    if (on) this.combatService.setSpeed(1000, { dev: true });
+    else this.combatService.setSpeed(1);
+  }
 
   ngOnInit(): void {}
 

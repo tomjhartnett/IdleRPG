@@ -1,27 +1,28 @@
 # IdleRPG
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.5.
+A browser idle RPG built in Angular. Pick a class and the hero fights automatically through zones and bosses
+every 25 levels; you decide what to equip, smith, research and prestige, and when to reforge and come back stronger.
+Runs entirely client-side with 5 local save slots.
 
-## Development server
+## Run
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```sh
+npm install
+npm start          # dev server (ng serve)
+npm test           # unit tests (Karma)
+npm run build      # production build
+npm run smoke      # headless end-to-end smoke test: plays hands-off; fails on console errors, uncaught exceptions,
+                   # horizontal overflow (1400/400 px) or a stalled idle loop (level must rise 3+ in 30 s at 5x)
+```
 
-## Code scaffolding
+## Docs
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- `docs/GAME_OVERVIEW.md`: how the game plays, system by system
+- `docs/SIMULATION.md`: balance simulation and tuning
+- `docs/DEV_REVIEW.md`: original review and what the overhaul resolved
+- `docs/overhaul/`: overhaul plan, audits and lane handoffs
+- `docs/archive/`: pre-overhaul planning notes
 
-## Build
+## Art
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Icons and portraits are generated as sprite sheets and exported to `src/assets/gen/`; see `art-pipeline/README.md`.

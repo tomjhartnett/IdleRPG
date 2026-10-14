@@ -1,0 +1,37 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { AchievementService } from '../../services/achievement.service';
+import { Achievement } from '../../models/achievement.model';
+
+@Component({
+  selector: 'app-achievement-toast',
+  template: `
+    <div class="toast-stack">
+      <div class="toast" *ngFor="let a of toasts" (click)="dismiss(a)">
+        <div class="t-head">Achievement unlocked</div>
+        <div class="t-name">{{ a.name }}</div>
+        <div class="t-sub">Title: {{ a.title }}<span *ngIf="a.reward.skillPoints"> &middot; +{{ a.reward.skillPoints }} skill point</span></div>
+      </div>
+    </div>`,
+  styles: [`
+    .toast-stack { position: fixed; bottom: 12px; right: 12px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border: 2px solid var(--legendary);
+      border-radius: var(--border-radius); padding: var(--spacing-sm) var(--spacing-md); min-width: 240px; cursor: pointer; color: var(--text-primary); }
+    .t-head { color: var(--legendary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .t-name { font-weight: 700; } .t-sub { font-size: 12px; color: var(--text-secondary); }`]
+})
+export class AchievementToastComponent implements OnInit, OnDestroy {
+  toasts: Achievement[] = [];
+  private sub?: Subscription;
+  private timers = new Set<any>();
+  constructor(private svc: AchievementService) {}
+  ngOnInit(): void {
+    this.sub = this.svc.unlockedNow$.subscribe(a => {
+      this.toasts.push(a);
+      const t = setTimeout(() => { this.timers.delete(t); this.dismiss(a); }, 5000);
+      this.timers.add(t);
+    });
+  }
+  dismiss(a: Achievement): void { this.toasts = this.toasts.filter(x => x !== a); }
+  ngOnDestroy(): void { this.sub?.unsubscribe(); this.timers.forEach(t => clearTimeout(t)); }
+}

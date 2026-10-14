@@ -88,3 +88,42 @@
   color: var(--success);
   font-family: monospace;
 }
+
+/* Collection layout */
+.bestiary-help summary { cursor: pointer; color: var(--primary-light); font-weight: 600; }
+.bestiary-help p { margin-top: var(--spacing-xs); }
+.bestiary-help .bestiary-table { margin-top: var(--spacing-sm); font-size: 0.8rem; }
+.zone {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background: var(--bg-secondary);
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+.zone.current { border-color: var(--accent); }
+.zone.locked { opacity: 0.55; filter: grayscale(0.8); }
+.zone-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-xs); margin-bottom: var(--spacing-sm); }
+.zone-name { margin: 0; color: var(--text-primary); font-size: 1rem; }
+.zone-band, .zone-stats { color: var(--text-muted); font-size: 0.8rem; }
+.zone-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.zone-current { color: var(--accent); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--spacing-sm); }
+.card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: var(--spacing-xs); text-align: center; min-width: 0; }
+.card.boss { border-color: var(--accent); }
+.card.boss.defeated { border-color: var(--success); }
+.portrait { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: var(--border-radius-sm); display: block; }
+.portrait.silhouette { filter: brightness(0) opacity(0.6); }
+.card-name { font-size: 0.8rem; color: var(--text-primary); margin-top: var(--spacing-xs); overflow-wrap: anywhere; }
+.card-sub { font-size: 0.7rem; color: var(--text-muted); }
+.boss.defeated .boss-status { color: var(--success); }
+@media (max-width: 480px) {
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* P3: one screen, scroll only inside the zone list */
+:host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
+.bestiary-container { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+.bestiary-title { margin: 0 0 var(--spacing-sm); flex: 0 0 auto; }
+.bestiary-help { flex: 0 0 auto; margin-bottom: var(--spacing-sm); }
+.bestiary-help[open] { max-height: 40%; overflow-y: auto; }
+.zones-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: var(--spacing-xs); }

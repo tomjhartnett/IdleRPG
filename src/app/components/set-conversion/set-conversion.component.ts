@@ -3,7 +3,7 @@ import { PlayerManagementService } from '../../services/player-management.servic
 import { ItemGeneratorService } from '../../services/item-generator.service';
 import { ITEM_SETS, ItemSet } from '../../models/item-set.model';
 import { Item } from '../../models/item.model';
-import { getSetItem, addOrUpgradeSetItem, swapSetItem } from '../../models/set-vault.model';
+import { getSetItem, addOrUpgradeSetItem, swapSetItem, SET_ROLL_COST, listUnownedSetPieces, UnownedSetPiece } from '../../models/set-vault.model';
 
 @Component({
   selector: 'app-set-conversion',
@@ -112,71 +112,42 @@ export class SetConversionComponent implements OnInit {
     return this.getCompleteSetsCount() >= this.availableSets.length;
   }
 
-  /**
-   * Get cost for a set piece based on set tier
-   */
-  getPieceCost(set: ItemSet): number {
-    const costs: Record<string, number> = {
-      'Common': 1,
-      'Uncommon': 5,
-      'Rare': 10,
-      'Epic': 15,
-      'Legendary': 25,
-      'Mythic': 50
-    };
-    return costs[set.tier] || 10;
+  /** Token cost of one roll (single constant in set-vault.model). */
+  readonly rollCost = SET_ROLL_COST;
+  /** What the last roll produced, shown as a result line. */
+  lastRoll: { name: string; setName: string; slot: string; imagePath: string } | null = null;
+
+  /** Set pieces the player does not own yet (vault or worn). */
+  getUnownedPieces(): UnownedSetPiece[] {
+    return listUnownedSetPieces(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets);
+  }
+
+  get piecesLeft(): number {
+    return this.getUnownedPieces().length;
+  }
+
+  canRoll(): boolean {
+    return this.setTokens >= this.rollCost && this.piecesLeft > 0;
   }
 
   /**
-   * Check if player can buy a specific piece
+   * Roll a random unowned set piece for the token cost. Made the same way as a boss drop:
+   * generateSetItem at the player's level, then added to the vault.
    */
-  canBuyPiece(setId: string, slot: string): boolean {
-    // Can't buy if already have it
-    if (this.hasSetPiece(setId, slot)) {
-      return false;
-    }
+  rollPiece(): Item | null {
+    if (!this.canRoll()) return null;
+    const pool = this.getUnownedPieces();
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const set = this.availableSets.find(s => s.id === pick.setId);
+    if (!set) return null;
+    if (!this.playerService.spendSetTokens(this.rollCost)) return null;
 
-    const set = this.availableSets.find(s => s.id === setId);
-    if (!set) return false;
-
-    const cost = this.getPieceCost(set);
-
-    // Need enough tokens
-    return this.setTokens >= cost;
-  }
-
-  /**
-   * Buy a set piece with tokens
-   */
-  buyPiece(setId: string, slot: string): void {
-    if (!this.canBuyPiece(setId, slot)) {
-      return;
-    }
-
-    const set = this.availableSets.find(s => s.id === setId);
-    if (!set) return;
-
-    const cost = this.getPieceCost(set);
-
-    // Get player level for item generation
-    const playerLevel = this.playerService.player.level;
-
-    // Generate the set item
-    const newItem = this.itemGenerator.generateSetItem(
-      playerLevel,
-      setId,
-      set.name,
-      slot,
-      set.tier
+    const item = this.itemGenerator.generateSetItem(
+      this.playerService.player.level, set.id, set.name, pick.slot, set.tier
     );
-
-    // Add to vault
-    addOrUpgradeSetItem(this.playerService.setVault, newItem);
-
-    // Deduct tokens
-    if (this.playerService.spendSetTokens(cost)) {
-      console.log(`✅ Purchased ${set.name} ${slot} (spent ${cost} tokens)`);
-    }
+    addOrUpgradeSetItem(this.playerService.setVault, item);
+    this.lastRoll = { name: item.name, setName: set.name, slot: pick.slot, imagePath: item.imagePath };
+    return item;
   }
 
   /**
@@ -250,18 +221,5 @@ export class SetConversionComponent implements OnInit {
       result.push({ slot, item: equipped && equipped.setId === setId ? equipped : (vault || null) });
     }
     return result;
-  }
-
-  /**
-   * Check if player can convert (i.e. has enough tokens and at least one piece is available to convert)
-   */
-  canConvert(setId: string): boolean {
-    const pieces = this.getPiecesForSet(setId);
-    // Need at least one slot where we don't already have the item in vault
-    const missing = pieces.some(p => p.item === null);
-    const set = this.availableSets.find(s => s.id === setId);
-    if (!set) return false;
-    const cost = this.getPieceCost(set);
-    return missing && this.setTokens >= cost;
   }
 }

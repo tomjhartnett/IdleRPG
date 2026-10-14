@@ -1,5 +1,5 @@
 import { Injectable, Injector, OnDestroy } from '@angular/core';
-import { SaveLoadService, SaveData } from './save-load.service';
+import { SaveLoadService, SaveData, CURRENT_VERSION, SAVE_KEY_PREFIX, TAB_ID } from './save-load.service';
 import { PlayerManagementService } from './player-management.service';
 import { CombatManagerService } from './combat-manager.service';
 import { RelicManagerService } from './relic-manager.service';
@@ -9,7 +9,11 @@ import { TutorialService } from './tutorial.service';
 import { FeatureUnlockService } from './feature-unlock.service';
 import { RunHistoryService } from './run-history.service';
 import { EncounterService } from './encounter.service';
-import { take } from 'rxjs';
+import { BountyService } from './bounty.service';
+import { AchievementService } from './achievement.service';
+import { RecordsService } from './records.service';
+import { OfflineProgressService } from './offline-progress.service';
+import { take, Subject, Observable } from 'rxjs';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
 import { serializeVault, deserializeVault } from '../models/set-vault.model';
 import { BackendApiService } from './backend-api.service';
@@ -21,7 +25,17 @@ import { of } from 'rxjs';
   providedIn: 'root'
 })
 export class GameSaveService extends SaveLoadService implements OnDestroy {
-  private autoSaveInterval?: any;
+  /** Minimum gap between throttled writes. */
+  static readonly SAVE_INTERVAL_MS = 5000;
+
+  private activeSlot: number | null = null;
+  private lastWriteAt = 0;
+  private pendingTimer?: any;
+  private conflicted = false;
+  private readonly conflictSubject = new Subject<string>();
+  /** Emits when another tab writes the slot this tab is playing. Autosaving stops until resolved. */
+  readonly conflict$: Observable<string> = this.conflictSubject.asObservable();
+  private readonly onStorage = (e: StorageEvent) => this.handleStorageEvent(e);
 
 
   constructor(
@@ -34,18 +48,26 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     private featureUnlockService: FeatureUnlockService,
     private runHistory: RunHistoryService,
     private encounterService: EncounterService,
+    private bountyService: BountyService,
+    private achievementService: AchievementService,
+    private recordsService: RecordsService,
+    private offlineProgress: OfflineProgressService,
     private injector: Injector
   ) {
     super();
+    if (typeof window !== 'undefined') {
+      window.addEventListener('storage', this.onStorage);
+    }
   }
 
   /**
    * Reset game to fresh state for new game
    */
   resetToNewGame(): void {
+    this.playerService.restoreBestiaryState(undefined);
     // Create a fresh save with default values
     const freshSave: SaveData = {
-      version: 2,
+      version: CURRENT_VERSION,
       timestamp: Date.now(),
 
       player: {
@@ -117,6 +139,12 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.featureUnlockService.resetUnlocks();
     this.runHistory.reset();
     this.encounterService.reset();
+    this.combatService.bossFirstClears = [];
+    this.combatService.bossesClearedThisRun = [];
+    this.bountyService.reset();
+    this.achievementService.reset();
+    this.recordsService.reset();
+    this.offlineProgress.reset();
 
     // Generate first monster and start combat
     this.combatService.generateMonster();
@@ -146,18 +174,16 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     const prestigeData = this.prestigeService.getSaveData();
 
     return {
-      version: 2,
+      version: CURRENT_VERSION,
       timestamp: Date.now(),
 
       player: {
         level: player.level,
         xp: player.xp,
         skillPoints: player.skillPoints,
-        skills: player.skills.map(s => ({
-          name: s.name,
-          level: s.level,
-          maxLevel: 5
-        })),
+        skills: [],
+        classState: this.playerService.getClassState(),
+        bestiaryState: this.playerService.getBestiaryState(),
         inventory: {
           slots: Array.from(inventory.slots.entries()).map(([slot, item]) => ({
             slot,
@@ -199,8 +225,18 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       tutorialProgress: this.tutorialService.exportProgress(),
       featureUnlocks: this.featureUnlockService.getSaveData(),
       runHistory: this.runHistory.getSaveData(),
-      encounter: this.encounterService.getSaveData()
-    };
+      encounter: this.encounterService.getSaveData(),
+
+      // Wave 2: boss bookkeeping, retention layer, offline-progress snapshot
+      bossFirstClears: [...this.combatService.bossFirstClears],
+      bossesClearedThisRun: [...this.combatService.bossesClearedThisRun],
+      retention: {
+        bounties: this.bountyService.serialize(),
+        achievements: this.achievementService.serialize(),
+        records: this.recordsService.serialize()
+      },
+      offline: this.offlineProgress.getSnapshot()
+    } as SaveData;
   }
 
   /**
@@ -215,12 +251,19 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     player.xp = saveData.player.xp;
     player.skillPoints = saveData.player.skillPoints;
 
-    // Restore skills
-    saveData.player.skills.forEach((savedSkill, index) => {
-      if (player.skills[index]) {
-        player.skills[index].level = savedSkill.level;
-      }
-    });
+    // Class and skill levels. Saves from before classes existed restore as a warrior,
+    // and any points spent in the old (inert) skill list are refunded.
+    this.playerService.restoreClassState(saveData.player.classState);
+    this.playerService.restoreBestiaryState(saveData.player.bestiaryState);
+    if (!saveData.player.classState) {
+      player.skillPoints += (saveData.player.skills ?? [])
+        .reduce((sum: number, s: any) => sum + Math.max(0, (s?.level ?? 1) - 1), 0);
+    }
+
+    // Clear every equipment slot first so a save without (say) a Head item cannot
+    // inherit the previously loaded character's Head item.
+    inventory.slots.clear();
+
     // Restore inventory items
     if (saveData.player.inventory?.slots) {
       saveData.player.inventory.slots.forEach((slotData: any) => {
@@ -277,20 +320,17 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     }
 
     // Restore Set Conversion & Research Bank
-    if (saveData.setTokens !== undefined) {
-      this.playerService.setTokens = saveData.setTokens;
-    }
-    if (saveData.researchCredits !== undefined) {
-      this.playerService.researchCredits = saveData.researchCredits;
-    }
-    if (saveData.researchUpgrades) {
-      this.playerService.researchUpgrades = { ...saveData.researchUpgrades };
-    }
-
-    // Restore Set Vault
-    if (saveData.setVault) {
-      this.playerService.setVault = deserializeVault(saveData.setVault);
-    }
+    // Each of these is restored OR reset: a save lacking them must not keep the last character's.
+    this.playerService.setTokens = saveData.setTokens ?? 0;
+    this.playerService.researchCredits = saveData.researchCredits ?? 0;
+    this.playerService.researchUpgrades = {
+      combatMastery: 0,
+      defensiveTraining: 0,
+      treasureHunter: 0,
+      quickLearner: 0,
+      ...(saveData.researchUpgrades ?? {})
+    };
+    this.playerService.setVault = deserializeVault(saveData.setVault ?? null);
 
     // Restore onboarding state. Saves written before this was slot-scoped have
     // neither field, so reset to defaults rather than inheriting whatever the
@@ -308,8 +348,18 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       this.featureUnlockService.resetUnlocks();
     }
 
-    this.runHistory.loadSaveData(saveData.runHistory);
-    this.encounterService.loadSaveData(saveData.encounter);
+    this.runHistory.loadSaveData(saveData.runHistory ?? undefined);
+    this.encounterService.loadSaveData(saveData.encounter ?? undefined);
+
+    // Missing fields (old saves) restore to defaults.
+    const extra = saveData as any;
+    const nums = (v: any): number[] => Array.isArray(v) ? v.filter((n: any) => typeof n === 'number') : [];
+    this.combatService.bossFirstClears = nums(extra.bossFirstClears);
+    this.combatService.bossesClearedThisRun = nums(extra.bossesClearedThisRun);
+    this.bountyService.restore(extra.retention?.bounties);
+    this.achievementService.restore(extra.retention?.achievements);
+    this.recordsService.restore(extra.retention?.records);
+    this.offlineProgress.restore(extra.offline);
 
     // Recompute every cached bonus block on the Player.
     //
@@ -334,27 +384,84 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     console.log('Save data applied to game state');
   }
 
-  /**
-   * Auto-save every N seconds
-   */
-  startAutoSave(intervalSeconds: number = 60): void {
-    this.stopAutoSave();
-    this.autoSaveInterval = setInterval(() => {
-      this.save(0); // Auto-save to slot 0
-      console.log('Auto-saved');
-    }, intervalSeconds * 1000);
+  /** Slot that requestSave()/flush() write to and that storage events are checked against. */
+  setActiveSlot(slot: number | null): void {
+    if (slot !== this.activeSlot) {
+      this.clearPending();
+      this.conflicted = false;
+    }
+    this.activeSlot = slot;
   }
 
-  /** Stop the autosave interval. Previously it ran forever once started. */
-  stopAutoSave(): void {
-    if (this.autoSaveInterval) {
-      clearInterval(this.autoSaveInterval);
-      this.autoSaveInterval = undefined;
+  getActiveSlot(): number | null {
+    return this.activeSlot;
+  }
+
+  /** True when another tab has written the active slot and this tab has stopped saving. */
+  hasConflict(): boolean {
+    return this.conflicted;
+  }
+
+  /** Keep playing in this tab and overwrite the other tab's save from now on. */
+  resolveConflictOverwrite(): void {
+    this.conflicted = false;
+  }
+
+  /**
+   * Throttled save: at most one write per SAVE_INTERVAL_MS. The first call after a quiet
+   * period writes immediately; calls inside the window collapse into one trailing write.
+   */
+  requestSave(slot?: number): void {
+    if (slot !== undefined) this.setActiveSlot(slot);
+    if (this.activeSlot === null || this.conflicted) return;
+    if (this.pendingTimer) return; // a trailing write is already queued
+    const wait = GameSaveService.SAVE_INTERVAL_MS - (Date.now() - this.lastWriteAt);
+    if (wait <= 0) {
+      this.writeActive();
+    } else {
+      this.pendingTimer = setTimeout(() => {
+        this.pendingTimer = undefined;
+        this.writeActive();
+      }, wait);
+    }
+  }
+
+  /** Write now (cancels any queued trailing write). Call from beforeunload. */
+  flush(): boolean {
+    this.clearPending();
+    return this.writeActive();
+  }
+
+  private writeActive(): boolean {
+    if (this.activeSlot === null || this.conflicted) return false;
+    this.lastWriteAt = Date.now();
+    return this.save(this.activeSlot);
+  }
+
+  private clearPending(): void {
+    if (this.pendingTimer) {
+      clearTimeout(this.pendingTimer);
+      this.pendingTimer = undefined;
+    }
+  }
+
+  private handleStorageEvent(e: StorageEvent): void {
+    if (this.activeSlot === null || e.key !== SAVE_KEY_PREFIX + this.activeSlot || !e.newValue) return;
+    let writer: string | undefined;
+    try { writer = JSON.parse(e.newValue).tabId; } catch { writer = undefined; }
+    if (writer === TAB_ID) return;
+    this.clearPending();
+    if (!this.conflicted) {
+      this.conflicted = true;
+      this.conflictSubject.next('This save was changed in another tab. Autosave is paused here to avoid overwriting it. Reload to continue from the newer save, or choose to overwrite it.');
     }
   }
 
   ngOnDestroy(): void {
-    this.stopAutoSave();
+    this.clearPending();
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', this.onStorage);
+    }
   }
 
   /**
@@ -382,6 +489,9 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
    * Override save to perform local save (super) and optionally sync to backend
    */
   override save(slot: number = 0): boolean {
+    if (this.conflicted && slot === this.activeSlot) return false;
+    this.activeSlot = slot;
+    this.lastWriteAt = Date.now();
     const result = super.save(slot);
 
     // If backend integration is enabled, push the save async
@@ -411,6 +521,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
    * Override load to attempt to merge/replace with backend save when available
    */
   override load(slot: number = 0): SaveData | null {
+    this.setActiveSlot(slot);
     const local = super.load(slot);
 
     if ((environment as any).useBackend) {

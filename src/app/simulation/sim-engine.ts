@@ -21,66 +21,42 @@
 
 import { Player, Monster } from '../models/entity.model';
 import { InventorySet } from '../models/inventory-set.model';
-import { Item, Weapon } from '../models/item.model';
+import { Item, Weapon, weaponBeats } from '../models/item.model';
 import { PlayerManagementService } from '../services/player-management.service';
 import { ItemGeneratorService } from '../services/item-generator.service';
-import { ItemFilterService } from '../services/item-filter.service';
+import { ItemFilterService, Stat } from '../services/item-filter.service';
 import { RelicManagerService } from '../services/relic-manager.service';
 import { PrestigeService } from '../services/prestige.service';
 import { TutorialService } from '../services/tutorial.service';
-import { rollAttack, withSeededRandom, AttackProfile } from '../utils/combat-math';
+import { withSeededRandom } from '../utils/combat-math';
+import { getMilestoneBoss } from '../models/milestone-boss.model';
+import { FightEngine, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile } from '../engine/fight-engine';
 import {
-  isBossLevel,
-  isMilestoneBossLevel,
-  getMilestoneBoss,
-  getBossRewards,
-  awardBossRewards
-} from '../models/milestone-boss.model';
+  WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
+} from '../engine/rewards';
+import { reinforceCost } from '../engine/economy';
 import { addOrUpgradeSetItem } from '../models/set-vault.model';
 import { canDropSetItem, getSetForDrop, getSlotForSetDrop } from '../models/set-drop.model';
 import { SimConfig, SimResult, SimSample, DEFAULT_SIM_CONFIG, SimClass } from './sim-types';
 import {
   EncounterPlan,
   planEncounter,
+  buildPlan,
   rollTier,
   rollAffixes,
   allowedTiersAfterDeaths,
-  estimateWinChance,
-  dangerFromWinChance,
   ENCOUNTER_TIERS,
   TIER_ORDER
 } from '../models/encounter.model';
-import {
-  AffixId,
-  affixLootBonus,
-  affixDamageReduction,
-  affixDodgeChance,
-  affixOutgoingDamageMultiplier,
-  affixAttackSpeedMultiplier,
-  affixIncomingDamageMultiplier,
-  affixLifesteal,
-  affixRetaliation,
-  affixRegenPerSecond
-} from '../models/monster-affix.model';
 
-/** In-game milliseconds per unit of attack speed, matching defaultTick at normal speed. */
-const TICK_MS = 1000;
-
-/** Guard against a fight that can never resolve (e.g. both sides at 0 dps). */
-const MAX_SWINGS_PER_FIGHT = 10_000;
 
 /**
  * How many consecutive losses count as a stalled run worth reforging out of.
  * Matches the point at which the encounter generator has already dropped the player
  * to its safest tier.
  */
-const REBIRTH_AFTER_DEATHS = 6;
+export const REBIRTH_AFTER_DEATHS = 6;
 
-interface Combatant {
-  attacks: AttackProfile[];
-  /** Next swing time per attack, in simulated ms. */
-  nextAt: number[];
-}
 
 export class SimulationEngine {
   private relicService!: RelicManagerService;
@@ -104,6 +80,8 @@ export class SimulationEngine {
   private setPieces = 0;
   private milestoneKills = 0;
   private reinforcements = 0;
+  private firstReinforceLevel: number | null = null;
+  private firstResearchLevel: number | null = null;
   private highestLevel = 1;
   private lootByRarity: Record<string, number> = {};
   private samples: SimSample[] = [];
@@ -116,6 +94,23 @@ export class SimulationEngine {
   private consecutiveDeaths = 0;
   private currentPlan: EncounterPlan | null = null;
   private currentWeaponTier = 'Common';
+  private bossesClearedThisRun: number[] = [];
+  private bossFirstClears: number[] = [];
+  private currentBossLevel: number | null = null;
+  private gateLevel = 0;
+  private gateFightIndex = 0;
+  private fightsAtLevel: Record<number, number> = {};
+  private winsAtLevel: Record<number, number> = {};
+  private levelFights = 0;
+  private stalledAt: number | null = null;
+  /** Fight index at which the current run (since the last reforge) started. */
+  private runStartFight = 0;
+  /** Fights per finished run (one entry per reforge). */
+  private runFights: number[] = [];
+  /** Main hand (tier label and level) going into each reforge. */
+  private rebirthWeapons: string[] = [];
+  /** Per run: fights into the run when each level was first reached. */
+  private runLevelFights: Array<Record<number, number>> = [{}];
 
   /**
    * Run a simulation. Pure with respect to global state: Math.random is restored
@@ -147,6 +142,8 @@ export class SimulationEngine {
     this.setPieces = 0;
     this.milestoneKills = 0;
     this.reinforcements = 0;
+    this.firstReinforceLevel = null;
+    this.firstResearchLevel = null;
     this.highestLevel = 1;
     this.lootByRarity = {};
     this.samples = [];
@@ -157,6 +154,19 @@ export class SimulationEngine {
     this.lootValueEarned = 0;
     this.consecutiveDeaths = 0;
     this.currentPlan = null;
+    this.bossesClearedThisRun = [];
+    this.bossFirstClears = [];
+    this.currentBossLevel = null;
+    this.gateLevel = 0;
+    this.gateFightIndex = 0;
+    this.fightsAtLevel = {};
+    this.winsAtLevel = {};
+    this.levelFights = 0;
+    this.stalledAt = null;
+    this.runStartFight = 0;
+    this.runFights = [];
+    this.rebirthWeapons = [];
+    this.runLevelFights = [{}];
 
     this.relicService = new RelicManagerService();
     this.itemGenerator = new ItemGeneratorService(this.relicService);
@@ -169,21 +179,25 @@ export class SimulationEngine {
       this.tutorial
     );
 
+    // ItemFilterService loads saved weights and settings from localStorage in its
+    // constructor. Reset every field the sim reads, so a run never depends on what
+    // other code (or an earlier spec) left in storage. Assign fields directly:
+    // setWeights() would write to localStorage.
+    this.itemFilter._weights = Object.values(Stat).map(stat => ({ stat, weight: 1 }));
+    this.itemFilter.setAutoUpgradeSetItems(true);
     this.itemFilter.setFiltering(true);
     this.itemFilter.setAutoEquip(this.config.autoEquip);
 
     this.players.player = this.createPlayer(this.config.playerClass);
+    this.players.selectClass(this.config.playerClass);
     this.players.gold = 0;
   }
 
-  /**
-   * Build a starting player. The live game's class selection does not yet apply
-   * passives (app.component has a standing TODO), so the classes differ only by
-   * their starting weapon bias here - deliberately, so the simulation does not
-   * imply a class system that isn't wired up yet.
-   */
+  /** Build a starting player. The class is applied by selectClass in setup (D7). */
   private createPlayer(playerClass: SimClass): Player {
-    const starter = this.itemGenerator.generateItem(3, 'Epic', 'Main Hand');
+    const rank = this.config.startReforgeRank;
+    const starter = this.itemGenerator.generateItem(3, rank > 0 ? 'Mythic' : 'Epic', 'Main Hand');
+    starter.reforgeRank = rank;
     const player = new Player(new InventorySet([starter]), 1);
     player.heal();
     player.healMana();
@@ -197,15 +211,19 @@ export class SimulationEngine {
       this.fights < this.config.maxFights &&
       this.players.player.level < this.config.targetLevel
     ) {
+      const levelBefore = this.players.player.level;
       const monster = this.spawnMonster();
       const playerWon = this.resolveFight(monster);
       this.fights++;
+      this.fightsAtLevel[levelBefore] = (this.fightsAtLevel[levelBefore] ?? 0) + 1;
+      if (playerWon) this.winsAtLevel[levelBefore] = (this.winsAtLevel[levelBefore] ?? 0) + 1;
 
       if (playerWon) {
         this.wins++;
         this.consecutiveDeaths = 0;
         this.lootValueEarned += this.currentPlan?.lootMultiplier ?? 1;
         this.awardKill(monster);
+        this.simTimeMs += WIN_PAUSE_SECONDS * 1000;
       } else {
         this.deaths++;
         this.consecutiveDeaths++;
@@ -230,6 +248,22 @@ export class SimulationEngine {
       }
 
       this.highestLevel = Math.max(this.highestLevel, this.players.player.level);
+      const runLevels = this.runLevelFights[this.runLevelFights.length - 1];
+      for (let l = levelBefore + 1; l <= this.players.player.level; l++) {
+        if (runLevels[l] === undefined) runLevels[l] = this.fights - this.runStartFight;
+      }
+      this.levelFights = this.players.player.level === levelBefore ? this.levelFights + 1 : 0;
+      if (this.config.stallFights > 0 && this.levelFights >= this.config.stallFights) {
+        // No level in `stallFights` fights: the run has hit its wall.
+        if (this.config.autoMode && this.config.rebirth && this.players.canUpgradeWeapon) {
+          this.doRebirth();
+          this.levelFights = 0;
+          if (this.config.maxRebirths > 0 && this.rebirths >= this.config.maxRebirths) break;
+        } else {
+          this.stalledAt = this.players.player.level;
+          break;
+        }
+      }
 
       if (this.config.spendResearch) this.spendResearchCredits();
       if (this.config.spendSmithing) this.spendGoldOnSmithing();
@@ -238,23 +272,34 @@ export class SimulationEngine {
     }
   }
 
+  /** Same gate and encounter rules as CombatManagerService.generateMonster. */
   private spawnMonster(): Monster {
     const level = this.players.player.level;
-    const isBoss = isBossLevel(level);
-    const rarity = isBoss ? 'Boss' : this.rollMonsterRarity();
-    const monster = new Monster(level, rarity, this.wins);
-
-    if (isBoss) {
-      // Bosses keep their scripted difficulty.
-      this.currentPlan = null;
-      return monster;
+    if (level !== this.gateLevel) {
+      this.gateLevel = level;
+      this.gateFightIndex = 0;
     }
 
+    let bossLevel: number | null = null;
+    if (isGatedLevel(level, this.bossesClearedThisRun)) {
+      if (isBossAttempt(this.gateFightIndex)) bossLevel = level;
+      this.gateFightIndex++;
+    }
+    this.currentBossLevel = bossLevel;
+
+    if (bossLevel !== null) {
+      const boss = new Monster(bossLevel, 'Boss');
+      boss.name = getMilestoneBoss(bossLevel)?.name ?? boss.name;
+      this.currentPlan = null;
+      return boss;
+    }
+
+    const monster = new Monster(level, this.rollMonsterRarity());
     this.currentPlan = this.planEncounterFor(monster);
     monster.affixes = this.currentPlan.affixes;
-    monster.maxHpOverride =
-      Math.max(1, Math.round(monster.maxHp * this.currentPlan.powerMultiplier));
+    monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * this.currentPlan.hpMultiplier));
     monster.currentHp = monster.maxHp;
+    monster.damageScale *= this.currentPlan.damageMultiplier;
 
     const tier = this.currentPlan.tier;
     this.fightsByTier[tier] = (this.fightsByTier[tier] ?? 0) + 1;
@@ -268,48 +313,23 @@ export class SimulationEngine {
    */
   private planEncounterFor(monster: Monster): EncounterPlan {
     const player = this.players.player;
+    this.monsterWeapon = this.itemGenerator.generateItem(monster.level, 'Common', 'Main Hand') as Weapon;
     const stats = {
       playerDps: this.currentDps(),
       playerEhp: player.EHP,
       baseMonsterHp: monster.maxHp,
-      baseMonsterDps: this.estimateMonsterDps(monster)
+      baseMonsterDps: attacksDps([monsterAttackProfile(this.monsterWeapon, monster)])
     };
 
     const allowed = allowedTiersAfterDeaths(this.consecutiveDeaths);
-
     if (allowed.length === TIER_ORDER.length) {
       return planEncounter(this.config.riskPolicy, Math.random, stats);
     }
-
     const tier = rollTier(this.config.riskPolicy, Math.random, allowed);
-    const def = ENCOUNTER_TIERS[tier];
-    const affixes = rollAffixes(def.affixCount, Math.random);
-    const winChance = estimateWinChance(
-      stats.playerDps,
-      stats.playerEhp,
-      stats.baseMonsterHp * def.powerMultiplier,
-      stats.baseMonsterDps * def.powerMultiplier,
-      affixes
-    );
-
-    return {
-      tier,
-      affixes,
-      powerMultiplier: def.powerMultiplier,
-      lootMultiplier: def.lootMultiplier + affixLootBonus(affixes),
-      danger: dangerFromWinChance(winChance),
-      estimatedWinChance: winChance
-    };
+    return buildPlan(tier, rollAffixes(ENCOUNTER_TIERS[tier].affixCount, Math.random), stats);
   }
 
-  private estimateMonsterDps(monster: Monster): number {
-    const weapon = this.itemGenerator.generateItem(
-      monster.level, 'Common', 'Main Hand'
-    ) as Weapon;
-    const avg = (weapon.minDamage + weapon.maxDamage) / 2;
-    const scaled = avg * (1 + monster.percentDmgUp / 100);
-    return weapon.attackSpeed > 0 ? scaled / weapon.attackSpeed : scaled;
-  }
+  private monsterWeapon: Weapon | null = null;
 
   private rollMonsterRarity(): 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' {
     const roll = Math.random();
@@ -320,214 +340,107 @@ export class SimulationEngine {
     return 'Legendary';
   }
 
-  /**
-   * Resolve a fight swing by swing.
-   *
-   * Mirrors CombatManagerService's scheduling: every player attack repeats on
-   * `attSpd * playerSpeedMult` and the monster attack on `attSpd * TICK_MS`,
-   * where playerSpeedMult applies the relic speed reduction.
-   */
+  /** Resolve a fight with the shared FightEngine, exactly as the live game does. */
   private resolveFight(monster: Monster): boolean {
+    this.players.autoSpendSkillPoints();
     const player = this.players.player;
     player.heal();
     player.healMana();
 
-    const speedReduction = Math.min(0.95, this.relicService.totalSpeedReduction);
-    const playerSpeedMult = TICK_MS * Math.max(0.05, 1 - speedReduction);
+    // Bosses have no plan, so they arm themselves here (Mythic, like the live game).
+    const weapon = this.currentBossLevel !== null || !this.monsterWeapon
+      ? this.itemGenerator.generateItem(monster.level, 'Common', 'Main Hand', false, 'Mythic') as Weapon
+      : this.monsterWeapon;
+    this.monsterWeapon = null;
 
-    const monsterWeapon = this.itemGenerator.generateItem(
-      monster.level,
-      'Common',
-      'Main Hand'
-    ) as Weapon;
+    const engine = new FightEngine({
+      player,
+      monster,
+      playerAttacks: this.players.attacks,
+      monsterAttacks: [monsterAttackProfile(weapon, monster)],
+      affixes: monster.affixes,
+      relicCritDmgBonus: this.relicService.totalCritDmgBonus,
+      relicSpeedReduction: this.relicService.totalSpeedReduction,
+      ...this.players.fightAbilitySetup(),
+      ...(this.config.skills ? {} : { abilities: [] })
+    });
+    engine.runToEnd(MAX_FIGHT_SECONDS);
 
-    const playerSide: Combatant = {
-      attacks: this.players.attacks,
-      nextAt: []
-    };
-    playerSide.nextAt = playerSide.attacks.map(a => a.attSpd * playerSpeedMult);
-
-    const monsterAttack: AttackProfile = {
-      minDmg: Math.floor(monsterWeapon.minDamage * (1 + monster.percentDmgUp / 100)),
-      maxDmg: Math.ceil(monsterWeapon.maxDamage * (1 + monster.percentDmgUp / 100)),
-      attSpd: monsterWeapon.attackSpeed
-    };
-    const monsterSide: Combatant = {
-      attacks: [monsterAttack],
-      nextAt: [monsterAttack.attSpd * TICK_MS]
-    };
-
-    const critDmgBonus = this.relicService.totalCritDmgBonus;
-    const affixes: AffixId[] = monster.affixes ?? [];
-    let elapsed = 0;
-    let lastSwingAt = 0;
-    let swings = 0;
-
-    while (player.currentHp > 0 && monster.currentHp > 0 && swings < MAX_SWINGS_PER_FIGHT) {
-      // Find the next swing across both sides.
-      let bestTime = Infinity;
-      let bestSide: Combatant | null = null;
-      let bestIndex = -1;
-
-      for (const side of [playerSide, monsterSide]) {
-        for (let i = 0; i < side.nextAt.length; i++) {
-          if (side.nextAt[i] < bestTime) {
-            bestTime = side.nextAt[i];
-            bestSide = side;
-            bestIndex = i;
-          }
-        }
-      }
-
-      if (!bestSide || bestTime === Infinity) break;
-
-      elapsed = bestTime;
-      const attack = bestSide.attacks[bestIndex];
-      const isPlayerSwing = bestSide === playerSide;
-
-      const { damage, wasCrit } = rollAttack(
-        attack,
-        isPlayerSwing ? player.critChance : monster.critChance,
-        critDmgBonus
-      );
-
-      const ctx = {
-        playerHpFraction: player.maxHp > 0 ? player.currentHp / player.maxHp : 0,
-        elapsedSeconds: elapsed / 1000,
-        wasCrit,
-        playerAttackSpeed: attack.attSpd
-      };
-
-      // Regeneration is applied over the interval since the previous swing so it
-      // scales with fight length rather than swing count.
-      const regen = affixRegenPerSecond(affixes, monster.maxHp);
-      if (regen > 0 && elapsed > lastSwingAt) {
-        const seconds = (elapsed - lastSwingAt) / 1000;
-        monster.currentHp = Math.min(
-          monster.maxHp,
-          monster.currentHp + regen * seconds
-        );
-      }
-      lastSwingAt = elapsed;
-
-      if (isPlayerSwing) {
-        let outgoing = damage;
-        outgoing *= affixIncomingDamageMultiplier(affixes, ctx);
-        outgoing *= 1 - affixDamageReduction(affixes);
-
-        if (Math.floor(Math.random() * 100) + 1 <= affixDodgeChance(affixes)) {
-          outgoing = 0;
-        }
-
-        monster.takeDamage(Math.max(0, Math.round(outgoing)));
-
-        const thorns = affixRetaliation(affixes, monster.maxHp, ctx);
-        if (thorns > 0) {
-          player.takeDamage(Math.round(thorns));
-        }
-
-        bestSide.nextAt[bestIndex] = elapsed + attack.attSpd * playerSpeedMult;
-      } else {
-        const outgoing = damage * affixOutgoingDamageMultiplier(affixes, ctx);
-        const dealt = player.takeDamage(Math.max(0, Math.round(outgoing)));
-
-        const healed = affixLifesteal(affixes, dealt);
-        if (healed > 0) {
-          monster.currentHp = Math.min(monster.maxHp, monster.currentHp + Math.round(healed));
-        }
-
-        bestSide.nextAt[bestIndex] =
-          elapsed + attack.attSpd * TICK_MS * affixAttackSpeedMultiplier(affixes, ctx);
-      }
-
-      swings++;
-    }
-
-    if (swings >= MAX_SWINGS_PER_FIGHT) {
+    if (engine.timedOut) {
       this.warnings.push(
-        `Fight at level ${player.level} hit the swing cap - neither side could kill the other.`
+        `Fight at level ${player.level} hit the time limit - neither side could kill the other.`
       );
     }
 
-    this.simTimeMs += elapsed;
-    return monster.currentHp <= 0 && player.currentHp > 0;
+    this.simTimeMs += engine.elapsed * 1000;
+    return engine.outcome === 'win';
   }
 
   // ---------------------------------------------------------------- rewards
 
-  /** Mirrors CombatManagerService.endCombat()'s reward pipeline. */
+  /** Mirrors CombatManagerService.payVictory() using the shared reward functions. */
   private awardKill(monster: Monster): void {
     const player = this.players.player;
+    const bossLevel = this.currentBossLevel;
 
+    const goldBefore = this.players.gold;
     this.players.registerMonsterKill(monster.name, monster.level);
-    this.goldEarned += 1; // registerMonsterKill awards 1 gold
+
+    if (bossLevel !== null && !this.bossesClearedThisRun.includes(bossLevel)) {
+      this.bossesClearedThisRun.push(bossLevel);
+    }
 
     const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon;
-    const wLevel = Math.max(1, mainHand?.level ?? player.level);
-    const mLevel = monster.level;
+    const rawXp = victoryXp(
+      monster.xpAwarded,
+      monster.level,
+      mainHand?.level ?? player.level,
+      this.relicService.totalExpBonusPercent,
+      this.players.getResearchExpMultiplier()
+    );
+    const xp = gatedXp(player.level, player.xp, rawXp, this.bossesClearedThisRun);
 
-    const levelBefore = player.level;
-    const isMilestone = isMilestoneBossLevel(levelBefore);
-
-    const expMultiplier = wLevel < mLevel ? Math.min(3, mLevel / wLevel) : 1;
-    const baseExp = Math.round(monster.xpAwarded * expMultiplier);
-    const relicExpBonus = this.relicService.totalExpBonusPercent;
-    const researchExpMultiplier = this.players.getResearchExpMultiplier();
-    const finalExp = Math.round(baseExp * (1 + relicExpBonus) * researchExpMultiplier);
-
-    player.addExp(finalExp);
-    this.relicService.addExp(finalExp);
+    player.addExp(xp);
+    this.relicService.addExp(xp);
     this.prestige.addXp(1);
 
     this.players.awardResearchCredits(1);
     this.researchEarned += 1;
+    this.players.addGold(baseGold(monster.level, monster.rarity, this.currentPlan?.lootMultiplier ?? 1));
 
-    if (isMilestone) {
+    if (bossLevel !== null) {
       this.milestoneKills++;
-      const boss = getMilestoneBoss(levelBefore);
-      if (boss) {
-        const rewards = getBossRewards(boss, false);
-        const result = awardBossRewards(rewards, this.players.gold, player.skillPoints);
-
-        if (result.setTokens > 0) {
-          this.players.awardSetTokens(result.setTokens);
-        }
-        const skillPointsGained = result.skillPoints - player.skillPoints;
-        for (let i = 0; i < skillPointsGained; i++) {
-          this.players.addSkillPoint();
-        }
-        const goldGained = result.gold - this.players.gold;
-        if (goldGained > 0) {
-          const mult = this.players.getResearchGoldMultiplier();
-          const finalGold = Math.round(goldGained * mult);
-          this.players.addGold(finalGold);
-          this.goldEarned += finalGold;
-        }
-      }
+      const firstClear = !this.bossFirstClears.includes(bossLevel);
+      if (firstClear) this.bossFirstClears.push(bossLevel);
+      const payout = bossPayout(bossLevel, firstClear);
+      if (payout.setTokens > 0) this.players.awardSetTokens(payout.setTokens);
+      for (let i = 0; i < payout.skillPoints; i++) this.players.addSkillPoint();
+      if (payout.gold > 0) this.players.addGold(payout.gold);
     }
+    this.goldEarned += Math.max(0, this.players.gold - goldBefore);
 
     this.players.checkUnlocks();
-    this.handleLoot(monster);
+    this.handleLoot(monster, bossLevel);
   }
 
-  private handleLoot(monster: Monster): void {
+  private handleLoot(monster: Monster, bossLevel: number | null): void {
     const player = this.players.player;
     const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon;
 
     let reward: Item | undefined;
 
-    // Boss levels can drop a set piece.
-    if (isBossLevel(player.level)) {
+    // Milestone bosses can drop a set piece, at the boss's level.
+    if (bossLevel !== null) {
       const vault = this.players.setVault;
       const vaultedSetIds = Object.keys(vault.sets);
-      const dropInfo = canDropSetItem(player.level, vaultedSetIds.length);
+      const dropInfo = canDropSetItem(bossLevel, vaultedSetIds.length);
       if (dropInfo.canDrop) {
-        const setToDrop = getSetForDrop(player.level, undefined, vaultedSetIds);
+        const setToDrop = getSetForDrop(bossLevel, undefined, vaultedSetIds);
         if (setToDrop) {
           const ownedSlots = vault.sets[setToDrop.id] ? Object.keys(vault.sets[setToDrop.id]) : [];
           const slot = getSlotForSetDrop(setToDrop, ownedSlots);
           reward = this.itemGenerator.generateSetItem(
-            player.level,
+            bossLevel,
             setToDrop.id,
             setToDrop.name,
             slot,
@@ -539,14 +452,15 @@ export class SimulationEngine {
     }
 
     if (!reward) {
-      const slot = mainHand && mainHand.level * 3 < player.level ? 'Main Hand' : undefined;
+      // Guaranteed weapon drop once the player reaches twice the weapon's item level.
+      const slot = mainHand && player.level >= mainHand.level * 2 ? 'Main Hand' : undefined;
       const avoidWeapon = !!mainHand && mainHand.level >= player.level;
       const minDropRarity = this.itemGenerator.getMinDropRarity(monster.rarity);
       // Harder encounters roll loot as though the monster were higher level, matching
       // CombatManagerService so the simulation predicts the real reward curve.
       const lootMultiplier = this.currentPlan?.lootMultiplier ?? 1;
       reward = this.itemGenerator.generateItem(
-        Math.max(monster.level, player.level) * lootMultiplier,
+        lootLevel(monster.level, player.level, lootMultiplier),
         'Random',
         slot,
         avoidWeapon,
@@ -566,8 +480,12 @@ export class SimulationEngine {
 
     if (!this.config.autoEquip) return;
 
-    this.itemFilter.scoreItem(reward);
     const oldItem = player.inventorySet.slots.get(reward.slot);
+    // Score the drop at the current item's smithing level (base strength); it keeps its own +N.
+    const ownReinforce = reward.reinforceLevel;
+    if (oldItem) reward.reinforceLevel = oldItem.reinforceLevel || 0;
+    this.itemFilter.scoreItem(reward);
+    reward.reinforceLevel = ownReinforce;
     if (oldItem) this.itemFilter.scoreItem(oldItem);
 
     if (reward.slot === 'Main Hand') {
@@ -575,7 +493,7 @@ export class SimulationEngine {
       if (reward instanceof Weapon && mainHand) {
         const order = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];
         const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
-        if (parseFloat(reward.DPS) > parseFloat(mainHand.DPS) * ratio) {
+        if (weaponBeats(reward, mainHand as Weapon, ratio)) {
           player.inventorySet.addItem(reward);
           this.players.updateAllBonuses();
         }
@@ -598,12 +516,25 @@ export class SimulationEngine {
    * headway, which is what the death-streak fallback is already detecting.
    */
   private maybeRebirth(): void {
-    if (!this.config.autoMode) return;
+    if (!this.config.autoMode || !this.config.rebirth) return;
     if (!this.players.canUpgradeWeapon) return;
-    if (this.consecutiveDeaths < REBIRTH_AFTER_DEATHS) return;
+    const after = this.config.rebirthAfterDeaths;
+    if (!after || this.consecutiveDeaths < after) return;
+    this.doRebirth();
+  }
 
+  /** Reforge and start the next run (mirrors CombatManagerService.performRebirth). */
+  private doRebirth(): void {
     this.rebirthLevels.push(this.players.player.level);
+    this.runFights.push(this.fights - this.runStartFight);
+    const reforged = this.players.player.inventorySet.slots.get('Main Hand');
+    this.rebirthWeapons.push(reforged ? `${reforged.tierLabel} L${reforged.level}` : 'none');
+    this.runStartFight = this.fights;
+    this.runLevelFights.push({});
     this.players.upgradeWeapon();
+    this.bossesClearedThisRun = [];
+    this.gateLevel = 0;
+    this.gateFightIndex = 0;
     this.rebirths++;
     this.consecutiveDeaths = 0;
 
@@ -623,6 +554,7 @@ export class SimulationEngine {
         const cost = this.players.getResearchUpgradeCost(key);
         if (this.players.researchCredits >= cost && this.players.purchaseResearchUpgrade(key)) {
           boughtSomething = true;
+          this.firstResearchLevel ??= this.players.player.level;
         }
       }
     }
@@ -648,19 +580,14 @@ export class SimulationEngine {
 
     if (!target) return;
 
-    const cost = this.reinforcementCost(target, lowest);
+    const cost = reinforceCost(target, lowest, this.prestige.smithCostMultiplier);
     if (this.players.gold < cost) return;
 
     this.players.gold -= cost;
     this.goldSpent += cost;
     (target as any).reinforceLevel = lowest + 1;
     this.reinforcements++;
-  }
-
-  /** Matches the smithing panel: base cost doubling per reinforcement level. */
-  private reinforcementCost(item: Item, currentLevel: number): number {
-    const base = Math.max(10, Math.round(item.level * 50));
-    return base * Math.pow(2, currentLevel);
+    this.firstReinforceLevel ??= player.level;
   }
 
   // ---------------------------------------------------------------- output
@@ -727,6 +654,8 @@ export class SimulationEngine {
         ? Math.round((this.lootValueEarned / (this.simTimeMs / 1000)) * 10000) / 10000
         : 0,
       reinforcementsBought: this.reinforcements,
+      firstReinforceLevel: this.firstReinforceLevel,
+      firstResearchLevel: this.firstResearchLevel,
 
       finalStats: {
         level: player.level,
@@ -745,8 +674,21 @@ export class SimulationEngine {
 
       weaponRarity: mainHand?.rarity ?? 'None',
       samples: this.samples,
+      wallLevel: this.computeWallLevel(),
+      rebirthLevels: [...this.rebirthLevels],
+      runFights: [...this.runFights],
+      fightsAtLevel: { ...this.fightsAtLevel },
+      winsAtLevel: { ...this.winsAtLevel },
+      rebirthWeapons: [...this.rebirthWeapons],
+      runLevelFights: this.runLevelFights.map(r => ({ ...r })),
+      bossesCleared: [...this.bossFirstClears].sort((a, b) => a - b),
       warnings: this.warnings
     };
+  }
+
+  /** Level of the first rebirth (the first wall), else where the run stalled. */
+  private computeWallLevel(): number | null {
+    return this.rebirthLevels[0] ?? this.stalledAt;
   }
 
   /**
@@ -810,4 +752,81 @@ export class SimulationEngine {
 /** Convenience wrapper for one-off runs. */
 export function runSimulation(config: Partial<SimConfig> = {}): SimResult {
   return new SimulationEngine().run(config);
+}
+
+/** One class's row in the CLASS PARITY report (D7). */
+export interface ClassParityRow {
+  playerClass: SimClass;
+  /** Rank-0 wall per seed (first rebirth level, or where the run stalled). */
+  walls: number[];
+  /** Fights to reach the target level (default 60) per seed. */
+  fightsTo60: number[];
+  wallMedian: number;
+  fightsMedian: number;
+}
+
+function medianOf(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
+/** Wall level and fights-to-60 per class over the given seeds (Balanced policy). */
+export function classParity(seeds: number[] = [1, 2, 3], overrides: Partial<SimConfig> = {}, fightsTarget = 60): ClassParityRow[] {
+  return (['warrior', 'rogue', 'mage'] as SimClass[]).map(playerClass => {
+    const walls = seeds.map(seed => runSimulation({
+      ...overrides, seed, playerClass, riskPolicy: 'Balanced', targetLevel: 400, maxFights: 40_000,
+      stallFights: 250, rebirthAfterDeaths: 0, sampleEveryFights: 0, maxRebirths: 1
+    }).wallLevel ?? 400);
+    const fightsTo60 = seeds.map(seed => runSimulation({
+      ...overrides, seed, playerClass, targetLevel: fightsTarget, maxFights: 40_000, sampleEveryFights: 0
+    }).totalFights);
+    return { playerClass, walls, fightsTo60, wallMedian: medianOf(walls), fightsMedian: medianOf(fightsTo60) };
+  });
+}
+
+/** One reforge rank's row in the REFORGE LOOP report. */
+export interface ReforgeLoopRow {
+  rank: number;
+  /** Wall (level at the reforge) per seed; 0 when the run never got that far. */
+  walls: number[];
+  wallMedian: number;
+  /** Fights the run took to first reach its own wall, per seed. */
+  fightsToWall: number[];
+  /** Fights the run took to reach the previous rank's wall, per seed (rank 0: none). */
+  fightsToPrevWall: number[];
+  /**
+   * Median of (fights to the previous wall this run) / (fights the previous run took
+   * to reach that wall). 0.4 means the old wall fell in 40% of the fights. Rank 0: 0.
+   */
+  prevWallRatio: number;
+}
+
+/**
+ * The core loop (push to a wall, reforge, blast past it): one long run per seed that
+ * reforges after `stallFights` fights without a level, measured per reforge rank.
+ */
+export function reforgeLoop(seeds: number[] = [1, 2, 3, 4, 5], ranks = 6, overrides: Partial<SimConfig> = {}): ReforgeLoopRow[] {
+  const results = seeds.map(seed => runSimulation({
+    seed, riskPolicy: 'Balanced', targetLevel: 400, maxFights: 60_000,
+    stallFights: 250, rebirthAfterDeaths: 0, sampleEveryFights: 0, maxRebirths: ranks, ...overrides
+  }));
+  const rows: ReforgeLoopRow[] = [];
+  for (let rank = 0; rank < ranks; rank++) {
+    const walls = results.map(r => r.rebirthLevels[rank] ?? 0);
+    const fightsToWall = results.map((r, i) => walls[i] ? r.runLevelFights[rank]?.[walls[i]] ?? 0 : 0);
+    const ratios: number[] = [];
+    const fightsToPrevWall = results.map(r => {
+      const prev = r.rebirthLevels[rank - 1];
+      if (rank === 0 || !prev || !r.rebirthLevels[rank]) return 0;
+      const now = r.runLevelFights[rank]?.[prev] ?? 0;
+      const before = r.runLevelFights[rank - 1]?.[prev] ?? 0;
+      if (now && before) ratios.push(now / before);
+      return now;
+    });
+    rows.push({
+      rank, walls, wallMedian: medianOf(walls), fightsToWall, fightsToPrevWall,
+      prevWallRatio: ratios.length ? Math.round(medianOf(ratios) * 100) / 100 : 0
+    });
+  }
+  return rows;
 }

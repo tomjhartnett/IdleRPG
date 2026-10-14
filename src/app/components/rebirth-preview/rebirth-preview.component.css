@@ -282,3 +282,5 @@
 .btn-confirm:disabled:hover {
   background: transparent;
 }
+
+.weapon-level-note { margin: 4px 0 10px; font-size: 13px; color: var(--text-secondary); text-align: center; }

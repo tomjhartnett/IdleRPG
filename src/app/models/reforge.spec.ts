@@ -96,6 +96,6 @@ describe('Reforge Rank', () => {
   it('labels the tier for display', () => {
     expect(makeWeapon('Legendary', 0).tierLabel).toBe('Legendary');
     expect(makeWeapon('Mythic', 0).tierLabel).toBe('Mythic');
-    expect(makeWeapon('Mythic', 3).tierLabel).toBe('Mythic +3');
+    expect(makeWeapon('Mythic', 3).tierLabel).toBe('Mythic ★3');
   });
 });

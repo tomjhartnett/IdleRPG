@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { ItemGeneratorService } from './item-generator.service';
 import { RelicManagerService } from './relic-manager.service';
 import { Weapon, Armor, Shield } from '../models/item.model';
+import { ITEM_ICON_POOLS, ARMOR_ICON_POOLS } from "../data/art";
+import { ITEM_SETS } from "../models/item-set.model";
 import { withSeededRandom } from '../utils/combat-math';
 
 describe('ItemGeneratorService', () => {
@@ -510,5 +512,125 @@ describe('ItemGeneratorService', () => {
         expect(item.rarity).toBe(rarity);
       });
     });
+  });
+
+  describe("Painted icons", () => {
+    const poolIds = (t: string) => ITEM_ICON_POOLS[t].map(i => i.path);
+
+    it("picks weapon, shield and slot icons from the right pool and names match the icon", () => {
+      for (let n = 0; n < 150; n++) {
+        for (const slot of service.slots) {
+          const item = service.generateItem(10, "Common", slot);
+          expect(item.imagePath.startsWith("gen/items/")).toBeTrue();
+          const type = slot === "Main Hand" ? (item as Weapon).weaponType
+            : slot === "Off Hand" ? (item instanceof Shield ? "Shield" : "Offhand Dagger") : slot;
+          const pool = ITEM_ICON_POOLS[type];
+          expect(pool).toBeDefined();
+          expect(poolIds(type)).toContain(item.imagePath);
+          const icon = pool.find(i => i.path === item.imagePath)!;
+          expect(item.name).toContain(icon.noun);
+        }
+      }
+    });
+
+    it("names a scimitar as a Scimitar, not a Sword", () => {
+      const scimitar = ITEM_ICON_POOLS["Sword"].find(i => i.id === "scimitar")!;
+      expect(service.getRandomName("Sword", undefined, undefined, scimitar.noun)).toContain("Scimitar");
+    });
+
+    it("falls back to legacy jpg paths for unknown types", () => {
+      expect(service.getRandomImage("Nonsense")).toMatch(/^Nonsense_[12].jpg$/);
+    });
+  });
+
+});
+
+describe('ItemGeneratorService set piece art', () => {
+  it('gives the same set piece the same picture every time it is made', () => {
+    const gen = new ItemGeneratorService(new RelicManagerService());
+    for (const slot of ['Head', 'Chest', 'Main Hand', 'Off Hand']) {
+      const a = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", slot, 'Mythic');
+      const b = gen.generateSetItem(80, 'berserker_rage', "Berserker's Rage", slot, 'Mythic');
+      expect(b.imagePath).withContext(slot).toBe(a.imagePath);
+      expect(gen.setPieceImageFor(a as any)).withContext(slot).toBe(a.imagePath);
+    }
+  });
+});
+
+describe('ItemGeneratorService armour types', () => {
+  let service: ItemGeneratorService;
+  beforeEach(() => {
+    TestBed.configureTestingModule({providers: [ItemGeneratorService, RelicManagerService]});
+    service = TestBed.inject(ItemGeneratorService);
+  });
+  const slots = ['Head', 'Shoulders', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet'];
+
+  it('generated armour: icon is in its type pool and the name ends with the icon noun', () => {
+    for (let i = 0; i < 200; i++) {
+      const slot = slots[i % slots.length];
+      const item = service.generateItem(10, 'Common', slot) as Armor;
+      const pool = ARMOR_ICON_POOLS[item.armorType][slot];
+      const icon = pool.find(p => p.path === item.imagePath);
+      expect(icon).withContext(item.name).toBeTruthy();
+      expect(item.name).toContain(` ${icon!.noun} of the `);
+    }
+  });
+
+  it('weapon names always match their type pool noun and picture', () => {
+    for (let i = 0; i < 200; i++) {
+      const w = service.generateItem(10, 'Common', 'Main Hand') as Weapon;
+      const icon = ITEM_ICON_POOLS[w.weaponType].find(p => p.path === w.imagePath);
+      expect(icon).toBeTruthy();
+      expect(w.name).toContain(` ${icon!.noun} of the `);
+    }
+  });
+
+  it('set pieces share the set armour type, fixed art, and are named after the icon', () => {
+    for (const set of ITEM_SETS) {
+      for (const slot of slots) {
+        const a = service.generateSetItem(5, set.id, set.name, slot) as Armor;
+        const b = service.generateSetItem(50, set.id, set.name, slot) as Armor;
+        expect(a.armorType).toBe(set.armorType!);
+        expect(a.imagePath).toBe(b.imagePath);
+        expect(ARMOR_ICON_POOLS[set.armorType!][slot].some(p => p.path === a.imagePath)).toBeTrue();
+        const noun = ARMOR_ICON_POOLS[set.armorType!][slot].find(p => p.path === a.imagePath)!.noun;
+        expect(a.name).toBe(`${set.name} ${noun}`);
+      }
+    }
+    const chest = service.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Chest') as Armor;
+    expect(ARMOR_ICON_POOLS['Plate']['Chest'].map(p => p.path)).toContain(chest.imagePath); // plate chest art, never a robe
+    expect(chest.name.startsWith("Berserker's Rage ")).toBeTrue();
+  });
+
+  it('set weapons are named after their weapon type icon', () => {
+    for (const set of ITEM_SETS) {
+      const w = service.generateSetItem(5, set.id, set.name, 'Main Hand') as Weapon;
+      const icon = ITEM_ICON_POOLS[w.weaponType].find(p => p.path === w.imagePath)!;
+      expect(w.name).toBe(`${set.name} ${icon.noun}`);
+    }
+  });
+
+  it('fitSetItem moves an old robe-for-plate set item onto the set type, art and name', () => {
+    const old = new Armor("Berserker's Rage Chestplate", 'Chest', 'gen/items/armor/arm_robe.webp', 10, 10, 'Cloth', 5, [], [], 'Mythic');
+    old.setId = 'berserker_rage'; old.setName = "Berserker's Rage";
+    expect(service.fitSetItem(old)).toBeTrue();
+    expect(old.armorType).toBe('Plate');
+    expect(ARMOR_ICON_POOLS['Plate']['Chest'].map(p => p.path)).toContain(old.imagePath);
+    const noun = ARMOR_ICON_POOLS['Plate']['Chest'].find(p => p.path === old.imagePath)!.noun;
+    expect(old.name).toBe(`Berserker's Rage ${noun}`);
+    expect(old.armor).toBe(10);
+  });
+
+  it('fitItemArt fixes a mismatched normal item without touching stats', () => {
+    const old = new Armor('Rusty Helm of the Bear', 'Head', 'Head_1.jpg', 10, 10, 'Plate', 5, [], [], 'Common');
+    expect(service.fitItemArt(old)).toBeTrue();
+    expect(ARMOR_ICON_POOLS['Plate']['Head'].map(p => p.path)).toContain(old.imagePath);
+    const helmNoun = ARMOR_ICON_POOLS['Plate']['Head'].find(p => p.path === old.imagePath)!.noun;
+    expect(old.name).toBe(`Rusty ${helmNoun} of the Bear`);
+    const ok = new Armor('Rusty Robe of the Bear', 'Chest', 'gen/items/armor/arm_robe.webp', 10, 10, 'Cloth', 5, [], [], 'Common');
+    expect(service.fitItemArt(ok)).toBeFalse();
+    const mace = new Weapon('Rusty Sword of the Bear', 'Main Hand', 'gen/items/weapons/wpn_mace.webp', 1, 2, 1, 1, 2, 1, 'Mace', 5, [], [], 'Common');
+    service.fitItemArt(mace);
+    expect(mace.name).toBe('Rusty Mace of the Bear');
   });
 });

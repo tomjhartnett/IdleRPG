@@ -3,6 +3,8 @@ import { PlayerManagementService } from './player-management.service';
 import { ItemGeneratorService } from './item-generator.service';
 import { RelicManagerService } from './relic-manager.service';
 import { Weapon } from '../models/item.model';
+import { GameEventsService } from './game-events.service';
+import { ITEM_SETS } from '../models/item-set.model';
 
 describe('PlayerManagementService', () => {
   let service: PlayerManagementService;
@@ -515,7 +517,7 @@ describe('PlayerManagementService', () => {
       service.player.inventorySet.addItem(mythic);
 
       expect(service.nextWeaponTier).toEqual(
-        jasmine.objectContaining({ rarity: 'Mythic', reforgeRank: 1, label: 'Mythic +1' })
+        jasmine.objectContaining({ rarity: 'Mythic', reforgeRank: 1, label: 'Mythic ★1' })
       );
     });
 
@@ -657,5 +659,114 @@ describe('PlayerManagementService', () => {
       expect(bonuses).toBeTruthy();
     });
   });
-});
+  describe('Set bonuses (W3-B)', () => {
+    const SLOTS = ['Head', 'Chest', 'Legs', 'Hands', 'Feet', 'Shoulders'];
+    function equipSet(setId: string, pieces: number): void {
+      service.player.inventorySet.slots.clear();
+      SLOTS.slice(0, pieces).forEach(slot => {
+        const item = itemGenerator.generateItem(10, 'Common', slot);
+        item.setId = setId;
+        service.player.inventorySet.slots.set(slot, item);
+      });
+      service.updateAllBonuses();
+    }
 
+    it('berserker 2/4 piece raise Strength', () => {
+      equipSet('berserker_rage', 1); // no bonus baseline
+      const base = service.player.strength;
+      equipSet('berserker_rage', 2);
+      const two = service.player.strength;
+      equipSet('berserker_rage', 4);
+      const four = service.player.strength;
+      expect(two).toBeGreaterThan(base);
+      expect(four).toBeGreaterThan(two); // +15% on top of +20 flat
+    });
+
+    it('guardian 6 piece raises Armor beyond the 2-piece flat bonus', () => {
+      equipSet('guardian_bulwark', 2);
+      const two = service.player.totalArmor;
+      equipSet('guardian_bulwark', 6);
+      expect(service.player.totalArmor).toBeGreaterThan(two);
+    });
+
+    it('shadow dance 4 piece raises crit chance, 6 piece adds crit damage', () => {
+      equipSet('shadow_dance', 2);
+      const crit2 = service.player.critChance;
+      expect(service.setEffects.critDamage).toBe(0);
+      equipSet('shadow_dance', 4);
+      expect(service.player.critChance).toBeGreaterThan(crit2);
+      equipSet('shadow_dance', 6);
+      expect(service.setEffects.critDamage).toBe(100); // retuned in lane/set-roll
+      expect(service.fightAbilitySetup().classCritDmgBonus).toBeGreaterThanOrEqual(1);
+    });
+
+    it('assassins whisper raises dodge, skill levels and XP', () => {
+      equipSet('assassins_whisper', 1);
+      const dodge0 = service.player.dodgeChance;
+      equipSet('assassins_whisper', 2);
+      expect(service.player.dodgeChance).toBeGreaterThan(dodge0);
+      equipSet('assassins_whisper', 4);
+      expect(service.setEffects.skillLevels).toBe(1);
+      equipSet('assassins_whisper', 6);
+      expect(service.setEffects.skillLevels).toBe(2);
+      expect(service.getResearchExpMultiplier()).toBeCloseTo(1.1, 5);
+    });
+
+    it('eternal wanderer 4 piece gives +6% gold and XP', () => {
+      equipSet('eternal_wanderer', 4);
+      expect(service.setEffects.goldPercent).toBe(6); // retuned in lane/set-roll
+      expect(service.getResearchExpMultiplier()).toBeCloseTo(1.06, 5);
+      service.gold = 0;
+      for (let i = 0; i < 200; i++) service.addGold(100);
+      expect(service.gold).toBeGreaterThan(200 * 100 * 1.04);
+    });
+
+    it('skill-level bonus raises the ability ranks sent to the engine and is capped', () => {
+      service.player.level = 50;
+      equipSet('elementalists_wrath', 1);
+      const spec0 = service.fightAbilitySetup().abilities;
+      equipSet('elementalists_wrath', 6);
+      expect(service.setEffects.skillLevels).toBe(2);
+      const spec6 = service.fightAbilitySetup().abilities;
+      expect(spec6.length).toBe(spec0.length);
+      expect(JSON.stringify(spec6)).not.toEqual(JSON.stringify(spec0));
+    });
+
+    it('every shipped modifier maps to an applied channel', () => {
+      const channels = ['strength','agility','intellect','spirit','stamina','armor','crit','dodge','critDamage','goldPercent','xpPercent','skillLevels'];
+      ITEM_SETS.forEach(set => set.bonuses.forEach(b => b.modifiers.forEach(m => {
+        expect(m.type).toBe('stat');
+        expect(channels).toContain(m.stat!);
+      })));
+    });
+  });
+
+  describe('Creature kills and reinforce event (W3-B)', () => {
+    it('strips affixes and Corrupted and counts per roster creature', () => {
+      service.registerMonsterKill('Ancient Timber Wolf of Embers', 3);
+      service.registerMonsterKill('Corrupted Timber Wolf', 1);
+      service.registerMonsterKill('Strange Unknown Thing', 1);
+      expect(service.getCreatureKills('Timber Wolf')).toBe(2);
+      expect(service.getCreatureKills('Wild Boar')).toBe(0);
+      expect(Object.keys(service.creatureKills)).toEqual(['Timber Wolf']);
+    });
+
+    it('round-trips through get/restoreBestiaryState', () => {
+      service.registerMonsterKill('Wild Boar', 2);
+      const state = JSON.parse(JSON.stringify(service.getBestiaryState()));
+      service.creatureKills = {};
+      service.restoreBestiaryState(state);
+      expect(service.getCreatureKills('Wild Boar')).toBe(1);
+      service.restoreBestiaryState(undefined);
+      expect(service.creatureKills).toEqual({});
+    });
+
+    it('notifyReinforced emits a reinforce event', () => {
+      const events = TestBed.inject(GameEventsService);
+      const got: any[] = [];
+      events.events$.subscribe(e => got.push(e));
+      service.notifyReinforced(7);
+      expect(got).toEqual([{ type: 'reinforce', newLevel: 7 }]);
+    });
+  });
+});

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_accessories_01",
+  "category": "items",
+  "cells": [
+    "acc_amulet",
+    "acc_pendant",
+    "acc_torc",
+    "acc_choker",
+    "acc_ring",
+    "acc_signet",
+    "acc_band",
+    "acc_idol",
+    "acc_orb",
+    "acc_talisman",
+    "acc_totem",
+    "acc_bell",
+    "acc_gemstone",
+    "acc_horn",
+    "acc_skull",
+    "acc_crystal_shard",
+    "acc_medal",
+    "back_cloak",
+    "back_cape",
+    "back_mantle",
+    "shd_kite_shield",
+    "shd_tower_shield",
+    "shd_targe",
+    "off_tome"
+  ],
+  "runtime_dir": "items/accessories",
+  "source_dir": "items/accessories"
+}

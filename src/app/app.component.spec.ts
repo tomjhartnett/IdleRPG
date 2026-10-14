@@ -1,0 +1,101 @@
+import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { RouterTestingModule } from '@angular/router/testing';
+import { Subject, of } from 'rxjs';
+import { AppComponent } from './app.component';
+import { PlayerManagementService } from './services/player-management.service';
+import { CombatManagerService } from './services/combat-manager.service';
+import { GameSaveService } from './services/game-save.service';
+import { SaveSlotManagerService } from './services/save-slot-manager.service';
+import { TutorialService } from './services/tutorial.service';
+import { OfflineProgressService } from './services/offline-progress.service';
+
+describe('AppComponent banners and saves', () => {
+  let fixture: ComponentFixture<AppComponent>;
+  let comp: AppComponent;
+  let saveError$: Subject<string>;
+  let conflict$: Subject<string>;
+  let slots: any;
+  let combat: any;
+
+  beforeEach(() => {
+    saveError$ = new Subject<string>();
+    conflict$ = new Subject<string>();
+    slots = {
+      requestSaveCurrentSlot: jasmine.createSpy('request'),
+      flushCurrentSlot: jasmine.createSpy('flush'),
+      saveCurrentSlot: jasmine.createSpy('save').and.resolveTo(true),
+      getCurrentSlotValue: () => 1,
+      getSettingsValue: () => ({ showPercents: false, fastMode: false }),
+      getSettings: () => of({ showPercents: false, fastMode: false })
+    };
+    combat = { setSpeed: jasmine.createSpy('speed'), onKillCallback: undefined, showPercents: false };
+    TestBed.configureTestingModule({
+      imports: [RouterTestingModule],
+      declarations: [AppComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        { provide: PlayerManagementService, useValue: {} },
+        { provide: CombatManagerService, useValue: combat },
+        { provide: GameSaveService, useValue: { saveError$, conflict$, resolveConflictOverwrite: jasmine.createSpy('ow') } },
+        { provide: SaveSlotManagerService, useValue: slots },
+        { provide: TutorialService, useValue: { getPageNavigation: () => new Subject(), stopActiveTutorial: () => {} } },
+        { provide: OfflineProgressService, useValue: { stop: () => {}, start: () => {}, claim: () => null } }
+      ]
+    });
+    fixture = TestBed.createComponent(AppComponent);
+    comp = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('shows a banner when saveError$ emits, and dismisses it', () => {
+    expect(fixture.nativeElement.querySelector('[data-test="save-error-banner"]')).toBeNull();
+    saveError$.next('storage full');
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('[data-test="save-error-banner"]');
+    expect(el).not.toBeNull();
+    expect(el.textContent).toContain('storage full');
+    comp.dismissSaveError();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="save-error-banner"]')).toBeNull();
+  });
+
+  it('shows the conflict banner on conflict$', () => {
+    conflict$.next('other tab');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="conflict-banner"]')).not.toBeNull();
+    comp.overwriteOtherTab();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="conflict-banner"]')).toBeNull();
+  });
+
+  it('shows the welcome-back modal with a Continue button', () => {
+    comp.welcomeBack = { awaySec: 7200, fights: 10, xp: 100, levels: 1, gold: 50, credits: 2, gated: true, bossName: 'Gnarlfang the Gnoll Chieftain' };
+    fixture.detectChanges();
+    const text = fixture.nativeElement.querySelector('[data-test="welcome-back"]').textContent;
+    expect(text).toContain('2h 0m');
+    expect(text).toContain('Gnarlfang');
+    comp.closeWelcomeBack();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="welcome-back"]')).toBeNull();
+  });
+
+  it('shows rested XP gained in the welcome-back modal only when present', () => {
+    comp.welcomeBack = { awaySec: 7200, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null };
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="wb-rested"]')).toBeNull();
+    comp.welcomeBack = { awaySec: 7200, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null, restedGained: 1234 };
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="wb-rested"]').textContent).toContain('1,234');
+  });
+
+  it('kill callback requests a throttled save; beforeunload flushes', () => {
+    comp.inGame = true;
+    combat.onKillCallback();
+    expect(slots.requestSaveCurrentSlot).toHaveBeenCalled();
+    comp.onBeforeUnload();
+    expect(slots.flushCurrentSlot).toHaveBeenCalled();
+  });
+});

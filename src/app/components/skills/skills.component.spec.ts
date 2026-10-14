@@ -2,40 +2,74 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SkillsComponent } from './skills.component';
 import { PlayerManagementService } from '../../services/player-management.service';
-import { Player } from '../../models/entity.model';
-import { InventorySet } from '../../models/inventory-set.model';
 
 describe('SkillsComponent', () => {
   let component: SkillsComponent;
   let fixture: ComponentFixture<SkillsComponent>;
-  let mockPlayerService: jasmine.SpyObj<PlayerManagementService>;
-  let mockPlayer: Player;
+  let pms: PlayerManagementService;
 
   beforeEach(async () => {
-    mockPlayer = new Player(new InventorySet(), 1);
-
-    mockPlayerService = jasmine.createSpyObj('PlayerManagementService',
-      ['addSkillPoint', 'removeSkillPoint'],
-      {
-        player: mockPlayer
-      }
-    );
-
     await TestBed.configureTestingModule({
-      declarations: [ SkillsComponent ],
-      providers: [
-        { provide: PlayerManagementService, useValue: mockPlayerService }
-      ],
+      declarations: [SkillsComponent],
       schemas: [NO_ERRORS_SCHEMA]
-    })
-    .compileComponents();
-
+    }).compileComponents();
+    pms = TestBed.inject(PlayerManagementService);
+    pms.selectClass('rogue');
+    pms.player.level = 12;
     fixture = TestBed.createComponent(SkillsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('lists only the class skills plus the universal ones', () => {
+    const ids = component.skills.map(r => r.def.id);
+    expect(ids).toEqual(['backstab', 'poison_blade', 'evasive_maneuvers', 'keen_eye', 'shadowstep', 'healing_touch', 'smite']);
+    expect(fixture.nativeElement.textContent).toContain('Backstab');
+    expect(fixture.nativeElement.textContent).not.toContain('Fireball');
+  });
+
+  it('shows unlock levels for locked skills', () => {
+    const shadow = component.skills.find(r => r.def.id === 'shadowstep')!;
+    expect(shadow.locked).toBeTrue();
+    expect(shadow.rank).toBe(0);
+    expect(fixture.nativeElement.textContent).toContain('Unlocks at level 30');
+  });
+
+  it('spends a point to raise a skill', () => {
+    pms.player.skillPoints = 2;
+    fixture.detectChanges();
+    expect(component.skills.find(r => r.def.id === 'backstab')!.rank).toBe(1);
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('.add-point');
+    button.click();
+    fixture.detectChanges();
+    expect(pms.player.skillRank('backstab')).toBe(2);
+    expect(pms.player.skillPoints).toBe(1);
+  });
+
+  it('cannot raise a locked skill or go past rank 10', () => {
+    pms.player.skillPoints = 50; // ranks 1->10 cost 1 + 2 + ... + 9 = 45
+    expect(pms.spendSkillPoint('shadowstep')).toBeFalse();
+    for (let i = 0; i < 15; i++) pms.spendSkillPoint('backstab');
+    expect(pms.player.skillRank('backstab')).toBe(10);
+    expect(pms.player.skillPoints).toBe(5);
+  });
+
+  it('charges gold to reset skills (no free refund)', () => {
+    pms.player.skillPoints = 3;
+    pms.spendSkillPoint('backstab');
+    pms.spendSkillPoint('backstab');
+    pms.gold = 0;
+    expect(component.canRespec).toBeFalse();
+    pms.gold = component.respecCost;
+    component.respec();
+    expect(pms.gold).toBe(0);
+    expect(pms.player.skillPoints).toBe(3);
+    expect(pms.player.skillRank('backstab')).toBe(1);
+  });
+
+  it('builds a tooltip skill on hover', () => {
+    component.setHoverSkill(component.skills[0]);
+    expect(pms._hoverSkill.name).toBe('Backstab');
+    expect(pms.showSkillTooltip).toBeTrue();
   });
 });

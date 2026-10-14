@@ -57,16 +57,22 @@
     </div>
   </div>
 
+  <p class="weapon-level-note" *ngIf="preview.nextWeaponLevel !== undefined">
+    The weapon keeps item level <strong>{{ preview.currentWeaponLevel }}</strong>. Reach level
+    <strong>{{ (preview.currentWeaponLevel || 0) * 2 }}</strong> in the next run for a guaranteed weapon drop.
+    <span *ngIf="preview.weaponReinforce">Smithing +{{ preview.weaponReinforce }} is kept.</span>
+  </p>
+
   <div class="rebirth-headline">
     <div class="headline-col">
       <div class="headline-label">Starting DPS</div>
-      <div class="headline-value">{{ preview.currentStartingDps | number }}</div>
+      <div class="headline-value">{{ preview.currentStartingDps | compactNumber }}</div>
     </div>
     <div class="headline-arrow">→</div>
     <div class="headline-col gain">
       <div class="headline-label">Projected</div>
       <div class="headline-value">
-        {{ preview.projectedStartingDps | number }}
+        {{ preview.projectedStartingDps | compactNumber }}
         <span class="delta" *ngIf="dpsDeltaPercent > 0">+{{ dpsDeltaPercent }}%</span>
       </div>
     </div>

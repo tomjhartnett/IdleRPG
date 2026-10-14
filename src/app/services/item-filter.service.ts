@@ -6,11 +6,13 @@ import {Armor, Item, Shield, Weapon} from "../models/item.model";
 })
 export class ItemFilterService {
 
-  _isFiltering = false;
+  // On by default: with either off, every drop waits for a click and the idle loop stops.
+  // A saved preference (settings.itemFilter) still overrides these.
+  _isFiltering = true;
   get isFiltering() {
     return this._isFiltering;
   }
-  _isAutoEquiping = false;
+  _isAutoEquiping = true;
   get isAutoEquiping() {
     return this._isAutoEquiping;
   }
@@ -22,9 +24,19 @@ export class ItemFilterService {
   _weights: {stat: Stat, weight: number}[] = [];
 
   constructor() {
-    const cookies = localStorage.getItem('weights');
-    if(cookies) {
-      this._weights = JSON.parse(cookies).map((w: {stat:string, weight: number}) => ({stat: w.stat as Stat, weight: w.weight}));
+    try {
+      const cookies = localStorage.getItem("weights");
+      if (cookies) {
+        const parsed = JSON.parse(cookies);
+        if (Array.isArray(parsed)) {
+          this._weights = parsed
+            .filter((w: any) => w && typeof w.stat === "string" && typeof w.weight === "number" && isFinite(w.weight))
+            .map((w: {stat: string, weight: number}) => ({stat: w.stat as Stat, weight: w.weight}));
+        }
+      }
+    } catch (e) {
+      console.warn("Ignoring corrupt item filter weights:", e);
+      this._weights = [];
     }
     for(let key of Object.keys(Stat)) {
       if(!this._weights.map(w => w.stat).includes(Stat[key as keyof typeof Stat])) {
@@ -81,7 +93,7 @@ export class ItemFilterService {
         case Stat.Armor: if(item instanceof Armor || item instanceof Shield) totalScore += item.armor * weight.weight; break;
         case Stat.MinDmg: if(item instanceof Weapon) totalScore += item.minDamage * weight.weight; break;
         case Stat.MaxDmg: if(item instanceof Weapon) totalScore += item.maxDamage * weight.weight; break;
-        case Stat.AttSpd: if(item instanceof Weapon) totalScore += item.attackSpeed * weight.weight; break;
+        case Stat.AttSpd: if(item instanceof Weapon) totalScore += (item.attackSpeed > 0 ? 1 / item.attackSpeed : 0) * weight.weight; break; // lower attackSpeed = faster = better
       }
     }
     item.lastUpdatedWeight = totalScore;
@@ -131,11 +143,9 @@ export class ItemFilterService {
       return;
     }
 
-    // Upgrade the set item to the new item's level
-    setItem.level = newItem.level;
-
     // Update stats to match new level (scale existing stats proportionally)
-    const levelRatio = newItem.level / (newItem.level - 1); // Approximate scaling
+    const oldLevel = setItem.level;
+    const levelRatio = newItem.level / oldLevel;
     setItem.stats = setItem.stats.map(stat => ({
       stat: stat.stat,
       amount: Math.round(stat.amount * levelRatio)
@@ -147,7 +157,8 @@ export class ItemFilterService {
       amount: Math.round(stat.amount * levelRatio)
     }));
 
-    console.log(`Upgraded set item ${setItem.name} from level ${newItem.level - 1} to ${newItem.level}`);
+    setItem.level = newItem.level;
+    console.log(`Upgraded set item ${setItem.name} from level ${oldLevel} to ${newItem.level}`);
   }
 }
 

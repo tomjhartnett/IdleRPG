@@ -1,0 +1,41 @@
+{
+  "sheet": "assets/source_sheets/items/armor/sheet_items_armor_01_v01_raw.png",
+  "layout": "object",
+  "method": "adaptive",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    0,
+    264,
+    500,
+    768,
+    1014,
+    1269,
+    1536
+  ],
+  "rowCuts": [
+    0,
+    260,
+    511,
+    736,
+    1024
+  ],
+  "seamCoverage": [
+    0,
+    0,
+    0.0302734375,
+    0.0341796875,
+    0.0400390625,
+    0,
+    0,
+    0
+  ],
+  "sharedScale": 0.8888888888888888,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 3,
+  "warnings": [
+    "cell 22 (row 4, column 4): art touches the cell edge (possible clipping)",
+    "cell 23 (row 4, column 5): art touches the cell edge (possible clipping)",
+    "cell 24 (row 4, column 6): art touches the cell edge (possible clipping)"
+  ]
+}

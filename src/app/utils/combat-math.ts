@@ -39,7 +39,10 @@ export function rollAttack(
     wasCrit = true;
   }
 
-  const base = Math.floor(Math.random() * (attack.maxDmg - attack.minDmg)) + attack.minDmg + 1;
+  // Inclusive of both ends: min..max.
+  const lo = Math.min(attack.minDmg, attack.maxDmg);
+  const hi = Math.max(attack.minDmg, attack.maxDmg);
+  const base = Math.floor(Math.random() * (hi - lo + 1)) + lo;
 
   return {
     damage: base * critMultiplier,

@@ -1,0 +1,39 @@
+{
+  "sheet": "assets/source_sheets/relics/sheet_relics_01_v01_raw.png",
+  "layout": "object",
+  "method": "adaptive",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    0,
+    249,
+    502,
+    753,
+    1001,
+    1249,
+    1536
+  ],
+  "rowCuts": [
+    0,
+    258,
+    500,
+    729,
+    1024
+  ],
+  "seamCoverage": [
+    0,
+    0.033203125,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sharedScale": 0.8677966101694915,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 6,
+  "warnings": [
+    "cell 21 (row 4, column 3): art touches the cell edge (possible clipping)"
+  ]
+}

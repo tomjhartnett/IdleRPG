@@ -72,7 +72,10 @@ export class InventorySet {
   }
 
   addItem(item: Item) {
-    this.lastEquipedItem = this.slots.get(item.slot);
+    const previous = this.slots.get(item.slot);
+    this.lastEquipedItem = previous;
+    // Smithing (+N) and reforge stars belong to each item: a replacement keeps its own, so
+    // swapping between two sets (or two weapons) never moves one item's upgrades to another.
     this.slots.set(item.slot, item);
   }
 }

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_interface_01",
+  "category": "interface",
+  "cells": [
+    "afx_armored",
+    "afx_nimble",
+    "afx_brutal",
+    "afx_frenzied",
+    "afx_vampiric",
+    "afx_thorned",
+    "afx_executioner",
+    "afx_nullifying",
+    "afx_resistant",
+    "afx_regenerating",
+    "ui_combat",
+    "ui_bestiary",
+    "ui_sets",
+    "ui_research",
+    "ui_smithing",
+    "ui_relics",
+    "ui_prestige",
+    "ui_achievements",
+    "ui_bounties",
+    "ui_offline",
+    "ui_zones",
+    "ui_rest",
+    "ui_boss",
+    "ui_danger"
+  ],
+  "runtime_dir": "ui",
+  "source_dir": "ui"
+}

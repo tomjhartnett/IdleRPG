@@ -45,9 +45,9 @@ export abstract class Item {
     return this.reinforceMultiplier * this.reforgeMultiplier;
   }
 
-  /** Display label for the item's tier, e.g. "Mythic" or "Mythic +3". */
+  /** Display label for the item's tier, e.g. "Mythic" or "Mythic ★3" (★ = reforge rank; "+N" is smithing). */
   get tierLabel(): string {
-    return this.reforgeRank > 0 ? `${this.rarity} +${this.reforgeRank}` : this.rarity;
+    return this.reforgeRank > 0 ? `${this.rarity} ★${this.reforgeRank}` : this.rarity;
   }
 
   get strength() {
@@ -103,18 +103,18 @@ export abstract class Item {
   abstract get averagePercent(): number;
 
   get color(): string {
-    // Set items have a special pink/magenta color
+    // Set items use the teal --rarity-set token so they differ from Mythic
     if (this.setId) {
-      return "#ff69b4"; // Hot pink for set items
+      return "#2dd4bf"; // --rarity-set
     }
 
     switch (this.rarity) {
       case 'Common': return "#dedee8";
       case 'Uncommon': return "#4fc75d";
-      case 'Rare': return "#515fed";
-      case 'Epic': return "#8821b4";
-      case 'Legendary': return "#b98523";
-      case 'Mythic': return "#cc2c2c";
+      case 'Rare': return "#6b7bff";
+      case 'Epic': return "#b04ee0";
+      case 'Legendary': return "#facc15";
+      case 'Mythic': return "#f43f5e";
       default: return "#dedee8";
     }
   }
@@ -202,7 +202,7 @@ export abstract class DefensiveItem extends Item {
 }
 
 export class Armor extends DefensiveItem {
-  armorType: "Cloth" | "Leather" | "Plate";
+  armorType: "Cloth" | "Leather" | "Mail" | "Plate";
 
   override get type(): string {
     return this.armorType;
@@ -214,7 +214,7 @@ export class Armor extends DefensiveItem {
     imagePath: string,
     armor: number,
     maxArmor: number,
-    armorType: "Cloth" | "Leather" | "Plate",
+    armorType: "Cloth" | "Leather" | "Mail" | "Plate",
     level: number,
     stats: { stat: string; amount: number }[],
     maxStats: { stat: string; amount: number }[],
@@ -246,6 +246,21 @@ export class Shield extends DefensiveItem {
   ) {
     super(name, slot, imagePath, armor, maxArmor, level, stats, maxStats, rarity, reinforceLevel);
   }
+}
+
+/**
+ * True when `candidate` is the better weapon on base strength: both are judged with the current
+ * weapon's stars and smithing, so a stronger drop is not hidden by bonuses it would not keep.
+ * `ratio` is how much better it must be (DPS). The candidate is left unchanged.
+ */
+export function weaponBeats(candidate: Weapon, current: Weapon, ratio: number): boolean {
+  const saved = { r: candidate.reinforceLevel, k: candidate.reforgeRank };
+  candidate.reinforceLevel = current.reinforceLevel || 0;
+  candidate.reforgeRank = current.reforgeRank || 0;
+  const better = parseFloat(candidate.DPS) > parseFloat(current.DPS) * ratio;
+  candidate.reinforceLevel = saved.r;
+  candidate.reforgeRank = saved.k;
+  return better;
 }
 
 export class Weapon extends Item {

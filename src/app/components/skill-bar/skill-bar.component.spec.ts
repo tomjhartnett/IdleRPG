@@ -1,0 +1,33 @@
+import { SkillBarComponent, SkillSlot } from './skill-bar.component';
+
+describe('SkillBarComponent', () => {
+  const engine: any = {
+    elapsed: 10,
+    mana: 5,
+    abilities: [
+      { id: 'fireball', name: 'Fireball', manaCost: 8, cooldownSeconds: 6, effects: [{ kind: 'damage', amount: 1 }] },
+      { id: 'healing_touch', name: 'Healing Touch', manaCost: 4, cooldownSeconds: 15, effects: [{ kind: 'heal', amount: 1 }] },
+      { id: 'arcane_intellect', name: 'Arcane Intellect', manaCost: 0, cooldownSeconds: 0, passive: true }
+    ],
+    abilityReadyAt: { fireball: 13, healing_touch: 0 }
+  };
+  const combat: any = { engine, recentAbilityEvents: [{ type: 'ability', id: 'healing_touch', timestamp: Date.now() }] };
+  const players: any = { fightAbilitySetup: () => ({ abilities: [] }) };
+
+  it('shows active skills with cooldown, mana and cast state, and hides passives', () => {
+    const slots = new SkillBarComponent(combat, players).slots;
+    expect(slots.map(s => s.id)).toEqual(['fireball', 'healing_touch']);
+    const fireball = slots[0] as SkillSlot;
+    expect(fireball.remaining).toBeCloseTo(3, 5);
+    expect(fireball.sweep).toBeCloseTo(0.5, 5);
+    expect(fireball.affordable).toBeFalse();
+    expect(slots[1].remaining).toBe(0);
+    expect(slots[1].justCast).toBeTrue();
+  });
+
+  it('draws a conic sweep only while cooling down', () => {
+    const bar = new SkillBarComponent(combat, players);
+    expect(bar.sweepStyle({ sweep: 0 } as SkillSlot)).toBe('none');
+    expect(bar.sweepStyle({ sweep: 0.5 } as SkillSlot)).toContain('180deg');
+  });
+});

@@ -220,5 +220,14 @@ describe('Item Serialization', () => {
       expect(deserialized.reinforceLevel).toBe(99);
     });
   });
-});
 
+  describe("Painted art paths", () => {
+    it("round-trips new gen paths and keeps legacy jpg paths", () => {
+      for (const p of ["gen/items/weapons/wpn_scimitar.webp", "Sword_1.jpg"]) {
+        const w = new Weapon("Test", "Main Hand", p, 1, 2, 1, 1, 2, 1, "Sword", 1, [], [], "Common");
+        expect(deserializeItem(serializeItem(w)).imagePath).toBe(p);
+      }
+    });
+  });
+
+});

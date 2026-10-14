@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_plate_cloth_01",
+  "category": "items",
+  "cells": [
+    "arm2_armet",
+    "arm2_gardbrace",
+    "arm2_cuirass",
+    "arm2_couter",
+    "arm2_mitten",
+    "arm2_fauld",
+    "arm2_cuisses",
+    "arm2_solleret",
+    "arm2_wizhat",
+    "arm2_mantle",
+    "arm2_tunic",
+    "arm2_cuffs",
+    "arm2_mittens",
+    "arm2_cincture",
+    "arm2_trousers",
+    "arm2_slippers",
+    "acc2_locket",
+    "acc2_pearls",
+    "acc2_beads",
+    "acc2_fangs",
+    "acc2_gemring",
+    "acc2_twistring",
+    "acc2_bonering",
+    "acc2_jadering"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

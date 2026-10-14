@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_armor_01",
+  "category": "items",
+  "cells": [
+    "arm_great_helm",
+    "arm_hood",
+    "arm_circlet",
+    "arm_coif",
+    "arm_pauldron",
+    "arm_spaulder",
+    "arm_shoulderguard",
+    "arm_breastplate",
+    "arm_hauberk",
+    "arm_robe",
+    "arm_bracer",
+    "arm_vambrace",
+    "arm_wristwrap",
+    "arm_gauntlet",
+    "arm_glove",
+    "arm_belt",
+    "arm_girdle",
+    "arm_sash",
+    "arm_legplates",
+    "arm_leggings",
+    "arm_kilt",
+    "arm_boots",
+    "arm_sabatons",
+    "arm_sandals"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

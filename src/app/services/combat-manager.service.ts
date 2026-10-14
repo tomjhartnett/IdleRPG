@@ -1,68 +1,172 @@
-import {Injectable, OnDestroy} from '@angular/core';
+import {Injectable, OnDestroy, isDevMode} from '@angular/core';
 import {PlayerManagementService} from "./player-management.service";
 import {ItemGeneratorService} from "./item-generator.service";
-import {Entity, Monster, Player} from "../models/entity.model";
-import {Item, Weapon} from "../models/item.model";
+import {Monster} from "../models/entity.model";
+import {Item, Weapon, weaponBeats} from "../models/item.model";
 import {ItemFilterService} from "./item-filter.service";
 import {RelicManagerService} from "./relic-manager.service";
 import {PrestigeService} from "./prestige.service";
-import {isBossLevel, isRegularBossLevel, isMilestoneBossLevel, getMilestoneBoss, getBossRewards, awardBossRewards} from "../models/milestone-boss.model";
-import {canDropSetItem, getSetForDrop, getSlotForSetDrop, countSetItems, getOwnedSetIds, getOwnedSlotsForSet} from "../models/set-drop.model";
+import {getMilestoneBoss} from "../models/milestone-boss.model";
+import {canDropSetItem, getSetForDrop, getSlotForSetDrop} from "../models/set-drop.model";
+import {addOrUpgradeSetItem} from "../models/set-vault.model";
 import {ITEM_SETS} from "../models/item-set.model";
 import {TutorialService} from "./tutorial.service";
 import {FeatureUnlockService} from "./feature-unlock.service";
-import {Subscription} from "rxjs";
+import {BehaviorSubject, Subscription} from "rxjs";
 import {rollAttack} from "../utils/combat-math";
 import {RunHistoryService} from "./run-history.service";
 import {EncounterService} from "./encounter.service";
 import {EncounterPlan} from "../models/encounter.model";
-import {affixDamageReduction, affixDodgeChance, affixOutgoingDamageMultiplier, affixAttackSpeedMultiplier, affixIncomingDamageMultiplier, affixLifesteal, affixRetaliation, affixRegenPerSecond} from "../models/monster-affix.model";
+import {FightEngine, FightEvent, FightOutcome, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile} from "../engine/fight-engine";
+import {GameEventsService, LootOutcome} from "./game-events.service";
+import {GOBLIN_ESCAPE_SECONDS, GOBLIN_GOLD_MULTIPLIER, MIMIC_LOOT_LEVEL_BONUS, RARE_SPAWN_NAMES, RareSpawnKind, addCorruptionAffixes, corruptionLootMultiplier, rollRareSpawn, zoneForLevel} from "../engine/zones";
+import {ALL_AFFIX_IDS} from "../models/monster-affix.model";
+import {
+  xpToNextLevelFor, BossPayout, WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
+} from "../engine/rewards";
 
+export type CombatSpeed = 1 | 2 | 5 | 1000;
+export type CombatPhase = 'idle' | 'fighting' | 'won' | 'recovering' | 'awaitingLoot';
+
+/** Real milliseconds between loop ticks. */
+export const LOOP_INTERVAL_MS = 100;
+/** A throttled background tab catches up by real elapsed time, capped at this per tick. */
+export const MAX_CATCHUP_REAL_SECONDS = 60;
+/** Safety cap on phase transitions inside one advance() call. */
+const MAX_STEPS_PER_ADVANCE = 5000;
+/** Saves triggered by kills are throttled to one per this many real milliseconds. */
+const KILL_SAVE_THROTTLE_MS = 2000;
+const RECENT_ATTACKS_KEPT = 30;
+
+/**
+ * Drives the live fight loop (PLAN.md D1-D5).
+ *
+ * One setInterval converts real elapsed time into game time (x speed) and feeds it to a
+ * pure FightEngine. Each fight is settled exactly once. Death pays nothing: it records
+ * the loss, waits the recovery delay and starts the next fight. Combat keeps running on
+ * every page; it halts only for an active tutorial, a pending manual loot decision, or
+ * an explicit `isPaused`.
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class CombatManagerService implements OnDestroy {
-  is_testing_mode = false;
-  is_slow_test_mode = true;
-  private savedFastModeState = false;
-  private fastModePausedForTutorial = false;
-  private tutorialSubscription?: Subscription;
+  /**
+   * @deprecated Continuing after death is always on (D3). Always reads true; writes are
+   * ignored. Kept because the header and saved settings still bind it.
+   */
+  get is_testing_mode(): boolean { return true; }
+  set is_testing_mode(_value: boolean) { /* always on */ }
+
+  /**
+   * @deprecated Use `speed`. True at 1x. Writing false selects 5x (the fastest
+   * player-facing speed); writing true selects 1x.
+   */
+  get is_slow_test_mode(): boolean { return this._speed === 1; }
+  set is_slow_test_mode(slow: boolean) { this.setSpeed(slow ? 1 : 5); }
+
+  private _speed: CombatSpeed = 1;
+
+  /** Game seconds per real second. Assigning clamps to 1, 2 or 5; 1000 needs setSpeed(1000, {dev: true}). */
+  get speed(): CombatSpeed { return this._speed; }
+  set speed(value: CombatSpeed) { this.setSpeed(value); }
+
+  setSpeed(value: number, opts: { dev?: boolean } = {}): void {
+    if (value >= 1000 && opts.dev && isDevMode()) this._speed = 1000;
+    else if (value >= 5) this._speed = 5;
+    else if (value >= 2) this._speed = 2;
+    else this._speed = 1;
+  }
 
   /** Item filtering is suppressed while the items tutorial walks the player through a drop. */
   private savedFilteringState = false;
   private filteringPausedForTutorialId?: string;
   private previousTutorialId: string | null = null;
+  private tutorialSubscription?: Subscription;
+  /** Combat halts while a tutorial is on screen. */
+  tutorialActive = false;
 
-  /** Real timestamp the current fight began, for run-history timing. */
-  private combatStartedAt = 0;
-
-  /** Tier and affixes rolled for the current fight. Null for scripted boss fights. */
+  /** Tier and affixes rolled for the current fight. Null for boss fights. */
   currentEncounter: EncounterPlan | null = null;
 
+  /** Rare spawn (Patch C) in the current fight, or null. */
+  rareSpawn: RareSpawnKind | null = null;
+  /** Set true when a Treasure Goblin escaped: the fight pays nothing and records no death. */
+  goblinEscaped = false;
+  /** Switch for tests and the sim; random source for the rare roll. */
+  rareSpawnsEnabled = true;
+  rareRandom: () => number = Math.random;
+
+  /** Game seconds left before the current Treasure Goblin escapes, or null. */
+  get goblinSecondsLeft(): number | null {
+    if (this.rareSpawn !== 'goblin' || this.phase !== 'fighting' || !this.engine) return null;
+    return Math.max(0, GOBLIN_ESCAPE_SECONDS - this.engine.elapsed);
+  }
+
   showPercents = false;
+  /** External hard pause (tests, menus). Page changes no longer set this. */
   isPaused = false;
   _currentMonster: Monster = new Monster(1, "Common");
   _currentMonsterWeapon: Weapon = this.itemGeneratorService.generateItem(1, "Common", "Main Hand") as Weapon;
   recentAttacks: { damage: number, source: 'player' | 'monster', timestamp: number, wasCrit: boolean }[] = [];
+  /** Ability casts and status changes from recent fights (D7), newest last, for the combat UI. */
+  recentAbilityEvents: (Extract<FightEvent, { type: 'ability' | 'status' }> & { timestamp: number })[] = [];
   _rewardItem: Item | undefined;
   autoEquipRewardName: string | undefined;
-  currentTimeout: any;
   combatEnded = false;
   currentCombat: number | undefined = undefined;
-  private timeouts: any[] = [];
-  private monsterGenerated = false;
-  lastMonsterHpRatio: number = 1;
   totalKills = 0;
+
+  /** Milestone levels whose boss this character has ever beaten (lifetime; save me). */
+  bossFirstClears: number[] = [];
+  /** Milestone levels whose boss has been beaten this run (reset on rebirth; save me). */
+  bossesClearedThisRun: number[] = [];
+  /** Milestone level of the boss being fought now, or null. */
+  currentBossLevel: number | null = null;
+  /** The last boss clear and what it paid, for UI. */
+  lastBossClear: { level: number, firstClear: boolean, payout: BossPayout } | null = null;
+
+  phase: CombatPhase = 'idle';
+  lastFightOutcome: FightOutcome | null = null;
+  engine: FightEngine | null = null;
+
+  private waitSeconds = 0;
+  private fightSeq = 0;
+  private settledSeq = 0;
+  private gateLevel = 0;
+  private gateFightIndex = 0;
+  private loopHandle: ReturnType<typeof setInterval> | undefined;
+  private lastTickAt = 0;
+  private destroyed = false;
+  private timers: ReturnType<typeof setTimeout>[] = [];
+  private lastKillSaveAt = 0;
+  private firstCombatTutorialFired = false;
 
   // Callback for saving after kills (set by AppComponent to avoid circular dependency)
   onKillCallback?: () => void;
 
+  /** @deprecated Attack speeds are game seconds now; kept for old callers. */
   get defaultTick(): number {
-    return this.is_testing_mode && !this.is_slow_test_mode ? 1 : 1000;
+    return 1000;
   }
 
   get combatActive(): boolean {
     return !this.combatEnded;
+  }
+
+  /** Seconds left before the next fight while recovering from a death. */
+  get recoveryRemaining(): number {
+    return this.phase === 'recovering' ? this.waitSeconds : 0;
+  }
+
+  /** True while the player sits on a milestone level whose boss is not yet beaten. */
+  get isBossGated(): boolean {
+    return isGatedLevel(this.playerManagementService.player.level, this.bossesClearedThisRun);
+  }
+
+  /** True while combat is halted (tutorial, manual loot decision, explicit pause). */
+  get isHalted(): boolean {
+    return this.destroyed || this.isPaused || this.tutorialActive || this.phase === 'awaitingLoot';
   }
 
   get playerAttacks(): {minDmg: number, maxDmg: number, attSpd: number}[] {
@@ -70,7 +174,29 @@ export class CombatManagerService implements OnDestroy {
   }
 
   get monsterAttacks(): {minDmg: number, maxDmg: number, attSpd: number}[] {
-    return [{minDmg: Math.floor(this._currentMonsterWeapon.minDamage * (1 + (this._currentMonster.percentDmgUp/100))), maxDmg: Math.ceil(this._currentMonsterWeapon.maxDamage * (1 + (this._currentMonster.percentDmgUp/100))), attSpd: this._currentMonsterWeapon.attackSpeed}]
+    return [monsterAttackProfile(this._currentMonsterWeapon, this._currentMonster)];
+  }
+
+  /** Rested XP pool: kills pay bonus XP equal to min(base XP, pool) until it is spent. */
+  restedXp = 0;
+  readonly rested$ = new BehaviorSubject<number>(0);
+  static readonly REST_CAP_LEVELS = 1.5;
+
+  get restedCap(): number {
+    return CombatManagerService.REST_CAP_LEVELS * xpToNextLevelFor(this.playerManagementService.player.level);
+  }
+
+  setRested(v: number): void {
+    const n = typeof v === 'number' && isFinite(v) && v > 0 ? v : 0;
+    this.restedXp = Math.min(n, this.restedCap);
+    this.rested$.next(this.restedXp);
+  }
+
+  /** Adds to the pool (capped). Returns how much was actually gained. */
+  addRested(amount: number): number {
+    const before = this.restedXp;
+    this.setRested(before + Math.max(0, amount));
+    return this.restedXp - before;
   }
 
   constructor(
@@ -82,466 +208,328 @@ export class CombatManagerService implements OnDestroy {
     private tutorialService: TutorialService,
     private featureUnlockService: FeatureUnlockService,
     private runHistory: RunHistoryService,
-    private encounterService: EncounterService
+    private encounterService: EncounterService,
+    private gameEvents: GameEventsService = new GameEventsService()
   ) {
-    if(this.is_testing_mode) {
-      this.itemFilterService.setFiltering(true);
-      this.itemFilterService.setAutoEquip(true);
-    }
-
-    // Slow combat down while a tutorial is on screen. Owning this here (rather than
-    // having TutorialService reach back into us) keeps the dependency one-way.
     this.tutorialSubscription = this.tutorialService.getCurrentTutorial().subscribe(tutorial => {
-      if (tutorial) {
-        this.pauseFastModeForTutorial();
-      } else {
-        this.resumeFastModeAfterTutorial();
-        // Only restore filtering once the tutorial that suppressed it has actually
-        // finished - not when some earlier tutorial in the queue closes.
-        if (this.previousTutorialId &&
-            this.previousTutorialId === this.filteringPausedForTutorialId) {
-          this.restoreFilteringAfterTutorial();
-        }
+      this.tutorialActive = !!tutorial;
+      if (!tutorial &&
+          this.previousTutorialId &&
+          this.previousTutorialId === this.filteringPausedForTutorialId) {
+        // Only restore filtering once the tutorial that suppressed it has finished.
+        this.restoreFilteringAfterTutorial();
       }
       this.previousTutorialId = tutorial ? tutorial.id : null;
     });
 
-    this.combatStart();
+    this.startLoop();
   }
 
-  /**
-   * Angular calls this when the injector is destroyed, including between specs.
-   * Without it the constructor's combatStart() chain keeps rescheduling itself and
-   * holds the test browser open until Karma times out.
-   */
   ngOnDestroy(): void {
     this.destroy();
   }
 
-  /** Stop timers and subscriptions. Called by tests and on teardown. */
+  /** Stop the loop, timers and subscriptions. Called on teardown and by tests. */
   destroy(): void {
+    this.destroyed = true;
+    this.stopLoop();
+    this.clearAllTimeouts();
     this.tutorialSubscription?.unsubscribe();
     this.tutorialSubscription = undefined;
-    this.clearAllTimeouts();
-    this.timeouts.forEach(t => clearTimeout(t));
-    this.timeouts = [];
     this.combatEnded = true;
   }
 
-  clearAllTimeouts() {
-    if (this.currentTimeout) {
-      clearTimeout(this.currentTimeout);
-      this.currentTimeout = undefined;
+  startLoop(): void {
+    if (this.loopHandle !== undefined || this.destroyed) return;
+    this.lastTickAt = Date.now();
+    this.loopHandle = setInterval(() => this.tick(), LOOP_INTERVAL_MS);
+  }
+
+  stopLoop(): void {
+    if (this.loopHandle !== undefined) {
+      clearInterval(this.loopHandle);
+      this.loopHandle = undefined;
     }
   }
 
-  setCombatTimeout(callback: () => void, delay: number): void {
-    const timeout = setTimeout(callback, delay);
-    this.timeouts.push(timeout);
+  /** Clears the service's one-shot timers (tutorial prompts). The loop is untouched. */
+  clearAllTimeouts(): void {
+    this.timers.forEach(t => clearTimeout(t));
+    this.timers = [];
   }
 
-  get playerSpeedMult(): number {
-    // apply speed reduction, clamped so you never go to zero or negative
-    const speedRed = Math.min(0.95, this.relicService.totalSpeedReduction);
-    const speedMult = Math.max(0.05, 1 - speedRed);
-    return this.defaultTick * speedMult;
+  private later(fn: () => void, ms: number): void {
+    const handle = setTimeout(() => {
+      this.timers = this.timers.filter(t => t !== handle);
+      if (!this.destroyed) fn();
+    }, ms);
+    this.timers.push(handle);
   }
 
-  combatStart() {
-    // Don't start combat if paused (player on different page)
-    if (this.isPaused) {
-      console.log('Combat paused - not starting');
-      return;
-    }
+  /** One loop tick: convert real elapsed time to game time and advance. */
+  tick(): void {
+    const now = Date.now();
+    const realSeconds = Math.min(MAX_CATCHUP_REAL_SECONDS, Math.max(0, (now - this.lastTickAt) / 1000));
+    this.lastTickAt = now;
+    this.advance(realSeconds * this._speed);
+  }
 
-    this.monsterGenerated = false;
-    this.combatStartedAt = Date.now();
-    this.clearAllTimeouts();
-    this.timeouts.forEach(t => clearTimeout(t));
-    this.timeouts = [];
+  /** Advance combat by `gameSeconds` of game time. Public so tests can drive it. */
+  advance(gameSeconds: number): void {
+    let remaining = gameSeconds;
+    for (let guard = 0; guard < MAX_STEPS_PER_ADVANCE && remaining > 1e-9; guard++) {
+      this.restoreFilteringIfTutorialGone();
+      this.autoResolvePendingLoot();
+      if (this.isHalted) return;
 
-    const player = this.playerManagementService.player;
-    player.heal();
-
-    const combatId = Date.now();
-    this.combatEnded = false;
-    this.currentCombat = combatId;
-
-    // Trigger first combat tutorial on very first battle
-    if (this.totalKills === 0 && player.level === 1) {
-      setTimeout(() => {
-        if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
-          this.tutorialService.checkAndTriggerTutorial(1, 'firstCombat');
+      if (this.phase === 'idle') {
+        this.generateMonster();
+      } else if (this.phase === 'won' || this.phase === 'recovering') {
+        const waited = Math.min(this.waitSeconds, remaining);
+        this.waitSeconds -= waited;
+        remaining -= waited;
+        if (this.waitSeconds <= 1e-9) this.generateMonster();
+      } else if (this.phase === 'fighting' && this.engine) {
+        const engine = this.engine;
+        const before = engine.elapsed;
+        if (this.rareSpawn === 'goblin' && !engine.outcome && before >= GOBLIN_ESCAPE_SECONDS - 1e-9) {
+          this.goblinEscaped = true;
+          engine.forfeit();
+          this.settle(engine.outcome!);
+          continue;
         }
-      }, 1000); // Delay 1 second so player can see the combat UI first
-    }
-
-    for (let attack of this.monsterAttacks) {
-      this.setCombatTimeout(() => {
-        this.doAttack(attack, this._currentMonster.critChance, player, combatId);
-      }, attack.attSpd * this.defaultTick);
-    }
-
-    for (let attack of this.playerAttacks) {
-      this.setCombatTimeout(() => {
-        this.doAttack(attack, player.critChance, this._currentMonster, combatId);
-      }, attack.attSpd * this.playerSpeedMult);
+        const budget = this.rareSpawn === 'goblin' ? Math.min(remaining, GOBLIN_ESCAPE_SECONDS - before) : remaining;
+        const events = engine.step(budget);
+        remaining -= Math.max(0, engine.elapsed - before);
+        this.recordEvents(events);
+        if (!engine.outcome && engine.elapsed >= MAX_FIGHT_SECONDS) engine.forfeit();
+        if (this.rareSpawn === 'goblin' && !engine.outcome && engine.elapsed >= GOBLIN_ESCAPE_SECONDS - 1e-9) {
+          this.goblinEscaped = true;
+          engine.forfeit();
+        }
+        if (engine.outcome) this.settle(engine.outcome);
+      } else {
+        return;
+      }
     }
   }
 
-  doAttack(
-    attack: {minDmg: number, maxDmg: number, attSpd: number},
-    critChance: number,
-    target: Entity,
-    combatId: number
-  ) {
-    if (this.combatEnded || this.currentCombat !== combatId) return;
-
-    const player = this.playerManagementService.player;
-
-    if (this._currentMonster.currentHp <= 0 || player.currentHp <= 0) {
-      this.endCombat();
-      return;
-    }
-
-    const { damage, wasCrit } = this.calculateAttack(attack, critChance);
-
-    const affixes = this._currentMonster.affixes ?? [];
-    const monster = this._currentMonster;
-    const playerAttacking = target instanceof Monster;
-    const ctx = {
-      playerHpFraction: player.maxHp > 0 ? player.currentHp / player.maxHp : 0,
-      elapsedSeconds: this.toGameSeconds(Date.now() - (this.combatStartedAt || Date.now())),
-      wasCrit,
-      playerAttackSpeed: attack.attSpd
-    };
-
-    let outgoing = damage;
-    if (playerAttacking) {
-      // Armoured and crit-resistant monsters blunt the player's damage.
-      outgoing *= affixIncomingDamageMultiplier(affixes, ctx);
-      outgoing *= 1 - affixDamageReduction(affixes);
-
-      // Nimble monsters dodge outright.
-      if (Math.floor(Math.random() * 100) + 1 <= affixDodgeChance(affixes)) {
-        outgoing = 0;
-      }
-    } else {
-      // Brutal hits harder, Executioner ramps up as the player weakens.
-      outgoing *= affixOutgoingDamageMultiplier(affixes, ctx);
-    }
-
-    const finalDmg = target.takeDamage(Math.max(0, Math.round(outgoing)));
-
-    if (playerAttacking) {
-      // Thorned retaliates against the attacker, scaled by weapon speed.
-      const thorns = affixRetaliation(affixes, monster.maxHp, ctx);
-      if (thorns > 0) {
-        player.takeDamage(Math.round(thorns));
-      }
-    } else if (finalDmg > 0) {
-      // Vampiric heals the monster for part of what it dealt.
-      const healed = affixLifesteal(affixes, finalDmg);
-      if (healed > 0) {
-        monster.currentHp = Math.min(monster.maxHp, monster.currentHp + Math.round(healed));
-      }
-    }
-
-    this.recentAttacks.push({
-      damage: finalDmg,
-      source: target instanceof Player ? 'player' : 'monster',
-      wasCrit,
-      timestamp: Date.now()
-    });
-
-    if (target.currentHp > 0 && player.currentHp > 0) {
-      const baseInterval = playerAttacking
-        ? attack.attSpd * this.playerSpeedMult
-        : attack.attSpd * this.defaultTick * affixAttackSpeedMultiplier(affixes, ctx);
-
-      this.setCombatTimeout(() => {
-        this.doAttack(attack, critChance, target, combatId);
-      }, baseInterval);
-    } else {
-      this.endCombat();
-    }
+  /** @deprecated Kept for old callers: ensures the loop runs and a fight exists. No heal. */
+  combatStart(): void {
+    this.startLoop();
+    if (this.phase === 'idle') this.generateMonster();
   }
 
+  /**
+   * @deprecated Settles the current fight from the combatants' HP. The loop settles
+   * fights itself; this is guarded so a fight can never pay twice.
+   */
+  endCombat(): void {
+    const won = this._currentMonster.currentHp <= 0 && this.playerManagementService.player.currentHp > 0;
+    this.engine?.forfeit();
+    this.settle(won ? 'win' : 'loss');
+  }
 
-  endCombat() {
-    if (this.combatEnded) {
-      console.log("combat already ended, skipping");
-      return;
+  private recordEvents(events: FightEvent[]): void {
+    if (!events.length) return;
+    const now = Date.now();
+    for (const e of events) {
+      if (e.type === 'ability' || e.type === 'status') {
+        this.recentAbilityEvents.push({ ...e, timestamp: now });
+        continue;
+      }
+      if (e.type !== 'attack') continue;
+      // Legacy UI convention: `source` names the side that was hit.
+      this.recentAttacks.push({
+        damage: e.damage,
+        source: e.source === 'player' ? 'monster' : 'player',
+        wasCrit: e.crit,
+        timestamp: now
+      });
     }
+    if (this.recentAttacks.length > RECENT_ATTACKS_KEPT) {
+      this.recentAttacks = this.recentAttacks.slice(-RECENT_ATTACKS_KEPT);
+    }
+    if (this.recentAbilityEvents.length > RECENT_ATTACKS_KEPT) {
+      this.recentAbilityEvents = this.recentAbilityEvents.slice(-RECENT_ATTACKS_KEPT);
+    }
+    if (this.engine) this.playerManagementService.player.currentMana = Math.floor(this.engine.mana);
+  }
 
-    const monsterHpLost = this._currentMonster.maxHp - this._currentMonster.currentHp;
-    const playerHpLost = this.playerManagementService.player.maxHp - this.playerManagementService.player.currentHp;
-
-    const monsterDmgPercent = monsterHpLost / this._currentMonster.maxHp;
-    const playerDmgPercent = playerHpLost / this.playerManagementService.player.maxHp;
-
-    const rawRatio = monsterDmgPercent / Math.max(playerDmgPercent, 0.01);
-    // Removed console.log to reduce spam
-    this.lastMonsterHpRatio = Math.min(2, Math.max(0.5, (this.lastMonsterHpRatio + rawRatio) / 2));
+  /** Settle the current fight. Exactly once per fight. */
+  private settle(outcome: FightOutcome): void {
+    if (this.settledSeq === this.fightSeq) return;
+    this.settledSeq = this.fightSeq;
 
     this.combatEnded = true;
     this.currentCombat = undefined;
-    this.clearAllTimeouts();
-    this.timeouts.forEach(t => clearTimeout(t));
-    this.timeouts = [];
+    this.lastFightOutcome = outcome;
+    this.runHistory.advanceTime(this.engine?.elapsed ?? 0);
 
-    const player = this.playerManagementService.player;
-
-    // Feed the encounter service so repeated losses steer the player to safer tiers.
-    const playerDied = player.currentHp <= 0;
-    if (playerDied) {
-      this.encounterService.recordLoss();
-    } else {
-      this.encounterService.recordWin();
-    }
-    if (playerDied && !this.is_testing_mode) {
-      // Player died and not in testing mode - combat ends with no rewards
+    if (outcome === 'loss' && this.goblinEscaped) {
+      // The goblin got away: no loot, no gold, no death.
+      this.phase = 'won';
+      this.waitSeconds = 1;
       return;
     }
 
-    // Register the kill regardless of whether player died
+    if (outcome === 'loss') {
+      // D3: death pays nothing. Record it, recover, go again.
+      this.encounterService.recordLoss();
+      this.gameEvents.emit({ type: 'death' });
+      this.phase = 'recovering';
+      this.waitSeconds = this.encounterService.recoverySeconds;
+      return;
+    }
+
+    this.encounterService.recordWin();
+    const manual = this.payVictory();
+    this.phase = manual ? 'awaitingLoot' : 'won';
+    this.waitSeconds = WIN_PAUSE_SECONDS;
+  }
+
+  /** Pays a win. Returns true when the loot needs a manual decision. */
+  private payVictory(): boolean {
+    const pms = this.playerManagementService;
+    const player = pms.player;
+    const monster = this._currentMonster;
+    const bossLevel = this.currentBossLevel;
+
     this.totalKills++;
-    this.playerManagementService.registerMonsterKill(
-      this._currentMonster.name,
-      this._currentMonster.level
+    pms.registerMonsterKill(monster.name, monster.level);
+    this.gameEvents.emit({
+      type: 'kill',
+      monsterLevel: monster.level,
+      rarity: monster.rarity,
+      tier: this.currentEncounter?.tier ?? null,
+      affixes: [...(monster.affixes ?? [])],
+      zoneId: zoneForLevel(monster.level).zone.id,
+      isBoss: bossLevel !== null || monster.rarity === 'Boss'
+    });
+    this.runHistory.recordKill(player.level);
+    this.saveAfterKill();
+
+    // Beating the boss lifts the gate before this fight's XP is banked.
+    if (bossLevel !== null && !this.bossesClearedThisRun.includes(bossLevel)) {
+      this.bossesClearedThisRun.push(bossLevel);
+    }
+
+    const weapon = player.inventorySet.slots.get('Main Hand');
+    const rawXp = victoryXp(
+      monster.xpAwarded,
+      monster.level,
+      weapon?.level ?? player.level,
+      this.relicService.totalExpBonusPercent,
+      pms.getResearchExpMultiplier()
     );
-
-    // Feed the run clock so rebirth can report recovery time in game seconds.
-    if (this.combatStartedAt) {
-      this.runHistory.advanceTime(this.toGameSeconds(Date.now() - this.combatStartedAt));
-      this.combatStartedAt = 0;
-    }
-    this.runHistory.recordKill(this.playerManagementService.player.level);
-
-    // Save after each kill (via callback to avoid circular dependency)
-    if (this.onKillCallback) {
-      this.onKillCallback();
+    const baseXp = gatedXp(player.level, player.xp, rawXp, this.bossesClearedThisRun);
+    // The rested bonus is added on top of the base grant and re-gated, so it never passes the boss gate.
+    let xp = baseXp;
+    if (this.restedXp > 0 && baseXp > 0) {
+      const bonus = Math.min(baseXp, this.restedXp);
+      xp = gatedXp(player.level, player.xp, baseXp + bonus, this.bossesClearedThisRun);
+      const used = Math.max(0, xp - baseXp);
+      if (used > 0) this.setRested(this.restedXp - used);
     }
 
-    const weapon   = player.inventorySet.slots.get('Main Hand');
-    const wLevel   = Math.max(1, weapon?.level ?? player.level);
-    const mLevel   = this._currentMonster.level;
-
-    // IMPORTANT: Check for boss rewards BEFORE adding exp
-    // (adding exp might level up the player, changing milestone status)
-    const currentLevel = player.level;
-    const isMilestone = isMilestoneBossLevel(currentLevel);
-
-    // if player's weapon is weaker than the monster, boost exp by (mLevel/wLevel), capped at 3×
-    const expMultiplier = wLevel < mLevel
-      ? Math.min(3, mLevel / wLevel)
-      : 1;
-
-    const baseExp = Math.round(this._currentMonster.xpAwarded * expMultiplier);
-    const relicExpBonus = this.relicService.totalExpBonusPercent;
-    const researchExpMultiplier = this.playerManagementService.getResearchExpMultiplier();
-    const finalExp = Math.round(baseExp * (1 + relicExpBonus) * researchExpMultiplier);
-
-    // Track level before and after adding exp for tutorial triggers
     const oldLevel = player.level;
-    player.addExp(finalExp);
+    player.addExp(xp);
     const newLevel = player.level;
 
-    this.relicService.addExp(finalExp);
+    this.relicService.addExp(xp);
     this.prestigeService.addXp(1);
+    if (oldLevel !== newLevel) this.onLevelUp(newLevel);
 
-    // Trigger tutorials based on level-ups
-    if (oldLevel !== newLevel) {
-      // Check for feature unlocks
-      try {
-        this.featureUnlockService.checkAndUnlock(newLevel);
-      } catch (e) {
-        console.warn('Could not check feature unlocks:', e);
-      }
+    pms.awardResearchCredits(1);
+    pms.addGold(baseGold(monster.level, monster.rarity, this.currentEncounter?.lootMultiplier ?? 1)
+      * (this.rareSpawn === 'goblin' ? GOBLIN_GOLD_MULTIPLIER : 1));
 
-      if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
-        this.tutorialService.checkAndTriggerTutorial(newLevel);
+    if (bossLevel !== null) this.payBoss(bossLevel);
 
-        // Check for specific level unlocks
-        if (newLevel === 5 && !this.playerManagementService.smithingUnlocked) {
-          this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
-        }
-        if (newLevel === 10 && !this.playerManagementService.relicsUnlocked) {
-          this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstRelicEquip');
-        }
-        if (newLevel === 50 && !this.playerManagementService.prestigeUnlocked) {
-          this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstPrestigeView');
-        }
-      }
+    pms.checkUnlocks();
+    return this.handleLoot(bossLevel);
+  }
+
+  private payBoss(level: number): void {
+    const pms = this.playerManagementService;
+    const firstClear = !this.bossFirstClears.includes(level);
+    if (firstClear) this.bossFirstClears.push(level);
+
+    const payout = bossPayout(level, firstClear);
+    if (payout.setTokens > 0) pms.awardSetTokens(payout.setTokens);
+    for (let i = 0; i < payout.skillPoints; i++) pms.addSkillPoint();
+    if (payout.gold > 0) pms.addGold(payout.gold);
+    this.lastBossClear = { level, firstClear, payout };
+    this.gameEvents.emit({ type: 'bossClear', level, firstClear });
+  }
+
+  private onLevelUp(newLevel: number): void {
+    this.gameEvents.emit({ type: 'levelUp', level: newLevel });
+    try {
+      this.featureUnlockService.checkAndUnlock(newLevel);
+    } catch (e) {
+      console.warn('Could not check feature unlocks:', e);
     }
 
-    // Award research credits on every kill (1 credit per kill)
-    this.playerManagementService.awardResearchCredits(1);
-
-    // Check for boss rewards (using level BEFORE exp was added)
-    if (isMilestone) {
-      console.log(`🎯 Milestone boss at level ${currentLevel}!`);
-      // Award set tokens and skill points for milestone bosses
-      const boss = getMilestoneBoss(currentLevel);
-      if (boss) {
-        const bossRewards = getBossRewards(boss, false); // isFirstClear = false for now
-        const result = awardBossRewards(
-          bossRewards,
-          this.playerManagementService.gold,
-          player.skillPoints
-        );
-
-        console.log(`🎁 Boss rewards:`, result);
-
-        // Award the rewards
-        if (result.setTokens > 0) {
-          this.playerManagementService.awardSetTokens(result.setTokens);
-        }
-
-        const skillPointsGained = result.skillPoints - player.skillPoints;
-        for (let i = 0; i < skillPointsGained; i++) {
-          this.playerManagementService.addSkillPoint();
-        }
-
-        const goldGained = result.gold - this.playerManagementService.gold;
-        if (goldGained > 0) {
-          // Apply research gold multiplier
-          const researchGoldMultiplier = this.playerManagementService.getResearchGoldMultiplier();
-          const finalGold = Math.round(goldGained * researchGoldMultiplier);
-          this.playerManagementService.addGold(finalGold);
-        }
+    if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
+      this.tutorialService.checkAndTriggerTutorial(newLevel);
+      if (newLevel === 5 && !this.playerManagementService.smithingUnlocked) {
+        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
+      }
+      if (newLevel === 10 && !this.playerManagementService.relicsUnlocked) {
+        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstRelicEquip');
+      }
+      if (newLevel === 50 && !this.playerManagementService.prestigeUnlocked) {
+        this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstPrestigeView');
       }
     }
+  }
 
-    this.playerManagementService.checkUnlocks();
+  private saveAfterKill(): void {
+    if (!this.onKillCallback) return;
+    const now = Date.now();
+    if (now - this.lastKillSaveAt < KILL_SAVE_THROTTLE_MS) return;
+    this.lastKillSaveAt = now;
+    this.onKillCallback();
+  }
 
-    // A loss costs time and the loot from that fight - never the run itself.
-    //
-    // This used to trigger a rebirth, which reset the character to level 1. Combined
-    // with the same check running after every *win*, the player's level was pinned near
-    // weaponLevel/2 and the level curve sawtoothed. Rebirth is now a deliberate choice
-    // made from the Reforge and Rebirth panel, and repeated deaths instead steer the
-    // encounter generator toward safer tiers (see EncounterService).
-    if (playerDied && this.is_testing_mode) {
-      this.playerManagementService.player.heal();
-      this.playerManagementService.player.healMana();
+  /**
+   * Roll and route this win's loot. Returns true when the player has to decide
+   * (filtering or auto-equip is off), which halts combat until they do.
+   */
+  private handleLoot(bossLevel: number | null): boolean {
+    const manual = this.rollAndRouteLoot(bossLevel);
+    // A Treasure Goblin kill pays one extra item roll (skipped if the first needs a decision).
+    if (!manual && this.rareSpawn === 'goblin') return this.rollAndRouteLoot(null);
+    return manual;
+  }
 
-      this.currentTimeout = setTimeout(
-        () => this.generateMonster(),
-        this.encounterService.recoverySeconds * this.defaultTick
-      );
-      return;
-    }
+  private rollAndRouteLoot(bossLevel: number | null): boolean {
+    const pms = this.playerManagementService;
+    const player = pms.player;
+    const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon | undefined;
+    // Guaranteed weapon drop once the player reaches twice the weapon's item level.
+    const slot = mainHand && player.level >= mainHand.level * 2 ? 'Main Hand' : undefined;
+    const avoidWeapon = !!mainHand && mainHand.level >= player.level;
+    const mimic = this.rareSpawn === 'mimic';
+    const baseMin = this.itemGeneratorService.getMinDropRarity(this._currentMonster.rarity);
+    const minDropRarity = mimic && ["Common", "Uncommon"].includes(baseMin) ? "Rare" : baseMin;
 
-    const mainHand = player.inventorySet.slots.get('Main Hand')! as Weapon;
-    const slot = mainHand.level * 3 < player.level ? 'Main Hand' : undefined;
-    const avoidWeapon = mainHand.level >= player.level;
-    const minDropRarity = this.itemGeneratorService.getMinDropRarity(this._currentMonster.rarity);
+    // Set pieces drop from milestone bosses, at the boss's level.
+    const setItem = bossLevel !== null ? this.rollSetDrop(bossLevel) : undefined;
+    this._rewardItem = setItem ?? this.itemGeneratorService.generateItem(
+      lootLevel(this._currentMonster.level, player.level, this.currentEncounter?.lootMultiplier ?? 1) + (mimic ? MIMIC_LOOT_LEVEL_BONUS : 0),
+      "Random",
+      slot,
+      avoidWeapon,
+      minDropRarity
+    );
 
-    // Check if this is a boss level and try to drop set item
-    let droppedSetItem = false;
-    if (isBossLevel(player.level)) {
-      const vault = this.playerManagementService.setVault;
-      const vaultedSetIds = Object.keys(vault.sets);
-
-      // Check if all sets are complete (each set has all 6 pieces)
-      const allSlotsNeeded = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Off Hand'];
-      const allSetsComplete = vaultedSetIds.length >= ITEM_SETS.length &&
-        vaultedSetIds.every(setId => {
-          const setSlots = vault.sets[setId];
-          const set = ITEM_SETS.find(s => s.id === setId);
-          return set && set.slots.every(slot => setSlots && setSlots[slot]);
-        });
-
-      if (allSetsComplete) {
-        // All sets complete - drop boosted level set item to upgrade existing pieces
-        console.log(`✨ ALL SETS COMPLETE! Dropping +10 level set item for upgrades`);
-
-        // Pick a random set and random slot
-        const randomSet = ITEM_SETS[Math.floor(Math.random() * ITEM_SETS.length)];
-        const randomSlot = randomSet.slots[Math.floor(Math.random() * randomSet.slots.length)];
-
-        // Generate item at player level + 10
-        this._rewardItem = this.itemGeneratorService.generateSetItem(
-          player.level + 10,
-          randomSet.id,
-          randomSet.name,
-          randomSlot,
-          randomSet.tier
-        );
-
-        droppedSetItem = true;
-        console.log(`🎉 BOSS DEFEATED! Boosted set item dropped: ${this._rewardItem.name} (Lv${player.level + 10})`);
-      } else {
-        // Not all sets complete - try to drop a new set piece
-        const setItemCount = vaultedSetIds.length;
-        const dropInfo = canDropSetItem(player.level, setItemCount);
-
-        if (dropInfo.canDrop) {
-          // Get sets player doesn't own yet
-          const setToDrop = getSetForDrop(player.level, undefined, vaultedSetIds);
-
-          if (setToDrop) {
-            // Check which slots player has for this set in vault
-            const ownedSlotsForSet = vault.sets[setToDrop.id] ? Object.keys(vault.sets[setToDrop.id]) : [];
-
-            // Get a slot they don't have yet for this set
-            const slotToDrop = getSlotForSetDrop(setToDrop, ownedSlotsForSet);
-
-            // Generate the set item
-            this._rewardItem = this.itemGeneratorService.generateSetItem(
-              player.level,
-              setToDrop.id,
-              setToDrop.name,
-              slotToDrop,
-              setToDrop.tier
-            );
-
-            droppedSetItem = true;
-            console.log(`🎉 BOSS DEFEATED! New set piece dropped: ${this._rewardItem.name}`);
-
-            // Trigger set item tutorial on first set drop
-            if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
-              this.tutorialService.checkAndTriggerTutorial(player.level, 'firstSetItem');
-            }
-          }
-        } else if (!dropInfo.canDrop && dropInfo.reason) {
-          console.log(`Boss defeated but no set drop: ${dropInfo.reason}`);
-        }
-      }
-    }
-
-    // If no set item was dropped, generate normal loot
-    if (!droppedSetItem) {
-      // Harder encounters roll loot as though the monster were higher level, so the
-      // extra risk is visible in the reward rather than being purely cosmetic.
-      const lootMultiplier = this.currentEncounter?.lootMultiplier ?? 1;
-      const lootLevel = Math.max(this._currentMonster.level, player.level) * lootMultiplier;
-
-      this._rewardItem = this.itemGeneratorService.generateItem(
-        lootLevel,
-        "Random",
-        slot,
-        avoidWeapon,
-        minDropRarity
-      );
-    }
-
-    // Trigger item tutorial after first victory (level 1-2)
     if (this.totalKills === 1 && player.level <= 2 && this._rewardItem) {
-      // Suppress filtering so the player actually sees the item choice the tutorial
-      // is about to explain. Restored when that tutorial ends (see the subscription
-      // in the constructor) so it stays on for the rest of the run.
+      // Let the player actually see the item choice the tutorial explains.
       this.pauseFilteringForTutorial('items-and-inventory');
-
-      // Show item tutorial after a short delay
-      setTimeout(() => {
-        if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
-          this.tutorialService.checkAndTriggerTutorial(player.level, 'firstItemEquip');
-        }
-
-        // If the tutorial isn't going to run at all (already seen, skipped, or tips
-        // are off), don't leave filtering disabled for the rest of the run.
+      this.later(() => {
+        this.tutorialService.checkAndTriggerTutorial(player.level, 'firstItemEquip');
         const status = this.tutorialService.getQueueStatus();
         if (!status.current && !status.queue.includes('items-and-inventory')) {
           this.restoreFilteringAfterTutorial();
@@ -549,263 +537,308 @@ export class CombatManagerService implements OnDestroy {
       }, 500);
     }
 
-    if (!this.isPaused && this.itemFilterService.isFiltering && this._rewardItem) {
-      // NEVER discard set items - always add to vault or upgrade
-      if (this._rewardItem.setId) {
-        const { addOrUpgradeSetItem } = require('../models/set-vault.model');
-        addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
-        console.log(`✨ Set item added/upgraded in vault: ${this._rewardItem.name}`);
-
-        // Continue to next monster
-        this.currentTimeout = setTimeout(() => {
-                    this.generateMonster();
-        }, this.defaultTick);
-        return;
-      }
-
-      // Check for set item upgrade in vault if reward is higher level non-set item
-      if (this.itemFilterService.autoUpgradeSetItems && !this._rewardItem.setId) {
-        const vault = this.playerManagementService.setVault;
-        const player = this.playerManagementService.player;
-        let upgradedVaultItem = false;
-
-        // Check all sets in vault for this slot
-        for (const setId of Object.keys(vault.sets)) {
-          const setSlots = vault.sets[setId];
-          const vaultItem = setSlots[this._rewardItem.slot];
-
-          if (vaultItem && vaultItem.setId && vaultItem.setName && this._rewardItem.level > vaultItem.level) {
-            // Regenerate the set item at the new level with proper stats
-            const newLevel = Math.floor(this._rewardItem.level);
-            const regeneratedItem = this.itemGeneratorService.generateSetItem(
-              newLevel,
-              vaultItem.setId,
-              vaultItem.setName,
-              vaultItem.slot,
-              'Mythic'
-            );
-
-            // Replace the vault item with the regenerated one
-            vault.sets[setId][this._rewardItem.slot] = regeneratedItem;
-
-            // ALSO update the equipped item if it's from the same set/slot
-            const equippedItem = player.inventorySet.slots.get(this._rewardItem.slot);
-            if (equippedItem && equippedItem.setId === setId && equippedItem.slot === vaultItem.slot && equippedItem.setId && equippedItem.setName) {
-              // Regenerate the equipped item too
-              const equippedRegenerated = this.itemGeneratorService.generateSetItem(
-                newLevel,
-                equippedItem.setId,
-                equippedItem.setName,
-                this._rewardItem.slot, // Use reward slot which is guaranteed to be defined
-                'Mythic'
-              );
-              player.inventorySet.slots.set(this._rewardItem.slot, equippedRegenerated);
-              player.inventorySet.updateObservable.next(true);
-              console.log(`✨ Also upgraded equipped set item to Lv${newLevel}`);
-            }
-
-            console.log(`♻️ Absorbed ${this._rewardItem.name} to upgrade vault set item ${regeneratedItem.name} to Lv${newLevel}`);
-            upgradedVaultItem = true;
-            break;
-          }
-        }
-
-        if (upgradedVaultItem) {
-          // Continue without equipping
-          this.currentTimeout = setTimeout(() => {
-                        this.generateMonster();
-          }, this.defaultTick);
-          return;
-        }
-      }
-
-      // Check for equipped set item upgrade
-      if (this.itemFilterService.autoUpgradeSetItems) {
-        const setUpgradeTarget = this.itemFilterService.canUpgradeSetItem(this._rewardItem, player.inventorySet.slots);
-        if (setUpgradeTarget) {
-          // Auto-upgrade the equipped set item
-          console.log(`♻️ Upgrading equipped set item ${setUpgradeTarget.name} to Lv${this._rewardItem.level}`);
-          this.itemFilterService.upgradeSetItem(setUpgradeTarget, this._rewardItem);
-
-          // Continue without adding new item
-          this.currentTimeout = setTimeout(() => {
-                        this.generateMonster();
-          }, this.defaultTick);
-          return;
-        }
-      }
-
-      // Normal item filter logic
-      this.itemFilterService.scoreItem(this._rewardItem);
-      const oldItem = player.inventorySet.slots.get(this._rewardItem.slot);
-      if (oldItem) {
-        this.itemFilterService.scoreItem(oldItem);
-      }
-
-      const isMainHand = this._rewardItem.slot === "Main Hand";
-      const autoEquipEnabled = this.itemFilterService.isAutoEquiping;
-      const isUpgrade = !oldItem || oldItem.lastUpdatedWeight <= this._rewardItem.lastUpdatedWeight;
-
-      if ((isMainHand && this._rewardItem instanceof Weapon && parseFloat(this._rewardItem.DPS) > (parseFloat(mainHand.DPS) / 2)) || !autoEquipEnabled) {
-        // Pause — manual review required
-        if(!this.is_testing_mode) {
-          console.log("Combat paused: manual review required for", this._rewardItem.name);
-        } else {
-          let ratio = 1.5;
-          const order = ["Common","Uncommon","Rare","Epic","Legendary","Mythic"];
-          if (order.indexOf(this._rewardItem.rarity) < order.indexOf(mainHand.rarity)) {
-            ratio = 1;
-          }
-          if (this._rewardItem instanceof Weapon && parseFloat(this._rewardItem.DPS) > (parseFloat(mainHand.DPS) * ratio)) {
-            // Auto-equip & continue
-            this.autoEquipRewardName = this._rewardItem.name;
-            if (this._rewardItem?.name === this.autoEquipRewardName && this._rewardItem) {
-              // If it's a set item, add to vault
-              if (this._rewardItem.setId) {
-                const { addOrUpgradeSetItem } = require('../models/set-vault.model');
-                addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
-                console.log(`✨ Set item added to vault: ${this._rewardItem.name}`);
-              }
-              player.inventorySet.addItem(this._rewardItem);
-              this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
-            }
-            this.generateMonster();
-          } else {
-            this.generateMonster();
-          }
-        }
-      } else if (isUpgrade) {
-        // Auto-equip & continue
-        this.autoEquipRewardName = this._rewardItem.name;
-
-        // In fast mode, equip immediately (synchronously) to avoid race conditions
-        if (!this.is_slow_test_mode) {
-          if (this._rewardItem?.name === this.autoEquipRewardName && this._rewardItem) {
-            // If it's a set item, add to vault
-            if (this._rewardItem.setId) {
-              const { addOrUpgradeSetItem } = require('../models/set-vault.model');
-              addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
-              console.log(`✨ Set item added to vault: ${this._rewardItem.name}`);
-            }
-            player.inventorySet.addItem(this._rewardItem);
-            this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
-          }
-                    this.generateMonster();
-        } else {
-          // Normal mode - use timeout for visual feedback
-          this.currentTimeout = setTimeout(() => {
-            if (this._rewardItem?.name === this.autoEquipRewardName && this._rewardItem) {
-              // If it's a set item, add to vault
-              if (this._rewardItem.setId) {
-                const { addOrUpgradeSetItem } = require('../models/set-vault.model');
-                addOrUpgradeSetItem(this.playerManagementService.setVault, this._rewardItem);
-                console.log(`✨ Set item added to vault: ${this._rewardItem.name}`);
-              }
-              player.inventorySet.addItem(this._rewardItem);
-              this.playerManagementService.updateAllBonuses(); // Update set bonuses after equipping
-            }
-            this.generateMonster();
-          }, this.defaultTick);
-        }
-      } else {
-        // Item is worse — skip and continue automatically
-        this.currentTimeout = setTimeout(() => {
-          this.generateMonster();
-        }, this.defaultTick);
-      }
-    }
+    const reward = this._rewardItem;
+    if (!reward) return false;
+    if (reward.setId) this.gameEvents.emit({ type: 'setPieceGained', setId: reward.setId });
+    return this.routeLoot(reward);
   }
 
-  resetCombatState() {
+  /** Sends a dropped item through the loot filter. Returns true when it needs a manual decision. */
+  private routeLoot(reward: Item): boolean {
+    const pms = this.playerManagementService;
+    const player = pms.player;
+    const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon | undefined;
+    if (!this.itemFilterService.isFiltering) { this.emitLoot(reward, 'pending'); return true; }
+
+    // Set items are never discarded.
+    if (reward.setId) {
+      addOrUpgradeSetItem(pms.setVault, reward);
+      pms.updateAllBonuses();
+      this.emitLoot(reward, 'vaulted');
+      return false;
+    }
+
+    if (this.itemFilterService.autoUpgradeSetItems && this.absorbIntoVault(reward)) {
+      this.emitLoot(reward, 'absorbed');
+      return false;
+    }
+
+    if (this.itemFilterService.autoUpgradeSetItems) {
+      const target = this.itemFilterService.canUpgradeSetItem(reward, player.inventorySet.slots);
+      if (target) {
+        this.itemFilterService.upgradeSetItem(target, reward);
+        this.emitLoot(reward, 'absorbed');
+        return false;
+      }
+    }
+
+    if (!this.itemFilterService.isAutoEquiping) { this.emitLoot(reward, 'pending'); return true; }
+
+    const oldItem = player.inventorySet.slots.get(reward.slot);
+    // Score the drop at the current item's smithing level (base strength); it keeps its own +N.
+    const ownReinforce = reward.reinforceLevel;
+    if (oldItem) reward.reinforceLevel = oldItem.reinforceLevel || 0;
+    this.itemFilterService.scoreItem(reward);
+    reward.reinforceLevel = ownReinforce;
+    if (oldItem) this.itemFilterService.scoreItem(oldItem);
+
+    // An equipped set piece is never auto-replaced by an ordinary drop: its score ignores the
+    // set bonus, so a slightly better roll would silently break the set. Higher-level drops
+    // already upgrade the piece through the vault above; swapping sets is the player's call.
+    if (oldItem?.setId) {
+      this.emitLoot(reward, 'discarded');
+      return false;
+    }
+
+    if (reward.slot === 'Main Hand' && reward instanceof Weapon && mainHand) {
+      // Main hand uses a DPS ratio rule rather than the weight score.
+      const order = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"];
+      const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
+      const newDps = parseFloat(reward.DPS);
+      const oldDps = parseFloat(mainHand.DPS);
+      // Judged on base strength (at the current weapon's stars and smithing); it keeps its own.
+      if (weaponBeats(reward, mainHand as Weapon, ratio)) {
+        this.equip(reward);
+        this.emitLoot(reward, 'equipped', newDps - oldDps);
+      } else {
+        this.emitLoot(reward, 'discarded', newDps - oldDps);
+      }
+      return false;
+    }
+
+    const delta = oldItem ? reward.lastUpdatedWeight - oldItem.lastUpdatedWeight : undefined;
+    if (!oldItem || oldItem.lastUpdatedWeight <= reward.lastUpdatedWeight) {
+      this.equip(reward);
+      this.emitLoot(reward, 'equipped', delta);
+    } else {
+      this.emitLoot(reward, 'discarded', delta);
+    }
+    return false;
+  }
+
+  private emitLoot(item: Item, outcome: LootOutcome, upgradeDelta?: number): void {
+    const e: any = {
+      type: 'loot',
+      item: { name: item.name, rarity: item.rarity, level: item.level, slot: item.slot, setId: item.setId, iconPath: item.imagePath },
+      outcome
+    };
+    if (upgradeDelta !== undefined && isFinite(upgradeDelta)) e.upgradeDelta = upgradeDelta;
+    this.gameEvents.emit(e);
+  }
+
+  private equip(item: Item): void {
+    this.autoEquipRewardName = item.name;
+    this.playerManagementService.player.inventorySet.addItem(item);
+    this.playerManagementService.updateAllBonuses();
+  }
+
+  private rollSetDrop(bossLevel: number): Item | undefined {
+    const vault = this.playerManagementService.setVault;
+    const vaultedSetIds = Object.keys(vault.sets);
+    const allSetsComplete = vaultedSetIds.length >= ITEM_SETS.length &&
+      vaultedSetIds.every(setId => {
+        const set = ITEM_SETS.find(s => s.id === setId);
+        return set && set.slots.every(s => vault.sets[setId] && vault.sets[setId][s]);
+      });
+
+    if (allSetsComplete) {
+      const set = ITEM_SETS[Math.floor(Math.random() * ITEM_SETS.length)];
+      const slot = set.slots[Math.floor(Math.random() * set.slots.length)];
+      return this.itemGeneratorService.generateSetItem(bossLevel + 10, set.id, set.name, slot, set.tier);
+    }
+
+    if (!canDropSetItem(bossLevel, vaultedSetIds.length).canDrop) return undefined;
+    const set = getSetForDrop(bossLevel, undefined, vaultedSetIds);
+    if (!set) return undefined;
+    const owned = vault.sets[set.id] ? Object.keys(vault.sets[set.id]) : [];
+    const item = this.itemGeneratorService.generateSetItem(bossLevel, set.id, set.name, getSlotForSetDrop(set, owned), set.tier);
+    this.tutorialService.checkAndTriggerTutorial(bossLevel, 'firstSetItem');
+    return item;
+  }
+
+  /** A higher-level drop regenerates a vaulted set piece for that slot. */
+  private absorbIntoVault(reward: Item): boolean {
+    const pms = this.playerManagementService;
+    const vault = pms.setVault;
+    // Prefer the set that is equipped in this slot, so the piece you wear is the one upgraded.
+    const equippedSetId = pms.player.inventorySet.slots.get(reward.slot)?.setId;
+    const setIds = Object.keys(vault.sets).sort((a, b) => (b === equippedSetId ? 1 : 0) - (a === equippedSetId ? 1 : 0));
+    for (const setId of setIds) {
+      const vaultItem = vault.sets[setId][reward.slot];
+      if (!vaultItem || !vaultItem.setId || !vaultItem.setName || reward.level <= vaultItem.level) continue;
+
+      const newLevel = Math.floor(reward.level);
+      vault.sets[setId][reward.slot] = this.itemGeneratorService.generateSetItem(
+        newLevel, vaultItem.setId, vaultItem.setName, vaultItem.slot, 'Mythic');
+
+      const equipped = pms.player.inventorySet.slots.get(reward.slot);
+      if (equipped && equipped.setId === setId && equipped.slot === vaultItem.slot && equipped.setName) {
+        const upgraded = this.itemGeneratorService.generateSetItem(newLevel, setId, equipped.setName, reward.slot, 'Mythic');
+        upgraded.reinforceLevel = equipped.reinforceLevel ?? 0;
+        pms.player.inventorySet.slots.set(reward.slot, upgraded);
+        pms.player.inventorySet.updateObservable.next(true);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * A drop held for a manual decision is resolved by the filter as soon as filtering and
+   * auto-equip are both on again (e.g. after the item tutorial is skipped or the player turns
+   * the settings on). Without this the held drop stopped the idle loop for good.
+   */
+/**
+   * Filtering is paused for the item tutorial and restored when that tutorial closes. If the
+   * tutorial never shows (Skip All emptied the queue, or tips were turned off), restore it here,
+   * or the player's loot settings stay off and every drop waits for a click.
+   */
+  private filteringPausedAt = 0;
+
+  private restoreFilteringIfTutorialGone(): void {
+    const id = this.filteringPausedForTutorialId;
+    if (!id) return;
+    // The tutorial is queued about 500 ms after the pause; give it time to appear.
+    if (Date.now() - this.filteringPausedAt < 2000) return;
+    const status = this.tutorialService.getQueueStatus?.();
+    if (!status) return;
+    const pending = status.current === id || (status.queue ?? []).includes(id);
+    if (!pending) this.restoreFilteringAfterTutorial();
+  }
+
+  autoResolvePendingLoot(): void {
+    if (this.phase !== 'awaitingLoot' || this.tutorialActive || !this._rewardItem) return;
+    if (!this.itemFilterService.isFiltering || !this.itemFilterService.isAutoEquiping) return;
+    if (this.routeLoot(this._rewardItem)) return;
+    this.phase = 'won';
+    this.waitSeconds = WIN_PAUSE_SECONDS;
+  }
+
+  resetCombatState(): void {
     this.recentAttacks = [];
     this._rewardItem = undefined;
     this.autoEquipRewardName = undefined;
     this.combatEnded = true;
     this.currentCombat = undefined;
-    this.monsterGenerated = false;
-
-    // Ensure current monster is "dead" so generateMonster triggers
+    this.engine = null;
+    this.phase = 'idle';
+    this.settledSeq = this.fightSeq;
+    this.currentBossLevel = null;
     this._currentMonster.currentHp = 0;
-
-    if (this.currentTimeout) {
-      clearTimeout(this.currentTimeout);
-      this.currentTimeout = undefined;
-    }
-
-    this.timeouts.forEach(t => clearTimeout(t));
-    this.timeouts = [];
   }
 
   calculateAttack(attack: {minDmg: number, maxDmg: number, attSpd: number}, critChance: number): { damage: number; wasCrit: boolean } {
-    // Delegates to shared math so the simulation engine resolves damage identically.
     return rollAttack(attack, critChance, this.relicService.totalCritDmgBonus);
   }
 
-  generateMonster(level: number = this.playerManagementService.player.level, rarity?: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss") {
-    // Don't generate monsters if paused (player on different page)
-    if (this.isPaused) {
-      console.log('Combat paused - not generating monster');
-      return;
+  /**
+   * Build the next monster and start its fight. On a milestone level whose boss is not
+   * yet beaten this run, every 4th fight (starting with the first) is the boss.
+   */
+  generateMonster(level: number = this.playerManagementService.player.level, rarity?: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss"): void {
+    const pms = this.playerManagementService;
+    const player = pms.player;
+
+    // Any unsettled fight is abandoned without pay.
+    this.fightSeq++;
+    this.settledSeq = this.fightSeq - 1;
+
+    if (player.level !== this.gateLevel) {
+      this.gateLevel = player.level;
+      this.gateFightIndex = 0;
     }
 
-    const player = this.playerManagementService.player;
-    if ((!player || player.currentHp <= 0) && !this.combatEnded) {
-      console.log("can't generate monster: player dead or invalid");
-      return;
+    let bossLevel: number | null = null;
+    if (!rarity && level === player.level && isGatedLevel(player.level, this.bossesClearedThisRun)) {
+      if (isBossAttempt(this.gateFightIndex)) bossLevel = player.level;
+      this.gateFightIndex++;
     }
+    this.currentBossLevel = bossLevel;
+    this.rareSpawn = null;
+    this.goblinEscaped = false;
+    if (bossLevel === null && !rarity && this.rareSpawnsEnabled) this.rareSpawn = rollRareSpawn(this.rareRandom);
 
-    this.monsterGenerated = true;
-
-    this.currentTimeout = undefined;
-
-    // Force Boss rarity every 25 levels (guaranteed bosses)
-    if (!rarity && isBossLevel(player.level)) {
-      rarity = "Boss";
-      console.log(`⚔️ BOSS ENCOUNTER at level ${player.level}!`);
+    if (bossLevel !== null) {
+      this._currentMonster = new Monster(bossLevel, "Boss");
+      this._currentMonster.name = getMilestoneBoss(bossLevel)?.name ?? this._currentMonster.name;
+    } else {
+      this._currentMonster = new Monster(level * this.generateOffset(), rarity ?? this.getRarity());
     }
+    const monster = this._currentMonster;
 
-    if (!rarity) {
-      rarity = this.getRarity();
-    }
+    // Generate the weapon first so the danger estimate uses this monster's weapon.
+    this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
+      monster.level, undefined, "Main Hand", false, monster.rarity === "Boss" ? "Mythic" : monster.rarity
+    ) as Weapon;
 
-    this._currentMonster = new Monster(level * this.generateOffset(), rarity, this.totalKills, this.lastMonsterHpRatio);
-
-    // Roll an encounter tier and combat affixes for this monster, honouring the risk
-    // policy. Bosses keep their own scripted difficulty and are left alone.
-    if (this._currentMonster.rarity !== "Boss") {
+    if (monster.rarity !== "Boss") {
       this.currentEncounter = this.encounterService.planNext({
-        playerDps: this.playerManagementService.currentDps,
+        playerDps: pms.currentDps,
         playerEhp: player.EHP,
-        baseMonsterHp: this._currentMonster.maxHp,
-        baseMonsterDps: this.estimateMonsterDps(this._currentMonster)
+        baseMonsterHp: monster.maxHp,
+        baseMonsterDps: attacksDps(this.monsterAttacks)
       });
-      this.applyEncounterToMonster(this.currentEncounter);
+      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * this.currentEncounter.hpMultiplier));
+      monster.currentHp = monster.maxHp;
+      monster.damageScale *= this.currentEncounter.damageMultiplier;
+      monster.affixes = this.currentEncounter.affixes;
+      this.applyCorruption(monster.level);
+      this.applyRareSpawn(monster);
     } else {
       this.currentEncounter = null;
     }
-    const minRarityForItem: "Common"|"Uncommon"|"Rare"|"Epic"|"Legendary"|"Mythic" =
-      (this._currentMonster.rarity === "Boss")
-        ? "Mythic"
-        : this._currentMonster.rarity;
 
-    this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
-      this._currentMonster.level,
-      undefined,
-      "Main Hand",
-      false,
-      minRarityForItem
-    ) as Weapon;
-
+    player.heal();
+    player.healMana();
     this.recentAttacks = [];
-    this.playerManagementService.player.currentHp = this.playerManagementService.player.maxHp;
 
-    // Start combat
-    setTimeout(() => {
-      this.monsterGenerated = false; // reset after short delay
-      this.combatStart();
-    }, 50); // slight delay helps decouple potential racing logic
+    this.engine = new FightEngine({
+      player,
+      monster,
+      playerAttacks: pms.attacks,
+      monsterAttacks: this.monsterAttacks,
+      affixes: monster.affixes,
+      relicCritDmgBonus: this.relicService.totalCritDmgBonus,
+      relicSpeedReduction: this.relicService.totalSpeedReduction,
+      ...pms.fightAbilitySetup()
+    });
+    this.phase = 'fighting';
+    this.combatEnded = false;
+    this.currentCombat = this.fightSeq;
+
+    if (!this.firstCombatTutorialFired && this.totalKills === 0 && player.level === 1) {
+      this.firstCombatTutorialFired = true;
+      this.later(() => this.tutorialService.checkAndTriggerTutorial(1, 'firstCombat'), 1000);
+    }
   }
 
+  /** Corrupted zones (Patch E): extra guaranteed affixes and a loot multiplier step per Corruption tier. */
+  private applyCorruption(level: number): void {
+    const plan = this.currentEncounter;
+    if (!plan) return;
+    const tier = zoneForLevel(level).cycle;
+    if (tier <= 0) return;
+    plan.affixes = addCorruptionAffixes(plan.affixes, tier, ALL_AFFIX_IDS);
+    plan.lootMultiplier *= corruptionLootMultiplier(tier);
+    this._currentMonster.affixes = plan.affixes;
+  }
+
+  /** Turn the current monster into the rolled rare spawn (Patch C). */
+  private applyRareSpawn(monster: Monster): void {
+    const plan = this.currentEncounter;
+    if (!this.rareSpawn || !plan) return;
+    monster.name = RARE_SPAWN_NAMES[this.rareSpawn];
+    if (this.rareSpawn === 'goblin') {
+      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * 0.15));
+      monster.currentHp = monster.maxHp;
+      monster.damageScale *= 0.25;
+      monster.affixes = plan.affixes = [];
+    } else {
+      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * 1.6));
+      monster.currentHp = monster.maxHp;
+      monster.damageScale *= 1.3;
+    }
+  }
 
   //generates a random +- 20% for level
   generateOffset(): number {
@@ -829,48 +862,32 @@ export class CombatManagerService implements OnDestroy {
     }
   }
 
+  /** @deprecated Combat now halts for any tutorial; kept for old callers. */
   pauseFastModeForTutorial(): void {
-    if (!this.is_slow_test_mode && !this.fastModePausedForTutorial) {
-      console.log('⏸️ Pausing fast mode for tutorial');
-      this.savedFastModeState = this.is_slow_test_mode;
-      this.is_slow_test_mode = true;
-      this.fastModePausedForTutorial = true;
-    }
+    this.tutorialActive = true;
   }
 
-  /** Rough monster DPS, used to estimate encounter danger before the fight starts. */
-  private estimateMonsterDps(monster: Monster): number {
-    const weapon = this._currentMonsterWeapon;
-    if (!weapon) return monster.level * 2;
-
-    const avg = (weapon.minDamage + weapon.maxDamage) / 2;
-    const scaled = avg * (1 + monster.percentDmgUp / 100);
-    return weapon.attackSpeed > 0 ? scaled / weapon.attackSpeed : scaled;
+  /** @deprecated See pauseFastModeForTutorial. */
+  resumeFastModeAfterTutorial(): void {
+    this.tutorialActive = false;
   }
 
-  /**
-   * Apply the rolled encounter tier to the live monster.
-   *
-   * Only HP is scaled here; the damage and defensive sides of the tier are applied at
-   * resolution time via the affix helpers, so both this loop and the simulation share
-   * the same rules.
-   */
-  private applyEncounterToMonster(plan: EncounterPlan): void {
-    const scaledHp = Math.max(1, Math.round(this._currentMonster.maxHp * plan.powerMultiplier));
-    this._currentMonster.maxHpOverride = scaledHp;
-    this._currentMonster.currentHp = scaledHp;
-    this._currentMonster.affixes = plan.affixes;
+  /** Clear per-run state (the boss gate). Called by performRebirth. */
+  resetRunState(): void {
+    this.bossesClearedThisRun = [];
+    this.gateLevel = 0;
+    this.gateFightIndex = 0;
+    this.currentBossLevel = null;
   }
 
   /**
-   * Close out the current run, reforge, and begin the next one.
-   *
-   * All rebirth paths funnel through here so run history is recorded exactly once per
-   * rebirth. Previously `upgradeWeapon()` was called from eight separate places.
+   * Close out the current run, reforge, and begin the next one. All rebirth paths
+   * funnel through here so run history is recorded exactly once per rebirth.
    */
   performRebirth(): void {
     this.runHistory.completeRun();
     this.playerManagementService.upgradeWeapon();
+    this.resetRunState();
 
     const weapon = this.playerManagementService.player.inventorySet.slots.get('Main Hand');
     this.runHistory.startRun(
@@ -880,21 +897,12 @@ export class CombatManagerService implements OnDestroy {
     );
   }
 
-  /**
-   * Convert real elapsed milliseconds into in-game seconds.
-   * Under Fast Mode the tick is 1ms rather than 1000ms, so real time is scaled back up
-   * to keep run timings comparable across speed settings.
-   */
-  private toGameSeconds(realMs: number): number {
-    const scale = this.defaultTick === 1 ? 1000 : 1;
-    return (realMs * scale) / 1000;
-  }
-
   /** Suppress item filtering for the duration of `tutorialId`. */
   pauseFilteringForTutorial(tutorialId: string): void {
     if (this.filteringPausedForTutorialId) return;
     this.savedFilteringState = this.itemFilterService.isFiltering;
     this.filteringPausedForTutorialId = tutorialId;
+    this.filteringPausedAt = Date.now();
     this.itemFilterService.setFiltering(false);
   }
 
@@ -903,13 +911,5 @@ export class CombatManagerService implements OnDestroy {
     if (!this.filteringPausedForTutorialId) return;
     this.itemFilterService.setFiltering(this.savedFilteringState);
     this.filteringPausedForTutorialId = undefined;
-  }
-
-  resumeFastModeAfterTutorial(): void {
-    if (this.fastModePausedForTutorial) {
-      console.log('▶️ Resuming fast mode after tutorial');
-      this.is_slow_test_mode = this.savedFastModeState;
-      this.fastModePausedForTutorial = false;
-    }
   }
 }

@@ -1,0 +1,142 @@
+import { TestBed } from '@angular/core/testing';
+import { TutorialService } from './tutorial.service';
+import { GameEvent, GameEventsService } from './game-events.service';
+import { BountyService } from './bounty.service';
+
+/**
+ * Every targetElement selector in TUTORIALS, mapped to the template that renders it
+ * (built by grepping src/app/**\/*.html). Update both when a template changes.
+ */
+const KNOWN_SELECTORS: Record<string, string> = {
+  '.combat-container': 'combat-display',
+  '.player-section': 'combat-display',
+  '.comparison-container': 'player-info-panel',
+  'app-inventory': 'app.component',
+  'app-player-stats': 'app.component',
+  '.smithing-page': 'smithing',
+  '.relic-list': 'relic-page',
+  '.summary-section': 'set-conversion',
+  '.set-bonuses': 'set-conversion',
+  '.pieces-grid': 'set-conversion',
+  '.prestige-xp-display': 'prestige-page',
+  '.path-selection': 'prestige-page',
+  '.intro': 'prestige-page',
+  '.risk-section': 'encounter-panel',
+  '.speed-control': 'combat-page',
+  '.gate-banner': 'combat-display',
+  '.reforge-button': 'player-stats',
+  'app-header button[aria-label="Smithing"]': 'header',
+  'app-header button[aria-label="Relics"]': 'header',
+  'app-header button[aria-label="Item Sets"]': 'header',
+  'app-header button[aria-label="Prestige"]': 'header',
+  'app-header button[aria-label="Bestiary"]': 'header',
+  'app-header button[aria-label="Skills"]': 'header',
+  'app-header button[aria-label="Journal"]': 'header',
+};
+
+describe('TutorialService', () => {
+  let service: TutorialService;
+  let events: GameEventsService;
+  let claimable = 0;
+
+  beforeEach(() => {
+    claimable = 0;
+    TestBed.configureTestingModule({
+      providers: [{ provide: BountyService, useValue: { get claimableCount() { return claimable; } } }]
+    });
+    service = TestBed.inject(TutorialService);
+    events = TestBed.inject(GameEventsService);
+  });
+
+  afterEach(() => service.ngOnDestroy());
+
+  /** Ids that are active or waiting. */
+  const seen = (): string[] => {
+    const q = service.getQueueStatus();
+    return q.current ? [q.current, ...q.queue] : q.queue;
+  };
+
+  it('every tutorial selector is in the known template allow-list', () => {
+    for (const t of service.getTutorialList()) {
+      for (const s of t.steps) {
+        if (s.targetElement) {
+          expect(KNOWN_SELECTORS[s.targetElement]).withContext(`${t.id}/${s.id}: ${s.targetElement}`).toBeDefined();
+        }
+      }
+    }
+  });
+
+  it('new tutorials have at most 2 steps', () => {
+    for (const t of service.getTutorialList().filter(x => x.eventTrigger)) {
+      expect(t.steps.length).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it('a level-up triggers class-skills but not the level-gated ones', () => {
+    events.emit({ type: 'levelUp', level: 2 });
+    expect(seen()).toContain('class-skills');
+    expect(seen()).not.toContain('risk-speed');
+    expect(seen()).not.toContain('bestiary-intro');
+  });
+
+  it('risk-speed triggers at level 3 and bestiary at level 15', () => {
+    events.emit({ type: 'levelUp', level: 3 });
+    expect(seen()).toContain('risk-speed');
+    events.emit({ type: 'levelUp', level: 15 });
+    expect(seen()).toContain('bestiary-intro');
+  });
+
+  it('boss-gate triggers at level 25', () => {
+    events.emit({ type: 'levelUp', level: 24 });
+    expect(seen()).not.toContain('boss-gate');
+    events.emit({ type: 'levelUp', level: 25 });
+    expect(seen()).toContain('boss-gate');
+  });
+
+  it('reforge triggers on a death once the player has reached the gate', () => {
+    events.emit({ type: 'death' });
+    expect(seen()).not.toContain('reforge-intro');
+    events.emit({ type: 'levelUp', level: 25 });
+    events.emit({ type: 'death' });
+    expect(seen()).toContain('reforge-intro');
+  });
+
+  it('journal triggers when a bounty is claimable after a kill', () => {
+    const kill: GameEvent = { type: 'kill', monsterLevel: 1, rarity: 'common', tier: null, affixes: [], zoneId: 'z', isBoss: false };
+    events.emit(kill);
+    expect(seen()).not.toContain('journal-intro');
+    claimable = 1;
+    events.emit(kill);
+    expect(seen()).toContain('journal-intro');
+  });
+
+  it('skipAllTutorials terminates, leaves no current tutorial and an empty queue', () => {
+    events.emit({ type: 'levelUp', level: 30 });
+    let current: any = 'unset';
+    service.getCurrentTutorial().subscribe(t => current = t).unsubscribe();
+    expect(current).not.toBeNull();
+    service.skipAllTutorials();
+    service.skipAllTutorials();
+    service.getCurrentTutorial().subscribe(t => current = t).unsubscribe();
+    expect(current).toBeNull();
+  });
+
+  it('does not trigger when tips are off or the tutorial was already done', () => {
+    service.skipAllTutorials();
+    events.emit({ type: 'levelUp', level: 30 });
+    expect(seen()).toEqual([]);
+  });
+
+  it('event tutorials are never picked up by checkAndTriggerTutorial', () => {
+    service.checkAndTriggerTutorial(99);
+    expect(seen().filter(id => ['class-skills', 'boss-gate', 'journal-intro'].includes(id))).toEqual([]);
+  });
+
+  it('warnMissingTarget warns once per step', () => {
+    const warn = spyOn(console, 'warn');
+    const step = { id: 'x', title: '', description: '', targetElement: '.nope' };
+    service.warnMissingTarget(step);
+    service.warnMissingTarget(step);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+});

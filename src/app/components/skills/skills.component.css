@@ -36,3 +36,38 @@
 .skill-level {
   margin-right: 10px;
 }
+
+.skill-header { gap: 12px; }
+.skill-info { display: flex; flex-direction: column; min-width: 200px; }
+.skill-name { font-weight: bold; }
+.skill-meta { font-size: 0.8rem; opacity: 0.75; }
+.skill-row.locked { opacity: 0.5; }
+.respec-btn { width: auto !important; padding: 0 10px; }
+
+.cur-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* P3: header fixed, rows scroll */
+:host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
+.skill-container { height: 100%; box-sizing: border-box; overflow: hidden; }
+.skill-header { flex: 0 0 auto; }
+.skill-list { flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+.skill-list .skill-row { margin-bottom: 6px; }
+.skill-row img { width: 48px; height: 48px; }
+
+.skill-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; color: var(--text-secondary); }
+.skill-next { font-size: 12px; color: #86efac; }
+.skill-next.max { color: #facc15; }
+
+/* Rows as a left-aligned grid: icon | text | rank | + */
+.skill-list .skill-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 52px; align-items: center; gap: 10px; text-align: left; justify-content: stretch; }
+.skill-list .skill-row img { width: 44px; height: 44px; margin: 0; object-fit: contain; }
+.skill-list .skill-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.skill-list .skill-level { text-align: right; margin: 0; }
+.skill-list { align-items: stretch; }
+.skill-list .skill-row { width: 100%; max-width: 760px; box-sizing: border-box; align-self: center; }

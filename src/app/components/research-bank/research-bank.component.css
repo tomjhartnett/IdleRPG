@@ -1,0 +1,14 @@
+
+.cur-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* P3: one screen, scroll only inside the card body */
+:host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
+:host > .card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; margin: 0; }
+:host > .card > .card-header { flex: 0 0 auto; }
+:host > .card > .card-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }

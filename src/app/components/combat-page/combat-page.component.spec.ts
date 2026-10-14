@@ -53,4 +53,28 @@ describe('CombatPageComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it('always renders the prize column with the loot feed inside, so nothing shifts between fights', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const prize = host.querySelector('.left-panel');
+    expect(prize).not.toBeNull();
+    expect(prize!.querySelector('app-player-info-panel')).not.toBeNull();
+    expect(prize!.querySelector('app-loot-feed')).not.toBeNull();
+    expect(host.querySelector('.encounter-region app-wall-advisor')).not.toBeNull();
+    expect(host.querySelector('.top-row .speed-control')).not.toBeNull();
+  });
+  it("describes pace against the best boss time", () => {
+    const p = (delta: number | null) => ({ level: 10, recordSeconds: 50, currentSeconds: 60, delta });
+    expect(component.vsBestText(p(null))).toBe("");
+    expect(component.vsBestText(p(0))).toBe("Best pace");
+    expect(component.vsBestText(p(75))).toBe("1m 15s ahead of your best");
+    expect(component.vsBestText(p(-12))).toBe("12s behind your best");
+  });
+
+  it("has no vs-best chip before a boss is cleared", () => {
+    expect(component.vsBest).toBeNull();
+  });
+
+  it("exposes the selected title", () => {
+    expect(component.selectedTitle).toBeNull();
+  });
 });

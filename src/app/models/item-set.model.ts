@@ -28,6 +28,7 @@ export interface ItemSet {
   tier: 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' | 'Mythic';
   bonuses: ItemSetBonus[];  // 2-piece, 4-piece, 6-piece bonuses
   slots: string[];          // Which slots are part of this set
+  armorType?: 'Cloth' | 'Leather' | 'Mail' | 'Plate'; // Armour type of every armour piece in the set
 
   // Drop mechanics
   baseDropWeight: number;   // Base chance to drop
@@ -96,6 +97,24 @@ export function calculateSetStatBonuses(
   return bonuses;
 }
 
+/** Non-player-stat effects a set can grant (percent values; skillLevels is flat levels). */
+export const SET_EFFECT_STATS = ['critDamage', 'goldPercent', 'xpPercent', 'skillLevels'] as const;
+
+export interface SetEffects { critDamage: number; goldPercent: number; xpPercent: number; skillLevels: number; }
+
+/** Sum the effect (non-player-stat) modifiers of the active bonuses. */
+export function calculateSetEffects(
+  activeBonuses: { setId: string; bonus: ItemSetBonus }[]
+): SetEffects {
+  const out: SetEffects = { critDamage: 0, goldPercent: 0, xpPercent: 0, skillLevels: 0 };
+  activeBonuses.forEach(({ bonus }) => bonus.modifiers.forEach(m => {
+    if (m.type === 'stat' && m.stat && (SET_EFFECT_STATS as readonly string[]).includes(m.stat)) {
+      out[m.stat as keyof SetEffects] += m.value;
+    }
+  }));
+  return out;
+}
+
 /**
  * Check if a specific set bonus is active
  */
@@ -157,6 +176,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === WARRIOR SETS ===
   {
     id: 'berserker_rage',
+    armorType: 'Plate',
     name: "Berserker's Rage",
     description: 'Forged in the heat of battle, this armor channels raw fury into devastating power.',
     tier: 'Epic',
@@ -167,9 +187,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'strength',
-            value: 20,
+            value: 50,
             isPercentage: false,
-            description: '+20 Strength'
+            description: '+50 Strength'
           }
         ]
       },
@@ -177,11 +197,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
-            value: 15,
+            type: 'stat',
+            stat: 'strength',
+            value: 40,
             isPercentage: true,
-            description: '+15% Physical Damage',
-            tags: ['Physical']
+            description: '+40% Strength'
           }
         ]
       },
@@ -189,11 +209,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 25,
+            type: 'stat',
+            stat: 'critDamage',
+            value: 100,
             isPercentage: true,
-            description: '+25% Damage when below 50% HP',
-            tags: ['Physical', 'Conditional']
+            description: '+100% Critical Damage'
           }
         ]
       }
@@ -205,6 +225,7 @@ export const ITEM_SETS: ItemSet[] = [
 
   {
     id: 'guardian_bulwark',
+    armorType: 'Plate',
     name: "Guardian's Bulwark",
     description: 'Ancient plates blessed by protectors, offering unbreakable defense.',
     tier: 'Epic',
@@ -215,9 +236,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'armor',
-            value: 50,
+            value: 150,
             isPercentage: false,
-            description: '+50 Armor'
+            description: '+150 Armor'
           }
         ]
       },
@@ -227,9 +248,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'stamina',
-            value: 15,
+            value: 40,
             isPercentage: true,
-            description: '+15% Stamina',
+            description: '+40% Stamina',
             tags: ['Defensive']
           }
         ]
@@ -238,11 +259,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 10,
+            type: 'stat',
+            stat: 'armor',
+            value: 70,
             isPercentage: true,
-            description: 'Reduce all damage taken by 10%',
-            tags: ['Defensive']
+            description: '+70% Armor'
           }
         ]
       }
@@ -255,6 +276,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === ROGUE SETS ===
   {
     id: 'shadow_dance',
+    armorType: 'Leather',
     name: 'Shadow Dance',
     description: 'Woven from darkness itself, these leathers blur the line between seen and unseen.',
     tier: 'Epic',
@@ -265,9 +287,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'agility',
-            value: 20,
+            value: 40,
             isPercentage: false,
-            description: '+20 Agility'
+            description: '+40 Agility'
           }
         ]
       },
@@ -276,11 +298,10 @@ export const ITEM_SETS: ItemSet[] = [
         modifiers: [
           {
             type: 'stat',
-            stat: 'critChance',
-            value: 10,
-            isPercentage: false,
-            description: '+10% Critical Strike Chance',
-            tags: ['Critical']
+            stat: 'crit',
+            value: 60,
+            isPercentage: true,
+            description: '+60% Critical Strike rating (more crit chance)'
           }
         ]
       },
@@ -288,11 +309,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'damage',
-            value: 50,
+            type: 'stat',
+            stat: 'critDamage',
+            value: 100,
             isPercentage: true,
-            description: '+50% Critical Strike Damage',
-            tags: ['Critical']
+            description: '+100% Critical Damage'
           }
         ]
       }
@@ -304,6 +325,7 @@ export const ITEM_SETS: ItemSet[] = [
 
   {
     id: 'assassins_whisper',
+    armorType: 'Leather',
     name: "Assassin's Whisper",
     description: 'Deadly precision embodied in steel and shadow.',
     tier: 'Legendary',
@@ -312,11 +334,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 2,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'dodge',
             value: 10,
             isPercentage: true,
-            description: '+10% Damage from Behind',
-            tags: ['Physical', 'Positional']
+            description: '+10% Dodge rating'
           }
         ]
       },
@@ -324,11 +346,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'skill',
-            value: 20,
-            isPercentage: true,
-            description: '+20% Skill Damage',
-            tags: ['Skill', 'Damage']
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
+            isPercentage: false,
+            description: '+1 level to all your unlocked skills'
           }
         ]
       },
@@ -336,11 +358,18 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 100,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
             isPercentage: false,
-            description: 'Skills cost 0 resources for 5 seconds after killing an enemy',
-            tags: ['Skill', 'Special']
+            description: '+1 more skill level (+2 total from this set)'
+          },
+          {
+            type: 'stat',
+            stat: 'xpPercent',
+            value: 10,
+            isPercentage: true,
+            description: '+10% XP'
           }
         ]
       }
@@ -353,6 +382,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === MAGE SETS ===
   {
     id: 'arcane_ascendance',
+    armorType: 'Cloth',
     name: 'Arcane Ascendance',
     description: 'Robes pulsing with raw magical energy, channeling the very essence of arcane power.',
     tier: 'Epic',
@@ -373,11 +403,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'intellect',
             value: 15,
             isPercentage: true,
-            description: '+15% Magical Damage',
-            tags: ['Magical']
+            description: '+15% Intellect'
           }
         ]
       },
@@ -385,11 +415,18 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 30,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
+            isPercentage: false,
+            description: '+1 level to all your unlocked skills'
+          },
+          {
+            type: 'stat',
+            stat: 'spirit',
+            value: 20,
             isPercentage: true,
-            description: 'Magical skills have 30% chance to cost no mana',
-            tags: ['Magical', 'Skill']
+            description: '+20% Spirit'
           }
         ]
       }
@@ -401,6 +438,7 @@ export const ITEM_SETS: ItemSet[] = [
 
   {
     id: 'elementalists_wrath',
+    armorType: 'Mail',
     name: "Elementalist's Wrath",
     description: 'Infused with the fury of fire, frost, and lightning.',
     tier: 'Legendary',
@@ -411,9 +449,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'spirit',
-            value: 15,
+            value: 10,
             isPercentage: true,
-            description: '+15% Spirit',
+            description: '+10% Spirit',
             tags: ['Magical']
           }
         ]
@@ -422,11 +460,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
-            value: 25,
+            type: 'stat',
+            stat: 'intellect',
+            value: 18,
             isPercentage: true,
-            description: '+25% AOE Damage',
-            tags: ['Magical', 'AOE']
+            description: '+18% Intellect'
           }
         ]
       },
@@ -434,11 +472,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 100,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 2,
             isPercentage: false,
-            description: 'AOE skills hit 50% more enemies',
-            tags: ['Magical', 'AOE']
+            description: '+2 levels to all your unlocked skills'
           }
         ]
       }
@@ -451,6 +489,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === UNIVERSAL SET ===
   {
     id: 'eternal_wanderer',
+    armorType: 'Mail',
     name: 'Eternal Wanderer',
     description: 'Timeless equipment that adapts to any fighting style.',
     tier: 'Mythic',
@@ -460,11 +499,17 @@ export const ITEM_SETS: ItemSet[] = [
         modifiers: [
           {
             type: 'stat',
-            stat: 'all_stats',
-            value: 10,
+            stat: 'strength',
+            value: 8,
             isPercentage: true,
-            description: '+10% to All Stats',
-            tags: ['Universal']
+            description: '+8% Strength'
+          },
+          {
+            type: 'stat',
+            stat: 'agility',
+            value: 8,
+            isPercentage: true,
+            description: '+8% Agility'
           }
         ]
       },
@@ -472,11 +517,39 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
-            value: 20,
+            type: 'stat',
+            stat: 'goldPercent',
+            value: 6,
             isPercentage: true,
-            description: '+20% All Damage',
-            tags: ['Universal']
+            description: '+6% Gold'
+          },
+          {
+            type: 'stat',
+            stat: 'xpPercent',
+            value: 6,
+            isPercentage: true,
+            description: '+6% XP'
+          },
+          {
+            type: 'stat',
+            stat: 'spirit',
+            value: 5,
+            isPercentage: true,
+            description: '+5% Spirit'
+          },
+          {
+            type: 'stat',
+            stat: 'intellect',
+            value: 5,
+            isPercentage: true,
+            description: '+5% Intellect'
+          },
+          {
+            type: 'stat',
+            stat: 'stamina',
+            value: 5,
+            isPercentage: true,
+            description: '+5% Stamina'
           }
         ]
       },
@@ -484,11 +557,18 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 100,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
             isPercentage: false,
-            description: 'Gain the 2-piece bonus of all other sets you have equipped',
-            tags: ['Universal', 'Special']
+            description: '+1 level to all your unlocked skills'
+          },
+          {
+            type: 'stat',
+            stat: 'stamina',
+            value: 5,
+            isPercentage: true,
+            description: '+5% Stamina (more HP)'
           }
         ]
       }

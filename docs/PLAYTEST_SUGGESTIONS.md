@@ -1,3 +1,5 @@
+> Historical: written before the overhaul (branch `claude/overhaul`). See `docs/GAME_OVERVIEW.md` for the current game.
+
 > ⚠️ **Superseded by [DEV_REVIEW.md](./DEV_REVIEW.md).**
 > This is the raw session log from the original playthrough, kept for its measurements and
 > timings. Every finding has been carried forward, re-verified and re-prioritised in

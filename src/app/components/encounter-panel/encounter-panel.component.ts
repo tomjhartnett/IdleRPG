@@ -59,6 +59,15 @@ export class EncounterPanelComponent {
     return this.combatService._currentMonster?.rarity ?? 'Common';
   }
 
+  get rareSpawn(): 'goblin' | 'mimic' | null {
+    return this.combatService.rareSpawn;
+  }
+
+  /** Seconds before a Treasure Goblin escapes, or null. */
+  get goblinSecondsLeft(): number | null {
+    return this.combatService.goblinSecondsLeft;
+  }
+
   get tier(): EncounterTier | null {
     return this.combatService.currentEncounter?.tier ?? null;
   }
@@ -81,13 +90,18 @@ export class EncounterPanelComponent {
     return Math.round((this.lootMultiplier - 1) * 100);
   }
 
-  get affixes(): { name: string; description: string; counters: string }[] {
+  get affixes(): { name: string; description: string; counters: string; icon: string }[] {
     const ids = (this.combatService.currentEncounter?.affixes ?? []) as AffixId[];
     return ids.map(id => ({
       name: MONSTER_AFFIXES[id].name,
       description: MONSTER_AFFIXES[id].description,
-      counters: MONSTER_AFFIXES[id].counters
+      counters: MONSTER_AFFIXES[id].counters,
+      icon: `assets/gen/ui/afx_${id}.webp`
     }));
+  }
+
+  get isDangerous(): boolean {
+    return this.danger === 'Dangerous';
   }
 
   get dangerClass(): string {

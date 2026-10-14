@@ -1,4 +1,4 @@
-import { runSimulation } from './sim-engine';
+import { classParity, reforgeLoop, runSimulation } from './sim-engine';
 import { SimConfig, SimResult } from './sim-types';
 
 /**
@@ -99,6 +99,12 @@ describe('Balance report', () => {
     });
 
     expect(r.samples.length).toBeGreaterThan(0);
+
+    // First purchase of each sink, per seed (targets: reinforce ~8-10, research ~20).
+    const runs = [1, 2, 3, 4, 5].map(seed => runSimulation({ ...BASE, seed, targetLevel: 40, sampleEveryFights: 0 }));
+    const lv = (v: number | null) => v === null ? '-' : String(v);
+    line('first reinforce at level (seeds 1-5): ' + runs.map(x => lv(x.firstReinforceLevel)).join(' / '));
+    line('first research at level (seeds 1-5):  ' + runs.map(x => lv(x.firstResearchLevel)).join(' / '));
   });
 
   it('prints the risk policy comparison', () => {
@@ -163,6 +169,37 @@ describe('Balance report', () => {
     }
 
     expect(true).toBe(true);
+  });
+  it('prints CLASS PARITY (wall and fights to 60 per class, seeds 1-3)', () => {
+    line('');
+    line('='.repeat(100));
+    line('CLASS PARITY - Balanced, rank 0, median of seeds 1-5');
+    line('='.repeat(100));
+    line('class    wall(median)  per seed        fights-to-60(median)  per seed');
+    for (const r of classParity([1, 2, 3, 4, 5])) {
+      line(r.playerClass.padEnd(9) + String(r.wallMedian).padEnd(14) + r.walls.join(' / ').padEnd(16) +
+        String(r.fightsMedian).padEnd(22) + r.fightsTo60.join(' / '));
+    }
+    expect(true).toBe(true);
+  });
+
+  it('prints the REFORGE LOOP (wall per rank, fights per run, % of fights to the old wall)', () => {
+    line('');
+    line('='.repeat(100));
+    line('REFORGE LOOP - Balanced, reforge after 250 fights without a level, median of seeds 1-5');
+    line('fights-to-wall: fights the run took to first reach its own wall.');
+    line('to-old-wall: fights this run took to reach the previous wall, as a share of the fights');
+    line('the previous run needed for it (50% = twice as fast).');
+    line('='.repeat(100));
+    line('rank   wall   per seed                 fights-to-wall(median)  to-old-wall');
+
+    const rows = reforgeLoop([1, 2, 3, 4, 5], 6);
+    rows.forEach(r => line(
+      String(r.rank).padEnd(7) + String(r.wallMedian).padEnd(7) + r.walls.join(' / ').padEnd(25) +
+      String(median(r.fightsToWall)).padEnd(24) + (r.rank === 0 ? '-' : pct(r.prevWallRatio))
+    ));
+
+    expect(rows.length).toBe(6);
   });
 });
 

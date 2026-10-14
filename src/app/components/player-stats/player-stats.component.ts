@@ -1,6 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
+import {compactNumber} from "../../pipes/compact-number.pipe";
+import {OfflineProgressService} from "../../services/offline-progress.service";
 import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.component";
 
 @Component({
@@ -58,13 +60,13 @@ export class PlayerStatsComponent implements OnInit {
     return this.playerManagementService.player.totalArmor;
   }
   get critChance(): string {
-    return this.playerManagementService.player.critChance.toFixed(2);
+    return this.fixed1(this.playerManagementService.player.critChance);
   }
   get dodgeChance(): string {
-    return this.playerManagementService.player.dodgeChance.toFixed(2);
+    return this.fixed1(this.playerManagementService.player.dodgeChance);
   }
   get avgDR(): string {
-    return this.playerManagementService.player.avgDR;
+    return this.fixed1(Number(this.playerManagementService.player.avgDR));
   }
   get attacks(): { minDmg: number, maxDmg: number, attSpd: number }[] {
     return this.playerManagementService.attacks;
@@ -84,16 +86,51 @@ export class PlayerStatsComponent implements OnInit {
   get canUndoEquip(): boolean {
     return !!this.playerManagementService.lastReplacedItem
   }
-  get EHP(): string {
-    return this.playerManagementService.player.EHP.toFixed(0);
+  get EHP(): number {
+    return this.playerManagementService.player.EHP;
   }
   get gold(): string {
     return this.playerManagementService.gold.toFixed(0);
   }
+  get goldValue(): number {
+    return this.playerManagementService.gold;
+  }
+  /** XP progress through the current level, 0-100, safe for a zero or invalid requirement. */
+  get xpPercent(): number {
+    const need = this.xpToNextLevel;
+    if (!isFinite(need) || need <= 0 || !isFinite(this.currentXP)) return 0;
+    return Math.max(0, Math.min(100, Math.floor((this.currentXP / need) * 100)));
+  }
+
+  /** Stored rested XP (bonus XP on kills until used up). */
+  get restedXp(): number {
+    const v = this.offlineProgress.restedXp;
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  /** Width of the rested segment as a percent of the bar, starting where current XP ends. */
+  get restedPercent(): number {
+    const need = this.xpToNextLevel;
+    if (!isFinite(need) || need <= 0 || this.restedXp <= 0) return 0;
+    const filled = Math.min(100, (this.currentXP / need) * 100);
+    return Math.max(0, Math.min(100 - filled, (this.restedXp / need) * 100));
+  }
+
+  private fixed1(v: number): string {
+    return typeof v === 'number' && isFinite(v) ? v.toFixed(1) : '—';
+  }
+  attackSpeed(a: { attSpd: number }): string {
+    return a.attSpd > 0 && isFinite(a.attSpd) ? a.attSpd.toFixed(2) : '—';
+  }
+  dps(a: { minDmg: number, maxDmg: number, attSpd: number }): string {
+    if (!(a.attSpd > 0) || !isFinite(a.attSpd)) return '—';
+    const v = (a.minDmg + a.maxDmg) / a.attSpd;
+    return isFinite(v) ? compactNumber(Math.round(v * 100) / 100, 2) : '—';
+  }
 
   constructor(
     private playerManagementService: PlayerManagementService,
-    private combatManagerService: CombatManagerService
+    private combatManagerService: CombatManagerService,
+    private offlineProgress: OfflineProgressService
   ) { }
 
   ngOnInit(): void {

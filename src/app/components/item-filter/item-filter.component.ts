@@ -2,6 +2,15 @@ import {Component, OnInit} from '@angular/core';
 import {ItemFilterService, Stat} from "../../services/item-filter.service";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
+export type FilterPreset = 'DPS' | 'Tank' | 'Balanced';
+
+/** Weight per stat for each preset. Stats not listed get 1. */
+export const FILTER_PRESETS: Record<FilterPreset, Partial<Record<string, number>>> = {
+  DPS:      { Strength: 3, Agility: 3, Intellect: 1, Stamina: 1, Spirit: 0, Armor: 0, MinDmg: 2, MaxDmg: 2, AttSpd: 1 },
+  Tank:     { Strength: 1, Agility: 1, Intellect: 0, Stamina: 3, Spirit: 1, Armor: 3, MinDmg: 1, MaxDmg: 1, AttSpd: 1 },
+  Balanced: {}
+};
+
 @Component({
   selector: 'app-item-filter',
   templateUrl: './item-filter.component.html',
@@ -9,6 +18,7 @@ import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 })
 export class ItemFilterComponent implements OnInit {
   title = 'Item Filter Settings';
+  readonly presetNames: FilterPreset[] = ['DPS', 'Tank', 'Balanced'];
   weights: { stat: Stat, weight: number}[] = [];
 
   get autoFilterItems(): boolean {
@@ -41,6 +51,23 @@ export class ItemFilterComponent implements OnInit {
       // Apply saved auto-upgrade set items state
       this.itemFilterService.setAutoUpgradeSetItems(settings.itemFilter.autoUpgradeSetItems ?? true);
     }
+  }
+
+  private presetWeight(preset: FilterPreset, stat: string): number {
+    return FILTER_PRESETS[preset][stat] ?? 1;
+  }
+
+  /** Which preset the current weights match, or Custom. */
+  get activePreset(): FilterPreset | 'Custom' {
+    for (const p of this.presetNames) {
+      if (this.weights.every(w => Number(w.weight) === this.presetWeight(p, w.stat))) return p;
+    }
+    return 'Custom';
+  }
+
+  applyPreset(preset: FilterPreset): void {
+    this.weights.forEach(w => w.weight = this.presetWeight(preset, w.stat));
+    this.itemFilterService.setWeights(this.weights);
   }
 
   autoEquip(): void {

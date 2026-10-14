@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Optional } from '@angular/core';
 import {BehaviorSubject, Observable, Subject} from "rxjs";
+import {PrestigeService} from "./prestige.service";
+import {GameEventsService} from "./game-events.service";
 
 export interface Relic {
   id: string;
@@ -28,8 +30,11 @@ export class RelicManagerService {
   private equipped$ = new BehaviorSubject<string | null>(this.equippedId);
   private ascendedSubject = new Subject<Relic>();
   public ascended$: Observable<Relic> = this.ascendedSubject.asObservable();
+  /** Fires on relic level-up, equip and ascend, so stat bonuses can be recomputed. */
+  private changedSubject = new Subject<void>();
+  public changed$: Observable<void> = this.changedSubject.asObservable();
 
-  constructor() {
+  constructor(private prestige: PrestigeService = new PrestigeService(), @Optional() private events?: GameEventsService) {
     this.relics = RelicManagerService.createDefaultRelics();
     this.relics$ = new BehaviorSubject<Relic[]>([...this.relics]);
   }
@@ -115,6 +120,7 @@ export class RelicManagerService {
     this.equippedId = null;
     this.relics$.next([...this.relics]);
     this.equipped$.next(null);
+    this.changedSubject.next();
   }
 
   /** XP required for next level */
@@ -161,6 +167,7 @@ export class RelicManagerService {
     if (!relic || relic.ascended) return;
     this.equippedId = id;
     this.equipped$.next(this.equippedId);
+    this.changedSubject.next();
   }
 
   /** Sum of all +EXP% from ascended or equipped relics */
@@ -215,13 +222,13 @@ export class RelicManagerService {
   get totalRareDropBonus(): number {
     return this.relics
       .filter(r => (r.ascended || r.id === this.equippedId) && r.id === 'r16')
-      .reduce((sum, r) => sum + (0.0005 * r.level), 0);
+      .reduce((sum, r) => sum + (0.0005 * r.level), 0) + this.prestige.getTotals().rareDrop;
   }
 
   get totalCritDmgBonus(): number {
     return this.relics
       .filter(r => (r.ascended || r.id === this.equippedId) && r.id === 'r10')
-      .reduce((sum, r) => sum + 0.002 * r.level, 0);
+      .reduce((sum, r) => sum + 0.002 * r.level, 0) + this.prestige.getTotals().critDmg;
   }
 
   addExp(amount: number) {
@@ -229,14 +236,17 @@ export class RelicManagerService {
     const targets = this.relics.filter(r => r.ascended || r.id === this.equippedId);
     let ascendedRelic: Relic | null = null;
     const hadSelection = !!this.equippedId;
+    const xpGain = amount * (1 + this.prestige.getTotals().relicXp);
+    let leveled = false;
 
     // 2) Award XP & handle level‑ups/ascension
     for (const relic of targets) {
-      relic.xp += amount;
+      relic.xp += xpGain;
 
       while (relic.xp >= relic.xpToNext) {
         relic.xp -= relic.xpToNext;
         relic.level++;
+        leveled = true;
         relic.xpToNext = this.getXpToNext(relic.level);
 
         if (relic.level === 50 && !relic.ascended) {
@@ -263,6 +273,12 @@ export class RelicManagerService {
     // 5) Notify ascension (flash) if any
     if (ascendedRelic) {
       this.ascendedSubject.next(ascendedRelic);
+      this.events?.emit({ type: 'relicAscended', id: ascendedRelic.id });
+    }
+
+    // 6) Anything that changes a relic's level or the equipped set needs a bonus recompute
+    if (leveled || ascendedRelic || !hadSelection) {
+      this.changedSubject.next();
     }
   }
 }

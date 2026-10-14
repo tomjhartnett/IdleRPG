@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
+import {PrestigeService} from "../../services/prestige.service";
+import {reinforceCost} from "../../engine/economy";
 
 @Component({
   selector: 'app-smithing',
@@ -8,7 +10,15 @@ import {PlayerManagementService} from "../../services/player-management.service"
   styleUrls: ['./smithing.component.css']
 })
 export class SmithingComponent implements OnInit {
-  selectedItem?: Item;
+  /**
+   * The selected SLOT, not the item object: set pieces are re-made on level-up and auto-equip
+   * swaps gear, so a remembered object goes stale and upgrades spent gold on an unequipped copy.
+   */
+  selectedSlot?: string;
+
+  get selectedItem(): Item | undefined {
+    return this.selectedSlot ? this.playerService.playerSet.slots.get(this.selectedSlot) : undefined;
+  }
   slotOrder = ["Head", "Neck", "Shoulders", "Back", "Chest", "Wrists", "Hands", "Waist", "Legs", "Feet", "Finger", "Trinket", "Main Hand", "Off Hand"];
 
   get gold(): number {
@@ -21,20 +31,75 @@ export class SmithingComponent implements OnInit {
     return [allItems.slice(0, 7), allItems.slice(7, 14)];
   }
 
-  constructor(public playerService: PlayerManagementService) {}
+  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService) {}
 
   ngOnInit(): void {
   }
 
+  /**
+   * slotRows builds fresh arrays on every change-detection pass (the combat loop runs one every
+   * 100ms). Tracking rows and slots by position keeps the DOM stable, so slots stop flickering
+   * and clicks land.
+   */
+  trackByIndex(index: number): number {
+    return index;
+  }
+
   selectItem(item: Item) {
-    this.selectedItem = item;
+    this.selectedSlot = item.slot;
+  }
+
+  /**
+   * The level smithing is priced at. Set pieces scale with the player and keep their +N, so
+   * pricing them at their current (post-rebirth) level would let you smith a level-1 copy
+   * cheaply and carry the +N up. Price at the highest level the piece has reached instead.
+   */
+  pricedItem(item: Item): { level: number } {
+    const vaulted = item.setId ? this.playerService.setVault?.sets?.[item.setId]?.[item.slot] : undefined;
+    return { level: Math.max(item.level || 1, vaulted?.level || 0) };
   }
 
   getUpgradeCost(item: Item): number {
-    const reinforce = item.reinforceLevel || 0;
-    // Item levels can be fractional, so round up - otherwise fractional costs leak
-    // into the gold total and it stops displaying as a whole number.
-    return Math.ceil(item.level * (reinforce + 1));
+    return reinforceCost(this.pricedItem(item), item.reinforceLevel || 0, this.prestige.smithCostMultiplier);
+  }
+
+  /** Cost of the next `count` levels in a row (each level costs more than the last). */
+  getBulkCost(item: Item, count: number): number {
+    let total = 0;
+    const mult = this.prestige.smithCostMultiplier;
+    const start = item.reinforceLevel || 0;
+    for (let i = 0; i < count; i++) {
+      total += reinforceCost(this.pricedItem(item), start + i, mult);
+    }
+    return total;
+  }
+
+  /** How many levels the current gold can buy, up to `limit`. */
+  affordableLevels(item: Item, limit: number = 1000): number {
+    let gold = this.gold;
+    let n = 0;
+    const mult = this.prestige.smithCostMultiplier;
+    const start = item.reinforceLevel || 0;
+    while (n < limit) {
+      const cost = reinforceCost(this.pricedItem(item), start + n, mult);
+      if (gold < cost) break;
+      gold -= cost;
+      n++;
+    }
+    return n;
+  }
+
+  /** Buy up to `count` levels (or as many as affordable when count is 'max'). Returns levels bought. */
+  upgradeSelectedItemBy(count: number | 'max'): number {
+    const item = this.selectedItem;
+    if (!item) return 0;
+    const n = count === 'max' ? this.affordableLevels(item) : Math.min(count, this.affordableLevels(item, count));
+    if (n <= 0) return 0;
+    const cost = this.getBulkCost(item, n);
+    this.playerService.gold = Math.max(0, Math.round(this.playerService.gold - cost));
+    item.reinforceLevel = (item.reinforceLevel || 0) + n;
+    this.playerService.notifyReinforced(item.reinforceLevel);
+    return n;
   }
 
   getBoostedStats(item: Item): { name: string; amount: number }[] {
@@ -136,10 +201,6 @@ export class SmithingComponent implements OnInit {
 
   upgradeSelectedItem(): void {
     if (!this.selectedItem) return;
-    const cost = this.getUpgradeCost(this.selectedItem);
-    if (this.gold < cost) return;
-
-    this.playerService.gold = Math.max(0, Math.round(this.playerService.gold - cost));
-    this.selectedItem.reinforceLevel = (this.selectedItem.reinforceLevel || 0) + 1;
+    this.upgradeSelectedItemBy(1);
   }
 }

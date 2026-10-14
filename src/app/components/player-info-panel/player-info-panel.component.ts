@@ -21,6 +21,10 @@ export class PlayerInfoPanelComponent {
 
   hoveredItem: Item | null | undefined = null;
 
+  /** Tooltip sits up and to the left of the cursor so it never covers the Equip / Discard buttons below the items. */
+  get tooltipX(): number { return Math.max(8, this.mouseX - 290); }
+  get tooltipY(): number { return Math.max(8, this.mouseY - 180); }
+
   get shouldShowComparison(): boolean {
     // Only show comparison if:
     // 1. There's a reward item

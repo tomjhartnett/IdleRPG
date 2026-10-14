@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_plate_cloth_02",
+  "category": "items",
+  "cells": [
+    "arm3_sallet",
+    "arm3_besagew",
+    "arm3_plackart",
+    "arm3_rerebrace",
+    "arm3_gadlings",
+    "arm3_tace",
+    "arm3_tasset",
+    "arm3_warboots",
+    "arm3_turban",
+    "arm3_shawl",
+    "arm3_doublet",
+    "arm3_wristlets",
+    "arm3_fingerless",
+    "arm3_bandolier",
+    "arm3_skirt",
+    "arm3_clothshoes",
+    "acc3_goldchain",
+    "acc3_feathers",
+    "acc3_coin",
+    "acc3_shells",
+    "acc3_sapphire",
+    "acc3_braided",
+    "acc3_thorn",
+    "acc3_amberring"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

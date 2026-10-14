@@ -1,27 +1,57 @@
 <div class="bestiary-container">
-  <h2 class="bestiary-title">📖 Bestiary (unlocks at level {{bestiaryLevel}})</h2>
+  <h2 class="bestiary-title">📖 Bestiary: {{ totalDiscovered }} / {{ totalCount }} discovered</h2>
 
-  <div class="bestiary-help">
+  <details class="bestiary-help">
+    <summary>How it works</summary>
     <p><strong>Kill unique monster affixes to gain permanent bonuses!</strong></p>
-    <p class="small-text">Only kills at or above your highest level count. Bonuses stack and persist through rebirth.</p>
+    <p class="small-text">Only kills at or above your highest level count. Bonuses stack and persist through rebirth.
+      Affix kills so far: {{ fmt(bestiaryLevel) }}.</p>
+    <table class="bestiary-table" *ngIf="bestiaryData.length">
+      <tr><th>Affix</th><th>Stat</th><th>#</th><th>Bonus</th></tr>
+      <tr *ngFor="let entry of bestiaryData">
+        <td>{{ entry.suffix }}</td>
+        <td>{{ entry.bonus.stat }}</td>
+        <td>{{ fmt(entry.count) }}</td>
+        <td>
+          <span *ngIf="entry.bonus.flat * entry.count > 0">+{{ fmt(entry.bonus.flat * entry.count) }}</span>
+          <span *ngIf="entry.bonus.flat * entry.count > 0 && entry.bonus.percent * entry.count > 0">, </span>
+          <span *ngIf="entry.bonus.percent * entry.count > 0">+{{ (entry.bonus.percent * entry.count * 100) | number:'1.0-2' }}%</span>
+        </td>
+      </tr>
+    </table>
+  </details>
+
+  <div class="zones-scroll">
+  <section *ngFor="let z of zoneViews; trackBy: trackZone" class="zone" [class.locked]="z.locked" [class.current]="z.current"
+           [attr.data-zone]="z.zone.id">
+    <header class="zone-header">
+      <div>
+        <h3 class="zone-name">{{ z.locked ? '🔒 ' : '' }}{{ z.zone.name }}</h3>
+        <div class="zone-band">Levels {{ z.zone.minLevel }}-{{ z.zone.maxLevel }}</div>
+      </div>
+      <div class="zone-meta">
+        <span class="zone-current" *ngIf="z.current">Current zone</span>
+        <span class="zone-stats">{{ z.discoveredCount }}/{{ z.creatures.length }} creatures, boss {{ z.bossDefeated ? 'defeated' : 'alive' }}</span>
+      </div>
+    </header>
+
+    <div class="card-grid">
+      <div *ngFor="let c of z.creatures" class="card creature" [class.undiscovered]="!c.discovered || z.locked"
+           [attr.data-creature]="c.name">
+        <img class="portrait" [class.silhouette]="!c.discovered || z.locked" [src]="c.image" alt="">
+        <div class="card-name">{{ (c.discovered && !z.locked) ? c.name : '???' }}</div>
+        <div class="card-sub" *ngIf="!c.discovered || z.locked">Level {{ c.unlockLevel }}</div>
+        <div class="card-sub kill-count" *ngIf="c.discovered && !z.locked">{{ c.kills | number:'1.0-0' }} kills</div>
+      </div>
+
+      <div class="card boss" [class.defeated]="z.bossDefeated" [class.undiscovered]="!z.bossSeen || z.locked"
+           [attr.data-creature]="z.zone.boss">
+        <img class="portrait" [class.silhouette]="!z.bossSeen || z.locked" [src]="z.bossImage" alt="">
+        <div class="card-name">{{ (z.bossSeen && !z.locked) ? z.zone.boss : '???' }}</div>
+        <div class="card-sub boss-status">{{ z.bossDefeated ? 'Defeated (first clear)' : 'Boss, level ' + z.bossLevel }}</div>
+        <div class="card-sub kill-count" *ngIf="z.bossKills > 0 && !z.locked">{{ z.bossKills | number:'1.0-0' }} kills</div>
+      </div>
+    </div>
+  </section>
   </div>
-
-  <table class="bestiary-table">
-    <tr>
-      <th>Affix</th>
-      <th>Stat</th>
-      <th>#</th>
-      <th>Bonus</th>
-    </tr>
-    <tr *ngFor="let entry of bestiaryData">
-      <td>{{ entry.suffix }}</td>
-      <td>{{ entry.bonus.stat }}</td>
-      <td>{{ entry.count }}</td>
-      <td>
-        +{{ entry.bonus.flat * entry.count }},
-        +{{ (entry.bonus.percent * entry.count * 100) | number:'1.0-2' }}%
-      </td>
-    </tr>
-  </table>
 </div>
-

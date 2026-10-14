@@ -1,0 +1,9 @@
+<div class="skill-bar" *ngIf="slots.length" role="list" aria-label="Skills">
+  <div *ngFor="let s of slots; trackBy: trackById" class="skill" role="listitem"
+       [class.cooling]="s.remaining > 0" [class.no-mana]="!s.affordable" [class.cast]="s.justCast"
+       [title]="label(s)" [attr.aria-label]="label(s)">
+    <img [src]="s.icon" alt="" (error)="hideBroken($event)">
+    <span class="sweep" [style.background]="sweepStyle(s)"></span>
+    <span class="cd" *ngIf="s.remaining >= 0.5">{{ s.remaining | number:'1.0-0' }}</span>
+  </div>
+</div>

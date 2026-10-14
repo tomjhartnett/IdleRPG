@@ -7,6 +7,7 @@
  */
 
 import { Item } from './item.model';
+import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
 
 /**
  * Vault storage structure: setId -> slot -> Item
@@ -117,9 +118,15 @@ export function swapSetItem(
   // Put vaulted item in play
   const itemToEquip = deepCopyItem(vaultedItem);
 
-  // If equipped item is a set item, update vault
+  // If the equipped item is a set item it takes the vault slot, whatever its level, so the
+  // piece being swapped out keeps its own level and reinforcement (deepCopy preserves both).
+  // The equipped copy above keeps the reinforcement of the vaulted piece.
   if (equippedItem && equippedItem.setId) {
-    addOrUpgradeSetItem(vault, equippedItem);
+    if (!vault.sets[equippedItem.setId]) {
+      vault.sets[equippedItem.setId] = {};
+    }
+    vault.sets[equippedItem.setId][equippedItem.slot] = deepCopyItem(equippedItem);
+    vault.lastModified = Date.now();
   }
 
   return itemToEquip;
@@ -175,10 +182,14 @@ function deepCopyItem(item: Item): Item {
  * Serialize vault for storage
  */
 export function serializeVault(vault: SetVault): any {
-  return {
-    sets: vault.sets,
-    lastModified: vault.lastModified
-  };
+  const sets: { [setId: string]: { [slot: string]: SerializedItem | null } } = {};
+  Object.entries(vault.sets).forEach(([setId, slots]) => {
+    sets[setId] = {};
+    Object.entries(slots).forEach(([slot, item]) => {
+      sets[setId][slot] = item ? serializeItem(item) : null;
+    });
+  });
+  return { sets, lastModified: vault.lastModified };
 }
 
 /**
@@ -200,9 +211,11 @@ export function deserializeVault(data: any): SetVault {
 
     Object.entries(slots).forEach(([slot, itemData]: [string, any]) => {
       if (itemData) {
-        // Restore item prototype chain
-        const item = Object.assign(Object.create(Item.prototype), itemData);
-        vault.sets[setId][slot] = item;
+        try {
+          vault.sets[setId][slot] = deserializeItem(toSerialized(itemData));
+        } catch (e) {
+          console.warn(`Skipping unreadable vault item ${setId}/${slot}`, e);
+        }
       }
     });
   });
@@ -210,3 +223,45 @@ export function deserializeVault(data: any): SetVault {
   return vault;
 }
 
+
+/**
+ * Older saves stored the raw item object without a `type` tag. Infer the subclass from its fields.
+ */
+function toSerialized(d: any): SerializedItem {
+  if (d.type === 'Weapon' || d.type === 'Armor' || d.type === 'Shield') {
+    return d as SerializedItem;
+  }
+  const base = { ...d, reinforceLevel: d.reinforceLevel ?? 0 };
+  if (d._minDamage !== undefined) {
+    return { ...base, type: 'Weapon', minDamage: d._minDamage, maxDamage: d._maxDamage, attackSpeed: d._attackSpeed,
+      maxMinDamage: d._maxMinDamage, maxMaxDamage: d._maxMaxDamage, maxAttackSpeed: d._maxAttackSpeed } as SerializedItem;
+  }
+  const type = d.armorType !== undefined ? 'Armor' : 'Shield';
+  return { ...base, type, armor: d._armor, maxArmor: d._maxArmor } as SerializedItem;
+}
+
+/** Set tokens spent on one random set piece roll. */
+export const SET_ROLL_COST = 15;
+
+export interface UnownedSetPiece { setId: string; slot: string; }
+
+/**
+ * Every set piece the player does not own: not in the vault and not worn.
+ * Takes the sets as plain {id, slots} so it stays free of the set data module.
+ */
+export function listUnownedSetPieces(
+  vault: SetVault,
+  equipped: Map<string, { setId?: string } | null | undefined> | undefined,
+  sets: { id: string; slots: string[] }[]
+): UnownedSetPiece[] {
+  const out: UnownedSetPiece[] = [];
+  for (const set of sets) {
+    for (const slot of set.slots) {
+      const worn = equipped?.get(slot);
+      if (worn && worn.setId === set.id) continue;
+      if (getSetItem(vault, set.id, slot)) continue;
+      out.push({ setId: set.id, slot });
+    }
+  }
+  return out;
+}

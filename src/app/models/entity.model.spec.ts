@@ -9,6 +9,10 @@ describe('Entity (via Player)', () => {
   beforeEach(() => {
     inventorySet = new InventorySet([]);
     player = new Player(inventorySet, 1);
+    // These stat tests predate classes (D7): pin the old flat 5-per-level spread.
+    spyOnProperty(player, 'classSpread', 'get').and.returnValue({ strength: 5, stamina: 5, agility: 5, intellect: 5, spirit: 5 });
+    player.heal();
+    player.healMana();
   });
 
   describe('Construction', () => {
@@ -42,8 +46,9 @@ describe('Entity (via Player)', () => {
       expect(player.skillPoints).toBe(0);
     });
 
-    it('should initialize with 7 skills', () => {
-      expect(player.skills.length).toBe(7);
+    it('should start as a warrior with no skill points spent', () => {
+      expect(player.classId).toBe('warrior');
+      expect(player.skillLevels).toEqual({});
     });
 
     it('should initialize with empty bestiary bonuses', () => {
@@ -93,8 +98,9 @@ describe('Entity (via Player)', () => {
 
     it('should scale with strength', () => {
       const p10 = new Player(inventorySet, 10);
-      // 10 * 5 = 50 strength = 5% dmg
-      expect(p10.percentDmgUp).toBe(5);
+      // 10 levels x the class Strength spread, 10 strength = 1% dmg
+      expect(p10.strength).toBeGreaterThanOrEqual(p10.classSpread.strength * 10);
+      expect(p10.percentDmgUp).toBe(p10.strength / 10);
     });
 
     it('should include bestiary bonuses in strength calculation', () => {
@@ -114,8 +120,8 @@ describe('Entity (via Player)', () => {
 
     it('should scale with agility', () => {
       const p10 = new Player(inventorySet, 10);
-      // 10 * 5 = 50 agility = 100 armor
-      expect(p10.baseArmor).toBe(100);
+      // 10 levels x the class Agility spread, 2 armor per agility
+      expect(p10.baseArmor).toBe(p10.classSpread.agility * 10 * 2);
     });
   });
 

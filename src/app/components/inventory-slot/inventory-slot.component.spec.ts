@@ -26,4 +26,14 @@ describe('InventorySlotComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('labels empty slots with the slot name', () => {
+    component.item = undefined;
+    component.slotName = 'Head';
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('Head');
+    expect(el.querySelector('img')?.getAttribute('alt')).toBe('Empty Head slot');
+    expect(el.querySelector('[tabindex]')).toBeTruthy();
+  });
 });

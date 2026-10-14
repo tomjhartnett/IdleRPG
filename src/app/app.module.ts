@@ -1,4 +1,5 @@
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { AudioService } from './services/audio.service';
 import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import {FormsModule} from "@angular/forms";
@@ -18,6 +19,9 @@ import {SkillsComponent} from "./components/skills/skills.component";
 import {SkillTooltipComponent} from "./components/skill-tooltip/skill-tooltip.component";
 import {PlayerBestiaryComponent} from "./components/player-bestiary/player-bestiary.component";
 import {HeaderComponent} from "./components/header/header.component";
+import {JournalComponent} from "./components/journal/journal.component";
+import {NextGoalComponent} from "./components/next-goal/next-goal.component";
+import {AchievementToastComponent} from "./components/journal/achievement-toast.component";
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {MatIconModule} from "@angular/material/icon";
 import {SmithingComponent} from "./components/smithing/smithing.component";
@@ -25,11 +29,20 @@ import {RelicPageComponent} from "./components/relic-page/relic-page.component";
 import {PrestigePageComponent} from "./components/prestige-page/prestige-page.component";
 import {MainMenuComponent} from "./components/main-menu/main-menu.component";
 import {DevPageComponent} from "./components/dev-page/dev-page.component";
-import { TabsComponent } from './components/tabs/tabs.component';
+import { FloatingTextComponent } from './components/combat-fx/floating-text/floating-text.component';
+import { FxBannerComponent } from './components/combat-fx/fx-banner/fx-banner.component';
+import { CompactNumberPipe } from './pipes/compact-number.pipe';
+import { LootFeedComponent } from './components/loot-feed/loot-feed.component';
+import { WallAdvisorComponent } from './components/wall-advisor/wall-advisor.component';
+import { LootFeedService } from './services/loot-feed.service';
+import { WallAdvisorService } from './services/wall-advisor.service';
+import { RecordsService } from './services/records.service';
+import { RarityColorPipe, RarityLabelPipe } from './pipes/rarity.pipes';
 import { SetConversionComponent } from './components/set-conversion/set-conversion.component';
 import { ResearchBankComponent } from './components/research-bank/research-bank.component';
 import { LoadoutManagerComponent } from './components/loadout-manager/loadout-manager.component';
 import { CombatDisplayComponent } from './components/combat-display/combat-display.component';
+import { SkillBarComponent } from './components/skill-bar/skill-bar.component';
 import { PlayerInfoPanelComponent } from './components/player-info-panel/player-info-panel.component';
 import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
 import { FeatureUnlockNotificationComponent } from './components/feature-unlock-notification/feature-unlock-notification.component';
@@ -55,14 +68,24 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     PrestigePageComponent,
     MainMenuComponent,
     DevPageComponent,
-    TabsComponent,
+    FloatingTextComponent,
+    FxBannerComponent,
+    LootFeedComponent,
+    WallAdvisorComponent,
+    CompactNumberPipe,
+    RarityColorPipe,
+    RarityLabelPipe,
     SetConversionComponent,
     ResearchBankComponent,
     LoadoutManagerComponent,
     CombatDisplayComponent,
+    SkillBarComponent,
     PlayerInfoPanelComponent,
     TutorialOverlayComponent,
-    FeatureUnlockNotificationComponent
+    FeatureUnlockNotificationComponent,
+    JournalComponent,
+    NextGoalComponent,
+    AchievementToastComponent
   ],
   imports: [
     BrowserModule,
@@ -73,10 +96,16 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     AppRoutingModule,
     HttpClientModule
   ],
-  providers: [],
+  providers: [
+    // Eagerly construct AudioService so it listens from startup.
+    { provide: APP_INITIALIZER, multi: true, deps: [AudioService], useFactory: () => () => undefined }
+  ],
   exports: [
     InventorySlotComponent
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+  /** Injected eagerly so they subscribe to game events from the start. */
+  constructor(_lootFeed: LootFeedService, _wallAdvisor: WallAdvisorService, _records: RecordsService) {}
+}

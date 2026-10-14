@@ -193,22 +193,22 @@ describe('Weapon', () => {
     });
 
     it('should return correct color for Rare', () => {
-      expect(weapon.color).toBe('#515fed');
+      expect(weapon.color).toBe('#6b7bff');
     });
 
     it('should return correct color for Epic', () => {
       const w = new Weapon('Test', 'Main Hand', 'img', 1, 2, 1, 2, 3, 1, 'Sword', 1, [], [], 'Epic');
-      expect(w.color).toBe('#8821b4');
+      expect(w.color).toBe('#b04ee0');
     });
 
     it('should return correct color for Legendary', () => {
       const w = new Weapon('Test', 'Main Hand', 'img', 1, 2, 1, 2, 3, 1, 'Sword', 1, [], [], 'Legendary');
-      expect(w.color).toBe('#b98523');
+      expect(w.color).toBe('#facc15');
     });
 
     it('should return correct color for Mythic', () => {
       const w = new Weapon('Test', 'Main Hand', 'img', 1, 2, 1, 2, 3, 1, 'Sword', 1, [], [], 'Mythic');
-      expect(w.color).toBe('#cc2c2c');
+      expect(w.color).toBe('#f43f5e');
     });
   });
 

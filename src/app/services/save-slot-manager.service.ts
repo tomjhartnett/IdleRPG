@@ -1,18 +1,24 @@
 import { Injectable } from '@angular/core';
 import { GameSaveService } from './game-save.service';
-import { SaveData, SaveMetadata } from './save-load.service';
+import { SaveData, SaveMetadata, ImportResult } from './save-load.service';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 export interface SaveSlot {
   slot: number;
   metadata: SaveMetadata | null;
   exists: boolean;
+  /** Save and backup are both unreadable. */
+  corrupt?: boolean;
+  /** A readable backup exists. */
+  hasBackup?: boolean;
 }
 
 export interface GameSettings {
   showPercents: boolean;
   autoMode: boolean;
   fastMode: boolean;
+  /** Settings schema version; 2 turned loot filtering on for everyone once (the Auto toggle used to force it). */
+  version?: number;
   itemFilter: {
     minRarity: string;
     minLevel: number;
@@ -23,14 +29,15 @@ export interface GameSettings {
 }
 
 const DEFAULT_SETTINGS: GameSettings = {
+  version: 2,
   showPercents: false,
   autoMode: false,
   fastMode: false,
   itemFilter: {
     minRarity: 'Common',
     minLevel: 1,
-    onlyUpgrades: false,
-    isFiltering: false,
+    onlyUpgrades: true,
+    isFiltering: true,
     autoUpgradeSetItems: true
   }
 };
@@ -59,7 +66,9 @@ export class SaveSlotManagerService {
       slots.push({
         slot: i,
         metadata,
-        exists: metadata !== null
+        exists: metadata !== null,
+        corrupt: metadata?.corrupt === true,
+        hasBackup: metadata !== null && this.gameSaveService.hasBackup(i)
       });
     }
 
@@ -85,6 +94,7 @@ export class SaveSlotManagerService {
    */
   setCurrentSlot(slot: number): void {
     this.currentSlot$.next(slot);
+    this.gameSaveService.setActiveSlot(slot);
   }
 
   /**
@@ -116,6 +126,18 @@ export class SaveSlotManagerService {
     });
   }
 
+  /** Throttled save of the current slot (at most one write per 5s). */
+  requestSaveCurrentSlot(): void {
+    if (this.currentSlot$.value !== null) {
+      this.gameSaveService.requestSave(this.currentSlot$.value);
+    }
+  }
+
+  /** Write the current slot immediately (use on beforeunload). */
+  flushCurrentSlot(): boolean {
+    return this.gameSaveService.flush();
+  }
+
   /**
    * Delete a save slot
    */
@@ -123,7 +145,23 @@ export class SaveSlotManagerService {
     this.gameSaveService.deleteSave(slot);
     if (this.currentSlot$.value === slot) {
       this.currentSlot$.next(null);
+      this.gameSaveService.setActiveSlot(null);
     }
+  }
+
+  /** Restore a slot's backup over its main save. */
+  restoreBackup(slot: number): boolean {
+    return this.gameSaveService.restoreBackup(slot);
+  }
+
+  /** Download a slot as .json. */
+  exportSlot(slot: number): boolean {
+    return this.gameSaveService.exportSave(slot);
+  }
+
+  /** Import a .json file into a slot (validated before anything is written). */
+  importSlot(file: File, slot: number): Promise<ImportResult> {
+    return this.gameSaveService.importSave(file, slot);
   }
 
   /**
@@ -224,7 +262,19 @@ export class SaveSlotManagerService {
       const stored = localStorage.getItem(this.SETTINGS_KEY);
       if (stored) {
         const settings = JSON.parse(stored);
-        this.settings$.next({ ...DEFAULT_SETTINGS, ...settings });
+        const merged: GameSettings = {
+          ...DEFAULT_SETTINGS,
+          ...settings,
+          itemFilter: { ...DEFAULT_SETTINGS.itemFilter, ...(settings.itemFilter ?? {}) }
+        };
+        if ((settings.version ?? 1) < 2) {
+          // Before v2 the Auto toggle forced filtering and auto-equip on, so a stored
+          // 'false' never stopped the game. With Auto gone it would stop at every drop.
+          merged.itemFilter.isFiltering = true;
+          merged.itemFilter.onlyUpgrades = true;
+          merged.version = 2;
+        }
+        this.settings$.next(merged);
       }
     } catch (error) {
       console.error('Failed to load settings:', error);

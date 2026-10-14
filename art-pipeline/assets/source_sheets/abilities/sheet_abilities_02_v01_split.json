@@ -1,0 +1,43 @@
+{
+  "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+  "layout": "object",
+  "method": "measured",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    0,
+    256,
+    512,
+    768,
+    1021,
+    1273,
+    1536
+  ],
+  "rowCuts": [
+    0,
+    256,
+    512,
+    755,
+    1024
+  ],
+  "seamCoverage": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.014973958333333334
+  ],
+  "sharedScale": 0.9516728624535316,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 1,
+  "warnings": [
+    "cell 2 (row 1, column 2): art touches the cell edge (possible clipping)",
+    "cell 19 (row 4, column 1): art touches the cell edge (possible clipping)",
+    "cell 20 (row 4, column 2): art touches the cell edge (possible clipping)",
+    "cell 21 (row 4, column 3): art touches the cell edge (possible clipping)",
+    "cell 24 (row 4, column 6): art touches the cell edge (possible clipping)"
+  ]
+}

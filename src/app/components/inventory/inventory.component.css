@@ -18,3 +18,19 @@
 .left {
   left: 0;
 }
+
+/* Layout: two slot columns (164px total like master), full shell height, scroll inside */
+:host { display: block; height: 100%; min-height: 0; }
+.block, .main { height: 100%; }
+.main { gap: var(--spacing-xs); }
+.columns {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 6px; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; min-height: 0;
+}
+
+/* Polish: on narrow screens the slots flow in rows instead of two tall columns */
+@media (max-width: 1100px) {
+  .main { flex-wrap: wrap; }
+  .columns { flex-direction: row; flex-wrap: wrap; gap: 4px; flex: 1 1 200px; min-width: 0; height: auto; overflow: visible; }
+  :host, .block, .main { height: auto; }
+}

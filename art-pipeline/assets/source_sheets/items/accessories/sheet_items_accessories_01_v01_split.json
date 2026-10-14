@@ -1,0 +1,37 @@
+{
+  "sheet": "assets/source_sheets/items/accessories/sheet_items_accessories_01_v01_raw.png",
+  "layout": "object",
+  "method": "adaptive",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    0,
+    258,
+    501,
+    769,
+    1009,
+    1245,
+    1536
+  ],
+  "rowCuts": [
+    0,
+    258,
+    496,
+    721,
+    1024
+  ],
+  "seamCoverage": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sharedScale": 0.8448844884488449,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 0,
+  "warnings": []
+}
