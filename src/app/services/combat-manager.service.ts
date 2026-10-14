@@ -278,6 +278,7 @@ export class CombatManagerService implements OnDestroy {
   advance(gameSeconds: number): void {
     let remaining = gameSeconds;
     for (let guard = 0; guard < MAX_STEPS_PER_ADVANCE && remaining > 1e-9; guard++) {
+      this.restoreFilteringIfTutorialGone();
       this.autoResolvePendingLoot();
       if (this.isHalted) return;
 
@@ -669,6 +670,24 @@ export class CombatManagerService implements OnDestroy {
    * auto-equip are both on again (e.g. after the item tutorial is skipped or the player turns
    * the settings on). Without this the held drop stopped the idle loop for good.
    */
+/**
+   * Filtering is paused for the item tutorial and restored when that tutorial closes. If the
+   * tutorial never shows (Skip All emptied the queue, or tips were turned off), restore it here,
+   * or the player's loot settings stay off and every drop waits for a click.
+   */
+  private filteringPausedAt = 0;
+
+  private restoreFilteringIfTutorialGone(): void {
+    const id = this.filteringPausedForTutorialId;
+    if (!id) return;
+    // The tutorial is queued about 500 ms after the pause; give it time to appear.
+    if (Date.now() - this.filteringPausedAt < 2000) return;
+    const status = this.tutorialService.getQueueStatus?.();
+    if (!status) return;
+    const pending = status.current === id || (status.queue ?? []).includes(id);
+    if (!pending) this.restoreFilteringAfterTutorial();
+  }
+
   autoResolvePendingLoot(): void {
     if (this.phase !== 'awaitingLoot' || this.tutorialActive || !this._rewardItem) return;
     if (!this.itemFilterService.isFiltering || !this.itemFilterService.isAutoEquiping) return;
@@ -865,6 +884,7 @@ export class CombatManagerService implements OnDestroy {
     if (this.filteringPausedForTutorialId) return;
     this.savedFilteringState = this.itemFilterService.isFiltering;
     this.filteringPausedForTutorialId = tutorialId;
+    this.filteringPausedAt = Date.now();
     this.itemFilterService.setFiltering(false);
   }
 
