@@ -5,7 +5,7 @@ describe('pickNextGoal priority', () => {
   const done = () => { const b = generateBounty({ level: 5, kind: 'bossClear' }); b.progress = 1; return b; };
   const base: GoalContext = {
     level: 1, claimable: null, canReforge: false, researchAffordable: false,
-    nextUnlock: { name: 'Smithing', level: 5 }, closestBounty: generateBounty({ level: 1, kind: 'kills' }),
+    nextUnlock: { name: 'Smithing', level: 100 }, closestBounty: generateBounty({ level: 1, kind: 'kills' }),
   };
 
   it('claimable bounty wins over everything', () => {
