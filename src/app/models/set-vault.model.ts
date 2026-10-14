@@ -6,6 +6,7 @@
  * Auto-upgrades set items when higher level non-set items are equipped.
  */
 
+import { setMasteryLevels } from './item-set.model';
 import { Item } from './item.model';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
 
@@ -23,6 +24,8 @@ export interface SetVaultData {
  */
 export interface SetVault {
   sets: SetVaultData;
+  /** Set mastery per set id: level and xp (kills) into the current level. Absent in old saves. */
+  mastery?: { [setId: string]: { level: number; xp: number } };
   lastModified: number;
 }
 
@@ -189,7 +192,7 @@ export function serializeVault(vault: SetVault): any {
       sets[setId][slot] = item ? serializeItem(item) : null;
     });
   });
-  return { sets, lastModified: vault.lastModified };
+  return { sets, mastery: vault.mastery, lastModified: vault.lastModified };
 }
 
 /**
@@ -197,11 +200,14 @@ export function serializeVault(vault: SetVault): any {
  */
 export function deserializeVault(data: any): SetVault {
   if (!data || !data.sets) {
-    return createEmptyVault();
+    const empty = createEmptyVault();
+    publishMastery(empty);
+    return empty;
   }
 
   const vault: SetVault = {
     sets: {},
+    mastery: sanitizeMastery(data.mastery),
     lastModified: data.lastModified || Date.now()
   };
 
@@ -220,9 +226,26 @@ export function deserializeVault(data: any): SetVault {
     });
   });
 
+  publishMastery(vault);
   return vault;
 }
 
+function sanitizeMastery(m: any): SetVault['mastery'] {
+  const out: NonNullable<SetVault['mastery']> = {};
+  if (m && typeof m === 'object') {
+    for (const [id, v] of Object.entries<any>(m)) {
+      out[id] = { level: Math.max(0, Math.floor(Number(v?.level) || 0)), xp: Math.max(0, Number(v?.xp) || 0) };
+    }
+  }
+  return out;
+}
+
+/** Make the vault's mastery levels visible to the set bonus maths. */
+export function publishMastery(vault: SetVault): void {
+  const levels: Record<string, number> = {};
+  Object.entries(vault.mastery ?? {}).forEach(([id, v]) => { levels[id] = v.level; });
+  setMasteryLevels(levels);
+}
 
 /**
  * Older saves stored the raw item object without a `type` tag. Infer the subclass from its fields.
@@ -264,4 +287,66 @@ export function listUnownedSetPieces(
     }
   }
   return out;
+}
+
+/** Every set whose 6 pieces are all owned (vault or worn). */
+export function completedSetIds(
+  vault: SetVault,
+  equipped: Map<string, { setId?: string } | null | undefined> | undefined,
+  sets: { id: string; slots: string[] }[]
+): string[] {
+  const unowned = new Set(listUnownedSetPieces(vault, equipped, sets).map(p => p.setId));
+  return sets.filter(s => !unowned.has(s.id)).map(s => s.id);
+}
+
+export type SetRoll =
+  | { kind: 'new'; setId: string; slot: string }
+  | { kind: 'ancient'; setId: string; slot: string };
+
+/**
+ * Decide what a set-token roll produces. Rule: while any piece is unowned the roll always gives a
+ * random unowned piece (even if some sets are complete). Once everything is owned, it makes an
+ * Ancient copy of a random piece of a completed set, preferring pieces that are not Ancient yet.
+ * Returns null when there is nothing to roll (no sets complete and nothing unowned is impossible
+ * in practice, but covers empty data). rng returns [0,1).
+ */
+export function chooseSetRoll(
+  vault: SetVault,
+  equipped: Map<string, (Item | { setId?: string; ancient?: boolean }) | null | undefined> | undefined,
+  sets: { id: string; slots: string[] }[],
+  rng: () => number = Math.random
+): SetRoll | null {
+  const unowned = listUnownedSetPieces(vault, equipped, sets);
+  if (unowned.length > 0) {
+    const p = unowned[Math.floor(rng() * unowned.length)];
+    return { kind: 'new', setId: p.setId, slot: p.slot };
+  }
+  const owned: { setId: string; slot: string; ancient: boolean }[] = [];
+  for (const id of completedSetIds(vault, equipped, sets)) {
+    const set = sets.find(s => s.id === id)!;
+    for (const slot of set.slots) {
+      const worn = equipped?.get(slot) as { setId?: string; ancient?: boolean } | null | undefined;
+      const piece = worn && worn.setId === id ? worn : getSetItem(vault, id, slot);
+      if (piece) owned.push({ setId: id, slot, ancient: !!piece.ancient });
+    }
+  }
+  if (owned.length === 0) return null;
+  const fresh = owned.filter(o => !o.ancient);
+  const pool = fresh.length > 0 ? fresh : owned;
+  const p = pool[Math.floor(rng() * pool.length)];
+  return { kind: 'ancient', setId: p.setId, slot: p.slot };
+}
+
+/** Make a piece Ancient everywhere it exists: the vault copy and the worn copy, if any. Keeps its smithing. */
+export function makePieceAncient(
+  vault: SetVault,
+  equipped: Map<string, Item | null | undefined> | undefined,
+  setId: string,
+  slot: string
+): void {
+  const v = vault.sets[setId]?.[slot];
+  if (v) v.ancient = true;
+  const worn = equipped?.get(slot);
+  if (worn && worn.setId === setId) worn.ancient = true;
+  vault.lastModified = Date.now();
 }

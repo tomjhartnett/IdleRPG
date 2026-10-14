@@ -221,3 +221,8 @@
 :host > .card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; margin: 0; }
 :host > .card > .card-header { flex: 0 0 auto; }
 :host > .card > .card-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+.mastery-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.mastery-bar { flex: 0 0 160px; height: 8px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+.mastery-fill { height: 100%; background: #a78bfa; }
+.ancient-text { color: #facc15; }
