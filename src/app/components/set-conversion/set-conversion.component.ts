@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { assetUrl } from '../../data/art';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
-import { ITEM_SETS, ItemSet } from '../../models/item-set.model';
+import { ITEM_SETS, ItemSet, masteryMultiplier } from '../../models/item-set.model';
+import { SetMasteryService } from '../../services/set-mastery.service';
 import { Item } from '../../models/item.model';
-import { getSetItem, addOrUpgradeSetItem, swapSetItem, SET_ROLL_COST, listUnownedSetPieces, UnownedSetPiece } from '../../models/set-vault.model';
+import { getSetItem, addOrUpgradeSetItem, swapSetItem, SET_ROLL_COST, listUnownedSetPieces, UnownedSetPiece, chooseSetRoll, makePieceAncient } from '../../models/set-vault.model';
 
 @Component({
   selector: 'app-set-conversion',
@@ -17,7 +18,8 @@ export class SetConversionComponent implements OnInit {
 
   constructor(
     public playerService: PlayerManagementService,
-    private itemGenerator: ItemGeneratorService
+    private itemGenerator: ItemGeneratorService,
+    private mastery: SetMasteryService
   ) { }
 
   ngOnInit(): void {
@@ -116,7 +118,7 @@ export class SetConversionComponent implements OnInit {
   /** Token cost of one roll (single constant in set-vault.model). */
   readonly rollCost = SET_ROLL_COST;
   /** What the last roll produced, shown as a result line. */
-  lastRoll: { name: string; setName: string; slot: string; imagePath: string } | null = null;
+  lastRoll: { name: string; setName: string; slot: string; imagePath: string; ancient: boolean } | null = null;
 
   /** Set pieces the player does not own yet (vault or worn). */
   getUnownedPieces(): UnownedSetPiece[] {
@@ -128,7 +130,7 @@ export class SetConversionComponent implements OnInit {
   }
 
   canRoll(): boolean {
-    return this.setTokens >= this.rollCost && this.piecesLeft > 0;
+    return this.setTokens >= this.rollCost && chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets) !== null;
   }
 
   /**
@@ -137,18 +139,33 @@ export class SetConversionComponent implements OnInit {
    */
   rollPiece(): Item | null {
     if (!this.canRoll()) return null;
-    const pool = this.getUnownedPieces();
-    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const roll = chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets);
+    if (!roll) return null;
+    const pick = roll;
     const set = this.availableSets.find(s => s.id === pick.setId);
     if (!set) return null;
     if (!this.playerService.spendSetTokens(this.rollCost)) return null;
 
+    if (roll.kind === 'ancient') {
+      const slots = this.playerService.player.inventorySet.slots;
+      makePieceAncient(this.playerService.setVault, slots, set.id, pick.slot);
+      this.playerService.updateAllBonuses();
+      const owned = (slots.get(pick.slot)?.setId === set.id ? slots.get(pick.slot) : getSetItem(this.playerService.setVault, set.id, pick.slot))!;
+      this.lastRoll = { name: owned.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(owned.imagePath), ancient: true };
+      return owned;
+    }
     const item = this.itemGenerator.generateSetItem(
       this.playerService.player.level, set.id, set.name, pick.slot, set.tier
     );
     addOrUpgradeSetItem(this.playerService.setVault, item);
-    this.lastRoll = { name: item.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(item.imagePath) };
+    this.lastRoll = { name: item.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(item.imagePath), ancient: false };
     return item;
+  }
+
+  /** Mastery display data for a set: level, xp bar fill (0-100), and the bonus percent. */
+  getMastery(setId: string): { level: number; xp: number; needed: number; pct: number; bonusPct: number } {
+    const m = this.mastery.get(setId);
+    return { ...m, pct: Math.min(100, (m.xp / m.needed) * 100), bonusPct: Math.round((masteryMultiplier(m.level) - 1) * 100) };
   }
 
   /**

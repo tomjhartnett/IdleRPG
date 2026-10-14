@@ -18,6 +18,7 @@ export class InventorySlotComponent implements OnInit {
   }
 
   get borderColor() {
+    if (this.item?.ancient) return '#facc15';
     return this.item ? this.item.color : '#fff';
   }
 
