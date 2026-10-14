@@ -59,32 +59,32 @@ describe('PlayerManagementService', () => {
   });
 
   describe('Level-gated unlocks', () => {
-    it('should unlock smithing at level 5', () => {
-      service.player.level = 4;
+    it('should unlock smithing at level 100', () => {
+      service.player.level = 99;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(false);
 
-      service.player.level = 5;
+      service.player.level = 100;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
     });
 
-    it('should unlock relics at level 10', () => {
-      service.player.level = 9;
+    it('should unlock relics at level 25', () => {
+      service.player.level = 24;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(false);
 
-      service.player.level = 10;
+      service.player.level = 25;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(true);
     });
 
-    it('should unlock prestige at level 50', () => {
-      service.player.level = 49;
+    it('should unlock prestige at level 200', () => {
+      service.player.level = 199;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(false);
 
-      service.player.level = 50;
+      service.player.level = 200;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(true);
     });
@@ -96,7 +96,7 @@ describe('PlayerManagementService', () => {
           done();
         }
       });
-      service.player.level = 5;
+      service.player.level = 100;
       service.checkUnlocks();
     });
 
@@ -107,12 +107,12 @@ describe('PlayerManagementService', () => {
           done();
         }
       });
-      service.player.level = 10;
+      service.player.level = 25;
       service.checkUnlocks();
     });
 
     it('should only unlock once', () => {
-      service.player.level = 5;
+      service.player.level = 100;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
 
@@ -121,44 +121,44 @@ describe('PlayerManagementService', () => {
     });
 
     // Boundary tests
-    it('should NOT unlock smithing at level 4', () => {
-      service.player.level = 4;
+    it('should NOT unlock smithing at level 99', () => {
+      service.player.level = 99;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(false);
     });
 
-    it('should unlock smithing EXACTLY at level 5', () => {
-      service.player.level = 5;
+    it('should unlock smithing EXACTLY at level 250', () => {
+      service.player.level = 100;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
     });
 
-    it('should NOT unlock relics at level 9', () => {
-      service.player.level = 9;
+    it('should NOT unlock relics at level 24', () => {
+      service.player.level = 24;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(false);
     });
 
-    it('should unlock relics EXACTLY at level 10', () => {
-      service.player.level = 10;
+    it('should unlock relics EXACTLY at level 25', () => {
+      service.player.level = 25;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(true);
     });
 
-    it('should NOT unlock prestige at level 49', () => {
-      service.player.level = 49;
+    it('should NOT unlock prestige at level 199', () => {
+      service.player.level = 199;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(false);
     });
 
-    it('should unlock prestige EXACTLY at level 50', () => {
-      service.player.level = 50;
+    it('should unlock prestige EXACTLY at level 200', () => {
+      service.player.level = 200;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(true);
     });
 
     it('should unlock all features when level exceeds all thresholds', () => {
-      service.player.level = 100;
+      service.player.level = 1000;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
       expect(service.relicsUnlocked).toBe(true);
@@ -646,7 +646,7 @@ describe('PlayerManagementService', () => {
     });
 
     it('should handle high level unlocks', () => {
-      service.player.level = 100;
+      service.player.level = 1000;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
       expect(service.relicsUnlocked).toBe(true);

@@ -35,7 +35,7 @@ describe('AppComponent banners and saves', () => {
       declarations: [AppComponent],
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
-        { provide: PlayerManagementService, useValue: {} },
+        { provide: PlayerManagementService, useValue: { setVault: { mastery: {} } } },
         { provide: CombatManagerService, useValue: combat },
         { provide: GameSaveService, useValue: { saveError$, conflict$, resolveConflictOverwrite: jasmine.createSpy('ow') } },
         { provide: SaveSlotManagerService, useValue: slots },
