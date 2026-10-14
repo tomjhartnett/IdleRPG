@@ -209,6 +209,9 @@ export class PlayerManagementService {
     return {
       currentWeaponTier: weapon.tierLabel,
       nextWeaponTier: nextTier.label,
+      currentWeaponLevel: Math.floor(weapon.level),
+      nextWeaponLevel: Math.floor(weapon.level),
+      weaponReinforce: weapon.reinforceLevel ?? 0,
       currentStartingDps: Math.round(currentStartingDps),
       projectedStartingDps,
       projectedStartingLevel,
@@ -459,9 +462,8 @@ export class PlayerManagementService {
       const bonusRebirthLevels = this.rebirthBonusLevels(this.player.level);
       const startLevel = 1 + bonusRebirthLevels;
 
-      // The reforged weapon rolls at the player's level (never below its own), so a
-      // later reforge clears the old wall faster than the run before it did.
-      oldWeapon.level = Math.max(oldWeapon.level, this.player.level);
+      // The weapon keeps its item level: the next run earns a guaranteed weapon drop once the
+      // player reaches twice that level (see the loot roll in combat-manager and the sim).
 
       // Create new player with upgraded weapon
       const reforged = this.itemGeneratorService.upgradeWeapon(oldWeapon as Weapon, newRarity);

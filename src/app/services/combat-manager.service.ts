@@ -508,7 +508,8 @@ export class CombatManagerService implements OnDestroy {
     const pms = this.playerManagementService;
     const player = pms.player;
     const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon | undefined;
-    const slot = mainHand && mainHand.level * 3 < player.level ? 'Main Hand' : undefined;
+    // Guaranteed weapon drop once the player reaches twice the weapon's item level.
+    const slot = mainHand && player.level >= mainHand.level * 2 ? 'Main Hand' : undefined;
     const avoidWeapon = !!mainHand && mainHand.level >= player.level;
     const mimic = this.rareSpawn === 'mimic';
     const baseMin = this.itemGeneratorService.getMinDropRarity(this._currentMonster.rarity);

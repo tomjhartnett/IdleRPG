@@ -19,7 +19,7 @@
         (click)="item && selectItem(item)"
       >
         <app-inventory-slot [item]="item"></app-inventory-slot>
-        <div *ngIf="item" class="smithing-level">+{{ item.reinforceLevel || 0 }}</div>
+        <div *ngIf="item" class="smithing-level">+{{ item.reinforceLevel || 0 }}<span *ngIf="item.reforgeRank" class="smithing-star"> ★{{ item.reforgeRank }}</span></div>
       </div>
     </div>
   </div>

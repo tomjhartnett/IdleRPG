@@ -34,3 +34,9 @@
   color: var(--text-secondary, #cbd5e1);
   pointer-events: none;
 }
+
+/* Reforge rank (from rebirths) and smithing level, so both are visible and clearly different. */
+.slot { position: relative; }
+.rank-badge, .plus-badge { position: absolute; font-size: 11px; font-weight: 700; line-height: 1; padding: 2px 3px; border-radius: 4px; background: rgba(0, 0, 0, 0.75); pointer-events: none; }
+.rank-badge { top: 2px; left: 2px; color: #facc15; }
+.plus-badge { bottom: 2px; right: 2px; color: #93c5fd; }

@@ -1,4 +1,6 @@
 <div class="slot" [class.empty]="!item" tabindex="0" role="img" [attr.aria-label]="ariaLabel">
   <img class="item-picture" [src]="imageSource" [ngStyle]="{'border-color': borderColor}" [alt]="altText">
+  <span class="rank-badge" *ngIf="item?.reforgeRank" [title]="'Reforge rank ' + item?.reforgeRank">★{{ item?.reforgeRank }}</span>
+  <span class="plus-badge" *ngIf="item?.reinforceLevel" [title]="'Smithing +' + item?.reinforceLevel">+{{ item?.reinforceLevel }}</span>
   <span class="ghost-label" *ngIf="!item && slotName">{{ slotName }}</span>
 </div>

@@ -232,6 +232,9 @@ describe('SimulationEngine', () => {
       const stalled = runSimulation({
         ...FAST,
         seed: 3,
+        // Run past level 30: with the guaranteed weapon drop at 2x weapon level, a build
+        // without auto-equip now stalls at the level-50 boss rather than earlier.
+        targetLevel: 60,
         autoEquip: false,
         maxFights: 5000,
         stallFights: 250 // walls are boss gates now: a gate never yields 6 deaths in a row

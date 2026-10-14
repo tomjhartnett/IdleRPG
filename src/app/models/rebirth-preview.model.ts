@@ -11,6 +11,11 @@ export interface RebirthPreview {
   /** Weapon before and after, e.g. "Legendary" -> "Mythic", or "Mythic +2" -> "Mythic +3". */
   currentWeaponTier: string;
   nextWeaponTier: string;
+  /** Weapon item level now, and after the reforge (it is re-rolled at the current player level). */
+  currentWeaponLevel?: number;
+  nextWeaponLevel?: number;
+  /** Smithing level, kept through the reforge. */
+  weaponReinforce?: number;
 
   /** Damage per second the run starts at now, versus after the reforge. */
   currentStartingDps: number;
