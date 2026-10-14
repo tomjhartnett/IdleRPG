@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {PrestigeOption, PrestigePath, PrestigeService} from "../../services/prestige.service";
+import {PARAGON_STATS, ParagonStat, PrestigeOption, PrestigePath, PrestigeService} from "../../services/prestige.service";
 
 @Component({
   selector: 'app-prestige-page',
@@ -74,4 +74,27 @@ export class PrestigePageComponent {
   resetProgress() {
     this.svc.resetProgress();
   }
+
+  // ---- Paragon ----
+  readonly paragonStats = PARAGON_STATS;
+
+  get paragonLevel(): number { return this.svc.paragonLevel; }
+  get paragonPoints(): number { return this.svc.paragonPoints; }
+  get paragonXp(): number { return this.svc.paragonXp; }
+  get paragonXpToNext(): number { return this.svc.paragonXpToNext; }
+  get paragonRemaining(): number { return Math.max(0, this.paragonXpToNext - this.paragonXp); }
+  get paragonPercent(): number { return Math.min(100, (this.paragonXp / this.paragonXpToNext) * 100); }
+  get allTiersBought(): boolean { return this.svc.allTiersBought; }
+
+  /** Current bonus from a stat's points, as text, e.g. "+1.5%". */
+  paragonTotal(id: ParagonStat): string {
+    const st = PARAGON_STATS.find(x => x.id === id);
+    const pct = this.svc.getParagonStat(id) * (st?.perPoint ?? 0) * 100;
+    return '+' + (Math.round(pct * 10) / 10) + '%';
+  }
+
+  paragonPointsIn(id: ParagonStat): number { return this.svc.getParagonStat(id); }
+  spendParagon(id: ParagonStat) { this.svc.spendParagonPoint(id); }
+  respecParagon() { this.svc.respecParagon(); }
+  get canRespecParagon(): boolean { return this.svc.paragonPointsSpent() > 0; }
 }
