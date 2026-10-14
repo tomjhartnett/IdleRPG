@@ -3,7 +3,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { PlayerBestiaryComponent } from './player-bestiary.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
-import { ZONES } from '../../engine/zones';
+import { ALL_ZONES } from '../../engine/zones';
 
 describe('PlayerBestiaryComponent', () => {
   let fixture: ComponentFixture<PlayerBestiaryComponent>;
@@ -33,7 +33,7 @@ describe('PlayerBestiaryComponent', () => {
   it('lists every zones.ts creature and boss exactly once', () => {
     setup(1);
     const names = Array.from(root().querySelectorAll('[data-creature]')).map(e => e.getAttribute('data-creature'));
-    const expected = ZONES.flatMap(z => [...z.creatures, z.boss]);
+    const expected = ALL_ZONES.flatMap(z => [...z.creatures, z.boss]);
     expect(names.length).toBe(expected.length);
     expect(new Set(names).size).toBe(expected.length);
     expected.forEach(n => expect(names).toContain(n));
@@ -62,6 +62,6 @@ describe('PlayerBestiaryComponent', () => {
     const boss = root().querySelector('[data-creature="Gnarlfang the Gnoll Chieftain"]')!;
     expect(boss.classList).toContain('defeated');
     expect(boss.textContent).toContain('Defeated');
-    expect(root().querySelector('.bestiary-title')!.textContent).toMatch(/\d+ \/ 36 discovered/);
+    expect(root().querySelector('.bestiary-title')!.textContent).toMatch(/\d+ \/ 66 discovered/);
   });
 });

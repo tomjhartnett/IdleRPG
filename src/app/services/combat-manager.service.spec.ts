@@ -5,6 +5,7 @@ import { TutorialService } from './tutorial.service';
 import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
 import { withSeededRandom } from '../utils/combat-math';
 import { GameEventsService } from './game-events.service';
+import { ItemFilterService } from './item-filter.service';
 
 describe('CombatManagerService (fight loop)', () => {
   let service: CombatManagerService;
@@ -17,6 +18,10 @@ describe('CombatManagerService (fight loop)', () => {
     service = TestBed.inject(CombatManagerService);
     players = TestBed.inject(PlayerManagementService);
     service.stopLoop();
+    // Keep gear fixed between fights: auto-equip (on by default) changes the XP multiplier.
+    const filter = TestBed.inject(ItemFilterService);
+    filter._isFiltering = false;
+    filter._isAutoEquiping = false;
   });
 
   afterEach(() => service.destroy());

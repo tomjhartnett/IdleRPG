@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { MONSTER_AFFIX_BONUSES } from '../../models/entity.model';
-import { ZONES, ZoneDef, zoneForLevel } from '../../engine/zones';
+import { ALL_ZONES, ZoneDef, zoneForLevel } from '../../engine/zones';
 import { creatureImageUrl } from '../../data/creature-art';
 import { compactNumber } from '../../pipes/compact-number.pipe';
 
@@ -55,7 +55,9 @@ export class PlayerBestiaryComponent {
     const currentId = zoneForLevel(this.playerManagementService.player?.level ?? 1).zone.id;
     const clears = this.combatManager.bossFirstClears ?? [];
     const cleared = this.combatManager.bossesClearedThisRun ?? [];
-    return ZONES.map(zone => {
+    return ALL_ZONES.map(def => {
+      // Corrupted rosters (level 150+) are listed after the six home zones, under their full name.
+      const zone: ZoneDef = def.id.startsWith('corrupt-') ? { ...def, name: 'Corrupted ' + def.name } : def;
       const locked = zone.minLevel > best;
       const step = Math.floor((zone.maxLevel - zone.minLevel + 1) / zone.creatures.length);
       const creatures = zone.creatures.map((name, i) => {
@@ -83,7 +85,7 @@ export class PlayerBestiaryComponent {
   }
 
   get totalCount(): number {
-    return ZONES.reduce((s, z) => s + z.creatures.length + 1, 0);
+    return ALL_ZONES.reduce((s, z) => s + z.creatures.length + 1, 0);
   }
 
   fmt(n: number): string {

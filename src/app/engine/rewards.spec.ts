@@ -60,7 +60,7 @@ describe('zones', () => {
     expect(zoneForLevel(24).zone.name).toBe('Greenwood Vale');
     expect(zoneForLevel(25).zone.name).toBe('Mirefen Marsh');
     expect(zoneForLevel(149).zone.name).toBe('Burning Wastes');
-    expect(zoneForLevel(150).name).toBe('Corrupted Greenwood Vale');
+    expect(zoneForLevel(150).name).toBe('Corrupted Sylvan Deep');
     expect(ZONES.length).toBe(6);
   });
 
