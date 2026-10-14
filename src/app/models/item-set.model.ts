@@ -96,6 +96,24 @@ export function calculateSetStatBonuses(
   return bonuses;
 }
 
+/** Non-player-stat effects a set can grant (percent values; skillLevels is flat levels). */
+export const SET_EFFECT_STATS = ['critDamage', 'goldPercent', 'xpPercent', 'skillLevels'] as const;
+
+export interface SetEffects { critDamage: number; goldPercent: number; xpPercent: number; skillLevels: number; }
+
+/** Sum the effect (non-player-stat) modifiers of the active bonuses. */
+export function calculateSetEffects(
+  activeBonuses: { setId: string; bonus: ItemSetBonus }[]
+): SetEffects {
+  const out: SetEffects = { critDamage: 0, goldPercent: 0, xpPercent: 0, skillLevels: 0 };
+  activeBonuses.forEach(({ bonus }) => bonus.modifiers.forEach(m => {
+    if (m.type === 'stat' && m.stat && (SET_EFFECT_STATS as readonly string[]).includes(m.stat)) {
+      out[m.stat as keyof SetEffects] += m.value;
+    }
+  }));
+  return out;
+}
+
 /**
  * Check if a specific set bonus is active
  */
@@ -177,11 +195,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'strength',
             value: 15,
             isPercentage: true,
-            description: '+15% Physical Damage',
-            tags: ['Physical']
+            description: '+15% Strength'
           }
         ]
       },
@@ -189,11 +207,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
+            type: 'stat',
+            stat: 'critDamage',
             value: 25,
             isPercentage: true,
-            description: '+25% Damage when below 50% HP',
-            tags: ['Physical', 'Conditional']
+            description: '+25% Critical Damage'
           }
         ]
       }
@@ -238,11 +256,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 10,
+            type: 'stat',
+            stat: 'armor',
+            value: 25,
             isPercentage: true,
-            description: 'Reduce all damage taken by 10%',
-            tags: ['Defensive']
+            description: '+25% Armor'
           }
         ]
       }
@@ -276,11 +294,10 @@ export const ITEM_SETS: ItemSet[] = [
         modifiers: [
           {
             type: 'stat',
-            stat: 'critChance',
+            stat: 'crit',
             value: 10,
-            isPercentage: false,
-            description: '+10% Critical Strike Chance',
-            tags: ['Critical']
+            isPercentage: true,
+            description: '+10% Critical Strike rating (more crit chance)'
           }
         ]
       },
@@ -288,11 +305,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'critDamage',
             value: 50,
             isPercentage: true,
-            description: '+50% Critical Strike Damage',
-            tags: ['Critical']
+            description: '+50% Critical Damage'
           }
         ]
       }
@@ -312,11 +329,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 2,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'dodge',
             value: 10,
             isPercentage: true,
-            description: '+10% Damage from Behind',
-            tags: ['Physical', 'Positional']
+            description: '+10% Dodge rating'
           }
         ]
       },
@@ -324,11 +341,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'skill',
-            value: 20,
-            isPercentage: true,
-            description: '+20% Skill Damage',
-            tags: ['Skill', 'Damage']
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
+            isPercentage: false,
+            description: '+1 level to all your unlocked skills'
           }
         ]
       },
@@ -336,11 +353,18 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 100,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
             isPercentage: false,
-            description: 'Skills cost 0 resources for 5 seconds after killing an enemy',
-            tags: ['Skill', 'Special']
+            description: '+1 more skill level (+2 total from this set)'
+          },
+          {
+            type: 'stat',
+            stat: 'xpPercent',
+            value: 10,
+            isPercentage: true,
+            description: '+10% XP'
           }
         ]
       }
@@ -373,11 +397,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'intellect',
             value: 15,
             isPercentage: true,
-            description: '+15% Magical Damage',
-            tags: ['Magical']
+            description: '+15% Intellect'
           }
         ]
       },
@@ -385,11 +409,18 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 30,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
+            isPercentage: false,
+            description: '+1 level to all your unlocked skills'
+          },
+          {
+            type: 'stat',
+            stat: 'spirit',
+            value: 20,
             isPercentage: true,
-            description: 'Magical skills have 30% chance to cost no mana',
-            tags: ['Magical', 'Skill']
+            description: '+20% Spirit'
           }
         ]
       }
@@ -422,11 +453,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'intellect',
             value: 25,
             isPercentage: true,
-            description: '+25% AOE Damage',
-            tags: ['Magical', 'AOE']
+            description: '+25% Intellect'
           }
         ]
       },
@@ -434,11 +465,11 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 100,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 2,
             isPercentage: false,
-            description: 'AOE skills hit 50% more enemies',
-            tags: ['Magical', 'AOE']
+            description: '+2 levels to all your unlocked skills'
           }
         ]
       }
@@ -460,11 +491,17 @@ export const ITEM_SETS: ItemSet[] = [
         modifiers: [
           {
             type: 'stat',
-            stat: 'all_stats',
+            stat: 'strength',
             value: 10,
             isPercentage: true,
-            description: '+10% to All Stats',
-            tags: ['Universal']
+            description: '+10% Strength'
+          },
+          {
+            type: 'stat',
+            stat: 'agility',
+            value: 10,
+            isPercentage: true,
+            description: '+10% Agility'
           }
         ]
       },
@@ -472,11 +509,39 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 4,
         modifiers: [
           {
-            type: 'damage',
+            type: 'stat',
+            stat: 'goldPercent',
             value: 20,
             isPercentage: true,
-            description: '+20% All Damage',
-            tags: ['Universal']
+            description: '+20% Gold'
+          },
+          {
+            type: 'stat',
+            stat: 'xpPercent',
+            value: 20,
+            isPercentage: true,
+            description: '+20% XP'
+          },
+          {
+            type: 'stat',
+            stat: 'spirit',
+            value: 10,
+            isPercentage: true,
+            description: '+10% Spirit'
+          },
+          {
+            type: 'stat',
+            stat: 'intellect',
+            value: 10,
+            isPercentage: true,
+            description: '+10% Intellect'
+          },
+          {
+            type: 'stat',
+            stat: 'stamina',
+            value: 10,
+            isPercentage: true,
+            description: '+10% Stamina'
           }
         ]
       },
@@ -484,11 +549,18 @@ export const ITEM_SETS: ItemSet[] = [
         pieces: 6,
         modifiers: [
           {
-            type: 'special',
-            value: 100,
+            type: 'stat',
+            stat: 'skillLevels',
+            value: 1,
             isPercentage: false,
-            description: 'Gain the 2-piece bonus of all other sets you have equipped',
-            tags: ['Universal', 'Special']
+            description: '+1 level to all your unlocked skills'
+          },
+          {
+            type: 'stat',
+            stat: 'stamina',
+            value: 10,
+            isPercentage: true,
+            description: '+10% Stamina (more HP)'
           }
         ]
       }

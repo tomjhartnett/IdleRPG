@@ -11,9 +11,10 @@ import {TutorialService} from "./tutorial.service";
 import {RebirthPreview, estimateRecoverySeconds} from "../models/rebirth-preview.model";
 import {PrestigeService} from "./prestige.service";
 import {FeatureUnlockService, FeatureUnlocks} from "./feature-unlock.service";
-import {calculateSetStatBonuses, getActiveSetBonuses, ITEM_SETS} from "../models/item-set.model";
+import {SetEffects, calculateSetEffects, calculateSetStatBonuses, getActiveSetBonuses, ITEM_SETS} from "../models/item-set.model";
+import {ZONES} from "../engine/zones";
 import {GameEventsService} from "./game-events.service";
-import {ClassId, abilitiesForClass, buildAbilitySpecs, getAbility, isClassId, manaRegenPerSecond} from "../engine/abilities";
+import {ClassId, abilitiesForClass, abilityRank, buildAbilitySpecs, getAbility, isClassId, manaRegenPerSecond} from "../engine/abilities";
 import {AbilitySpec} from "../engine/fight-engine";
 
 /** Saved class state (D7). */
@@ -48,6 +49,10 @@ export class PlayerManagementService {
   showSkillTooltip = false;
   _hoverSkill!: Skill;
   bestiary: Record<string, number> = {};  // key = suffix, value = count
+  /** Kills per roster creature (Bestiary page), keyed by roster name with affixes and "Corrupted" stripped. */
+  creatureKills: Record<string, number> = {};
+  /** Non-stat set effects currently active (crit damage %, gold %, XP %, skill levels). */
+  setEffects: SetEffects = { critDamage: 0, goldPercent: 0, xpPercent: 0, skillLevels: 0 };
   highestMonsterLevelKilled = 0;  // Anti-farming: only count kills above this level
   gold = 0;
 
@@ -254,6 +259,23 @@ export class PlayerManagementService {
     this.player.applyBonuses(this.getAllBestiaryBonuses());
   }
 
+  private static readonly SET_STAT_CHANNELS: Record<string, string> = {
+    strength: 'Strength', agility: 'Agility', intellect: 'Intellect', spirit: 'Spirit',
+    stamina: 'Stamina', armor: 'Armor', crit: 'Crit', dodge: 'Dodge'
+  };
+
+  /** Skill ranks with the set "+N skill levels" bonus added to every unlocked skill (capped at its max). */
+  private effectiveSkillLevels(p: Player): Record<string, number> {
+    const bonus = Math.floor(this.setEffects.skillLevels);
+    if (bonus <= 0) return p.skillLevels;
+    const out: Record<string, number> = { ...p.skillLevels };
+    for (const a of abilitiesForClass(p.classId)) {
+      const rank = abilityRank(a.id, p.level, p.skillLevels);
+      if (rank > 0) out[a.id] = Math.min(a.maxLevel, rank + bonus);
+    }
+    return out;
+  }
+
   /**
    * Calculate and apply set bonuses from currently equipped items
    */
@@ -264,12 +286,18 @@ export class PlayerManagementService {
     // Calculate stat bonuses
     const statBonuses = calculateSetStatBonuses(activeBonuses);
 
-    // Convert Map to our bonus format
+    // Convert to the player's bonus channels. Set data uses lowercase names and whole-number
+    // percents; the channels use capitalised names and fractions.
     const setBonuses: Partial<Record<string, {flat: number, percent: number}>> = {};
     statBonuses.forEach((value: {flat: number, percent: number}, stat: string) => {
-      setBonuses[stat] = value;
+      const channel = PlayerManagementService.SET_STAT_CHANNELS[stat.toLowerCase()];
+      if (!channel) return;
+      const cur = setBonuses[channel] ?? {flat: 0, percent: 0};
+      cur.flat += value.flat;
+      cur.percent += value.percent / 100;
+      setBonuses[channel] = cur;
     });
-
+    this.setEffects = calculateSetEffects(activeBonuses);
     this.player.setBonuses = setBonuses;
   }
 
@@ -399,13 +427,13 @@ export class PlayerManagementService {
       : p.level;
     return {
       abilities: buildAbilitySpecs({
-        classId: p.classId, level: p.level, skillLevels: p.skillLevels,
+        classId: p.classId, level: p.level, skillLevels: this.effectiveSkillLevels(p),
         maxHp: p.maxHp, maxMana: p.maxMana, physicalHit, spellHit
       }),
       mana: p.currentMana,
       maxMana: p.maxMana,
       manaRegenPerSecond: manaRegenPerSecond(p.level, p.spirit),
-      classCritDmgBonus: passives.critDamage
+      classCritDmgBonus: passives.critDamage + this.setEffects.critDamage / 100
     };
   }
 
@@ -486,7 +514,42 @@ export class PlayerManagementService {
     }
   }
 
+  /** Roster creature a monster name refers to (longest roster name it contains), or null. */
+  static creatureFromName(monsterName: string): string | null {
+    let best: string | null = null;
+    for (const z of ZONES) {
+      for (const c of z.creatures) {
+        if (monsterName.includes(c) && (!best || c.length > best.length)) best = c;
+      }
+    }
+    return best;
+  }
+
+  getCreatureKills(name: string): number {
+    return this.creatureKills[name] ?? 0;
+  }
+
+  getBestiaryState(): { creatureKills: Record<string, number>; highestMonsterLevelKilled: number } {
+    return { creatureKills: { ...this.creatureKills }, highestMonsterLevelKilled: this.highestMonsterLevelKilled };
+  }
+
+  restoreBestiaryState(state?: { creatureKills?: Record<string, number>; highestMonsterLevelKilled?: number } | null): void {
+    const kills: Record<string, number> = {};
+    for (const [k, v] of Object.entries(state?.creatureKills ?? {})) {
+      if (typeof v === 'number' && isFinite(v) && v > 0) kills[k] = Math.floor(v);
+    }
+    this.creatureKills = kills;
+  }
+
+  /** Smithing calls this after a successful reinforce so retention can react. */
+  notifyReinforced(newLevel: number): void {
+    this.gameEvents.emit({ type: 'reinforce', newLevel });
+  }
+
   registerMonsterKill(monsterName: string, monsterLevel: number): void {
+    const creature = PlayerManagementService.creatureFromName(monsterName);
+    if (creature) this.creatureKills[creature] = (this.creatureKills[creature] ?? 0) + 1;
+
     // Gold is no longer granted here: the combat engine calls addGold(base) with a
     // level-scaled base.
 
@@ -526,6 +589,7 @@ export class PlayerManagementService {
     const total = base
       * (1 + this.relicService.totalGoldBonus)
       * this.getResearchGoldMultiplier()
+      * (1 + this.setEffects.goldPercent / 100)
       * (1 + this.prestigeService.getTotals().gold);
     this.gold += PlayerManagementService.stochasticRound(total);
   }
@@ -749,6 +813,6 @@ export class PlayerManagementService {
   public getResearchExpMultiplier(): number {
     const level = this.researchUpgrades['quickLearner'] || 0;
     // +10% per level; prestige XP % (Arcanist, Collector) rides on the same channel
-    return 1 + (level * 0.10) + this.prestigeService.getTotals().xp;
+    return 1 + (level * 0.10) + this.prestigeService.getTotals().xp + this.setEffects.xpPercent / 100;
   }
 }
