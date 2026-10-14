@@ -3,6 +3,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { RelicPageComponent } from './relic-page.component';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { BehaviorSubject, Subject } from 'rxjs';
+import { PlayerManagementService } from '../../services/player-management.service';
 
 describe('RelicPageComponent', () => {
   let component: RelicPageComponent;
@@ -28,7 +29,8 @@ describe('RelicPageComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ RelicPageComponent ],
       providers: [
-        { provide: RelicManagerService, useValue: mockRelicService }
+        { provide: RelicManagerService, useValue: mockRelicService },
+        { provide: PlayerManagementService, useValue: { player: { level: 300, peakLevel: 380 } } }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     })
@@ -53,4 +55,35 @@ describe('RelicPageComponent', () => {
     expect(img.alt).toContain("Totem of Precision");
   });
 
+
+  describe("awakening locked card", () => {
+    const q = (id: string) => fixture.nativeElement.querySelector('[data-testid="' + id + '"]');
+    const relic = (ascended: boolean) => ({id: "r1", name: "R", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended} as any);
+
+    it("shows with all-ascended wording when locked", () => {
+      (mockRelicService as any).awakeningUnlocked = false;
+      (mockRelicService as any).awakeningUnlockLevel = 400;
+      component.relics = [relic(true)];
+      fixture.detectChanges();
+      expect(q("awaken-locked-card")).toBeTruthy();
+      expect(q("awaken-locked").textContent).toContain("All relics ascended.");
+      expect(q("awaken-locked").textContent).toContain("level 400");
+      expect(q("awaken-peak").textContent).toContain("380");
+    });
+
+    it("uses the short line when not all are ascended", () => {
+      (mockRelicService as any).awakeningUnlocked = false;
+      (mockRelicService as any).awakeningUnlockLevel = 400;
+      component.relics = [relic(false)];
+      fixture.detectChanges();
+      expect(q("awaken-locked").textContent).not.toContain("All relics ascended");
+    });
+
+    it("is hidden when unlocked", () => {
+      (mockRelicService as any).awakeningUnlocked = true;
+      component.relics = [relic(false)];
+      fixture.detectChanges();
+      expect(q("awaken-locked-card")).toBeNull();
+    });
+  });
 });
