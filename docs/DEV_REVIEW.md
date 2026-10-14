@@ -1,4 +1,35 @@
-# IdleRPG — Developer Review
+# IdleRPG: Developer Review
+
+> **Status (2026-10-14): most findings below were resolved in the overhaul** (branch `claude/overhaul`; plan in
+> `docs/overhaul/PLAN.md`, evidence in `docs/overhaul/handoffs/`). The text below the table is the original
+> review, kept as history; it describes the pre-overhaul game.
+
+| Finding | Resolution | Evidence |
+|---|---|---|
+| 1.1 Rebirth fires after every kill | Fixed. Reforge is a deliberate action behind a boss-gate loop | audit core (1.1 fixed, 7a46df5); engine handoff |
+| 1.2 Class selection does nothing | Fixed. Stats, passives, 17 auto-cast skills, saved | classes handoff (D7) |
+| 1.3 No failure state | Fixed by design. Death pays nothing, 3 s recovery, tiers and risk policy | engine handoff (D3) |
+| 1.4 Auto / Auto-equip mandatory | Changed by design. Auto toggle removed (always continues), auto-equip default on and optional; Fast Mode removed from header | engine, header handoffs |
+| 2.1 Boss cadence 25 vs 50 | Fixed. Bosses every 25; set pieces still on 50-level clears | engine handoff (D5) |
+| 2.2 Research cap / dead model | Fixed. Cap 10 enforced, dead model deleted | progression handoff (D11) |
+| 2.3 Prestige is a shell | Fixed. 45 options with typed effects, respec refunds 75% | progression handoff (D8) |
+| 2.4 Duplicate unlock systems | Fixed. One `FeatureUnlockService` | progression handoff (D12) |
+| 2.5 `require()` in modules | Fixed | progression handoff |
+| 3.1 Gold curve | Changed: gold scales with level and tier through `addGold`; numbers still being tuned (Open for tuning) | progression, engine handoffs; SIMULATION.md |
+| 3.2 Smithing cost curve | Partly. x10 / Max and prestige discount added; the exponential curve is unchanged (Open) | progression handoff |
+| 3.3 Research / smithing payoff | Open. Awaiting balance pass | classes handoff (wall above target) |
+| 3.4 Set tokens out of reach | Open for tuning. Prestige can add set tokens | progression handoff |
+| 4.1 Loot prompt details | Fixed. Name, rarity, ilvl, stat deltas | ui-hygiene handoff |
+| 4.2 Research / Bestiary introduction | Partly. Bestiary rebuilt zone by zone; Research has no new intro (Open) | bestiary handoff |
+| 4.3 Filter weight panel | Fixed. Presets, weights under Advanced | ui-hygiene handoff |
+| 4.4 Smaller items | Mostly fixed (slot labels, bulk smithing, dark menu, Dev Tools hidden in production, Fast Mode gone, Bestiary header). Combat log legend and the 0 s attack-speed display not confirmed | ui-hygiene, persistence, header handoffs |
+| 5 Code health | Fixed: single combat loop, dead code and unused services deleted. Silent-catch audit not confirmed | engine, persistence handoffs |
+
+Also fixed beyond the review: offline progress, save backups and import/export, bounties and achievements, zones
+and art.
+
+---
+
 
 Consolidated findings for team review: everything surfaced from a full manual playthrough
 (level 1 → 143), a headless balance simulation, and a read of the surrounding code.
