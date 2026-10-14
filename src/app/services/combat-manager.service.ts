@@ -827,9 +827,7 @@ export class CombatManagerService implements OnDestroy {
       affixes: monster.affixes,
       relicCritDmgBonus: this.relicService.totalCritDmgBonus,
       relicSpeedReduction: this.relicService.totalSpeedReduction,
-      ...pms.fightAbilitySetup(),
-      // Class skills stay asleep until the Skills unlock: auto-attacks only before then.
-      ...(pms.skillsUnlocked ? {} : { abilities: [] })
+      ...pms.fightAbilitySetup()
     });
     this.phase = 'fighting';
     this.combatEnded = false;
