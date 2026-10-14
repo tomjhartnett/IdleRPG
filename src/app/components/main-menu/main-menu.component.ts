@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SaveSlotManagerService, SaveSlot } from '../../services/save-slot-manager.service';
 import { CLASSES } from '../../models/class.model';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-main-menu',
@@ -13,6 +14,11 @@ export class MainMenuComponent implements OnInit {
   showClassSelection = false;
   selectedSlot: number | null = null;
   availableClasses = CLASSES;
+  readonly showDevTools = !environment.production;
+  /** Slot awaiting an in-UI delete confirmation. */
+  confirmingDelete: number | null = null;
+  /** Message from the last import/export/restore action. */
+  notice: { slot: number; text: string; error: boolean } | null = null;
 
   constructor(
     private saveSlotManager: SaveSlotManagerService,
@@ -38,16 +44,49 @@ export class MainMenuComponent implements OnInit {
     if (data) {
       this.saveSlotManager.setCurrentSlot(slot);
       this.router.navigate(['/game', slot]).then();
+    } else {
+      // The load failed and the slot is now flagged damaged: refresh to show the options.
+      this.loadSlots();
     }
   }
 
-  onDeleteSave(slot: number, event: Event): void {
-    event.stopPropagation();
+  /** First click asks for confirmation inside the UI; confirmDelete does the delete. */
+  onDeleteSave(slot: number): void {
+    this.confirmingDelete = slot;
+  }
 
-    if (confirm('Are you sure you want to delete this save?')) {
-      this.saveSlotManager.deleteSlot(slot);
-      this.loadSlots();
-    }
+  confirmDelete(slot: number): void {
+    this.saveSlotManager.deleteSlot(slot);
+    this.confirmingDelete = null;
+    this.notice = null;
+    this.loadSlots();
+  }
+
+  cancelDelete(): void {
+    this.confirmingDelete = null;
+  }
+
+  onRestoreBackup(slot: number): void {
+    const ok = this.saveSlotManager.restoreBackup(slot);
+    this.notice = { slot, error: !ok, text: ok ? 'Backup restored.' : 'No readable backup was found.' };
+    this.loadSlots();
+  }
+
+  onExport(slot: number): void {
+    const ok = this.saveSlotManager.exportSlot(slot);
+    this.notice = { slot, error: !ok, text: ok ? 'Save exported.' : 'Nothing valid to export.' };
+  }
+
+  async onImportFile(slot: number, event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const result = await this.saveSlotManager.importSlot(file, slot);
+    try { input.value = ''; } catch { /* some browsers refuse; harmless */ }
+    this.notice = result.ok
+      ? { slot, error: false, text: 'Save imported.' }
+      : { slot, error: true, text: 'Import failed: ' + result.error };
+    this.loadSlots();
   }
 
   onClassSelected(classId: string): void {
@@ -83,4 +122,3 @@ export class MainMenuComponent implements OnInit {
     this.router.navigate(['/dev']);
   }
 }
-

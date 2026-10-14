@@ -1,12 +1,16 @@
+import { Subject } from 'rxjs';
+
 /**
  * Save/Load Manager Service
- * Handles versioned save data with migration support
+ * Versioned saves with a rotating backup, validated import/export and migrations.
  */
 
 export interface SaveData {
   version: number;
   timestamp: number;
   checksum?: string;
+  /** Tab that wrote this save (multi-tab conflict detection). */
+  tabId?: string;
 
   // Player data
   player: {
@@ -59,9 +63,7 @@ export interface SaveData {
   activeModifiers?: any[];
   modifierSnapshot?: any;
 
-  // Onboarding state. Stored per save slot so a second character gets its own
-  // tutorials and unlocks instead of inheriting the first character's.
-  // Absent on pre-v3 saves, which are treated as "tutorials not yet seen".
+  // Onboarding state, stored per save slot. Null/absent means "not yet seen".
   tutorialProgress?: any;
   featureUnlocks?: any;
 
@@ -77,16 +79,21 @@ export interface SaveMetadata {
   timestamp: number;
   playerLevel: number;
   totalKills: number;
+  /** True when neither the save nor its backup could be read. */
+  corrupt?: boolean;
 }
 
-const CURRENT_VERSION = 2;
-const SAVE_KEY_PREFIX = 'idleRpg_save_';
+export type ImportResult = { ok: true } | { ok: false; error: string };
+
+export const CURRENT_VERSION = 3;
+export const SAVE_KEY_PREFIX = 'idleRpg_save_';
+export const BACKUP_SUFFIX = '_backup';
 const METADATA_KEY = 'idleRpg_metadata';
 
-/**
- * Generate simple checksum for save data integrity
- * Uses djb2 hash algorithm
- */
+/** Identifies this browser tab; stamped on every write so other tabs can spot foreign writes. */
+export const TAB_ID: string = Math.random().toString(36).slice(2) + Date.now().toString(36);
+
+/** djb2 hash used as a simple integrity checksum. */
 function generateChecksum(data: string): string {
   let hash = 5381;
   for (let i = 0; i < data.length; i++) {
@@ -96,36 +103,39 @@ function generateChecksum(data: string): string {
   return Math.abs(hash).toString(36);
 }
 
-/**
- * Validate save data checksum
- */
-function validateChecksum(data: SaveData, serialized: string): boolean {
-  if (!data.checksum) return true; // No checksum to validate
-
-  // Remove checksum field from serialized data before recalculating
-  const dataWithoutChecksum = { ...data };
-  delete dataWithoutChecksum.checksum;
-  const recalculated = generateChecksum(JSON.stringify(dataWithoutChecksum));
-
-  return data.checksum === recalculated;
+/** Checksum of a save object, computed over the object without its checksum field. */
+function checksumOf(data: SaveData): string {
+  const copy: any = { ...data };
+  delete copy.checksum;
+  return generateChecksum(JSON.stringify(copy));
 }
 
-/**
- * Migration function type
- */
+/** True when the save has no checksum or the checksum matches. */
+function validateChecksum(data: SaveData): boolean {
+  if (!data.checksum) return true;
+  return data.checksum === checksumOf(data);
+}
+
+/** Returns an error message when the parsed value is not a usable save, otherwise null. */
+export function validateSaveShape(data: any): string | null {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return 'Save file is not a JSON object.';
+  if (!data.player || typeof data.player !== 'object') return 'Save file has no player data.';
+  if (typeof data.player.level !== 'number' || !isFinite(data.player.level)) return 'Save file has an invalid player level.';
+  if (data.version !== undefined && (typeof data.version !== 'number' || data.version > CURRENT_VERSION)) {
+    return 'Save file is from a newer or unknown version.';
+  }
+  if (data.player.skills !== undefined && !Array.isArray(data.player.skills)) return 'Save file has invalid skills.';
+  return null;
+}
+
 type MigrationFn = (data: any) => any;
 
-/**
- * Migration registry - maps from version to migration function
- */
 const MIGRATIONS: Map<number, MigrationFn> = new Map([
   [0, migrateV0toV1],
-  [1, migrateV1toV2]
+  [1, migrateV1toV2],
+  [2, migrateV2toV3]
 ]);
 
-/**
- * Migrate from v0 to v1
- */
 function migrateV0toV1(data: any): any {
   return {
     ...data,
@@ -134,247 +144,305 @@ function migrateV0toV1(data: any): any {
   };
 }
 
-/**
- * Migrate from v1 to v2
- * Add modifier system integration fields
- */
 function migrateV1toV2(data: any): any {
   return {
     ...data,
     version: 2,
-    // Add new fields for P0.1 modifier system
     activeModifiers: data.activeModifiers || [],
     modifierSnapshot: data.modifierSnapshot || null
   };
 }
 
+function withReforge(item: any): any {
+  if (item && typeof item === 'object' && item.reforgeRank === undefined) {
+    return { ...item, reforgeRank: 0 };
+  }
+  return item;
+}
+
+/**
+ * v2 to v3: default every field added since v2 so later code can rely on them.
+ * Onboarding and run state default to null (applySaveData treats null as "reset").
+ */
+export function migrateV2toV3(data: any): any {
+  const out: any = {
+    ...data,
+    version: 3,
+    loadouts: data.loadouts ?? [],
+    setTokens: data.setTokens ?? 0,
+    researchCredits: data.researchCredits ?? 0,
+    researchUpgrades: data.researchUpgrades ?? {},
+    setVault: data.setVault ?? { sets: {}, lastModified: 0 },
+    tutorialProgress: data.tutorialProgress ?? null,
+    featureUnlocks: data.featureUnlocks ?? null,
+    runHistory: data.runHistory ?? null,
+    encounter: data.encounter ?? null
+  };
+  if (out.player && out.player.inventory && Array.isArray(out.player.inventory.slots)) {
+    out.player = {
+      ...out.player,
+      inventory: {
+        ...out.player.inventory,
+        slots: out.player.inventory.slots.map((s: any) => (s ? { ...s, item: withReforge(s.item) } : s))
+      }
+    };
+  }
+  if (out.setVault && out.setVault.sets && typeof out.setVault.sets === 'object') {
+    const sets: any = {};
+    Object.entries(out.setVault.sets).forEach(([setId, slots]: [string, any]) => {
+      sets[setId] = {};
+      Object.entries(slots || {}).forEach(([slot, item]) => { sets[setId][slot] = withReforge(item); });
+    });
+    out.setVault = { ...out.setVault, sets };
+  }
+  return out;
+}
+
+/** Run the migration chain on parsed save data. */
+export function migrateSave(data: any): SaveData {
+  let current = { ...data };
+  const start = current.version || 0;
+  const backup = JSON.stringify(current);
+  try {
+    for (let v = start; v < CURRENT_VERSION; v++) {
+      const fn = MIGRATIONS.get(v);
+      if (fn) console.log(`Running migration v${v} → v${v + 1}`);
+      current = fn ? fn(current) : { ...current, version: v + 1 };
+    }
+    return current as SaveData;
+  } catch (error) {
+    console.error('Migration failed, keeping original data:', error);
+    return JSON.parse(backup) as SaveData;
+  }
+}
+
+type ReadResult = { ok: true; raw: any; text: string } | { ok: false; missing: boolean };
+
 export class SaveLoadService {
+  /** Emits a human-readable message whenever a write fails (quota, storage disabled). */
+  readonly saveError$ = new Subject<string>();
+
+  protected key(slot: number): string { return `${SAVE_KEY_PREFIX}${slot}`; }
+  protected backupKey(slot: number): string { return `${SAVE_KEY_PREFIX}${slot}${BACKUP_SUFFIX}`; }
+
+  /** Read and validate (parse, shape, checksum) one storage key. */
+  private readKey(key: string): ReadResult {
+    let text: string | null;
+    try { text = localStorage.getItem(key); } catch { return { ok: false, missing: false }; }
+    if (!text) return { ok: false, missing: true };
+    try {
+      const raw = JSON.parse(text);
+      if (validateSaveShape(raw) !== null) return { ok: false, missing: false };
+      if (!validateChecksum(raw)) return { ok: false, missing: false };
+      return { ok: true, raw, text };
+    } catch {
+      return { ok: false, missing: false };
+    }
+  }
 
   /**
-   * Save current game state to localStorage
+   * Write built save data to a slot: stamps tab id and checksum, rotates the previous good
+   * save into the backup key, then writes. Failures are reported on saveError$.
    */
-  save(slot: number = 0): boolean {
+  protected writeSlot(slot: number, saveData: SaveData): boolean {
     try {
-      const saveData = this.createSaveData();
-
-      // Generate checksum (without checksum field itself)
-      const dataForChecksum = JSON.stringify(saveData);
-      saveData.checksum = generateChecksum(dataForChecksum);
-
+      saveData.tabId = TAB_ID;
+      delete saveData.checksum;
+      saveData.checksum = checksumOf(saveData);
       const serialized = JSON.stringify(saveData);
 
-      // Atomic write: use temp key first, then rename
-      const tempKey = `${SAVE_KEY_PREFIX}${slot}_temp`;
-      const finalKey = `${SAVE_KEY_PREFIX}${slot}`;
+      const finalKey = this.key(slot);
+      const backupKey = this.backupKey(slot);
 
-      localStorage.setItem(tempKey, serialized);
-
-      // Verify write succeeded
-      const verification = localStorage.getItem(tempKey);
-      if (!verification || verification !== serialized) {
-        throw new Error('Write verification failed');
+      const previous = this.readKey(finalKey);
+      if (previous.ok) {
+        try {
+          localStorage.setItem(backupKey, previous.text);
+        } catch {
+          // No room for a backup: drop the stale one rather than fail the real save.
+          localStorage.removeItem(backupKey);
+        }
       }
 
-      // Move temp to final
       localStorage.setItem(finalKey, serialized);
-      localStorage.removeItem(tempKey);
-
       this.updateMetadata(slot, saveData);
-
-      // Removed console.log to reduce spam
       return true;
     } catch (error) {
       console.error('Failed to save game:', error);
+      const quota = error instanceof Error && /quota/i.test(error.name + error.message);
+      this.saveError$.next(quota
+        ? 'Browser storage is full. Progress could not be saved: export your save or free some space.'
+        : 'Saving failed: ' + (error instanceof Error ? error.message : String(error)));
       return false;
     }
   }
 
+  /** Save current game state to localStorage */
+  save(slot: number = 0): boolean {
+    return this.writeSlot(slot, this.createSaveData());
+  }
+
   /**
-   * Load game state from localStorage
+   * Load game state. Falls back to the backup when the main save is unreadable or fails its
+   * checksum; marks the slot corrupt when both are bad.
    */
   load(slot: number = 0): SaveData | null {
-    try {
-      const serialized = localStorage.getItem(`${SAVE_KEY_PREFIX}${slot}`);
-      if (!serialized) {
-        console.log(`No save found in slot ${slot}`);
-        return null;
-      }
-
-      const rawData = JSON.parse(serialized);
-
-      // Validate checksum if present
-      if (rawData.checksum && !validateChecksum(rawData, serialized)) {
-        console.error('Save data checksum validation failed! Data may be corrupted.');
-        // Optionally, could return null or try to recover
-        // For now, we'll continue but log the warning
-      }
-
-      // Run migrations
-      const migratedData = this.migrate(rawData);
-
-      console.log(`Game loaded from slot ${slot} (v${rawData.version} → v${migratedData.version})`);
-      return migratedData;
-    } catch (error) {
-      console.error('Failed to load game:', error);
+    const main = this.readKey(this.key(slot));
+    if (main.ok) {
+      this.setCorrupt(slot, false);
+      return migrateSave(main.raw);
+    }
+    if (main.missing) {
       return null;
     }
+    console.error(`Save in slot ${slot} is damaged, trying backup`);
+    const backup = this.readKey(this.backupKey(slot));
+    if (backup.ok) {
+      try { localStorage.setItem(this.key(slot), backup.text); } catch { /* use the backup in memory */ }
+      this.setCorrupt(slot, false);
+      return migrateSave(backup.raw);
+    }
+    this.setCorrupt(slot, true);
+    return null;
   }
 
-  /**
-   * Delete a save slot
-   */
+  /** True when the slot has a readable backup. */
+  hasBackup(slot: number): boolean {
+    return this.readKey(this.backupKey(slot)).ok;
+  }
+
+  /** True when the slot was marked damaged (neither save nor backup readable). */
+  isCorrupt(slot: number): boolean {
+    return this.getMetadata(slot)?.corrupt === true;
+  }
+
+  /** Replace the main save with the backup. Returns false when there is no usable backup. */
+  restoreBackup(slot: number): boolean {
+    const backup = this.readKey(this.backupKey(slot));
+    if (!backup.ok) return false;
+    try {
+      localStorage.setItem(this.key(slot), backup.text);
+    } catch {
+      this.saveError$.next('Could not restore the backup: browser storage is full.');
+      return false;
+    }
+    this.updateMetadata(slot, backup.raw);
+    return true;
+  }
+
+  /** Delete a save slot, its backup, and its metadata */
   deleteSave(slot: number): void {
-    localStorage.removeItem(`${SAVE_KEY_PREFIX}${slot}`);
+    localStorage.removeItem(this.key(slot));
+    localStorage.removeItem(this.backupKey(slot));
+    localStorage.removeItem(`${SAVE_KEY_PREFIX}${slot}_temp`); // legacy temp key
     this.removeMetadata(slot);
-    console.log(`Deleted save slot ${slot}`);
   }
 
-  /**
-   * Get metadata for all save slots
-   */
   getAllSaveMetadata(): SaveMetadata[] {
     const metadataJson = localStorage.getItem(METADATA_KEY);
     if (!metadataJson) return [];
-
     try {
-      return JSON.parse(metadataJson);
+      const parsed = JSON.parse(metadataJson);
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
   }
 
-  /**
-   * Get metadata for a specific save slot
-   */
   getMetadata(slot: number): SaveMetadata | null {
-    const allMetadata = this.getAllSaveMetadata();
-    return allMetadata.find(m => m.slot === slot) || null;
+    return this.getAllSaveMetadata().find(m => m.slot === slot) || null;
   }
 
-  /**
-   * Check if a save exists in a slot
-   */
   hasSave(slot: number): boolean {
-    return localStorage.getItem(`${SAVE_KEY_PREFIX}${slot}`) !== null;
+    return localStorage.getItem(this.key(slot)) !== null;
   }
 
-  /**
-   * Create save data from current game state
-   * Override this method to inject actual game services
-   */
+  /** Overridden by GameSaveService, which can see the game services. */
   protected createSaveData(): SaveData {
-    // This will be overridden by the actual implementation
-    // that has access to all the game services
     throw new Error('createSaveData must be overridden');
   }
 
-  /**
-   * Migrate old save data to current version
-   * Runs all migrations in sequence from save version to CURRENT_VERSION
-   */
-  private migrate(data: any): SaveData {
-    let currentData = { ...data };
-    const startVersion = currentData.version || 0;
-
-    if (startVersion === CURRENT_VERSION) {
-      return currentData as SaveData;
+  private setCorrupt(slot: number, corrupt: boolean): void {
+    const all = this.getAllSaveMetadata();
+    const idx = all.findIndex(m => m.slot === slot);
+    if (idx < 0) {
+      if (!corrupt) return;
+      all.push({ slot, timestamp: Date.now(), playerLevel: 0, totalKills: 0, corrupt: true });
+    } else {
+      if (!!all[idx].corrupt === corrupt) return;
+      all[idx] = { ...all[idx], corrupt: corrupt || undefined };
     }
-
-    // Create backup before migration
-    const backup = JSON.stringify(currentData);
-
-    try {
-      // Run migrations sequentially
-      for (let version = startVersion; version < CURRENT_VERSION; version++) {
-        const migrationFn = MIGRATIONS.get(version);
-        if (migrationFn) {
-          console.log(`Running migration v${version} → v${version + 1}`);
-          currentData = migrationFn(currentData);
-        } else {
-          console.warn(`No migration found for v${version} → v${version + 1}, skipping`);
-          currentData.version = version + 1;
-        }
-      }
-
-      return currentData as SaveData;
-    } catch (error) {
-      console.error('Migration failed, rolling back:', error);
-      // Rollback to original data
-      return JSON.parse(backup);
-    }
+    try { localStorage.setItem(METADATA_KEY, JSON.stringify(all)); } catch { /* ignore */ }
   }
 
-  /**
-   * Update metadata for a save slot
-   */
   private updateMetadata(slot: number, saveData: SaveData): void {
-    const allMetadata = this.getAllSaveMetadata();
-    const existingIndex = allMetadata.findIndex(m => m.slot === slot);
-
+    const all = this.getAllSaveMetadata();
+    const existingIndex = all.findIndex(m => m.slot === slot);
     const metadata: SaveMetadata = {
       slot,
       timestamp: saveData.timestamp,
       playerLevel: saveData.player.level,
       totalKills: saveData.totalKills
     };
-
-    if (existingIndex >= 0) {
-      allMetadata[existingIndex] = metadata;
-    } else {
-      allMetadata.push(metadata);
-    }
-
-    localStorage.setItem(METADATA_KEY, JSON.stringify(allMetadata));
+    if (existingIndex >= 0) all[existingIndex] = metadata; else all.push(metadata);
+    localStorage.setItem(METADATA_KEY, JSON.stringify(all));
   }
 
-  /**
-   * Remove metadata for a save slot
-   */
   private removeMetadata(slot: number): void {
-    const allMetadata = this.getAllSaveMetadata();
-    const filtered = allMetadata.filter(m => m.slot !== slot);
+    const filtered = this.getAllSaveMetadata().filter(m => m.slot !== slot);
     localStorage.setItem(METADATA_KEY, JSON.stringify(filtered));
   }
 
-  /**
-   * Export save to JSON file
-   */
-  exportSave(slot: number): void {
-    const saveData = this.load(slot);
-    if (!saveData) {
-      console.error('No save to export');
-      return;
-    }
+  /** The validated stored JSON text of a slot (main, else backup), or null. */
+  getExportText(slot: number): string | null {
+    const main = this.readKey(this.key(slot));
+    if (main.ok) return main.text;
+    const backup = this.readKey(this.backupKey(slot));
+    return backup.ok ? backup.text : null;
+  }
 
-    const json = JSON.stringify(saveData, null, 2);
-    const blob = new Blob([json], { type: 'application/json' });
+  /** Download a slot as a .json file. Returns false when there is nothing valid to export. */
+  exportSave(slot: number): boolean {
+    const text = this.getExportText(slot);
+    if (!text) return false;
+    const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-
     const a = document.createElement('a');
     a.href = url;
     a.download = `idleRpg_save_${slot}_${Date.now()}.json`;
     a.click();
-
     URL.revokeObjectURL(url);
+    return true;
   }
 
   /**
-   * Import save from JSON file
+   * Import JSON text into a slot. Parse, shape and checksum are all checked BEFORE anything
+   * is written, so a bad file never touches the existing save.
    */
-  async importSave(file: File, slot: number): Promise<boolean> {
+  importSaveText(text: string, slot: number): ImportResult {
+    let data: any;
     try {
-      const text = await file.text();
-      const data = JSON.parse(text);
-      const migratedData = this.migrate(data);
+      data = JSON.parse(text);
+    } catch {
+      return { ok: false, error: 'That file is not valid JSON.' };
+    }
+    const shapeError = validateSaveShape(data);
+    if (shapeError) return { ok: false, error: shapeError };
+    if (!validateChecksum(data)) {
+      return { ok: false, error: 'The save failed its integrity check and may be damaged or edited.' };
+    }
+    const migrated = migrateSave(data);
+    if (!this.writeSlot(slot, migrated)) {
+      return { ok: false, error: 'Could not write the save to browser storage.' };
+    }
+    return { ok: true };
+  }
 
-      localStorage.setItem(`${SAVE_KEY_PREFIX}${slot}`, JSON.stringify(migratedData));
-      this.updateMetadata(slot, migratedData);
-
-      console.log(`Imported save to slot ${slot}`);
-      return true;
-    } catch (error) {
-      console.error('Failed to import save:', error);
-      return false;
+  async importSave(file: File, slot: number): Promise<ImportResult> {
+    try {
+      return this.importSaveText(await file.text(), slot);
+    } catch {
+      return { ok: false, error: 'Could not read that file.' };
     }
   }
 }

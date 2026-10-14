@@ -1,4 +1,5 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ItemGeneratorService } from './item-generator.service';
 import { GameSaveService } from './game-save.service';
 import { PlayerManagementService } from './player-management.service';
 import { RelicManagerService } from './relic-manager.service';
@@ -35,7 +36,7 @@ describe('Save slot isolation', () => {
   /** A save for a brand-new character: no relics, no prestige, nothing earned. */
   function freshSave(): SaveData {
     return {
-      version: 2,
+      version: 3,
       timestamp: 1,
       player: { level: 1, xp: 0, skillPoints: 0, skills: [], inventory: { slots: [] } },
       gold: 0,
@@ -203,5 +204,178 @@ describe('Save slot isolation', () => {
     gameSave.applySaveData(save);
 
     expect(relics.getEquippedSync()).toBe(relicId);
+  });
+
+  describe('Persistence hardening', () => {
+    beforeEach(() => localStorage.clear());
+    afterEach(() => localStorage.clear());
+
+    it('clears equipment slots before restoring', () => {
+      const gen = TestBed.inject(ItemGeneratorService);
+      const inv = players.player.inventorySet;
+      inv.slots.set('Head', gen.generateItem(5, 'Rare', 'Head'));
+      gameSave.applySaveData(freshSave());
+      expect(inv.slots.get('Head')).toBeFalsy();
+    });
+
+    it('resets tokens, credits, upgrades and vault when the save lacks them', () => {
+      players.setTokens = 7;
+      players.researchCredits = 9;
+      players.researchUpgrades = { combatMastery: 3 } as any;
+      players.setVault.sets['x'] = {};
+      const save: any = freshSave();
+      delete save.setTokens;
+      delete save.researchCredits;
+      delete save.researchUpgrades;
+      delete save.setVault;
+      gameSave.applySaveData(save);
+      expect(players.setTokens).toBe(0);
+      expect(players.researchCredits).toBe(0);
+      expect(players.researchUpgrades['combatMastery']).toBe(0);
+      expect(Object.keys(players.setVault.sets).length).toBe(0);
+    });
+
+    it('restores skills by name rather than position', () => {
+      const skills = players.player.skills;
+      expect(skills.length).toBeGreaterThan(1);
+      const last = skills[skills.length - 1];
+      const save = freshSave();
+      save.player.skills = [{ name: last.name, level: 4 }];
+      gameSave.applySaveData(save);
+      expect(last.level).toBe(4);
+    });
+
+    it('keeps a backup of the previous good save', () => {
+      players.gold = 111;
+      gameSave.save(0);
+      players.gold = 222;
+      gameSave.save(0);
+      expect(localStorage.getItem('idleRpg_save_0_backup')).toBeTruthy();
+      expect(gameSave.hasBackup(0)).toBeTrue();
+    });
+
+    it('falls back to the backup on a checksum mismatch', () => {
+      players.gold = 111;
+      gameSave.save(0);
+      players.gold = 222;
+      gameSave.save(0);
+      const main = JSON.parse(localStorage.getItem('idleRpg_save_0')!);
+      main.gold = 999999; // tamper without fixing the checksum
+      localStorage.setItem('idleRpg_save_0', JSON.stringify(main));
+      expect(gameSave.load(0)?.gold).toBe(111);
+    });
+
+    it('falls back to the backup when the save does not parse', () => {
+      players.gold = 111;
+      gameSave.save(0);
+      gameSave.save(0);
+      localStorage.setItem('idleRpg_save_0', '{not json');
+      expect(gameSave.load(0)?.gold).toBe(111);
+    });
+
+    it('marks the slot corrupt when save and backup are both bad', () => {
+      gameSave.save(0);
+      gameSave.save(0);
+      localStorage.setItem('idleRpg_save_0', '{bad');
+      localStorage.setItem('idleRpg_save_0_backup', '{bad');
+      expect(gameSave.load(0)).toBeNull();
+      expect(gameSave.isCorrupt(0)).toBeTrue();
+      expect(gameSave.getMetadata(0)?.corrupt).toBeTrue();
+    });
+
+    it('restoreBackup replaces a damaged main save', () => {
+      players.gold = 5;
+      gameSave.save(0);
+      gameSave.save(0);
+      localStorage.setItem('idleRpg_save_0', '{bad');
+      expect(gameSave.restoreBackup(0)).toBeTrue();
+      expect(gameSave.load(0)?.gold).toBe(5);
+    });
+
+    it('import rejects bad input before writing anything', () => {
+      gameSave.save(0);
+      const before = localStorage.getItem('idleRpg_save_0');
+      const metaBefore = localStorage.getItem('idleRpg_metadata');
+
+      expect(gameSave.importSaveText('not json', 0).ok).toBeFalse();
+      expect(gameSave.importSaveText('{"gold":5}', 0).ok).toBeFalse();
+      expect(gameSave.importSaveText('{"player":{"level":"x"}}', 0).ok).toBeFalse();
+
+      const tampered = JSON.parse(before!);
+      tampered.gold = 424242;
+      const result = gameSave.importSaveText(JSON.stringify(tampered), 0);
+      expect(result.ok).toBeFalse();
+      expect(result.ok ? '' : result.error).toContain('integrity');
+
+      expect(localStorage.getItem('idleRpg_save_0')).toBe(before);
+      expect(localStorage.getItem('idleRpg_metadata')).toBe(metaBefore);
+      expect(localStorage.getItem('idleRpg_save_0_backup')).toBeNull();
+    });
+
+    it('import accepts a valid exported save into another slot', () => {
+      players.gold = 77;
+      gameSave.save(0);
+      const text = gameSave.getExportText(0)!;
+      expect(gameSave.importSaveText(text, 2).ok).toBeTrue();
+      expect(gameSave.load(2)?.gold).toBe(77);
+    });
+
+    it('reports write failures on saveError$', () => {
+      const messages: string[] = [];
+      gameSave.saveError$.subscribe(m => messages.push(m));
+      spyOn(Storage.prototype, 'setItem').and.callFake(() => {
+        const e = new Error('full');
+        e.name = 'QuotaExceededError';
+        throw e;
+      });
+      expect(gameSave.save(0)).toBeFalse();
+      expect(messages.length).toBe(1);
+      expect(messages[0]).toContain('storage is full');
+    });
+
+    it('throttles requestSave to one write per 5s and flush writes now', fakeAsync(() => {
+      const spy = spyOn(gameSave, 'save').and.returnValue(true);
+      gameSave.setActiveSlot(0);
+      gameSave.requestSave();
+      gameSave.requestSave();
+      gameSave.requestSave();
+      expect(spy).toHaveBeenCalledTimes(1); // leading write only
+      tick(4999);
+      expect(spy).toHaveBeenCalledTimes(1);
+      tick(1);
+      expect(spy).toHaveBeenCalledTimes(2); // single trailing write
+      tick(20000);
+      expect(spy).toHaveBeenCalledTimes(2);
+      gameSave.requestSave(); // quiet period: writes at once
+      expect(spy).toHaveBeenCalledTimes(3);
+      gameSave.requestSave(); // queued
+      gameSave.flush();
+      expect(spy).toHaveBeenCalledTimes(4);
+      tick(10000);
+      expect(spy).toHaveBeenCalledTimes(4); // flush cancelled the queued write
+    }));
+
+    it('pauses saving and emits conflict$ when another tab writes the active slot', () => {
+      gameSave.save(0);
+      const messages: string[] = [];
+      gameSave.conflict$.subscribe(m => messages.push(m));
+      window.dispatchEvent(new StorageEvent('storage', {
+        key: 'idleRpg_save_0',
+        newValue: JSON.stringify({ tabId: 'some-other-tab' })
+      }));
+      expect(messages.length).toBe(1);
+      expect(gameSave.hasConflict()).toBeTrue();
+      expect(gameSave.save(0)).toBeFalse();
+      gameSave.resolveConflictOverwrite();
+      expect(gameSave.save(0)).toBeTrue();
+    });
+
+    it('ignores storage events from its own writes and other slots', () => {
+      gameSave.save(0);
+      const own = JSON.parse(localStorage.getItem('idleRpg_save_0')!);
+      window.dispatchEvent(new StorageEvent('storage', { key: 'idleRpg_save_0', newValue: JSON.stringify(own) }));
+      window.dispatchEvent(new StorageEvent('storage', { key: 'idleRpg_save_3', newValue: '{"tabId":"zzz"}' }));
+      expect(gameSave.hasConflict()).toBeFalse();
+    });
   });
 });

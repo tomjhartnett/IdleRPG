@@ -96,7 +96,7 @@ describe('GameSaveService', () => {
       const saved = service.load(0);
       const afterSave = Date.now();
 
-      expect(saved?.version).toBe(2);
+      expect(saved?.version).toBe(3);
       expect(saved?.timestamp).toBeGreaterThanOrEqual(beforeSave);
       expect(saved?.timestamp).toBeLessThanOrEqual(afterSave);
     });
@@ -212,7 +212,7 @@ describe('GameSaveService', () => {
 
       const loaded = service.load(0);
 
-      expect(loaded?.version).toBe(2); // Should migrate to current version
+      expect(loaded?.version).toBe(3); // Should migrate to current version
       expect(loaded?.highestMonsterLevelKilled).toBe(0); // Default value
     });
   });
