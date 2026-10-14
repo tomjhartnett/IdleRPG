@@ -7,12 +7,13 @@ import { RunHistoryService } from './run-history.service';
 import { EncounterService } from './encounter.service';
 import { attacksDps } from '../engine/fight-engine';
 import { MONSTER_AFFIXES } from '../models/monster-affix.model';
+import { FeatureUnlockService } from './feature-unlock.service';
 import { RiskPolicy } from '../models/encounter.model';
 
 /** Failed attempts on one gate before the advisor speaks. */
 export const WALL_ATTEMPTS = 3;
 
-export type AdviceKind = 'reforge' | 'research' | 'smithing' | 'safer-policy';
+export type AdviceKind = 'reforge' | 'research' | 'smithing' | 'safer-policy' | 'keep-pushing';
 
 export interface AdviceOption {
   kind: AdviceKind;
@@ -36,6 +37,8 @@ export interface AdviceInputs {
   research: { key: string; label: string; cost: number; credits: number } | null;
   smithing: { slot: string; cost: number; gold: number; gainPct: number } | null;
   policy: RiskPolicy;
+  /** Next locked feature among those the advisor would suggest, for the fallback hint. */
+  nextLocked?: { name: string; level: number } | null;
 }
 
 /** Rank the available options by expected payoff. Unaffordable or pointless options are dropped. */
@@ -74,6 +77,14 @@ export function rankAdviceOptions(i: AdviceInputs): AdviceOption[] {
       score: 8
     });
   }
+  if (!out.length && i.nextLocked) {
+    out.push({
+      kind: 'keep-pushing',
+      label: `Keep pushing: ${i.nextLocked.name} unlocks at level ${i.nextLocked.level}`,
+      detail: 'More ways to get stronger open up as you climb.',
+      score: 1
+    });
+  }
   return out.sort((a, b) => b.score - a.score);
 }
 
@@ -92,7 +103,8 @@ export class WallAdvisorService {
     private combat: CombatManagerService,
     private pms: PlayerManagementService,
     private runHistory: RunHistoryService,
-    private encounters: EncounterService
+    private encounters: EncounterService,
+    private unlocks: FeatureUnlockService
   ) {
     events.events$.subscribe(e => {
       if (e.type === 'death') this.onDeath();
@@ -140,12 +152,13 @@ export class WallAdvisorService {
   private gather(): AdviceInputs {
     const pms = this.pms;
     const prev = this.runHistory.previousRun;
-    const preview = pms.canUpgradeWeapon
+    const u = this.unlocks;
+    const preview = u.isUnlocked('prestige') && pms.canUpgradeWeapon
       ? pms.buildRebirthPreview(Math.max(this.runHistory.bestPeakLevel, pms.player.level), prev ? prev.durationSeconds : null)
       : null;
 
     const researchKey = pms.isResearchMaxed('defensiveTraining') ? 'combatMastery' : 'defensiveTraining';
-    const research = pms.isResearchMaxed(researchKey) ? null : {
+    const research = !u.isUnlocked('research') || pms.isResearchMaxed(researchKey) ? null : {
       key: researchKey,
       label: researchKey === 'combatMastery' ? 'Combat Mastery' : 'Defensive Training',
       cost: pms.getResearchUpgradeCost(researchKey),
@@ -157,12 +170,18 @@ export class WallAdvisorService {
       if (!weakest || item.level < weakest.level) weakest = { slot, level: item.level, reinforce: item.reinforceLevel || 0 };
     });
     const w = weakest as { slot: string; level: number; reinforce: number } | null;
-    const smithing = w ? {
+    const smithing = u.isUnlocked('smithing') && w ? {
       slot: w.slot,
       cost: Math.ceil(w.level * (w.reinforce + 1)),
       gold: pms.gold,
       gainPct: 10 / (1 + 0.1 * w.reinforce)
     } : null;
+
+    const gated: { key: 'smithing' | 'research' | 'prestige'; name: string }[] = [
+      { key: 'smithing', name: 'Smithing' }, { key: 'research', name: 'Research' }, { key: 'prestige', name: 'Prestige' }
+    ];
+    const locked = gated.filter(g => !u.isUnlocked(g.key)).map(g => ({ name: g.name, level: u.getUnlockLevel(g.key) }));
+    const nextLocked = locked.length ? locked.reduce((a, b) => (b.level < a.level ? b : a)) : null;
 
     return {
       reforge: preview && preview.unlocked
@@ -170,7 +189,8 @@ export class WallAdvisorService {
         : null,
       research,
       smithing,
-      policy: this.encounters.policy
+      policy: this.encounters.policy,
+      nextLocked
     };
   }
 }

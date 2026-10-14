@@ -33,6 +33,7 @@ export class WallAdvisorComponent implements OnDestroy {
       case 'reforge': this.rebirthPreview?.open(); break;
       case 'research': this.navigate.emit('research'); break;
       case 'smithing': this.navigate.emit('smithing'); break;
+      case 'keep-pushing': break;
       case 'safer-policy':
         this.encounters.setPolicy('Safe');
         this.advisor.clear();
