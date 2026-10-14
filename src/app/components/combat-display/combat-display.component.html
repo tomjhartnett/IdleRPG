@@ -9,6 +9,7 @@
   <div class="combat-container">
     <div class="combat-section player-section">
       <div class="name">{{ playerName }}</div>
+      <div class="hero-title" *ngIf="title" data-test="hero-title">{{ title }}</div>
       <app-floating-text side="player" [events]="events">
         <img class="portrait" [src]="heroImage" alt="player">
       </app-floating-text>

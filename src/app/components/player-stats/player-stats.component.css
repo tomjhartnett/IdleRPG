@@ -72,8 +72,10 @@
 
 .stat-group { margin-bottom: var(--spacing-sm); }
 .group-title { margin: 0 0 var(--spacing-xs); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
-.xp-bar { height: 8px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; margin-bottom: 2px; }
-.xp-fill { height: 100%; background: var(--accent); transition: width 0.3s; }
+.xp-bar { height: 8px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; margin-bottom: 2px; display: flex; }
+.xp-fill { height: 100%; flex: none; background: var(--accent); transition: width 0.3s; }
+.xp-rested { height: 100%; flex: none; background: var(--info); opacity: 0.85; transition: width 0.3s; }
+.rested-tag { margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 10px; background: var(--info); color: #fff; white-space: nowrap; }
 .xp-text { font-size: 12px; }
 .stat-container { max-width: 100%; box-sizing: border-box; }
 

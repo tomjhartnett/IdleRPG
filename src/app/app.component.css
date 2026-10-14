@@ -51,3 +51,4 @@
   .inventory { order: 1; width: 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; box-sizing: border-box; }
   app-player-stats { flex: 1 1 280px; min-width: 0; }
 }
+.wb-rested { color: var(--info); }

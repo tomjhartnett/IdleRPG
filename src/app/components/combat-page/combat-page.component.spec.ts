@@ -53,4 +53,19 @@ describe('CombatPageComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it("describes pace against the best boss time", () => {
+    const p = (delta: number | null) => ({ level: 10, recordSeconds: 50, currentSeconds: 60, delta });
+    expect(component.vsBestText(p(null))).toBe("");
+    expect(component.vsBestText(p(0))).toBe("Best pace");
+    expect(component.vsBestText(p(75))).toBe("1m 15s ahead of your best");
+    expect(component.vsBestText(p(-12))).toBe("12s behind your best");
+  });
+
+  it("has no vs-best chip before a boss is cleared", () => {
+    expect(component.vsBest).toBeNull();
+  });
+
+  it("exposes the selected title", () => {
+    expect(component.selectedTitle).toBeNull();
+  });
 });

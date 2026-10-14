@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ViewChild } from '@angular/core';
+import { HeaderComponent } from './components/header/header.component';
 import { Router, NavigationEnd } from '@angular/router';
 import { Item } from "./models/item.model";
 import { PlayerManagementService } from "./services/player-management.service";
@@ -34,6 +35,7 @@ export class AppComponent implements OnInit, OnDestroy {
   conflictActive = false;
   /** Set when the player returns after being away; shown in the Welcome back modal. */
   welcomeBack: WelcomeBackSummary | null = null;
+  @ViewChild(HeaderComponent) header?: HeaderComponent;
   readonly showDevTools = !environment.production;
 
   @HostListener('document:mousemove', ['$event'])
@@ -70,6 +72,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
   get showSkillTooltip(): boolean {
     return this.playerManagerService.showSkillTooltip;
+  }
+
+  /** Open a page from inside the game (keeps the header highlight in step). */
+  goToPage(page: string): void {
+    if (this.header) this.header.setPage(page);
+    else void this.changePage(page);
   }
 
   async changePage(page: string): Promise<void> {

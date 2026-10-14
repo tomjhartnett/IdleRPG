@@ -28,7 +28,7 @@
     </div>
     <div class="rest">
       <!-- Combat Page -->
-      <app-combat-page *ngIf="currentPage==='home'" [mouseX]="mouseX" [mouseY]="mouseY"></app-combat-page>
+      <app-combat-page *ngIf="currentPage==='home'" [mouseX]="mouseX" [mouseY]="mouseY" (navigate)="goToPage($event)"></app-combat-page>
 
       <!-- Skills Page -->
       <app-skills *ngIf="currentPage==='skills'"></app-skills>
@@ -84,6 +84,7 @@
       <li><span>Fights fought</span><strong>{{ welcomeBack.fights | number:'1.0-0' }}</strong></li>
       <li><span>Experience</span><strong>{{ welcomeBack.xp | number:'1.0-0' }}<ng-container *ngIf="welcomeBack.levels > 0"> (+{{ welcomeBack.levels }} levels)</ng-container></strong></li>
       <li><span>Gold</span><strong>{{ welcomeBack.gold | number:'1.0-0' }}</strong></li>
+      <li *ngIf="welcomeBack.restedGained" data-test="wb-rested"><span>Rested XP stored</span><strong class="wb-rested">+{{ welcomeBack.restedGained | number:'1.0-0' }}</strong></li>
       <li *ngIf="welcomeBack.credits > 0"><span>Research credits</span><strong>{{ welcomeBack.credits | number:'1.0-0' }}</strong></li>
     </ul>
     <p class="wb-gate" *ngIf="welcomeBack.gated">Progress stopped at a boss gate{{ welcomeBack.bossName ? ': ' + welcomeBack.bossName : '' }}. Beat the boss to keep levelling.</p>

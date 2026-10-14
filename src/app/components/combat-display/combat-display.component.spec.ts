@@ -45,6 +45,14 @@ describe('CombatDisplayComponent', () => {
     expect(el().querySelector('.boss-plate')).not.toBeNull();
   });
 
+  it('shows the selected title under the hero name', () => {
+    fixture.detectChanges();
+    expect(el().querySelector('[data-test="hero-title"]')).toBeNull();
+    c.title = 'Slayer of Gnolls';
+    fixture.detectChanges();
+    expect(el().querySelector('[data-test="hero-title"]')!.textContent).toContain('Slayer of Gnolls');
+  });
+
   it('logs new events once and shows a level-up banner', () => {
     const ev = [{ source: 'monster', damage: 118, wasCrit: true }];
     c.events = ev;

@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {compactNumber} from "../../pipes/compact-number.pipe";
+import {OfflineProgressService} from "../../services/offline-progress.service";
 import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.component";
 
 @Component({
@@ -101,6 +102,19 @@ export class PlayerStatsComponent implements OnInit {
     return Math.max(0, Math.min(100, Math.floor((this.currentXP / need) * 100)));
   }
 
+  /** Stored rested XP (bonus XP on kills until used up). */
+  get restedXp(): number {
+    const v = this.offlineProgress.restedXp;
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  /** Width of the rested segment as a percent of the bar, starting where current XP ends. */
+  get restedPercent(): number {
+    const need = this.xpToNextLevel;
+    if (!isFinite(need) || need <= 0 || this.restedXp <= 0) return 0;
+    const filled = Math.min(100, (this.currentXP / need) * 100);
+    return Math.max(0, Math.min(100 - filled, (this.restedXp / need) * 100));
+  }
+
   private fixed1(v: number): string {
     return typeof v === 'number' && isFinite(v) ? v.toFixed(1) : '—';
   }
@@ -115,7 +129,8 @@ export class PlayerStatsComponent implements OnInit {
 
   constructor(
     private playerManagementService: PlayerManagementService,
-    private combatManagerService: CombatManagerService
+    private combatManagerService: CombatManagerService,
+    private offlineProgress: OfflineProgressService
   ) { }
 
   ngOnInit(): void {
