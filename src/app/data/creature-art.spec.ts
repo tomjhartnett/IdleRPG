@@ -1,10 +1,37 @@
 import { KNOWN_CREATURE_ART, allRosterNames, creatureArtId, creatureImageUrl, heroImageUrl } from './creature-art';
-import { ZONES } from '../engine/zones';
+import { ALL_ZONES, CORRUPTED_ZONES, ZONES } from '../engine/zones';
+
+describe('roster to art mapping (content lane)', () => {
+  it('maps renamed and added roster names to their exact files', () => {
+    const expected: Record<string, string> = {
+      'Snow Leopard': 'snow_leopard', 'Voidwalker': 'voidwalker', 'Dire Bear': 'dire_bear', 'Giant Toad': 'giant_toad',
+      'Sandworm': 'sandworm', 'Mammoth': 'mammoth', 'Vampire Bat': 'bat', 'Bone Golem': 'golem', 'Infernal': 'infernal',
+      'Treasure Goblin': 'treasure_goblin', 'Mimic': 'mimic'
+    };
+    for (const [n, id] of Object.entries(expected)) expect(creatureArtId(n)).withContext(n).toBe(id);
+  });
+
+  it('every normal and Corrupted roster creature and boss has art, never the fallback', () => {
+    for (const z of ALL_ZONES) {
+      for (const n of [...z.creatures, z.boss]) {
+        expect(creatureArtId(n)).withContext(z.id + ' ' + n).not.toBeNull();
+        expect(creatureImageUrl('Fierce ' + n + ' of Doom')).withContext(n).toContain('assets/gen/creatures/');
+      }
+    }
+  });
+
+  it('the Corrupted zones use 24 distinct creatures in four zones of six', () => {
+    const all = CORRUPTED_ZONES.flatMap(z => [...z.creatures, z.boss]);
+    expect(CORRUPTED_ZONES.length).toBe(4);
+    expect(new Set(all).size).toBe(24);
+    for (const z of CORRUPTED_ZONES) expect(z.creatures.length + 1).toBe(6);
+  });
+});
 
 describe('creature art mapping', () => {
   it('resolves every zones.ts creature and boss to an image url', () => {
     const names = allRosterNames();
-    expect(names.length).toBe(ZONES.length * 6);
+    expect(names.length).toBe(ALL_ZONES.reduce((n, z) => n + z.creatures.length + 1, 0) + 2);
     for (const n of names) {
       const url = creatureImageUrl(n);
       expect(url).toMatch(/^assets\/(gen\/creatures\/crt_[a-z_]+\.webp|images\/monster_[1-7]\.jfif)$/);

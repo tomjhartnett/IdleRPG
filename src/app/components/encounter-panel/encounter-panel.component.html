@@ -4,6 +4,7 @@
   <div class="encounter-header" *ngIf="tier">
     <div class="encounter-identity">
       <span class="tier-badge" [class]="'tier-' + tier.toLowerCase()">{{ tier }}</span>
+      <span class="rare-tag" *ngIf="rareSpawn">RARE SPAWN<ng-container *ngIf="goblinSecondsLeft !== null"> · escapes in {{ goblinSecondsLeft | number:'1.0-1' }}s</ng-container></span>
       <span class="monster-name">{{ monsterName }}</span>
       <span class="monster-meta">Lv {{ monsterLevel }} · {{ monsterRarity }}</span>
     </div>

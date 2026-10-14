@@ -19,7 +19,8 @@ import {EncounterService} from "./encounter.service";
 import {EncounterPlan} from "../models/encounter.model";
 import {FightEngine, FightEvent, FightOutcome, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile} from "../engine/fight-engine";
 import {GameEventsService, LootOutcome} from "./game-events.service";
-import {zoneForLevel} from "../engine/zones";
+import {GOBLIN_ESCAPE_SECONDS, GOBLIN_GOLD_MULTIPLIER, MIMIC_LOOT_LEVEL_BONUS, RARE_SPAWN_NAMES, RareSpawnKind, addCorruptionAffixes, corruptionLootMultiplier, rollRareSpawn, zoneForLevel} from "../engine/zones";
+import {ALL_AFFIX_IDS} from "../models/monster-affix.model";
 import {
   xpToNextLevelFor, BossPayout, WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
 } from "../engine/rewards";
@@ -87,6 +88,20 @@ export class CombatManagerService implements OnDestroy {
 
   /** Tier and affixes rolled for the current fight. Null for boss fights. */
   currentEncounter: EncounterPlan | null = null;
+
+  /** Rare spawn (Patch C) in the current fight, or null. */
+  rareSpawn: RareSpawnKind | null = null;
+  /** Set true when a Treasure Goblin escaped: the fight pays nothing and records no death. */
+  goblinEscaped = false;
+  /** Switch for tests and the sim; random source for the rare roll. */
+  rareSpawnsEnabled = true;
+  rareRandom: () => number = Math.random;
+
+  /** Game seconds left before the current Treasure Goblin escapes, or null. */
+  get goblinSecondsLeft(): number | null {
+    if (this.rareSpawn !== 'goblin' || this.phase !== 'fighting' || !this.engine) return null;
+    return Math.max(0, GOBLIN_ESCAPE_SECONDS - this.engine.elapsed);
+  }
 
   showPercents = false;
   /** External hard pause (tests, menus). Page changes no longer set this. */
@@ -275,10 +290,21 @@ export class CombatManagerService implements OnDestroy {
       } else if (this.phase === 'fighting' && this.engine) {
         const engine = this.engine;
         const before = engine.elapsed;
-        const events = engine.step(remaining);
+        if (this.rareSpawn === 'goblin' && !engine.outcome && before >= GOBLIN_ESCAPE_SECONDS - 1e-9) {
+          this.goblinEscaped = true;
+          engine.forfeit();
+          this.settle(engine.outcome!);
+          continue;
+        }
+        const budget = this.rareSpawn === 'goblin' ? Math.min(remaining, GOBLIN_ESCAPE_SECONDS - before) : remaining;
+        const events = engine.step(budget);
         remaining -= Math.max(0, engine.elapsed - before);
         this.recordEvents(events);
         if (!engine.outcome && engine.elapsed >= MAX_FIGHT_SECONDS) engine.forfeit();
+        if (this.rareSpawn === 'goblin' && !engine.outcome && engine.elapsed >= GOBLIN_ESCAPE_SECONDS - 1e-9) {
+          this.goblinEscaped = true;
+          engine.forfeit();
+        }
         if (engine.outcome) this.settle(engine.outcome);
       } else {
         return;
@@ -337,6 +363,13 @@ export class CombatManagerService implements OnDestroy {
     this.currentCombat = undefined;
     this.lastFightOutcome = outcome;
     this.runHistory.advanceTime(this.engine?.elapsed ?? 0);
+
+    if (outcome === 'loss' && this.goblinEscaped) {
+      // The goblin got away: no loot, no gold, no death.
+      this.phase = 'won';
+      this.waitSeconds = 1;
+      return;
+    }
 
     if (outcome === 'loss') {
       // D3: death pays nothing. Record it, recover, go again.
@@ -406,7 +439,8 @@ export class CombatManagerService implements OnDestroy {
     if (oldLevel !== newLevel) this.onLevelUp(newLevel);
 
     pms.awardResearchCredits(1);
-    pms.addGold(baseGold(monster.level, monster.rarity, this.currentEncounter?.lootMultiplier ?? 1));
+    pms.addGold(baseGold(monster.level, monster.rarity, this.currentEncounter?.lootMultiplier ?? 1)
+      * (this.rareSpawn === 'goblin' ? GOBLIN_GOLD_MULTIPLIER : 1));
 
     if (bossLevel !== null) this.payBoss(bossLevel);
 
@@ -462,17 +496,26 @@ export class CombatManagerService implements OnDestroy {
    * (filtering or auto-equip is off), which halts combat until they do.
    */
   private handleLoot(bossLevel: number | null): boolean {
+    const manual = this.rollAndRouteLoot(bossLevel);
+    // A Treasure Goblin kill pays one extra item roll (skipped if the first needs a decision).
+    if (!manual && this.rareSpawn === 'goblin') return this.rollAndRouteLoot(null);
+    return manual;
+  }
+
+  private rollAndRouteLoot(bossLevel: number | null): boolean {
     const pms = this.playerManagementService;
     const player = pms.player;
     const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon | undefined;
     const slot = mainHand && mainHand.level * 3 < player.level ? 'Main Hand' : undefined;
     const avoidWeapon = !!mainHand && mainHand.level >= player.level;
-    const minDropRarity = this.itemGeneratorService.getMinDropRarity(this._currentMonster.rarity);
+    const mimic = this.rareSpawn === 'mimic';
+    const baseMin = this.itemGeneratorService.getMinDropRarity(this._currentMonster.rarity);
+    const minDropRarity = mimic && ["Common", "Uncommon"].includes(baseMin) ? "Rare" : baseMin;
 
     // Set pieces drop from milestone bosses, at the boss's level.
     const setItem = bossLevel !== null ? this.rollSetDrop(bossLevel) : undefined;
     this._rewardItem = setItem ?? this.itemGeneratorService.generateItem(
-      lootLevel(this._currentMonster.level, player.level, this.currentEncounter?.lootMultiplier ?? 1),
+      lootLevel(this._currentMonster.level, player.level, this.currentEncounter?.lootMultiplier ?? 1) + (mimic ? MIMIC_LOOT_LEVEL_BONUS : 0),
       "Random",
       slot,
       avoidWeapon,
@@ -652,6 +695,9 @@ export class CombatManagerService implements OnDestroy {
       this.gateFightIndex++;
     }
     this.currentBossLevel = bossLevel;
+    this.rareSpawn = null;
+    this.goblinEscaped = false;
+    if (bossLevel === null && !rarity && this.rareSpawnsEnabled) this.rareSpawn = rollRareSpawn(this.rareRandom);
 
     if (bossLevel !== null) {
       this._currentMonster = new Monster(bossLevel, "Boss");
@@ -677,6 +723,8 @@ export class CombatManagerService implements OnDestroy {
       monster.currentHp = monster.maxHp;
       monster.damageScale *= this.currentEncounter.damageMultiplier;
       monster.affixes = this.currentEncounter.affixes;
+      this.applyCorruption(monster.level);
+      this.applyRareSpawn(monster);
     } else {
       this.currentEncounter = null;
     }
@@ -702,6 +750,34 @@ export class CombatManagerService implements OnDestroy {
     if (!this.firstCombatTutorialFired && this.totalKills === 0 && player.level === 1) {
       this.firstCombatTutorialFired = true;
       this.later(() => this.tutorialService.checkAndTriggerTutorial(1, 'firstCombat'), 1000);
+    }
+  }
+
+  /** Corrupted zones (Patch E): extra guaranteed affixes and a loot multiplier step per Corruption tier. */
+  private applyCorruption(level: number): void {
+    const plan = this.currentEncounter;
+    if (!plan) return;
+    const tier = zoneForLevel(level).cycle;
+    if (tier <= 0) return;
+    plan.affixes = addCorruptionAffixes(plan.affixes, tier, ALL_AFFIX_IDS);
+    plan.lootMultiplier *= corruptionLootMultiplier(tier);
+    this._currentMonster.affixes = plan.affixes;
+  }
+
+  /** Turn the current monster into the rolled rare spawn (Patch C). */
+  private applyRareSpawn(monster: Monster): void {
+    const plan = this.currentEncounter;
+    if (!this.rareSpawn || !plan) return;
+    monster.name = RARE_SPAWN_NAMES[this.rareSpawn];
+    if (this.rareSpawn === 'goblin') {
+      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * 0.15));
+      monster.currentHp = monster.maxHp;
+      monster.damageScale *= 0.25;
+      monster.affixes = plan.affixes = [];
+    } else {
+      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * 1.6));
+      monster.currentHp = monster.maxHp;
+      monster.damageScale *= 1.3;
     }
   }
 

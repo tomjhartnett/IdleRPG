@@ -59,6 +59,15 @@ export class EncounterPanelComponent {
     return this.combatService._currentMonster?.rarity ?? 'Common';
   }
 
+  get rareSpawn(): 'goblin' | 'mimic' | null {
+    return this.combatService.rareSpawn;
+  }
+
+  /** Seconds before a Treasure Goblin escapes, or null. */
+  get goblinSecondsLeft(): number | null {
+    return this.combatService.goblinSecondsLeft;
+  }
+
   get tier(): EncounterTier | null {
     return this.combatService.currentEncounter?.tier ?? null;
   }
