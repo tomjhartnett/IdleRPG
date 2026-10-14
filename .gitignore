@@ -44,3 +44,7 @@ art-pipeline/assets/source_sheets/**/*_normalised.png
 
 # Smoke test output
 tools/smoke/out/
+
+# Playwright
+e2e/test-results/
+e2e/report/
