@@ -21,7 +21,8 @@ describe('HeaderComponent', () => {
   beforeEach(async () => {
     const saveSpy = jasmine.createSpyObj('SaveSlotManagerService', [
       'saveCurrentSlot',
-      'getCurrentSlot'
+      'getCurrentSlot',
+      'toggleShowPercents'
     ]);
     const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['resetPlayer'], {
       unlock$: new Subject<string>(), player: { level: 5 }, gold: 12345, researchCredits: 0,
@@ -29,7 +30,7 @@ describe('HeaderComponent', () => {
       relicsUnlocked: false,
       prestigeUnlocked: false
     });
-    const combatSpy = jasmine.createSpyObj('CombatManagerService', ['toggleShowPercents', 'toggleTestMode', 'toggleFastMode'], {
+    const combatSpy = jasmine.createSpyObj('CombatManagerService', ['toggleShowPercents'], {
       showPercents: false,
       is_testing_mode: false,
       is_slow_test_mode: true
@@ -120,5 +121,49 @@ describe('HeaderComponent', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Lv 5');
     expect(text).toContain('12.3K gold');
+  });
+
+  it('no longer shows Auto or Fast Mode checkboxes', () => {
+    const text = fixture.nativeElement.textContent;
+    expect(text).not.toContain('Auto');
+    expect(text).not.toContain('Fast Mode');
+    expect(fixture.nativeElement.querySelector('input[type=checkbox]')).toBeNull();
+  });
+
+  describe('settings popover', () => {
+    const open = () => {
+      fixture.nativeElement.querySelector('.settings-button').click();
+      fixture.detectChanges();
+    };
+
+    it('is closed by default and opens from the cog', () => {
+      expect(fixture.nativeElement.querySelector('.settings-popover')).toBeNull();
+      open();
+      expect(fixture.nativeElement.querySelector('.settings-popover')).not.toBeNull();
+      expect(fixture.nativeElement.textContent).toContain('Show item roll percents');
+    });
+
+    it('closes on Escape', () => {
+      open();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.settings-popover')).toBeNull();
+    });
+
+    it('closes on outside click but not inside click', () => {
+      open();
+      fixture.nativeElement.querySelector('.settings-popover').click();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.settings-popover')).not.toBeNull();
+      document.body.click();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.settings-popover')).toBeNull();
+    });
+
+    it('toggling the checkbox flips showPercents and saves', async () => {
+      open();
+      await component.toggleTooltipPercents();
+      expect(saveSlotService.toggleShowPercents).toHaveBeenCalled();
+    });
   });
 });

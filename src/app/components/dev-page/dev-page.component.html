@@ -63,6 +63,15 @@
       </div>
     </section>
 
+    <!-- Dev tool: live combat speed -->
+    <section class="config-panel turbo-panel">
+      <h2>Dev tool: combat speed</h2>
+      <div class="control-buttons">
+        <button class="btn-warning turbo-on" (click)="setTurbo(true)">Turbo 1000x (dev only)</button>
+        <button class="btn-small turbo-off" (click)="setTurbo(false)">Reset to 1x</button>
+      </div>
+    </section>
+
     <!-- Progress Display -->
     <section class="progress-panel" *ngIf="isRunning">
       <h2>Test Progress</h2>

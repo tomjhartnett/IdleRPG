@@ -1,21 +1,25 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { DevPageComponent } from './dev-page.component';
+import { CombatManagerService } from '../../services/combat-manager.service';
 import { FormsModule } from '@angular/forms';
 
 describe('DevPageComponent', () => {
   let component: DevPageComponent;
   let fixture: ComponentFixture<DevPageComponent>;
   let mockRouter: jasmine.SpyObj<Router>;
+  let mockCombat: jasmine.SpyObj<CombatManagerService>;
 
   beforeEach(async () => {
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
+    mockCombat = jasmine.createSpyObj('CombatManagerService', ['setSpeed']);
 
     await TestBed.configureTestingModule({
       declarations: [ DevPageComponent ],
       imports: [ FormsModule ],
       providers: [
-        { provide: Router, useValue: mockRouter }
+        { provide: Router, useValue: mockRouter },
+        { provide: CombatManagerService, useValue: mockCombat }
       ]
     })
     .compileComponents();
@@ -97,5 +101,11 @@ describe('DevPageComponent', () => {
     expect(markdown).toContain('warrior');
     expect(markdown).toContain('45.2');
   });
-});
 
+  it('turbo button sets 1000x as a dev speed, reset returns to 1x', () => {
+    fixture.nativeElement.querySelector('.turbo-on').click();
+    expect(mockCombat.setSpeed).toHaveBeenCalledWith(1000, { dev: true });
+    fixture.nativeElement.querySelector('.turbo-off').click();
+    expect(mockCombat.setSpeed).toHaveBeenCalledWith(1);
+  });
+});

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output} from '@angular/core';
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {ItemFilterService} from "../../services/item-filter.service";
 import {RelicManagerService} from "../../services/relic-manager.service";
@@ -57,12 +57,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return this.combatService.showPercents;
   }
 
-  get isTestingMode(): boolean {
-    return this.combatService.is_testing_mode;
+  settingsOpen = false;
+
+  toggleSettings(): void {
+    this.settingsOpen = !this.settingsOpen;
   }
 
-  get isFastMode(): boolean {
-    return !this.combatService.is_slow_test_mode;
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.settingsOpen = false;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    if (this.settingsOpen && !this.host.nativeElement.querySelector('.settings-wrap')?.contains(event.target as Node)) {
+      this.settingsOpen = false;
+    }
   }
 
   ngOnInit(): void {
@@ -92,7 +102,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private playerService: PlayerManagementService,
     private saveSlotManager: SaveSlotManagerService,
     private bountyService: BountyService,
-    private achievementService: AchievementService
+    private achievementService: AchievementService,
+    private host: ElementRef<HTMLElement>
   ) {
   }
 
@@ -106,18 +117,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   onReturnToMenu() {
     this.returnToMenu.emit();
-  }
-
-  async toggleTestingMode() {
-    this.combatService.is_testing_mode = !this.combatService.is_testing_mode;
-    this.itemFilterService.setFiltering(true);
-    this.itemFilterService.setAutoEquip(true);
-    await this.saveSlotManager.toggleAutoMode();
-  }
-
-  async toggleFastMode() {
-    this.combatService.is_slow_test_mode = !this.combatService.is_slow_test_mode;
-    await this.saveSlotManager.toggleFastMode();
   }
 
   async toggleTooltipPercents() {
