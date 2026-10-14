@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
-import {pickItemIcon} from "../data/art";
+import {pickItemIcon, pickArmorIcon, ARMOR_ICON_POOLS, ITEM_ICON_POOLS, ARMOR_SLOTS, ItemIcon} from "../data/art";
 import {RelicManagerService} from "./relic-manager.service";
 import {ITEM_SETS, getRandomSet, getAvailableSets} from "../models/item-set.model";
 
@@ -75,7 +75,8 @@ export class ItemGeneratorService {
       }
     } else {
       const armorStats = this.getArmorStats(level, rarity);
-      const ico = this.pickIcon(slot);
+      // Type first, then an icon of that type, then the name from the icon's noun.
+      const ico = ARMOR_SLOTS.includes(slot) ? pickArmorIcon(armorStats.armorType, slot, m => this._getRandomInt(m)) : this.pickIcon(slot);
       item = new Armor(this.getRandomName(slot, undefined, undefined, ico?.noun), slot, this.getRandomImage(slot, ico), armorStats.armor, armorStats.maxArmor, armorStats.armorType, level, armorStats.stats, armorStats.maxStats, rarity);
     }
 
@@ -267,7 +268,7 @@ export class ItemGeneratorService {
 
   getArmorStats(level: number, rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" = "Common"): {
     armor: number;
-    armorType: "Cloth" | "Leather" | "Plate";
+    armorType: "Cloth" | "Leather" | "Mail" | "Plate";
     stats: { stat: string, amount: number }[];
     maxArmor: number;
     maxStats: { stat: string, amount: number }[];
@@ -319,10 +320,11 @@ export class ItemGeneratorService {
   }
 
 
-  getRandomArmorType() {
-    const r = this._getRandomInt(3);
+  getRandomArmorType(): "Cloth" | "Leather" | "Mail" | "Plate" {
+    const r = this._getRandomInt(4);
     switch (r) {
-      case 2: return "Plate";
+      case 3: return "Plate";
+      case 2: return "Mail";
       case 1: return "Leather";
       default: return "Cloth";
     }
@@ -454,14 +456,69 @@ export class ItemGeneratorService {
 
   /** The fixed picture for one set's piece of this type: same set + slot, same art, every time. */
   setPieceImage(setId: string, type: string): string {
-    return this.getRandomImage(type, pickItemIcon(type, m => this.stableIndex(setId + '|' + type, m)));
+    return this.getRandomImage(type, this.setPieceIcon(setId, type));
+  }
+
+  /** The set's fixed armour type (all its armour pieces share it). */
+  setArmorType(setId: string): "Cloth" | "Leather" | "Mail" | "Plate" {
+    return ITEM_SETS.find(s => s.id === setId)?.armorType ?? 'Plate';
+  }
+
+  /** The fixed icon for a set's piece: armour slots draw from the set's armour type pool. */
+  setPieceIcon(setId: string, type: string): ItemIcon | undefined {
+    const rand = (m: number) => this.stableIndex(setId + '|' + type, m);
+    return ARMOR_SLOTS.includes(type) ? pickArmorIcon(this.setArmorType(setId), type, rand) : pickItemIcon(type, rand);
+  }
+
+  /** Set item name: the set name plus the noun of the piece's icon ("Berserker's Rage Breastplate"). */
+  setItemNameFor(setName: string, setId: string, type: string, slot: string): string {
+    return this.getSetItemName(setName, slot, this.setPieceIcon(setId, type)?.noun);
+  }
+
+  /** Icon-type key for a set item already in hand (armour by slot, weapons by weapon type). */
+  private setIconType(item: { slot: string; weaponType?: string }): string {
+    return item.slot === 'Main Hand' ? (item.weaponType ?? 'Sword') : item.slot === 'Off Hand' ? 'Shield' : item.slot;
+  }
+
+  /**
+   * Bring an old set item onto its set's armour type, fixed art and icon-noun name.
+   * Stats are untouched. Returns true if anything changed.
+   */
+  fitSetItem(item: any): boolean {
+    if (!item?.setId) return false;
+    const icon = this.setPieceIcon(item.setId, this.setIconType(item));
+    if (!icon) return false;
+    let changed = false;
+    if (ARMOR_SLOTS.includes(item.slot) && item.armorType !== this.setArmorType(item.setId)) { item.armorType = this.setArmorType(item.setId); changed = true; }
+    if (item.imagePath !== icon.path) { item.imagePath = icon.path; changed = true; }
+    const name = item.setName ? this.getSetItemName(item.setName, item.slot, icon.noun) : undefined;
+    if (name && item.name !== name) { item.name = name; changed = true; }
+    return changed;
+  }
+
+  /**
+   * Make a normal (non-set) item's picture and name agree with its type. Armour keeps its armour
+   * type and stats; an icon outside that type's pool is swapped for a stable pick from it. Weapons
+   * keep their weapon type. The name's noun becomes the icon's noun. Returns true if changed.
+   */
+  fitItemArt(item: any): boolean {
+    if (!item || item.setId) return false;
+    let pool: ItemIcon[] | undefined;
+    if (ARMOR_SLOTS.includes(item.slot) && item.armorType) pool = ARMOR_ICON_POOLS[item.armorType as keyof typeof ARMOR_ICON_POOLS]?.[item.slot];
+    else if ((item.slot === 'Main Hand' || item.slot === 'Off Hand') && item.weaponType) pool = ITEM_ICON_POOLS[item.weaponType];
+    if (!pool?.length) return false;
+    const icon = pool.find(i => i.path === item.imagePath) ?? pool[this.stableIndex(item.name + '|' + item.slot, pool.length)];
+    let changed = false;
+    if (item.imagePath !== icon.path) { item.imagePath = icon.path; changed = true; }
+    const m = /^(\S+) (.+) of the (.+)$/.exec(item.name ?? '');
+    if (m && m[2].toLowerCase() !== icon.noun.toLowerCase()) { item.name = `${m[1]} ${icon.noun} of the ${m[3]}`; changed = true; }
+    return changed;
   }
 
   /** The fixed picture for a set item already in hand (armour by slot, weapons by weapon type). */
   setPieceImageFor(item: { setId?: string; slot: string; weaponType?: string; type?: string }): string | undefined {
     if (!item.setId) return undefined;
-    const type = item.slot === 'Main Hand' ? (item.weaponType ?? 'Sword') : item.slot === 'Off Hand' ? 'Shield' : item.slot;
-    return this.setPieceImage(item.setId, type);
+    return this.setPieceImage(item.setId, this.setIconType(item));
   }
 
   pickIcon(identifier: string) {
@@ -503,7 +560,7 @@ export class ItemGeneratorService {
       const weaponStats = this.getSetWeaponStats(level, focusedStat);
       const type = this.mainHandTypes[this.stableIndex(setId + '|Main Hand', this.mainHandTypes.length)];
       item = new Weapon(
-        this.getSetItemName(setName, itemSlot),
+        this.setItemNameFor(setName, setId, type, itemSlot),
         itemSlot,
         this.setPieceImage(setId, type),
         weaponStats.minDamage,
@@ -522,7 +579,7 @@ export class ItemGeneratorService {
       const type = 'Shield';
       const armorStats = this.getSetShieldStats(level, focusedStat);
       item = new Shield(
-        this.getSetItemName(setName, itemSlot),
+        this.setItemNameFor(setName, setId, type, itemSlot),
         itemSlot,
         this.setPieceImage(setId, type),
         armorStats.armor,
@@ -535,12 +592,12 @@ export class ItemGeneratorService {
     } else {
       const armorStats = this.getSetArmorStats(level, itemSlot, focusedStat);
       item = new Armor(
-        this.getSetItemName(setName, itemSlot),
+        this.setItemNameFor(setName, setId, itemSlot, itemSlot),
         itemSlot,
         this.setPieceImage(setId, itemSlot),
         armorStats.armor,
         armorStats.maxArmor,
-        this.getRandomArmorType(),
+        this.setArmorType(setId),
         level,
         armorStats.stats,
         armorStats.maxStats,
@@ -574,7 +631,7 @@ export class ItemGeneratorService {
   /**
    * Get set item name based on slot
    */
-  private getSetItemName(setName: string, slot: string): string {
+  private getSetItemName(setName: string, slot: string, noun?: string): string {
     const slotNames: Record<string, string> = {
       'Head': 'Helm',
       'Neck': 'Amulet',
@@ -591,7 +648,7 @@ export class ItemGeneratorService {
       'Main Hand': 'Blade',
       'Off Hand': 'Bulwark'
     };
-    return `${setName} ${slotNames[slot] || slot}`;
+    return `${setName} ${noun || slotNames[slot] || slot}`;
   }
 
   /**

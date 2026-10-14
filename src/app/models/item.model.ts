@@ -202,7 +202,7 @@ export abstract class DefensiveItem extends Item {
 }
 
 export class Armor extends DefensiveItem {
-  armorType: "Cloth" | "Leather" | "Plate";
+  armorType: "Cloth" | "Leather" | "Mail" | "Plate";
 
   override get type(): string {
     return this.armorType;
@@ -214,7 +214,7 @@ export class Armor extends DefensiveItem {
     imagePath: string,
     armor: number,
     maxArmor: number,
-    armorType: "Cloth" | "Leather" | "Plate",
+    armorType: "Cloth" | "Leather" | "Mail" | "Plate",
     level: number,
     stats: { stat: string; amount: number }[],
     maxStats: { stat: string; amount: number }[],

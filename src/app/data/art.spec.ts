@@ -1,4 +1,4 @@
-import { ITEM_ICON_POOLS, RELIC_ICONS, assetUrl, relicIconPath } from './art';
+import { ITEM_ICON_POOLS, RELIC_ICONS, assetUrl, relicIconPath, ARMOR_ICON_POOLS, ARMOR_TYPES, ARMOR_SLOTS, armorIconFits } from './art';
 
 describe('art map', () => {
   it('has pools for every slot and weapon type', () => {
@@ -11,5 +11,19 @@ describe('art map', () => {
     expect(assetUrl('Sword_1.jpg')).toBe('/assets/images/Sword_1.jpg');
     expect(relicIconPath('r20')).toContain('rel_prism_of_mastery');
     expect(Object.keys(RELIC_ICONS).length).toBe(15);
+  });
+});
+
+describe('armour pools by type', () => {
+  it('every armour type has a pool for every armour slot, with files named arm_*', () => {
+    for (const t of ARMOR_TYPES) {
+      for (const slot of ARMOR_SLOTS) {
+        const pool = ARMOR_ICON_POOLS[t][slot];
+        expect(pool?.length).withContext(`${t} ${slot}`).toBeGreaterThan(0);
+        pool.forEach(i => expect(i.path).toContain('/armor/arm_'));
+      }
+    }
+    expect(armorIconFits('Cloth', 'Chest', 'gen/items/armor/arm_robe.webp')).toBeTrue();
+    expect(armorIconFits('Plate', 'Chest', 'gen/items/armor/arm_robe.webp')).toBeFalse();
   });
 });
