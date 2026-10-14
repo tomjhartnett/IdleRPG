@@ -1,6 +1,7 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Relic, RelicManagerService} from "../../services/relic-manager.service";
 import {Subscription} from "rxjs";
+import {relicIconPath, assetUrl} from "../../data/art";
 
 @Component({
   selector: 'app-relic-page',
@@ -28,6 +29,11 @@ export class RelicPageComponent implements OnInit, OnDestroy {
         // trigger your header-flash logic here
       })
     );
+  }
+
+  iconFor(id: string): string | undefined {
+    const p = relicIconPath(id);
+    return p ? assetUrl(p) : undefined;
   }
 
   onEquip(r: Relic) {

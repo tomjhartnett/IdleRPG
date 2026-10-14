@@ -29,3 +29,11 @@
 .a-name { font-weight: 600; }
 .a-desc { color: var(--text-muted); font-size: 12px; }
 .a-title { color: var(--accent-light); font-size: 12px; margin-top: 2px; }
+
+.cur-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}

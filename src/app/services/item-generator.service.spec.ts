@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ItemGeneratorService } from './item-generator.service';
 import { RelicManagerService } from './relic-manager.service';
 import { Weapon, Armor, Shield } from '../models/item.model';
+import { ITEM_ICON_POOLS } from "../data/art";
 import { withSeededRandom } from '../utils/combat-math';
 
 describe('ItemGeneratorService', () => {
@@ -511,4 +512,34 @@ describe('ItemGeneratorService', () => {
       });
     });
   });
+
+  describe("Painted icons", () => {
+    const poolIds = (t: string) => ITEM_ICON_POOLS[t].map(i => i.path);
+
+    it("picks weapon, shield and slot icons from the right pool and names match the icon", () => {
+      for (let n = 0; n < 150; n++) {
+        for (const slot of service.slots) {
+          const item = service.generateItem(10, "Common", slot);
+          expect(item.imagePath.startsWith("gen/items/")).toBeTrue();
+          const type = slot === "Main Hand" ? (item as Weapon).weaponType
+            : slot === "Off Hand" ? (item instanceof Shield ? "Shield" : "Offhand Dagger") : slot;
+          const pool = ITEM_ICON_POOLS[type];
+          expect(pool).toBeDefined();
+          expect(poolIds(type)).toContain(item.imagePath);
+          const icon = pool.find(i => i.path === item.imagePath)!;
+          expect(item.name).toContain(icon.noun);
+        }
+      }
+    });
+
+    it("names a scimitar as a Scimitar, not a Sword", () => {
+      const scimitar = ITEM_ICON_POOLS["Sword"].find(i => i.id === "scimitar")!;
+      expect(service.getRandomName("Sword", undefined, undefined, scimitar.noun)).toContain("Scimitar");
+    });
+
+    it("falls back to legacy jpg paths for unknown types", () => {
+      expect(service.getRandomImage("Nonsense")).toMatch(/^Nonsense_[12].jpg$/);
+    });
+  });
+
 });

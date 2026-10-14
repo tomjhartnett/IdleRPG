@@ -235,3 +235,11 @@
 
 .icon-buttons { position: relative; }
 .journal-badge { position: absolute; top: 0; right: 0; background: var(--danger); color: #fff; border-radius: 8px; padding: 0 5px; font-size: 10px; font-weight: 700; }
+
+.cur-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}
