@@ -15,6 +15,10 @@
       (retryClicked)="retry()">
     </app-player-info-panel>
     <app-loot-feed></app-loot-feed>
+    <div class="loot-reveal" *ngIf="rewardItem && combatActive" [attr.data-key]="lootKey" [style.--glow]="rewardColor" data-test="loot-reveal">
+      <span class="loot-label">New reward</span>
+      <span class="loot-name" [style.color]="rewardColor">{{ rewardItem.name }}</span>
+    </div>
   </div>
 
   <!-- Combat column: speed row, combat card (with item filter), encounter panel -->

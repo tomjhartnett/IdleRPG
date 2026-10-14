@@ -1,6 +1,7 @@
 import { Component, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { LootFeedEntry, LootFeedService } from '../../services/loot-feed.service';
+import { assetUrl } from '../../data/art';
 import { LootOutcome } from '../../services/game-events.service';
 
 export const OUTCOME_LABELS: Record<LootOutcome, string> = {
@@ -36,6 +37,7 @@ export class LootFeedComponent implements OnDestroy {
     this.bannerTimer = setTimeout(() => { this.banner = null; }, LootFeedComponent.BANNER_MS);
   }
 
+  icon(e: LootFeedEntry): string { return assetUrl(e.item.iconPath!); }
   label(o: LootOutcome): string { return OUTCOME_LABELS[o]; }
   color(e: LootFeedEntry): string {
     return e.item.setId ? 'var(--rarity-set)' : `var(--rarity-${e.item.rarity.toLowerCase()})`;

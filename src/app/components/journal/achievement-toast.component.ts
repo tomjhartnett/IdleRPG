@@ -14,7 +14,7 @@ import { Achievement } from '../../models/achievement.model';
       </div>
     </div>`,
   styles: [`
-    .toast-stack { position: fixed; top: 140px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; }
+    .toast-stack { position: fixed; bottom: 12px; right: 12px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; }
     .toast { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border: 2px solid var(--legendary);
       border-radius: var(--border-radius); padding: var(--spacing-sm) var(--spacing-md); min-width: 240px; cursor: pointer; color: var(--text-primary); }
     .t-head { color: var(--legendary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
