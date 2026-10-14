@@ -29,6 +29,14 @@ export interface SimConfig {
   riskPolicy: RiskPolicy;
   /** Seconds of downtime after a loss. */
   recoverySeconds: number;
+  /** Reforge when stalled. Off for wall measurements. */
+  rebirth: boolean;
+  /** Also reforge after this many consecutive deaths (0 = only on a stall). */
+  rebirthAfterDeaths: number;
+  /** Reforge rank of the starting weapon (a Mythic +N starter when above 0). */
+  startReforgeRank: number;
+  /** Stop once this many fights pass on one level with no level gained (0 = never). */
+  stallFights: number;
 }
 
 export const DEFAULT_SIM_CONFIG: SimConfig = {
@@ -42,7 +50,11 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
   spendSmithing: true,
   sampleEveryFights: 100,
   riskPolicy: 'Balanced',
-  recoverySeconds: 3
+  recoverySeconds: 3,
+  rebirth: true,
+  rebirthAfterDeaths: 6,
+  startReforgeRank: 0,
+  stallFights: 0
 };
 
 /** One row of the progression curve. */
@@ -114,6 +126,13 @@ export interface SimResult {
 
   weaponRarity: string;
   samples: SimSample[];
+
+  /** Level of the first wall: the first rebirth, or where a no-rebirth run stalled. Null if none. */
+  wallLevel: number | null;
+  /** Level at each rebirth, in order. Entry k is the wall with k prior reforges. */
+  rebirthLevels: number[];
+  /** Milestone levels whose boss was beaten. */
+  bossesCleared: number[];
 
   /** Balance problems detected during the run. */
   warnings: string[];

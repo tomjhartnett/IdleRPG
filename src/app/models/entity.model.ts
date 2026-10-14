@@ -2,6 +2,18 @@ import {AffixId} from "./monster-affix.model";
 import {InventorySet} from "./inventory-set.model";
 import {Item} from "./item.model";
 import {Skill} from "./skill.model";
+import {rollCreature, zoneForLevel} from "../engine/zones";
+
+/**
+ * Monster difficulty curve (PLAN.md D2). Scales monster HP and damage with level only,
+ * superlinearly, so an un-reforged character stalls in the 40-60 range and each
+ * reforge rank pushes the wall later. Tuned with the balance report.
+ */
+export const MONSTER_CURVE_SCALE = 40;
+export const MONSTER_CURVE_EXPONENT = 2.2;
+export function monsterPowerCurve(level: number): number {
+  return 1 + Math.pow(Math.max(0, level) / MONSTER_CURVE_SCALE, MONSTER_CURVE_EXPONENT);
+}
 
 export abstract class Entity {
   abstract name: string;
@@ -234,8 +246,15 @@ export class Monster extends Entity {
    */
   maxHpOverride?: number;
 
+  /** Difficulty-curve and tier multipliers on HP and damage (D2). */
+  hpScale = 1;
+  damageScale = 1;
+
+  /** Zone this monster was spawned in (D14). */
+  zoneName = "";
+
   override get maxHp(): number {
-    return this.maxHpOverride ?? super.maxHp;
+    return this.maxHpOverride ?? Math.round(super.maxHp * this.hpScale);
   }
   MAX_MONSTER_IMAGES = 6;
   image: string = `monster_` + (this.getRandomInt(this.MAX_MONSTER_IMAGES) + 1);
@@ -295,17 +314,21 @@ export class Monster extends Entity {
     }
   }
 
-  constructor(level: number, rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss", totalKills = 0, lastFightHpRatio?: number) {
+  /**
+   * Difficulty comes from level, rarity and (applied later) encounter tier only (D2).
+   * The old lifetime-kill and last-fight parameters are accepted and ignored so older
+   * call sites keep compiling.
+   */
+  constructor(level: number, rarity: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss", _legacyTotalKills?: number, _legacyLastFightHpRatio?: number) {
     super(level);
     this.rarity = rarity;
 
     const base = level * this.getRarityScalar(rarity);
-
-    // Ratio: monster damage percent / player damage percent
-    const fightMultiplier  = Math.min(3, lastFightHpRatio ?? 1);  // Max 3x scaling, default 1x
-    const scalingMultiplier = 1 + Math.pow(totalKills / 300, 1.01); // exponential scale
-
-    const difficultyMultiplier = fightMultiplier * scalingMultiplier;
+    const difficultyMultiplier = 1;
+    const curve = monsterPowerCurve(level);
+    this.hpScale = curve;
+    this.damageScale = curve;
+    this.zoneName = zoneForLevel(level).name;
 
     this.strength  = Math.round(base * difficultyMultiplier);
     this.agility   = Math.round(base * difficultyMultiplier);
@@ -325,7 +348,8 @@ export class Monster extends Entity {
 
   private generateName(): string {
     const prefix = Monster.prefixes[this.getRandomInt(Monster.prefixes.length)];
-    const species = Monster.species[this.getRandomInt(Monster.species.length)];
+    // Creature names come from the zone roster for this level (D14).
+    const species = rollCreature(this.level, Math.random);
 
     // Guaranteed affix from the trackable list
     const suffixes = Object.keys(MONSTER_AFFIX_BONUSES);
