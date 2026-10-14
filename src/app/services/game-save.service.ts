@@ -9,6 +9,9 @@ import { TutorialService } from './tutorial.service';
 import { FeatureUnlockService } from './feature-unlock.service';
 import { RunHistoryService } from './run-history.service';
 import { EncounterService } from './encounter.service';
+import { BountyService } from './bounty.service';
+import { AchievementService } from './achievement.service';
+import { OfflineProgressService } from './offline-progress.service';
 import { take, Subject, Observable } from 'rxjs';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
 import { serializeVault, deserializeVault } from '../models/set-vault.model';
@@ -44,6 +47,9 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     private featureUnlockService: FeatureUnlockService,
     private runHistory: RunHistoryService,
     private encounterService: EncounterService,
+    private bountyService: BountyService,
+    private achievementService: AchievementService,
+    private offlineProgress: OfflineProgressService,
     private injector: Injector
   ) {
     super();
@@ -130,6 +136,11 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.featureUnlockService.resetUnlocks();
     this.runHistory.reset();
     this.encounterService.reset();
+    this.combatService.bossFirstClears = [];
+    this.combatService.bossesClearedThisRun = [];
+    this.bountyService.reset();
+    this.achievementService.reset();
+    this.offlineProgress.reset();
 
     // Generate first monster and start combat
     this.combatService.generateMonster();
@@ -212,8 +223,17 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       tutorialProgress: this.tutorialService.exportProgress(),
       featureUnlocks: this.featureUnlockService.getSaveData(),
       runHistory: this.runHistory.getSaveData(),
-      encounter: this.encounterService.getSaveData()
-    };
+      encounter: this.encounterService.getSaveData(),
+
+      // Wave 2: boss bookkeeping, retention layer, offline-progress snapshot
+      bossFirstClears: [...this.combatService.bossFirstClears],
+      bossesClearedThisRun: [...this.combatService.bossesClearedThisRun],
+      retention: {
+        bounties: this.bountyService.serialize(),
+        achievements: this.achievementService.serialize()
+      },
+      offline: this.offlineProgress.getSnapshot()
+    } as SaveData;
   }
 
   /**
@@ -328,6 +348,15 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
 
     this.runHistory.loadSaveData(saveData.runHistory ?? undefined);
     this.encounterService.loadSaveData(saveData.encounter ?? undefined);
+
+    // Missing fields (old saves) restore to defaults.
+    const extra = saveData as any;
+    const nums = (v: any): number[] => Array.isArray(v) ? v.filter((n: any) => typeof n === 'number') : [];
+    this.combatService.bossFirstClears = nums(extra.bossFirstClears);
+    this.combatService.bossesClearedThisRun = nums(extra.bossesClearedThisRun);
+    this.bountyService.restore(extra.retention?.bounties);
+    this.achievementService.restore(extra.retention?.achievements);
+    this.offlineProgress.restore(extra.offline);
 
     // Recompute every cached bonus block on the Player.
     //

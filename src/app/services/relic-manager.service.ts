@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Optional } from '@angular/core';
 import {BehaviorSubject, Observable, Subject} from "rxjs";
 import {PrestigeService} from "./prestige.service";
+import {GameEventsService} from "./game-events.service";
 
 export interface Relic {
   id: string;
@@ -33,7 +34,7 @@ export class RelicManagerService {
   private changedSubject = new Subject<void>();
   public changed$: Observable<void> = this.changedSubject.asObservable();
 
-  constructor(private prestige: PrestigeService = new PrestigeService()) {
+  constructor(private prestige: PrestigeService = new PrestigeService(), @Optional() private events?: GameEventsService) {
     this.relics = RelicManagerService.createDefaultRelics();
     this.relics$ = new BehaviorSubject<Relic[]>([...this.relics]);
   }
@@ -272,6 +273,7 @@ export class RelicManagerService {
     // 5) Notify ascension (flash) if any
     if (ascendedRelic) {
       this.ascendedSubject.next(ascendedRelic);
+      this.events?.emit({ type: 'relicAscended', id: ascendedRelic.id });
     }
 
     // 6) Anything that changes a relic's level or the equipped set needs a bonus recompute
