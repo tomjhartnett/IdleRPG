@@ -577,6 +577,14 @@ export class CombatManagerService implements OnDestroy {
     const oldItem = player.inventorySet.slots.get(reward.slot);
     if (oldItem) this.itemFilterService.scoreItem(oldItem);
 
+    // An equipped set piece is never auto-replaced by an ordinary drop: its score ignores the
+    // set bonus, so a slightly better roll would silently break the set. Higher-level drops
+    // already upgrade the piece through the vault above; swapping sets is the player's call.
+    if (oldItem?.setId) {
+      this.emitLoot(reward, 'discarded');
+      return false;
+    }
+
     if (reward.slot === 'Main Hand' && reward instanceof Weapon && mainHand) {
       // Main hand uses a DPS ratio rule rather than the weight score.
       const order = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"];
@@ -646,7 +654,10 @@ export class CombatManagerService implements OnDestroy {
   private absorbIntoVault(reward: Item): boolean {
     const pms = this.playerManagementService;
     const vault = pms.setVault;
-    for (const setId of Object.keys(vault.sets)) {
+    // Prefer the set that is equipped in this slot, so the piece you wear is the one upgraded.
+    const equippedSetId = pms.player.inventorySet.slots.get(reward.slot)?.setId;
+    const setIds = Object.keys(vault.sets).sort((a, b) => (b === equippedSetId ? 1 : 0) - (a === equippedSetId ? 1 : 0));
+    for (const setId of setIds) {
       const vaultItem = vault.sets[setId][reward.slot];
       if (!vaultItem || !vaultItem.setId || !vaultItem.setName || reward.level <= vaultItem.level) continue;
 
@@ -656,8 +667,9 @@ export class CombatManagerService implements OnDestroy {
 
       const equipped = pms.player.inventorySet.slots.get(reward.slot);
       if (equipped && equipped.setId === setId && equipped.slot === vaultItem.slot && equipped.setName) {
-        pms.player.inventorySet.slots.set(reward.slot, this.itemGeneratorService.generateSetItem(
-          newLevel, setId, equipped.setName, reward.slot, 'Mythic'));
+        const upgraded = this.itemGeneratorService.generateSetItem(newLevel, setId, equipped.setName, reward.slot, 'Mythic');
+        upgraded.reinforceLevel = equipped.reinforceLevel ?? 0;
+        pms.player.inventorySet.slots.set(reward.slot, upgraded);
         pms.player.inventorySet.updateObservable.next(true);
       }
       return true;

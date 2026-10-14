@@ -102,6 +102,20 @@ describe('CombatManagerService - rested XP and loot events', () => {
     expect(['equipped', 'discarded', 'absorbed', 'vaulted']).toContain(l[1].outcome);
   });
 
+  it('never auto-replaces an equipped set piece with an ordinary drop', () => {
+    const gen = TestBed.inject(ItemGeneratorService);
+    const setPiece = gen.generateSetItem(3, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+    players.player.inventorySet.addItem(setPiece);
+    const better = gen.generateItem(60, 'Mythic', 'Head');
+    spyOn(gen, 'generateItem').and.returnValue(better);
+    filter._isFiltering = true;
+    filter._isAutoEquiping = true;
+    filter._autoUpgradeSetItems = false; // no vault absorb: test the plain auto-equip path
+    win();
+    expect(players.player.inventorySet.slots.get('Head')).toBe(setPiece);
+    expect(loots().pop()!.outcome).toBe('discarded');
+  });
+
   it('reports equipped or discarded when auto-equipping', () => {
     filter._isFiltering = true;
     filter._isAutoEquiping = true;
