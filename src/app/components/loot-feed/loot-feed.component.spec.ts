@@ -28,6 +28,16 @@ describe('LootFeedComponent', () => {
 
   const text = () => (fixture.nativeElement as HTMLElement).textContent ?? '';
 
+  it('resolves item icon paths through assetUrl (gen art and legacy names)', () => {
+    entries$.next([
+      entry({ at: 1, item: { name: 'A', rarity: 'Rare', level: 1, slot: 'Head', iconPath: 'gen/items/a.webp' } }),
+      entry({ at: 2, item: { name: 'B', rarity: 'Rare', level: 1, slot: 'Head', iconPath: 'Sword_1.jpg' } })
+    ]);
+    fixture.detectChanges();
+    const srcs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('img.feed-icon')).map(i => i.getAttribute('src'));
+    expect(srcs).toEqual(['/assets/gen/items/a.webp', '/assets/images/Sword_1.jpg']);
+  });
+
   it('shows an empty message with no drops', () => {
     expect(text()).toContain('Nothing has dropped yet');
   });

@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
-import { startCombat, waitForPhase, phase, setSpeed, gotoPage, regionRects, REGIONS, Rect } from './helpers';
+import { skipTutorials, startCombat, waitForPhase, phase, setSpeed, gotoPage, regionRects, REGIONS, Rect } from './helpers';
 
 const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline', 'master-rects.json'), 'utf8'));
 
@@ -200,6 +200,7 @@ test('long bounty and goal text stays one line, ellipsised, titled, on screen', 
   expect(r.right).toBeLessThanOrEqual(r.iw);
   expect(r.docSW).toBeLessThanOrEqual(r.iw + 1);
   // the same long text inside the Journal bounty card must stay inside the viewport
+  await skipTutorials(page); // a late tutorial overlay would intercept the click
   await page.locator('app-header button[aria-label*="Journal"]').first().click();
   await page.waitForTimeout(500);
   const j = await page.evaluate(() => {
@@ -266,4 +267,13 @@ test('placement stays close to master', async ({ page }) => {
     if (d.x > tolX || d.w > tolX || d.y > tolY || d.h > tolY) problems.push(`${k}: now ${JSON.stringify(n)} vs master ${JSON.stringify(m)} (tol ${Math.round(tolX)}x${Math.round(tolY)})`);
   }
   expect(problems, problems.join('\n')).toEqual([]);
+});
+
+test('images all load on the combat screen (no broken icons)', async ({ page }) => {
+  await setSpeed(page, 5);
+  await page.waitForTimeout(6000);
+  const broken = await page.evaluate(() => Array.from(document.querySelectorAll('img'))
+    .filter(i => { const r = i.getBoundingClientRect(); return r.width > 0 && r.height > 0 && i.offsetParent !== null; })
+    .filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src')));
+  expect(broken, `broken images: ${broken.join(', ')}`).toEqual([]);
 });

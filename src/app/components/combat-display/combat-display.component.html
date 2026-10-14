@@ -51,11 +51,6 @@
     </div>
   </div>
 
-  <div class="loot-reveal" *ngIf="rewardItem" [attr.data-key]="lootKey" [style.--glow]="rewardColor">
-    <span class="loot-label">New reward</span>
-    <span class="loot-name" [style.color]="rewardColor">{{ rewardItem.name }}</span>
-  </div>
-
   <div class="filter-area">
     <app-item-filter></app-item-filter>
   </div>

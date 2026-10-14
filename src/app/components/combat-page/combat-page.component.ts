@@ -4,6 +4,7 @@ import { AchievementService } from "../../services/achievement.service";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {Item} from "../../models/item.model";
+import {rarityColor} from "../../pipes/rarity";
 import {bossZoneForMilestone, zoneForLevel} from "../../engine/zones";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
@@ -48,6 +49,8 @@ export class CombatPageComponent implements OnInit {
   get gateBossName(): string { return bossZoneForMilestone(this.playerLevel).bossName; }
   get zoneName(): string { return zoneForLevel(this.playerLevel).name; }
   get lastBossClear() { return this.combatManagerService.lastBossClear; }
+  lootKey = 0;
+  get rewardColor(): string { return this.rewardItem ? rarityColor(this.rewardItem) : 'transparent'; }
   get monsterRarity(): string { return this.combatManagerService._currentMonster.rarity; }
 
   get combatActive(): boolean {
