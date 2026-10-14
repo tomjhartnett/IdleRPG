@@ -278,6 +278,7 @@ export class CombatManagerService implements OnDestroy {
   advance(gameSeconds: number): void {
     let remaining = gameSeconds;
     for (let guard = 0; guard < MAX_STEPS_PER_ADVANCE && remaining > 1e-9; guard++) {
+      this.autoResolvePendingLoot();
       if (this.isHalted) return;
 
       if (this.phase === 'idle') {
@@ -537,6 +538,14 @@ export class CombatManagerService implements OnDestroy {
     const reward = this._rewardItem;
     if (!reward) return false;
     if (reward.setId) this.gameEvents.emit({ type: 'setPieceGained', setId: reward.setId });
+    return this.routeLoot(reward);
+  }
+
+  /** Sends a dropped item through the loot filter. Returns true when it needs a manual decision. */
+  private routeLoot(reward: Item): boolean {
+    const pms = this.playerManagementService;
+    const player = pms.player;
+    const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon | undefined;
     if (!this.itemFilterService.isFiltering) { this.emitLoot(reward, 'pending'); return true; }
 
     // Set items are never discarded.
@@ -653,6 +662,19 @@ export class CombatManagerService implements OnDestroy {
       return true;
     }
     return false;
+  }
+
+  /**
+   * A drop held for a manual decision is resolved by the filter as soon as filtering and
+   * auto-equip are both on again (e.g. after the item tutorial is skipped or the player turns
+   * the settings on). Without this the held drop stopped the idle loop for good.
+   */
+  autoResolvePendingLoot(): void {
+    if (this.phase !== 'awaitingLoot' || this.tutorialActive || !this._rewardItem) return;
+    if (!this.itemFilterService.isFiltering || !this.itemFilterService.isAutoEquiping) return;
+    if (this.routeLoot(this._rewardItem)) return;
+    this.phase = 'won';
+    this.waitSeconds = WIN_PAUSE_SECONDS;
   }
 
   resetCombatState(): void {

@@ -120,7 +120,15 @@ async function main() {
   await sleep(1500);
 
   // Skip tutorials (repeat, as new ones may appear on unlocks)
-  const skipTutorials = async () => { for (let i = 0; i < 4; i++) { if (!(await click('button', 'skip all'))) break; await sleep(400); } };
+  // "Skip All" is a two-step in-page confirm: the first click turns it into "... Click again".
+  const skipTutorials = async () => {
+    for (let i = 0; i < 4; i++) {
+      if (!(await click('button', 'skip all'))) break;
+      await sleep(300);
+      await click('button', 'click again');
+      await sleep(400);
+    }
+  };
   await skipTutorials();
   await shot('game-start');
   check(await waitFor(`!!document.querySelector('app-combat-page')`), 'combat page present');
@@ -129,30 +137,29 @@ async function main() {
   check(await click('.speed-btn', argVal('--speed', '5') + 'x'), 'set speed ' + argVal('--speed', '5') + 'x');
   const lvl0 = await level();
   check(lvl0 !== null, `read starting level (${lvl0})`);
-  // Combat pauses on each loot prize until Equip/Discard is clicked, so answer it while waiting.
-  for (let s = 0; s < playSec; s++) { await sleep(1000); await click('button', 'equip'); if (s % 5 === 4) await skipTutorials(); }
+  // Hands off: with the default loot settings the idle loop must keep fighting without clicks.
+  for (let s = 0; s < playSec; s++) { await sleep(1000); if (s % 5 === 4) await skipTutorials(); }
   await shot('after-play');
   const lvl1 = await level();
-  check(lvl1 !== null && lvl1 > lvl0, `player level rose (${lvl0} -> ${lvl1})`);
+  check(lvl1 !== null && lvl1 >= lvl0 + 3, `idle loop progressed unattended: level rose by 3+ (${lvl0} -> ${lvl1})`);
 
   // Layout: no horizontal overflow on combat page at 1400 and 400
   for (const w of [1400, 400]) {
     await size(w); await sleep(600);
     const o = await ev(`({sw: document.documentElement.scrollWidth, iw: window.innerWidth})`);
     const msg = `no horizontal overflow at ${w}px (scrollWidth ${o.sw}, innerWidth ${o.iw})`;
-    // TODO(app bug): 400px overflows (582px wide). Reported but not failing until fixed; run with --strict to fail on it.
-    if (w === 400 && !args.includes('--strict') && o.sw > o.iw + 1) { console.log('KNOWN ' + msg); steps.push('KNOWN ' + msg); } else check(o.sw <= o.iw + 1, msg);
+    check(o.sw <= o.iw + 1, msg);
     await shot(`combat-${w}`);
   }
   await size(1400); await sleep(300);
 
   // Nav pages
   const pages = [['Combat', 'app-combat-page'], ['Bestiary', 'app-player-bestiary'], ['Sets', 'app-set-conversion'],
-    ['Research', 'app-research-bank'], ['Journal', 'app-journal'], ['Smithing', 'app-smithing'], ['Relics', 'app-relic-page'], ['Prestige', 'app-prestige-page']];
+    ['Research', 'app-research-bank'], ['Journal', 'app-journal'], ['Skills', 'app-skills'], ['Smithing', 'app-smithing'], ['Relics', 'app-relic-page'], ['Prestige', 'app-prestige-page']];
   for (const [label, sel] of pages) {
     const present = await ev(`[...document.querySelectorAll('.left-section .nav-label')].some(e=>e.textContent.trim()===${JSON.stringify(label)})`);
     if (!present) {
-      if (['Combat', 'Bestiary', 'Sets', 'Research', 'Journal'].includes(label)) check(false, `nav button ${label} exists`);
+      if (['Combat', 'Bestiary', 'Sets', 'Research', 'Journal', 'Skills'].includes(label)) check(false, `nav button ${label} exists`);
       else steps.push(`SKIP ${label} (not unlocked)`);
       continue;
     }

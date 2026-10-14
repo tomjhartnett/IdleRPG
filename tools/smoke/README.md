@@ -14,5 +14,4 @@ assert the slot card shows the save and at least one kill.
 Fails on any failed assertion, uncaught exception or `console.error`. Screenshots go to `tools/smoke/out/` (git-ignored).
 
 Allow-list (in `run.mjs`): console messages matching `Failed to load resource` (missing static files).
-Known app bugs reported as `KNOWN` rather than failing (use `--strict` to fail on them): 400 px combat-page horizontal
-overflow (scrollWidth 582).
+The run must progress unattended: no loot clicks, level rises by 3+ in 30 s at 5x.

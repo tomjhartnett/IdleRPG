@@ -86,6 +86,22 @@ describe('CombatManagerService - rested XP and loot events', () => {
     expect(l[0].item.iconPath).toBeTruthy();
   });
 
+  it('resolves a held drop once filtering and auto-equip are back on, so the loop resumes', () => {
+    filter._isFiltering = false;
+    win();
+    expect(service.phase).toBe('awaitingLoot');
+    service.autoResolvePendingLoot();
+    expect(service.phase).toBe('awaitingLoot'); // still off: the player decides
+
+    filter._isFiltering = true;
+    filter._isAutoEquiping = true;
+    service.autoResolvePendingLoot();
+    expect(service.phase).toBe('won');
+    const l = loots();
+    expect(l.length).toBe(2);
+    expect(['equipped', 'discarded', 'absorbed', 'vaulted']).toContain(l[1].outcome);
+  });
+
   it('reports equipped or discarded when auto-equipping', () => {
     filter._isFiltering = true;
     filter._isAutoEquiping = true;
