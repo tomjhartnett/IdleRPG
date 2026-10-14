@@ -59,14 +59,15 @@ Wave 3: set-bonus effects · balance pass with the simulation · docs. (The rete
 
 ## State (2026-10-14)
 
-- Merged on `claude/overhaul`: L1 engine, L2 persistence, L3 progression, L4 ui-hygiene, L5 retention, L6 art-items,
-  W2-B offline, W2-C game-feel. Gate green at aebe6ec (1193 tests, prod build OK).
-- Running: W2-A classes (slot-1, Opus), W2-D bestiary (slot-2), W2-E header (slot-3).
-- After W2-A merges, wire by hand: app.component loadNewGame -> `playerService.selectClass(id)`; game-save
-  save/restore `getClassState`/`restoreClassState`; combat-display `[heroClassId]`; smithing emits the reinforce event.
-- Art: 6 of 8 sheets exported (143 icons). creatures_01 and abilities_01 were refused twice; the 10 approved calls
-  are used. Asked the owner for 4 more (creatures split into 2 sheets drawn smaller; abilities as round medallions).
-- Next (wave 3): set-bonus engine effects, balance pass (rank-0 wall is 75, target 40-60), docs refresh,
-  headless-Chrome screenshot review.
-- Slots: `.claude/worktrees/slot-1..4` (npm installed; permanent; never deleted).
+- Merged on `claude/overhaul` (tip e351382, gate green: 1252 tests, prod build OK): engine, persistence,
+  progression, ui-hygiene, retention, art-items, offline, game-feel, bestiary, header, classes, tutorials, docs,
+  sets, audio, polish, menu, advisor (records/titles/wall advisor services), wiring, rested-loot.
+- Branch lane/balance (0d9dc7b) is NOT merged: it has one order-dependent sim failure. W4-A balance2 continues on
+  top of it (slot-1) and will be merged instead.
+- Running: W4-A balance2 (slot-1, Opus), W4-B retention-ui (slot-2), W4-C content (slot-3), W3-E smoke (slot-6).
+- Art: all 11 sheets exported (14 paid calls, owner-approved 10 + 4). See art-pipeline/README.md.
+- Retention analysis: docs/overhaul/RETENTION.md (patches A-G). A, B, D, F, G services merged; C, E in W4-C;
+  UI for A, B, D, F, G in W4-B.
+- Left after these: merge them, run `npm run smoke`, refresh docs/GAME_OVERVIEW for the new systems, final report.
+- Slots: `.claude/worktrees/slot-1..8` (npm installed; permanent; never deleted).
 - Gate: `npx ng test --watch=false` and `npx ng build` (production) must both pass.
