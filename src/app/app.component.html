@@ -1,6 +1,6 @@
 <app-main-menu *ngIf="!inGame && !showDevPage"></app-main-menu>
 
-<app-dev-page *ngIf="showDevPage"></app-dev-page>
+<app-dev-page *ngIf="showDevPage && showDevTools"></app-dev-page>
 
 <!-- Tutorial Overlay (shows on top of everything) -->
 <app-tutorial-overlay *ngIf="inGame"></app-tutorial-overlay>
@@ -48,9 +48,42 @@
       <!-- Relics Page -->
       <app-relic-page *ngIf="currentPage==='relics'"></app-relic-page>
 
+      <!-- Journal Page -->
+      <app-journal *ngIf="currentPage==='journal'"></app-journal>
+
       <!-- Prestige Page -->
       <app-prestige-page *ngIf="currentPage==='prestige'"></app-prestige-page>
     </div>
   </div>
 </div>
 
+
+<!-- Non-blocking banners -->
+<div class="banner-stack" *ngIf="saveErrorMessage || conflictActive" role="status" aria-live="polite">
+  <div class="banner banner-error" *ngIf="saveErrorMessage" data-test="save-error-banner">
+    <span>Save problem: {{ saveErrorMessage }}</span>
+    <button type="button" (click)="dismissSaveError()">Dismiss</button>
+  </div>
+  <div class="banner banner-warn" *ngIf="conflictActive" data-test="conflict-banner">
+    <span>This save was changed in another tab. Saving is paused here.</span>
+    <button type="button" (click)="overwriteOtherTab()">Keep playing here</button>
+    <button type="button" (click)="reloadPage()">Reload</button>
+  </div>
+</div>
+
+<!-- Welcome back -->
+<div class="modal-backdrop" *ngIf="welcomeBack" data-test="welcome-back">
+  <div class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="wb-title">
+    <img class="wb-icon" src="assets/gen/ui/ui_offline.webp" alt="" width="64" height="64">
+    <h2 id="wb-title">Welcome back</h2>
+    <p class="wb-away">You were away for {{ formatAway(welcomeBack.awaySec) }}.</p>
+    <ul class="wb-list">
+      <li><span>Fights fought</span><strong>{{ welcomeBack.fights | number:'1.0-0' }}</strong></li>
+      <li><span>Experience</span><strong>{{ welcomeBack.xp | number:'1.0-0' }}<ng-container *ngIf="welcomeBack.levels > 0"> (+{{ welcomeBack.levels }} levels)</ng-container></strong></li>
+      <li><span>Gold</span><strong>{{ welcomeBack.gold | number:'1.0-0' }}</strong></li>
+      <li *ngIf="welcomeBack.credits > 0"><span>Research credits</span><strong>{{ welcomeBack.credits | number:'1.0-0' }}</strong></li>
+    </ul>
+    <p class="wb-gate" *ngIf="welcomeBack.gated">Progress stopped at a boss gate{{ welcomeBack.bossName ? ': ' + welcomeBack.bossName : '' }}. Beat the boss to keep levelling.</p>
+    <button type="button" class="wb-continue" (click)="closeWelcomeBack()">Continue</button>
+  </div>
+</div>

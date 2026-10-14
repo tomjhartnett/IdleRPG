@@ -9,6 +9,7 @@ import { FeatureUnlockService } from './feature-unlock.service';
 import { RunHistoryService } from './run-history.service';
 import { EncounterService } from './encounter.service';
 import { CombatManagerService } from './combat-manager.service';
+import { OfflineProgressService } from './offline-progress.service';
 import { SaveData } from './save-load.service';
 import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
 
@@ -164,6 +165,37 @@ describe('Save slot isolation', () => {
 
     expect(encounters.policy).toBe('Balanced');
     expect(encounters.deathStreak).toBe(0);
+  });
+
+  it('round-trips boss bookkeeping, retention and the offline snapshot', () => {
+    combat.bossFirstClears = [25, 50];
+    combat.bossesClearedThisRun = [25];
+    const offline = TestBed.inject(OfflineProgressService);
+    offline.rates = { kills: 1, gold: 2, xp: 3, credits: 4 };
+    const data = (gameSave as any).createSaveData();
+    expect(data.bossFirstClears).toEqual([25, 50]);
+    expect(data.bossesClearedThisRun).toEqual([25]);
+    expect(data.retention.bounties).toBeDefined();
+    expect(data.offline.rates).toEqual({ kills: 1, gold: 2, xp: 3, credits: 4 });
+
+    combat.bossFirstClears = [];
+    combat.bossesClearedThisRun = [];
+    offline.rates = null;
+    gameSave.applySaveData(JSON.parse(JSON.stringify(data)));
+    expect(combat.bossFirstClears).toEqual([25, 50]);
+    expect(combat.bossesClearedThisRun).toEqual([25]);
+    expect(offline.rates as any).toEqual({ kills: 1, gold: 2, xp: 3, credits: 4 });
+  });
+
+  it('defaults the new fields when an old save lacks them', () => {
+    combat.bossFirstClears = [25];
+    combat.bossesClearedThisRun = [25];
+    const offline = TestBed.inject(OfflineProgressService);
+    offline.rates = { kills: 1, gold: 1, xp: 1, credits: 1 };
+    gameSave.applySaveData(freshSave());
+    expect(combat.bossFirstClears).toEqual([]);
+    expect(combat.bossesClearedThisRun).toEqual([]);
+    expect(offline.rates).toBeNull();
   });
 
   it('resets gold, kills and currencies', () => {

@@ -10,6 +10,8 @@ import { PlayerClass } from "./models/class.model";
 import { TutorialService } from "./services/tutorial.service";
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
+import { environment } from '../environments/environment';
+import { OfflineProgressService, WelcomeBackSummary } from './services/offline-progress.service';
 
 @Component({
   selector: 'app-root',
@@ -28,10 +30,27 @@ export class AppComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   private autoSaveInterval?: any;
 
+  /** Non-blocking banners. */
+  saveErrorMessage: string | null = null;
+  conflictActive = false;
+  /** Set when the player returns after being away; shown in the Welcome back modal. */
+  welcomeBack: WelcomeBackSummary | null = null;
+  readonly showDevTools = !environment.production;
+
   @HostListener('document:mousemove', ['$event'])
   onMouseMove(event: MouseEvent): void {
     this.mouseX = event.clientX;
     this.mouseY = event.clientY;
+  }
+
+  /** Keyboard focus places the tooltip beside the focused element, not at the last mouse position. */
+  @HostListener('document:focusin', ['$event'])
+  onFocusIn(event: FocusEvent): void {
+    const el = event.target as HTMLElement | null;
+    if (!el || typeof el.getBoundingClientRect !== 'function') return;
+    const rect = el.getBoundingClientRect();
+    this.mouseX = rect.right;
+    this.mouseY = rect.top;
   }
 
   get showPercents(): boolean {
@@ -60,15 +79,16 @@ export class AppComponent implements OnInit, OnDestroy {
     // Combat keeps running on every page (no pause, no restart, no heal).
     void wasOnCombatPage;
 
-    // Save when changing pages (await to ensure it completes)
+    // Throttled save on page change
     if (this.inGame) {
-      await this.saveSlotManager.saveCurrentSlot();
+      this.saveSlotManager.requestSaveCurrentSlot();
     }
   }
 
   async returnToMenu(): Promise<void> {
     // Save current game and wait for it to complete
-    await this.saveSlotManager.saveCurrentSlot();
+    this.offlineProgress.stop();
+    this.saveSlotManager.flushCurrentSlot();
 
     // Navigate to menu (will trigger route change and set inGame = false)
     await this.router.navigate(['/menu']);
@@ -80,18 +100,27 @@ export class AppComponent implements OnInit, OnDestroy {
     private gameSaveService: GameSaveService,
     private saveSlotManager: SaveSlotManagerService,
     private router: Router,
-    private tutorialService: TutorialService
+    private tutorialService: TutorialService,
+    private offlineProgress: OfflineProgressService
   ) {
   }
 
   ngOnInit(): void {
     // Set up save callback for kills (to avoid circular dependency)
-    this.combatManagerService.onKillCallback = async () => {
-      // Only save if we're actually in game and have an active slot
+    this.combatManagerService.onKillCallback = () => {
+      // Throttled: the save manager collapses bursts into one write.
       if (this.inGame && this.saveSlotManager.getCurrentSlotValue() !== null) {
-        await this.saveSlotManager.saveCurrentSlot();
+        this.saveSlotManager.requestSaveCurrentSlot();
       }
     };
+
+    this.gameSaveService.saveError$.pipe(takeUntil(this.destroy$)).subscribe((err: any) => {
+      this.saveErrorMessage = typeof err === 'string' ? err : (err?.message ?? 'Saving failed. Export your save to be safe.');
+    });
+    this.gameSaveService.conflict$.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      this.conflictActive = true;
+    });
+    this.offlineProgress.onWelcomeBack = s => { this.welcomeBack = s; };
 
     // Subscribe to tutorial page navigation
     this.tutorialService.getPageNavigation().pipe(
@@ -116,7 +145,7 @@ export class AppComponent implements OnInit, OnDestroy {
     // Start autosave every 60 seconds (only saves if slot is active)
     this.autoSaveInterval = setInterval(async () => {
       if (this.inGame) {
-        await this.saveSlotManager.saveCurrentSlot();
+        this.saveSlotManager.requestSaveCurrentSlot();
       }
     }, 60000);
 
@@ -148,6 +177,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // The autosave interval outlives the component otherwise - it keeps firing
     // (and saving) after teardown, and holds the browser open in tests.
+    this.offlineProgress.stop();
     if (this.autoSaveInterval) {
       clearInterval(this.autoSaveInterval);
       this.autoSaveInterval = undefined;
@@ -155,10 +185,27 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('window:beforeunload', ['$event'])
-  async onBeforeUnload(event: any): Promise<void> {
+  onBeforeUnload(event?: any): void {
     if (this.inGame) {
-      await this.saveSlotManager.saveCurrentSlot();
+      this.saveSlotManager.flushCurrentSlot();
     }
+  }
+
+  dismissSaveError(): void { this.saveErrorMessage = null; }
+
+  overwriteOtherTab(): void {
+    this.gameSaveService.resolveConflictOverwrite();
+    this.conflictActive = false;
+  }
+
+  reloadPage(): void { window.location.reload(); }
+
+  closeWelcomeBack(): void { this.welcomeBack = null; }
+
+  formatAway(sec: number): string {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return h > 0 ? `${h}h ${m}m` : `${Math.max(1, m)}m`;
   }
 
   private handleRouteChange(): void {
@@ -214,6 +261,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.gameSaveService.applySaveData(data);
       this.inGame = true;
       this.currentPage = 'home';
+      this.conflictActive = false;
+      // Pay for time away (from the saved snapshot), then keep sampling rates.
+      this.welcomeBack = this.offlineProgress.claim();
+      this.offlineProgress.start();
     } else {
       // No save in this slot, redirect to menu
       this.router.navigate(['/menu']).then();
@@ -227,6 +278,7 @@ export class AppComponent implements OnInit, OnDestroy {
     // TODO: Apply passives to player
     console.log('Selected class:', classId, 'Passives:', passives);
     this.currentPage = 'home';
+    this.offlineProgress.start();
 
     // Save immediately after class selection
     await this.saveSlotManager.saveCurrentSlot();
