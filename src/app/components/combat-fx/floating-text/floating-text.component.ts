@@ -26,8 +26,9 @@ interface Float { id: number; text: string; kind: FxKind; x: number; }
     .hit-a { animation: hit-shake-a 0.3s; }
     .hit-b { animation: hit-shake-b 0.3s; }
     @keyframes float-up { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -70px; } }
-    @keyframes hit-shake-a { 0%,100% { transform: none; filter: none; } 25% { transform: translateX(-5px); filter: brightness(2) saturate(0.5); } 60% { transform: translateX(4px); } }
-    @keyframes hit-shake-b { 0%,100% { transform: none; filter: none; } 25% { transform: translateX(-5px); filter: brightness(2) saturate(0.5); } 60% { transform: translateX(4px); } }
+    /* Hit flash: brightness only, no movement, so the portrait never shifts layout or position */
+    @keyframes hit-shake-a { 0%,100% { filter: none; } 25% { filter: brightness(2) saturate(0.5) drop-shadow(0 0 6px #ef4444); } 60% { filter: brightness(1.3); } }
+    @keyframes hit-shake-b { 0%,100% { filter: none; } 25% { filter: brightness(2) saturate(0.5) drop-shadow(0 0 6px #ef4444); } 60% { filter: brightness(1.3); } }
     @media (prefers-reduced-motion: reduce) {
       .float { animation: fade-only 1.1s linear forwards; }
       .hit-a, .hit-b { animation: none; }

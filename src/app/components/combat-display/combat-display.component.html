@@ -8,8 +8,10 @@
 
   <div class="combat-container">
     <div class="combat-section player-section">
-      <div class="name">{{ playerName }}</div>
-      <div class="hero-title" *ngIf="title" data-test="hero-title">{{ title }}</div>
+      <div class="section-head">
+        <div class="name" [title]="playerName">{{ playerName }}</div>
+        <div class="hero-title" *ngIf="title" data-test="hero-title" [title]="title">{{ title }}</div>
+      </div>
       <app-floating-text side="player" [events]="events">
         <img class="portrait" [src]="heroImage" alt="player">
       </app-floating-text>
@@ -28,22 +30,24 @@
         <div class="countdown">{{ recoveryRemaining | number:'1.0-0' }}s</div>
       </div>
       <ol class="combat-log" aria-label="Combat log">
-        <li *ngFor="let line of visibleLog; let i = index" [class.old]="i < visibleLog.length - 4">{{ line }}</li>
+        <li *ngFor="let line of visibleLogNewestFirst; let i = index" [class.old]="i >= 4">{{ line }}</li>
         <li *ngIf="!visibleLog.length" class="empty">Waiting for the first blow…</li>
       </ol>
     </div>
 
     <div class="combat-section monster-section" [class.boss]="isBoss">
-      <div class="boss-plate" *ngIf="isBoss"><img src="assets/gen/ui/ui_boss.webp" alt="" width="20" height="20"> {{ monsterName }}</div>
-      <div class="name" *ngIf="!isBoss">{{ monsterName }}</div>
+      <div class="section-head">
+        <div class="boss-plate" *ngIf="isBoss" [title]="monsterName"><img src="assets/gen/ui/ui_boss.webp" alt="" width="20" height="20"> {{ monsterName }}</div>
+        <div class="name" *ngIf="!isBoss" [title]="monsterName">{{ monsterName }}</div>
+      </div>
       <app-floating-text side="monster" [events]="events">
         <img class="portrait" [src]="monsterPortrait" [style.border-color]="frameColor" [alt]="monsterName">
       </app-floating-text>
       <div class="bar-wrap">
         <div class="health-bar"><div class="red-bar" [style.width.%]="monsterHpPct"></div>
           <span class="bar-text">{{ monsterCurrentHP | compactNumber }} / {{ monsterMaxHP | compactNumber }}</span></div>
+        <div class="level-text">Level {{ monsterLevel }}</div>
       </div>
-      <div class="level-text">Level {{ monsterLevel }}</div>
     </div>
   </div>
 
