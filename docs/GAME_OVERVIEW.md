@@ -5,9 +5,8 @@ overhaul design decisions (D1 to D15) are in `docs/overhaul/PLAN.md`; per-lane d
 `docs/overhaul/handoffs/`. The pre-overhaul version of this document described a game with a
 rebirth-after-every-kill loop and inert classes; that is gone (see `docs/DEV_REVIEW.md` for the history).
 
-> **Balance is being tuned.** Numbers below are the current code values. The rank-0 wall (the level
-> where an un-reforged character stalls at a boss gate) is still above the 40 to 60 target and is
-> being tuned in the balance pass. Simulation method and latest results: `docs/SIMULATION.md`.
+> **Balance status.** Numbers below are the current code values. The rank-0 wall is about level 75 (target
+> 40 to 90); the fights-to-45 class parity spec is still skipped. See section 21 and `docs/SIMULATION.md`.
 
 ---
 
@@ -24,7 +23,7 @@ relics, research, prestige, the risk policy and when to reforge.
 1. The hero fights an endless ladder of level-scaled monsters and climbs.
 2. Every 25 levels a **boss gate** stops progress until that zone's boss is beaten.
 3. When the wall holds, the player **reforges** (rebirth): the main-hand weapon gains a reforge rank
-   (+25% per rank), the character restarts at level 1 and keeps permanent systems.
+   (+60% to primary stats and armor per tier, compounding), the character restarts at level 1 and keeps permanent systems.
 4. The run is faster and goes further the next time, so the wall moves up.
 
 Between fights: loot rolls, auto-equip (on by default), spending on smithing, research, relics and prestige.
@@ -35,7 +34,7 @@ Death pays nothing: the hero waits a short recovery delay (3 s) and the next fig
 
 Three classes (Warrior, Rogue, Mage). Class stats grow about 22 points per level in the class's own spread,
 and each class has a passive set (Warrior armour and Masterful Strikes, Rogue crit and dodge, Mage mana and
-spell damage). Class, skill levels and unspent points are saved and survive reforging.
+spell damage). Class, skill levels and unspent points are saved and survive reforging. Set bonuses can add skill levels (section 11).
 
 Skills are auto-cast in combat from mana and cooldowns (`src/app/engine/abilities.ts`, 17 skills):
 
@@ -49,7 +48,7 @@ Skills are auto-cast in combat from mana and cooldowns (`src/app/engine/abilitie
 A skill is rank 1 for free at its unlock level; skill points raise it to rank 10. The cast AI checks every
 1.5 game seconds: Second Wind trigger, heal or defend under 40% HP, Mana Surge under 30% mana, defend under
 70%, buffs, then the strongest attack. Effects: damage, guaranteed crit, poison DoT, shield, dodge, haste,
-slow, heal, mana restore. Mana regenerates from Spirit and level. "Reset skills" refunds every point for
+slow, heal, mana restore. Mana regenerates from Spirit and level. The **Skills page** (header button, with a badge and flash when unspent points can raise a skill) lists each skill with its rank and spends points. "Reset skills" refunds every point for
 100 x level gold. Monsters do not cast.
 
 Derived stats (unchanged formulas): Max HP `level x 10 + stamina + spirit`; crit and dodge use soft-cap curves
@@ -65,8 +64,8 @@ simulation and offline code run the same rules headless.
 - **Speed:** 1x, 2x, 5x buttons on the combat page. 1000x "Turbo" exists only in dev builds (dev page).
 - **Phases:** idle, fighting, won, recovering, awaitingLoot. Each fight settles exactly once. A 600 game-second
   stalemate counts as a loss.
-- **Monster scaling:** from level (power curve `1 + (L/40)^2.2`), rarity and encounter tier only. No
-  lifetime-kill scaling and no rubber-banding.
+- **Monster scaling:** exponential in level (`MONSTER_TUNING`: regular x exp(L/50); bosses x2.5 HP and x2.3 damage at 25, growing exp((L-25)/75); monsters under level 30 are up to 50% weaker), then rarity and encounter tier. No
+  lifetime-kill scaling and no rubber-banding. Kill XP is multiplied up to 3x (catch-up) or 8x (blast) by the gap between weapon and monster level.
 - **Encounter tiers** (weights are the Balanced policy base):
 
 | Tier | HP x | Damage x | Loot x | Affixes | Base weight |
@@ -87,7 +86,7 @@ simulation and offline code run the same rules headless.
 
 ## 5. Zones and bosses
 
-Each 25-level band is a zone with five creatures and a boss. Past level 149 the table cycles as "Corrupted" variants.
+Each 25-level band is a zone with five creatures and a boss. From level 150 the **Corrupted zones** take over (section 20).
 
 | Levels | Zone | Boss (guards the end of the zone) |
 |---|---|---|
@@ -104,7 +103,7 @@ The first clear of a boss pays full rewards; repeat clears (after a reforge) pay
 ## 6. Loot and auto-equip
 
 14 slots (Head, Neck, Shoulders, Back, Chest, Wrists, Hands, Waist, Legs, Feet, Finger, Trinket, Main Hand,
-Off Hand). Rarities Common, Uncommon, Rare, Epic, Legendary, Mythic, plus Set. Each item rolls a quality
+Off Hand). Loot never outlevels the player. Rarities Common, Uncommon, Rare, Epic, Legendary, Mythic, plus Set. Each item rolls a quality
 percentage. Item icons are painted art picked per slot, and items are named after their icon ("Rare Scimitar of the Bear").
 
 Gold per kill scales with monster level, rarity and tier (`baseGold`), then goes through
@@ -114,7 +113,7 @@ Main Hand is replaced only when the new weapon's DPS clearly beats the current o
 
 ## 7. Smithing (level 5)
 
-Reinforce equipped items (+10% stats per level) with x10 and Max buttons and a preview of stat and EHP gain.
+Reinforce equipped items (+10% stats per level) with x10 and Max buttons and a preview of stat and EHP gain. Cost from `engine/economy.ts`: `ceil(itemLevel x 20 x (n+1) x prestige multiplier)` for reinforcement n to n+1. Reinforcing plays the reforge clang.
 **Carry-over:** when auto-equip replaces an item in the same slot, the reinforcement level carries to the new item.
 Prestige can discount smithing cost.
 
@@ -125,20 +124,31 @@ becomes permanent when unequipped. Phoenix levels on reforge are capped at 50% o
 
 ## 9. Bestiary (level 15)
 
-Zone-by-zone page: creature cards (silhouette until discovered), boss cards, "N / 36 discovered". Affix kills
-still give small permanent bonuses. Discovery is derived from best level; per-creature kill counts are not yet recorded.
+Zone-by-zone page: creature cards (silhouette until discovered), boss cards, a per-creature "N kills" label and discovery from recorded kill counts (boss kills too). Affix kills
+still give small permanent bonuses. Saves from before per-creature counts show creatures as undiscovered until re-killed. The Bestiary lists the six base zones only, not the Corrupted rosters.
 
 ## 10. Research (level 20)
 
 Spend kill credits on four permanent upgrades (Combat Mastery: Strength and Intellect; Defensive Training:
 Armor and Stamina; Treasure Hunter: gold, applied to all gold; Quick Learner: XP). **Cap is level 10** and the
-page shows MAX. Cost `5 x 2^level`.
+page shows MAX. Cost `25 x 2^level` credits (`researchCost`); a first purchase lands around level 14 to 21.
 
 ## 11. Item sets and tokens (level 25)
 
 Seven sets of six pieces, kept in a permanent vault and re-equipped after a reforge (biggest set first, then
-best piece per remaining slot). Bonuses at 2, 4 and 6 pieces. Missing pieces cost set tokens (15 per piece).
-Set pieces get painted icons.
+best piece per remaining slot). Set pieces get painted icons. Missing pieces cost set tokens (15 per piece). Every bonus is a live stat:
+
+| Set | 2 pieces | 4 pieces | 6 pieces |
+|---|---|---|---|
+| Berserker | +20 Strength | +15% Strength | +25% crit damage |
+| Guardian | +50 Armor | +15% Stamina | +25% Armor |
+| Shadow Dance | +20 Agility | +10% crit rating | +50% crit damage |
+| Assassin | +10% dodge rating | +1 skill level | +1 more skill level, +10% XP |
+| Arcane | +20 Intellect | +15% Intellect | +1 skill level, +20% Spirit |
+| Elementalist | +15% Spirit | +25% Intellect | +2 skill levels |
+| Eternal | +10% Strength and Agility | +20% gold, +20% XP, +10% Int/Spirit/Stamina | +1 skill level, +10% Stamina |
+
+Skill-level bonuses add to every unlocked skill in combat (capped at max); the Skills page shows unboosted ranks.
 
 ## 12. Prestige (level 50)
 
@@ -149,15 +159,15 @@ relic change or prestige change.
 
 ## 13. Bounties, achievements and the Journal
 
-Journal page with two tabs. Bounties: 7 templates, 3 active plus 1 daily, one reroll per bounty per day.
-Achievements: 29, rewarding titles, skill points, gold or credits, with a toast. A next-goal tracker in the
+Journal page with tabs for Bounties, Achievements and Records. Bounties: 7 templates, 3 active plus 1 daily, one reroll per bounty per day.
+Achievements: 29, rewarding titles, skill points, gold or credits, with a toast. A title picker (None plus unlocked titles) sits above the grid; the chosen title shows under the hero name in combat. A next-goal tracker in the
 header shows the nearest claimable item, boss, reforge, research or unlock. All are driven by `GameEventsService`.
 
 ## 14. Offline progress
 
 Rates (fights, gold, XP, credits) are sampled every 30 s. On load or tab return after more than 60 s away the
 game pays rate x away time x 0.5, with away time capped at 8 h. XP stops short of an uncleared boss gate. A
-"Welcome back" modal summarises it.
+"Welcome back" modal summarises it, including Rested XP stored (section 19).
 
 ## 15. Saves
 
@@ -167,14 +177,60 @@ throttled (one per 5 s, flushed on unload) and a multi-tab conflict banner offer
 
 ## 16. Onboarding
 
-Scripted tutorials for combat, items, smithing, relics, sets and prestige; Skip All is available.
+Scripted tutorials for combat, items, smithing, relics, sets, skills and prestige. Skip All uses an in-page two-step confirm (click twice), not a native dialog.
 
 ## 17. Art pipeline
 
 Icons and portraits are generated as dense sprite sheets, sliced and exported to `src/assets/gen/`. See
 `art-pipeline/README.md`. Game-concept to art mapping lives in `src/app/data/art.ts` and `src/app/data/creature-art.ts`.
 
-## 18. Where to look in the code
+## 18. Sound
+
+Synthesized with Web Audio (no asset files): hits, crits, dodges, kills, player death, level up, boss horn, loot sparkle,
+achievement fanfare, reforge clang and per-skill cues. The audio context starts on the first click or key press, so the
+game is silent until then. A Sound checkbox and volume slider sit in the header settings popover (saved as
+`idleRpg_audio`, default on at 0.4). Above 1x, hits are capped at 6 per second; at 1000x they are silent.
+
+## 19. Retention features
+
+- **Rested XP:** away time (claim, or tab-hidden catch-up over 60 s) fills a pool of `hours x xpToNext x 0.25`, capped at
+  1.5 x xpToNext. Kill XP gains a bonus up to the base amount, drawn from the pool and never crossing a boss gate. Shown
+  as a blue segment and a "Rested +N" tag on the XP bar.
+- **Loot feed and jackpot:** the combat page lists the last 8 drops (icon, rarity colour, upgrade delta, outcome: equipped,
+  discarded, absorbed, vaulted or pending). Epic-or-better drops and set pieces trigger a 4 s jackpot banner.
+- **Wall advisor:** after 3 consecutive deaths at one boss gate a card shows what beat you (monster DPS vs your EHP, counter
+  affixes) and ranked one-click options: reforge, research (Defensive Training, else Combat Mastery), smithing, or the Safe
+  risk policy. Unaffordable options are hidden; it clears on boss clear or reforge.
+- **Records and titles:** the Journal Records tab shows highest level, reforge rank, win streak, kills, play time and fastest
+  boss clears. After a boss clear a "vs best" chip compares your time to the record (it mostly reads "Best pace" because the
+  record includes the current run).
+
+## 20. Rare spawns and Corrupted zones
+
+- **Rare spawns** (non-boss encounters only): Mimic 0.5%, Treasure Goblin 1.5%. Goblin: 15% HP, 25% damage, flees after 8 game
+  seconds (no death, no pay); a kill pays 10x gold plus a second loot roll. Mimic: 160% HP, 130% damage, drops at least
+  Rare at item level +5. The encounter panel shows a gold RARE SPAWN tag and the goblin countdown.
+- **Corrupted zones** replace the base table from level 150, with four new rosters (five creatures and a boss each; bosses
+  Wyvern, Chimera, Floating Eye, Vampire). The **Corruption tier** is 1 at levels 150 to 249, 2 at 250 to 349, and so on.
+  Each tier adds +10% loot; encounters get one extra affix from tier 1 and two from tier 4 (cap 2). Names read
+  "Corrupted <name>", "Corrupted II <name>".
+
+## 21. Balance snapshot (reforge loop)
+
+Wall level by reforge rank, median of seeds 1-5, Balanced policy (`docs/SIMULATION.md`, balance pass 2):
+
+| Rank | Wall | Fights to wall, % of fights to the previous wall |
+|---|---|---|
+| 0 | 75 | - |
+| 1 | 125 | 56% |
+| 2 | 175 | 46% |
+| 3 | 200 | 58% |
+| 4 | 225 | 68% |
+| 5 | 250 | 62% |
+
+The first reinforce lands at level 6 to 9. Class parity (fights to level 60) is still noisy because of boss luck.
+
+## 22. Where to look in the code
 
 `src/app/engine/` (fight engine, rewards, zones, abilities), `src/app/services/` (combat manager, player
 management, saves, offline, bounty, achievement), `src/app/models/`, `src/app/simulation/` (headless sim).

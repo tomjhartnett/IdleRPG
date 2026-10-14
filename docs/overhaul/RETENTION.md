@@ -72,10 +72,10 @@ in the Journal.
 
 | Patch | Where | Depends on |
 |---|---|---|
-| A Rested XP | offline-progress, combat XP award, the XP bar | — |
-| B Loot feed and jackpot | game-events `loot` event, combat-manager, a new feed component | — |
-| C Rare spawns | engine/zones and encounter (after the balance lane) | balance merge |
-| D Wall advisor | a new advisor service plus a card on the combat page | — |
-| E Corrupted rosters | engine/zones (after the balance lane) | balance merge |
-| F Records | run-history plus the Journal tab | — |
-| G Titles shown | achievement service, combat-display | — |
+| A Rested XP | offline-progress, combat XP award, the XP bar | — | Shipped: `OfflineProgressService` rested pool, XP bar in `player-stats` |
+| B Loot feed and jackpot | game-events `loot` event, combat-manager, a new feed component | — | Shipped: `LootFeedService`, `loot-feed` component |
+| C Rare spawns | engine/zones and encounter (after the balance lane) | balance merge | Shipped: `zones.ts` `rollRareSpawn`, `combat-manager`, `encounter-panel` tag |
+| D Wall advisor | a new advisor service plus a card on the combat page | — | Shipped: `WallAdvisorService`, `wall-advisor` component |
+| E Corrupted rosters | engine/zones (after the balance lane) | balance merge | Shipped: `zones.ts` `CORRUPTED_ZONES` |
+| F Records | run-history plus the Journal tab | — | Shipped: `RecordsService`, `journal` Records tab |
+| G Titles shown | achievement service, combat-display | — | Shipped: `AchievementService` titles, `combat-display` |
