@@ -13,7 +13,7 @@ import {ITEM_SETS} from "../models/item-set.model";
 import {TutorialService} from "./tutorial.service";
 import {FeatureUnlockService} from "./feature-unlock.service";
 import {BehaviorSubject, Subscription} from "rxjs";
-import {rollAttack} from "../utils/combat-math";
+import {rollAttack, withSeededRandom } from "../utils/combat-math";
 import {RunHistoryService} from "./run-history.service";
 import {EncounterService} from "./encounter.service";
 import {EncounterPlan} from "../models/encounter.model";
@@ -714,6 +714,15 @@ export class CombatManagerService implements OnDestroy {
     this.waitSeconds = WIN_PAUSE_SECONDS;
   }
 
+  /** Seed for a gate boss: fixed for this run (completed-run count) and this gate level. */
+  private bossSeed(gateLevel: number): number {
+    const run = this.runHistory.getHistoryValue().length;
+    const key = `${run}|${gateLevel}|${this.playerManagementService.player.classId}`;
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
   resetCombatState(): void {
     this.recentAttacks = [];
     this._rewardItem = undefined;
@@ -759,17 +768,27 @@ export class CombatManagerService implements OnDestroy {
     if (bossLevel === null && !rarity && this.rareSpawnsEnabled) this.rareSpawn = rollRareSpawn(this.rareRandom);
 
     if (bossLevel !== null) {
-      this._currentMonster = new Monster(bossLevel, "Boss");
-      this._currentMonster.name = getMilestoneBoss(bossLevel)?.name ?? this._currentMonster.name;
+      // A gate boss is the same fight on every attempt this run (same name, stats and weapon),
+      // so the player and the wall advisor face one known opponent rather than a fresh roll.
+      const gate = bossLevel;
+      withSeededRandom(this.bossSeed(gate), () => {
+        this._currentMonster = new Monster(gate, "Boss");
+        this._currentMonster.name = getMilestoneBoss(gate)?.name ?? this._currentMonster.name;
+        this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
+          gate, undefined, "Main Hand", false, "Mythic"
+        ) as Weapon;
+      });
     } else {
       this._currentMonster = new Monster(level * this.generateOffset(), rarity ?? this.getRarity());
     }
     const monster = this._currentMonster;
 
     // Generate the weapon first so the danger estimate uses this monster's weapon.
-    this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
-      monster.level, undefined, "Main Hand", false, monster.rarity === "Boss" ? "Mythic" : monster.rarity
-    ) as Weapon;
+    if (bossLevel === null) {
+      this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
+        monster.level, undefined, "Main Hand", false, monster.rarity === "Boss" ? "Mythic" : monster.rarity
+      ) as Weapon;
+    }
 
     if (monster.rarity !== "Boss") {
       this.currentEncounter = this.encounterService.planNext({
