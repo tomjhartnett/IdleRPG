@@ -210,6 +210,8 @@ describe('Class abilities (D7)', () => {
 
     it('passes abilities and mana to the fight', () => {
       pms.selectClass('mage');
+      pms.player.peakLevel = 50; // skills cast only after the Skills unlock
+      pms.checkUnlocks();
       const setup = pms.fightAbilitySetup();
       expect(setup.abilities.map(a => a.id)).toEqual(['fireball', 'healing_touch']);
       expect(setup.maxMana).toBe(pms.player.maxMana);
