@@ -22,8 +22,8 @@ import {CLASS_SPREADS, ClassSpread} from "./class.model";
 export const MONSTER_TUNING = {
   curveScale: 50,
   curveExponent: 1,
-  bossHp: 2.5,
-  bossDamage: 2.3,
+  bossHp: 2.8,
+  bossDamage: 2.6,
   bossCurveScale: 75,
   /** Monsters below this level are weaker (half strength at level 0), easing a fresh start (0 = off). */
   earlyLevels: 30

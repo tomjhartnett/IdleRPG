@@ -53,7 +53,7 @@ export const TUNING = {
   evasive_maneuvers: { dodge: [0.2, 0.01], duration: 5 },
   keen_eye: { crit: [1, 0.5], critDmg: [0.03, 0.03] },
   shadowstep: { dmg: [1.0, 0.08], haste: 0.15, duration: 5 },
-  fireball: { dmg: [1.5, 0.12] },
+  fireball: { dmg: [2.2, 0.12] },
   frost_nova: { dmg: [0.4, 0.04], slow: [0.2, 0.015], duration: 5 },
   mana_surge: { mana: [0.25, 0.025] },
   arcane_intellect: { intPct: [0.02, 0.02], manaPct: [0.05, 0.02] },
