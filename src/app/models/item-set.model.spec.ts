@@ -1,3 +1,4 @@
+import { calculateSetEffects } from './item-set.model';
 import {
   ItemSet,
   ItemSetBonus,
@@ -611,5 +612,15 @@ describe('Item Set Model', () => {
       expect(stats.size).toBe(0);
     });
   });
-});
 
+  describe('calculateSetEffects', () => {
+    it('sums critDamage, gold, xp and skill levels from active bonuses', () => {
+      const act = (stat: string, value: number) => ({ setId: 'x', bonus: { pieces: 2, modifiers: [{ type: 'stat' as const, stat, value, isPercentage: true, description: 'd' }] } });
+      const fx = calculateSetEffects([act('critDamage', 25), act('critDamage', 50), act('goldPercent', 20), act('xpPercent', 10), act('skillLevels', 2), act('strength', 99)]);
+      expect(fx).toEqual({ critDamage: 75, goldPercent: 20, xpPercent: 10, skillLevels: 2 });
+    });
+    it('is zero with nothing active', () => {
+      expect(calculateSetEffects([])).toEqual({ critDamage: 0, goldPercent: 0, xpPercent: 0, skillLevels: 0 });
+    });
+  });
+});
