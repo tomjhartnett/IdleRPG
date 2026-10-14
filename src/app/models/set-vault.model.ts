@@ -239,3 +239,29 @@ function toSerialized(d: any): SerializedItem {
   const type = d.armorType !== undefined ? 'Armor' : 'Shield';
   return { ...base, type, armor: d._armor, maxArmor: d._maxArmor } as SerializedItem;
 }
+
+/** Set tokens spent on one random set piece roll. */
+export const SET_ROLL_COST = 15;
+
+export interface UnownedSetPiece { setId: string; slot: string; }
+
+/**
+ * Every set piece the player does not own: not in the vault and not worn.
+ * Takes the sets as plain {id, slots} so it stays free of the set data module.
+ */
+export function listUnownedSetPieces(
+  vault: SetVault,
+  equipped: Map<string, { setId?: string } | null | undefined> | undefined,
+  sets: { id: string; slots: string[] }[]
+): UnownedSetPiece[] {
+  const out: UnownedSetPiece[] = [];
+  for (const set of sets) {
+    for (const slot of set.slots) {
+      const worn = equipped?.get(slot);
+      if (worn && worn.setId === set.id) continue;
+      if (getSetItem(vault, set.id, slot)) continue;
+      out.push({ setId: set.id, slot });
+    }
+  }
+  return out;
+}
