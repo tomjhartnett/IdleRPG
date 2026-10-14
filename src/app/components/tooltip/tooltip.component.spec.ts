@@ -1,6 +1,8 @@
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TooltipComponent } from './tooltip.component';
+import { PlayerManagementService } from '../../services/player-management.service';
+import { ItemGeneratorService } from '../../services/item-generator.service';
 
 describe('TooltipComponent', () => {
   let component: TooltipComponent;
@@ -16,6 +18,17 @@ describe('TooltipComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TooltipComponent);
     component = fixture.componentInstance;
+  });
+
+  it('counts the equipped pieces of a set item when no count is passed in', () => {
+    const gen = TestBed.inject(ItemGeneratorService);
+    const players = TestBed.inject(PlayerManagementService);
+    const head = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+    const chest = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Chest', 'Mythic');
+    players.player.inventorySet.addItem(head);
+    players.player.inventorySet.addItem(chest);
+    component.item = head;
+    expect(component.setEquippedCount).toBe(2);
   });
 
   it('should create', () => {
