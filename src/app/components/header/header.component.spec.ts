@@ -1,3 +1,4 @@
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,7 +24,7 @@ describe('HeaderComponent', () => {
       'getCurrentSlot'
     ]);
     const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['resetPlayer'], {
-      unlock$: new Subject<string>(),
+      unlock$: new Subject<string>(), player: { level: 5 }, gold: 12345, researchCredits: 0,
       smithingUnlocked: false,
       relicsUnlocked: false,
       prestigeUnlocked: false
@@ -41,7 +42,7 @@ describe('HeaderComponent', () => {
     saveSpy.getCurrentSlot.and.returnValue(1);
 
     await TestBed.configureTestingModule({
-      declarations: [ HeaderComponent ],
+      declarations: [ HeaderComponent, CompactNumberPipe ],
       imports: [ RouterTestingModule, MatIconModule ],
       providers: [
         { provide: SaveSlotManagerService, useValue: saveSpy },
@@ -106,5 +107,18 @@ describe('HeaderComponent', () => {
     const elementsWithTitle = compiled.querySelectorAll('[title]');
     expect(elementsWithTitle.length).toBeGreaterThanOrEqual(0);
   });
-});
 
+  it('shows text labels for nav buttons and no dead Logout or hardcoded welcome', () => {
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('Combat');
+    expect(text).toContain('Research');
+    expect(text).not.toContain('Logout');
+    expect(text).not.toContain('Welcome, Hero');
+  });
+
+  it('shows level and compact gold', () => {
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('Lv 5');
+    expect(text).toContain('12.3K gold');
+  });
+});

@@ -22,9 +22,17 @@
   --uncommon: #22c55e;
   --rare: #3b82f6;
   --epic: #a855f7;
-  --legendary: #f97316;
+  --legendary: #facc15;
   --mythic: #ec4899;
-  --set: #ec4899;
+  --set: #2dd4bf;
+  /* Legibility tokens: distinct set (teal) and legendary (gold, not the warning orange) */
+  --rarity-common: #dedee8;
+  --rarity-uncommon: #4fc75d;
+  --rarity-rare: #6b7bff;
+  --rarity-epic: #b04ee0;
+  --rarity-legendary: #facc15;
+  --rarity-mythic: #f43f5e;
+  --rarity-set: #2dd4bf;
 
   /* Backgrounds - Lighter with blue tint */
   --bg-primary: #1a2332;
@@ -280,7 +288,7 @@ p {
 .badge-uncommon { background: var(--uncommon); color: white; }
 .badge-rare { background: var(--rare); color: white; }
 .badge-epic { background: var(--epic); color: white; }
-.badge-legendary { background: var(--legendary); color: white; }
+.badge-legendary { background: var(--legendary); color: #1a2332; }
 .badge-mythic { background: var(--mythic); color: white; }
 
 /* Progress Bars */
@@ -364,3 +372,23 @@ p {
   background: var(--border-color);
 }
 
+
+/* Responsive basics: stack page containers and avoid horizontal overflow below 900px */
+html, body { max-width: 100%; }
+@media (max-width: 900px) {
+  body { overflow-x: hidden; }
+  app-root, app-combat-page, app-bestiary, app-smithing, app-relics, app-research-bank, app-item-sets, app-prestige {
+    display: block;
+    max-width: 100vw;
+    box-sizing: border-box;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .page-container, .page, .container, .combat-container, .combat-page-container, .main-layout {
+    flex-direction: column !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+  img, canvas, table { max-width: 100%; }
+}

@@ -30,6 +30,23 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return this.playerService.prestigeUnlocked;
   }
 
+  get level(): number {
+    return this.playerService.player?.level ?? 1;
+  }
+  get gold(): number {
+    return this.playerService.gold ?? 0;
+  }
+  get researchCredits(): number {
+    return this.playerService.researchCredits ?? 0;
+  }
+  /** True when credits cover the cheapest research upgrade (flashes like smithing and relics). */
+  get researchAlert(): boolean {
+    const svc: any = this.playerService;
+    if (typeof svc.getResearchUpgradeCost !== 'function' || !svc.researchUpgrades) return false;
+    const costs = Object.keys(svc.researchUpgrades).map(k => svc.getResearchUpgradeCost(k)).filter((c: number) => c > 0);
+    return costs.length > 0 && this.researchCredits >= Math.min(...costs) && this.currentPage !== 'research';
+  }
+
   get isShowingPercents(): boolean {
     return this.combatService.showPercents;
   }

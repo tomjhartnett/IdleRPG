@@ -25,7 +25,8 @@ import {RelicPageComponent} from "./components/relic-page/relic-page.component";
 import {PrestigePageComponent} from "./components/prestige-page/prestige-page.component";
 import {MainMenuComponent} from "./components/main-menu/main-menu.component";
 import {DevPageComponent} from "./components/dev-page/dev-page.component";
-import { TabsComponent } from './components/tabs/tabs.component';
+import { CompactNumberPipe } from './pipes/compact-number.pipe';
+import { RarityColorPipe, RarityLabelPipe } from './pipes/rarity.pipes';
 import { SetConversionComponent } from './components/set-conversion/set-conversion.component';
 import { ResearchBankComponent } from './components/research-bank/research-bank.component';
 import { LoadoutManagerComponent } from './components/loadout-manager/loadout-manager.component';
@@ -55,7 +56,9 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     PrestigePageComponent,
     MainMenuComponent,
     DevPageComponent,
-    TabsComponent,
+    CompactNumberPipe,
+    RarityColorPipe,
+    RarityLabelPipe,
     SetConversionComponent,
     ResearchBankComponent,
     LoadoutManagerComponent,

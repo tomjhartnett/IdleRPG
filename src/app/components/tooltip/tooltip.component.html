@@ -7,11 +7,12 @@
   <div class="tooltip-row title" [ngStyle]="{color: item.color}">
     {{ item.name }}<span *ngIf="item.reinforceLevel && item.reinforceLevel > 0"> +{{ item.reinforceLevel }}</span>
   </div>
+  <div class="tooltip-row rarity-name" [ngStyle]="{color: rarityColor}">{{ rarityLabel }}</div>
   <div class="tooltip-row item-level-color">Item Level {{itemLevel}}</div>
 
   <!-- Set Item Information -->
   <div *ngIf="isSetItem && setInfo" class="set-info">
-    <div class="tooltip-row set-name" [ngStyle]="{color: item.color}">
+    <div class="tooltip-row set-name" [ngStyle]="{color: rarityColor}">
       {{ setInfo.name }}
     </div>
     <div class="tooltip-row set-pieces">
@@ -44,10 +45,10 @@
   </div>
   <div *ngFor="let stat of ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit']">
     <div *ngIf="item.getStatValue(stat) > 0" class="tooltip-row">
-      +{{ item.getStatValue(stat) }} {{ stat }}
+      +{{ item.getStatValue(stat) | compactNumber }} {{ stat }}
       <span *ngIf="showPercents" class="stat-roll">({{ item.getStatPercent(stat) }}%)</span>
     </div>
   </div>
 
-  <div class="tooltip-row quality-row">Quality: {{ item.averagePercent }}%</div>
+  <div class="tooltip-row quality-row">Quality: {{ item.averagePercent | number:'1.0-1' }}%</div>
 </div>

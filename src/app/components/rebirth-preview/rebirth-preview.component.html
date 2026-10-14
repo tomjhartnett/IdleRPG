@@ -60,13 +60,13 @@
   <div class="rebirth-headline">
     <div class="headline-col">
       <div class="headline-label">Starting DPS</div>
-      <div class="headline-value">{{ preview.currentStartingDps | number }}</div>
+      <div class="headline-value">{{ preview.currentStartingDps | compactNumber }}</div>
     </div>
     <div class="headline-arrow">→</div>
     <div class="headline-col gain">
       <div class="headline-label">Projected</div>
       <div class="headline-value">
-        {{ preview.projectedStartingDps | number }}
+        {{ preview.projectedStartingDps | compactNumber }}
         <span class="delta" *ngIf="dpsDeltaPercent > 0">+{{ dpsDeltaPercent }}%</span>
       </div>
     </div>

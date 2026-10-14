@@ -1,3 +1,4 @@
-<div>
-  <img class="item-picture" src="/assets/images/{{imageSource}}" [ngStyle]="{'border-color': borderColor}" alt="{{imageSource}}">
+<div class="slot" [class.empty]="!item" tabindex="0" role="img" [attr.aria-label]="ariaLabel">
+  <img class="item-picture" src="/assets/images/{{imageSource}}" [ngStyle]="{'border-color': borderColor}" [alt]="altText">
+  <span class="ghost-label" *ngIf="!item && slotName">{{ slotName }}</span>
 </div>

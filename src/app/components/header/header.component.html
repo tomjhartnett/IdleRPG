@@ -1,23 +1,27 @@
 <div class="header-container">
   <div class="left-section">
     <!-- Combat -->
-    <button class="icon-buttons" [class.active]="currentPage === 'home'" (click)="setPage('home')" aria-label="Combat">
+    <button class="icon-buttons" [class.active]="currentPage === 'home'" (click)="setPage('home')" aria-label="Combat" title="Combat">
       <mat-icon>sports_martial_arts</mat-icon>
+      <span class="nav-label">Combat</span>
     </button>
 
     <!-- Character/Bestiary -->
-    <button class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary">
+    <button class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
       <mat-icon>menu_book</mat-icon>
+      <span class="nav-label">Bestiary</span>
     </button>
 
     <!-- Item Sets -->
-    <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets">
+    <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets" title="Item Sets">
       <mat-icon>diamond</mat-icon>
+      <span class="nav-label">Sets</span>
     </button>
 
     <!-- Research Bank -->
-    <button class="icon-buttons" [class.active]="currentPage === 'research'" (click)="setPage('research')" aria-label="Research Bank">
+    <button class="icon-buttons" [class.active]="currentPage === 'research'" [class.flash]="researchAlert" (click)="setPage('research')" aria-label="Research Bank" title="Research Bank">
       <mat-icon>science</mat-icon>
+      <span class="nav-label">Research</span>
     </button>
 
     <!-- Loadouts button hidden - merged with Item Sets page -->
@@ -30,8 +34,10 @@
       [ngClass]="{ flash: smithingAlert }"
       (click)="setPage('smithing')"
       aria-label="Smithing"
+      title="Smithing"
     >
       <mat-icon>construction</mat-icon>
+      <span class="nav-label">Smithing</span>
     </button>
 
     <!-- Relics -->
@@ -42,8 +48,10 @@
       [ngClass]="{ flash: relicAlert }"
       (click)="setPage('relics')"
       aria-label="Relics"
+      title="Relics"
     >
       <mat-icon>extension</mat-icon>
+      <span class="nav-label">Relics</span>
     </button>
 
     <!-- Prestige -->
@@ -54,8 +62,10 @@
       [ngClass]="{ flash: prestigeAlert }"
       (click)="setPage('prestige')"
       aria-label="Prestige"
+      title="Prestige"
     >
       <mat-icon>star</mat-icon>
+      <span class="nav-label">Prestige</span>
     </button>
   </div>
 
@@ -78,9 +88,12 @@
         Fast Mode
       </label>
     </div>
-    <span class="welcome-text">Welcome, Hero</span>
+    <span class="player-summary" aria-label="Player summary">
+      <span class="summary-item">Lv {{ level | compactNumber }}</span>
+      <span class="summary-item gold" title="Gold">{{ gold | compactNumber }} gold</span>
+      <span class="summary-item research" title="Research credits">{{ researchCredits | compactNumber }} research</span>
+    </span>
     <button class="menu-button" (click)="onReturnToMenu()">Menu</button>
-    <button class="logout-button">Logout</button>
   </div>
 </div>
 

@@ -1,3 +1,4 @@
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TooltipComponent } from './tooltip.component';
 
@@ -7,7 +8,7 @@ describe('TooltipComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TooltipComponent ]
+      declarations: [ TooltipComponent, CompactNumberPipe ]
     })
     .compileComponents();
   });

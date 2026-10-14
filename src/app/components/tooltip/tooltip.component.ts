@@ -1,5 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {Item} from "../../models/item.model";
+import {rarityColor, rarityLabel} from "../../pipes/rarity";
 import {ITEM_SETS} from "../../models/item-set.model";
 
 @Component({
@@ -17,6 +18,14 @@ export class TooltipComponent implements OnInit {
 
   get itemLevel(): number {
     return this.item ? Math.round(this.item.level): 0;
+  }
+
+  get rarityLabel(): string {
+    return rarityLabel(this.item);
+  }
+
+  get rarityColor(): string {
+    return rarityColor(this.item);
   }
 
   get avgPercent(): number {

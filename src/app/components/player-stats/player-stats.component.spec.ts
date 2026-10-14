@@ -1,3 +1,4 @@
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { PlayerStatsComponent } from './player-stats.component';
@@ -41,7 +42,7 @@ describe('PlayerStatsComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      declarations: [ PlayerStatsComponent ],
+      declarations: [ PlayerStatsComponent, CompactNumberPipe ],
       providers: [
         { provide: PlayerManagementService, useValue: mockPlayerService },
         { provide: CombatManagerService, useValue: mockCombatService },

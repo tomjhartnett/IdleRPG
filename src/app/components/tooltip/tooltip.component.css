@@ -75,3 +75,5 @@
   color: #888; /* Gray for inactive */
 }
 
+
+.rarity-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }

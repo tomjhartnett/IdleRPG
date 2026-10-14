@@ -14,6 +14,9 @@ export class InventoryComponent implements OnInit, OnDestroy {
   inventoryObservable: BehaviorSubject<boolean>;
   private subscription: Subscription;
 
+  readonly leftSlots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Main Hand'];
+  readonly rightSlots = ['Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Off Hand'];
+
   get slots() {
     return this.playerManagementService.playerSet.slots;
   }

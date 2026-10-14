@@ -188,3 +188,8 @@
   font-size: 13px;
 }
 
+
+.item-name { font-size: 13px; font-weight: 600; text-align: center; word-break: break-word; }
+.item-rarity { font-size: 12px; font-weight: 700; }
+.item-ilvl { font-size: 11px; color: var(--text-muted); }
+.action-hint { font-size: 11px; color: var(--text-muted); text-align: center; }

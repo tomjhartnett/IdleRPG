@@ -1,27 +1,41 @@
 <div>
   <div class="stat-container">
-    <div class="stat-row">HP: {{currentHp}}/{{maxHp}}</div>
-    <div class="stat-row">Mana: {{currentMana}}/{{maxMana}}</div>
-    <div class="stat-row">Level: {{level}}</div>
-    <div class="stat-row">Exp to Level: {{currentXP}}/{{xpToNextLevel}}</div>
-    <div class="stat-row">Gold: {{gold}}</div>
-    <div class="stat-row">Strength: {{strength}}</div>
-    <div class="stat-row">Stamina: {{stamina}}</div>
-    <div class="stat-row">Agility: {{agility}}</div>
-    <div class="stat-row">Intellect: {{intellect}}</div>
-    <div class="stat-row">Spirit: {{spirit}}</div>
-    <div class="stat-row">Armor: {{armor}}</div>
-    <div class="stat-row">Crit Chance: {{critChance}}%</div>
-    <div class="stat-row">Dodge Chance: {{dodgeChance}}%</div>
-    <div class="stat-row">Avg Dmg Reduc: {{avgDR}}%</div>
-    <div class="stat-row">EHP: {{EHP}}/{{maxHp}}</div>
-    <div class="attacks">
-      <div class="stat-row">Attacks:</div>
-      <div *ngFor="let attack of attacks">
-        <div class="stat-row">Dmg: {{attack.minDmg}}-{{attack.maxDmg}} at {{attack.attSpd.toFixed(2)}} Speed</div>
-        <div class="stat-row">({{((attack.minDmg + attack.maxDmg)/attack.attSpd).toFixed(2)}} DPS)</div>
+    <section class="stat-group" aria-label="Progress">
+      <h3 class="group-title">Progress</h3>
+      <div class="stat-row">Level: {{level | compactNumber}}</div>
+      <div class="xp-bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="xpPercent">
+        <div class="xp-fill" [style.width.%]="xpPercent"></div>
       </div>
-    </div>
+      <div class="stat-row xp-text">XP {{currentXP | compactNumber}} / {{xpToNextLevel | compactNumber}} ({{xpPercent}}%)</div>
+      <div class="stat-row">Gold: {{goldValue | compactNumber}}</div>
+    </section>
+
+    <section class="stat-group" aria-label="Offense">
+      <h3 class="group-title">Offense</h3>
+      <div class="stat-row">Strength: {{strength | compactNumber}}</div>
+      <div class="stat-row">Agility: {{agility | compactNumber}}</div>
+      <div class="stat-row">Intellect: {{intellect | compactNumber}}</div>
+      <div class="stat-row">Spirit: {{spirit | compactNumber}}</div>
+      <div class="stat-row">Crit Chance: {{critChance}}%</div>
+      <div class="attacks">
+        <div class="stat-row">Attacks:</div>
+        <div *ngFor="let attack of attacks">
+          <div class="stat-row">Dmg: {{attack.minDmg | compactNumber}}-{{attack.maxDmg | compactNumber}} at {{attackSpeed(attack)}} Speed</div>
+          <div class="stat-row">({{dps(attack)}} DPS)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-group" aria-label="Defense">
+      <h3 class="group-title">Defense</h3>
+      <div class="stat-row">HP: {{currentHp | compactNumber}} / {{maxHp | compactNumber}}</div>
+      <div class="stat-row">Mana: {{currentMana | compactNumber}} / {{maxMana | compactNumber}}</div>
+      <div class="stat-row">Stamina: {{stamina | compactNumber}}</div>
+      <div class="stat-row">Armor: {{armor | compactNumber}}</div>
+      <div class="stat-row">Dodge Chance: {{dodgeChance}}%</div>
+      <div class="stat-row">Damage Reduction: {{avgDR}}%</div>
+      <div class="stat-row">Effective HP: {{EHP | compactNumber}}</div>
+    </section>
   </div>
   <div class="rows">
     <!-- Always shown. Dulled while locked, but still opens the panel so the player
