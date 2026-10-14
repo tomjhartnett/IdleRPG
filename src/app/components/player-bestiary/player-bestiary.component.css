@@ -127,3 +127,6 @@
 .bestiary-help { flex: 0 0 auto; margin-bottom: var(--spacing-sm); }
 .bestiary-help[open] { max-height: 40%; overflow-y: auto; }
 .zones-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: var(--spacing-xs); }
+
+.bestiary-help-title { margin: 0 0 4px; font-size: 14px; color: var(--text-primary); }
+.bestiary-help { max-height: 40%; overflow-y: auto; }
