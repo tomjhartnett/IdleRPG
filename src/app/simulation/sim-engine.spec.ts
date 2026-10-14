@@ -444,15 +444,11 @@ describe('Class parity (D7)', () => {
     expect(Math.max(...walls) / Math.min(...walls)).toBeLessThanOrEqual(1.5);
   });
 
-  // Pending (W4-A balance2): per-seed fights swing 3-8x on boss-attempt luck (e.g. warrior
-  // 106..908 to 60), so a 5-seed median spread is noise, not class power. With the boss
-  // tuning that keeps the loop shape (bossHp 2.5) the spread is 1.3-3x run to run; with the
-  // old bosses (2/2) it passes at 1.1-1.2x but the rank-0 wall moves to 125. Needs a
-  // boss-luck-free parity measure (or more seeds); see docs/overhaul/handoffs/balance2.md.
-  xit('the classes reach level 45 within the tolerance', () => {
-    // Fights to 45: past the level-25 boss but short of the rank-0 wall (50-75), where
-    // boss-attempt luck swamps class differences. Fights-to-60 is printed in the report.
-    const rows = classParity([1, 2, 3, 4, 5], {}, 45);
+  // Parity is measured before the first boss (level 24). Past a boss gate, fights per seed swing
+  // 3-8x on boss-attempt luck (warrior 106..908 to level 60), which swamps class power; the walls
+  // test above covers the later game. See docs/overhaul/handoffs/balance2.md.
+  it('the classes reach level 24 within the tolerance', () => {
+    const rows = classParity([1, 2, 3, 4, 5], {}, 24);
     const fights = rows.map(r => r.fightsMedian);
     const walls = rows.map(r => r.wallMedian);
     // About 15% is the target; 25% is the hard limit for five noisy seeds.
