@@ -21,7 +21,7 @@
 
 import { Player, Monster } from '../models/entity.model';
 import { InventorySet } from '../models/inventory-set.model';
-import { Item, Weapon } from '../models/item.model';
+import { Item, Weapon, weaponBeats } from '../models/item.model';
 import { PlayerManagementService } from '../services/player-management.service';
 import { ItemGeneratorService } from '../services/item-generator.service';
 import { ItemFilterService, Stat } from '../services/item-filter.service';
@@ -480,19 +480,20 @@ export class SimulationEngine {
 
     if (!this.config.autoEquip) return;
 
-    this.itemFilter.scoreItem(reward);
     const oldItem = player.inventorySet.slots.get(reward.slot);
+    // Score the drop at the current item's smithing level (base strength); it keeps its own +N.
+    const ownReinforce = reward.reinforceLevel;
+    if (oldItem) reward.reinforceLevel = oldItem.reinforceLevel || 0;
+    this.itemFilter.scoreItem(reward);
+    reward.reinforceLevel = ownReinforce;
     if (oldItem) this.itemFilter.scoreItem(oldItem);
 
     if (reward.slot === 'Main Hand') {
       // Main hand uses a DPS ratio rule rather than the weight score.
       if (reward instanceof Weapon && mainHand) {
-        // Mirrors CombatManagerService: the drop is judged with the inherited smithing and stars.
-        reward.reinforceLevel = Math.max(reward.reinforceLevel || 0, mainHand.reinforceLevel || 0);
-        reward.reforgeRank = Math.max(reward.reforgeRank || 0, mainHand.reforgeRank || 0);
         const order = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];
         const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
-        if (parseFloat(reward.DPS) > parseFloat(mainHand.DPS) * ratio) {
+        if (weaponBeats(reward, mainHand as Weapon, ratio)) {
           player.inventorySet.addItem(reward);
           this.players.updateAllBonuses();
         }

@@ -248,6 +248,21 @@ export class Shield extends DefensiveItem {
   }
 }
 
+/**
+ * True when `candidate` is the better weapon on base strength: both are judged with the current
+ * weapon's stars and smithing, so a stronger drop is not hidden by bonuses it would not keep.
+ * `ratio` is how much better it must be (DPS). The candidate is left unchanged.
+ */
+export function weaponBeats(candidate: Weapon, current: Weapon, ratio: number): boolean {
+  const saved = { r: candidate.reinforceLevel, k: candidate.reforgeRank };
+  candidate.reinforceLevel = current.reinforceLevel || 0;
+  candidate.reforgeRank = current.reforgeRank || 0;
+  const better = parseFloat(candidate.DPS) > parseFloat(current.DPS) * ratio;
+  candidate.reinforceLevel = saved.r;
+  candidate.reforgeRank = saved.k;
+  return better;
+}
+
 export class Weapon extends Item {
   _minDamage: number;
   _maxDamage: number;

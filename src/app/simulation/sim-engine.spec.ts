@@ -439,7 +439,9 @@ describe('Reforge loop shape', () => {
     expect(walls[3]).toBeGreaterThanOrEqual(walls[0] + 30);
     // The first reforge clears the old wall much faster than the first run did.
     expect(rows[1].prevWallRatio).toBeGreaterThan(0);
-    expect(rows[1].prevWallRatio).toBeLessThanOrEqual(0.75);
+    // 0.85: weapons keep their own stars and smithing (owner rule), so a re-found weapon starts
+    // bare and the first reforge clears the old wall a little slower than before.
+    expect(rows[1].prevWallRatio).toBeLessThanOrEqual(0.85);
   });
 });
 

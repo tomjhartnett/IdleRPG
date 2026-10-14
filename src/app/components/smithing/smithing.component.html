@@ -50,6 +50,6 @@
     <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem) < 1" (click)="upgradeSelectedItemBy('max')">
       Max ({{ affordableLevels(selectedItem) }} levels)
     </button>
-    <p class="carry-note">Reinforcement carries over when gear is replaced in the same slot.</p>
+    <p class="carry-note">Reinforcement stays with the item. A replacement keeps its own level.</p>
   </div>
 </div>

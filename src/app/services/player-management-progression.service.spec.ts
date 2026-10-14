@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { swapSetItem, serializeVault, deserializeVault } from '../models/set-vault.model';
 import { PlayerManagementService, MAX_RESEARCH_LEVEL } from './player-management.service';
 import { ItemGeneratorService } from './item-generator.service';
 import { RelicManagerService } from './relic-manager.service';
@@ -166,19 +167,39 @@ describe('PlayerManagementService - progression (D6, D8-D12)', () => {
     });
   });
 
-  describe('D10 reinforcement carry-over', () => {
-    it('a replacement keeps the higher reinforce level', () => {
+  describe('Per-item upgrades (owner rule, 2026-10-14)', () => {
+    it('a replacement keeps its own reinforce level; nothing carries over', () => {
       const a = gen.generateItem(5, 'Rare', 'Head');
       a.reinforceLevel = 7;
       const b = gen.generateItem(6, 'Rare', 'Head');
       b.reinforceLevel = 2;
       const inv = new InventorySet([a]);
       inv.addItem(b);
-      expect(b.reinforceLevel).toBe(7);
-      const c = gen.generateItem(6, 'Rare', 'Head');
-      c.reinforceLevel = 9;
-      inv.addItem(c);
-      expect(c.reinforceLevel).toBe(9);
+      expect(b.reinforceLevel).toBe(2);
+      expect(a.reinforceLevel).toBe(7);
+    });
+
+    it('swapping between two smithed sets keeps each piece\'s own +N, through save and load', () => {
+      const setA = gen.generateSetItem(20, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+      setA.reinforceLevel = 5;
+      const setB = gen.generateSetItem(20, 'guardian_bulwark', "Guardian's Bulwark", 'Head', 'Mythic');
+      setB.reinforceLevel = 2;
+      service.setVault.sets['guardian_bulwark'] = { Head: setB };
+      service.player.inventorySet.addItem(setA);
+
+      const toB = swapSetItem(service.setVault, 'guardian_bulwark', 'Head', setA)!;
+      service.player.inventorySet.addItem(toB);
+      expect(service.player.inventorySet.slots.get('Head')!.reinforceLevel).toBe(2);
+      expect(service.setVault.sets['berserker_rage']['Head']!.reinforceLevel).toBe(5);
+
+      // Through the save format.
+      const vaultCopy = deserializeVault(serializeVault(service.setVault));
+      expect(vaultCopy.sets['berserker_rage']['Head']!.reinforceLevel).toBe(5);
+
+      const toA = swapSetItem(service.setVault, 'berserker_rage', 'Head', toB)!;
+      service.player.inventorySet.addItem(toA);
+      expect(service.player.inventorySet.slots.get('Head')!.reinforceLevel).toBe(5);
+      expect(service.setVault.sets['guardian_bulwark']['Head']!.reinforceLevel).toBe(2);
     });
   });
 

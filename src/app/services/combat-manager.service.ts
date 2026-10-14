@@ -2,7 +2,7 @@ import {Injectable, OnDestroy, isDevMode} from '@angular/core';
 import {PlayerManagementService} from "./player-management.service";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Monster} from "../models/entity.model";
-import {Item, Weapon} from "../models/item.model";
+import {Item, Weapon, weaponBeats} from "../models/item.model";
 import {ItemFilterService} from "./item-filter.service";
 import {RelicManagerService} from "./relic-manager.service";
 import {PrestigeService} from "./prestige.service";
@@ -574,8 +574,12 @@ export class CombatManagerService implements OnDestroy {
 
     if (!this.itemFilterService.isAutoEquiping) { this.emitLoot(reward, 'pending'); return true; }
 
-    this.itemFilterService.scoreItem(reward);
     const oldItem = player.inventorySet.slots.get(reward.slot);
+    // Score the drop at the current item's smithing level (base strength); it keeps its own +N.
+    const ownReinforce = reward.reinforceLevel;
+    if (oldItem) reward.reinforceLevel = oldItem.reinforceLevel || 0;
+    this.itemFilterService.scoreItem(reward);
+    reward.reinforceLevel = ownReinforce;
     if (oldItem) this.itemFilterService.scoreItem(oldItem);
 
     // An equipped set piece is never auto-replaced by an ordinary drop: its score ignores the
@@ -587,16 +591,13 @@ export class CombatManagerService implements OnDestroy {
     }
 
     if (reward.slot === 'Main Hand' && reward instanceof Weapon && mainHand) {
-      // Judge the drop as it would be once equipped: it inherits the current weapon's smithing
-      // and reforge stars, so a stronger base weapon is not lost to a bare-stats comparison.
-      reward.reinforceLevel = Math.max(reward.reinforceLevel || 0, mainHand.reinforceLevel || 0);
-      reward.reforgeRank = Math.max(reward.reforgeRank || 0, mainHand.reforgeRank || 0);
       // Main hand uses a DPS ratio rule rather than the weight score.
       const order = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"];
       const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
       const newDps = parseFloat(reward.DPS);
       const oldDps = parseFloat(mainHand.DPS);
-      if (newDps > oldDps * ratio) {
+      // Judged on base strength (at the current weapon's stars and smithing); it keeps its own.
+      if (weaponBeats(reward, mainHand as Weapon, ratio)) {
         this.equip(reward);
         this.emitLoot(reward, 'equipped', newDps - oldDps);
       } else {

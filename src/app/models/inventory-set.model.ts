@@ -74,12 +74,8 @@ export class InventorySet {
   addItem(item: Item) {
     const previous = this.slots.get(item.slot);
     this.lastEquipedItem = previous;
-    // Reinforcement carries over to the replacement (never lowers the incoming item's own).
-    if (previous && previous !== item) {
-      item.reinforceLevel = Math.max(previous.reinforceLevel || 0, item.reinforceLevel || 0);
-      // A new main-hand weapon also inherits the reforge rank (stars) earned through rebirths.
-      if (item.slot === 'Main Hand') item.reforgeRank = Math.max(previous.reforgeRank || 0, item.reforgeRank || 0);
-    }
+    // Smithing (+N) and reforge stars belong to each item: a replacement keeps its own, so
+    // swapping between two sets (or two weapons) never moves one item's upgrades to another.
     this.slots.set(item.slot, item);
   }
 }
