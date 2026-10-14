@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { SaveSlotManagerService, SaveSlot } from '../../services/save-slot-manager.service';
-import { CLASSES } from '../../models/class.model';
+import { CLASSES, CLASS_INFO } from '../../models/class.model';
+import { AbilityDef, CLASS_ABILITY_IDS, ClassId, getAbility, isClassId } from '../../engine/abilities';
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -14,6 +15,8 @@ export class MainMenuComponent implements OnInit {
   showClassSelection = false;
   selectedSlot: number | null = null;
   availableClasses = CLASSES;
+  /** Emits the chosen class id when a new game starts (D7). */
+  @Output() classSelected = new EventEmitter<ClassId>();
   readonly showDevTools = !environment.production;
   /** Slot awaiting an in-UI delete confirmation. */
   confirmingDelete: number | null = null;
@@ -89,8 +92,18 @@ export class MainMenuComponent implements OnInit {
     this.loadSlots();
   }
 
+  classInfo(classId: string) {
+    return CLASS_INFO[isClassId(classId) ? classId : 'warrior'];
+  }
+
+  /** The class's five skills, in unlock order. */
+  classSkills(classId: string): AbilityDef[] {
+    return CLASS_ABILITY_IDS[isClassId(classId) ? classId : 'warrior'].map(id => getAbility(id)!);
+  }
+
   onClassSelected(classId: string): void {
     if (this.selectedSlot === null) return;
+    if (isClassId(classId)) this.classSelected.emit(classId);
 
     this.saveSlotManager.createNewGame(this.selectedSlot);
     this.saveSlotManager.setCurrentSlot(this.selectedSlot);

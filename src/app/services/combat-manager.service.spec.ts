@@ -4,6 +4,7 @@ import { PlayerManagementService } from './player-management.service';
 import { TutorialService } from './tutorial.service';
 import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
 import { withSeededRandom } from '../utils/combat-math';
+import { GameEventsService } from './game-events.service';
 
 describe('CombatManagerService (fight loop)', () => {
   let service: CombatManagerService;
@@ -43,6 +44,25 @@ describe('CombatManagerService (fight loop)', () => {
     service.advance(0.01);
     expect(service.phase).toBe('fighting');
     expect(service.engine).not.toBeNull();
+  });
+
+  it('emits a kill event with the zone id on a win', () => {
+    const seen: any[] = [];
+    TestBed.inject(GameEventsService).events$.subscribe(e => seen.push(e));
+    service.generateMonster(1, 'Common');
+    service._currentMonster.currentHp = 0;
+    service.endCombat();
+    const kill = seen.find(e => e.type === 'kill');
+    expect(kill).toEqual(jasmine.objectContaining({ type: 'kill', monsterLevel: service._currentMonster.level, zoneId: 'greenwood', isBoss: false }));
+  });
+
+  it('emits a death event on a loss', () => {
+    const seen: any[] = [];
+    TestBed.inject(GameEventsService).events$.subscribe(e => seen.push(e));
+    service.generateMonster(1, 'Common');
+    players.player.currentHp = 0;
+    service.endCombat();
+    expect(seen.some(e => e.type === 'death')).toBeTrue();
   });
 
   it('settles a win exactly once', () => {

@@ -311,3 +311,45 @@ export function validateClassBalance(level: number): { balanced: boolean; report
   };
 }
 
+
+// ---------------------------------------------------------------- D7 class identity
+
+export type { ClassId } from '../engine/abilities';
+import type { ClassId } from '../engine/abilities';
+
+/** Base stats gained per player level (about 22; skills make up the rest of the power). */
+export interface ClassSpread {
+  strength: number;
+  stamina: number;
+  agility: number;
+  intellect: number;
+  spirit: number;
+}
+
+export const CLASS_SPREADS: Record<ClassId, ClassSpread> = {
+  warrior: { strength: 6, stamina: 6, agility: 4, intellect: 2, spirit: 4 },
+  rogue:   { strength: 4, stamina: 5, agility: 6, intellect: 2, spirit: 4 },
+  mage:    { strength: 2, stamina: 5, agility: 3, intellect: 7, spirit: 5 }
+};
+
+/** Copy for the class picker. */
+export const CLASS_INFO: Record<ClassId, { name: string; playstyle: string; spread: string; passive: string }> = {
+  warrior: {
+    name: 'Warrior',
+    playstyle: 'Durable melee bruiser. Big weapon hits, shields when hurt, a free second wind.',
+    spread: 'Per level: Str +6, Sta +6, Agi +4, Spi +4, Int +2',
+    passive: '+5% Armor'
+  },
+  rogue: {
+    name: 'Rogue',
+    playstyle: 'Fast and evasive. Guaranteed-crit Backstab, poison over time, bursts of dodge.',
+    spread: 'Per level: Agi +6, Sta +5, Str +4, Spi +4, Int +2',
+    passive: '+2% crit chance, +2% dodge'
+  },
+  mage: {
+    name: 'Mage',
+    playstyle: 'Spell caster. Fireballs scale with Intellect, Frost Nova slows, deep mana pool.',
+    spread: 'Per level: Int +7, Spi +5, Sta +5, Agi +3, Str +2',
+    passive: '+15% max mana, +10% spell damage'
+  }
+};

@@ -1,4 +1,4 @@
-import { SimulationEngine, runSimulation } from './sim-engine';
+import { SimulationEngine, classParity, runSimulation } from './sim-engine';
 import { DEFAULT_SIM_CONFIG, SimConfig } from './sim-types';
 import { withSeededRandom, rollAttack } from '../utils/combat-math';
 
@@ -384,7 +384,8 @@ describe('Encounter loop', () => {
       ...RUN,
       seed: 9,
       targetLevel: 120,
-      maxFights: 60_000
+      maxFights: 60_000,
+      skills: false // probes the reforge ramp; class skills push the first wall past 120
     });
 
     // Mythic used to end the loop. Reaching it should now show a reforge rank.
@@ -392,5 +393,17 @@ describe('Encounter loop', () => {
       expect(result.rebirths).toBeGreaterThan(0);
     }
     expect(result.highestLevel).toBeGreaterThan(1);
+  });
+});
+
+describe('Class parity (D7)', () => {
+  it('playerClass drives the class, and the classes reach level 60 within the tolerance', () => {
+    const rows = classParity([1, 2, 3]);
+    const fights = rows.map(r => r.fightsMedian);
+    const walls = rows.map(r => r.wallMedian);
+    // About 15% is the target; 25% is the hard limit for three noisy seeds.
+    expect(Math.max(...fights) / Math.min(...fights)).toBeLessThanOrEqual(1.25);
+    expect(Math.max(...walls) / Math.min(...walls)).toBeLessThanOrEqual(1.5);
+    expect(new Set(fights).size).toBeGreaterThan(1);
   });
 });

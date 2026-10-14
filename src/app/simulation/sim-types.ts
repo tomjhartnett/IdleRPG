@@ -37,6 +37,8 @@ export interface SimConfig {
   startReforgeRank: number;
   /** Stop once this many fights pass on one level with no level gained (0 = never). */
   stallFights: number;
+  /** Class skills are cast in fights (D7). Off gives the no-skill baseline. */
+  skills: boolean;
 }
 
 export const DEFAULT_SIM_CONFIG: SimConfig = {
@@ -54,7 +56,8 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
   rebirth: true,
   rebirthAfterDeaths: 6,
   startReforgeRank: 0,
-  stallFights: 0
+  stallFights: 0,
+  skills: true
 };
 
 /** One row of the progression curve. */

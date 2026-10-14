@@ -37,6 +37,13 @@
   margin-right: 10px;
 }
 
+.skill-header { gap: 12px; }
+.skill-info { display: flex; flex-direction: column; min-width: 200px; }
+.skill-name { font-weight: bold; }
+.skill-meta { font-size: 0.8rem; opacity: 0.75; }
+.skill-row.locked { opacity: 0.5; }
+.respec-btn { width: auto !important; padding: 0 10px; }
+
 .cur-icon {
   width: 20px;
   height: 20px;
