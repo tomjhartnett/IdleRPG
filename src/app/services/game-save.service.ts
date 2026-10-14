@@ -177,11 +177,8 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
         level: player.level,
         xp: player.xp,
         skillPoints: player.skillPoints,
-        skills: player.skills.map(s => ({
-          name: s.name,
-          level: s.level,
-          maxLevel: 5
-        })),
+        skills: [],
+        classState: this.playerService.getClassState(),
         inventory: {
           slots: Array.from(inventory.slots.entries()).map(([slot, item]) => ({
             slot,
@@ -248,15 +245,13 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     player.xp = saveData.player.xp;
     player.skillPoints = saveData.player.skillPoints;
 
-    // Restore skills by name, falling back to position for nameless entries
-    (saveData.player.skills ?? []).forEach((savedSkill: any, index: number) => {
-      const target = (savedSkill?.name !== undefined
-        ? player.skills.find(sk => sk.name === savedSkill.name)
-        : undefined) ?? (savedSkill?.name === undefined ? player.skills[index] : undefined);
-      if (target) {
-        target.level = savedSkill.level;
-      }
-    });
+    // Class and skill levels. Saves from before classes existed restore as a warrior,
+    // and any points spent in the old (inert) skill list are refunded.
+    this.playerService.restoreClassState(saveData.player.classState);
+    if (!saveData.player.classState) {
+      player.skillPoints += (saveData.player.skills ?? [])
+        .reduce((sum: number, s: any) => sum + Math.max(0, (s?.level ?? 1) - 1), 0);
+    }
 
     // Clear every equipment slot first so a save without (say) a Head item cannot
     // inherit the previously loaded character's Head item.

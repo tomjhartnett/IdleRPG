@@ -1,3 +1,4 @@
+import type { ClassState } from './player-management.service';
 import { Subject } from 'rxjs';
 
 /**
@@ -18,6 +19,7 @@ export interface SaveData {
     xp: number;
     skillPoints: number;
     skills: any[];
+    classState?: ClassState;
     inventory: any;
   };
 

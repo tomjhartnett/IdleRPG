@@ -267,14 +267,24 @@ describe('Save slot isolation', () => {
       expect(Object.keys(players.setVault.sets).length).toBe(0);
     });
 
-    it('restores skills by name rather than position', () => {
-      const skills = players.player.skills;
-      expect(skills.length).toBeGreaterThan(1);
-      const last = skills[skills.length - 1];
+    it('round-trips the class and skill levels', () => {
+      players.selectClass('rogue');
       const save = freshSave();
-      save.player.skills = [{ name: last.name, level: 4 }];
+      save.player.classState = { classId: 'rogue', skillLevels: { backstab: 4 } };
+      players.selectClass('warrior');
       gameSave.applySaveData(save);
-      expect(last.level).toBe(4);
+      expect(players.player.classId).toBe('rogue');
+      expect(players.getClassState().skillLevels['backstab']).toBe(4);
+    });
+
+    it('refunds points spent in the old skill list for saves without a class', () => {
+      const save = freshSave();
+      save.player.skillPoints = 2;
+      save.player.skills = [{ name: 'Smite', level: 4 }, { name: 'Keen Eye', level: 1 }];
+      delete save.player.classState;
+      gameSave.applySaveData(save);
+      expect(players.player.classId).toBe('warrior');
+      expect(players.player.skillPoints).toBe(5);
     });
 
     it('keeps a backup of the previous good save', () => {

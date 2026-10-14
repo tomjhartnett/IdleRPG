@@ -6,7 +6,7 @@ import { Skill } from "./models/skill.model";
 import { CombatManagerService } from "./services/combat-manager.service";
 import { GameSaveService } from "./services/game-save.service";
 import { SaveSlotManagerService } from "./services/save-slot-manager.service";
-import { PlayerClass } from "./models/class.model";
+import { ClassId } from "./engine/abilities";
 import { TutorialService } from "./services/tutorial.service";
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -23,7 +23,6 @@ export class AppComponent implements OnInit, OnDestroy {
   currentPage: string = 'home';
   inGame: boolean = false;
   showDevPage: boolean = false;
-  playerClass: PlayerClass = new PlayerClass();
   mouseX: number = 0;
   mouseY: number = 0;
 
@@ -273,10 +272,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private async loadNewGame(slot: number, classId: string): Promise<void> {
     this.inGame = true;
-    this.playerClass.selectClass(classId, 1);
-    const passives = this.playerClass.getPassiveModifiers();
-    // TODO: Apply passives to player
-    console.log('Selected class:', classId, 'Passives:', passives);
+    this.playerManagerService.selectClass(classId as ClassId);
     this.currentPage = 'home';
     this.offlineProgress.start();
 
