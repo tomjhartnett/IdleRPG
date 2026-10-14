@@ -1,307 +1,68 @@
-.main-menu {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: var(--bg-primary);
-  padding: 20px;
-}
-
-.menu-container {
-  background: var(--bg-card);
-  border-radius: 16px;
-  padding: 40px;
-  max-width: 800px;
-  width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.game-title {
-  text-align: center;
-  font-size: 48px;
-  margin-bottom: 40px;
-  color: var(--text-primary);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.save-slots h2 {
-  text-align: center;
-  margin-bottom: 24px;
-  color: var(--text-primary);
-}
-
-.slot-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.save-slot {
-  background: var(--bg-tertiary);
-  border: 2px solid var(--border-color);
-  border-radius: 8px;
-  padding: 16px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.save-slot:hover {
-  border-color: var(--primary-light);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transform: translateY(-2px);
-}
-
-.save-slot.empty {
-  border-style: dashed;
-  background: var(--bg-tertiary);
-}
-
-.slot-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.slot-number {
-  font-weight: bold;
-  color: var(--primary-light);
-  font-size: 18px;
-}
-
-.delete-btn {
-  background: var(--danger);
-  color: var(--text-primary);
-  border: none;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  font-size: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
-
-.delete-btn:hover {
-  background: var(--danger);
-}
-
-.save-info {
-  padding: 8px 0;
-}
-
-.save-title {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 4px;
-  color: var(--text-primary);
-}
-
-.save-date {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.empty-slot {
-  padding: 16px 0;
-  text-align: center;
-}
-
-.new-game-text {
-  font-size: 20px;
-  color: var(--primary-light);
-  font-weight: 600;
-}
-
-/* Class Selection */
-.class-selection {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: var(--bg-primary);
-  padding: 20px;
-}
-
-.selection-container {
-  background: var(--bg-card);
-  border-radius: 16px;
-  padding: 40px;
-  max-width: 1200px;
-  width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.selection-container h1 {
-  text-align: center;
-  font-size: 36px;
-  margin-bottom: 32px;
-  color: var(--text-primary);
-}
-
-.class-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin-bottom: 32px;
-}
-
-.class-card {
-  background: var(--bg-tertiary);
-  border: 3px solid var(--border-color);
-  border-radius: 12px;
-  padding: 24px;
-  transition: all 0.3s ease;
-}
-
-.class-card:hover {
-  border-color: var(--primary-light);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.class-name {
-  font-size: 28px;
-  margin-bottom: 12px;
-  color: var(--primary-light);
-  text-align: center;
-}
-
-.class-description {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-  text-align: center;
-  min-height: 40px;
-}
-
-.class-stats {
-  margin: 16px 0;
-  padding: 16px;
-  background: var(--bg-tertiary);
-  border-radius: 8px;
-}
-
-.class-stats h3 {
-  font-size: 16px;
-  margin-bottom: 12px;
-  color: var(--text-primary);
-  text-align: center;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.stat-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 8px;
-}
-
-.stat-name {
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-
-.stat-value {
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.stat-value.primary {
-  color: var(--primary-light);
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.class-primary {
-  text-align: center;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-color);
-  color: var(--primary-light);
-  font-size: 14px;
-}
-
-.select-class-btn {
-  display: block;
-  width: 100%;
-  margin-top: 16px;
-  padding: 14px 24px;
-  background: var(--success);
-  color: var(--text-primary);
-  border: none;
-  border-radius: 8px;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-.select-class-btn:hover {
-  background: var(--success);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-}
-
-.select-class-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.cancel-btn {
-  display: block;
-  margin: 0 auto;
-  padding: 12px 32px;
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.cancel-btn:hover {
-  background: var(--border-color);
-}
-
-
-/* Slot cards: the main area is a real button */
-.save-slot { display: flex; flex-direction: column; gap: 8px; cursor: default; }
-.slot-main {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%;
-  background: transparent; color: var(--text-primary); border: none; padding: 0; font: inherit; text-align: left; cursor: pointer;
-}
-.slot-main:focus-visible, .action-btn:focus-visible, .import-label:focus-within {
-  outline: 2px solid var(--primary-light); outline-offset: 2px;
-}
-.save-info { display: flex; flex-direction: column; gap: 2px; }
-.slot-actions, .confirm-delete { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--text-secondary); }
-.action-btn {
-  background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-sm); padding: 4px 10px; font: inherit; cursor: pointer;
-}
-.action-btn:hover { border-color: var(--primary-light); }
-.action-btn.danger { background: var(--danger); border-color: var(--danger); }
-.import-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
-.import-label { position: relative; }
-.save-slot.damaged { border-color: var(--danger); }
-.damaged-info { display: flex; flex-direction: column; gap: 2px; }
-.damaged-title { color: var(--danger); font-weight: bold; }
-.damaged-hint, .slot-notice { color: var(--text-secondary); font-size: 0.9em; }
-.slot-notice.error { color: var(--danger); }
-
-.class-playstyle { font-size: 0.9rem; opacity: 0.9; margin: 0 0 8px; }
-.class-spread, .class-passive { font-size: 0.85rem; margin: 4px 0; }
-.class-skills h3 { margin: 8px 0 4px; font-size: 1rem; }
-.class-skill-list { list-style: none; padding: 0; margin: 0 0 10px; }
-.class-skill { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
-.class-skill-icon { width: 28px; height: 28px; border-radius: 4px; background: #222; }
-.class-skill-name { flex: 1; }
-.class-skill-unlock { font-size: 0.75rem; opacity: 0.7; }
+.main-menu { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: var(--bg-primary); padding: 20px }
+.menu-container { background: var(--bg-card); border-radius: 16px; padding: 40px; max-width: 800px; width: 100%; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) }
+.game-title { text-align: center; font-size: 48px; margin-bottom: 40px; color: var(--text-primary); text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1) }
+.save-slots h2 { text-align: center; margin-bottom: 24px; color: var(--text-primary) }
+.slot-list { display: flex; flex-direction: column; gap: 16px }
+.save-slot { background: var(--bg-tertiary); border: 2px solid var(--border-color); border-radius: 8px; padding: 16px; cursor: pointer; transition: all 0.2s ease }
+.save-slot:hover { border-color: var(--primary-light); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); transform: translateY(-2px) }
+.save-slot.empty { border-style: dashed; background: var(--bg-tertiary) }
+.slot-number { font-weight: bold; color: var(--primary-light); font-size: 18px }
+.save-info { padding: 8px 0 }
+.save-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary) }
+.save-date { font-size: 14px; color: var(--text-secondary) }
+.empty-slot { padding: 16px 0; text-align: center }
+.new-game-text { font-size: 20px; color: var(--primary-light); font-weight: 600 }
+.class-selection { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: var(--bg-primary); padding: 20px }
+.selection-container { background: var(--bg-card); border-radius: 16px; padding: 40px; max-width: 1200px; width: 100%; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) }
+.selection-container h1 { text-align: center; font-size: 36px; margin-bottom: 32px; color: var(--text-primary) }
+.class-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 32px }
+.class-card { background: var(--bg-tertiary); border: 3px solid var(--border-color); border-radius: 12px; padding: 24px; transition: all 0.3s ease }
+.class-card:hover { border-color: var(--primary-light); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) }
+.class-name { font-size: 28px; margin-bottom: 12px; color: var(--primary-light); text-align: center }
+.class-description { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; text-align: center; min-height: 40px }
+.class-stats { margin: 16px 0; padding: 16px; background: var(--bg-tertiary); border-radius: 8px }
+.class-stats h3 { font-size: 16px; margin-bottom: 12px; color: var(--text-primary); text-align: center }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.stat-item { display: flex; justify-content: space-between; padding: 4px 8px }
+.stat-name { color: var(--text-secondary); font-size: 14px }
+.stat-value { font-weight: 600; color: var(--text-primary) }
+.select-class-btn { display: block; width: 100%; margin-top: 16px; padding: 14px 24px; background: var(--success); color: var(--text-primary); border: none; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) }
+.select-class-btn:hover { background: var(--success); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4) }
+.select-class-btn:active { transform: translateY(0); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) }
+.cancel-btn { display: block; margin: 0 auto; padding: 12px 32px; background: var(--bg-tertiary); color: var(--text-primary); border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: background 0.2s }
+.cancel-btn:hover { background: var(--border-color) }
+.save-slot { display: flex; flex-direction: column; gap: 8px; cursor: default }
+.slot-main { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; background: transparent; color: var(--text-primary); border: none; padding: 0; font: inherit; text-align: left; cursor: pointer }
+.slot-main:focus-visible, .action-btn:focus-visible, .import-label:focus-within { outline: 2px solid var(--primary-light); outline-offset: 2px }
+.save-info { display: flex; flex-direction: column; gap: 2px }
+.slot-actions, .confirm-delete { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--text-secondary) }
+.action-btn { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 4px 10px; font: inherit; cursor: pointer }
+.action-btn:hover { border-color: var(--primary-light) }
+.action-btn.danger { background: var(--danger); border-color: var(--danger) }
+.import-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden }
+.import-label { position: relative }
+.save-slot.damaged { border-color: var(--danger) }
+.damaged-info { display: flex; flex-direction: column; gap: 2px }
+.damaged-title { color: var(--danger); font-weight: bold }
+.damaged-hint, .slot-notice { color: var(--text-secondary); font-size: 0.9em }
+.slot-notice.error { color: var(--danger) }
+.class-playstyle { font-size: 0.9rem; opacity: 0.9; margin: 0 0 8px }
+.class-spread, .class-passive { font-size: 0.85rem; margin: 4px 0 }
+.class-skills h3 { margin: 8px 0 4px; font-size: 1rem }
+.class-skill-list { list-style: none; padding: 0; margin: 0 0 10px }
+.class-skill { display: flex; align-items: center; gap: 8px; padding: 2px 0 }
+.class-skill-icon { width: 28px; height: 28px; border-radius: 4px; background: #222 }
+.class-skill-name { flex: 1 }
+.class-skill-unlock { font-size: 0.75rem; opacity: 0.7 }
+.hero-row { display:flex;justify-content:center;gap:8px;margin-bottom:8px }
+.hero-backdrop { width:30%;max-width:140px;aspect-ratio:1;object-fit:cover;border-radius:8px;opacity:0.8;border:1px solid var(--border-color) }
+.tagline { text-align:center;color:var(--text-secondary);margin:0 0 16px;font-style:italic }
+.slot-portrait { width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border-color);flex:0 0 auto }
+.slot-detail { display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.85em;color:var(--text-secondary) }
+.slot-gear { color:var(--primary-light) }
+.class-portrait { width:100%;max-height:220px;object-fit:cover;border-radius:8px }
+@media (max-width:600px) { .class-list { flex-direction:column }
+.class-card { width:100%;box-sizing:border-box }
+.slot-main { flex-wrap:wrap }
+ }
+button:focus-visible{outline:2px solid var(--primary-light);outline-offset:2px}

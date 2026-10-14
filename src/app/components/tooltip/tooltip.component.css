@@ -77,3 +77,6 @@
 
 
 .rarity-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.tooltip-title-row { display: flex; align-items: center; gap: 8px; }
+.tooltip-icon { width: 40px; height: 40px; object-fit: contain; flex: 0 0 auto; }

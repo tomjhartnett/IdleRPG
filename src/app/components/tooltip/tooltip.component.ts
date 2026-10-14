@@ -1,6 +1,7 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {Item} from "../../models/item.model";
 import {rarityColor, rarityLabel} from "../../pipes/rarity";
+import {assetUrl} from "../../data/art";
 import {ITEM_SETS} from "../../models/item-set.model";
 
 @Component({
@@ -15,6 +16,13 @@ export class TooltipComponent implements OnInit {
   @Input() equippedSetPieces?: number; // How many pieces of this set are equipped
   @Input() mouseX?: number;
   @Input() mouseY?: number;
+
+  /** Set when the icon fails to load, so the broken image is hidden. */
+  iconFailed = false;
+
+  get iconUrl(): string {
+    return this.item?.imagePath ? assetUrl(this.item.imagePath) : '';
+  }
 
   get itemLevel(): number {
     return this.item ? Math.round(this.item.level): 0;

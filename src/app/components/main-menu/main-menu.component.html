@@ -1,6 +1,10 @@
 <div class="main-menu" *ngIf="!showClassSelection">
   <div class="menu-container">
+    <div class="hero-row" aria-hidden="true">
+      <img *ngFor="let h of heroIds" class="hero-backdrop" [src]="heroUrl(h)" alt="" (error)="hideBroken($event)">
+    </div>
     <h1 class="game-title">Idle RPG</h1>
+    <p class="tagline">Push. Fall. Reforge. Return stronger.</p>
 
     <div class="dev-tools-button" *ngIf="showDevTools">
       <button type="button" class="btn-dev" (click)="goToDevTools()">Dev Tools</button>
@@ -16,10 +20,18 @@
 
           <button type="button" *ngIf="!slot.corrupt" class="slot-main"
                   (click)="slot.exists ? onLoadGame(slot.slot) : onNewGame(slot.slot)">
+            <img *ngIf="slot.exists && slot.metadata?.classId" class="slot-portrait"
+                 [src]="heroUrl(slot.metadata!.classId!)" alt="" (error)="hideBroken($event)">
             <span class="slot-number">Slot {{ slot.slot + 1 }}</span>
             <span *ngIf="slot.exists" class="save-info">
-              <span class="save-title">{{ getSlotTitle(slot) }}</span>
-              <span class="save-date">{{ formatDate(slot.metadata!.timestamp) }}</span>
+              <span class="save-title">
+                <span *ngIf="slotClassName(slot)" class="slot-class">{{ slotClassName(slot) }} - </span>{{ getSlotTitle(slot) }}
+              </span>
+              <span class="slot-detail" *ngIf="slotGear(slot) || slotZone(slot)">
+                <span *ngIf="slotGear(slot)" class="slot-gear">{{ slotGear(slot) }}</span>
+                <span *ngIf="slotZone(slot)" class="slot-zone">{{ slotZone(slot) }}</span>
+              </span>
+              <span class="save-date" [title]="formatDate(slot.metadata!.timestamp)">{{ timeAgo(slot.metadata!.timestamp) }}</span>
             </span>
             <span *ngIf="!slot.exists" class="new-game-text">+ New Game</span>
           </button>
@@ -65,12 +77,12 @@
   <div class="selection-container">
     <h1>Choose Your Class</h1>
 
-    <div class="class-list">
-      <div *ngFor="let classDefine of availableClasses" class="class-card">
-
+    <div class="class-list" role="radiogroup" aria-label="Class">
+      <article *ngFor="let classDefine of availableClasses" class="class-card"
+               [attr.data-class]="classDefine.id">
+        <img class="class-portrait" [src]="heroUrl(classDefine.id)" [alt]="classDefine.name + ' portrait'" (error)="hideBroken($event)">
         <h2 class="class-name">{{ classDefine.name }}</h2>
         <p class="class-description">{{ classDefine.description }}</p>
-
         <p class="class-playstyle">{{ classInfo(classDefine.id).playstyle }}</p>
 
         <div class="class-stats">
@@ -83,20 +95,18 @@
           <h3>Skills</h3>
           <ul class="class-skill-list">
             <li *ngFor="let skill of classSkills(classDefine.id)" class="class-skill" [title]="skill.description">
-              <img class="class-skill-icon" [src]="skill.icon" [alt]="skill.name" width="28" height="28">
+              <img class="class-skill-icon" [src]="skill.icon" alt="" width="28" height="28" (error)="hideBroken($event)">
               <span class="class-skill-name">{{ skill.name }}</span>
               <span class="class-skill-unlock">L{{ skill.unlockLevel }}</span>
             </li>
           </ul>
         </div>
 
-        <button class="select-class-btn" (click)="onClassSelected(classDefine.id)">
-          Select {{ classDefine.name }}
-        </button>
-      </div>
+        <button type="button" class="select-class-btn" (click)="onClassSelected(classDefine.id)"
+                [attr.aria-label]="'Choose ' + classDefine.name">Choose {{ classDefine.name }}</button>
+      </article>
     </div>
 
-    <button class="cancel-btn" (click)="onCancelClassSelection()">Back</button>
+    <button type="button" class="cancel-btn" (click)="onCancelClassSelection()">Back</button>
   </div>
 </div>
-
