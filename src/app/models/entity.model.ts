@@ -146,6 +146,11 @@ export class Player extends Entity {
   inventorySet: InventorySet;
   currentMana: number;
   skillPoints: number = 0;
+  /**
+   * Highest level this character has ever reached. A level-up pays a skill point only when it
+   * passes this peak, so re-climbing after a rebirth does not pay for the same levels again.
+   */
+  peakLevel: number = 0;
   /** Class (D7). Drives the per-level stat spread, passives and skills. */
   classId: ClassId = 'warrior';
   /** Points-raised skill ranks by ability id (see engine/abilities.ts abilityRank). */
@@ -258,6 +263,7 @@ export class Player extends Entity {
   constructor(inventorySet: InventorySet, level: number = 1) {
     super(level);
     this.inventorySet = inventorySet;
+    this.peakLevel = level;
     this.currentHp = this.maxHp;
     this.currentMana = this.maxMana;
   }
@@ -304,7 +310,10 @@ export class Player extends Entity {
     while(this.xp >= this.xpToNextLevel) {
       this.xp = Math.round(this.xp - this.xpToNextLevel);
       this.level++;
-      this.skillPoints++;
+      if (this.level > this.peakLevel) {
+        this.peakLevel = this.level;
+        this.skillPoints++;
+      }
       this.heal();
       this.healMana();
     }

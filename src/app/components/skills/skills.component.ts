@@ -10,6 +10,8 @@ export interface SkillRow {
   locked: boolean;
   manaCost: number;
   canAdd: boolean;
+  /** Points the next rank costs (rank r to r + 1 costs r). */
+  cost: number;
 }
 
 /**
@@ -43,7 +45,8 @@ export class SkillsComponent {
       rank: p.skillRank(def.id),
       locked: p.level < def.unlockLevel,
       manaCost: manaCostFor(def, p.level),
-      canAdd: pms.canSpendSkillPoint(def.id)
+      canAdd: pms.canSpendSkillPoint(def.id),
+      cost: pms.skillPointCost(def.id)
     }));
   }
 

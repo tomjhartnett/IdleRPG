@@ -22,6 +22,8 @@ import {AbilitySpec} from "../engine/fight-engine";
 export interface ClassState {
   classId: ClassId;
   skillLevels: Record<string, number>;
+  /** Lifetime peak level (skill points are paid only above it). Older saves omit it. */
+  peakLevel?: number;
 }
 
 /** What a fight needs from the player's class: abilities and mana. */
@@ -356,7 +358,7 @@ export class PlayerManagementService {
   }
 
   getClassState(): ClassState {
-    return { classId: this.player.classId, skillLevels: { ...this.player.skillLevels } };
+    return { classId: this.player.classId, skillLevels: { ...this.player.skillLevels }, peakLevel: this.player.peakLevel };
   }
 
   /** Restore a saved class state. undefined (an old save) means a Warrior with default skills. */
@@ -369,29 +371,39 @@ export class PlayerManagementService {
       if (a && Number.isFinite(lvl)) levels[id] = Math.max(1, Math.min(a.maxLevel, Math.floor(lvl as number)));
     }
     p.skillLevels = levels;
+    p.peakLevel = Math.max(p.level, Math.floor(state?.peakLevel ?? 0));
     this.updateAllBonuses();
   }
 
-  /** Points spent above the free first rank, across all skills. */
+  /** Points to raise a skill from rank r to r + 1: r points (rank 1 is free at unlock). */
+  skillPointCost(id: string): number {
+    return Math.max(1, this.player.skillRank(id));
+  }
+
+  /** Points spent above the free first rank, across all skills (1 + 2 + ... + (rank - 1)). */
   spentSkillPoints(): number {
-    return Object.values(this.player.skillLevels).reduce((sum, l) => sum + Math.max(0, l - 1), 0);
+    return Object.values(this.player.skillLevels).reduce((sum, l) => {
+      const r = Math.max(1, Math.floor(l));
+      return sum + (r - 1) * r / 2;
+    }, 0);
   }
 
   canSpendSkillPoint(id: string): boolean {
     const a = getAbility(id);
     const p = this.player;
-    if (!a || p.skillPoints <= 0) return false;
+    if (!a) return false;
     if (a.classId !== 'any' && a.classId !== p.classId) return false;
     const rank = p.skillRank(id);
-    return rank > 0 && rank < a.maxLevel;
+    return rank > 0 && rank < a.maxLevel && p.skillPoints >= this.skillPointCost(id);
   }
 
   /** Spend one point to raise a skill's rank. Returns false when not allowed. */
   spendSkillPoint(id: string): boolean {
     if (!this.canSpendSkillPoint(id)) return false;
     const p = this.player;
+    const cost = this.skillPointCost(id);
     p.skillLevels[id] = p.skillRank(id) + 1;
-    p.skillPoints--;
+    p.skillPoints -= cost;
     this.updateAllBonuses();
     return true;
   }
@@ -480,6 +492,7 @@ export class PlayerManagementService {
       this.player.classId = old.classId;
       this.player.skillLevels = { ...old.skillLevels };
       this.player.skillPoints = old.skillPoints;
+      this.player.peakLevel = Math.max(old.peakLevel, this.player.level);
 
       // Auto-equip from the vault at the rebirth level, preferring complete sets
       this.equipFromVault(Math.floor(startLevel));

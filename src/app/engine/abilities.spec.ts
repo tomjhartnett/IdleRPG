@@ -188,11 +188,11 @@ describe('Class abilities (D7)', () => {
       pms.player.level = 10;
       pms.player.skillPoints = 2;
       pms.spendSkillPoint('fireball');
-      expect(pms.getClassState()).toEqual({ classId: 'mage', skillLevels: { fireball: 2 } });
+      expect(pms.getClassState()).toEqual(jasmine.objectContaining({ classId: 'mage', skillLevels: { fireball: 2 } }));
       pms.restoreClassState(undefined);
-      expect(pms.getClassState()).toEqual({ classId: 'warrior', skillLevels: {} });
+      expect(pms.getClassState()).toEqual(jasmine.objectContaining({ classId: 'warrior', skillLevels: {} }));
       pms.restoreClassState({ classId: 'rogue', skillLevels: { backstab: 4, bogus: 3 } });
-      expect(pms.getClassState()).toEqual({ classId: 'rogue', skillLevels: { backstab: 4 } });
+      expect(pms.getClassState()).toEqual(jasmine.objectContaining({ classId: 'rogue', skillLevels: { backstab: 4 } }));
     });
 
     it('rebirth keeps the class and skill levels, and emits a rebirth event', () => {
@@ -204,7 +204,7 @@ describe('Class abilities (D7)', () => {
       pms.upgradeWeapon();
       expect(pms.player.classId).toBe('rogue');
       expect(pms.player.skillLevels['backstab']).toBe(3);
-      expect(pms.player.skillPoints).toBe(1);
+      expect(pms.player.skillPoints).toBe(0); // rank 1->2 costs 1, 2->3 costs 2
       expect(events.some(e => e.type === 'rebirth')).toBeTrue();
     });
 

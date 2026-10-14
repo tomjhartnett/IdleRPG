@@ -47,11 +47,11 @@ describe('SkillsComponent', () => {
   });
 
   it('cannot raise a locked skill or go past rank 10', () => {
-    pms.player.skillPoints = 20;
+    pms.player.skillPoints = 50; // ranks 1->10 cost 1 + 2 + ... + 9 = 45
     expect(pms.spendSkillPoint('shadowstep')).toBeFalse();
     for (let i = 0; i < 15; i++) pms.spendSkillPoint('backstab');
     expect(pms.player.skillRank('backstab')).toBe(10);
-    expect(pms.player.skillPoints).toBe(11);
+    expect(pms.player.skillPoints).toBe(5);
   });
 
   it('charges gold to reset skills (no free refund)', () => {

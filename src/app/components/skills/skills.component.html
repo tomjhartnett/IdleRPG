@@ -15,7 +15,7 @@
       <span class="skill-meta" *ngIf="row.locked">Unlocks at level {{ row.def.unlockLevel }}</span>
     </div>
     <span class="skill-level">{{ row.rank }}/{{ row.def.maxLevel }}</span>
-    <button type="button" class="add-point" [disabled]="!row.canAdd" (click)="addPoint(row)">+</button>
+    <button type="button" class="add-point" [disabled]="!row.canAdd" (click)="addPoint(row)" [title]="'Next rank costs ' + row.cost + (row.cost === 1 ? ' point' : ' points')">+{{ row.cost > 1 ? ' ' + row.cost : '' }}</button>
   </div>
   </div>
 </div>
