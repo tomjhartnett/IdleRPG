@@ -170,3 +170,8 @@
 .affix-icon { flex: 0 0 auto; border-radius: 4px; }
 .danger-icon { vertical-align: middle; margin-right: 4px; }
 @media (max-width: 899px) { .encounter-panel { min-width: 0; } }
+
+/* Layout: fills its fixed region under the combat card; scrolls inside */
+:host { display: block; min-height: 0; }
+.encounter-panel { height: 100%; margin-top: 0; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; padding: 8px 12px; }
+@media (max-width: 1100px) { .encounter-panel { height: auto; overflow: visible; } }

@@ -81,6 +81,8 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   get frameColor(): string { return RARITY_VAR[this.monsterRarity] ?? this.monsterBorderColor; }
   get recovering(): boolean { return this.phase === 'recovering'; }
   get visibleLog(): string[] { return this.log.slice(-8); }
+  /** Newest line first: the log renders column-reverse so it stays pinned to the newest line. */
+  get visibleLogNewestFirst(): string[] { return this.visibleLog.slice().reverse(); }
   get rewardColor(): string { return this.rewardItem ? rarityColor(this.rewardItem) : 'transparent'; }
 
   ngOnChanges(changes: SimpleChanges): void {

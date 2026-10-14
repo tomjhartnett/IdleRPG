@@ -77,7 +77,7 @@
   </div>
 
   <!-- Empty State -->
-  <div *ngIf="!rewardItem && playerCurrentHP > 0" class="empty-state">
+  <div *ngIf="!shouldShowComparison && playerCurrentHP > 0" class="empty-state">
     <p>Item comparisons will appear here after combat</p>
   </div>
 </div>

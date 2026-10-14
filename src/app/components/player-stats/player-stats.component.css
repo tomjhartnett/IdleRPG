@@ -81,5 +81,12 @@
 
 /* Polish: Reforge button stays inside the panel */
 .reforge-button { width: 100%; box-sizing: border-box; margin-top: var(--spacing-sm); padding: 8px 10px; white-space: normal; flex-wrap: wrap; }
-.stat-container { flex: 0 0 auto; }
-@media (max-width: 1100px) { .stat-container { width: 100%; } }
+/* Layout: fixed 300px column that fills the shell height; scrolls inside itself */
+:host { display: block; width: 300px; height: 100%; min-height: 0; }
+:host > div { height: 100%; display: flex; flex-direction: column; }
+.stat-container { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+@media (max-width: 1100px) {
+  :host { width: auto; height: auto; }
+  :host > div { height: auto; }
+  .stat-container { width: 100%; flex: none; overflow: visible; }
+}

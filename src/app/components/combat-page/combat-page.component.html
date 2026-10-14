@@ -1,6 +1,7 @@
 <div class="combat-page-layout">
-  <!-- Left Panel: Item comparison (30%) -->
-  <div class="left-panel" *ngIf="(rewardItem && !combatActive) || playerCurrentHP <= 0">
+  <!-- Prize column: always present with a fixed size, so nothing shifts between fights.
+       Idle shows the placeholder; recent drops sit underneath and scroll inside. -->
+  <div class="left-panel">
     <app-player-info-panel
       [rewardItem]="rewardItem || null"
       [rewardEquivalent]="rewardEquivalent || null"
@@ -13,14 +14,22 @@
       (discardClicked)="discardForSkill()"
       (retryClicked)="retry()">
     </app-player-info-panel>
+    <app-loot-feed></app-loot-feed>
   </div>
 
-  <!-- Right Panel: Combat, rewards, and filter (60%) -->
+  <!-- Combat column: speed row, combat card (with item filter), encounter panel -->
   <div class="right-panel">
-    <div class="speed-control" role="group" aria-label="Combat speed">
-      <span class="speed-label">Speed</span>
-      <button *ngFor="let n of speeds" class="speed-btn" [class.active]="speed === n" (click)="setSpeed(n)">{{ n }}x</button>
+    <div class="top-row">
+      <div class="speed-control" role="group" aria-label="Combat speed">
+        <span class="speed-label">Speed</span>
+        <button *ngFor="let n of speeds" class="speed-btn" [class.active]="speed === n" (click)="setSpeed(n)">{{ n }}x</button>
+      </div>
+      <div class="vs-best" *ngIf="vsBest as p" [hidden]="!vsBestText(p)" data-test="vs-best" [class.behind]="(p.delta ?? 0) < 0"
+           [title]="'Level ' + p.level + ' boss: ' + vsBestText(p)">
+        Level {{ p.level }} boss: {{ vsBestText(p) }}
+      </div>
     </div>
+
     <app-combat-display
       [playerName]="playerName"
       [playerCurrentHP]="playerCurrentHP"
@@ -56,14 +65,11 @@
       (retryClicked)="retry()">
     </app-combat-display>
 
-    <div class="vs-best" *ngIf="vsBest as p" [hidden]="!vsBestText(p)" data-test="vs-best" [class.behind]="(p.delta ?? 0) < 0">
-      Level {{ p.level }} boss: {{ vsBestText(p) }}
+    <!-- What you are fighting, why it is hard, and how much risk to accept.
+         The wall advisor floats over this region instead of pushing layout. -->
+    <div class="encounter-region">
+      <app-encounter-panel></app-encounter-panel>
+      <app-wall-advisor class="advisor-overlay" (navigate)="navigate.emit($event)"></app-wall-advisor>
     </div>
-
-    <app-wall-advisor (navigate)="navigate.emit($event)"></app-wall-advisor>
-    <app-loot-feed></app-loot-feed>
-
-    <!-- What you are fighting, why it is hard, and how much risk to accept -->
-    <app-encounter-panel></app-encounter-panel>
   </div>
 </div>
