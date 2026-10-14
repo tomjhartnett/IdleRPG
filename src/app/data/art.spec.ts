@@ -15,12 +15,12 @@ describe('art map', () => {
 });
 
 describe('armour pools by type', () => {
-  it('every armour type has a pool for every armour slot, with files named arm_*', () => {
+  it('every armour type has a pool for every armour slot, with armour files', () => {
     for (const t of ARMOR_TYPES) {
       for (const slot of ARMOR_SLOTS) {
         const pool = ARMOR_ICON_POOLS[t][slot];
         expect(pool?.length).withContext(`${t} ${slot}`).toBeGreaterThan(0);
-        pool.forEach(i => expect(i.path).toContain('/armor/arm_'));
+        pool.forEach(i => expect(i.path).toMatch(/\/armor\/arm\d*_/));
       }
     }
     expect(armorIconFits('Cloth', 'Chest', 'gen/items/armor/arm_robe.webp')).toBeTrue();

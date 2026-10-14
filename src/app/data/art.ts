@@ -13,6 +13,8 @@ export interface ItemIcon {
   path: string;
 }
 
+import { EXTRA_ITEM_ART } from './item-art-extra';
+
 const GEN = 'gen/';
 
 function icon(folder: string, prefix: string, id: string): ItemIcon {
@@ -44,6 +46,31 @@ export const ARMOR_ICON_POOLS: Record<ArmorType, Record<string, ItemIcon[]>> = {
   Cloth: {Head: arm('circlet'), Shoulders: arm('spaulder'), Chest: arm('robe'), Wrists: arm('wristwrap'), Hands: arm('glove'), Waist: arm('sash'), Legs: arm('leggings'), Feet: arm('sandals')},
 };
 
+
+const titleCase = (s: string) => s.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+const extraIcon = (e: { id: string; path: string; noun: string }): ItemIcon => ({ id: e.id, noun: titleCase(e.noun), path: e.path });
+
+/**
+ * Stand-ins used before the second art batch: an icon of another type reused where a type had
+ * none of its own. Dropped now that every type has its own art for every slot.
+ */
+const REUSED: Partial<Record<ArmorType, Record<string, string[]>>> = {
+  Cloth: { Shoulders: ['spaulder'], Legs: ['leggings'], Hands: ['glove'] },
+  Leather: { Chest: ['hauberk'] },
+  Mail: { Wrists: ['vambrace'], Hands: ['gauntlet'], Waist: ['girdle'], Feet: ['sabatons'] },
+};
+for (const e of EXTRA_ITEM_ART) {
+  if (!ARMOR_SLOTS.includes(e.slot) || !e.type) continue;
+  const pool = ARMOR_ICON_POOLS[e.type as ArmorType]?.[e.slot];
+  if (pool && !pool.some(i => i.id === e.id)) pool.push(extraIcon(e));
+}
+for (const [type, slots] of Object.entries(REUSED) as [ArmorType, Record<string, string[]>][]) {
+  for (const [slot, ids] of Object.entries(slots)) {
+    const pool = ARMOR_ICON_POOLS[type][slot];
+    if (pool.length > ids.length) ARMOR_ICON_POOLS[type][slot] = pool.filter(i => !ids.includes(i.id));
+  }
+}
+
 function unionIcons(slot: string): ItemIcon[] {
   const out: ItemIcon[] = [];
   for (const t of ARMOR_TYPES) for (const i of ARMOR_ICON_POOLS[t][slot]) if (!out.some(o => o.id === i.id)) out.push(i);
@@ -64,6 +91,17 @@ export const ITEM_ICON_POOLS: Record<string, ItemIcon[]> = {
   'Trinket': acc('orb', 'talisman', 'totem', 'bell', 'gemstone', 'horn', 'skull', 'crystal_shard', 'medal'),
   'Back': back('cloak', 'cape', 'mantle'),
 };
+
+// Second-batch weapons, shields and accessories join their pools (a dagger also arms the off hand).
+for (const e of EXTRA_ITEM_ART) {
+  if (ARMOR_SLOTS.includes(e.slot)) continue;
+  const keys = e.slot === 'Main Hand' ? (e.type === 'Dagger' ? ['Dagger', 'Offhand Dagger'] : [e.type ?? ''])
+    : e.slot === 'Off Hand' ? ['Shield'] : [e.slot];
+  for (const key of keys) {
+    const pool = ITEM_ICON_POOLS[key];
+    if (pool && !pool.some(i => i.id === e.id)) pool.push(extraIcon(e));
+  }
+}
 
 /** Relic id (see RelicManagerService) to icon file stem. */
 export const RELIC_ICONS: Record<string, string> = {

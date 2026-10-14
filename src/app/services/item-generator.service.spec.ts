@@ -597,7 +597,9 @@ describe('ItemGeneratorService armour types', () => {
         expect(a.name).toBe(`${set.name} ${noun}`);
       }
     }
-    expect((service.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Chest') as Armor).name).toBe("Berserker's Rage Breastplate");
+    const chest = service.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Chest') as Armor;
+    expect(ARMOR_ICON_POOLS['Plate']['Chest'].map(p => p.path)).toContain(chest.imagePath); // plate chest art, never a robe
+    expect(chest.name.startsWith("Berserker's Rage ")).toBeTrue();
   });
 
   it('set weapons are named after their weapon type icon', () => {
@@ -613,16 +615,18 @@ describe('ItemGeneratorService armour types', () => {
     old.setId = 'berserker_rage'; old.setName = "Berserker's Rage";
     expect(service.fitSetItem(old)).toBeTrue();
     expect(old.armorType).toBe('Plate');
-    expect(old.imagePath).toContain('arm_breastplate');
-    expect(old.name).toBe("Berserker's Rage Breastplate");
+    expect(ARMOR_ICON_POOLS['Plate']['Chest'].map(p => p.path)).toContain(old.imagePath);
+    const noun = ARMOR_ICON_POOLS['Plate']['Chest'].find(p => p.path === old.imagePath)!.noun;
+    expect(old.name).toBe(`Berserker's Rage ${noun}`);
     expect(old.armor).toBe(10);
   });
 
   it('fitItemArt fixes a mismatched normal item without touching stats', () => {
     const old = new Armor('Rusty Helm of the Bear', 'Head', 'Head_1.jpg', 10, 10, 'Plate', 5, [], [], 'Common');
     expect(service.fitItemArt(old)).toBeTrue();
-    expect(old.imagePath).toContain('arm_great_helm');
-    expect(old.name).toBe('Rusty Great Helm of the Bear');
+    expect(ARMOR_ICON_POOLS['Plate']['Head'].map(p => p.path)).toContain(old.imagePath);
+    const helmNoun = ARMOR_ICON_POOLS['Plate']['Head'].find(p => p.path === old.imagePath)!.noun;
+    expect(old.name).toBe(`Rusty ${helmNoun} of the Bear`);
     const ok = new Armor('Rusty Robe of the Bear', 'Chest', 'gen/items/armor/arm_robe.webp', 10, 10, 'Cloth', 5, [], [], 'Common');
     expect(service.fitItemArt(ok)).toBeFalse();
     const mace = new Weapon('Rusty Sword of the Bear', 'Main Hand', 'gen/items/weapons/wpn_mace.webp', 1, 2, 1, 1, 2, 1, 'Mace', 5, [], [], 'Common');
