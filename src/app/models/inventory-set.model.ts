@@ -77,6 +77,8 @@ export class InventorySet {
     // Reinforcement carries over to the replacement (never lowers the incoming item's own).
     if (previous && previous !== item) {
       item.reinforceLevel = Math.max(previous.reinforceLevel || 0, item.reinforceLevel || 0);
+      // A new main-hand weapon also inherits the reforge rank (stars) earned through rebirths.
+      if (item.slot === 'Main Hand') item.reforgeRank = Math.max(previous.reforgeRank || 0, item.reforgeRank || 0);
     }
     this.slots.set(item.slot, item);
   }

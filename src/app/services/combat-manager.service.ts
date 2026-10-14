@@ -587,6 +587,10 @@ export class CombatManagerService implements OnDestroy {
     }
 
     if (reward.slot === 'Main Hand' && reward instanceof Weapon && mainHand) {
+      // Judge the drop as it would be once equipped: it inherits the current weapon's smithing
+      // and reforge stars, so a stronger base weapon is not lost to a bare-stats comparison.
+      reward.reinforceLevel = Math.max(reward.reinforceLevel || 0, mainHand.reinforceLevel || 0);
+      reward.reforgeRank = Math.max(reward.reforgeRank || 0, mainHand.reforgeRank || 0);
       // Main hand uses a DPS ratio rule rather than the weight score.
       const order = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"];
       const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;

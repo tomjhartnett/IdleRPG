@@ -487,6 +487,9 @@ export class SimulationEngine {
     if (reward.slot === 'Main Hand') {
       // Main hand uses a DPS ratio rule rather than the weight score.
       if (reward instanceof Weapon && mainHand) {
+        // Mirrors CombatManagerService: the drop is judged with the inherited smithing and stars.
+        reward.reinforceLevel = Math.max(reward.reinforceLevel || 0, mainHand.reinforceLevel || 0);
+        reward.reforgeRank = Math.max(reward.reforgeRank || 0, mainHand.reforgeRank || 0);
         const order = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];
         const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
         if (parseFloat(reward.DPS) > parseFloat(mainHand.DPS) * ratio) {
