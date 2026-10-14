@@ -517,6 +517,7 @@ export class PlayerManagementService {
       if (!item?.setId || !item.setName || Math.floor(item.level) === level) return;
       const scaled = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
       scaled.reinforceLevel = item.reinforceLevel ?? 0;
+      scaled.ancient = !!item.ancient;
       // Same piece, new level: keep its name; the art is fixed per set and slot.
       scaled.name = item.name;
       this.player.inventorySet.slots.set(slot, scaled);
@@ -525,10 +526,14 @@ export class PlayerManagementService {
       if (sets && vaulted && level > vaulted.level) {
         const vaultCopy = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
         vaultCopy.name = item.name;
+        vaultCopy.ancient = !!vaulted.ancient || !!item.ancient;
         sets[item.setId][slot] = vaultCopy;
       }
       const target = sets?.[item.setId]?.[slot];
-      if (target) target.reinforceLevel = Math.max(target.reinforceLevel ?? 0, scaled.reinforceLevel);
+      if (target) {
+        target.reinforceLevel = Math.max(target.reinforceLevel ?? 0, scaled.reinforceLevel);
+        if (scaled.ancient) target.ancient = true;
+      }
       changed = true;
     });
     if (changed) this.player.inventorySet.updateObservable.next(true);
@@ -582,6 +587,7 @@ export class PlayerManagementService {
       if (!item?.setId || !item?.setName) return;
       const placed = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
       placed.reinforceLevel = item.reinforceLevel ?? 0;
+      placed.ancient = !!item.ancient;
       placed.name = item.name;
       inventory.slots.set(slot, placed);
     };

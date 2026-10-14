@@ -669,13 +669,20 @@ export class CombatManagerService implements OnDestroy {
       if (!vaultItem || !vaultItem.setId || !vaultItem.setName || reward.level <= vaultItem.level) continue;
 
       const newLevel = Math.floor(reward.level);
-      vault.sets[setId][reward.slot] = this.itemGeneratorService.generateSetItem(
+      // The piece moves up in level but stays the same piece: its smithing, Ancient frame and name stay.
+      const rescaled = this.itemGeneratorService.generateSetItem(
         newLevel, vaultItem.setId, vaultItem.setName, vaultItem.slot, 'Mythic');
+      rescaled.reinforceLevel = vaultItem.reinforceLevel ?? 0;
+      rescaled.ancient = !!vaultItem.ancient;
+      rescaled.name = vaultItem.name;
+      vault.sets[setId][reward.slot] = rescaled;
 
       const equipped = pms.player.inventorySet.slots.get(reward.slot);
       if (equipped && equipped.setId === setId && equipped.slot === vaultItem.slot && equipped.setName) {
         const upgraded = this.itemGeneratorService.generateSetItem(newLevel, setId, equipped.setName, reward.slot, 'Mythic');
         upgraded.reinforceLevel = equipped.reinforceLevel ?? 0;
+        upgraded.ancient = !!equipped.ancient;
+        upgraded.name = equipped.name;
         pms.player.inventorySet.slots.set(reward.slot, upgraded);
         pms.player.inventorySet.updateObservable.next(true);
       }

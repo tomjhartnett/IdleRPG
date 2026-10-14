@@ -13,6 +13,7 @@ import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { environment } from '../environments/environment';
 import { OfflineProgressService, WelcomeBackSummary } from './services/offline-progress.service';
+import { SetMasteryService } from './services/set-mastery.service';
 
 @Component({
   selector: 'app-root',
@@ -108,7 +109,9 @@ export class AppComponent implements OnInit, OnDestroy {
     private saveSlotManager: SaveSlotManagerService,
     private router: Router,
     private tutorialService: TutorialService,
-    private offlineProgress: OfflineProgressService
+    private offlineProgress: OfflineProgressService,
+    // Created at start so set mastery accrues on every kill, not only while the Sets page is open.
+    private setMastery: SetMasteryService
   ) {
   }
 
