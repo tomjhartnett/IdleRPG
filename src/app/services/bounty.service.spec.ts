@@ -3,7 +3,7 @@ import { BountyService } from './bounty.service';
 import { GameEvent, GameEventsService } from './game-events.service';
 import { PlayerManagementService } from './player-management.service';
 import { RelicManagerService } from './relic-manager.service';
-import { applyEvent, generateBounty, nextBoss } from '../models/bounty.model';
+import { applyEvent, generateBounty, nextBoss, nextTierGoal, readyTiers } from '../models/bounty.model';
 
 describe('Bounties', () => {
   let svc: BountyService;
@@ -67,17 +67,69 @@ describe('Bounties', () => {
     expect(bc.progress).toBe(1);
   });
 
-  it('claim pays exactly once and replaces the bounty', () => {
+  it('claim pays exactly once; the bounty stays and keeps counting', () => {
     svc.bounties[0] = generateBounty({ level: 10, kind: 'bossClear', id: 'x1' });
     events.emit({ type: 'bossClear', level: 25, firstClear: true });
     expect(svc.claimableCount).toBe(1);
     expect(svc.claim('x1')).toBeTrue();
     expect(svc.claim('x1')).toBeFalse();
     expect(player.addGold).toHaveBeenCalledTimes(1);
-    expect(player.awardResearchCredits).toHaveBeenCalledTimes(1);
     expect(relics.addExp).toHaveBeenCalledTimes(1);
-    expect(svc.bounties.length).toBe(3);
-    expect(svc.bounties.find(b => b.id === 'x1')).toBeUndefined();
+    expect(svc.bounties.find(b => b.id === 'x1')!.progress).toBe(0);
+    expect(svc.claimableCount).toBe(0);
+  });
+
+  it('over-finishing: target 10, progress 27 pays 2x and leaves 7', () => {
+    const b = generateBounty({ level: 10, kind: 'kills', id: 'k1' });
+    b.target = 10; b.progress = 27; svc.bounties[0] = b;
+    const gold = b.reward.gold, exp = b.reward.relicExp;
+    expect(svc.claimableCount).toBe(1);
+    expect(svc.claim('k1')).toBeTrue();
+    expect(player.addGold).toHaveBeenCalledOnceWith(gold * 2);
+    expect(relics.addExp).toHaveBeenCalledOnceWith(exp * 2);
+    expect(b.progress).toBe(7);
+    expect(svc.claim('k1')).toBeFalse();
+    expect(player.addGold).toHaveBeenCalledTimes(1);
+    for (let i = 0; i < 3; i++) kill();
+    expect(readyTiers(b)).toBe(1);
+  });
+
+  it('level bounty tiers: X=30 step 5 at level 41 is 3 tiers, claimed once', () => {
+    const b = generateBounty({ level: 27, kind: 'reachLevel', id: 'l1' });
+    b.target = 30; b.step = 5; b.progress = 27; svc.bounties[0] = b;
+    expect(readyTiers(b)).toBe(0);
+    events.emit({ type: 'levelUp', level: 41 });
+    expect(readyTiers(b)).toBe(3);
+    const gold = b.reward.gold;
+    expect(svc.claim('l1')).toBeTrue();
+    expect(player.addGold).toHaveBeenCalledOnceWith(gold * 3);
+    expect(svc.claim('l1')).toBeFalse();
+    expect(nextTierGoal(b)).toBe(45);
+    events.emit({ type: 'levelUp', level: 45 });
+    expect(readyTiers(b)).toBe(1);
+  });
+
+  it('daily stacks too', () => {
+    const d = svc.daily!;
+    d.kind = 'kills'; d.target = 5; d.progress = 12; delete d.step;
+    const gold = d.reward.gold;
+    expect(svc.claim(d.id)).toBeTrue();
+    expect(player.addGold).toHaveBeenCalledOnceWith(gold * 2);
+    expect(d.progress).toBe(2);
+  });
+
+  it('restores old-format data: completed unclaimed is 1 tier, claimed restarts', () => {
+    const old = (o: any) => ({ ...generateBounty({ level: 10, kind: 'kills' }), ...o });
+    const a = old({ id: 'a', target: 10, progress: 10 }); delete (a as any).step;
+    const c = old({ id: 'c', target: 10, progress: 10, claimed: true });
+    const lv = old({ id: 'lv', kind: 'reachLevel', target: 30, progress: 30 }); delete (lv as any).step; delete (lv as any).tiersClaimed;
+    svc.restore({ bounties: [a, c, lv], daily: null, dailyDate: '' });
+    const get = (id: string) => svc.bounties.find(b => b.id === id)!;
+    expect(readyTiers(get('a'))).toBe(1);
+    expect(readyTiers(get('c'))).toBe(0);
+    expect(get('c').claimed).toBeFalse();
+    expect(readyTiers(get('lv'))).toBe(1);
+    expect(get('lv').step).toBe(5);
   });
 
   it('cannot claim an incomplete bounty', () => {

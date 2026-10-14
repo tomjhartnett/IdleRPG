@@ -64,3 +64,5 @@
 .bar-text { font-size: 12px; }
 .bar.small .bar-text { font-size: 11px; }
 .a-desc { font-size: 13px; }
+
+.ready-chip { display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 10px; background: #2e7d32; color: #fff; font-size: 12px; font-weight: 600; }

@@ -4,7 +4,7 @@ import { BountyService } from '../../services/bounty.service';
 import { AchievementService } from '../../services/achievement.service';
 import { Achievement } from '../../models/achievement.model';
 import { RecordsService } from "../../services/records.service";
-import { Bounty } from '../../models/bounty.model';
+import { Bounty, nextTierGoal, readyTiers, rewardFor, tierProgress } from '../../models/bounty.model';
 
 @Component({
   selector: 'app-journal',
