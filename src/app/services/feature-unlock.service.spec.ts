@@ -25,7 +25,7 @@ describe('FeatureUnlockService', () => {
   it('exposes the confirmed ladder levels', () => {
     const expected: Record<string, number> = {
       bestiary: 10, relics: 25, skills: 50, smithing: 100, research: 150,
-      prestige: 200, setMastery: 300, awakening: 400, paragon: 800
+      prestige: 200, setMastery: 300, awakening: 350, paragon: 800
     };
     for (const k of ALL) expect(service.getUnlockLevel(k)).toBe(expected[k]);
     expect(service.getFeatureInfo('setMastery')?.name).toBe('Set Mastery');
@@ -99,13 +99,12 @@ describe('FeatureUnlockService', () => {
       expect(service.isUnlocked('skills')).toBe(false); // missing key defaults false
 
       service.syncToPeak(380);
-      for (const k of ['bestiary', 'relics', 'skills', 'smithing', 'research', 'prestige', 'setMastery'] as const) {
+      for (const k of ['bestiary', 'relics', 'skills', 'smithing', 'research', 'prestige', 'setMastery', 'awakening'] as const) {
         expect(service.isUnlocked(k)).toBe(true);
       }
-      expect(service.isUnlocked('awakening')).toBe(false);
       expect(service.isUnlocked('paragon')).toBe(false);
       expect(seen.filter(u => u !== null).length).toBe(0);
-      expect(service.getSaveData().awakening).toBe(false);
+      expect(service.getSaveData().paragon).toBe(false);
       sub.unsubscribe();
     });
 
@@ -117,11 +116,11 @@ describe('FeatureUnlockService', () => {
       expect(service.isUnlocked('relics')).toBe(false);
     });
 
-    it('awakening unlocks with a notification when the run later reaches 400', () => {
-      service.syncToPeak(380);
+    it('awakening unlocks with a notification when the run later reaches 350', () => {
+      service.syncToPeak(340);
       const seen: string[] = [];
       const sub = service.getRecentlyUnlocked().subscribe(u => { if (u) seen.push(u.feature); });
-      service.checkAndUnlock(400);
+      service.checkAndUnlock(350);
       expect(seen).toEqual(['awakening']);
       sub.unsubscribe();
     });
