@@ -696,8 +696,8 @@ describe('PlayerManagementService', () => {
       equipSet('shadow_dance', 4);
       expect(service.player.critChance).toBeGreaterThan(crit2);
       equipSet('shadow_dance', 6);
-      expect(service.setEffects.critDamage).toBe(50);
-      expect(service.fightAbilitySetup().classCritDmgBonus).toBeGreaterThanOrEqual(0.5);
+      expect(service.setEffects.critDamage).toBe(100); // retuned in lane/set-roll
+      expect(service.fightAbilitySetup().classCritDmgBonus).toBeGreaterThanOrEqual(1);
     });
 
     it('assassins whisper raises dodge, skill levels and XP', () => {
@@ -712,13 +712,13 @@ describe('PlayerManagementService', () => {
       expect(service.getResearchExpMultiplier()).toBeCloseTo(1.1, 5);
     });
 
-    it('eternal wanderer 4 piece gives +20% gold and XP', () => {
+    it('eternal wanderer 4 piece gives +6% gold and XP', () => {
       equipSet('eternal_wanderer', 4);
-      expect(service.setEffects.goldPercent).toBe(20);
-      expect(service.getResearchExpMultiplier()).toBeCloseTo(1.2, 5);
+      expect(service.setEffects.goldPercent).toBe(6); // retuned in lane/set-roll
+      expect(service.getResearchExpMultiplier()).toBeCloseTo(1.06, 5);
       service.gold = 0;
       for (let i = 0; i < 200; i++) service.addGold(100);
-      expect(service.gold).toBeGreaterThan(200 * 100 * 1.15);
+      expect(service.gold).toBeGreaterThan(200 * 100 * 1.04);
     });
 
     it('skill-level bonus raises the ability ranks sent to the engine and is capped', () => {
