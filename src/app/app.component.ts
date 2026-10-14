@@ -82,6 +82,11 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   async changePage(page: string): Promise<void> {
+    const p = this.playerManagerService;
+    const locked = (page === 'skills' && !p.skillsUnlocked) || (page === 'bestiary' && !p.bestiaryUnlocked) ||
+      (page === 'research' && !p.researchUnlocked) || (page === 'smithing' && !p.smithingUnlocked) ||
+      (page === 'relics' && !p.relicsUnlocked) || (page === 'prestige' && !p.prestigeUnlocked);
+    if (locked) page = 'home';
     const wasOnCombatPage = this.currentPage === 'home';
     this.currentPage = page;
     // Combat keeps running on every page (no pause, no restart, no heal).
