@@ -4,6 +4,7 @@
     <button class="icon-buttons" [class.active]="currentPage === 'home'" (click)="setPage('home')" aria-label="Combat" title="Combat">
       <mat-icon>sports_martial_arts</mat-icon>
       <span class="nav-label">Combat</span>
+      <span class="loot-badge" *ngIf="lootWaiting && currentPage !== 'home'">Loot waiting</span>
     </button>
 
     <!-- Character/Bestiary -->

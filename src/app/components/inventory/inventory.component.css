@@ -18,3 +18,9 @@
 .left {
   left: 0;
 }
+
+/* Polish: on narrow screens the slots flow in rows instead of two tall columns */
+@media (max-width: 1100px) {
+  .main { flex-wrap: wrap; }
+  .columns { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 200px; min-width: 0; }
+}
