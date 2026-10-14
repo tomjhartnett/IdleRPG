@@ -51,3 +51,16 @@
 .rec-empty { color: var(--text-muted); font-size: 12px; }
 .boss-times { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--spacing-xs); }
 .boss-times li { display: flex; justify-content: space-between; gap: 8px; padding: var(--spacing-xs) var(--spacing-sm); background: var(--bg-card); border-radius: var(--border-radius-sm); }
+
+/* P3: one screen, scroll only inside the active panel */
+:host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
+.journal { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+.tabs, .title-picker { flex: 0 0 auto; }
+.bounty-list, .ach-grid, .records { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; padding-right: var(--spacing-xs); }
+.bounty-list { max-width: 760px; }
+.bounty { flex: 0 0 auto; }
+.b-title { min-width: 0; overflow-wrap: anywhere; }
+.reward { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+.bar-text { font-size: 12px; }
+.bar.small .bar-text { font-size: 11px; }
+.a-desc { font-size: 13px; }

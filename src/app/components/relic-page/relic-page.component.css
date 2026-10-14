@@ -61,3 +61,7 @@
   object-fit: contain;
   margin: 0 auto 4px;
 }
+
+/* P3 */
+:host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
+.relic-page { height: 100%; max-height: none; box-sizing: border-box; overflow-y: auto; }

@@ -119,3 +119,11 @@
 @media (max-width: 480px) {
   .card-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* P3: one screen, scroll only inside the zone list */
+:host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
+.bestiary-container { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+.bestiary-title { margin: 0 0 var(--spacing-sm); flex: 0 0 auto; }
+.bestiary-help { flex: 0 0 auto; margin-bottom: var(--spacing-sm); }
+.bestiary-help[open] { max-height: 40%; overflow-y: auto; }
+.zones-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: var(--spacing-xs); }
