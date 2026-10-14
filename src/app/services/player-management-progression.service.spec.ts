@@ -200,6 +200,16 @@ describe('PlayerManagementService - progression (D6, D8-D12)', () => {
       expect(slots.get('Feet')?.setId).toBe(setB.id);
     });
 
+    it('keeps the weapon smithing level through a reforge, so the two stack', () => {
+      const weapon = service.player.inventorySet.slots.get('Main Hand')!;
+      weapon.reinforceLevel = 4;
+      service.player.level = 10;
+      service.upgradeWeapon();
+      const reforged = service.player.inventorySet.slots.get('Main Hand')!;
+      expect(reforged.reinforceLevel).toBe(4);
+      expect(reforged.powerMultiplier).toBeCloseTo(reforged.reinforceMultiplier * reforged.reforgeMultiplier, 6);
+    });
+
     it('caps Phoenix Feather starting levels at 50% of the previous peak', () => {
       const r9 = relics.getRelicsSync().find(r => r.id === 'r9')!;
       r9.level = 500;

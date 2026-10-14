@@ -517,7 +517,7 @@ describe('PlayerManagementService', () => {
       service.player.inventorySet.addItem(mythic);
 
       expect(service.nextWeaponTier).toEqual(
-        jasmine.objectContaining({ rarity: 'Mythic', reforgeRank: 1, label: 'Mythic +1' })
+        jasmine.objectContaining({ rarity: 'Mythic', reforgeRank: 1, label: 'Mythic ★1' })
       );
     });
 

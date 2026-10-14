@@ -150,7 +150,7 @@ export class PlayerManagementService {
     }
 
     const rank = weapon.reforgeRank + 1;
-    return { rarity: 'Mythic', reforgeRank: rank, label: `Mythic +${rank}` };
+    return { rarity: 'Mythic', reforgeRank: rank, label: `Mythic ★${rank}` };
   }
 
   get bestiaryKillCount(): number {
@@ -466,6 +466,8 @@ export class PlayerManagementService {
       // Create new player with upgraded weapon
       const reforged = this.itemGeneratorService.upgradeWeapon(oldWeapon as Weapon, newRarity);
       reforged.reforgeRank = newReforgeRank;
+      // Smithing stacks with reforging: the reforged weapon keeps the gold sunk into it.
+      reforged.reinforceLevel = oldWeapon.reinforceLevel ?? 0;
       const old = this.player;
       this.player = new Player(new InventorySet([reforged]), startLevel);
       // D7: the class, skill ranks and unspent points survive a rebirth.

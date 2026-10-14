@@ -417,8 +417,8 @@ describe('Encounter loop', () => {
 
     // Mythic used to end the loop: each reforge must now raise the reforge rank.
     expect(result.rebirths).toBeGreaterThan(0);
-    expect(result.rebirthWeapons[0]).toContain('Mythic +1');
-    if (result.rebirths > 1) expect(result.rebirthWeapons[1]).toContain('Mythic +2');
+    expect(result.rebirthWeapons[0]).toContain('Mythic ★1');
+    if (result.rebirths > 1) expect(result.rebirthWeapons[1]).toContain('Mythic ★2');
     expect(result.weaponRarity).toBe('Mythic');
   });
 });

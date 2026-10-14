@@ -45,9 +45,9 @@ export abstract class Item {
     return this.reinforceMultiplier * this.reforgeMultiplier;
   }
 
-  /** Display label for the item's tier, e.g. "Mythic" or "Mythic +3". */
+  /** Display label for the item's tier, e.g. "Mythic" or "Mythic ★3" (★ = reforge rank; "+N" is smithing). */
   get tierLabel(): string {
-    return this.reforgeRank > 0 ? `${this.rarity} +${this.reforgeRank}` : this.rarity;
+    return this.reforgeRank > 0 ? `${this.rarity} ★${this.reforgeRank}` : this.rarity;
   }
 
   get strength() {
