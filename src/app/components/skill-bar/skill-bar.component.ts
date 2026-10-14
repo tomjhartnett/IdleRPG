@@ -77,7 +77,9 @@ export class SkillBarComponent {
   }
 
   label(s: SkillSlot): string {
-    return `${s.name}: ${s.manaCost} mana, ${s.cooldown.toFixed(1)}s cooldown`;
+    const def = getAbility(s.id);
+    const desc = def ? ` - ${def.description}` : '';
+    return `${s.name}: ${s.manaCost} mana, ${s.cooldown.toFixed(1)}s cooldown${desc}`;
   }
 
   trackById(_: number, s: SkillSlot): string {

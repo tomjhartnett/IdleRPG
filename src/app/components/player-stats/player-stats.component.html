@@ -40,6 +40,8 @@
     </section>
   </div>
   <div class="rows">
+    <!-- Space is always reserved so the Reforge button never moves when this appears. -->
+    <button class="undo-equip" [style.visibility]="canUndoEquip ? 'visible' : 'hidden'" [disabled]="!canUndoEquip" (click)="undoEquip()">Undo Last Equip</button>
     <!-- Always shown. Dulled while locked, but still opens the panel so the player
          can see why it is not available yet. -->
     <button
@@ -54,7 +56,6 @@
       <span class="next-tier" *ngIf="canUpgradeWeapon && nextWeaponTier">→ {{ nextWeaponTier }}</span>
       <span class="lock-hint" *ngIf="!canUpgradeWeapon">Lv {{ reforgeRequiredLevel }}</span>
     </button>
-    <button *ngIf="canUndoEquip" (click)="undoEquip()">Undo Last Equip?</button>
   </div>
 </div>
 

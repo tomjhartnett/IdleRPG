@@ -6,6 +6,7 @@
   </div>
   <div class="skill-list">
   <div *ngFor="let row of skills; trackBy: trackById" class="skill-row" [class.locked]="row.locked"
+       [title]="row.def.name + ': ' + row.def.description + ' (' + row.def.perLevel + ')'"
        (mouseenter)="setHoverSkill(row)" (mouseleave)="removeHoverSkill()">
     <img class="item-picture" [src]="row.def.icon" [alt]="row.def.name">
     <div class="skill-info">
@@ -13,6 +14,9 @@
       <span class="skill-meta" *ngIf="row.def.kind === 'active'">Mana {{ row.manaCost }} &middot; {{ row.def.cooldown }}s cooldown</span>
       <span class="skill-meta" *ngIf="row.def.kind === 'passive'">Passive</span>
       <span class="skill-meta" *ngIf="row.locked">Unlocks at level {{ row.def.unlockLevel }}</span>
+      <span class="skill-desc">{{ row.def.description }}</span>
+      <span class="skill-next" *ngIf="row.rank < row.def.maxLevel">Next rank: {{ row.def.perLevel }}</span>
+      <span class="skill-next max" *ngIf="row.rank >= row.def.maxLevel">Max rank</span>
     </div>
     <span class="skill-level">{{ row.rank }}/{{ row.def.maxLevel }}</span>
     <button type="button" class="add-point" [disabled]="!row.canAdd" (click)="addPoint(row)" [title]="'Next rank costs ' + row.cost + (row.cost === 1 ? ' point' : ' points')">+{{ row.cost > 1 ? ' ' + row.cost : '' }}</button>

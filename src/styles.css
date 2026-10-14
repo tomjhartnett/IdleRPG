@@ -396,3 +396,9 @@ html, body { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Desktop is a single screen: panels scroll inside themselves. Transient effects (floating
+   combat text, banners, toasts) briefly poke past the edge and made page scrollbars flicker. */
+@media (min-width: 900px) {
+  html, body { height: 100%; overflow: hidden; }
+}
