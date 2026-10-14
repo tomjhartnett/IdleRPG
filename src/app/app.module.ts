@@ -28,6 +28,8 @@ import {RelicPageComponent} from "./components/relic-page/relic-page.component";
 import {PrestigePageComponent} from "./components/prestige-page/prestige-page.component";
 import {MainMenuComponent} from "./components/main-menu/main-menu.component";
 import {DevPageComponent} from "./components/dev-page/dev-page.component";
+import { FloatingTextComponent } from './components/combat-fx/floating-text/floating-text.component';
+import { FxBannerComponent } from './components/combat-fx/fx-banner/fx-banner.component';
 import { CompactNumberPipe } from './pipes/compact-number.pipe';
 import { RarityColorPipe, RarityLabelPipe } from './pipes/rarity.pipes';
 import { SetConversionComponent } from './components/set-conversion/set-conversion.component';
@@ -59,6 +61,8 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     PrestigePageComponent,
     MainMenuComponent,
     DevPageComponent,
+    FloatingTextComponent,
+    FxBannerComponent,
     CompactNumberPipe,
     RarityColorPipe,
     RarityLabelPipe,

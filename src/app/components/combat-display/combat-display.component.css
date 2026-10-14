@@ -1,29 +1,38 @@
 .combat-display-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  height: 100%;
+  min-width: 0;
+}
+
+.fx-banner { position: absolute; top: 8px; left: 0; right: 0; z-index: 10; }
+
+.gate-banner {
+  display: flex; align-items: center; gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--danger);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .combat-container {
-  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   gap: var(--spacing-md);
 }
 
-.filter-area {
-  flex: 0 0 auto;
-}
-
-
 .combat-section {
-  width: 33.33%;
+  flex: 1 1 0;
+  min-width: 0;
   box-sizing: border-box;
   text-align: center;
 }
 
-.player-section, .monster-section {
+.player-section, .monster-section, .log-section {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
@@ -31,15 +40,9 @@
   box-shadow: var(--shadow-md);
 }
 
-.attack-section {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-md);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: var(--shadow-md);
+.monster-section.boss {
+  border: 2px solid var(--danger);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
 }
 
 .name {
@@ -47,105 +50,95 @@
   font-weight: bold;
   padding: var(--spacing-sm);
   color: var(--accent);
+  overflow-wrap: anywhere;
 }
+
+.boss-plate {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0 0 var(--spacing-sm);
+  padding: 4px 12px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(90deg, #7f1d1d, var(--danger), #7f1d1d);
+  border-radius: var(--border-radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 6px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-sizing: border-box;
+  background: var(--bg-tertiary);
+}
+.player-section .portrait { border-color: var(--primary-light); }
+
+.bar-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: var(--spacing-sm); }
 
 .mana-bar, .health-bar {
   background: var(--bg-tertiary);
-  height: 20px;
+  height: 22px;
   width: 100%;
   position: relative;
   overflow: hidden;
   border-radius: var(--border-radius-sm);
   border: 1px solid var(--border-color);
+  box-sizing: border-box;
 }
-
-.mana-bar {
-  margin-top: var(--spacing-sm);
+.red-bar { background: var(--danger); height: 100%; transition: width 0.15s linear; }
+.blue-bar { background: var(--primary-light); height: 100%; transition: width 0.15s linear; }
+.bar-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000;
 }
+.level-text { margin-top: var(--spacing-sm); color: var(--text-secondary); }
 
-.health-bar div {
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: linear-gradient(90deg, #ef4444, #dc2626);
-  transition: width 0.3s ease;
-}
+.log-section { display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.combat-log { list-style: none; margin: 0; padding: 0; text-align: left; font-size: 14px; }
+.combat-log li { padding: 2px 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.combat-log li.old { opacity: 0.55; }
+.combat-log li.empty { color: var(--text-muted); font-style: italic; }
 
-.mana-bar div {
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: linear-gradient(90deg, #3b82f6, #2563eb);
-  transition: width 0.3s ease;
-}
-
-.health-text {
-  color: var(--text-primary);
-  font-weight: 500;
-  position: relative;
-  z-index: 1;
-}
-
-.attack-list {
-  width: 80%;
-}
-
-.attack-list div.fade-out {
-  opacity: 0.5;
-}
-
-.attack-entry {
-  display: flex;
-  justify-content: space-between;
-  padding: var(--spacing-xs) 0;
-}
-
-.left-column, .right-column {
-  flex: 1;
-}
-
-.damage {
-  font-weight: bold;
-  color: var(--danger);
-}
-
-.arrow {
-  font-size: 18px;
-  color: var(--accent);
-}
-
-.item-picture {
-  height: 100px;
-  width: 100px;
+.recovering-overlay {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: rgba(15, 23, 42, 0.85);
   border-radius: var(--border-radius);
-  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.countdown { font-size: 28px; color: var(--accent-light); }
+
+.loot-reveal {
+  display: flex; align-items: center; justify-content: center; gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-card);
+  border: 2px solid var(--glow, var(--border-color));
+  border-radius: var(--border-radius);
+  box-shadow: 0 0 18px var(--glow, transparent);
+  animation: loot-pop 0.45s ease-out;
+}
+.loot-label { color: var(--text-muted); }
+.loot-name { font-weight: 800; }
+
+@keyframes loot-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { transform: scale(1.08); }
+  100% { opacity: 1; transform: none; }
 }
 
-.dodge {
-  font-style: italic;
-  color: var(--text-muted);
-  animation: dodge-shake 250ms ease-in-out;
-  opacity: 0.7;
+@media (max-width: 899px) {
+  .combat-container { flex-direction: column; }
+  .combat-section { flex: 0 0 auto; width: 100%; }
+  .log-section { order: 3; }
+  .portrait { margin: 0 auto; }
 }
 
-.crit {
-  font-style: italic;
-  color: #ff9966;
-  text-shadow: 0 0 5px #ff9966;
-  animation: crit-pop 300ms ease-out;
+@media (prefers-reduced-motion: reduce) {
+  .loot-reveal { animation: none; }
+  .red-bar, .blue-bar { transition: none; }
 }
-
-@keyframes dodge-shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
-}
-
-@keyframes crit-pop {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
-}
-

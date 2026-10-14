@@ -1,12 +1,23 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, DoCheck, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
 import { Item } from '../../models/item.model';
+import { creatureImageUrl, heroImageUrl } from '../../data/creature-art';
+import { FxEvent, LOG_CAP, NewEventTracker, logLine } from '../combat-fx/combat-log';
+import { rarityColor } from '../../pipes/rarity';
+
+interface Banner { text: string; icon: string; kind: 'levelup' | 'zone' | 'boss'; }
+
+const RARITY_VAR: Record<string, string> = {
+  Common: 'var(--rarity-common)', Uncommon: 'var(--rarity-uncommon)', Rare: 'var(--rarity-rare)',
+  Epic: 'var(--rarity-epic)', Legendary: 'var(--rarity-legendary)', Mythic: 'var(--rarity-mythic)',
+  Boss: 'var(--danger)'
+};
 
 @Component({
   selector: 'app-combat-display',
   templateUrl: './combat-display.component.html',
   styleUrls: ['./combat-display.component.css']
 })
-export class CombatDisplayComponent {
+export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   @Input() playerName: string = '';
   @Input() playerCurrentHP: number = 0;
   @Input() playerMaxHP: number = 0;
@@ -14,16 +25,30 @@ export class CombatDisplayComponent {
   @Input() playerMaxMana: number = 0;
   @Input() playerHealthPercentage: number = 0;
   @Input() playerManaPercentage: number = 0;
+  @Input() playerLevel: number = 0;
+  /** hero_warrior, hero_rogue or hero_mage. Another lane binds this once classes exist. */
+  @Input() heroClassId: string = 'warrior';
 
   @Input() monsterName: string = '';
   @Input() monsterCurrentHP: number = 0;
   @Input() monsterMaxHP: number = 0;
   @Input() monsterHealthPercentage: number = 0;
   @Input() monsterLevel: string | number = 0;
+  /** Kept for compatibility; the portrait now comes from the creature name. */
   @Input() monsterImage: string = '';
   @Input() monsterBorderColor: string = '#000000';
+  @Input() monsterRarity: string = 'Common';
 
-  @Input() recentAttacksDisplay: any[] = [];
+  /** Combat events, oldest first. `source` names the side that was hit. */
+  @Input() events: FxEvent[] = [];
+
+  @Input() phase: string = 'fighting';
+  @Input() recoveryRemaining: number = 0;
+  @Input() isBossGated: boolean = false;
+  @Input() gateBossName: string = '';
+  @Input() gateLevel: number = 0;
+  @Input() zoneName: string = '';
+  @Input() lastBossClear: { level: number } | null = null;
 
   @Input() rewardItem: Item | null | undefined = null;
   @Input() combatActive: boolean = true;
@@ -32,6 +57,65 @@ export class CombatDisplayComponent {
   @Output() equipClicked = new EventEmitter<void>();
   @Output() discardClicked = new EventEmitter<void>();
   @Output() retryClicked = new EventEmitter<void>();
+
+  log: string[] = [];
+  banner: Banner | null = null;
+  lootKey = 0;
+  private tracker = new NewEventTracker();
+  private bannerTimer: any = null;
+  private prevLevel = 0;
+  private prevZone = '';
+  private prevClear: object | null = null;
+
+  get heroImage(): string { return heroImageUrl(this.heroClassId); }
+  get monsterPortrait(): string { return creatureImageUrl(this.monsterName); }
+  get isBoss(): boolean { return this.monsterRarity === 'Boss'; }
+  get frameColor(): string { return RARITY_VAR[this.monsterRarity] ?? this.monsterBorderColor; }
+  get recovering(): boolean { return this.phase === 'recovering'; }
+  get visibleLog(): string[] { return this.log.slice(-8); }
+  get rewardColor(): string { return this.rewardItem ? rarityColor(this.rewardItem) : 'transparent'; }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['playerLevel']) {
+      if (this.prevLevel > 0 && this.playerLevel > this.prevLevel) {
+        this.show({ text: `Level ${this.playerLevel}!`, icon: '', kind: 'levelup' });
+      }
+      this.prevLevel = this.playerLevel;
+    }
+    if (changes['zoneName']) {
+      if (this.prevZone && this.zoneName && this.zoneName !== this.prevZone) {
+        this.show({ text: this.zoneName, icon: 'assets/gen/ui/ui_zones.webp', kind: 'zone' });
+      }
+      this.prevZone = this.zoneName;
+    }
+    if (changes['lastBossClear']) {
+      if (this.prevClear !== null && this.lastBossClear && this.lastBossClear !== this.prevClear) {
+        this.show({ text: `Boss defeated! Level ${this.lastBossClear.level} unlocked`, icon: 'assets/gen/ui/ui_boss.webp', kind: 'boss' });
+      }
+      this.prevClear = this.lastBossClear;
+    }
+    if (changes['rewardItem'] && this.rewardItem) this.lootKey++;
+  }
+
+  ngDoCheck(): void {
+    const fresh = this.tracker.take(this.events);
+    if (!fresh.length) return;
+    for (const e of fresh) {
+      const line = logLine(e, this.monsterName || 'Monster');
+      if (line) this.log.push(line);
+    }
+    if (this.log.length > LOG_CAP) this.log = this.log.slice(-LOG_CAP);
+  }
+
+  private show(b: Banner): void {
+    this.banner = b;
+    clearTimeout(this.bannerTimer);
+    this.bannerTimer = setTimeout(() => (this.banner = null), 2600);
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.bannerTimer);
+  }
 
   equip(): void {
     this.equipClicked.emit();
@@ -45,4 +129,3 @@ export class CombatDisplayComponent {
     this.retryClicked.emit();
   }
 }
-
