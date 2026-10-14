@@ -59,15 +59,17 @@ Wave 3: set-bonus effects · balance pass with the simulation · docs. (The rete
 
 ## State (2026-10-14)
 
-- Merged on `claude/overhaul` (tip e351382, gate green: 1252 tests, prod build OK): engine, persistence,
-  progression, ui-hygiene, retention, art-items, offline, game-feel, bestiary, header, classes, tutorials, docs,
-  sets, audio, polish, menu, advisor (records/titles/wall advisor services), wiring, rested-loot.
-- Branch lane/balance (0d9dc7b) is NOT merged: it has one order-dependent sim failure. W4-A balance2 continues on
-  top of it (slot-1) and will be merged instead.
-- Running: W4-A balance2 (slot-1, Opus), W4-B retention-ui (slot-2), W4-C content (slot-3), W3-E smoke (slot-6).
+- DONE. Every lane is merged on `claude/overhaul` (tip 7f2f03e): gate green (1298 tests, prod build OK) and
+  `npm run smoke` passes (a hands-off new game goes from level 2 to 20 in 30 s at 5x, 0 console errors).
+- Not pushed and not merged into master: that is the owner's call.
 - Art: all 11 sheets exported (14 paid calls, owner-approved 10 + 4). See art-pipeline/README.md.
-- Retention analysis: docs/overhaul/RETENTION.md (patches A-G). A, B, D, F, G services merged; C, E in W4-C;
-  UI for A, B, D, F, G in W4-B.
-- Left after these: merge them, run `npm run smoke`, refresh docs/GAME_OVERVIEW for the new systems, final report.
+- Retention analysis and patches A-G: docs/overhaul/RETENTION.md (all shipped).
+- Open follow-ups, none blocking:
+  - Reforge ranks 4-5 take 62-68% of the previous run's fights to reach the old wall (target was 60%).
+  - Class fights-to-60 still swing on boss luck; parity is asserted before the first boss and on walls.
+  - Component CSS budget warnings in `ng build` (warnings only).
+  - Loot-rarity sound pitch only fires for set pieces (item drops other than sets do not carry rarity to audio).
+- Leftovers in `.claude/worktrees/` besides the slots: screenshot folders (`polish-shots*`) and logs from lanes.
+  An untracked `scratch-menu.log` is in the repo root. Delete only with the owner's OK.
 - Slots: `.claude/worktrees/slot-1..8` (npm installed; permanent; never deleted).
 - Gate: `npx ng test --watch=false` and `npx ng build` (production) must both pass.
