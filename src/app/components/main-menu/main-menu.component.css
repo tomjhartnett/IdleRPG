@@ -3,12 +3,12 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: var(--bg-primary);
   padding: 20px;
 }
 
 .menu-container {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-card);
   border-radius: 16px;
   padding: 40px;
   max-width: 800px;
@@ -20,14 +20,14 @@
   text-align: center;
   font-size: 48px;
   margin-bottom: 40px;
-  color: #1e3c72;
+  color: var(--text-primary);
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .save-slots h2 {
   text-align: center;
   margin-bottom: 24px;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .slot-list {
@@ -37,8 +37,8 @@
 }
 
 .save-slot {
-  background: white;
-  border: 2px solid #ddd;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
   border-radius: 8px;
   padding: 16px;
   cursor: pointer;
@@ -46,14 +46,14 @@
 }
 
 .save-slot:hover {
-  border-color: #2a5298;
-  box-shadow: 0 4px 12px rgba(42, 82, 152, 0.2);
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   transform: translateY(-2px);
 }
 
 .save-slot.empty {
   border-style: dashed;
-  background: #f9f9f9;
+  background: var(--bg-tertiary);
 }
 
 .slot-header {
@@ -65,13 +65,13 @@
 
 .slot-number {
   font-weight: bold;
-  color: #2a5298;
+  color: var(--primary-light);
   font-size: 18px;
 }
 
 .delete-btn {
-  background: #e74c3c;
-  color: white;
+  background: var(--danger);
+  color: var(--text-primary);
   border: none;
   border-radius: 50%;
   width: 28px;
@@ -85,7 +85,7 @@
 }
 
 .delete-btn:hover {
-  background: #c0392b;
+  background: var(--danger);
 }
 
 .save-info {
@@ -96,12 +96,12 @@
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 4px;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .save-date {
   font-size: 14px;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .empty-slot {
@@ -111,7 +111,7 @@
 
 .new-game-text {
   font-size: 20px;
-  color: #2a5298;
+  color: var(--primary-light);
   font-weight: 600;
 }
 
@@ -121,12 +121,12 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: var(--bg-primary);
   padding: 20px;
 }
 
 .selection-container {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-card);
   border-radius: 16px;
   padding: 40px;
   max-width: 1200px;
@@ -138,7 +138,7 @@
   text-align: center;
   font-size: 36px;
   margin-bottom: 32px;
-  color: #1e3c72;
+  color: var(--text-primary);
 }
 
 .class-list {
@@ -149,28 +149,28 @@
 }
 
 .class-card {
-  background: white;
-  border: 3px solid #ddd;
+  background: var(--bg-tertiary);
+  border: 3px solid var(--border-color);
   border-radius: 12px;
   padding: 24px;
   transition: all 0.3s ease;
 }
 
 .class-card:hover {
-  border-color: #2a5298;
-  box-shadow: 0 4px 12px rgba(42, 82, 152, 0.2);
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .class-name {
   font-size: 28px;
   margin-bottom: 12px;
-  color: #2a5298;
+  color: var(--primary-light);
   text-align: center;
 }
 
 .class-description {
   font-size: 14px;
-  color: #666;
+  color: var(--text-secondary);
   margin-bottom: 16px;
   text-align: center;
   min-height: 40px;
@@ -179,14 +179,14 @@
 .class-stats {
   margin: 16px 0;
   padding: 16px;
-  background: #f9f9f9;
+  background: var(--bg-tertiary);
   border-radius: 8px;
 }
 
 .class-stats h3 {
   font-size: 16px;
   margin-bottom: 12px;
-  color: #333;
+  color: var(--text-primary);
   text-align: center;
 }
 
@@ -203,17 +203,17 @@
 }
 
 .stat-name {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
 .stat-value {
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .stat-value.primary {
-  color: #2a5298;
+  color: var(--primary-light);
   font-weight: 700;
   font-size: 16px;
 }
@@ -222,8 +222,8 @@
   text-align: center;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid #ddd;
-  color: #2a5298;
+  border-top: 1px solid var(--border-color);
+  color: var(--primary-light);
   font-size: 14px;
 }
 
@@ -232,34 +232,34 @@
   width: 100%;
   margin-top: 16px;
   padding: 14px 24px;
-  background: #27ae60;
-  color: white;
+  background: var(--success);
+  color: var(--text-primary);
   border: none;
   border-radius: 8px;
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .select-class-btn:hover {
-  background: #229954;
+  background: var(--success);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
 }
 
 .select-class-btn:active {
   transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(39, 174, 96, 0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .cancel-btn {
   display: block;
   margin: 0 auto;
   padding: 12px 32px;
-  background: #95a5a6;
-  color: white;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
   border: none;
   border-radius: 8px;
   font-size: 16px;
@@ -268,6 +268,31 @@
 }
 
 .cancel-btn:hover {
-  background: #7f8c8d;
+  background: var(--border-color);
 }
 
+
+/* Slot cards: the main area is a real button */
+.save-slot { display: flex; flex-direction: column; gap: 8px; cursor: default; }
+.slot-main {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%;
+  background: transparent; color: var(--text-primary); border: none; padding: 0; font: inherit; text-align: left; cursor: pointer;
+}
+.slot-main:focus-visible, .action-btn:focus-visible, .import-label:focus-within {
+  outline: 2px solid var(--primary-light); outline-offset: 2px;
+}
+.save-info { display: flex; flex-direction: column; gap: 2px; }
+.slot-actions, .confirm-delete { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--text-secondary); }
+.action-btn {
+  background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm); padding: 4px 10px; font: inherit; cursor: pointer;
+}
+.action-btn:hover { border-color: var(--primary-light); }
+.action-btn.danger { background: var(--danger); border-color: var(--danger); }
+.import-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.import-label { position: relative; }
+.save-slot.damaged { border-color: var(--danger); }
+.damaged-info { display: flex; flex-direction: column; gap: 2px; }
+.damaged-title { color: var(--danger); font-weight: bold; }
+.damaged-hint, .slot-notice { color: var(--text-secondary); font-size: 0.9em; }
+.slot-notice.error { color: var(--danger); }

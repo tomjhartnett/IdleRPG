@@ -10,7 +10,7 @@ import {
   deserializeVault,
   SetVault
 } from './set-vault.model';
-import { Item } from './item.model';
+import { Item, Weapon } from './item.model';
 import { ItemGeneratorService } from '../services/item-generator.service';
 import { TestBed } from '@angular/core/testing';
 
@@ -357,5 +357,31 @@ describe('SetVault Model', () => {
       expect(vaultItem!.level).toBe(10);
     });
   });
-});
 
+  describe('vault persistence and swapping', () => {
+    it('restores Weapon subclass instances after serialize/deserialize', () => {
+      addOrUpgradeSetItem(vault, setItem1);
+      const restored = deserializeVault(JSON.parse(JSON.stringify(serializeVault(vault))));
+      const item = restored.sets['flame_set']['Main Hand']!;
+      expect(item instanceof Weapon).toBeTrue();
+      expect(item.level).toBe(10);
+    });
+
+    it('still reads a legacy raw-item vault', () => {
+      addOrUpgradeSetItem(vault, setItem1);
+      const legacy = JSON.parse(JSON.stringify({ sets: vault.sets, lastModified: 1 }));
+      const restored = deserializeVault(legacy);
+      expect(restored.sets['flame_set']['Main Hand'] instanceof Weapon).toBeTrue();
+    });
+
+    it('swapSetItem keeps the reinforcement of both pieces', () => {
+      setItem1.reinforceLevel = 4;
+      addOrUpgradeSetItem(vault, setItem1);
+      setItem2.reinforceLevel = 2;
+      const equipped = swapSetItem(vault, 'flame_set', 'Main Hand', setItem2)!;
+      expect(equipped.reinforceLevel).toBe(4);
+      expect(vault.sets['flame_set']['Main Hand']!.reinforceLevel).toBe(2);
+      expect(vault.sets['flame_set']['Main Hand']!.level).toBe(20);
+    });
+  });
+});

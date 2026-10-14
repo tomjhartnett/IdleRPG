@@ -107,14 +107,14 @@ export class TutorialService implements OnDestroy {
           id: 'smithing-2',
           title: 'Reinforcement',
           description: 'Reinforcing items makes them stronger. Each level adds 10% to stats!',
-          targetElement: '.smithing-container',
+          targetElement: '.smithing-page',
           position: 'top'
         },
         {
           id: 'smithing-3',
           title: 'Gold Cost',
           description: 'Upgrading costs gold. Spend wisely on your best items!',
-          targetElement: '.smithing-container',
+          targetElement: '.smithing-page',
           position: 'top'
         }
       ]

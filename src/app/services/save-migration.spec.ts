@@ -36,11 +36,11 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
   });
 
   describe('Versioning', () => {
-    it('should save with current version (v2)', () => {
+    it('should save with current version (v3)', () => {
       service.save(0);
       const saved = service.load(0);
 
-      expect(saved?.version).toBe(2);
+      expect(saved?.version).toBe(3);
     });
 
     it('should include timestamp in save data', () => {
@@ -76,12 +76,13 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
         localStorage.setItem('idleRpg_save_0', JSON.stringify(data));
       }
 
-      // Should still load but log warning (captured in console)
+      // A tampered save with no backup is reported damaged, never applied
       const spyConsole = spyOn(console, 'error');
       const loaded = service.load(0);
 
-      expect(loaded).toBeTruthy();
-      expect(spyConsole).toHaveBeenCalledWith(jasmine.stringContaining('checksum'));
+      expect(loaded).toBeNull();
+      expect(service.isCorrupt(0)).toBeTrue();
+      expect(spyConsole).toHaveBeenCalledWith(jasmine.stringContaining('damaged'));
     });
 
     it('should have different checksums for different data', () => {
@@ -98,16 +99,11 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
   });
 
   describe('Atomic Writes', () => {
-    it('should use temp key during save', () => {
-      // Spy on localStorage.setItem to see if temp key is used
-      const setItemSpy = spyOn(localStorage, 'setItem').and.callThrough();
-
+    it('should rotate the previous good save into a backup', () => {
       service.save(0);
-
-      const calls = setItemSpy.calls.all();
-      const tempKeyCalls = calls.filter(call => call.args[0].includes('_temp'));
-
-      expect(tempKeyCalls.length).toBeGreaterThan(0);
+      expect(localStorage.getItem('idleRpg_save_0_backup')).toBeNull();
+      service.save(0);
+      expect(localStorage.getItem('idleRpg_save_0_backup')).not.toBeNull();
     });
 
     it('should verify write before finalizing', () => {
@@ -118,25 +114,10 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
       expect(localStorage.getItem('idleRpg_save_0')).not.toBeNull();
     });
 
-    it('should rollback on write failure', () => {
-      // Mock localStorage to fail verification
-      const originalSetItem = localStorage.setItem.bind(localStorage);
-      let callCount = 0;
-
-      spyOn(localStorage, 'setItem').and.callFake(function(key: string, value: string) {
-        callCount++;
-        if (callCount === 1) {
-          // First call (temp) succeeds
-          originalSetItem(key, value);
-        } else {
-          // Verification would fail - skip final write
-        }
-      });
-
-      spyOn(localStorage, 'getItem').and.returnValue(null); // Simulates verification failure
-
-      const result = service.save(0);
-      expect(result).toBe(false); // Should fail
+    it('should report failure when storage throws', () => {
+      spyOn(console, 'error');
+      spyOn(Storage.prototype, 'setItem').and.throwError('denied');
+      expect(service.save(0)).toBe(false);
     });
   });
 
@@ -161,7 +142,7 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
 
       const loaded = service.load(0);
 
-      expect(loaded?.version).toBe(2); // Should migrate all the way to current
+      expect(loaded?.version).toBe(3); // Should migrate all the way to current
       expect(loaded?.highestMonsterLevelKilled).toBe(0); // Added in v1
     });
 
@@ -213,7 +194,7 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
 
       const loaded = service.load(0);
 
-      expect(loaded?.version).toBe(2);
+      expect(loaded?.version).toBe(3);
       expect(loaded?.activeModifiers).toBeDefined();
       expect(loaded?.modifierSnapshot).toBeDefined();
     });
@@ -268,7 +249,7 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
 
       const loaded = service.load(0);
 
-      expect(loaded?.version).toBe(2);
+      expect(loaded?.version).toBe(3);
       expect(loaded?.highestMonsterLevelKilled).toBe(0); // From v0→v1
       expect(loaded?.activeModifiers).toBeDefined(); // From v1→v2
     });
@@ -398,7 +379,7 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
       const loaded = service.load(0);
 
       expect(loaded).toBeTruthy();
-      expect(loaded?.version).toBe(2);
+      expect(loaded?.version).toBe(3);
     });
   });
 
@@ -423,7 +404,7 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
       const loaded = service.load(0);
 
       expect(loaded).toBeTruthy();
-      expect(loaded?.version).toBe(2); // Should migrate from v0
+      expect(loaded?.version).toBe(3); // Should migrate from v0
     });
   });
 
@@ -440,3 +421,54 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
   });
 });
 
+describe('Save migration v2 to v3', () => {
+  let service: GameSaveService;
+
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [{ provide: TutorialService, useValue: createTutorialServiceMock() }]
+    });
+    service = TestBed.inject(GameSaveService);
+  });
+
+  afterEach(() => localStorage.clear());
+
+  it('defaults every field added since v2 and gives items a reforge rank', () => {
+    const v2 = {
+      version: 2,
+      timestamp: 1,
+      player: {
+        level: 3, xp: 0, skillPoints: 0, skills: [],
+        inventory: { slots: [{ slot: 'Head', item: { type: 'Armor', name: 'Hat', slot: 'Head', level: 1 } }] }
+      },
+      gold: 1, totalKills: 0, smithingUnlocked: false, relicsUnlocked: false, prestigeUnlocked: false,
+      bestiary: {}, highestMonsterLevelKilled: 0, relics: [], equippedRelicId: null, prestigePath: null,
+      activeModifiers: [], modifierSnapshot: null
+    };
+    localStorage.setItem('idleRpg_save_0', JSON.stringify(v2));
+    const loaded = service.load(0)!;
+    expect(loaded.version).toBe(3);
+    expect(loaded.tutorialProgress).toBeNull();
+    expect(loaded.featureUnlocks).toBeNull();
+    expect(loaded.runHistory).toBeNull();
+    expect(loaded.encounter).toBeNull();
+    expect(loaded.setTokens).toBe(0);
+    expect(loaded.researchCredits).toBe(0);
+    expect(loaded.player.inventory.slots[0].item.reforgeRank).toBe(0);
+  });
+
+  it('keeps values that were already present', () => {
+    const v2 = {
+      version: 2, timestamp: 1,
+      player: { level: 3, xp: 0, skillPoints: 0, skills: [], inventory: { slots: [] } },
+      gold: 1, totalKills: 0, smithingUnlocked: false, relicsUnlocked: false, prestigeUnlocked: false,
+      bestiary: {}, highestMonsterLevelKilled: 0, relics: [], equippedRelicId: null, prestigePath: null,
+      setTokens: 12, encounter: { policy: 'Bold' }
+    };
+    localStorage.setItem('idleRpg_save_0', JSON.stringify(v2));
+    const loaded = service.load(0)!;
+    expect(loaded.setTokens).toBe(12);
+    expect(loaded.encounter).toEqual({ policy: 'Bold' });
+  });
+});

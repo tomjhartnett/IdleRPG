@@ -2,8 +2,8 @@
   <div class="menu-container">
     <h1 class="game-title">Idle RPG</h1>
 
-    <div class="dev-tools-button">
-      <button class="btn-dev" (click)="goToDevTools()">⚙️ Dev Tools</button>
+    <div class="dev-tools-button" *ngIf="showDevTools">
+      <button type="button" class="btn-dev" (click)="goToDevTools()">Dev Tools</button>
     </div>
 
     <div class="save-slots">
@@ -12,28 +12,49 @@
       <div class="slot-list">
         <div *ngFor="let slot of saveSlots" class="save-slot"
              [class.empty]="!slot.exists"
-             (click)="slot.exists ? onLoadGame(slot.slot) : onNewGame(slot.slot)">
+             [class.damaged]="slot.corrupt">
 
-          <div class="slot-header">
+          <button type="button" *ngIf="!slot.corrupt" class="slot-main"
+                  (click)="slot.exists ? onLoadGame(slot.slot) : onNewGame(slot.slot)">
             <span class="slot-number">Slot {{ slot.slot + 1 }}</span>
-            <button *ngIf="slot.exists"
-                    class="delete-btn"
-                    (click)="onDeleteSave(slot.slot, $event)"
-                    title="Delete Save">
-              ×
-            </button>
+            <span *ngIf="slot.exists" class="save-info">
+              <span class="save-title">{{ getSlotTitle(slot) }}</span>
+              <span class="save-date">{{ formatDate(slot.metadata!.timestamp) }}</span>
+            </span>
+            <span *ngIf="!slot.exists" class="new-game-text">+ New Game</span>
+          </button>
+
+          <div *ngIf="slot.corrupt" class="damaged-info" role="alert">
+            <span class="slot-number">Slot {{ slot.slot + 1 }}</span>
+            <span class="damaged-title">This save is damaged</span>
+            <span class="damaged-hint">
+              {{ slot.hasBackup ? 'A backup from an earlier save is available.' : 'No usable backup was found.' }}
+            </span>
           </div>
 
-          <div class="slot-content">
-            <div *ngIf="slot.exists" class="save-info">
-              <div class="save-title">{{ getSlotTitle(slot) }}</div>
-              <div class="save-date">{{ formatDate(slot.metadata!.timestamp) }}</div>
-            </div>
-
-            <div *ngIf="!slot.exists" class="empty-slot">
-              <span class="new-game-text">+ New Game</span>
-            </div>
+          <div class="slot-actions">
+            <button type="button" *ngIf="slot.corrupt && slot.hasBackup" class="action-btn"
+                    (click)="onRestoreBackup(slot.slot)">Restore backup</button>
+            <button type="button" *ngIf="slot.exists && !slot.corrupt" class="action-btn"
+                    (click)="onExport(slot.slot)">Export</button>
+            <label class="action-btn import-label">
+              Import
+              <input type="file" accept="application/json,.json" class="import-input"
+                     (change)="onImportFile(slot.slot, $event)"
+                     [attr.aria-label]="'Import save into slot ' + (slot.slot + 1)">
+            </label>
+            <button type="button" *ngIf="slot.exists && confirmingDelete !== slot.slot"
+                    class="action-btn danger" (click)="onDeleteSave(slot.slot)">Delete</button>
           </div>
+
+          <div *ngIf="confirmingDelete === slot.slot" class="confirm-delete" role="alertdialog">
+            <span>Delete this save for good?</span>
+            <button type="button" class="action-btn danger" (click)="confirmDelete(slot.slot)">Yes, delete</button>
+            <button type="button" class="action-btn" (click)="cancelDelete()">Keep it</button>
+          </div>
+
+          <div *ngIf="notice && notice.slot === slot.slot" class="slot-notice"
+               [class.error]="notice.error" role="status">{{ notice.text }}</div>
         </div>
       </div>
     </div>
