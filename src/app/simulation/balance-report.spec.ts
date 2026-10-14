@@ -1,4 +1,4 @@
-import { runSimulation } from './sim-engine';
+import { classParity, runSimulation } from './sim-engine';
 import { SimConfig, SimResult } from './sim-types';
 
 /**
@@ -164,6 +164,19 @@ describe('Balance report', () => {
 
     expect(true).toBe(true);
   });
+  it('prints CLASS PARITY (wall and fights to 60 per class, seeds 1-3)', () => {
+    line('');
+    line('='.repeat(100));
+    line('CLASS PARITY - Balanced, rank 0, median of seeds 1-3');
+    line('='.repeat(100));
+    line('class    wall(median)  per seed        fights-to-60(median)  per seed');
+    for (const r of classParity([1, 2, 3])) {
+      line(r.playerClass.padEnd(9) + String(r.wallMedian).padEnd(14) + r.walls.join(' / ').padEnd(16) +
+        String(r.fightsMedian).padEnd(22) + r.fightsTo60.join(' / '));
+    }
+    expect(true).toBe(true);
+  });
+
   it('prints the wall level by reforge rank', () => {
     line('');
     line('='.repeat(100));

@@ -1,12 +1,19 @@
 <div class="skill-container">
-  <div class="skill-row">
-    <p>Available skill points: {{ availableSkillPoints }}</p>
+  <div class="skill-row skill-header">
+    <p>{{ className }} skills - available points: <strong>{{ availableSkillPoints }}</strong></p>
+    <button type="button" class="respec-btn" [disabled]="!canRespec" (click)="respec()"
+            title="Refund every spent point">Reset skills ({{ respecCost }} gold)</button>
   </div>
-  <div *ngFor="let skill of skills" class="skill-row" (mouseenter)="setHoverSkill(skill)" (mouseleave)="removeHoverSkill()">
-    <input type="checkbox" [checked]="skill.isEnabled" (click)="toggleEnabled(skill)"/>
-    <img class="item-picture" src="/assets/images/{{skill.image}}.jfif" alt="{{skill.image}}">
-    <span class="skill-level">{{ skill.level }}</span>
-    <button [disabled]="skill.level <= 1" (click)="removePoint(skill)">-</button>
-    <button [disabled]="availableSkillPoints <= 0" (click)="addPoint(skill)">+</button>
+  <div *ngFor="let row of skills; trackBy: trackById" class="skill-row" [class.locked]="row.locked"
+       (mouseenter)="setHoverSkill(row)" (mouseleave)="removeHoverSkill()">
+    <img class="item-picture" [src]="row.def.icon" [alt]="row.def.name">
+    <div class="skill-info">
+      <span class="skill-name">{{ row.def.name }}</span>
+      <span class="skill-meta" *ngIf="row.def.kind === 'active'">Mana {{ row.manaCost }} &middot; {{ row.def.cooldown }}s cooldown</span>
+      <span class="skill-meta" *ngIf="row.def.kind === 'passive'">Passive</span>
+      <span class="skill-meta" *ngIf="row.locked">Unlocks at level {{ row.def.unlockLevel }}</span>
+    </div>
+    <span class="skill-level">{{ row.rank }}/{{ row.def.maxLevel }}</span>
+    <button type="button" class="add-point" [disabled]="!row.canAdd" (click)="addPoint(row)">+</button>
   </div>
 </div>

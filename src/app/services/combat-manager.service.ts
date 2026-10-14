@@ -18,6 +18,8 @@ import {RunHistoryService} from "./run-history.service";
 import {EncounterService} from "./encounter.service";
 import {EncounterPlan} from "../models/encounter.model";
 import {FightEngine, FightEvent, FightOutcome, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile} from "../engine/fight-engine";
+import {GameEventsService} from "./game-events.service";
+import {zoneForLevel} from "../engine/zones";
 import {
   BossPayout, WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
 } from "../engine/rewards";
@@ -92,6 +94,8 @@ export class CombatManagerService implements OnDestroy {
   _currentMonster: Monster = new Monster(1, "Common");
   _currentMonsterWeapon: Weapon = this.itemGeneratorService.generateItem(1, "Common", "Main Hand") as Weapon;
   recentAttacks: { damage: number, source: 'player' | 'monster', timestamp: number, wasCrit: boolean }[] = [];
+  /** Ability casts and status changes from recent fights (D7), newest last, for the combat UI. */
+  recentAbilityEvents: (Extract<FightEvent, { type: 'ability' | 'status' }> & { timestamp: number })[] = [];
   _rewardItem: Item | undefined;
   autoEquipRewardName: string | undefined;
   combatEnded = false;
@@ -167,7 +171,8 @@ export class CombatManagerService implements OnDestroy {
     private tutorialService: TutorialService,
     private featureUnlockService: FeatureUnlockService,
     private runHistory: RunHistoryService,
-    private encounterService: EncounterService
+    private encounterService: EncounterService,
+    private gameEvents: GameEventsService = new GameEventsService()
   ) {
     this.tutorialSubscription = this.tutorialService.getCurrentTutorial().subscribe(tutorial => {
       this.tutorialActive = !!tutorial;
@@ -279,6 +284,10 @@ export class CombatManagerService implements OnDestroy {
     if (!events.length) return;
     const now = Date.now();
     for (const e of events) {
+      if (e.type === 'ability' || e.type === 'status') {
+        this.recentAbilityEvents.push({ ...e, timestamp: now });
+        continue;
+      }
       if (e.type !== 'attack') continue;
       // Legacy UI convention: `source` names the side that was hit.
       this.recentAttacks.push({
@@ -291,6 +300,10 @@ export class CombatManagerService implements OnDestroy {
     if (this.recentAttacks.length > RECENT_ATTACKS_KEPT) {
       this.recentAttacks = this.recentAttacks.slice(-RECENT_ATTACKS_KEPT);
     }
+    if (this.recentAbilityEvents.length > RECENT_ATTACKS_KEPT) {
+      this.recentAbilityEvents = this.recentAbilityEvents.slice(-RECENT_ATTACKS_KEPT);
+    }
+    if (this.engine) this.playerManagementService.player.currentMana = Math.floor(this.engine.mana);
   }
 
   /** Settle the current fight. Exactly once per fight. */
@@ -306,6 +319,7 @@ export class CombatManagerService implements OnDestroy {
     if (outcome === 'loss') {
       // D3: death pays nothing. Record it, recover, go again.
       this.encounterService.recordLoss();
+      this.gameEvents.emit({ type: 'death' });
       this.phase = 'recovering';
       this.waitSeconds = this.encounterService.recoverySeconds;
       return;
@@ -326,6 +340,15 @@ export class CombatManagerService implements OnDestroy {
 
     this.totalKills++;
     pms.registerMonsterKill(monster.name, monster.level);
+    this.gameEvents.emit({
+      type: 'kill',
+      monsterLevel: monster.level,
+      rarity: monster.rarity,
+      tier: this.currentEncounter?.tier ?? null,
+      affixes: [...(monster.affixes ?? [])],
+      zoneId: zoneForLevel(monster.level).zone.id,
+      isBoss: bossLevel !== null || monster.rarity === 'Boss'
+    });
     this.runHistory.recordKill(player.level);
     this.saveAfterKill();
 
@@ -371,9 +394,11 @@ export class CombatManagerService implements OnDestroy {
     for (let i = 0; i < payout.skillPoints; i++) pms.addSkillPoint();
     if (payout.gold > 0) pms.addGold(payout.gold);
     this.lastBossClear = { level, firstClear, payout };
+    this.gameEvents.emit({ type: 'bossClear', level, firstClear });
   }
 
   private onLevelUp(newLevel: number): void {
+    this.gameEvents.emit({ type: 'levelUp', level: newLevel });
     try {
       this.featureUnlockService.checkAndUnlock(newLevel);
     } catch (e) {
@@ -438,6 +463,7 @@ export class CombatManagerService implements OnDestroy {
 
     const reward = this._rewardItem;
     if (!reward) return false;
+    if (reward.setId) this.gameEvents.emit({ type: 'setPieceGained', setId: reward.setId });
     if (!this.itemFilterService.isFiltering) return true;
 
     // Set items are never discarded.
@@ -609,7 +635,7 @@ export class CombatManagerService implements OnDestroy {
       affixes: monster.affixes,
       relicCritDmgBonus: this.relicService.totalCritDmgBonus,
       relicSpeedReduction: this.relicService.totalSpeedReduction,
-      mana: player.currentMana
+      ...pms.fightAbilitySetup()
     });
     this.phase = 'fighting';
     this.combatEnded = false;

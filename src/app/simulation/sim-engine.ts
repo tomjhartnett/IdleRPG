@@ -166,15 +166,11 @@ export class SimulationEngine {
     this.itemFilter.setAutoEquip(this.config.autoEquip);
 
     this.players.player = this.createPlayer(this.config.playerClass);
+    this.players.selectClass(this.config.playerClass);
     this.players.gold = 0;
   }
 
-  /**
-   * Build a starting player. The live game's class selection does not yet apply
-   * passives (app.component has a standing TODO), so the classes differ only by
-   * their starting weapon bias here - deliberately, so the simulation does not
-   * imply a class system that isn't wired up yet.
-   */
+  /** Build a starting player. The class is applied by selectClass in setup (D7). */
   private createPlayer(playerClass: SimClass): Player {
     const rank = this.config.startReforgeRank;
     const starter = this.itemGenerator.generateItem(3, rank > 0 ? 'Mythic' : 'Epic', 'Main Hand');
@@ -318,6 +314,7 @@ export class SimulationEngine {
 
   /** Resolve a fight with the shared FightEngine, exactly as the live game does. */
   private resolveFight(monster: Monster): boolean {
+    this.players.autoSpendSkillPoints();
     const player = this.players.player;
     player.heal();
     player.healMana();
@@ -336,7 +333,8 @@ export class SimulationEngine {
       affixes: monster.affixes,
       relicCritDmgBonus: this.relicService.totalCritDmgBonus,
       relicSpeedReduction: this.relicService.totalSpeedReduction,
-      mana: player.currentMana
+      ...this.players.fightAbilitySetup(),
+      ...(this.config.skills ? {} : { abilities: [] })
     });
     engine.runToEnd(MAX_FIGHT_SECONDS);
 
@@ -713,4 +711,34 @@ export class SimulationEngine {
 /** Convenience wrapper for one-off runs. */
 export function runSimulation(config: Partial<SimConfig> = {}): SimResult {
   return new SimulationEngine().run(config);
+}
+
+/** One class's row in the CLASS PARITY report (D7). */
+export interface ClassParityRow {
+  playerClass: SimClass;
+  /** Rank-0 wall per seed (first rebirth level, or where the run stalled). */
+  walls: number[];
+  /** Fights to reach level 60 per seed. */
+  fightsTo60: number[];
+  wallMedian: number;
+  fightsMedian: number;
+}
+
+function medianOf(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
+/** Wall level and fights-to-60 per class over the given seeds (Balanced policy). */
+export function classParity(seeds: number[] = [1, 2, 3], overrides: Partial<SimConfig> = {}): ClassParityRow[] {
+  return (['warrior', 'rogue', 'mage'] as SimClass[]).map(playerClass => {
+    const walls = seeds.map(seed => runSimulation({
+      ...overrides, seed, playerClass, riskPolicy: 'Balanced', targetLevel: 400, maxFights: 40_000,
+      stallFights: 250, rebirthAfterDeaths: 0, sampleEveryFights: 0
+    }).wallLevel ?? 400);
+    const fightsTo60 = seeds.map(seed => runSimulation({
+      ...overrides, seed, playerClass, targetLevel: 60, maxFights: 40_000, sampleEveryFights: 0
+    }).totalFights);
+    return { playerClass, walls, fightsTo60, wallMedian: medianOf(walls), fightsMedian: medianOf(fightsTo60) };
+  });
 }

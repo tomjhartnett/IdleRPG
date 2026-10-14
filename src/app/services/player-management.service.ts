@@ -12,6 +12,24 @@ import {RebirthPreview, estimateRecoverySeconds} from "../models/rebirth-preview
 import {PrestigeService} from "./prestige.service";
 import {FeatureUnlockService, FeatureUnlocks} from "./feature-unlock.service";
 import {calculateSetStatBonuses, getActiveSetBonuses, ITEM_SETS} from "../models/item-set.model";
+import {GameEventsService} from "./game-events.service";
+import {ClassId, abilitiesForClass, buildAbilitySpecs, getAbility, isClassId, manaRegenPerSecond} from "../engine/abilities";
+import {AbilitySpec} from "../engine/fight-engine";
+
+/** Saved class state (D7). */
+export interface ClassState {
+  classId: ClassId;
+  skillLevels: Record<string, number>;
+}
+
+/** What a fight needs from the player's class: abilities and mana. */
+export interface FightAbilitySetup {
+  abilities: AbilitySpec[];
+  mana: number;
+  maxMana: number;
+  manaRegenPerSecond: number;
+  classCritDmgBonus: number;
+}
 
 /** Highest level a research upgrade can reach. */
 export const MAX_RESEARCH_LEVEL = 10;
@@ -209,7 +227,8 @@ export class PlayerManagementService {
     private relicService: RelicManagerService,
     private tutorialService: TutorialService,
     private prestigeService: PrestigeService = new PrestigeService(),
-    private featureUnlock: FeatureUnlockService = new FeatureUnlockService()
+    private featureUnlock: FeatureUnlockService = new FeatureUnlockService(),
+    private gameEvents: GameEventsService = new GameEventsService()
   ) {
     let items: Item[] = [];
     items.push(itemGeneratorService.generateItem(3, "Epic", "Main Hand"));
@@ -285,6 +304,111 @@ export class PlayerManagementService {
     this.player.skillPoints++;
   }
 
+  // ------------------------------------------------------------ classes and skills (D7)
+
+  /** Pick the character's class. A change refunds every point spent on the old skills. */
+  selectClass(classId: ClassId | string): void {
+    const id: ClassId = isClassId(classId) ? classId : 'warrior';
+    const p = this.player;
+    if (p.classId !== id) {
+      p.skillPoints += this.spentSkillPoints();
+      p.skillLevels = {};
+    }
+    p.classId = id;
+    this.updateAllBonuses();
+    p.heal();
+    p.healMana();
+  }
+
+  getClassState(): ClassState {
+    return { classId: this.player.classId, skillLevels: { ...this.player.skillLevels } };
+  }
+
+  /** Restore a saved class state. undefined (an old save) means a Warrior with default skills. */
+  restoreClassState(state: Partial<ClassState> | undefined | null): void {
+    const p = this.player;
+    p.classId = isClassId(state?.classId) ? state!.classId as ClassId : 'warrior';
+    const levels: Record<string, number> = {};
+    for (const [id, lvl] of Object.entries(state?.skillLevels ?? {})) {
+      const a = getAbility(id);
+      if (a && Number.isFinite(lvl)) levels[id] = Math.max(1, Math.min(a.maxLevel, Math.floor(lvl as number)));
+    }
+    p.skillLevels = levels;
+    this.updateAllBonuses();
+  }
+
+  /** Points spent above the free first rank, across all skills. */
+  spentSkillPoints(): number {
+    return Object.values(this.player.skillLevels).reduce((sum, l) => sum + Math.max(0, l - 1), 0);
+  }
+
+  canSpendSkillPoint(id: string): boolean {
+    const a = getAbility(id);
+    const p = this.player;
+    if (!a || p.skillPoints <= 0) return false;
+    if (a.classId !== 'any' && a.classId !== p.classId) return false;
+    const rank = p.skillRank(id);
+    return rank > 0 && rank < a.maxLevel;
+  }
+
+  /** Spend one point to raise a skill's rank. Returns false when not allowed. */
+  spendSkillPoint(id: string): boolean {
+    if (!this.canSpendSkillPoint(id)) return false;
+    const p = this.player;
+    p.skillLevels[id] = p.skillRank(id) + 1;
+    p.skillPoints--;
+    this.updateAllBonuses();
+    return true;
+  }
+
+  /** Resetting skills is not free (D8 spirit): it costs gold that grows with level. */
+  get skillRespecCost(): number {
+    return 100 * Math.max(1, this.player.level);
+  }
+
+  respecSkills(): boolean {
+    const spent = this.spentSkillPoints();
+    if (spent <= 0 || this.gold < this.skillRespecCost) return false;
+    this.gold -= this.skillRespecCost;
+    this.player.skillPoints += spent;
+    this.player.skillLevels = {};
+    this.updateAllBonuses();
+    return true;
+  }
+
+  /** Spend every available point on the lowest-ranked unlocked skill (simulation and auto-play). */
+  autoSpendSkillPoints(): void {
+    let guard = 1000;
+    while (this.player.skillPoints > 0 && guard-- > 0) {
+      const options = abilitiesForClass(this.player.classId).filter(a => this.canSpendSkillPoint(a.id));
+      if (!options.length) return;
+      options.sort((a, b) => this.player.skillRank(a.id) - this.player.skillRank(b.id));
+      this.spendSkillPoint(options[0].id);
+    }
+  }
+
+  /** The player's castable abilities and mana for the next fight. */
+  fightAbilitySetup(): FightAbilitySetup {
+    const p = this.player;
+    const atk = this.attacks[0];
+    const raw = this.playerSet.attacks[0];
+    const passives = p.classPassives;
+    const physicalHit = atk ? (atk.minDmg + atk.maxDmg) / 2 : p.level;
+    const spellHit = raw
+      ? (raw.minDmg + raw.maxDmg) / 2 * (1 + p.intellect / 1000) * (1 + passives.spellDamagePercent)
+      : p.level;
+    return {
+      abilities: buildAbilitySpecs({
+        classId: p.classId, level: p.level, skillLevels: p.skillLevels,
+        maxHp: p.maxHp, maxMana: p.maxMana, physicalHit, spellHit
+      }),
+      mana: p.currentMana,
+      maxMana: p.maxMana,
+      manaRegenPerSecond: manaRegenPerSecond(p.level, p.spirit),
+      classCritDmgBonus: passives.critDamage
+    };
+  }
+
   removeSkillPoint() {
     this.player.skillPoints--;
   }
@@ -309,7 +433,12 @@ export class PlayerManagementService {
       // Create new player with upgraded weapon
       const reforged = this.itemGeneratorService.upgradeWeapon(oldWeapon as Weapon, newRarity);
       reforged.reforgeRank = newReforgeRank;
+      const old = this.player;
       this.player = new Player(new InventorySet([reforged]), startLevel);
+      // D7: the class, skill ranks and unspent points survive a rebirth.
+      this.player.classId = old.classId;
+      this.player.skillLevels = { ...old.skillLevels };
+      this.player.skillPoints = old.skillPoints;
 
       // Auto-equip from the vault at the rebirth level, preferring complete sets
       this.equipFromVault(Math.floor(startLevel));
@@ -317,7 +446,7 @@ export class PlayerManagementService {
       this.player.heal();
       this.player.healMana();
 
-      console.log(`REBIRTH! Auto-equipped set items at level ${Math.floor(startLevel)}`);
+      this.gameEvents.emit({ type: 'rebirth', reforgeRank: newReforgeRank });
     }
   }
 
@@ -568,6 +697,7 @@ export class PlayerManagementService {
 
     // Apply the bonus to player
     this.updateAllBonuses();
+    this.gameEvents.emit({ type: 'researchPurchased', key: upgradeKey, level: this.researchUpgrades[upgradeKey] });
     return true;
   }
 

@@ -3,6 +3,8 @@ import {InventorySet} from "./inventory-set.model";
 import {Item} from "./item.model";
 import {Skill} from "./skill.model";
 import {rollCreature, zoneForLevel} from "../engine/zones";
+import {ClassId, ClassPassiveBonuses, abilitiesForClass, abilityRank, passiveBonuses} from "../engine/abilities";
+import {CLASS_SPREADS, ClassSpread} from "./class.model";
 
 /**
  * Monster difficulty curve (PLAN.md D2). Scales monster HP and damage with level only,
@@ -100,15 +102,11 @@ export class Player extends Entity {
   inventorySet: InventorySet;
   currentMana: number;
   skillPoints: number = 0;
-  skills: Skill[] = [
-    new Skill("Healing Touch", "healing_touch", 1, "Channel your inner energy to mend wounds, restoring health upon casting.", false),
-    new Skill("Smite", "smite", 1, "Call upon divine power to unleash a righteous strike, dealing damage to your foes.", false),
-    new Skill("Masterful Strikes", "masterful_strikes", 1, "Hone your combat skills to deliver precise and devastating blows, increasing damage with all weapons.", false),
-    new Skill("Iron Defense", "iron_defense", 1, "Forge an unyielding barrier around yourself, bolstering armor and reducing incoming damage.", false),
-    new Skill("Keen Eye", "keen_eye", 1, "Sharpen your senses to spot weaknesses, increasing your chance to land critical hits.", false),
-    new Skill("Mana Surge", "mana_surge", 1, "Tap into the reservoir of arcane energy within, replenishing mana reserves upon casting.", false),
-    new Skill("Evasive Maneuvers", "evasive_maneuvers", 1, "Dance gracefully on the battlefield, evading enemy attacks with nimble footwork and quick reflexes.", false)
-  ];
+  /** Class (D7). Drives the per-level stat spread, passives and skills. */
+  classId: ClassId = 'warrior';
+  /** Points-raised skill ranks by ability id (see engine/abilities.ts abilityRank). */
+  skillLevels: Record<string, number> = {};
+  private legacySkillView?: { key: string; skills: Skill[] };
   bestiaryBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
   relicBonuses:    Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
   prestigeBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
@@ -120,7 +118,41 @@ export class Player extends Entity {
   }
 
   get maxMana(): number {
-    return Math.round((this.level * 10) + (this.spirit * 5));
+    return Math.round(((this.level * 10) + (this.spirit * 5)) * (1 + this.classPassives.maxManaPercent));
+  }
+
+  get classSpread(): ClassSpread {
+    return CLASS_SPREADS[this.classId] ?? CLASS_SPREADS.warrior;
+  }
+
+  /** Effective rank of a skill: 0 while locked, 1 free on unlock, up to 10 with points. */
+  skillRank(id: string): number {
+    return abilityRank(id, this.level, this.skillLevels);
+  }
+
+  /** Class passives plus passive skills, as bonus channels. */
+  get classPassives(): ClassPassiveBonuses {
+    return passiveBonuses(this.classId, id => this.skillRank(id));
+  }
+
+  /**
+   * @deprecated Legacy view for game-save's old skills array. Each entry reads and
+   * writes this.skillLevels. Use skillLevels / skillRank instead.
+   */
+  get skills(): Skill[] {
+    const key = this.classId;
+    if (this.legacySkillView?.key === key) return this.legacySkillView.skills;
+    const skills = abilitiesForClass(this.classId).map(a => {
+      const view = new Skill(a.name, a.icon, a.maxLevel, a.description, true);
+      Object.defineProperty(view, 'level', {
+        get: () => this.skillLevels[a.id] ?? this.skillRank(a.id),
+        set: (v: number) => { this.skillLevels[a.id] = Math.max(1, Math.min(a.maxLevel, Math.floor(v))); },
+        enumerable: true, configurable: true
+      });
+      return view;
+    });
+    this.legacySkillView = { key, skills };
+    return skills;
   }
 
   get totalArmor(): number {
@@ -130,31 +162,31 @@ export class Player extends Entity {
   }
 
   get strength(): number {
-    const base = this.level * 5 + this.inventorySet?.strength;
+    const base = this.level * this.classSpread.strength + this.inventorySet?.strength;
     const { flat, percent } = this.getBonus("Strength");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get stamina(): number {
-    const base = this.level * 5 + this.inventorySet?.stamina;
+    const base = this.level * this.classSpread.stamina + this.inventorySet?.stamina;
     const { flat, percent } = this.getBonus("Stamina");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get agility(): number {
-    const base = this.level * 5 + this.inventorySet?.agility;
+    const base = this.level * this.classSpread.agility + this.inventorySet?.agility;
     const { flat, percent } = this.getBonus("Agility");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get intellect(): number {
-    const base = this.level * 5 + this.inventorySet?.intellect;
+    const base = this.level * this.classSpread.intellect + this.inventorySet?.intellect;
     const { flat, percent } = this.getBonus("Intellect");
     return Math.round(base * (1 + percent) + flat);
   }
 
   get spirit(): number {
-    const base = this.level * 5 + this.inventorySet?.spirit;
+    const base = this.level * this.classSpread.spirit + this.inventorySet?.spirit;
     const { flat, percent } = this.getBonus("Spirit");
     return Math.round(base * (1 + percent) + flat);
   }
@@ -166,7 +198,7 @@ export class Player extends Entity {
     const boostedScore = baseCritScore * (1 + percent) + flat;
     const scaling = 1000 + (this.level * 40);
 
-    return 100 * (boostedScore / (boostedScore + scaling));
+    return Math.min(100, 100 * (boostedScore / (boostedScore + scaling)) + this.classPassives.critChance);
   }
 
   override get dodgeChance(): number {
@@ -176,7 +208,7 @@ export class Player extends Entity {
     const boostedScore = baseDodgeScore * (1 + percent) + flat;
     const scaling = 1000 + (this.level * 40);
 
-    return 100 * (boostedScore / (boostedScore + scaling));
+    return Math.min(75, 100 * (boostedScore / (boostedScore + scaling)) + this.classPassives.dodgeChance);
   }
 
   constructor(inventorySet: InventorySet, level: number = 1) {
@@ -201,10 +233,12 @@ export class Player extends Entity {
     const res = this.researchBonuses?.[stat] ?? { flat: 0, percent: 0 };
     // 5) set bonuses
     const s = this.setBonuses?.[stat] ?? { flat: 0, percent: 0 };
+    // 6) class passives and passive skills (D7)
+    const c = (this.classPassives.stats as Partial<Record<string, { flat: number; percent: number }>>)[stat] ?? { flat: 0, percent: 0 };
 
     return {
-      flat:    b.flat    + r.flat    + p.flat    + res.flat    + s.flat,
-      percent: b.percent + r.percent + p.percent + res.percent + s.percent
+      flat:    b.flat    + r.flat    + p.flat    + res.flat    + s.flat    + c.flat,
+      percent: b.percent + r.percent + p.percent + res.percent + s.percent + c.percent
     };
   }
 

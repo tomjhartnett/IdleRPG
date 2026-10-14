@@ -71,44 +71,23 @@
         <h2 class="class-name">{{ classDefine.name }}</h2>
         <p class="class-description">{{ classDefine.description }}</p>
 
+        <p class="class-playstyle">{{ classInfo(classDefine.id).playstyle }}</p>
+
         <div class="class-stats">
-          <h3>Base Stats</h3>
-          <div class="stat-grid">
-            <div class="stat-item">
-              <span class="stat-name">Strength:</span>
-              <span class="stat-value" [class.primary]="'strength' === classDefine.primaryStat.toLowerCase()">
-                {{ classDefine.baseStats.strength }}
-              </span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-name">Agility:</span>
-              <span class="stat-value" [class.primary]="'agility' === classDefine.primaryStat.toLowerCase()">
-                {{ classDefine.baseStats.agility }}
-              </span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-name">Intellect:</span>
-              <span class="stat-value" [class.primary]="'intellect' === classDefine.primaryStat.toLowerCase()">
-                {{ classDefine.baseStats.intellect }}
-              </span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-name">Stamina:</span>
-              <span class="stat-value" [class.primary]="'stamina' === classDefine.primaryStat.toLowerCase()">
-                {{ classDefine.baseStats.stamina }}
-              </span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-name">Spirit:</span>
-              <span class="stat-value" [class.primary]="'spirit' === classDefine.primaryStat.toLowerCase()">
-                {{ classDefine.baseStats.spirit }}
-              </span>
-            </div>
-          </div>
+          <h3>Growth</h3>
+          <p class="class-spread">{{ classInfo(classDefine.id).spread }}</p>
+          <p class="class-passive"><strong>Passive:</strong> {{ classInfo(classDefine.id).passive }}</p>
         </div>
 
-        <div class="class-primary">
-          <strong>Primary Stat:</strong> {{ classDefine.primaryStat }}
+        <div class="class-skills">
+          <h3>Skills</h3>
+          <ul class="class-skill-list">
+            <li *ngFor="let skill of classSkills(classDefine.id)" class="class-skill" [title]="skill.description">
+              <img class="class-skill-icon" [src]="skill.icon" [alt]="skill.name" width="28" height="28">
+              <span class="class-skill-name">{{ skill.name }}</span>
+              <span class="class-skill-unlock">L{{ skill.unlockLevel }}</span>
+            </li>
+          </ul>
         </div>
 
         <button class="select-class-btn" (click)="onClassSelected(classDefine.id)">
