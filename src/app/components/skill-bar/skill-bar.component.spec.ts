@@ -15,6 +15,7 @@ describe('SkillBarComponent', () => {
   const players: any = { fightAbilitySetup: () => ({ abilities: [] }) };
 
   it('shows active skills with cooldown, mana and cast state, and hides passives', () => {
+    combat.recentAbilityEvents[0].timestamp = Date.now(); // stamp at test time: the flash lasts 450ms
     const slots = new SkillBarComponent(combat, players).slots;
     expect(slots.map(s => s.id)).toEqual(['fireball', 'healing_touch']);
     const fireball = slots[0] as SkillSlot;
