@@ -1,4 +1,4 @@
-import { ZONES } from '../engine/zones';
+import { ALL_ZONES, RARE_SPAWN_NAMES } from '../engine/zones';
 
 /** Creature art ids that have a file at assets/gen/creatures/crt_<id>.webp (keep in step with the folder; the spec checks every roster name maps into it). */
 export const KNOWN_CREATURE_ART: ReadonlySet<string> = new Set([
@@ -81,8 +81,10 @@ const ID_OVERRIDES: Record<string, string> = {
   'Swamp Hag': 'hag',
   'Giant Scorpion': 'scorpion',
   'Centaur Raider': 'centaur',
-  'Frost Wolf': 'snow_leopard',
-  'Succubus': 'vampire',
+  'Vampire Bat': 'bat',
+  'Bone Golem': 'golem',
+  'Giant Beetle': 'beetle',
+  'Giant Crab': 'crab',
   'Skeleton Warrior': 'skeleton',
   'The Lich Lord': 'lich',
   'Azgoroth the Pit Lord': 'pit_lord',
@@ -101,7 +103,7 @@ function snake(name: string): string {
 
 /** Every roster creature and boss name from the zone table. */
 export function allRosterNames(): string[] {
-  return ZONES.flatMap(z => [...z.creatures, z.boss]);
+  return [...ALL_ZONES.flatMap(z => [...z.creatures, z.boss]), ...Object.values(RARE_SPAWN_NAMES)];
 }
 
 /** Strip the "Corrupted" / "Corrupted II" prefix a later zone cycle adds. */
@@ -112,7 +114,9 @@ function stripCorrupted(name: string): string {
 /** The art id for a monster name (roster name, possibly prefixed or suffixed), or null when it has no art yet. */
 export function creatureArtId(name: string): string | null {
   const base = stripCorrupted(name ?? '');
-  const roster = allRosterNames().find(n => base === n || base.includes(n));
+  const roster = allRosterNames()
+    .filter(n => base === n || new RegExp(`\\b${n}\\b`).test(base))
+    .sort((x, y) => y.length - x.length)[0];
   const id = ID_OVERRIDES[roster ?? base] ?? snake(roster ?? base);
   return KNOWN_CREATURE_ART.has(id) ? id : null;
 }
