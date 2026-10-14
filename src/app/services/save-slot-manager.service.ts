@@ -17,6 +17,8 @@ export interface GameSettings {
   showPercents: boolean;
   autoMode: boolean;
   fastMode: boolean;
+  /** Settings schema version; 2 turned loot filtering on for everyone once (the Auto toggle used to force it). */
+  version?: number;
   itemFilter: {
     minRarity: string;
     minLevel: number;
@@ -27,14 +29,15 @@ export interface GameSettings {
 }
 
 const DEFAULT_SETTINGS: GameSettings = {
+  version: 2,
   showPercents: false,
   autoMode: false,
   fastMode: false,
   itemFilter: {
     minRarity: 'Common',
     minLevel: 1,
-    onlyUpgrades: false,
-    isFiltering: false,
+    onlyUpgrades: true,
+    isFiltering: true,
     autoUpgradeSetItems: true
   }
 };
@@ -259,7 +262,19 @@ export class SaveSlotManagerService {
       const stored = localStorage.getItem(this.SETTINGS_KEY);
       if (stored) {
         const settings = JSON.parse(stored);
-        this.settings$.next({ ...DEFAULT_SETTINGS, ...settings });
+        const merged: GameSettings = {
+          ...DEFAULT_SETTINGS,
+          ...settings,
+          itemFilter: { ...DEFAULT_SETTINGS.itemFilter, ...(settings.itemFilter ?? {}) }
+        };
+        if ((settings.version ?? 1) < 2) {
+          // Before v2 the Auto toggle forced filtering and auto-equip on, so a stored
+          // 'false' never stopped the game. With Auto gone it would stop at every drop.
+          merged.itemFilter.isFiltering = true;
+          merged.itemFilter.onlyUpgrades = true;
+          merged.version = 2;
+        }
+        this.settings$.next(merged);
       }
     } catch (error) {
       console.error('Failed to load settings:', error);

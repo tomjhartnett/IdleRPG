@@ -6,11 +6,13 @@ import {Armor, Item, Shield, Weapon} from "../models/item.model";
 })
 export class ItemFilterService {
 
-  _isFiltering = false;
+  // On by default: with either off, every drop waits for a click and the idle loop stops.
+  // A saved preference (settings.itemFilter) still overrides these.
+  _isFiltering = true;
   get isFiltering() {
     return this._isFiltering;
   }
-  _isAutoEquiping = false;
+  _isAutoEquiping = true;
   get isAutoEquiping() {
     return this._isAutoEquiping;
   }

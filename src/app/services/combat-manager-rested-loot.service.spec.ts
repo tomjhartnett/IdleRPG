@@ -22,6 +22,9 @@ describe('CombatManagerService - rested XP and loot events', () => {
     service = TestBed.inject(CombatManagerService);
     players = TestBed.inject(PlayerManagementService);
     filter = TestBed.inject(ItemFilterService);
+    // Keep gear fixed between kills: an auto-equipped weapon changes the XP multiplier.
+    filter._isFiltering = false;
+    filter._isAutoEquiping = false;
     events = [];
     TestBed.inject(GameEventsService).events$.subscribe(e => events.push(e));
     service.stopLoop();
