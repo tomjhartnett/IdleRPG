@@ -1,5 +1,25 @@
 <div class="encounter-panel">
 
+  <!-- Risk policy: first, so it stays put while the monster info below changes size -->
+  <div class="risk-section">
+    <div class="risk-label">Risk policy</div>
+    <div class="risk-options">
+      <button
+        *ngFor="let option of policies"
+        class="risk-option"
+        [class.active]="policy === option.policy"
+        [title]="option.description"
+        (click)="setPolicy(option.policy)">
+        {{ option.policy }}
+      </button>
+    </div>
+    <div class="risk-hint">
+      <ng-container *ngFor="let option of policies">
+        <span *ngIf="option.policy === policy">{{ option.description }}</span>
+      </ng-container>
+    </div>
+  </div>
+
   <!-- What you are fighting -->
   <div class="encounter-header" *ngIf="tier">
     <div class="encounter-identity">
@@ -24,26 +44,6 @@
       <img class="affix-icon" [src]="affix.icon" alt="" width="28" height="28" (error)="$any($event.target).style.display='none'">
       <span class="affix-name">{{ affix.name }}</span>
       <span class="affix-desc">{{ affix.description }}</span>
-    </div>
-  </div>
-
-  <!-- Risk policy -->
-  <div class="risk-section">
-    <div class="risk-label">Risk policy</div>
-    <div class="risk-options">
-      <button
-        *ngFor="let option of policies"
-        class="risk-option"
-        [class.active]="policy === option.policy"
-        [title]="option.description"
-        (click)="setPolicy(option.policy)">
-        {{ option.policy }}
-      </button>
-    </div>
-    <div class="risk-hint">
-      <ng-container *ngFor="let option of policies">
-        <span *ngIf="option.policy === policy">{{ option.description }}</span>
-      </ng-container>
     </div>
   </div>
 
