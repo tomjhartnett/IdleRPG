@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { assetUrl } from '../../data/art';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
 import { ITEM_SETS, ItemSet } from '../../models/item-set.model';
@@ -146,7 +147,7 @@ export class SetConversionComponent implements OnInit {
       this.playerService.player.level, set.id, set.name, pick.slot, set.tier
     );
     addOrUpgradeSetItem(this.playerService.setVault, item);
-    this.lastRoll = { name: item.name, setName: set.name, slot: pick.slot, imagePath: item.imagePath };
+    this.lastRoll = { name: item.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(item.imagePath) };
     return item;
   }
 
