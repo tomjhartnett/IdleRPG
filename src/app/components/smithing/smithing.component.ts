@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {PrestigeService} from "../../services/prestige.service";
+import {reinforceCost} from "../../engine/economy";
 
 @Component({
   selector: 'app-smithing',
@@ -32,10 +33,7 @@ export class SmithingComponent implements OnInit {
   }
 
   getUpgradeCost(item: Item): number {
-    const reinforce = item.reinforceLevel || 0;
-    // Item levels can be fractional, so round up - otherwise fractional costs leak
-    // into the gold total and it stops displaying as a whole number.
-    return Math.ceil(item.level * (reinforce + 1) * this.prestige.smithCostMultiplier);
+    return reinforceCost(item, item.reinforceLevel || 0, this.prestige.smithCostMultiplier);
   }
 
   /** Cost of the next `count` levels in a row (each level costs more than the last). */
@@ -44,7 +42,7 @@ export class SmithingComponent implements OnInit {
     const mult = this.prestige.smithCostMultiplier;
     const start = item.reinforceLevel || 0;
     for (let i = 0; i < count; i++) {
-      total += Math.ceil(item.level * (start + i + 1) * mult);
+      total += reinforceCost(item, start + i, mult);
     }
     return total;
   }
@@ -56,7 +54,7 @@ export class SmithingComponent implements OnInit {
     const mult = this.prestige.smithCostMultiplier;
     const start = item.reinforceLevel || 0;
     while (n < limit) {
-      const cost = Math.ceil(item.level * (start + n + 1) * mult);
+      const cost = reinforceCost(item, start + n, mult);
       if (gold < cost) break;
       gold -= cost;
       n++;

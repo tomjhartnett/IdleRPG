@@ -7,14 +7,58 @@ import {ClassId, ClassPassiveBonuses, abilitiesForClass, abilityRank, passiveBon
 import {CLASS_SPREADS, ClassSpread} from "./class.model";
 
 /**
- * Monster difficulty curve (PLAN.md D2). Scales monster HP and damage with level only,
- * superlinearly, so an un-reforged character stalls in the 40-60 range and each
- * reforge rank pushes the wall later. Tuned with the balance report.
+ * Monster difficulty (PLAN.md D2), tuned with the balance report (docs/SIMULATION.md).
+ *
+ * - `curveScale`/`curveExponent`: regular monsters' HP and damage scale by
+ *   exp((level / curveScale) ^ curveExponent). Lower scale = harder sooner.
+ * - `bossHp`/`bossDamage`: extra HP and damage for milestone bosses (rarity 'Boss'),
+ *   on top of the curve and the Boss rarity scalar. Bosses are the wall: regular
+ *   monsters stay winnable, and the first boss a build cannot beat is where it reforges.
+ * - `bossCurveScale`: bosses also gain exp((level - 25) / bossCurveScale), so each boss
+ *   needs roughly one more reforge rank than the last (0 = off).
+ *
+ * Mutable only so the balance specs can sweep it; the game never writes it.
  */
-export const MONSTER_CURVE_SCALE = 40;
-export const MONSTER_CURVE_EXPONENT = 2.2;
+export const MONSTER_TUNING = {
+  curveScale: 50,
+  curveExponent: 1,
+  bossHp: 2.5,
+  bossDamage: 2.3,
+  bossCurveScale: 75,
+  /** Monsters below this level are weaker (half strength at level 0), easing a fresh start (0 = off). */
+  earlyLevels: 30
+};
+
 export function monsterPowerCurve(level: number): number {
-  return 1 + Math.pow(Math.max(0, level) / MONSTER_CURVE_SCALE, MONSTER_CURVE_EXPONENT);
+  const early = MONSTER_TUNING.earlyLevels > 0 ? 0.5 + 0.5 * Math.min(1, Math.max(0, level) / MONSTER_TUNING.earlyLevels) : 1;
+  return early * Math.exp(Math.pow(Math.max(0, level) / MONSTER_TUNING.curveScale, MONSTER_TUNING.curveExponent));
+}
+
+/** Boss-only multiplier on top of monsterPowerCurve: [hp, damage]. */
+export function bossPowerMultipliers(level: number): [number, number] {
+  const t = MONSTER_TUNING;
+  const growth = t.bossCurveScale > 0 ? Math.exp(Math.max(0, level - 25) / t.bossCurveScale) : 1;
+  return [t.bossHp * growth, t.bossDamage * growth];
+}
+
+/**
+ * Reforge power (the loop's payoff): every tier of the equipped main hand (Common 0 ...
+ * Mythic 5, then +1 per reforge rank) compounds `statPercentPerTier` onto Strength,
+ * Stamina, Agility, Intellect, Spirit and Armor: bonus = (1 + p)^tier - 1. A reforge is
+ * one tier, so each one is worth the same relative boost on top of the weapon's own
+ * damage. Mutable only for the balance specs.
+ */
+export const REFORGE_TUNING = {
+  statPercentPerTier: 0.6
+};
+
+const REFORGE_STATS: string[] = ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit', 'Armor'];
+const WEAPON_TIER_ORDER = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];
+
+/** Tier index of a weapon for reforge power: rarity index plus reforge rank. */
+export function weaponTierIndex(weapon: { rarity?: string; reforgeRank?: number } | undefined | null): number {
+  if (!weapon) return 0;
+  return Math.max(0, WEAPON_TIER_ORDER.indexOf(weapon.rarity ?? 'Common')) + Math.max(0, weapon.reforgeRank ?? 0);
 }
 
 export abstract class Entity {
@@ -235,11 +279,19 @@ export class Player extends Entity {
     const s = this.setBonuses?.[stat] ?? { flat: 0, percent: 0 };
     // 6) class passives and passive skills (D7)
     const c = (this.classPassives.stats as Partial<Record<string, { flat: number; percent: number }>>)[stat] ?? { flat: 0, percent: 0 };
+    // 7) reforge power from the main hand's tier (primary stats and armor only)
+    const tier = REFORGE_STATS.includes(stat) ? this.reforgeStatPercent : 0;
 
     return {
       flat:    b.flat    + r.flat    + p.flat    + res.flat    + s.flat    + c.flat,
-      percent: b.percent + r.percent + p.percent + res.percent + s.percent + c.percent
+      percent: b.percent + r.percent + p.percent + res.percent + s.percent + c.percent + tier
     };
+  }
+
+  /** Stat percent from the main hand's tier (REFORGE_TUNING). */
+  get reforgeStatPercent(): number {
+    const tier = weaponTierIndex(this.inventorySet?.slots?.get('Main Hand') as any);
+    return Math.pow(1 + REFORGE_TUNING.statPercentPerTier, tier) - 1;
   }
 
   equipItem(item: Item) {
@@ -360,8 +412,9 @@ export class Monster extends Entity {
     const base = level * this.getRarityScalar(rarity);
     const difficultyMultiplier = 1;
     const curve = monsterPowerCurve(level);
-    this.hpScale = curve;
-    this.damageScale = curve;
+    const [bossHp, bossDamage] = rarity === "Boss" ? bossPowerMultipliers(level) : [1, 1];
+    this.hpScale = curve * bossHp;
+    this.damageScale = curve * bossDamage;
     this.zoneName = zoneForLevel(level).name;
 
     this.strength  = Math.round(base * difficultyMultiplier);

@@ -37,6 +37,8 @@ export interface SimConfig {
   startReforgeRank: number;
   /** Stop once this many fights pass on one level with no level gained (0 = never). */
   stallFights: number;
+  /** End the run at this many reforges (0 = no limit). */
+  maxRebirths: number;
   /** Class skills are cast in fights (D7). Off gives the no-skill baseline. */
   skills: boolean;
 }
@@ -57,6 +59,7 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
   rebirthAfterDeaths: 6,
   startReforgeRank: 0,
   stallFights: 0,
+  maxRebirths: 0,
   skills: true
 };
 
@@ -111,6 +114,10 @@ export interface SimResult {
   /** Loot value per simulated second - the number balance is built around. */
   lootRate: number;
   reinforcementsBought: number;
+  /** Player level at the first reinforcement bought (null: none bought). */
+  firstReinforceLevel: number | null;
+  /** Player level at the first research upgrade bought (null: none bought). */
+  firstResearchLevel: number | null;
 
   finalStats: {
     level: number;
@@ -134,6 +141,15 @@ export interface SimResult {
   wallLevel: number | null;
   /** Level at each rebirth, in order. Entry k is the wall with k prior reforges. */
   rebirthLevels: number[];
+  /** Fights per finished run, one entry per reforge. */
+  runFights: number[];
+  /** Fights and wins per player level, summed over all runs. */
+  fightsAtLevel: Record<number, number>;
+  winsAtLevel: Record<number, number>;
+  /** Main hand (tier label and level) going into each reforge. */
+  rebirthWeapons: string[];
+  /** Per run (index = reforge rank): fights into the run when each level was first reached. */
+  runLevelFights: Array<Record<number, number>>;
   /** Milestone levels whose boss was beaten. */
   bossesCleared: number[];
 

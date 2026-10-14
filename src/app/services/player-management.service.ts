@@ -1,3 +1,4 @@
+import { researchCost } from '../engine/economy';
 import { Injectable } from '@angular/core';
 import {Item, Weapon, nextRarity} from "../models/item.model";
 import {MONSTER_AFFIX_BONUSES, MonsterBonus, Player} from "../models/entity.model";
@@ -458,6 +459,10 @@ export class PlayerManagementService {
       const bonusRebirthLevels = this.rebirthBonusLevels(this.player.level);
       const startLevel = 1 + bonusRebirthLevels;
 
+      // The reforged weapon rolls at the player's level (never below its own), so a
+      // later reforge clears the old wall faster than the run before it did.
+      oldWeapon.level = Math.max(oldWeapon.level, this.player.level);
+
       // Create new player with upgraded weapon
       const reforged = this.itemGeneratorService.upgradeWeapon(oldWeapon as Weapon, newRarity);
       reforged.reforgeRank = newReforgeRank;
@@ -735,9 +740,7 @@ export class PlayerManagementService {
    * Get cost for next level of a research upgrade
    */
   getResearchUpgradeCost(upgradeKey: string): number {
-    const level = this.researchUpgrades[upgradeKey] || 0;
-    // Exponential cost: 5 * 2^level
-    return 5 * Math.pow(2, level);
+    return researchCost(this.researchUpgrades[upgradeKey] || 0);
   }
 
   getResearchLevel(upgradeKey: string): number {
