@@ -1,0 +1,37 @@
+{
+  "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_04_v01_raw.png",
+  "layout": "object",
+  "method": "measured",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    0,
+    256,
+    512,
+    768,
+    1024,
+    1269,
+    1536
+  ],
+  "rowCuts": [
+    0,
+    256,
+    512,
+    759,
+    1024
+  ],
+  "seamCoverage": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sharedScale": 0.9588014981273408,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 0,
+  "warnings": []
+}

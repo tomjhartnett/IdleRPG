@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_plate_cloth_03",
+  "attributions": [
+    {
+      "id": "acc5_crescent",
+      "path": "runtime/items/armor/acc5_crescent.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r4c1",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "adf7f4b18526d1abf72b1f95de294bcb4cd85b349688e71ade20abda4fc03831",
+      "dev_only": false
+    },
+    {
+      "id": "acc5_emeraldring",
+      "path": "runtime/items/armor/acc5_emeraldring.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r4c3",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "ea68100439a5c3dce7d7ae8444112f18905615dbbfd4d04e26e3b9b40a488a4f",
+      "dev_only": false
+    },
+    {
+      "id": "acc5_jadeamulet",
+      "path": "runtime/items/armor/acc5_jadeamulet.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r3c6",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "1491e3a97bf6783e462e1054c33dc3e95c751ba114e6b878d0a8f7049a6c7a11",
+      "dev_only": false
+    },
+    {
+      "id": "acc5_onyxring",
+      "path": "runtime/items/armor/acc5_onyxring.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r4c5",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "e597771f6ca53bb778c6a729b6ab790327ef88f7d35e48e72cc2aa5909233ec6",
+      "dev_only": false
+    },
+    {
+      "id": "acc5_opalring",
+      "path": "runtime/items/armor/acc5_opalring.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r4c6",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "fc0620ae842da202875bfbaaf1bb72f017b9a819e47b3a6240d63f2276aabb77",
+      "dev_only": false
+    },
+    {
+      "id": "acc5_rubynecklace",
+      "path": "runtime/items/armor/acc5_rubynecklace.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r3c5",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "bec43c78e1fd259be84ca6e375a994905329afdb14c0401df1bc25737456cb93",
+      "dev_only": false
+    },
+    {
+      "id": "acc5_silverband",
+      "path": "runtime/items/armor/acc5_silverband.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r4c4",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "6654a5efb11b8af1c356a6c1022fa61e064d85eea35d8d999482a669a82c1840",
+      "dev_only": false
+    },
+    {
+      "id": "acc5_silverchain",
+      "path": "runtime/items/armor/acc5_silverchain.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r4c2",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "02352c1c286755a3d0e3c0a899dcae73c189f604f0112d8a7bd773c322cdf273",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_armbands",
+      "path": "runtime/items/armor/arm4_armbands.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r2c6",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "499e05729a50952b5ca052f52fa091a55223310d588e7e9c8148fc3685325058",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_armlet",
+      "path": "runtime/items/armor/arm4_armlet.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r1c4",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "dc4383017a361b14a8776ff631e1e3684824e4a0e474a55d65156a669c4dbca0",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_barbute",
+      "path": "runtime/items/armor/arm4_barbute.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r1c1",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "d6ff837ed19287681b6b2300d8986abf47e52890331279df3870e8f2b72b0c06",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_cowl",
+      "path": "runtime/items/armor/arm4_cowl.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r2c3",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "bb5c2bfd6d0e6bc9b0e51272c2162c533221ae13a1d1e08e6cbddcf31e6c6d05",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_drape",
+      "path": "runtime/items/armor/arm4_drape.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r2c4",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "0c7e0b2595298c3baa4a6229d2de20b4e0626a18e14fd9bd55bf616b81aed028",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_footwraps",
+      "path": "runtime/items/armor/arm4_footwraps.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r3c4",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "068eeb96cff86724aaace693ecc788b8f87b86fcc9d3c5c29e6be6b6a62e2c10",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_greaves",
+      "path": "runtime/items/armor/arm4_greaves.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r2c1",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "989f9f63a9e92a26b423dd88c6f8a29f45eef14f7981bf60d63bc7f192ed6c3d",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_lobster",
+      "path": "runtime/items/armor/arm4_lobster.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r1c5",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "6bef35f58712f87a79e0115b922a307a678e01f5c3cee5a9064d5aa461adfd5a",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_obi",
+      "path": "runtime/items/armor/arm4_obi.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r3c2",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "5d4dd509a0f920096b7747d2266a95c1c2070197f156c3d74b64534971a99636",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_pantaloons",
+      "path": "runtime/items/armor/arm4_pantaloons.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r3c3",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "76090e958a771f13ee3a5b340b636a558d99c059801a67ba2b1b590713bf3e45",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_plateboots",
+      "path": "runtime/items/armor/arm4_plateboots.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r2c2",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "4dba188635be834a8674fc976039c58baae016cb191bd90c886d5c56c5dc0910",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_silkgloves",
+      "path": "runtime/items/armor/arm4_silkgloves.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r3c1",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "5d5b7c4fbcd8b55148cf48a1ad24ce32f513e06cc3555702e515234c1d201166",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_tonlet",
+      "path": "runtime/items/armor/arm4_tonlet.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r1c3",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "a58d08e35bcf9fa6684700d50021e512ab7bdee90018d8242d3a18900239515a",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_vest",
+      "path": "runtime/items/armor/arm4_vest.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r2c5",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "555d44576274a73101e3e9e40e59c31ec91c221b9ffa47b8d0b2fbff90dc24ad",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_waistguard",
+      "path": "runtime/items/armor/arm4_waistguard.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r1c6",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "86a32427717790891dc2c1578477ea42a6eae049ec145295fe173891eeda1312",
+      "dev_only": false
+    },
+    {
+      "id": "arm4_winged",
+      "path": "runtime/items/armor/arm4_winged.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_plate_cloth_03.json",
+        "sheet": "assets/source_sheets/items/armor/sheet_items_plate_cloth_03_v01_raw.png",
+        "cell": "r1c2",
+        "history": {
+          "time": "2026-10-14T08:24:32.237Z",
+          "prompt_hash": "57d3906df48557d8ac56f2653da0f16181f24a2aca8f355a9dcb49d711b5151d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "0bedd89cd2dd787501bff8ef8d44400625abcc7ca4a626514505cc1ca1421015",
+      "dev_only": false
+    }
+  ]
+}

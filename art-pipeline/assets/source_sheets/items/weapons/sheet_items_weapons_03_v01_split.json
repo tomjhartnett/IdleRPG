@@ -1,0 +1,39 @@
+{
+  "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+  "layout": "object",
+  "method": "adaptive_margin_trimmed",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    15,
+    245,
+    505,
+    761,
+    1013,
+    1255,
+    1514
+  ],
+  "rowCuts": [
+    0,
+    286,
+    509,
+    733,
+    990
+  ],
+  "seamCoverage": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sharedScale": 0.8951048951048951,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 0,
+  "warnings": [
+    "cell 1 (row 1, column 1): art touches the cell edge (possible clipping)"
+  ]
+}
