@@ -32,6 +32,7 @@
       <button class="paragon-respec" (click)="respecParagon()" [disabled]="!canRespecParagon"
               title="Returns every point; forfeits the XP progress toward the next level">Respec</button>
     </div>
+    <div class="paragon-locked" *ngIf="!paragonUnlocked" data-testid="paragon-locked">Paragon unlocks at level {{ paragonUnlockLevel }}. Prestige XP waits in the pool until then.</div>
     <div class="paragon-bar"><div class="paragon-fill" [style.width.%]="paragonPercent"></div></div>
     <div class="paragon-next">
       <span *ngIf="!allTiersBought">Paragon starts once every tier of every path is bought; prestige XP then flows here.</span>

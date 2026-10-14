@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { FeatureUnlockService } from './feature-unlock.service';
 import { Subject } from 'rxjs';
 
 type StatKey = 'Strength' | 'Agility' | 'Intellect' | 'Spirit' | 'Stamina' | 'Crit' | 'Dodge' | 'Armor';
@@ -179,6 +180,13 @@ function createPaths(): PrestigePath[] {
   providedIn: 'root'
 })
 export class PrestigeService {
+  /** Feature gate. Outside Angular DI (plain `new` in specs) there is no gate, so the feature counts as unlocked. */
+  private readonly featureUnlock: FeatureUnlockService | null = (() => {
+    try { return inject(FeatureUnlockService); } catch { return null; }
+  })();
+  get paragonUnlocked(): boolean { return !this.featureUnlock || this.featureUnlock.isUnlocked('paragon'); }
+  get paragonUnlockLevel(): number { return this.featureUnlock?.getUnlockLevel('paragon') ?? 0; }
+
   // Total prestige XP earned (from all monster kills)
   private totalPrestigeXP: number = 0;
 
@@ -239,7 +247,7 @@ export class PrestigeService {
 
   /** With all tiers bought, move unspendable pool XP into Paragon and level up. */
   private absorbOverflow(): void {
-    if (!this.allTiersBought) return;
+    if (!this.paragonUnlocked || !this.allTiersBought) return;
     const extra = this.availableXP;
     if (extra <= 0) return;
     this.totalPrestigeXP -= extra;
@@ -428,6 +436,7 @@ export class PrestigeService {
     if (data.currentPathId) {
       this.selectPath(data.currentPathId);
     }
+    this.absorbOverflow();
     this.changedSubject.next();
   }
 

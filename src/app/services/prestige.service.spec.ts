@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { FeatureUnlockService } from './feature-unlock.service';
 import { PARAGON_STATS, paragonCost, PrestigeService } from './prestige.service';
 
 describe('PrestigeService', () => {
@@ -8,7 +9,33 @@ describe('PrestigeService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = TestBed.inject(PrestigeService);
+    TestBed.inject(FeatureUnlockService).unlockAll();
     service.resetAll();
+  });
+
+  describe('paragon unlock gate', () => {
+    beforeEach(() => TestBed.inject(FeatureUnlockService).resetUnlocks());
+
+    it('locked: pool XP does not convert, then converts on the first check after unlock', () => {
+      maxAllTiers();
+      expect(service.paragonUnlocked).toBeFalse();
+      service.addXp(600);
+      expect(service.paragonLevel).toBe(0);
+      expect(service.availableXP).toBe(600);
+      TestBed.inject(FeatureUnlockService).checkAndUnlock(800);
+      service.addXp(1);
+      expect(service.paragonLevel).toBe(1);
+      expect(service.availableXP).toBe(0);
+    });
+
+    it('existing Paragon progress is kept while locked', () => {
+      maxAllTiers();
+      service.loadSaveData({ ...service.getSaveData(), paragon: { level: 5, xp: 10, spent: { Strength: 2 } } } as any);
+      expect(service.paragonLevel).toBe(5);
+      expect(service.getParagonStat('Strength')).toBe(2);
+      service.addXp(100000);
+      expect(service.paragonLevel).toBe(5);
+    });
   });
 
   /** Buy every tier of every path (3,500 XP). */

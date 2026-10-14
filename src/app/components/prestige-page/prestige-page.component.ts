@@ -27,6 +27,9 @@ export class PrestigePageComponent {
 
   constructor(private svc: PrestigeService) {}
 
+  get paragonUnlocked(): boolean { return this.svc.paragonUnlocked; }
+  get paragonUnlockLevel(): number { return this.svc.paragonUnlockLevel; }
+
   /** Every option chosen so far, i.e. what the character currently gets from prestige. */
   get activeOptions(): PrestigeOption[] {
     return this.svc.getSelectedOptions();

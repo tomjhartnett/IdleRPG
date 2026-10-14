@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { RelicManagerService, awakenCost } from './relic-manager.service';
+import { FeatureUnlockService } from './feature-unlock.service';
 import { take, skip } from 'rxjs';
 
 describe('RelicManagerService', () => {
@@ -10,6 +11,7 @@ describe('RelicManagerService', () => {
       providers: [RelicManagerService]
     });
     service = TestBed.inject(RelicManagerService);
+    TestBed.inject(FeatureUnlockService).unlockAll();
   });
 
   describe('Service creation', () => {
@@ -593,6 +595,22 @@ describe('RelicManagerService', () => {
 
   describe('Awakening and the second slot', () => {
     const ascend = (id: string) => { service.getRelicsSync().find(r => r.id === id)!.ascended = true; };
+
+    it('locked: refuses to awaken, materials still accrue, existing stars kept', () => {
+      ascend('r5');
+      service.addMaterials(50);
+      service.getRelicsSync().find(r => r.id === 'r5')!.awakening = 2;
+      const fu = TestBed.inject(FeatureUnlockService);
+      fu.resetUnlocks();
+      expect(service.awakeningUnlocked).toBeFalse();
+      expect(service.canAwaken('r5')).toBeFalse();
+      expect(service.awaken('r5')).toBeFalse();
+      expect(service.relicMaterials).toBe(50);
+      expect(service.getRelicsSync().find(r => r.id === 'r5')!.awakening).toBe(2);
+      fu.checkAndUnlock(400);
+      expect(service.awaken('r5')).toBeTrue();
+      expect(service.getRelicsSync().find(r => r.id === 'r5')!.awakening).toBe(3);
+    });
 
     it('cost grows exponentially: 5 * 1.5^n', () => {
       expect([0, 1, 2, 5, 9].map(awakenCost)).toEqual([5, 8, 12, 38, 193]);

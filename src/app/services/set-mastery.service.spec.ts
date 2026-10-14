@@ -34,10 +34,31 @@ describe('set mastery', () => {
     scaled.forEach((v, i) => expect(v).toBeCloseTo(base[i] * 1.2));
   });
 
+  it('locked: no mastery kills accrue, earned levels are kept; unlocked: accrues', () => {
+    const events = new GameEventsService();
+    const slots = fullMap();
+    const pm: any = { setVault: createEmptyVault(), player: { inventorySet: { slots } }, updateAllBonuses: jasmine.createSpy('u'), setMasteryUnlocked: false };
+    pm.setVault.mastery = { [set.id]: { level: 3, xp: 5 } };
+    const svc = new SetMasteryService(pm, events);
+    for (let i = 0; i < 500; i++) svc.onKill();
+    expect(svc.get(set.id)).toEqual(jasmine.objectContaining({ level: 3, xp: 5 }));
+    pm.setMasteryUnlocked = true;
+    svc.onKill();
+    expect(svc.get(set.id).xp).toBe(6);
+  });
+
+  it('locked: the roll never gives Ancient when every piece is owned', () => {
+    const vault = createEmptyVault();
+    const sets = [{ id: set.id, slots: set.slots }];
+    set.slots.forEach(sl => addOrUpgradeSetItem(vault, piece(sl)));
+    expect(chooseSetRoll(vault, new Map(), sets, () => 0)?.kind).toBe('ancient');
+    expect(chooseSetRoll(vault, new Map(), sets, () => 0, false)).toBeNull();
+  });
+
   it('accrues only with the full 6-piece worn', () => {
     const events = new GameEventsService();
     const slots = fullMap();
-    const pm: any = { setVault: createEmptyVault(), player: { inventorySet: { slots } }, updateAllBonuses: jasmine.createSpy('u') };
+    const pm: any = { setVault: createEmptyVault(), player: { inventorySet: { slots } }, updateAllBonuses: jasmine.createSpy('u'), setMasteryUnlocked: true };
     const svc = new SetMasteryService(pm, events);
     expect(fullSetWorn(slots as any)).toBe(set.id);
     for (let i = 0; i < 100; i++) svc.onKill();

@@ -314,13 +314,16 @@ export function chooseSetRoll(
   vault: SetVault,
   equipped: Map<string, (Item | { setId?: string; ancient?: boolean }) | null | undefined> | undefined,
   sets: { id: string; slots: string[] }[],
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
+  allowAncient = true
 ): SetRoll | null {
   const unowned = listUnownedSetPieces(vault, equipped, sets);
   if (unowned.length > 0) {
     const p = unowned[Math.floor(rng() * unowned.length)];
     return { kind: 'new', setId: p.setId, slot: p.slot };
   }
+  // Ancient upgrades are locked until Set Mastery unlocks: with every piece owned there is nothing to roll.
+  if (!allowAncient) return null;
   const owned: { setId: string; slot: string; ancient: boolean }[] = [];
   for (const id of completedSetIds(vault, equipped, sets)) {
     const set = sets.find(s => s.id === id)!;

@@ -1,4 +1,5 @@
-import { Injectable, Optional } from '@angular/core';
+import { Injectable, Optional, inject } from '@angular/core';
+import { FeatureUnlockService } from './feature-unlock.service';
 import {BehaviorSubject, Observable, Subject} from "rxjs";
 import {PrestigeService} from "./prestige.service";
 import {GameEventsService} from "./game-events.service";
@@ -52,6 +53,13 @@ export class RelicManagerService {
   /** Fires on relic level-up, equip and ascend, so stat bonuses can be recomputed. */
   private changedSubject = new Subject<void>();
   public changed$: Observable<void> = this.changedSubject.asObservable();
+
+  /** Feature gate. Outside Angular DI (plain `new` in specs) there is no gate, so awakening counts as unlocked. */
+  private readonly featureUnlock: FeatureUnlockService | null = (() => {
+    try { return inject(FeatureUnlockService); } catch { return null; }
+  })();
+  get awakeningUnlocked(): boolean { return !this.featureUnlock || this.featureUnlock.isUnlocked('awakening'); }
+  get awakeningUnlockLevel(): number { return this.featureUnlock?.getUnlockLevel('awakening') ?? 0; }
 
   constructor(private prestige: PrestigeService = new PrestigeService(), @Optional() private events?: GameEventsService) {
     this.relics = RelicManagerService.createDefaultRelics();
@@ -217,13 +225,13 @@ export class RelicManagerService {
 
   canAwaken(id: string): boolean {
     const r = this.relics.find(x => x.id === id);
-    return !!r && r.ascended && this.materials >= awakenCost(r.awakening ?? 0);
+    return this.awakeningUnlocked && !!r && r.ascended && this.materials >= awakenCost(r.awakening ?? 0);
   }
 
   /** Awaken an ascended relic: spends materials, +20% to its bonus. */
   awaken(id: string): boolean {
     const r = this.relics.find(x => x.id === id);
-    if (!r || !r.ascended) return false;
+    if (!this.awakeningUnlocked || !r || !r.ascended) return false;
     const cost = awakenCost(r.awakening ?? 0);
     if (this.materials < cost) return false;
     this.materials -= cost;

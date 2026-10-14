@@ -64,6 +64,8 @@ export class RelicPageComponent implements OnInit, OnDestroy {
     if (!r.ascended && this.secondSlotUnlocked) this.relicService.equipRelic(r.id, 2);
   }
 
+  get awakeningUnlocked(): boolean { return this.relicService.awakeningUnlocked; }
+  get awakeningUnlockLevel(): number { return this.relicService.awakeningUnlockLevel; }
   cost(r: Relic): number { return this.relicService.nextAwakenCost(r.id); }
   canAwaken(r: Relic): boolean { return this.relicService.canAwaken(r.id); }
 

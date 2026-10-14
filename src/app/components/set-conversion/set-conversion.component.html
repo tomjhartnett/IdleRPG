@@ -68,6 +68,7 @@
           </div>
         </div>
 
+        <div class="text-secondary text-sm mb-sm" *ngIf="!masteryUnlocked" data-testid="mastery-locked">Set Mastery and Ancient pieces unlock at level {{masteryUnlockLevel}}.</div>
         <div class="mastery-row mb-sm">
           <span>Mastery <strong>{{getMastery(set.id).level}}</strong> (+{{getMastery(set.id).bonusPct}}% set bonuses)</span>
           <div class="mastery-bar"><div class="mastery-fill" [style.width.%]="getMastery(set.id).pct"></div></div>

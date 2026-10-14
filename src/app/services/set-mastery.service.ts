@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { FeatureUnlockService } from './feature-unlock.service';
 import { GameEventsService } from './game-events.service';
 import { PlayerManagementService } from './player-management.service';
 import { ITEM_SETS, MASTERY_BONUS_PER_LEVEL } from '../models/item-set.model';
@@ -45,6 +46,13 @@ export class SetMasteryService {
     events.events$.subscribe(e => { if (e.type === 'kill') this.onKill(); });
   }
 
+  private readonly featureUnlock: FeatureUnlockService | null = (() => {
+    try { return inject(FeatureUnlockService); } catch { return null; }
+  })();
+  /** Mastery kills only count once Set Mastery is unlocked; earned levels always apply. */
+  get unlocked(): boolean { return this.player.setMasteryUnlocked; }
+  get unlockLevel(): number { return this.featureUnlock?.getUnlockLevel('setMastery') ?? 0; }
+
   private get vault(): SetVault { return this.player.setVault; }
 
   /** Publish the vault's levels to the bonus maths (the vault may have been replaced by a load). */
@@ -56,6 +64,7 @@ export class SetMasteryService {
   }
 
   onKill(): void {
+    if (!this.unlocked) return;
     const setId = fullSetWorn(this.player.player.inventorySet.slots);
     if (!setId) return;
     const v = this.vault;

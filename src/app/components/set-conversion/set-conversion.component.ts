@@ -25,6 +25,9 @@ export class SetConversionComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  get masteryUnlocked(): boolean { return this.mastery.unlocked; }
+  get masteryUnlockLevel(): number { return this.mastery.unlockLevel; }
+
   get setTokens(): number {
     return this.playerService.setTokens;
   }
@@ -130,7 +133,7 @@ export class SetConversionComponent implements OnInit {
   }
 
   canRoll(): boolean {
-    return this.setTokens >= this.rollCost && chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets) !== null;
+    return this.setTokens >= this.rollCost && chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets, Math.random, this.mastery.unlocked) !== null;
   }
 
   /**
@@ -139,7 +142,7 @@ export class SetConversionComponent implements OnInit {
    */
   rollPiece(): Item | null {
     if (!this.canRoll()) return null;
-    const roll = chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets);
+    const roll = chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets, Math.random, this.mastery.unlocked);
     if (!roll) return null;
     const pick = roll;
     const set = this.availableSets.find(s => s.id === pick.setId);

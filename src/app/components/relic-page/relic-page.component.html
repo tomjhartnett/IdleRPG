@@ -2,6 +2,7 @@
   <h1 class="page-title">Relics</h1>
   <p class="description">
     Equip a Relic to level it; at Level 50 it <strong>ascends</strong> and stays active for good.
+    <span *ngIf="!awakeningUnlocked" class="locked-note" data-testid="awaken-locked">Relic Awakening unlocks at level {{ awakeningUnlockLevel }}. </span>
     Ascended relics can be <strong>awakened</strong> with boss relic materials: +{{ awakenPct }}% bonus per star, each costing more.
   </p>
 
@@ -28,7 +29,7 @@
       <div class="effect">
         {{ (relic.level * relic.perLevel * (1 + 0.2 * (relic.awakening || 0))) | number:'1.0-2' }} {{ relic.effectLabel }}
       </div>
-      <button *ngIf="relic.ascended" class="awaken-btn" type="button"
+      <button *ngIf="relic.ascended && awakeningUnlocked" class="awaken-btn" type="button"
               [disabled]="!canAwaken(relic)" (click)="onAwaken(relic, $event)">
         Awaken ★{{ (relic.awakening || 0) + 1 }} ({{ cost(relic) }})
       </button>
