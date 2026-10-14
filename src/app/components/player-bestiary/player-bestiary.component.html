@@ -40,6 +40,7 @@
         <img class="portrait" [class.silhouette]="!c.discovered || z.locked" [src]="c.image" alt="">
         <div class="card-name">{{ (c.discovered && !z.locked) ? c.name : '???' }}</div>
         <div class="card-sub" *ngIf="!c.discovered || z.locked">Level {{ c.unlockLevel }}</div>
+        <div class="card-sub kill-count" *ngIf="c.discovered && !z.locked">{{ c.kills | number:'1.0-0' }} kills</div>
       </div>
 
       <div class="card boss" [class.defeated]="z.bossDefeated" [class.undiscovered]="!z.bossSeen || z.locked"
@@ -47,6 +48,7 @@
         <img class="portrait" [class.silhouette]="!z.bossSeen || z.locked" [src]="z.bossImage" alt="">
         <div class="card-name">{{ (z.bossSeen && !z.locked) ? z.zone.boss : '???' }}</div>
         <div class="card-sub boss-status">{{ z.bossDefeated ? 'Defeated (first clear)' : 'Boss, level ' + z.bossLevel }}</div>
+        <div class="card-sub kill-count" *ngIf="z.bossKills > 0 && !z.locked">{{ z.bossKills | number:'1.0-0' }} kills</div>
       </div>
     </div>
   </section>

@@ -7,6 +7,13 @@
       <span class="loot-badge" *ngIf="lootWaiting && currentPage !== 'home'">Loot waiting</span>
     </button>
 
+    <!-- Skills -->
+    <button class="icon-buttons" [class.active]="currentPage === 'skills'" [class.flash]="skillPointsReady > 0 && currentPage !== 'skills'" (click)="setPage('skills')" aria-label="Skills" title="Skills">
+      <mat-icon>psychology</mat-icon>
+      <span class="nav-label">Skills</span>
+      <span class="journal-badge" *ngIf="skillPointsReady > 0">{{ skillPointsReady }}</span>
+    </button>
+
     <!-- Character/Bestiary -->
     <button class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
       <mat-icon>menu_book</mat-icon>
@@ -94,6 +101,11 @@
           <input type="checkbox" class="percents-toggle" [checked]="isShowingPercents" (change)="toggleTooltipPercents()" />
           Show item roll percents
         </label>
+        <label class="audio-row">
+          <input type="checkbox" class="sound-toggle" [checked]="audio.enabled$ | async" (change)="audio.setEnabled($any($event.target).checked)" />
+          Sound
+        </label>
+        <input type="range" class="volume-slider" min="0" max="1" step="0.05" [value]="audio.volume$ | async" (input)="audio.setVolume(+$any($event.target).value)" aria-label="Volume" />
       </div>
     </div>
     <button class="menu-button" (click)="onReturnToMenu()">Menu</button>
