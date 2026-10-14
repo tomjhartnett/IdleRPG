@@ -167,7 +167,8 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       level: r.level,
       xp: r.xp,
       xpToNext: r.xpToNext,
-      ascended: r.ascended
+      ascended: r.ascended,
+      awakening: r.awakening ?? 0
     }));
 
     // Get prestige data using the service's save method
@@ -203,6 +204,9 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
 
       relics: relicsData,
       equippedRelicId: this.relicService.getEquippedSync(),
+      equippedRelicId2: this.relicService.getEquipped2Sync(),
+      relicMaterials: this.relicService.relicMaterials,
+      highestReforgeRank: this.relicService.highestReforgeRankSeen,
 
       prestigePath: prestigeData,
 
@@ -292,6 +296,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     // subsystem below must be explicitly restored OR reset - an `if (saved) restore()`
     // with no else silently carries the previous character's progress into the new one.
     this.relicService.resetRelics();
+    this.relicService.restoreExtras(saveData.relicMaterials ?? 0, saveData.highestReforgeRank ?? 0);
 
     if (saveData.relics && saveData.relics.length > 0) {
       this.relicService.getRelics().pipe(take(1)).subscribe(currentRelics => {
@@ -303,12 +308,16 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
             relic.xp = savedRelic.xp;
             relic.xpToNext = savedRelic.xpToNext;
             relic.ascended = savedRelic.ascended;
+            relic.awakening = savedRelic.awakening ?? 0;
           }
         });
 
         // Restore equipped relic
         if (saveData.equippedRelicId) {
           this.relicService.equipRelic(saveData.equippedRelicId);
+        }
+        if (saveData.equippedRelicId2) {
+          this.relicService.equipRelic(saveData.equippedRelicId2, 2);
         }
       });
     }

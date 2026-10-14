@@ -43,8 +43,12 @@ export interface SaveData {
     xp: number;
     xpToNext: number;
     ascended: boolean;
+    awakening?: number;
   }>;
   equippedRelicId: string | null;
+  equippedRelicId2?: string | null;
+  relicMaterials?: number;
+  highestReforgeRank?: number;
 
   // Prestige data
   prestigePath: any | null;

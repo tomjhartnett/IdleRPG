@@ -6,7 +6,7 @@ import {InventorySet} from "../models/inventory-set.model";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Skill} from "../models/skill.model";
 import {Subject} from "rxjs";
-import {Relic, RelicManagerService} from "./relic-manager.service";
+import {Relic, RelicManagerService, awakenMultiplier} from "./relic-manager.service";
 import {createEmptyVault, SetVault} from "../models/set-vault.model";
 import {TutorialService} from "./tutorial.service";
 import {RebirthPreview, estimateRecoverySeconds} from "../models/rebirth-preview.model";
@@ -719,15 +719,17 @@ export class PlayerManagementService {
     const player = this.player;
     player.relicBonuses = {};
 
-    const equipId = this.relicService.getEquippedSync();
-    this.relicService.getRelicsSync()
-      .filter(r => r.ascended || r.id === equipId)
+    // Main-hand reforge rank gates the second relic slot (the highest ever is remembered).
+    const mainHand = player.inventorySet.slots.get('Main Hand');
+    this.relicService.noteReforgeRank(mainHand?.reforgeRank ?? 0);
+    this.relicService.getActiveRelics()
       .forEach(r => this.applyRelicBonus(player, r));
   }
 
   /** Map each relic → stat or other bonus */
   private applyRelicBonus(player: Player, r: Relic) {
-    const lvl = r.level;
+    // Awakening adds +20% of the relic's bonus per level.
+    const lvl = r.level * awakenMultiplier(r);
 
     switch (r.id) {
       case 'r1': // Totem of Precision: +0.10% Crit Chance per level

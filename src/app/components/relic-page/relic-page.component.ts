@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Relic, RelicManagerService} from "../../services/relic-manager.service";
+import {Relic, RelicManagerService, SECOND_SLOT_REFORGE_RANK, AWAKEN_BONUS_PER_LEVEL} from "../../services/relic-manager.service";
 import {Subscription} from "rxjs";
 import {relicIconPath, assetUrl} from "../../data/art";
 
@@ -11,6 +11,9 @@ import {relicIconPath, assetUrl} from "../../data/art";
 export class RelicPageComponent implements OnInit, OnDestroy {
   relics: Relic[] = [];
   equippedId: string | null = null;
+  equippedId2: string | null = null;
+  readonly secondSlotRank = SECOND_SLOT_REFORGE_RANK;
+  readonly awakenPct = AWAKEN_BONUS_PER_LEVEL * 100;
   private subs = new Subscription();
 
   constructor(private relicService: RelicManagerService) {}
@@ -22,6 +25,9 @@ export class RelicPageComponent implements OnInit, OnDestroy {
     this.subs.add(
       this.relicService.getEquipped().subscribe(id => (this.equippedId = id))
     );
+    this.subs.add(
+      this.relicService.getEquipped2?.().subscribe(id => (this.equippedId2 = id))
+    );
     // Example: flash header on ascension
     this.subs.add(
       this.relicService.ascended$.subscribe(r => {
@@ -31,15 +37,39 @@ export class RelicPageComponent implements OnInit, OnDestroy {
     );
   }
 
+  get materials(): number { return this.relicService.relicMaterials ?? 0; }
+  get secondSlotUnlocked(): boolean { return !!this.relicService.secondSlotUnlocked; }
+
   iconFor(id: string): string | undefined {
     const p = relicIconPath(id);
     return p ? assetUrl(p) : undefined;
   }
 
+  nameOf(id: string | null): string {
+    return this.relics.find(r => r.id === id)?.name ?? 'Empty';
+  }
+
+  /** Click a relic: fills slot 1, or slot 2 if slot 1 is already that relic and slot 2 is open. */
   onEquip(r: Relic) {
-    if (!r.ascended) {
+    if (r.ascended) return;
+    if (this.secondSlotUnlocked && this.equippedId === r.id) {
+      this.relicService.equipRelic(r.id, 2);
+    } else {
       this.relicService.equipRelic(r.id);
     }
+  }
+
+  onEquipSlot2(r: Relic, ev: Event) {
+    ev.stopPropagation();
+    if (!r.ascended && this.secondSlotUnlocked) this.relicService.equipRelic(r.id, 2);
+  }
+
+  cost(r: Relic): number { return this.relicService.nextAwakenCost(r.id); }
+  canAwaken(r: Relic): boolean { return this.relicService.canAwaken(r.id); }
+
+  onAwaken(r: Relic, ev: Event) {
+    ev.stopPropagation();
+    this.relicService.awaken(r.id);
   }
 
   ngOnDestroy() {

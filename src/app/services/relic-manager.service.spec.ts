@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { RelicManagerService } from './relic-manager.service';
+import { RelicManagerService, awakenCost } from './relic-manager.service';
 import { take, skip } from 'rxjs';
 
 describe('RelicManagerService', () => {
@@ -588,6 +588,71 @@ describe('RelicManagerService', () => {
           done.fail('Phoenix relic not found');
         }
       });
+    });
+  });
+
+  describe('Awakening and the second slot', () => {
+    const ascend = (id: string) => { service.getRelicsSync().find(r => r.id === id)!.ascended = true; };
+
+    it('cost grows exponentially: 5 * 1.5^n', () => {
+      expect([0, 1, 2, 5, 9].map(awakenCost)).toEqual([5, 8, 12, 38, 193]);
+    });
+
+    it('awakens only when ascended and affordable, and spends materials', () => {
+      service.addMaterials(100);
+      expect(service.awaken('r5')).toBeFalse();      // not ascended
+      ascend('r5');
+      service.restoreExtras(4, 0);
+      expect(service.awaken('r5')).toBeFalse();      // cannot afford 5
+      service.addMaterials(6);
+      let fired = 0;
+      service.changed$.subscribe(() => fired++);
+      expect(service.awaken('r5')).toBeTrue();
+      expect(service.relicMaterials).toBe(5);
+      expect(service.getRelicsSync().find(r => r.id === 'r5')!.awakening).toBe(1);
+      expect(fired).toBe(1);
+      expect(service.awaken('r5')).toBeFalse();      // next costs 8
+    });
+
+    it('each awakening level adds +20% to the bonus', () => {
+      ascend('r5');
+      const base = service.totalGoldBonus;
+      service.restoreExtras(1000, 0);
+      service.awaken('r5');
+      expect(service.totalGoldBonus).toBeCloseTo(base * 1.2, 10);
+      service.awaken('r5');
+      expect(service.totalGoldBonus).toBeCloseTo(base * 1.4, 10);
+    });
+
+    it('gates the second slot on reforge rank 3', () => {
+      service.equipRelic('r1', 2);
+      expect(service.getEquipped2Sync()).toBeNull();
+      service.noteReforgeRank(2);
+      expect(service.secondSlotUnlocked).toBeFalse();
+      service.noteReforgeRank(3);
+      expect(service.secondSlotUnlocked).toBeTrue();
+      service.equipRelic('r1', 2);
+      expect(service.getEquipped2Sync()).toBe('r1');
+    });
+
+    it('applies both equipped relics', () => {
+      service.noteReforgeRank(3);
+      service.equipRelic('r5');
+      service.equipRelic('r10', 2);
+      service.getRelicsSync().forEach(r => r.level = 11);
+      expect(service.totalGoldBonus).toBeCloseTo(0.055, 10);
+      expect(service.totalCritDmgBonus).toBeGreaterThanOrEqual(0.022);
+      service.addExp(5);
+      expect(service.getRelicsSync().find(r => r.id === 'r10')!.xp).toBeGreaterThan(0);
+    });
+
+    it('resetRelics clears materials, awakening and slot 2', () => {
+      service.restoreExtras(50, 3);
+      service.equipRelic('r1', 2);
+      service.resetRelics();
+      expect(service.relicMaterials).toBe(0);
+      expect(service.getEquipped2Sync()).toBeNull();
+      expect(service.secondSlotUnlocked).toBeFalse();
     });
   });
 });
