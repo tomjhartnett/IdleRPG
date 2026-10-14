@@ -24,6 +24,9 @@ describe('PrestigePageComponent', () => {
     mockPrestigeService.calculatePrestigeBonuses.and.returnValue({});
     mockPrestigeService.getSelectedOptions.and.returnValue([]);
     mockPrestigeService.getRefundFor.and.returnValue(0);
+    Object.assign(mockPrestigeService, { paragonLevel: 0, paragonPoints: 0, paragonXp: 0, paragonXpToNext: 500, allTiersBought: false });
+    (mockPrestigeService as any).paragonPointsSpent = () => 0;
+    (mockPrestigeService as any).getParagonStat = () => 0;
 
     mockCombatService = jasmine.createSpyObj('CombatManagerService', ['rebirth']);
 

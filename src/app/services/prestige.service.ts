@@ -44,6 +44,27 @@ export type PrestigeTotals = Required<Omit<PrestigeEffect, 'stats'>>;
 /** Share of spent XP returned when a path is respecced. */
 export const PRESTIGE_RESPEC_REFUND = 0.75;
 
+/** Paragon: prestige XP that keeps flowing once every tier of every path is bought. */
+export const PARAGON_BASE_XP = 500;
+export const PARAGON_GROWTH = 1.15;
+
+export type ParagonStat = 'Strength' | 'Agility' | 'Intellect' | 'Stamina' | 'Spirit' | 'CritDmg' | 'Gold' | 'Xp';
+export const PARAGON_STATS: { id: ParagonStat; name: string; perPoint: number }[] = [
+  { id: 'Strength', name: 'Strength', perPoint: 0.005 },
+  { id: 'Agility', name: 'Agility', perPoint: 0.005 },
+  { id: 'Intellect', name: 'Intellect', perPoint: 0.005 },
+  { id: 'Stamina', name: 'Stamina', perPoint: 0.005 },
+  { id: 'Spirit', name: 'Spirit', perPoint: 0.005 },
+  { id: 'CritDmg', name: 'Crit damage', perPoint: 0.01 },
+  { id: 'Gold', name: 'Gold find', perPoint: 0.01 },
+  { id: 'Xp', name: 'XP gain', perPoint: 0.01 }
+];
+
+/** Prestige XP needed to go from Paragon level n to n+1: 500 * 1.15^n (rounded). */
+export function paragonCost(level: number): number {
+  return Math.round(PARAGON_BASE_XP * Math.pow(PARAGON_GROWTH, Math.max(0, level)));
+}
+
 function opt(id: string, name: string, description: string, effect: PrestigeEffect): PrestigeOption {
   return { id, name, description, effect };
 }
@@ -177,6 +198,58 @@ export class PrestigeService {
 
   private paths: PrestigePath[] = createPaths();
 
+  // Paragon state
+  private paragonLevelValue = 0;
+  private paragonXpValue = 0;
+  private paragonSpent: Partial<Record<ParagonStat, number>> = {};
+
+  get paragonLevel(): number { return this.paragonLevelValue; }
+  get paragonXp(): number { return this.paragonXpValue; }
+  get paragonXpToNext(): number { return paragonCost(this.paragonLevelValue); }
+  get paragonPoints(): number { return this.paragonLevelValue - this.paragonPointsSpent(); }
+  paragonPointsSpent(): number {
+    return Object.values(this.paragonSpent).reduce((a, b) => a + (b || 0), 0);
+  }
+  getParagonStat(id: ParagonStat): number { return this.paragonSpent[id] || 0; }
+
+  /** True once every tier of every path is bought: from then on XP goes to Paragon. */
+  get allTiersBought(): boolean {
+    return this.paths.every(p => p.tierIndex >= 3);
+  }
+
+  /** Spend one Paragon point on a stat. */
+  spendParagonPoint(id: ParagonStat): boolean {
+    if (this.paragonPoints < 1 || !PARAGON_STATS.some(s => s.id === id)) return false;
+    this.paragonSpent[id] = this.getParagonStat(id) + 1;
+    this.changedSubject.next();
+    return true;
+  }
+
+  /**
+   * Respec every Paragon point. Cost: the partial XP toward the next Paragon level is
+   * forfeited (levels are kept). Does nothing if no points are spent.
+   */
+  respecParagon(): boolean {
+    if (this.paragonPointsSpent() === 0) return false;
+    this.paragonSpent = {};
+    this.paragonXpValue = 0;
+    this.changedSubject.next();
+    return true;
+  }
+
+  /** With all tiers bought, move unspendable pool XP into Paragon and level up. */
+  private absorbOverflow(): void {
+    if (!this.allTiersBought) return;
+    const extra = this.availableXP;
+    if (extra <= 0) return;
+    this.totalPrestigeXP -= extra;
+    this.paragonXpValue += extra;
+    while (this.paragonXpValue >= paragonCost(this.paragonLevelValue)) {
+      this.paragonXpValue -= paragonCost(this.paragonLevelValue);
+      this.paragonLevelValue++;
+    }
+  }
+
   private currentPath?: PrestigePath;
 
   /** Return all paths */
@@ -212,6 +285,9 @@ export class PrestigeService {
    */
   addXp(amount: number): void {
     this.totalPrestigeXP += amount;
+    const before = this.paragonLevelValue;
+    this.absorbOverflow();
+    if (this.paragonLevelValue !== before) this.changedSubject.next();
   }
 
   /**
@@ -228,6 +304,7 @@ export class PrestigeService {
     p.xpSpent += p.xpToNext;
     p.tierIndex++;
     p.xpToNext *= 2;
+    this.absorbOverflow();
 
     if (this.currentPath && this.currentPath.id === pathId) {
       this.currentPath = { ...p, selectedOptions: [...p.selectedOptions] };
@@ -299,6 +376,9 @@ export class PrestigeService {
    */
   resetAll(): void {
     this.totalPrestigeXP = 0;
+    this.paragonLevelValue = 0;
+    this.paragonXpValue = 0;
+    this.paragonSpent = {};
     this.paths.forEach(p => this.clearPath(p));
     this.currentPath = undefined;
     this.changedSubject.next();
@@ -315,7 +395,8 @@ export class PrestigeService {
         tierIndex: p.tierIndex,
         selectedOptions: [...p.selectedOptions]
       })),
-      currentPathId: this.currentPath?.id
+      currentPathId: this.currentPath?.id,
+      paragon: { level: this.paragonLevelValue, xp: this.paragonXpValue, spent: { ...this.paragonSpent } }
     };
   }
 
@@ -334,6 +415,14 @@ export class PrestigeService {
           p.selectedOptions = savedPath.selectedOptions || [];
         }
       });
+    }
+
+    this.paragonLevelValue = Math.max(0, Math.floor(data.paragon?.level || 0));
+    this.paragonXpValue = Math.max(0, data.paragon?.xp || 0);
+    this.paragonSpent = {};
+    for (const st of PARAGON_STATS) {
+      const n = Math.max(0, Math.floor(data.paragon?.spent?.[st.id] || 0));
+      if (n) this.paragonSpent[st.id] = n;
     }
 
     if (data.currentPathId) {
@@ -363,6 +452,12 @@ export class PrestigeService {
         t[k] += o.effect[k] ?? 0;
       }
     }
+    for (const st of PARAGON_STATS) {
+      const n = this.getParagonStat(st.id) * st.perPoint;
+      if (st.id === 'CritDmg') t.critDmg += n;
+      else if (st.id === 'Gold') t.gold += n;
+      else if (st.id === 'Xp') t.xp += n;
+    }
     return t;
   }
 
@@ -381,6 +476,10 @@ export class PrestigeService {
       for (const [stat, pct] of Object.entries(o.effect.stats ?? {})) {
         this.accumulateBonus(bonuses, stat, 0, pct as number);
       }
+    }
+    for (const st of PARAGON_STATS) {
+      const n = this.getParagonStat(st.id);
+      if (n && !['CritDmg', 'Gold', 'Xp'].includes(st.id)) this.accumulateBonus(bonuses, st.id, 0, n * st.perPoint);
     }
     return bonuses;
   }
