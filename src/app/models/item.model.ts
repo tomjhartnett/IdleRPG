@@ -103,18 +103,18 @@ export abstract class Item {
   abstract get averagePercent(): number;
 
   get color(): string {
-    // Set items have a special pink/magenta color
+    // Set items use the teal --rarity-set token so they differ from Mythic
     if (this.setId) {
-      return "#ff69b4"; // Hot pink for set items
+      return "#2dd4bf"; // --rarity-set
     }
 
     switch (this.rarity) {
       case 'Common': return "#dedee8";
       case 'Uncommon': return "#4fc75d";
-      case 'Rare': return "#515fed";
-      case 'Epic': return "#8821b4";
-      case 'Legendary': return "#b98523";
-      case 'Mythic': return "#cc2c2c";
+      case 'Rare': return "#6b7bff";
+      case 'Epic': return "#b04ee0";
+      case 'Legendary': return "#facc15";
+      case 'Mythic': return "#f43f5e";
       default: return "#dedee8";
     }
   }

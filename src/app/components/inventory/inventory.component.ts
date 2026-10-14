@@ -2,7 +2,6 @@ import {ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {BehaviorSubject, Subscription} from "rxjs";
 import {Item} from "../../models/item.model";
-import {isSlotUnlocked, getSlotUnlockLevel} from "../../models/slot-unlock.model";
 
 @Component({
   selector: 'app-inventory',
@@ -81,14 +80,6 @@ export class InventoryComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     // Unsubscribe from the subscription, NOT the BehaviorSubject
     this.subscription.unsubscribe();
-  }
-
-  isSlotUnlocked(slot: string): boolean {
-    return isSlotUnlocked(slot, this.playerManagementService.player.level);
-  }
-
-  getSlotUnlockLevel(slot: string): number {
-    return getSlotUnlockLevel(slot);
   }
 
   setHoverItem(item: Item | undefined) {
