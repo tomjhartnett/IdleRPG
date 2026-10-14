@@ -15,6 +15,7 @@
       [class.ascended]="relic.ascended"
       (click)="onEquip(relic)"
     >
+      <img class="relic-icon" *ngIf="iconFor(relic.id) as src" [src]="src" [alt]="relic.name + ' icon'" width="48" height="48">
       <div class="name">{{ relic.name }}</div>
       <div class="level">Lvl {{ relic.level }}</div>
       <div class="xp">{{ relic.xp }} / {{ relic.xpToNext }} XP</div>

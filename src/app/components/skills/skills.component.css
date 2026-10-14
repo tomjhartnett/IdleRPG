@@ -36,3 +36,11 @@
 .skill-level {
   margin-right: 10px;
 }
+
+.cur-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}

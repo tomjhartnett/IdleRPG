@@ -42,7 +42,7 @@
       [disabled]="gold < getUpgradeCost(selectedItem)"
       (click)="upgradeSelectedItem()"
     >
-      Upgrade Item
+      <img class="cur-icon" src="/assets/gen/relics/cur_reforge.webp" alt="Anvil" width="20" height="20"> Upgrade Item
     </button>
     <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem, 10) < 10" (click)="upgradeSelectedItemBy(10)">
       x10 ({{ getBulkCost(selectedItem, 10) }} Gold)

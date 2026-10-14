@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
+import {pickItemIcon} from "../data/art";
 import {RelicManagerService} from "./relic-manager.service";
 import {ITEM_SETS, getRandomSet, getAvailableSets} from "../models/item-set.model";
 
@@ -59,19 +60,23 @@ export class ItemGeneratorService {
     if (slot == "Main Hand") {
       const type = this.mainHandTypes[this._getRandomInt(this.mainHandTypes.length)];
       const weaponStats = this.getWeaponStats(level, rarity);
-      item = new Weapon(this.getRandomName(type), slot, this.getRandomImage(type), weaponStats.minDamage, weaponStats.maxDamage, weaponStats.attackSpeed, weaponStats.maxMinDamage, weaponStats.maxMaxDamage, weaponStats.maxAttackSpeed, type, level, weaponStats.stats, weaponStats.maxStats, rarity);
+      const ico = this.pickIcon(type);
+      item = new Weapon(this.getRandomName(type, undefined, undefined, ico?.noun), slot, this.getRandomImage(type, ico), weaponStats.minDamage, weaponStats.maxDamage, weaponStats.attackSpeed, weaponStats.maxMinDamage, weaponStats.maxMaxDamage, weaponStats.maxAttackSpeed, type, level, weaponStats.stats, weaponStats.maxStats, rarity);
     } else if (slot == "Off Hand") {
       const type = this.offHandTypes[this._getRandomInt(this.offHandTypes.length)];
       if (type == 'Offhand Dagger') {
         const weaponStats = this.getWeaponStats(level, rarity);
-        item = new Weapon(this.getRandomName(type, weaponStats.stats, rarity), slot, this.getRandomImage('Dagger'), weaponStats.minDamage, weaponStats.maxDamage, weaponStats.attackSpeed, weaponStats.maxMinDamage, weaponStats.maxMaxDamage, weaponStats.maxAttackSpeed, type, level, weaponStats.stats, weaponStats.maxStats, rarity);
+        const ico = this.pickIcon(type);
+        item = new Weapon(this.getRandomName(type, weaponStats.stats, rarity, ico?.noun), slot, this.getRandomImage(type, ico), weaponStats.minDamage, weaponStats.maxDamage, weaponStats.attackSpeed, weaponStats.maxMinDamage, weaponStats.maxMaxDamage, weaponStats.maxAttackSpeed, type, level, weaponStats.stats, weaponStats.maxStats, rarity);
       } else if (type == 'Shield') {
         const armorStats = this.getShieldStats(level, rarity);
-        item = new Shield(this.getRandomName(type), slot, this.getRandomImage(type), armorStats.armor, armorStats.maxArmor, level, armorStats.stats, armorStats.maxStats, rarity);
+        const ico = this.pickIcon(type);
+        item = new Shield(this.getRandomName(type, undefined, undefined, ico?.noun), slot, this.getRandomImage(type, ico), armorStats.armor, armorStats.maxArmor, level, armorStats.stats, armorStats.maxStats, rarity);
       }
     } else {
       const armorStats = this.getArmorStats(level, rarity);
-      item = new Armor(this.getRandomName(slot), slot, this.getRandomImage(slot), armorStats.armor, armorStats.maxArmor, armorStats.armorType, level, armorStats.stats, armorStats.maxStats, rarity);
+      const ico = this.pickIcon(slot);
+      item = new Armor(this.getRandomName(slot, undefined, undefined, ico?.noun), slot, this.getRandomImage(slot, ico), armorStats.armor, armorStats.maxArmor, armorStats.armorType, level, armorStats.stats, armorStats.maxStats, rarity);
     }
 
     return item!;
@@ -343,9 +348,10 @@ export class ItemGeneratorService {
     return 100; // 2.0x multiplier (level * 2.0)
   }
 
-  getRandomName(identifier: string, stats?: {stat: string, amount: number}[], rarity?: string): string {
+  getRandomName(identifier: string, stats?: {stat: string, amount: number}[], rarity?: string, noun?: string): string {
     const rarityPrefix = this.getPrefixForRarity(rarity);
-    const base = this._getRandomItemName(identifier);
+    const legacyBase = this._getRandomItemName(identifier); // always drawn so seeded sims keep the same RNG stream
+    const base = noun || legacyBase;
     const suffix = this.getSuffixFromStats(stats);
     return `${rarityPrefix} ${base} of the ${suffix}`;
   }
@@ -435,7 +441,14 @@ export class ItemGeneratorService {
   }
 
   maxImages = 2;
-  getRandomImage(identifier: string) {
+  /** Pick a painted icon (id, noun, path) from the pool for an item type. */
+  pickIcon(identifier: string) {
+    return pickItemIcon(identifier, m => this._getRandomInt(m));
+  }
+
+  /** Image path stored on the item: a painted "gen/..." path, or the legacy jpg name when the type has no pool. */
+  getRandomImage(identifier: string, icon = this.pickIcon(identifier)) {
+    if (icon) return icon.path;
     return `${identifier}_${this._getRandomInt(this.maxImages)+1}.jpg`;
   }
 

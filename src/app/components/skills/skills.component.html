@@ -1,6 +1,6 @@
 <div class="skill-container">
   <div class="skill-row">
-    <p>Available skill points: {{ availableSkillPoints }}</p>
+    <p><img class="cur-icon" src="/assets/gen/relics/cur_skill_point.webp" alt="Skill points" width="20" height="20"> Available skill points: {{ availableSkillPoints }}</p>
   </div>
   <div *ngFor="let skill of skills" class="skill-row" (mouseenter)="setHoverSkill(skill)" (mouseleave)="removeHoverSkill()">
     <input type="checkbox" [checked]="skill.isEnabled" (click)="toggleEnabled(skill)"/>

@@ -1,5 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {Item} from "../../models/item.model";
+import {assetUrl} from "../../data/art";
 
 @Component({
   selector: 'app-inventory-slot',
@@ -13,7 +14,7 @@ export class InventorySlotComponent implements OnInit {
   @Input() slotName = '';
 
   get imageSource() {
-    return this.item ? this.item.imagePath : 'empty.jpg';
+    return assetUrl(this.item ? this.item.imagePath : 'empty.jpg');
   }
 
   get borderColor() {

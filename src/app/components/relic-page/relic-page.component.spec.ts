@@ -42,4 +42,15 @@ describe('RelicPageComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it("renders an icon for each known relic", () => {
+    (mockRelicService.getRelics() as any);
+    component.relics = [{id: "r1", name: "Totem of Precision", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended: false} as any];
+    fixture.detectChanges();
+    const img: HTMLImageElement = fixture.nativeElement.querySelector("img.relic-icon");
+    expect(img).toBeTruthy();
+    expect(img.src).toContain("/assets/gen/relics/rel_totem_of_precision.webp");
+    expect(img.alt).toContain("Totem of Precision");
+  });
+
 });
