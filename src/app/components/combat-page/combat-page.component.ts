@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {Item} from "../../models/item.model";
+import {bossZoneForMilestone, zoneForLevel} from "../../engine/zones";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
 @Component({
@@ -12,6 +13,21 @@ import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 export class CombatPageComponent implements OnInit {
   @Input() mouseX: number = 0;
   @Input() mouseY: number = 0;
+
+  /** Hero art id; another lane binds the player's class here once classes exist. */
+  @Input() heroClassId: string = 'warrior';
+  readonly speeds = [1, 2, 5];
+
+  get speed(): number { return this.combatManagerService.speed; }
+  setSpeed(n: number): void { this.combatManagerService.setSpeed(n); }
+  get phase(): string { return this.combatManagerService.phase; }
+  get recoveryRemaining(): number { return this.combatManagerService.recoveryRemaining; }
+  get isBossGated(): boolean { return this.combatManagerService.isBossGated; }
+  get playerLevel(): number { return this.playerManagementService.player.level; }
+  get gateBossName(): string { return bossZoneForMilestone(this.playerLevel).bossName; }
+  get zoneName(): string { return zoneForLevel(this.playerLevel).name; }
+  get lastBossClear() { return this.combatManagerService.lastBossClear; }
+  get monsterRarity(): string { return this.combatManagerService._currentMonster.rarity; }
 
   get combatActive(): boolean {
     return this.combatManagerService.combatActive;

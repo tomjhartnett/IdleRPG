@@ -392,3 +392,7 @@ html, body { max-width: 100%; }
   }
   img, canvas, table { max-width: 100%; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

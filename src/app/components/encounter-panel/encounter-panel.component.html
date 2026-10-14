@@ -8,7 +8,7 @@
       <span class="monster-meta">Lv {{ monsterLevel }} · {{ monsterRarity }}</span>
     </div>
     <div class="encounter-rating">
-      <span class="danger-chip" [class]="dangerClass">{{ danger }}</span>
+      <span class="danger-chip" [class]="dangerClass"><img *ngIf="isDangerous" class="danger-icon" src="assets/gen/ui/ui_danger.webp" alt="" width="18" height="18">{{ danger }}</span>
       <span class="loot-chip" *ngIf="lootBonusPercent !== 0">
         Item quality {{ lootBonusPercent > 0 ? '+' : '' }}{{ lootBonusPercent }}%
       </span>
@@ -20,6 +20,7 @@
   <!-- Why it is hard -->
   <div class="affix-list" *ngIf="affixes.length">
     <div class="affix" *ngFor="let affix of affixes" [title]="'Counters: ' + affix.counters">
+      <img class="affix-icon" [src]="affix.icon" alt="" width="28" height="28" (error)="$any($event.target).style.display='none'">
       <span class="affix-name">{{ affix.name }}</span>
       <span class="affix-desc">{{ affix.description }}</span>
     </div>

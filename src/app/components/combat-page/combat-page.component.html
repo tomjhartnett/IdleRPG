@@ -17,6 +17,10 @@
 
   <!-- Right Panel: Combat, rewards, and filter (60%) -->
   <div class="right-panel">
+    <div class="speed-control" role="group" aria-label="Combat speed">
+      <span class="speed-label">Speed</span>
+      <button *ngFor="let n of speeds" class="speed-btn" [class.active]="speed === n" (click)="setSpeed(n)">{{ n }}x</button>
+    </div>
     <app-combat-display
       [playerName]="playerName"
       [playerCurrentHP]="playerCurrentHP"
@@ -32,7 +36,17 @@
       [monsterLevel]="monsterLevel"
       [monsterImage]="monsterImage"
       [monsterBorderColor]="monsterBorderColor"
-      [recentAttacksDisplay]="recentAttacksDisplay"
+      [events]="recentAttacks"
+      [heroClassId]="heroClassId"
+      [playerLevel]="playerLevel"
+      [monsterRarity]="monsterRarity"
+      [phase]="phase"
+      [recoveryRemaining]="recoveryRemaining"
+      [isBossGated]="isBossGated"
+      [gateBossName]="gateBossName"
+      [gateLevel]="playerLevel"
+      [zoneName]="zoneName"
+      [lastBossClear]="lastBossClear"
       [rewardItem]="rewardItem || null"
       [combatActive]="combatActive"
       [showPercents]="showPercents"
