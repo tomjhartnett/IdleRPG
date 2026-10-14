@@ -51,3 +51,11 @@
   vertical-align: middle;
   margin-right: 4px;
 }
+
+/* P3: header fixed, rows scroll */
+:host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
+.skill-container { height: 100%; box-sizing: border-box; overflow: hidden; }
+.skill-header { flex: 0 0 auto; }
+.skill-list { flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+.skill-list .skill-row { margin-bottom: 6px; }
+.skill-row img { width: 48px; height: 48px; }

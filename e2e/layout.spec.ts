@@ -26,6 +26,16 @@ function expectNoPageScroll(o: { sh: number; ih: number; sw: number; iw: number;
   expect(o.sw, `page scrollWidth ${o.sw} vs innerWidth ${o.iw}`).toBeLessThanOrEqual(o.iw + 1);
 }
 
+const NG = "window.ng.getComponent(document.querySelector('app-next-goal'))";
+
+/** Raise the player level through the debug API so Smithing, Relics and Prestige unlock. */
+async function unlockAll(page: Page) {
+  await page.evaluate(`(() => { const c = ${NG}; c.player.player.level = 80; c.features.checkAndUnlock(80); c.refresh(); })()`);
+  await page.waitForTimeout(300);
+}
+
+const LONG = 'Defeat an extraordinarily long-named monster in the deepest zone of the world while wearing only common items and never once drinking a potion. '.repeat(2);
+
 test.describe('no page scroll', () => {
   test('combat screen, in combat', async ({ page }) => {
     await setSpeed(page, 1);
@@ -40,8 +50,9 @@ test.describe('no page scroll', () => {
     expectNoPageScroll(await pageOverflow(page));
   });
 
-  for (const [label, name] of [['Journal', 'Journal'], ['Bestiary', 'Bestiary'], ['Skills', 'Skills'], ['Item Sets', 'Sets'], ['Research', 'Research']]) {
+  for (const [label, name] of [['Journal', 'Journal'], ['Bestiary', 'Bestiary'], ['Skills', 'Skills'], ['Item Sets', 'Sets'], ['Research', 'Research'], ['Relics', 'Relics'], ['Prestige', 'Prestige'], ['Smithing', 'Smithing']]) {
     test(`${name} page`, async ({ page }) => {
+      if (['Relics', 'Prestige', 'Smithing'].includes(name)) await unlockAll(page);
       await page.locator(`app-header button[aria-label*="${label}"]`).first().click();
       await page.waitForTimeout(600);
       expectNoPageScroll(await pageOverflow(page));
@@ -159,6 +170,52 @@ test('quest / goal text is readable and on screen', async ({ page }) => {
   });
   expect(res.checked, 'no goal/quest text found to check').toBeGreaterThan(0);
   expect(res.problems, res.problems.join('\n')).toEqual([]);
+});
+
+test('long bounty and goal text stays one line, ellipsised, titled, on screen', async ({ page }) => {
+  await page.evaluate(`(() => { const c = ${NG}; const b = c.bounty.all[0]; b.description = '${LONG}'; b.progress = b.target; b.claimed = false; c.refresh(); })()`);
+  await page.waitForTimeout(400);
+  const r = await page.evaluate(() => {
+    const h = document.querySelector('.header-container') as HTMLElement;
+    const t = document.querySelector('app-next-goal .goal-text') as HTMLElement | null;
+    const btn = document.querySelector('app-next-goal button') as HTMLElement | null;
+    const tr = t?.getBoundingClientRect();
+    return {
+      headerH: h.getBoundingClientRect().height, headerSW: h.scrollWidth, headerCW: h.clientWidth,
+      textH: tr?.height ?? 0, lineH: t ? parseFloat(getComputedStyle(t).lineHeight) || parseFloat(getComputedStyle(t).fontSize) * 1.3 : 0,
+      right: tr?.right ?? 0, left: tr?.left ?? 0, iw: window.innerWidth,
+      overflowing: t ? t.scrollWidth > t.clientWidth + 1 : false,
+      ellipsis: t ? getComputedStyle(t).textOverflow : '', nowrap: t ? getComputedStyle(t).whiteSpace : '',
+      title: btn?.getAttribute('title') ?? '', docSW: document.documentElement.scrollWidth,
+    };
+  });
+  expect(r.textH, 'goal text element missing').toBeGreaterThan(0);
+  expect(r.headerH, 'header grew beyond one row').toBeLessThanOrEqual(70);
+  expect(r.textH, 'goal text wrapped').toBeLessThanOrEqual(r.lineH + 4);
+  expect(r.ellipsis).toBe('ellipsis');
+  expect(r.nowrap).toBe('nowrap');
+  expect(r.overflowing, 'long text should be clipped with ellipsis').toBe(true);
+  expect(r.title.length, 'full text in title').toBeGreaterThan(100);
+  expect(r.left).toBeGreaterThanOrEqual(0);
+  expect(r.right).toBeLessThanOrEqual(r.iw);
+  expect(r.docSW).toBeLessThanOrEqual(r.iw + 1);
+  // the same long text inside the Journal bounty card must stay inside the viewport
+  await page.locator('app-header button[aria-label*="Journal"]').first().click();
+  await page.waitForTimeout(500);
+  const j = await page.evaluate(() => {
+    const t = document.querySelector('.bounty .b-title') as HTMLElement | null;
+    const bar = document.querySelector('.bounty .bar') as HTMLElement | null;
+    const tr = t?.getBoundingClientRect(), br = bar?.getBoundingClientRect();
+    return { ok: !!t && !!bar, tr: tr && [tr.left, tr.top, tr.right, tr.bottom], barH: br?.height ?? 0, barVisible: !!br && br.bottom <= window.innerHeight && br.right <= window.innerWidth,
+      iw: window.innerWidth, ih: window.innerHeight, sh: document.documentElement.scrollHeight, fs: t ? parseFloat(getComputedStyle(t).fontSize) : 0 };
+  });
+  expect(j.ok, 'bounty card missing').toBe(true);
+  expect(j.tr![0]).toBeGreaterThanOrEqual(0);
+  expect(j.tr![2]).toBeLessThanOrEqual(j.iw);
+  expect(j.barH).toBeGreaterThan(8);
+  expect(j.barVisible, 'progress bar visible').toBe(true);
+  expect(j.sh).toBeLessThanOrEqual(j.ih + 1);
+  expect(j.fs).toBeGreaterThanOrEqual(12);
 });
 
 test('combat log has a fixed height and scrolls internally', async ({ page }) => {

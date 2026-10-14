@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
+const PORT = process.env.E2E_PORT || '4500';
 const vp = (name: string, width: number, height: number) => ({
   name,
   use: { viewport: { width, height }, channel: 'chrome' as const, headless: true },
@@ -13,10 +14,10 @@ export default defineConfig({
   timeout: 120_000,
   workers: 1,
   retries: 0,
-  use: { baseURL: 'http://localhost:4500', screenshot: 'only-on-failure', headless: true },
+  use: { baseURL: `http://localhost:${PORT}`, screenshot: 'only-on-failure', headless: true },
   webServer: {
-    command: 'npx ng serve --port 4500',
-    url: 'http://localhost:4500',
+    command: `npx ng serve --port ${PORT}`,
+    url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 300_000,
     cwd: '..',

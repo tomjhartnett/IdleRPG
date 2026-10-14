@@ -4,6 +4,7 @@
     <button type="button" class="respec-btn" [disabled]="!canRespec" (click)="respec()"
             title="Refund every spent point">Reset skills ({{ respecCost }} gold)</button>
   </div>
+  <div class="skill-list">
   <div *ngFor="let row of skills; trackBy: trackById" class="skill-row" [class.locked]="row.locked"
        (mouseenter)="setHoverSkill(row)" (mouseleave)="removeHoverSkill()">
     <img class="item-picture" [src]="row.def.icon" [alt]="row.def.name">
@@ -15,5 +16,6 @@
     </div>
     <span class="skill-level">{{ row.rank }}/{{ row.def.maxLevel }}</span>
     <button type="button" class="add-point" [disabled]="!row.canAdd" (click)="addPoint(row)">+</button>
+  </div>
   </div>
 </div>

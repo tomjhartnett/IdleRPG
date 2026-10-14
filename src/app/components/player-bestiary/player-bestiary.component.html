@@ -21,6 +21,7 @@
     </table>
   </details>
 
+  <div class="zones-scroll">
   <section *ngFor="let z of zoneViews; trackBy: trackZone" class="zone" [class.locked]="z.locked" [class.current]="z.current"
            [attr.data-zone]="z.zone.id">
     <header class="zone-header">
@@ -52,4 +53,5 @@
       </div>
     </div>
   </section>
+  </div>
 </div>
