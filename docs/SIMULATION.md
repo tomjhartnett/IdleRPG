@@ -265,3 +265,26 @@ first reinforce at level (seeds 1-5): 8 / 8 / 7 / 6 / 9      first research: 17 
 Class fights are dominated by boss-attempt luck (one seed's warrior: 106 to 908 fights to 60), so a 5-seed median
 spread swings 1.1x to 3x as other levers move. The fights-to-45 parity spec stays `xit` until it uses a measure
 that is free of boss luck.
+
+## Skill economy retune (B3 skill-balance, 2026-10-14)
+
+After a6214b2 (skill points only above the lifetime peak level, rank r costs r points) skills sit at low ranks, so
+Fireball's rank-1 value carried less of the mage, and the warrior's first wall moved to 150. Levers changed:
+`bossHp` 2.5 -> 2.8, `bossDamage` 2.3 -> 2.6 (entity.model.ts), Fireball base 1.5 -> 2.2 (per rank still +0.12).
+
+```
+                 before (a6214b2)                       after
+rank   wall   per seed (1-5)              wall   per seed (1-5)              to-old-wall
+0      150    200 / 125 / 75 / 150 / 150   100    50 / 125 / 50 / 200 / 100   -
+1      175    225 / 175 / 100 / 175 / 175  150    75 / 175 / 75 / 225 / 150   67%
+2      200    275 / 200 / 150 / 200 / 225  175    100 / 200 / 100 / 275 / 175 83%
+3      225    300 / 225 / 175 / 225 / 225  200    125 / 200 / 200 / 300 / 200 73%
+
+class    wall before -> after   fights-to-24 after   fights-to-60 after (median)
+warrior  150 -> 100             43                   327
+rogue    125 -> 100             47                   214
+mage     50  -> 100             50                   213
+```
+
+Per-seed walls still range 25-200 on boss-attempt luck. On seeds 6-10 (not in the specs) the class walls are
+75 / 125 / 150 (ratio 2.0; the old values gave 3.5), so the class-wall bound holds on the spec seeds, not on every seed.
