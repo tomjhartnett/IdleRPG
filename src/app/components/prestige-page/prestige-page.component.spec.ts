@@ -14,7 +14,7 @@ describe('PrestigePageComponent', () => {
 
   beforeEach(async () => {
     mockPrestigeService = jasmine.createSpyObj('PrestigeService',
-      ['getPaths', 'selectPath', 'chooseOption', 'getCurrentPath', 'getTotalPrestigeXP', 'getAvailableXP', 'spendXpOnPath', 'calculatePrestigeBonuses'],
+      ['getPaths', 'selectPath', 'chooseOption', 'getCurrentPath', 'getTotalPrestigeXP', 'getAvailableXP', 'spendXpOnPath', 'calculatePrestigeBonuses', 'getSelectedOptions', 'getRefundFor'],
       {}
     );
     mockPrestigeService.getPaths.and.returnValue([]);
@@ -22,6 +22,8 @@ describe('PrestigePageComponent', () => {
     mockPrestigeService.getTotalPrestigeXP.and.returnValue(0);
     mockPrestigeService.getAvailableXP.and.returnValue(0);
     mockPrestigeService.calculatePrestigeBonuses.and.returnValue({});
+    mockPrestigeService.getSelectedOptions.and.returnValue([]);
+    mockPrestigeService.getRefundFor.and.returnValue(0);
 
     mockCombatService = jasmine.createSpyObj('CombatManagerService', ['rebirth']);
 

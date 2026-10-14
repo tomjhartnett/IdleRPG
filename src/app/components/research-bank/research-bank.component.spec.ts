@@ -11,7 +11,8 @@ describe('ResearchBankComponent', () => {
     const playerSpy = jasmine.createSpyObj('PlayerManagementService', [
       'awardResearchCredits',
       'purchaseResearchUpgrade',
-      'getResearchUpgradeCost'
+      'getResearchUpgradeCost',
+      'isResearchMaxed'
     ], {
       researchCredits: 100,
       researchUpgrades: {

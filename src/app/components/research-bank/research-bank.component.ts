@@ -26,7 +26,7 @@ export class ResearchBankComponent implements OnInit {
   }
 
   canAfford(upgradeKey: string): boolean {
-    return this.researchCredits >= this.getCost(upgradeKey);
+    return !this.playerService.isResearchMaxed(upgradeKey) && this.researchCredits >= this.getCost(upgradeKey);
   }
 
   purchaseUpgrade(upgradeKey: string): void {

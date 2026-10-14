@@ -1,7 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 import {RelicManagerService} from "./relic-manager.service";
-import {isSlotUnlocked, getUnlockedSlots} from "../models/slot-unlock.model";
 import {ITEM_SETS, getRandomSet, getAvailableSets} from "../models/item-set.model";
 
 @Injectable({

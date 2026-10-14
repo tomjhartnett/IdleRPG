@@ -3,7 +3,7 @@ import { PlayerManagementService } from '../../services/player-management.servic
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { Item } from '../../models/item.model';
 import { SetVault, getSetItem, getSetItems, swapSetItem, addOrUpgradeSetItem } from '../../models/set-vault.model';
-import { ITEM_SETS, ItemSet } from '../../models/item-set.model';
+import { ITEM_SETS, ItemSet, getActiveSetBonuses } from '../../models/item-set.model';
 
 @Component({
   selector: 'app-loadout-manager',
@@ -87,7 +87,6 @@ export class LoadoutManagerComponent implements OnInit {
    * Get active set bonuses for display
    */
   getActiveSetBonuses(): { setName: string; piecesEquipped: number; bonuses: string[] }[] {
-    const { getActiveSetBonuses } = require('../../models/item-set.model');
     const activeBonuses = getActiveSetBonuses(this.playerService.player.inventorySet.slots, ITEM_SETS);
 
     // Group by set
