@@ -146,7 +146,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // Find the target element
     const element = document.querySelector(this.currentStep.targetElement) as HTMLElement;
     if (!element) {
-      console.warn(`Tutorial target element not found: ${this.currentStep.targetElement}`);
+      this.tutorialService.warnMissingTarget(this.currentStep);
       this.highlightElement = null;
       this.highlightRect = null;
       return;

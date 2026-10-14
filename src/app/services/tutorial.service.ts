@@ -1,5 +1,7 @@
-import { Injectable, OnDestroy } from '@angular/core';
-import { BehaviorSubject, Observable, Subject } from 'rxjs';
+import { Injectable, Injector, OnDestroy, isDevMode } from '@angular/core';
+import { GameEvent, GameEventsService } from './game-events.service';
+import { BountyService } from './bounty.service';
+import { BehaviorSubject, Observable, Subject, Subscription } from 'rxjs';
 
 export interface TutorialProgress {
   completedTutorials: string[];
@@ -35,6 +37,8 @@ export interface Tutorial {
   name: string;
   triggerLevel?: number;
   triggerFlag?: keyof TutorialProgress['firstTimeFlags'];
+  /** Fired by TutorialService itself from GameEventsService (see handleEvent), never by checkAndTriggerTutorial. */
+  eventTrigger?: 'levelUp' | 'gate' | 'reforge' | 'bounty';
   steps: TutorialStep[];
   skippable: boolean;
 }
@@ -76,7 +80,7 @@ export class TutorialService implements OnDestroy {
         {
           id: 'items-1',
           title: 'You Got an Item!',
-          description: 'Items make you stronger. Click "Equip" to wear them.',
+          description: 'Items make you stronger. Click "Equip" to wear a better one, or discard the rest.',
           targetElement: '.comparison-container',
           position: 'right'
         },
@@ -166,7 +170,7 @@ export class TutorialService implements OnDestroy {
         {
           id: 'sets-1',
           title: '🎯 Boss Defeated!',
-          description: 'You earned a SET ITEM! Set items have pink borders and special powers.',
+          description: 'Bosses guard every 25th level. You earned a SET ITEM! Set items have pink borders and special powers.',
           targetElement: '.summary-section',
           position: 'bottom'
         },
@@ -203,7 +207,7 @@ export class TutorialService implements OnDestroy {
         {
           id: 'prestige-1',
           title: '🔓 Prestige Unlocked!',
-          description: 'You can now Prestige for ultimate power!',
+          description: 'Prestige choices matter: you pick which paths to grow, and every pick is permanent.',
           targetElement: 'app-header button[aria-label="Prestige"]',
           position: 'bottom'
         },
@@ -229,6 +233,110 @@ export class TutorialService implements OnDestroy {
           position: 'bottom'
         }
       ]
+    },
+    {
+      id: 'class-skills',
+      name: 'Your Class and Skills',
+      eventTrigger: 'levelUp',
+      skippable: true,
+      steps: [
+        {
+          id: 'class-skills-1',
+          title: 'Your Class',
+          description: 'Your class sets your stats and skills. Skills cast automatically in fights, using mana.',
+          targetElement: 'app-player-stats',
+          position: 'right'
+        },
+        {
+          id: 'class-skills-2',
+          title: 'Skill Points',
+          description: 'Each level gives a skill point. Spend them on the skills page to raise a skill up to rank 10.',
+          targetElement: 'app-player-stats',
+          position: 'right'
+        }
+      ]
+    },
+    {
+      id: 'risk-speed',
+      name: 'Risk and Speed',
+      eventTrigger: 'levelUp',
+      skippable: true,
+      steps: [
+        {
+          id: 'risk-speed-1',
+          title: 'Risk Policy',
+          description: 'Pick how bold you are. Riskier fights pay more but can cost you the run.',
+          targetElement: '.risk-section',
+          position: 'left'
+        },
+        {
+          id: 'risk-speed-2',
+          title: 'Speed',
+          description: 'Speed up the fight with these buttons. Offline time is banked too.',
+          targetElement: '.speed-control',
+          position: 'bottom'
+        }
+      ]
+    },
+    {
+      id: 'bestiary-intro',
+      name: 'Bestiary',
+      eventTrigger: 'levelUp',
+      skippable: true,
+      steps: [
+        {
+          id: 'bestiary-1',
+          title: 'Bestiary',
+          description: 'Every monster you slay is logged by zone. Kills at your best level earn permanent bonuses.',
+          targetElement: 'app-header button[aria-label="Bestiary"]',
+          position: 'bottom'
+        }
+      ]
+    },
+    {
+      id: 'boss-gate',
+      name: 'Boss Gate',
+      eventTrigger: 'gate',
+      skippable: true,
+      steps: [
+        {
+          id: 'boss-gate-1',
+          title: 'Boss Gate',
+          description: 'A boss guards every 25th level. You earn almost no XP until it falls. It attempts you every 4th fight.',
+          targetElement: '.gate-banner',
+          position: 'bottom'
+        }
+      ]
+    },
+    {
+      id: 'reforge-intro',
+      name: 'Reforge',
+      eventTrigger: 'reforge',
+      skippable: true,
+      steps: [
+        {
+          id: 'reforge-1',
+          title: 'Reforge and Rebirth',
+          description: 'Stuck at a gate? Reforge your weapon to a higher tier and restart the run, stronger. You keep your class, skills and prestige.',
+          targetElement: '.reforge-button',
+          position: 'top'
+        }
+      ]
+    },
+    {
+      id: 'journal-intro',
+      name: 'Journal',
+      eventTrigger: 'bounty',
+      skippable: true,
+      steps: [
+        {
+          id: 'journal-1',
+          title: 'Bounty Complete!',
+          description: 'Open the Journal to claim your reward. Bounties and achievements live there.',
+          targetElement: 'app-header button[aria-label="Journal"]',
+          position: 'bottom'
+        }
+      ]
     }
   ];
 
@@ -242,12 +350,71 @@ export class TutorialService implements OnDestroy {
   private tutorialQueue: string[] = []; // Queue of tutorial IDs waiting to start
   private queueTimeout: any = null; // Pending processQueue timer
 
-  constructor() {
+  private lastLevel = 1;
+  private warnedSteps = new Set<string>();
+  private eventsSub?: Subscription;
+
+  constructor(private injector?: Injector, events?: GameEventsService) {
     this.loadProgress();
+    this.eventsSub = events?.events$.subscribe(e => this.handleEvent(e));
+  }
+
+  /** Event-driven triggers for the newer tutorials. */
+  private handleEvent(e: GameEvent): void {
+    switch (e.type) {
+      case 'levelUp':
+        this.lastLevel = e.level;
+        this.triggerByEvent('levelUp', e.level);
+        if (e.level >= 25) this.triggerByEvent('gate', e.level);
+        break;
+      case 'death':
+        if (this.lastLevel >= 25) this.triggerByEvent('reforge', this.lastLevel);
+        break;
+      case 'kill':
+        if (this.hasClaimableBounty()) this.triggerByEvent('bounty', this.lastLevel);
+        break;
+    }
+  }
+
+  private hasClaimableBounty(): boolean {
+    try {
+      return this.injector!.get(BountyService).claimableCount > 0;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Minimum player level for the level-up driven tutorials. */
+  private static readonly EVENT_MIN_LEVEL: Record<string, number> = {
+    'class-skills': 1, 'risk-speed': 3, 'bestiary-intro': 15
+  };
+
+  private triggerByEvent(kind: NonNullable<Tutorial['eventTrigger']>, level: number): void {
+    const progress = this.progressSubject.value;
+    if (!progress.showTips) return;
+    const current = this.currentTutorialSubject.value;
+    for (const t of this.TUTORIALS) {
+      if (t.eventTrigger !== kind) continue;
+      if (level < (TutorialService.EVENT_MIN_LEVEL[t.id] ?? 0)) continue;
+      if (progress.completedTutorials.includes(t.id) || progress.skippedTutorials.includes(t.id)) continue;
+      if (this.tutorialQueue.includes(t.id) || current?.id === t.id) continue;
+      this.tutorialQueue.push(t.id);
+    }
+    if (this.tutorialQueue.length && !this.currentTutorialSubject.value && !this.queueTimeout) {
+      this.processQueue();
+    }
+  }
+
+  /** Dev-only: warn once per step when its highlight selector matches nothing. */
+  warnMissingTarget(step: TutorialStep): void {
+    if (!isDevMode() || !step.targetElement || this.warnedSteps.has(step.id)) return;
+    this.warnedSteps.add(step.id);
+    console.warn(`Tutorial target element not found: ${step.targetElement} (step ${step.id})`);
   }
 
   /** Clears the pending queue timer so specs don't hold the test browser open. */
   ngOnDestroy(): void {
+    this.eventsSub?.unsubscribe();
     this.clearActive();
   }
 
@@ -285,6 +452,7 @@ export class TutorialService implements OnDestroy {
 
     // Find tutorial to trigger
     const tutorial = this.TUTORIALS.find(t => {
+      if (t.eventTrigger) return false;
       // Check if already completed or skipped
       if (progress.completedTutorials.includes(t.id) || progress.skippedTutorials.includes(t.id)) {
         return false;
@@ -371,7 +539,10 @@ export class TutorialService implements OnDestroy {
       'smithing-unlock': 'smithing',
       'relics-unlock': 'relics',
       'set-items-first': 'sets',
-      'prestige-unlock': 'prestige'
+      'prestige-unlock': 'prestige',
+      'risk-speed': 'home',
+      'boss-gate': 'home',
+      'reforge-intro': 'home'
     };
 
     const targetPage = pageNavigationMap[tutorialId];
