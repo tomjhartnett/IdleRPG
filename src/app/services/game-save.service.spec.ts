@@ -102,6 +102,31 @@ describe('GameSaveService', () => {
     });
   });
 
+  describe('Relic awakening persistence', () => {
+    it('round-trips materials, awakening and the second slot; old saves default', () => {
+      const relics = TestBed.inject(RelicManagerService);
+      relics.restoreExtras(77, 3);
+      const r5 = relics.getRelicsSync().find(r => r.id === 'r5')!;
+      r5.ascended = true; r5.awakening = 4;
+      relics.equipRelic('r1');
+      relics.equipRelic('r2', 2);
+      service.save(0);
+      const saved = service.load(0)!;
+      relics.resetRelics();
+      service.applySaveData(saved);
+      expect(relics.relicMaterials).toBe(77);
+      expect(relics.getRelicsSync().find(r => r.id === 'r5')!.awakening).toBe(4);
+      expect(relics.getEquipped2Sync()).toBe('r2');
+
+      const old: any = { ...saved, relics: saved.relics.map((r: any) => { const { awakening, ...rest } = r; return rest; }) };
+      delete old.relicMaterials; delete old.equippedRelicId2; delete old.highestReforgeRank;
+      service.applySaveData(old);
+      expect(relics.relicMaterials).toBe(0);
+      expect(relics.getRelicsSync().find(r => r.id === 'r5')!.awakening).toBe(0);
+      expect(relics.getEquipped2Sync()).toBeNull();
+    });
+  });
+
   describe('Load functionality', () => {
     it('should return null if no save exists', () => {
       const loaded = service.load(0);

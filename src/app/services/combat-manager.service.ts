@@ -459,6 +459,7 @@ export class CombatManagerService implements OnDestroy {
     if (payout.setTokens > 0) pms.awardSetTokens(payout.setTokens);
     for (let i = 0; i < payout.skillPoints; i++) pms.addSkillPoint();
     if (payout.gold > 0) pms.addGold(payout.gold);
+    if (payout.relicMaterials > 0) this.relicService.addMaterials(payout.relicMaterials);
     this.lastBossClear = { level, firstClear, payout };
     this.gameEvents.emit({ type: 'bossClear', level, firstClear });
   }

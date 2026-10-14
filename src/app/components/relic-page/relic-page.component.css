@@ -65,3 +65,8 @@
 /* P3 */
 :host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
 .relic-page { height: 100%; max-height: none; box-sizing: border-box; overflow-y: auto; }
+
+.slot-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 8px; flex-shrink: 0; }
+.slot-bar .locked { opacity: 0.6; font-style: italic; }
+.stars { color: gold; }
+.awaken-btn, .slot2-btn { margin-top: 4px; font-size: 0.8rem; cursor: pointer; }
