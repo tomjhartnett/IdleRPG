@@ -2,7 +2,6 @@
   <h1 class="page-title">Relics</h1>
   <p class="description">
     Equip a Relic to level it; at Level 50 it <strong>ascends</strong> and stays active for good.
-    <span *ngIf="!awakeningUnlocked" class="locked-note" data-testid="awaken-locked">Relic Awakening unlocks at level {{ awakeningUnlockLevel }}. </span>
     Ascended relics can be <strong>awakened</strong> with boss relic materials: +{{ awakenPct }}% bonus per star, each costing more.
   </p>
 
@@ -12,6 +11,17 @@
     <span class="slot" [class.locked]="!secondSlotUnlocked">
       Slot 2: {{ secondSlotUnlocked ? nameOf(equippedId2) : 'Unlocks at reforge rank ' + secondSlotRank }}
     </span>
+  </div>
+
+  <div class="awaken-locked-card" *ngIf="!awakeningUnlocked" data-testid="awaken-locked-card">
+    <div class="title" data-testid="awaken-locked">
+      <ng-container *ngIf="allAscended">All relics ascended. </ng-container>Relic Awakening unlocks at level {{ awakeningUnlockLevel }}
+    </div>
+    <div class="detail">
+      <span data-testid="awaken-peak">Your lifetime peak: {{ peakLevel }}</span>
+      <span>Relic materials banked: {{ materials | number:'1.0-0' }}</span>
+      <span>Awakening gives +{{ awakenPct }}% per star</span>
+    </div>
   </div>
 
   <div class="relic-list">

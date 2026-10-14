@@ -1,5 +1,6 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, Optional} from '@angular/core';
 import {Relic, RelicManagerService, SECOND_SLOT_REFORGE_RANK, AWAKEN_BONUS_PER_LEVEL} from "../../services/relic-manager.service";
+import {PlayerManagementService} from "../../services/player-management.service";
 import {Subscription} from "rxjs";
 import {relicIconPath, assetUrl} from "../../data/art";
 
@@ -16,7 +17,13 @@ export class RelicPageComponent implements OnInit, OnDestroy {
   readonly awakenPct = AWAKEN_BONUS_PER_LEVEL * 100;
   private subs = new Subscription();
 
-  constructor(private relicService: RelicManagerService) {}
+  constructor(private relicService: RelicManagerService, @Optional() private playerService?: PlayerManagementService) {}
+
+  get allAscended(): boolean { return this.relics.length > 0 && this.relics.every(r => r.ascended); }
+  get peakLevel(): number {
+    const p = this.playerService?.player;
+    return Math.max(p?.peakLevel ?? 0, p?.level ?? 0);
+  }
 
   ngOnInit() {
     this.subs.add(

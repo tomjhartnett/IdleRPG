@@ -70,3 +70,7 @@
 .slot-bar .locked { opacity: 0.6; font-style: italic; }
 .stars { color: gold; }
 .awaken-btn, .slot2-btn { margin-top: 4px; font-size: 0.8rem; cursor: pointer; }
+
+.awaken-locked-card { margin: 0 auto 12px; padding: 10px 14px; max-width: 100%; box-sizing: border-box; text-align: center; border: 1px dashed gold; border-radius: 8px; flex-shrink: 0; }
+.awaken-locked-card .title { font-weight: bold; color: gold; margin-bottom: 4px; }
+.awaken-locked-card .detail { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 0.9rem; }
