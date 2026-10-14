@@ -2,13 +2,20 @@ import { Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 export interface FeatureUnlocks {
-  smithing: boolean;
-  relics: boolean;
   bestiary: boolean;
+  relics: boolean;
+  skills: boolean;
+  smithing: boolean;
   research: boolean;
-  sets: boolean;
   prestige: boolean;
+  setMastery: boolean;
+  awakening: boolean;
+  paragon: boolean;
 }
+
+const FEATURE_KEYS: (keyof FeatureUnlocks)[] = [
+  'bestiary', 'relics', 'skills', 'smithing', 'research', 'prestige', 'setMastery', 'awakening', 'paragon'
+];
 
 export interface FeatureUnlockLevel {
   feature: keyof FeatureUnlocks;
@@ -31,12 +38,15 @@ export class FeatureUnlockService implements OnDestroy {
   }
 
   private readonly UNLOCK_LEVELS: FeatureUnlockLevel[] = [
-    { feature: 'smithing', level: 5, name: 'Smithing', description: 'Upgrade your gear!', icon: 'construction' },
-    { feature: 'relics', level: 10, name: 'Relics', description: 'Powerful passive bonuses', icon: 'auto_awesome' },
-    { feature: 'bestiary', level: 15, name: 'Bestiary', description: 'Track your monster kills', icon: 'menu_book' },
-    { feature: 'research', level: 20, name: 'Research', description: 'Permanent upgrades', icon: 'science' },
-    { feature: 'sets', level: 25, name: 'Item Sets', description: 'Collect powerful set pieces', icon: 'diamond' },
-    { feature: 'prestige', level: 50, name: 'Prestige', description: 'Ultimate power awaits!', icon: 'stars' }
+    { feature: 'bestiary', level: 10, name: 'Bestiary', description: 'Track your monster kills', icon: 'menu_book' },
+    { feature: 'relics', level: 25, name: 'Relics', description: 'Powerful passive bonuses', icon: 'auto_awesome' },
+    { feature: 'skills', level: 50, name: 'Skills', description: 'Spend skill points on your class', icon: 'psychology' },
+    { feature: 'smithing', level: 100, name: 'Smithing', description: 'Upgrade your gear!', icon: 'construction' },
+    { feature: 'research', level: 150, name: 'Research', description: 'Permanent upgrades', icon: 'science' },
+    { feature: 'prestige', level: 200, name: 'Prestige', description: 'Ultimate power awaits!', icon: 'stars' },
+    { feature: 'setMastery', level: 300, name: 'Set Mastery', description: 'Master your sets and find Ancient pieces', icon: 'diamond' },
+    { feature: 'awakening', level: 400, name: 'Relic Awakening', description: 'Awaken your relics', icon: 'wb_twilight' },
+    { feature: 'paragon', level: 800, name: 'Paragon', description: 'Endless prestige growth', icon: 'military_tech' }
   ];
 
   private unlocksSubject = new BehaviorSubject<FeatureUnlocks>(this.getDefaultUnlocks());
@@ -96,16 +106,24 @@ export class FeatureUnlockService implements OnDestroy {
   }
 
   unlockAll(): void {
-    const unlocks: FeatureUnlocks = {
-      smithing: true,
-      relics: true,
-      bestiary: true,
-      research: true,
-      sets: true,
-      prestige: true
-    };
-    this.unlocksSubject.next(unlocks);
+    this.unlocksSubject.next(this.makeUnlocks(true));
     this.saveUnlocks();
+  }
+
+  /** Unlock everything at or below the lifetime peak level without any notification. */
+  syncToPeak(peakLevel: number): void {
+    const unlocks = { ...this.unlocksSubject.value };
+    let changed = false;
+    for (const u of this.UNLOCK_LEVELS) {
+      if (!unlocks[u.feature] && peakLevel >= u.level) {
+        unlocks[u.feature] = true;
+        changed = true;
+      }
+    }
+    if (changed) {
+      this.unlocksSubject.next(unlocks);
+      this.saveUnlocks();
+    }
   }
 
   resetUnlocks(): void {
@@ -115,14 +133,13 @@ export class FeatureUnlockService implements OnDestroy {
   }
 
   private getDefaultUnlocks(): FeatureUnlocks {
-    return {
-      smithing: false,
-      relics: false,
-      bestiary: false,
-      research: false,
-      sets: false,
-      prestige: false
-    };
+    return this.makeUnlocks(false);
+  }
+
+  private makeUnlocks(value: boolean): FeatureUnlocks {
+    const o: any = {};
+    for (const k of FEATURE_KEYS) o[k] = value;
+    return o as FeatureUnlocks;
   }
 
   /**
@@ -143,8 +160,11 @@ export class FeatureUnlockService implements OnDestroy {
     return { ...this.unlocksSubject.value };
   }
 
-  loadSaveData(data: FeatureUnlocks): void {
-    this.unlocksSubject.next(data);
+  /** Tolerates old saves: unknown keys (e.g. the retired 'sets') are dropped, missing keys default false. */
+  loadSaveData(data: Partial<FeatureUnlocks> & Record<string, any>): void {
+    const unlocks = this.getDefaultUnlocks();
+    for (const k of FEATURE_KEYS) unlocks[k] = data?.[k] === true;
+    this.unlocksSubject.next(unlocks);
     this.saveUnlocks();
   }
 }

@@ -28,6 +28,12 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
   /** Minimum gap between throttled writes. */
   static readonly SAVE_INTERVAL_MS = 5000;
 
+  /** Best level ever reached: the player's lifetime peak, run history and records, whichever is highest. */
+  private lifetimePeakLevel(): number {
+    const p = this.playerService.player;
+    return Math.max(p.level, p.peakLevel, this.runHistory.bestPeakLevel, this.runHistory.currentPeak, this.recordsService.highestLevel);
+  }
+
   private activeSlot: number | null = null;
   private lastWriteAt = 0;
   private pendingTimer?: any;
@@ -368,6 +374,8 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.bountyService.restore(extra.retention?.bounties);
     this.achievementService.restore(extra.retention?.achievements);
     this.recordsService.restore(extra.retention?.records);
+    // Old saves keep what they earned: unlock silently up to the lifetime peak level.
+    this.featureUnlockService.syncToPeak(this.lifetimePeakLevel());
     this.offlineProgress.restore(extra.offline);
 
     // Recompute every cached bonus block on the Player.

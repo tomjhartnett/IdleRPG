@@ -67,6 +67,12 @@ export class PlayerManagementService {
   set relicsUnlocked(v: boolean) { this.setUnlock('relics', v); }
   get prestigeUnlocked(): boolean { return this.featureUnlock.isUnlocked('prestige'); }
   set prestigeUnlocked(v: boolean) { this.setUnlock('prestige', v); }
+  get skillsUnlocked(): boolean { return this.featureUnlock.isUnlocked('skills'); }
+  get bestiaryUnlocked(): boolean { return this.featureUnlock.isUnlocked('bestiary'); }
+  get researchUnlocked(): boolean { return this.featureUnlock.isUnlocked('research'); }
+  get setMasteryUnlocked(): boolean { return this.featureUnlock.isUnlocked('setMastery'); }
+  get awakeningUnlocked(): boolean { return this.featureUnlock.isUnlocked('awakening'); }
+  get paragonUnlocked(): boolean { return this.featureUnlock.isUnlocked('paragon'); }
 
   private setUnlock(feature: keyof FeatureUnlocks, value: boolean): void {
     const data = this.featureUnlock.getSaveData();
@@ -92,7 +98,7 @@ export class PlayerManagementService {
 
   player: Player;
 
-  private unlockSubject = new Subject<'smithing'|'relics'|'prestige'>();
+  private unlockSubject = new Subject<keyof FeatureUnlocks>();
   public  unlock$      = this.unlockSubject.asObservable();
 
   get lastReplacedItem(): Item | undefined {
@@ -321,11 +327,11 @@ export class PlayerManagementService {
   /** Call this anytime player.level might have increased */
   public checkUnlocks(): void {
     const before = this.featureUnlock.getSaveData();
-    this.featureUnlock.checkAndUnlock(this.player.level);
+    this.featureUnlock.checkAndUnlock(Math.max(this.player.level, this.player.peakLevel));
     const after = this.featureUnlock.getSaveData();
-    if (!before.smithing && after.smithing) this.unlockSubject.next('smithing');
-    if (!before.relics && after.relics) this.unlockSubject.next('relics');
-    if (!before.prestige && after.prestige) this.unlockSubject.next('prestige');
+    for (const k of Object.keys(after) as (keyof FeatureUnlocks)[]) {
+      if (!before[k] && after[k]) this.unlockSubject.next(k);
+    }
   }
 
   /**

@@ -281,10 +281,10 @@ describe('PlayerManagementService - progression (D6, D8-D12)', () => {
     it('checkUnlocks uses the FeatureUnlockService levels and emits unlock$', () => {
       const seen: string[] = [];
       service.unlock$.subscribe(u => seen.push(u));
-      service.player.level = 12;
+      service.player.level = 120;
       service.checkUnlocks();
       expect(unlocks.isUnlocked('relics')).toBeTrue();
-      expect(seen).toEqual(['smithing', 'relics']);
+      expect(seen).toEqual(['bestiary', 'relics', 'skills', 'smithing']);
       expect(service.prestigeUnlocked).toBeFalse();
     });
   });

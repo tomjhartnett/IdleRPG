@@ -96,7 +96,7 @@ export class TutorialService implements OnDestroy {
     {
       id: 'smithing-unlock',
       name: 'Smithing',
-      triggerLevel: 5,
+      triggerLevel: 100,
       triggerFlag: 'firstSmithingUse',
       skippable: true,
       steps: [
@@ -126,7 +126,7 @@ export class TutorialService implements OnDestroy {
     {
       id: 'relics-unlock',
       name: 'Relics',
-      triggerLevel: 10,
+      triggerLevel: 25,
       triggerFlag: 'firstRelicEquip',
       skippable: true,
       steps: [
@@ -200,7 +200,7 @@ export class TutorialService implements OnDestroy {
     {
       id: 'prestige-unlock',
       name: 'Prestige',
-      triggerLevel: 50,
+      triggerLevel: 200,
       triggerFlag: 'firstPrestigeView',
       skippable: true,
       steps: [
@@ -386,7 +386,7 @@ export class TutorialService implements OnDestroy {
 
   /** Minimum player level for the level-up driven tutorials. */
   private static readonly EVENT_MIN_LEVEL: Record<string, number> = {
-    'class-skills': 1, 'risk-speed': 3, 'bestiary-intro': 15
+    'class-skills': 50, 'risk-speed': 3, 'bestiary-intro': 10
   };
 
   private triggerByEvent(kind: NonNullable<Tutorial['eventTrigger']>, level: number): void {

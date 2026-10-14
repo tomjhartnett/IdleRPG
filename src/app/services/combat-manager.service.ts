@@ -467,20 +467,20 @@ export class CombatManagerService implements OnDestroy {
   private onLevelUp(newLevel: number): void {
     this.gameEvents.emit({ type: 'levelUp', level: newLevel });
     try {
-      this.featureUnlockService.checkAndUnlock(newLevel);
+      this.featureUnlockService.checkAndUnlock(Math.max(newLevel, this.playerManagementService.player.peakLevel));
     } catch (e) {
       console.warn('Could not check feature unlocks:', e);
     }
 
     if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
       this.tutorialService.checkAndTriggerTutorial(newLevel);
-      if (newLevel === 5 && !this.playerManagementService.smithingUnlocked) {
+      if (newLevel === 100 && !this.playerManagementService.smithingUnlocked) {
         this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
       }
-      if (newLevel === 10 && !this.playerManagementService.relicsUnlocked) {
+      if (newLevel === 25 && !this.playerManagementService.relicsUnlocked) {
         this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstRelicEquip');
       }
-      if (newLevel === 50 && !this.playerManagementService.prestigeUnlocked) {
+      if (newLevel === 200 && !this.playerManagementService.prestigeUnlocked) {
         this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstPrestigeView');
       }
     }
