@@ -1,3 +1,4 @@
+import { bossZoneForMilestone } from '../engine/zones';
 /**
  * Milestone Boss System
  *
@@ -36,7 +37,7 @@ export interface BossReward {
  * Check if player is at a milestone boss level (every 50 levels)
  */
 export function isMilestoneBossLevel(level: number): boolean {
-  return level > 0 && level % 50 === 0;
+  return level > 0 && level % 25 === 0;
 }
 
 /**
@@ -57,6 +58,8 @@ export function isBossLevel(level: number): boolean {
  * Get milestone boss for a given level (dynamically creates for every 25 levels)
  */
 export function getMilestoneBoss(level: number): MilestoneBoss | null {
+  // Named after the zone it guards (D14): the zone containing level - 1.
+  const name = bossZoneForMilestone(level).bossName;
   if (!isMilestoneBossLevel(level)) {
     return null;
   }
@@ -64,14 +67,14 @@ export function getMilestoneBoss(level: number): MilestoneBoss | null {
   // Check if we have a predefined boss for this level
   const predefinedBoss = MILESTONE_BOSSES.find(b => b.level === level);
   if (predefinedBoss) {
-    return { ...predefinedBoss };
+    return { ...predefinedBoss, name };
   }
 
   // Dynamically create boss for levels beyond predefined ones
   const tier = Math.floor(level / 25);
   return {
     level,
-    name: `Tier ${tier} Guardian`,
+    name,
     description: `A powerful guardian protecting the realm at level ${level}.`,
     healthMultiplier: 3.0 + (tier * 0.5),
     damageMultiplier: 1.5 + (tier * 0.25),
@@ -147,7 +150,7 @@ export function awardBossRewards(
 /**
  * Milestone boss levels
  */
-export const MILESTONE_BOSS_LEVELS = [50, 100, 150, 200];
+export const MILESTONE_BOSS_LEVELS = [25, 50, 75, 100, 125, 150];
 
 /**
  * Milestone boss database

@@ -57,13 +57,8 @@ export class AppComponent implements OnInit, OnDestroy {
   async changePage(page: string): Promise<void> {
     const wasOnCombatPage = this.currentPage === 'home';
     this.currentPage = page;
-    this.combatManagerService.isPaused = this.currentPage !== 'home';
-
-    // If returning to combat page, restart combat
-    if (!wasOnCombatPage && this.currentPage === 'home' && this.inGame) {
-      console.log('Returning to combat page - restarting combat');
-      this.combatManagerService.combatStart();
-    }
+    // Combat keeps running on every page (no pause, no restart, no heal).
+    void wasOnCombatPage;
 
     // Save when changing pages (await to ensure it completes)
     if (this.inGame) {
@@ -128,18 +123,21 @@ export class AppComponent implements OnInit, OnDestroy {
     // Apply saved settings on startup
     const settings = this.saveSlotManager.getSettingsValue();
     this.combatManagerService.showPercents = settings.showPercents;
-    this.combatManagerService.is_testing_mode = settings.autoMode;
-    // `fastMode: true` means fast. The engine flag is its inverse.
-    this.combatManagerService.is_slow_test_mode = !settings.fastMode;
+    // D3: there is no Auto toggle any more. The old fastMode setting maps to 5x.
+    let lastFastMode = settings.fastMode;
+    this.combatManagerService.setSpeed(settings.fastMode ? 5 : 1);
 
     // Subscribe to settings changes
     this.saveSlotManager.getSettings().pipe(
       takeUntil(this.destroy$)
     ).subscribe(settings => {
       this.combatManagerService.showPercents = settings.showPercents;
-      this.combatManagerService.is_testing_mode = settings.autoMode;
-      // `fastMode: true` means fast. The engine flag is its inverse.
-    this.combatManagerService.is_slow_test_mode = !settings.fastMode;
+      // Only react when the fast-mode setting itself changes, so a speed picked in
+      // the combat panel survives unrelated settings updates.
+      if (settings.fastMode !== lastFastMode) {
+        lastFastMode = settings.fastMode;
+        this.combatManagerService.setSpeed(settings.fastMode ? 5 : 1);
+      }
     });
   }
 

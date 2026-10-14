@@ -4,6 +4,7 @@ import {
   EncounterPlan,
   RiskPolicy,
   planEncounter,
+  buildPlan,
   allowedTiersAfterDeaths,
   rollTier,
   rollAffixes,
@@ -93,22 +94,8 @@ export class EncounterService {
       // After repeated deaths the tier pool is capped, so build the plan directly from
       // the restricted list rather than letting the policy roll freely.
       const tier = rollTier(this.policy, random, allowed);
-      const def = ENCOUNTER_TIERS[tier];
-      const affixes = rollAffixes(def.affixCount, random);
-      const monsterHp = stats.baseMonsterHp * def.powerMultiplier;
-      const monsterDps = stats.baseMonsterDps * def.powerMultiplier;
-      const winChance = estimateWinChance(
-        stats.playerDps, stats.playerEhp, monsterHp, monsterDps, affixes
-      );
-
-      plan = {
-        tier,
-        affixes,
-        powerMultiplier: def.powerMultiplier,
-        lootMultiplier: def.lootMultiplier + affixLootBonus(affixes),
-        danger: dangerFromWinChance(winChance),
-        estimatedWinChance: winChance
-      };
+      const affixes = rollAffixes(ENCOUNTER_TIERS[tier].affixCount, random);
+      plan = buildPlan(tier, affixes, stats);
     }
 
     this.currentSubject.next(plan);

@@ -23,6 +23,10 @@ export interface EncounterTierDef {
   tier: EncounterTier;
   /** Multiplier on monster HP and damage. */
   powerMultiplier: number;
+  /** Multiplier on monster HP (equals powerMultiplier). */
+  hpMultiplier: number;
+  /** Multiplier on monster damage. */
+  damageMultiplier: number;
   /** Multiplier on loot quality. */
   lootMultiplier: number;
   /** How many combat affixes this tier rolls. */
@@ -36,6 +40,8 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
   Weak: {
     tier: 'Weak',
     powerMultiplier: 0.75,
+    hpMultiplier: 0.75,
+    damageMultiplier: 0.85,
     lootMultiplier: 0.7,
     affixCount: 0,
     baseWeight: 30,
@@ -44,6 +50,8 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
   Standard: {
     tier: 'Standard',
     powerMultiplier: 1.0,
+    hpMultiplier: 1.0,
+    damageMultiplier: 1.0,
     lootMultiplier: 1.0,
     affixCount: 0,
     baseWeight: 45,
@@ -52,6 +60,8 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
   Strong: {
     tier: 'Strong',
     powerMultiplier: 1.4,
+    hpMultiplier: 1.4,
+    damageMultiplier: 1.15,
     lootMultiplier: 1.4,
     affixCount: 1,
     baseWeight: 17,
@@ -60,6 +70,8 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
   Elite: {
     tier: 'Elite',
     powerMultiplier: 1.9,
+    hpMultiplier: 1.9,
+    damageMultiplier: 1.3,
     lootMultiplier: 2.0,
     affixCount: 2,
     baseWeight: 6,
@@ -68,6 +80,8 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
   Nemesis: {
     tier: 'Nemesis',
     powerMultiplier: 2.6,
+    hpMultiplier: 2.6,
+    damageMultiplier: 1.5,
     lootMultiplier: 3.0,
     affixCount: 3,
     baseWeight: 2,
@@ -133,6 +147,10 @@ export interface EncounterPlan {
   affixes: AffixId[];
   /** Monster HP/damage multiplier from the tier. */
   powerMultiplier: number;
+  /** Monster HP multiplier from the tier. */
+  hpMultiplier: number;
+  /** Monster damage multiplier from the tier. */
+  damageMultiplier: number;
   /** Combined loot quality multiplier from tier and affixes. */
   lootMultiplier: number;
   danger: Danger;
@@ -294,21 +312,33 @@ function rollPlan(
   const def = ENCOUNTER_TIERS[tier];
   const affixes = rollAffixes(def.affixCount, random);
 
-  const monsterHp = stats.baseMonsterHp * def.powerMultiplier;
-  const monsterDps = stats.baseMonsterDps * def.powerMultiplier;
+  return buildPlan(tier, affixes, stats);
+}
 
+/**
+ * Build a plan for a chosen tier and affixes. Tiers scale monster HP and damage
+ * separately, and the danger estimate uses both.
+ */
+export function buildPlan(
+  tier: EncounterTier,
+  affixes: AffixId[],
+  stats: { playerDps: number; playerEhp: number; baseMonsterHp: number; baseMonsterDps: number }
+): EncounterPlan {
+  const def = ENCOUNTER_TIERS[tier];
   const estimatedWinChance = estimateWinChance(
     stats.playerDps,
     stats.playerEhp,
-    monsterHp,
-    monsterDps,
+    stats.baseMonsterHp * def.hpMultiplier,
+    stats.baseMonsterDps * def.damageMultiplier,
     affixes
   );
 
   return {
     tier,
     affixes,
-    powerMultiplier: def.powerMultiplier,
+    powerMultiplier: def.hpMultiplier,
+    hpMultiplier: def.hpMultiplier,
+    damageMultiplier: def.damageMultiplier,
     lootMultiplier: def.lootMultiplier + affixLootBonus(affixes),
     danger: dangerFromWinChance(estimatedWinChance),
     estimatedWinChance

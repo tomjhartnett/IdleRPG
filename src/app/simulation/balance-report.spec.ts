@@ -164,6 +164,26 @@ describe('Balance report', () => {
 
     expect(true).toBe(true);
   });
+  it('prints the wall level by reforge rank', () => {
+    line('');
+    line('='.repeat(100));
+    line('WALL BY REFORGE RANK - Balanced, reforge after 250 fights without a level, median of seeds 1-3');
+    line('='.repeat(100));
+    line('rank   wall(median)  per seed');
+
+    const results = [1, 2, 3].map(seed => runSimulation({
+      seed, riskPolicy: 'Balanced', targetLevel: 400, maxFights: 40_000,
+      stallFights: 250, rebirthAfterDeaths: 0, sampleEveryFights: 0
+    }));
+
+    [0, 1, 2, 3, 4, 5].forEach(rank => {
+      const walls = results.map(r => r.rebirthLevels[rank] ?? 0);
+      line(String(rank).padEnd(7) + String(median(walls)).padEnd(14) + walls.join(' / '));
+    });
+    line('rebirth levels seed 1: ' + results[0].rebirthLevels.join(','));
+
+    expect(results.length).toBe(3);
+  });
 });
 
 function median(values: number[]): number {

@@ -191,7 +191,7 @@ describe('SimulationEngine', () => {
       runAll().forEach(r => {
         expect(r.rebirths)
           .withContext(`seed ${r.config.seed} rebirthed ${r.rebirths} times in ${r.totalFights} fights`)
-          .toBe(0);
+          .toBeLessThanOrEqual(2); // D2 adds deliberate walls (boss gates); allow a reforge, not thrash
       });
     });
 
@@ -257,12 +257,12 @@ describe('combat math', () => {
   it('applies the relic crit damage bonus on top of the base 2x', () => {
     withSeededRandom(3, () => {
       const plain = rollAttack({ minDmg: 100, maxDmg: 100, attSpd: 1 }, 100, 0);
-      expect(plain.damage).toBe(101 * 2);
+      expect(plain.damage).toBe(100 * 2); // rolls are inclusive of min..max
     });
 
     withSeededRandom(3, () => {
       const boosted = rollAttack({ minDmg: 100, maxDmg: 100, attSpd: 1 }, 100, 0.5);
-      expect(boosted.damage).toBe(101 * 2.5);
+      expect(boosted.damage).toBe(100 * 2.5);
     });
   });
 
