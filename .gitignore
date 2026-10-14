@@ -41,3 +41,6 @@ testem.log
 .DS_Store
 Thumbs.db
 art-pipeline/assets/source_sheets/**/*_normalised.png
+
+# Smoke test output
+tools/smoke/out/
