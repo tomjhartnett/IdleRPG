@@ -31,6 +31,8 @@ export class WallAdvisorComponent implements OnDestroy {
   act(o: AdviceOption): void {
     switch (o.kind) {
       case 'reforge': this.rebirthPreview?.open(); break;
+      case 'skills': this.navigate.emit('skills'); break;
+      case 'relic': this.navigate.emit('relics'); break;
       case 'research': this.navigate.emit('research'); break;
       case 'smithing': this.navigate.emit('smithing'); break;
       case 'keep-pushing': break;

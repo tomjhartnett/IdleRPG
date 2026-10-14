@@ -8,7 +8,7 @@ import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { MONSTER_AFFIXES } from '../../models/monster-affix.model';
 
 const ADVICE: WallAdvice = {
-  gateLevel: 10, bossName: 'Gravelord', attempts: 3,
+  gateLevel: 10, bossName: 'Gravelord', attempts: 3, deathCause: 'boss',
   cause: { monsterDps: 120, playerEhp: 800, counterAffixes: [MONSTER_AFFIXES.armored.counters] },
   options: [
     { kind: 'reforge', label: 'Reforge into Steel', detail: 'More DPS', score: 50 },
@@ -75,6 +75,14 @@ describe('WallAdvisorComponent', () => {
     c.act(ADVICE.options[1]);
     c.act(ADVICE.options[2]);
     expect(pages).toEqual(['research', 'smithing']);
+  });
+
+  it('skills and relic advice open their pages', () => {
+    const pages: string[] = [];
+    c.navigate.subscribe(p => pages.push(p));
+    c.act({ kind: 'skills', label: '', detail: '', score: 1 });
+    c.act({ kind: 'relic', label: '', detail: '', score: 1 });
+    expect(pages).toEqual(['skills', 'relics']);
   });
 
   it('safer policy sets Safe and clears the card', () => {
