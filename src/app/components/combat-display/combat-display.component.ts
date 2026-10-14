@@ -35,6 +35,12 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   @Input() monsterCurrentHP: number = 0;
   @Input() monsterMaxHP: number = 0;
   @Input() monsterHealthPercentage: number = 0;
+  private static pct(cur: number, max: number): number {
+    return max > 0 ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0;
+  }
+  get playerHpPct(): number { return CombatDisplayComponent.pct(this.playerCurrentHP, this.playerMaxHP); }
+  get playerManaPct(): number { return CombatDisplayComponent.pct(this.playerCurrentMana, this.playerMaxMana); }
+  get monsterHpPct(): number { return CombatDisplayComponent.pct(this.monsterCurrentHP, this.monsterMaxHP); }
   @Input() monsterLevel: string | number = 0;
   /** Kept for compatibility; the portrait now comes from the creature name. */
   @Input() monsterImage: string = '';
