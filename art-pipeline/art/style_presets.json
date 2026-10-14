@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "_comment": "IdleRPG presets. idlerpg_icon is the locked default for items and interface objects; portrait and ability need style_override with a reason.",
+  "default": "idlerpg_icon",
+  "presets": [
+    {
+      "id": "idlerpg_icon",
+      "layout": "object",
+      "background": "opaque",
+      "label": "Painted MMO item icon, dark outline, keyed",
+      "retired": false,
+      "text": "Hand-painted high-fantasy online role-playing game inventory icon in a bold, stylised, saturated painterly style like classic 2000s MMORPG item icons. One object seen whole at a slight three-quarter angle, large in its cell, with a chunky, heroic, slightly exaggerated silhouette that still reads when shrunk to 40 pixels on a dark interface panel; thin parts such as hilts, hafts, straps, chains, bands and cords are drawn thicker than life. Rich saturated colour with strong value contrast, warm key light from the upper left with crisp bright highlights on metal and gems and a cool rim light on the far edge, visible confident brush texture, and a crisp, even, dark outline in a deep shadow colour (not pure black) around the whole object. The object floats on its own: no ground shadow, contact shadow, puddle, pool, halo, glow, smoke or patch of colour under or around it. Any carved, inscribed, engraved, stamped or embroidered surface is blank, with no markings. No photorealism, no plastic 3D-render look, no text, letters, numerals, runes, glyphs, logos, religious symbols or heraldry anywhere"
+    },
+    {
+      "id": "idlerpg_portrait",
+      "layout": "object",
+      "background": "opaque",
+      "label": "Painted MMO full-body creature portrait, keyed",
+      "retired": false,
+      "text": "Hand-painted high-fantasy online role-playing game creature portrait in a bold, stylised, saturated painterly style like classic 2000s MMORPG character art. One creature or character shown whole, full body from the top of the head to the feet or tail, in a dynamic three-quarter view, posed compactly so that the whole figure, including every tail, wing, leg, tentacle and weapon, sits well inside its own square cell with a wide empty margin on all four sides (long or wide creatures are coiled, rearing or turned toward the viewer rather than stretched sideways), with chunky heroic exaggerated proportions (big head, big hands, big weapon) and a strong readable silhouette that still reads when shrunk to 72 pixels on a dark interface panel. Rich saturated colour with strong value contrast, warm key light from the upper left and a cool rim light on the far edge, visible confident brush texture, and a crisp, even, dark outline in a deep shadow colour (not pure black) around the whole figure. The figure floats on its own: no ground, floor, rocks, grass, scenery, ground shadow, contact shadow, halo, aura or patch of colour under or around it. No photorealism, no plastic 3D-render look, no text, letters, numerals, runes, glyphs, logos, religious symbols or heraldry anywhere"
+    },
+    {
+      "id": "idlerpg_ability",
+      "layout": "tile",
+      "background": "opaque",
+      "label": "Painted MMO square ability tile",
+      "retired": false,
+      "text": "Hand-painted high-fantasy online role-playing game ability icon in a bold, stylised, saturated painterly style like classic 2000s MMORPG spell and ability icons. Every icon is a complete square painting that fills its own tile edge to edge: one bold central motif large in the tile, dramatic lighting, energetic swirling energy and motion, rich saturated colour with one dominant hue per icon, and a dark atmospheric painted background inside the tile that darkens toward the tile edges so the motif stands out. The gutters between the tiles are one plain flat pure white, never a checkerboard, grid or pattern. Strong value contrast so it reads when shrunk to 40 pixels. No text, letters, numerals, runes, glyphs, logos, religious symbols or heraldry anywhere. No frame, border, bevel, rounded corner or drop shadow painted around the tile"
+    }
+  ]
+}

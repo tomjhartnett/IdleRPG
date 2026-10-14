@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_relics_01",
+  "category": "items",
+  "cells": [
+    "rel_totem_of_precision",
+    "rel_idol_of_fortitude",
+    "rel_sunstone",
+    "rel_moonlace_charm",
+    "rel_greed_coin",
+    "rel_scroll_of_learning",
+    "rel_phoenix_feather",
+    "rel_ember_crest",
+    "rel_keystone_of_swiftness",
+    "rel_vial_of_vitality",
+    "rel_shard_of_shielding",
+    "rel_seal_of_essence",
+    "rel_banner_of_titans",
+    "rel_codex_of_fortune",
+    "rel_prism_of_mastery",
+    "cur_gold",
+    "cur_research",
+    "cur_set_token",
+    "cur_prestige",
+    "cur_skill_point",
+    "cur_reforge",
+    "cur_chest",
+    "cur_bounty",
+    "cur_achievement"
+  ],
+  "runtime_dir": "relics",
+  "source_dir": "relics"
+}

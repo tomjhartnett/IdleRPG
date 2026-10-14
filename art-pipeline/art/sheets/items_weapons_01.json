@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_weapons_01",
+  "category": "items",
+  "cells": [
+    "wpn_longsword",
+    "wpn_broadsword",
+    "wpn_scimitar",
+    "wpn_claymore",
+    "wpn_rapier",
+    "wpn_cutlass",
+    "wpn_falchion",
+    "wpn_khopesh",
+    "wpn_dagger",
+    "wpn_kris",
+    "wpn_stiletto",
+    "wpn_dirk",
+    "wpn_kukri",
+    "wpn_main_gauche",
+    "wpn_mace",
+    "wpn_warhammer",
+    "wpn_morningstar",
+    "wpn_flail",
+    "wpn_war_club",
+    "wpn_scepter",
+    "wpn_maul",
+    "shd_heater_shield",
+    "shd_round_shield",
+    "shd_buckler"
+  ],
+  "runtime_dir": "items/weapons",
+  "source_dir": "items/weapons"
+}

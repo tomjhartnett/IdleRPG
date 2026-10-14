@@ -1,0 +1,774 @@
+{
+  "schema_version": 1,
+  "_comment": "IdleRPG cell glossary",
+  "cells": {
+    "wpn_longsword": {
+      "noun": "longsword",
+      "text": "a knightly longsword: a long straight double-edged steel blade, a straight cross-guard and a leather-wrapped grip with a round pommel, on a diagonal point up; not a dagger, not a sabre"
+    },
+    "wpn_broadsword": {
+      "noun": "broadsword",
+      "text": "a heavy broadsword: a very wide straight steel blade, a basket-shaped gold hand guard and a short grip, on a diagonal point up; wider than a longsword"
+    },
+    "wpn_scimitar": {
+      "noun": "scimitar",
+      "text": "a scimitar: a single-edged steel blade that curves strongly backward and widens near the tip, a small gold guard and a wrapped grip, on a diagonal"
+    },
+    "wpn_claymore": {
+      "noun": "claymore",
+      "text": "a huge two-handed claymore: a very long steel blade, a cross-guard whose arms slope down toward the blade ending in rings, and a long two-hand grip, on a diagonal point up"
+    },
+    "wpn_rapier": {
+      "noun": "rapier",
+      "text": "a rapier: a very thin straight steel blade, an elaborate swept gold hilt of curling bars around the hand, on a diagonal point up"
+    },
+    "wpn_cutlass": {
+      "noun": "cutlass",
+      "text": "a pirate cutlass: a short, broad, slightly curved steel blade and a solid cup-shaped brass hand guard, on a diagonal"
+    },
+    "wpn_falchion": {
+      "noun": "falchion",
+      "text": "a falchion: a broad single-edged steel blade that flares wide toward a clipped point, a simple iron cross-guard and wooden grip, on a diagonal"
+    },
+    "wpn_khopesh": {
+      "noun": "khopesh",
+      "text": "a khopesh: a bronze sickle-shaped sword whose blade hooks outward in a deep crescent from a straight bronze handle, on a diagonal"
+    },
+    "wpn_dagger": {
+      "noun": "dagger",
+      "text": "a plain dagger: a short straight double-edged steel blade, a small cross-guard and a leather grip, on a diagonal point up; short, not a sword"
+    },
+    "wpn_kris": {
+      "noun": "kris",
+      "text": "a kris dagger: a short steel blade that waves in tight snake-like curves, with a carved dark wooden handle, on a diagonal point up"
+    },
+    "wpn_stiletto": {
+      "noun": "stiletto",
+      "text": "a stiletto: a needle-thin steel spike blade with a black handle and a tiny cross-guard, on a diagonal point up"
+    },
+    "wpn_dirk": {
+      "noun": "dirk",
+      "text": "a dirk: a long narrow single-edged dagger with a carved antler handle and no guard, on a diagonal point up"
+    },
+    "wpn_kukri": {
+      "noun": "kukri",
+      "text": "a kukri: a short heavy knife whose steel blade bends forward sharply in the middle, with a horn handle, on a diagonal"
+    },
+    "wpn_main_gauche": {
+      "noun": "parrying dagger",
+      "text": "a main-gauche parrying dagger: a short straight blade with a large curved steel shell guard covering the hand and long side quillons, on a diagonal point up"
+    },
+    "wpn_mace": {
+      "noun": "flanged mace",
+      "text": "a flanged mace: a short wooden haft topped by a heavy steel head of six raised flanges, on a diagonal; not a hammer, no spikes"
+    },
+    "wpn_warhammer": {
+      "noun": "warhammer",
+      "text": "a warhammer: a long haft topped by a block-shaped steel hammer head with a flat striking face on one side and a curved spike on the other, on a diagonal"
+    },
+    "wpn_morningstar": {
+      "noun": "morningstar",
+      "text": "a morningstar: a wooden haft topped by a round steel ball covered in sharp spikes, fixed directly to the haft, on a diagonal; not on a chain"
+    },
+    "wpn_flail": {
+      "noun": "flail",
+      "text": "a flail: a short wooden handle with a heavy iron chain ending in a spiked iron ball swinging out to the side"
+    },
+    "wpn_war_club": {
+      "noun": "war club",
+      "text": "a crude war club: a thick knotted wooden cudgel studded with iron nails near the fat end, on a diagonal"
+    },
+    "wpn_scepter": {
+      "noun": "scepter",
+      "text": "a royal scepter mace: a gold shaft topped by an ornate gold head set with a large glowing blue gem, on a diagonal"
+    },
+    "wpn_maul": {
+      "noun": "maul",
+      "text": "a great maul: a long thick haft topped by a massive blocky stone-and-iron hammer head bound with straps, on a diagonal"
+    },
+    "shd_heater_shield": {
+      "noun": "heater shield",
+      "text": "a heater shield: a steel-rimmed shield shaped like the bottom of a flat iron, flat top and a pointed bottom, painted deep blue with a plain gold border, seen from the front, blank with no emblem"
+    },
+    "shd_round_shield": {
+      "noun": "round shield",
+      "text": "a round wooden shield: a perfect circle of brown wooden planks with an iron rim and a domed iron boss in the centre, seen from the front"
+    },
+    "shd_buckler": {
+      "noun": "buckler",
+      "text": "a small buckler: a tiny round all-steel shield with a big pointed central boss and a riveted rim, at a slight angle"
+    },
+    "arm_great_helm": {
+      "noun": "great helm",
+      "text": "a knight's great helm: a flat-topped cylindrical steel bucket helmet covering the whole head with a narrow eye slit and breathing holes, gold trim, seen from the front-left"
+    },
+    "arm_hood": {
+      "noun": "hood",
+      "text": "a leather hood: a deep dark brown leather cowl with a pointed tip and shadowed empty opening, seen from the front-left, nobody wearing it"
+    },
+    "arm_circlet": {
+      "noun": "circlet",
+      "text": "a mage circlet: a thin gold band worn around the brow with a single teardrop violet gem in front, seen from the front"
+    },
+    "arm_coif": {
+      "noun": "coif",
+      "text": "a chainmail coif: a hood of fine steel chain links covering head and neck with a face opening, seen from the front-left, nobody wearing it"
+    },
+    "arm_pauldron": {
+      "noun": "pauldron",
+      "text": "a single plate pauldron: a large curved steel shoulder plate made of three overlapping rounded lames with gold edges"
+    },
+    "arm_spaulder": {
+      "noun": "spaulder",
+      "text": "a single leather spaulder: a brown hardened-leather shoulder guard with three short iron spikes"
+    },
+    "arm_shoulderguard": {
+      "noun": "shoulderguard",
+      "text": "a single bone shoulderguard: a shoulder piece made of a big animal skull plate and tusks lashed to leather"
+    },
+    "arm_breastplate": {
+      "noun": "breastplate",
+      "text": "a steel breastplate: a sculpted plate cuirass covering the chest and belly with gold trim and shoulder straps, seen from the front, nobody wearing it"
+    },
+    "arm_hauberk": {
+      "noun": "hauberk",
+      "text": "a chainmail hauberk: a long-sleeved tunic of steel chain links reaching the thighs, laid out flat from the front"
+    },
+    "arm_robe": {
+      "noun": "robe",
+      "text": "a wizard robe: a long flowing deep purple cloth robe with wide sleeves and gold trim, laid out flat from the front, nobody wearing it"
+    },
+    "arm_bracer": {
+      "noun": "bracer",
+      "text": "a single leather bracer: a laced brown leather forearm guard with two buckled straps"
+    },
+    "arm_vambrace": {
+      "noun": "vambrace",
+      "text": "a single plate vambrace: a tubular steel forearm armour piece with a flared gold-rimmed edge"
+    },
+    "arm_wristwrap": {
+      "noun": "wristwrap",
+      "text": "a cloth wristwrap: a band of wrapped blue silk cloth with a small silver clasp"
+    },
+    "arm_gauntlet": {
+      "noun": "gauntlet",
+      "text": "a single plate gauntlet: an articulated steel armoured glove with jointed fingers and a flared cuff"
+    },
+    "arm_glove": {
+      "noun": "glove",
+      "text": "a single leather glove: a supple brown leather glove with a stitched cuff and fingers"
+    },
+    "arm_belt": {
+      "noun": "belt",
+      "text": "a leather belt: a coiled brown leather belt with a big square gold buckle"
+    },
+    "arm_girdle": {
+      "noun": "girdle",
+      "text": "a plate girdle: a waist belt made of overlapping steel plates with a round central steel boss"
+    },
+    "arm_sash": {
+      "noun": "sash",
+      "text": "a cloth sash: a red silk waist sash tied in a knot with two hanging ends"
+    },
+    "arm_legplates": {
+      "noun": "legplates",
+      "text": "plate leg armour: a pair of steel cuisses and greaves joined at kneecaps, seen from the front, nobody wearing them"
+    },
+    "arm_leggings": {
+      "noun": "leggings",
+      "text": "leather leggings: a pair of dark brown leather trousers with stitched knee patches, laid out flat"
+    },
+    "arm_kilt": {
+      "noun": "kilt",
+      "text": "a warrior kilt: a short skirt of hanging leather strips riveted with iron studs on a belt"
+    },
+    "arm_boots": {
+      "noun": "boots",
+      "text": "a pair of tall brown leather boots with folded cuffs and laces, side by side"
+    },
+    "arm_sabatons": {
+      "noun": "sabatons",
+      "text": "a pair of plate sabatons: armoured steel boots made of overlapping plates with pointed toes, side by side"
+    },
+    "arm_sandals": {
+      "noun": "sandals",
+      "text": "a pair of cloth-and-leather sandals with wrapping straps, side by side"
+    },
+    "acc_amulet": {
+      "noun": "amulet",
+      "text": "a gold amulet: a round gold medallion set with a large red gem hanging on a gold chain, the chain loosely coiled"
+    },
+    "acc_pendant": {
+      "noun": "pendant",
+      "text": "a silver pendant: a teardrop-shaped green emerald in a silver claw setting on a thin silver chain"
+    },
+    "acc_torc": {
+      "noun": "torc",
+      "text": "a bronze torc: a thick open twisted bronze neck ring with knobbed ends, seen from above"
+    },
+    "acc_choker": {
+      "noun": "choker",
+      "text": "a choker: a black velvet band with a small cameo of a blank pale stone, laid in a circle"
+    },
+    "acc_ring": {
+      "noun": "ring",
+      "text": "a gold ring with a single large faceted blue sapphire, at a slight angle"
+    },
+    "acc_signet": {
+      "noun": "signet",
+      "text": "a heavy silver signet ring with a flat blank oval face, at a slight angle, no markings"
+    },
+    "acc_band": {
+      "noun": "band",
+      "text": "a plain twisted ring of three intertwined bronze, silver and gold wires, at a slight angle"
+    },
+    "acc_idol": {
+      "noun": "idol",
+      "text": "a small squat carved jade idol of a seated round-bellied figure, blank face, no symbols"
+    },
+    "acc_orb": {
+      "noun": "orb",
+      "text": "a glass orb held in a small bronze claw stand, swirling blue mist inside"
+    },
+    "acc_talisman": {
+      "noun": "talisman",
+      "text": "a talisman: a bundle of a wolf fang, a small bone and red beads tied together with leather cord"
+    },
+    "acc_totem": {
+      "noun": "totem",
+      "text": "a small carved wooden totem pole of three stacked animal heads, painted red, blue and green"
+    },
+    "acc_bell": {
+      "noun": "bell",
+      "text": "a small bronze hand bell with a wooden handle"
+    },
+    "acc_gemstone": {
+      "noun": "gemstone",
+      "text": "a large raw purple amethyst crystal cluster"
+    },
+    "acc_horn": {
+      "noun": "horn",
+      "text": "a curved ivory drinking horn banded with silver at the rim and tip"
+    },
+    "acc_skull": {
+      "noun": "skull",
+      "text": "a small polished skull of a horned beast with glowing green gems in the eye sockets"
+    },
+    "acc_crystal_shard": {
+      "noun": "crystal shard",
+      "text": "a long jagged glowing ice-blue crystal shard"
+    },
+    "acc_medal": {
+      "noun": "medal",
+      "text": "a round gold medal hanging from a short red and white ribbon, blank face, no markings"
+    },
+    "back_cloak": {
+      "noun": "cloak",
+      "text": "a hooded traveller's cloak of dark green wool with a bronze clasp, hanging open, seen from the back, nobody wearing it"
+    },
+    "back_cape": {
+      "noun": "cape",
+      "text": "a short crimson cape with a gold-trimmed hem and a gold chain clasp, draped and flowing, nobody wearing it"
+    },
+    "back_mantle": {
+      "noun": "mantle",
+      "text": "a feathered mantle: a cape covered in layered black and white feathers, draped, nobody wearing it"
+    },
+    "shd_kite_shield": {
+      "noun": "kite shield",
+      "text": "a kite shield: a tall shield shaped like an upside-down teardrop, rounded top tapering to a long point, painted red with a silver rim, seen from the front, blank with no emblem"
+    },
+    "shd_tower_shield": {
+      "noun": "tower shield",
+      "text": "a tower shield: a very tall rectangular steel shield as tall as a man with a slightly curved face and heavy rivets, seen from the front-left"
+    },
+    "shd_targe": {
+      "noun": "targe",
+      "text": "a targe: a round shield of studded leather over wood with a single long steel spike in the centre, seen from the front"
+    },
+    "off_tome": {
+      "noun": "tome",
+      "text": "an off-hand spell tome: a thick closed book bound in blue leather with gold corner caps and a clasp, blank cover with no markings"
+    },
+    "crt_timber_wolf": {
+      "noun": "timber wolf",
+      "text": "a snarling grey timber wolf with bared fangs and raised hackles, on all fours, facing toward the viewer's left"
+    },
+    "crt_wild_boar": {
+      "noun": "wild boar",
+      "text": "a huge bristly brown wild boar with curved white tusks, charging, facing toward the viewer's left"
+    },
+    "crt_kobold": {
+      "noun": "kobold",
+      "text": "a small rat-faced kobold miner with a lit candle on its head and a rusty pickaxe, hunched, facing toward the viewer's left"
+    },
+    "crt_forest_spider": {
+      "noun": "forest spider",
+      "text": "a giant hairy green-and-black forest spider with many red eyes, legs spread, facing toward the viewer's left"
+    },
+    "crt_bandit": {
+      "noun": "bandit",
+      "text": "a highway bandit: a human thug with a red cloth mask over his lower face, leather armour and a short sword, facing toward the viewer's left"
+    },
+    "crt_fishman": {
+      "noun": "fishman",
+      "text": "a fishman raider: a squat green frog-and-fish humanoid with big round eyes, fins on its head and a crude spear, facing toward the viewer's left"
+    },
+    "crt_bog_beast": {
+      "noun": "bog beast",
+      "text": "a bog beast: a hulking giant made of mud, roots and hanging moss with glowing yellow eyes, facing toward the viewer's left"
+    },
+    "crt_crocolisk": {
+      "noun": "crocolisk",
+      "text": "a crocolisk: a six-legged crocodile with jagged teeth and green scales, jaws open, facing toward the viewer's left"
+    },
+    "crt_hag": {
+      "noun": "hag",
+      "text": "a swamp hag: a hunched old witch with green skin, long nose, tattered rags and a gnarled staff, facing toward the viewer's left"
+    },
+    "crt_plague_rat": {
+      "noun": "plague rat",
+      "text": "a giant plague rat with mangy fur, sores and long yellow teeth, on all fours, facing toward the viewer's left"
+    },
+    "crt_scorpion": {
+      "noun": "scorpion",
+      "text": "a giant sand-coloured scorpion with huge pincers and a raised stinger tail, facing toward the viewer's left"
+    },
+    "crt_harpy": {
+      "noun": "harpy",
+      "text": "a harpy: a winged woman with brown feathered wings for arms, bird talons for feet and wild hair, fully clothed in a feathered tunic, facing toward the viewer's left"
+    },
+    "crt_centaur": {
+      "noun": "centaur",
+      "text": "a centaur raider: a horse body with a muscular human torso wearing leather armour, holding a bow, facing toward the viewer's left"
+    },
+    "crt_dust_elemental": {
+      "noun": "dust elemental",
+      "text": "a dust elemental: a swirling tornado of sand and rocks with two glowing eyes and rocky fists, facing toward the viewer's left"
+    },
+    "crt_hyena": {
+      "noun": "hyena",
+      "text": "a spotted hyena with a hunched back, laughing open jaws, on all fours, facing toward the viewer's left"
+    },
+    "crt_yeti": {
+      "noun": "yeti",
+      "text": "a yeti: a huge white-furred ape-like beast with blue face, big fists raised, facing toward the viewer's left"
+    },
+    "crt_ice_troll": {
+      "noun": "ice troll",
+      "text": "an ice troll: a tall lanky blue-skinned troll with long tusks, a fur loincloth and a bone axe, facing toward the viewer's left"
+    },
+    "crt_snow_leopard": {
+      "noun": "snow leopard",
+      "text": "a snow leopard: a sleek white big cat with black rosette spots, crouched to pounce, facing toward the viewer's left"
+    },
+    "crt_ice_elemental": {
+      "noun": "ice elemental",
+      "text": "an ice elemental: a humanoid made of jagged pale blue ice crystals with a glowing core, facing toward the viewer's left"
+    },
+    "crt_mountain_giant": {
+      "noun": "mountain giant",
+      "text": "a mountain giant: a colossal humanoid of grey stone with moss and a pine tree club, facing toward the viewer's left"
+    },
+    "crt_gnoll_chieftain": {
+      "noun": "gnoll",
+      "text": "a gnoll chieftain boss: a hyena-headed warrior wearing a bone headdress, spiked shoulder armour and wielding a huge two-handed axe, menacing, facing toward the viewer's left"
+    },
+    "crt_swamp_horror": {
+      "noun": "swamp horror",
+      "text": "the Bog Mother boss: a towering swamp horror of rotting plants with many writhing tentacle vines and a gaping maw full of thorns, facing toward the viewer's left"
+    },
+    "crt_dragonkin": {
+      "noun": "dragonkin",
+      "text": "a dragonkin warlord boss: a muscular red-scaled dragon-headed humanoid with wings, golden armour and a flaming greatsword, facing toward the viewer's left"
+    },
+    "crt_frost_wyrm": {
+      "noun": "wyrm",
+      "text": "a frost wyrm boss: a skeletal undead dragon of bones and ice with glowing blue eyes and tattered wings, facing toward the viewer's left"
+    },
+    "crt_skeleton": {
+      "noun": "skeleton",
+      "text": "a skeleton warrior with a rusty sword and a cracked round shield, glowing eye sockets, facing toward the viewer's left"
+    },
+    "crt_banshee": {
+      "noun": "banshee",
+      "text": "a banshee: a floating ghostly woman in a long tattered gown, pale blue translucent, mouth open in a wail, facing toward the viewer's left"
+    },
+    "crt_ghoul": {
+      "noun": "ghoul",
+      "text": "a ghoul: a hunched emaciated grey undead with long claws and exposed ribs, facing toward the viewer's left"
+    },
+    "crt_cultist": {
+      "noun": "cultist",
+      "text": "a cultist: a human in a long hooded dark red robe hiding the face, holding a curved dagger, no symbols, facing toward the viewer's left"
+    },
+    "crt_gargoyle": {
+      "noun": "gargoyle",
+      "text": "a gargoyle: a winged stone demon statue come alive, crouched, horns and claws, grey stone skin, facing toward the viewer's left"
+    },
+    "crt_bat": {
+      "noun": "bat",
+      "text": "a giant vampire bat with leathery wings spread wide and red eyes, facing toward the viewer's left"
+    },
+    "crt_imp": {
+      "noun": "imp",
+      "text": "an imp: a tiny mischievous red demon with small horns, bat wings and a fireball in its hand, facing toward the viewer's left"
+    },
+    "crt_felhound": {
+      "noun": "felhound",
+      "text": "a felhound: a demonic hound with green-black scales, spikes along its back and two long feelers on its head, facing toward the viewer's left"
+    },
+    "crt_fire_elemental": {
+      "noun": "fire elemental",
+      "text": "a fire elemental: a humanoid of roaring orange flame with a molten core, facing toward the viewer's left"
+    },
+    "crt_doomguard": {
+      "noun": "doomguard",
+      "text": "a doomguard: a towering winged demon warrior with curved horns, dark armour and a huge jagged blade, facing toward the viewer's left"
+    },
+    "crt_voidwalker": {
+      "noun": "voidwalker",
+      "text": "a voidwalker: a hulking purple smoky spirit with no legs, glowing eyes and metal bracers on its huge arms, facing toward the viewer's left"
+    },
+    "crt_lich": {
+      "noun": "lich",
+      "text": "the Lich Lord boss: a skeletal undead sorcerer king in a tall spiked crown and flowing dark robes, holding a staff topped with a glowing blue skull, facing toward the viewer's left"
+    },
+    "crt_pit_lord": {
+      "noun": "pit lord",
+      "text": "the Pit Lord boss: a colossal horned demon with a scaly lower body like a centipede, huge arms and a giant glaive, facing toward the viewer's left"
+    },
+    "crt_dire_bear": {
+      "noun": "dire bear",
+      "text": "a dire bear: a huge brown bear in iron-studded armour plates, roaring on its hind legs, facing toward the viewer's left"
+    },
+    "crt_giant_toad": {
+      "noun": "giant toad",
+      "text": "a giant warty green toad with a huge mouth and a long tongue, squatting, facing toward the viewer's left"
+    },
+    "crt_sandworm": {
+      "noun": "sandworm",
+      "text": "a sandworm: a giant segmented worm rising up with a round mouth ringed with teeth, facing toward the viewer's left"
+    },
+    "crt_mammoth": {
+      "noun": "mammoth",
+      "text": "a woolly mammoth with long curved tusks and shaggy brown fur, facing toward the viewer's left"
+    },
+    "crt_golem": {
+      "noun": "golem",
+      "text": "a bone golem: a hulking construct of stitched bones and skulls with a glowing green heart, facing toward the viewer's left"
+    },
+    "crt_infernal": {
+      "noun": "infernal",
+      "text": "an infernal: a giant golem of black rock with green fire bursting from cracks and its head, facing toward the viewer's left"
+    },
+    "crt_treasure_goblin": {
+      "noun": "treasure goblin",
+      "text": "a treasure goblin: a small green goblin running with a huge bulging sack of gold coins on its back, facing toward the viewer's left"
+    },
+    "crt_mimic": {
+      "noun": "mimic",
+      "text": "a mimic: a wooden treasure chest monster with its lid open as jaws, sharp teeth and a long tongue, facing toward the viewer's left"
+    },
+    "hero_warrior": {
+      "noun": "warrior",
+      "text": "a heroic human warrior in heavy steel plate armour with a sword and a blank round shield, battle-ready, facing toward the viewer's right"
+    },
+    "hero_rogue": {
+      "noun": "rogue",
+      "text": "a heroic rogue in dark hooded leather armour with a face mask, holding two daggers, crouched and ready, facing toward the viewer's right"
+    },
+    "hero_mage": {
+      "noun": "mage",
+      "text": "a heroic mage in long blue robes holding a tall staff with a glowing crystal, a ball of arcane light in the other hand, facing toward the viewer's right"
+    },
+    "abl_heroic_strike": {
+      "noun": "slash",
+      "text": "Heroic Strike: a gleaming sword cutting a blazing red-orange arc across the tile"
+    },
+    "abl_iron_defense": {
+      "noun": "shield wall",
+      "text": "Iron Defense: a heavy steel shield seen head-on, glowing with a silver-white protective light"
+    },
+    "abl_masterful_strikes": {
+      "noun": "crossed swords",
+      "text": "Masterful Strikes: two crossed swords throwing bright golden sparks where the blades meet"
+    },
+    "abl_battle_shout": {
+      "noun": "war horn",
+      "text": "Battle Shout: a curved war horn blasting a visible red shockwave of sound"
+    },
+    "abl_second_wind": {
+      "noun": "gust",
+      "text": "Second Wind: a swirling green gust of wind spiralling upward around a clenched armoured fist"
+    },
+    "abl_backstab": {
+      "noun": "dagger strike",
+      "text": "Backstab: a dagger plunging downward out of deep purple shadow, a glint on the blade"
+    },
+    "abl_poison_blade": {
+      "noun": "poisoned blade",
+      "text": "Poison Blade: a curved blade dripping bright green venom, drops falling"
+    },
+    "abl_evasive_maneuvers": {
+      "noun": "blur",
+      "text": "Evasive Maneuvers: a dark figure dodging sideways, leaving three fading afterimages"
+    },
+    "abl_keen_eye": {
+      "noun": "eye",
+      "text": "Keen Eye: a single fierce golden eye with a sharp narrow pupil, glowing"
+    },
+    "abl_shadowstep": {
+      "noun": "footprints",
+      "text": "Shadowstep: glowing violet footprints fading into swirling black smoke"
+    },
+    "abl_fireball": {
+      "noun": "fireball",
+      "text": "Fireball: a roaring ball of orange and yellow fire hurtling forward with a flaming tail"
+    },
+    "abl_frost_nova": {
+      "noun": "ice ring",
+      "text": "Frost Nova: a ring of jagged ice spikes bursting outward from a bright blue centre"
+    },
+    "abl_mana_surge": {
+      "noun": "vortex",
+      "text": "Mana Surge: a spiralling vortex of glowing blue mana energy"
+    },
+    "abl_arcane_intellect": {
+      "noun": "open hand",
+      "text": "Arcane Intellect: an open palm with a floating glowing violet arcane orb above it"
+    },
+    "abl_ice_barrier": {
+      "noun": "ice dome",
+      "text": "Ice Barrier: a faceted dome of pale blue ice crystals glowing from within"
+    },
+    "abl_healing_touch": {
+      "noun": "glowing hands",
+      "text": "Healing Touch: two cupped hands holding warm golden-green healing light"
+    },
+    "abl_smite": {
+      "noun": "light beam",
+      "text": "Smite: a column of brilliant golden light striking down from above into the ground"
+    },
+    "sts_poisoned": {
+      "noun": "venom drop",
+      "text": "Poisoned status: a big glistening drop of green venom with bubbles"
+    },
+    "sts_burning": {
+      "noun": "flame",
+      "text": "Burning status: a single tall licking orange flame"
+    },
+    "sts_frozen": {
+      "noun": "ice block",
+      "text": "Frozen status: a cube of solid blue ice with frost cracks"
+    },
+    "sts_shielded": {
+      "noun": "bubble",
+      "text": "Shielded status: a translucent glowing golden bubble"
+    },
+    "sts_hasted": {
+      "noun": "winged boot",
+      "text": "Hasted status: a boot with small white wings at the heel, speed lines behind it"
+    },
+    "sts_bleeding": {
+      "noun": "blood drops",
+      "text": "Bleeding status: three falling drops of dark red blood"
+    },
+    "sts_weakened": {
+      "noun": "broken sword",
+      "text": "Weakened status: a steel sword snapped in two, the pieces falling apart"
+    },
+    "rel_totem_of_precision": {
+      "noun": "carved totem",
+      "text": "a small carved wooden totem topped with a hawk head, painted red and white, blank body with no markings"
+    },
+    "rel_idol_of_fortitude": {
+      "noun": "stone idol",
+      "text": "a heavy grey stone idol of a stout seated bear, blank with no markings"
+    },
+    "rel_sunstone": {
+      "noun": "sunstone",
+      "text": "a round glowing orange sunstone gem set in a gold sunburst mount"
+    },
+    "rel_moonlace_charm": {
+      "noun": "crescent charm",
+      "text": "a silver crescent-moon charm with fine white lace ribbons hanging from it"
+    },
+    "rel_greed_coin": {
+      "noun": "coin",
+      "text": "a single huge ancient gold coin with a square hole in the centre, blank faces with no markings"
+    },
+    "rel_scroll_of_learning": {
+      "noun": "scroll",
+      "text": "a rolled parchment scroll tied with a blue ribbon and sealed, blank"
+    },
+    "rel_phoenix_feather": {
+      "noun": "feather",
+      "text": "a long blazing phoenix feather of red, orange and gold, flickering at the tip"
+    },
+    "rel_ember_crest": {
+      "noun": "crest",
+      "text": "a bronze shield-shaped crest with a glowing ember coal set in the middle, blank otherwise"
+    },
+    "rel_keystone_of_swiftness": {
+      "noun": "keystone",
+      "text": "a wedge-shaped blue stone keystone with silver bands and wind swirling around it"
+    },
+    "rel_vial_of_vitality": {
+      "noun": "vial",
+      "text": "a small glass vial with a cork, filled with glowing red liquid"
+    },
+    "rel_shard_of_shielding": {
+      "noun": "shard",
+      "text": "a jagged white-silver crystal shard with a faint shield-shaped facet"
+    },
+    "rel_seal_of_essence": {
+      "noun": "wax seal",
+      "text": "a large round blob of purple wax seal with a ribbon, blank with no markings"
+    },
+    "rel_banner_of_titans": {
+      "noun": "banner",
+      "text": "a small war banner on a short pole, red cloth with gold fringe, blank with no emblem"
+    },
+    "rel_codex_of_fortune": {
+      "noun": "codex",
+      "text": "a thick ancient book bound in green leather with gold clasps and a gold four-leaf clover shape on the cover"
+    },
+    "rel_prism_of_mastery": {
+      "noun": "prism",
+      "text": "a triangular glass prism splitting light into a rainbow, on a small gold base"
+    },
+    "cur_gold": {
+      "noun": "gold pouch",
+      "text": "a bulging leather pouch tied with string, spilling shiny gold coins"
+    },
+    "cur_research": {
+      "noun": "astrolabe",
+      "text": "a brass astrolabe of nested rings and a central blue crystal"
+    },
+    "cur_set_token": {
+      "noun": "token",
+      "text": "a hexagonal teal crystal token with a gold rim, blank face"
+    },
+    "cur_prestige": {
+      "noun": "laurel wreath",
+      "text": "a golden laurel wreath"
+    },
+    "cur_skill_point": {
+      "noun": "faceted gem",
+      "text": "a brilliant cut glowing yellow faceted gem"
+    },
+    "cur_reforge": {
+      "noun": "anvil",
+      "text": "a black iron anvil with a hammer resting on it and orange sparks"
+    },
+    "cur_chest": {
+      "noun": "chest",
+      "text": "a wooden treasure chest banded with iron, lid slightly open with golden light inside"
+    },
+    "cur_bounty": {
+      "noun": "notice",
+      "text": "a nailed parchment notice with torn edges, blank, no writing"
+    },
+    "cur_achievement": {
+      "noun": "rosette",
+      "text": "a blue and gold award rosette ribbon, blank centre"
+    },
+    "afx_armored": {
+      "noun": "shell plate",
+      "text": "a thick curved steel armour plate with rivets, like a turtle shell"
+    },
+    "afx_nimble": {
+      "noun": "quill feather",
+      "text": "a single white feather drifting, with motion lines"
+    },
+    "afx_brutal": {
+      "noun": "spiked fist",
+      "text": "a clenched fist in a spiked iron knuckle gauntlet"
+    },
+    "afx_frenzied": {
+      "noun": "hand axes",
+      "text": "two small hand axes crossed, red blood-stained edges"
+    },
+    "afx_vampiric": {
+      "noun": "fangs",
+      "text": "a pair of long white vampire fangs with a drop of blood"
+    },
+    "afx_thorned": {
+      "noun": "bramble",
+      "text": "a coiled thorny bramble vine"
+    },
+    "afx_executioner": {
+      "noun": "headsman axe",
+      "text": "a large executioner's axe with a wide crescent blade"
+    },
+    "afx_nullifying": {
+      "noun": "cracked orb",
+      "text": "a dark crystal ball with a deep crack and purple smoke leaking out"
+    },
+    "afx_resistant": {
+      "noun": "ward stone",
+      "text": "a smooth grey river stone glowing with a faint blue ring of light"
+    },
+    "afx_regenerating": {
+      "noun": "sprout",
+      "text": "a bright green sprouting plant with two leaves, glowing softly"
+    },
+    "ui_combat": {
+      "noun": "swords",
+      "text": "two steel swords crossed in an X"
+    },
+    "ui_bestiary": {
+      "noun": "tome",
+      "text": "a heavy brown leather book open showing blank pages, with a claw-mark clasp"
+    },
+    "ui_sets": {
+      "noun": "jewel cluster",
+      "text": "a cluster of three cut gems, red, teal and purple, set together in gold"
+    },
+    "ui_research": {
+      "noun": "flask",
+      "text": "a round-bottomed glass alchemy flask bubbling with green liquid"
+    },
+    "ui_smithing": {
+      "noun": "smithing hammer",
+      "text": "a blacksmith hammer with a wooden handle and steel head"
+    },
+    "ui_relics": {
+      "noun": "reliquary",
+      "text": "a small ornate gold reliquary box with a glass window and a glowing gem inside"
+    },
+    "ui_prestige": {
+      "noun": "crown",
+      "text": "a gold crown with five points set with red gems"
+    },
+    "ui_achievements": {
+      "noun": "trophy cup",
+      "text": "a two-handled gold trophy cup"
+    },
+    "ui_bounties": {
+      "noun": "quest scroll",
+      "text": "a partly unrolled parchment scroll with a red wax seal, blank, no writing"
+    },
+    "ui_offline": {
+      "noun": "hourglass",
+      "text": "a wooden hourglass with glowing blue sand"
+    },
+    "ui_zones": {
+      "noun": "compass",
+      "text": "a brass compass with a red needle, blank face"
+    },
+    "ui_rest": {
+      "noun": "campfire",
+      "text": "a small campfire of crossed logs with orange flames"
+    },
+    "ui_boss": {
+      "noun": "war horn",
+      "text": "a large curved bone war horn with iron bands"
+    },
+    "ui_danger": {
+      "noun": "skull",
+      "text": "a cracked bleached skull with dark eye sockets"
+    }
+  }
+}
