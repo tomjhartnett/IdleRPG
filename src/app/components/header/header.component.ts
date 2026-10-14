@@ -5,6 +5,8 @@ import {RelicManagerService} from "../../services/relic-manager.service";
 import {Subscription} from "rxjs";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
+import {BountyService} from "../../services/bounty.service";
+import {AchievementService} from "../../services/achievement.service";
 
 @Component({
   selector: 'app-header',
@@ -47,6 +49,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return costs.length > 0 && this.researchCredits >= Math.min(...costs) && this.currentPage !== 'research';
   }
 
+  get journalClaimable(): number {
+    return this.bountyService.claimableCount;
+  }
+
   get isShowingPercents(): boolean {
     return this.combatService.showPercents;
   }
@@ -84,7 +90,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private combatService: CombatManagerService,
     private itemFilterService: ItemFilterService,
     private playerService: PlayerManagementService,
-    private saveSlotManager: SaveSlotManagerService
+    private saveSlotManager: SaveSlotManagerService,
+    private bountyService: BountyService,
+    private achievementService: AchievementService
   ) {
   }
 

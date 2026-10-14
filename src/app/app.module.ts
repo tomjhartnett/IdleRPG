@@ -18,6 +18,9 @@ import {SkillsComponent} from "./components/skills/skills.component";
 import {SkillTooltipComponent} from "./components/skill-tooltip/skill-tooltip.component";
 import {PlayerBestiaryComponent} from "./components/player-bestiary/player-bestiary.component";
 import {HeaderComponent} from "./components/header/header.component";
+import {JournalComponent} from "./components/journal/journal.component";
+import {NextGoalComponent} from "./components/next-goal/next-goal.component";
+import {AchievementToastComponent} from "./components/journal/achievement-toast.component";
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {MatIconModule} from "@angular/material/icon";
 import {SmithingComponent} from "./components/smithing/smithing.component";
@@ -65,7 +68,10 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     CombatDisplayComponent,
     PlayerInfoPanelComponent,
     TutorialOverlayComponent,
-    FeatureUnlockNotificationComponent
+    FeatureUnlockNotificationComponent,
+    JournalComponent,
+    NextGoalComponent,
+    AchievementToastComponent
   ],
   imports: [
     BrowserModule,
