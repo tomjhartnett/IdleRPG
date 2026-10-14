@@ -55,12 +55,12 @@
 .class-skill-name { flex: 1 }
 .class-skill-unlock { font-size: 0.75rem; opacity: 0.7 }
 .hero-row { display:flex;justify-content:center;gap:8px;margin-bottom:8px }
-.hero-backdrop { width:30%;max-width:140px;aspect-ratio:1;object-fit:cover;border-radius:8px;opacity:0.8;border:1px solid var(--border-color) }
+.hero-backdrop { width:30%;max-width:140px;aspect-ratio:1;object-fit:contain;border-radius:8px;opacity:0.8;border:1px solid var(--border-color) }
 .tagline { text-align:center;color:var(--text-secondary);margin:0 0 16px;font-style:italic }
-.slot-portrait { width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border-color);flex:0 0 auto }
+.slot-portrait { width:48px;height:48px;object-fit:contain;border-radius:6px;border:1px solid var(--border-color);flex:0 0 auto }
 .slot-detail { display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.85em;color:var(--text-secondary) }
 .slot-gear { color:var(--primary-light) }
-.class-portrait { width:100%;max-height:220px;object-fit:cover;border-radius:8px }
+.class-portrait { width:100%;height:220px;object-fit:contain;border-radius:8px }
 @media (max-width:600px) { .class-list { flex-direction:column }
 .class-card { width:100%;box-sizing:border-box }
 .slot-main { flex-wrap:wrap }

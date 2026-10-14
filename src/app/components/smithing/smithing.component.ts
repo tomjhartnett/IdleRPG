@@ -28,6 +28,15 @@ export class SmithingComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  /**
+   * slotRows builds fresh arrays on every change-detection pass (the combat loop runs one every
+   * 100ms). Tracking rows and slots by position keeps the DOM stable, so slots stop flickering
+   * and clicks land.
+   */
+  trackByIndex(index: number): number {
+    return index;
+  }
+
   selectItem(item: Item) {
     this.selectedItem = item;
   }

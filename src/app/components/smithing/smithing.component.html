@@ -10,9 +10,9 @@
   <div class="gold-count">Gold (from kills): {{ gold.toFixed(0) }}</div>
 
   <div class="smithing-grid">
-    <div class="smithing-row" *ngFor="let row of slotRows">
+    <div class="smithing-row" *ngFor="let row of slotRows; trackBy: trackByIndex">
       <div
-        *ngFor="let item of row"
+        *ngFor="let item of row; trackBy: trackByIndex"
         class="smithing-slot"
         [class.selected]="item === selectedItem"
         [class.empty]="!item"
