@@ -205,3 +205,31 @@ The balance assertions in `sim-engine.spec.ts` are deliberately written to hold 
 *any* sane build (progress happens, the economy is reachable, fights terminate) rather
 than pinning today's exact numbers, so they catch regressions without needing to be
 re-tuned on every balance tweak.
+
+## Reforge loop and balance levers (W3-A balance pass, 2026-10-14)
+
+Run the sim specs alone (about 25 s): `npx ng test --watch=false --include='src/app/simulation/**/*.spec.ts' 2>&1 | grep "\[BALANCE\]"`.
+The REFORGE LOOP section uses `reforgeLoop(seeds, ranks)` (sim-engine.ts): one run per seed that reforges after
+250 fights without a level, capped at `maxRebirths`. Results carry `runFights`, `runLevelFights`, `rebirthWeapons`,
+`fightsAtLevel`/`winsAtLevel`.
+
+```
+rank   wall   per seed (seeds 1-5)          fights-to-wall  to-old-wall
+0      75     75 / 100 / 75 / 75 / 75       346             -
+1      100    100 / 100 / 100 / 150 / 175   205             37%
+2      125    125 / 100 / 125 / 175 / 200   340             72%
+3      150    125 / 150 / 150 / 200 / 200   325             86%
+4      175    125 / 175 / 175 / 225 / 225   366             77%
+5      175    175 / 175 / 175 / 225 / 250   320             74%
+```
+
+Levers (all shared with the live game):
+- `MONSTER_TUNING` (models/entity.model.ts): `curveScale` 50 (regular monsters x exp(level/50)); `bossHp`/`bossDamage` 2
+  and `bossCurveScale` 75 (bosses x2 at 25, growing exp((L-25)/75)): bosses are the wall; `earlyLevels` 30 (monsters
+  below 30 are up to 50% weaker, so a fresh start wins).
+- `REFORGE_TUNING.statPercentPerTier` 0.3 (entity.model.ts): each main-hand tier (Common 0 .. Mythic 5, +1 per reforge
+  rank) compounds +30% on primary stats and armor. This is what pushes each wall later.
+- `victoryXp` (engine/rewards.ts): XP x up to 3 by the gap between weapon and monster level, both ways, so a reforged
+  weapon above the monster's level speeds the climb back to the old wall.
+- `lootLevel`: loot never outlevels the player (a higher weapon blocked the next reforge); Weak tier still drops lower.
+- Not changed: XP curve, `baseGold`, ability TUNING, encounter tiers.

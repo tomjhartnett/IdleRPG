@@ -25,8 +25,10 @@ export function xpToNextLevelFor(level: number): number {
 }
 
 /**
- * XP for a win. A weapon below the monster's level earns up to 3x (catch-up bonus),
- * then relic and research multipliers apply.
+ * XP for a win. The further the weapon's level is from the monster's, the more XP, up
+ * to 3x: a weapon below the monster's level is a catch-up bonus, and a reforged weapon
+ * above it (levels already cleared in an earlier run) blasts back to the old wall.
+ * Relic and research multipliers apply after.
  */
 export function victoryXp(
   monsterXpAwarded: number,
@@ -36,7 +38,8 @@ export function victoryXp(
   researchExpMultiplier: number
 ): number {
   const wLevel = Math.max(1, weaponLevel);
-  const expMultiplier = wLevel < monsterLevel ? Math.min(3, monsterLevel / wLevel) : 1;
+  const mLevel = Math.max(1, monsterLevel);
+  const expMultiplier = Math.min(3, Math.max(mLevel / wLevel, wLevel / mLevel));
   const baseExp = Math.round(monsterXpAwarded * expMultiplier);
   return Math.round(baseExp * (1 + relicExpBonus) * researchExpMultiplier);
 }
@@ -55,9 +58,16 @@ export function baseGold(monsterLevel: number, rarity: MonsterRarity, lootMultip
   return Math.max(1, Math.round(raw));
 }
 
-/** Item level for normal loot. Harder tiers roll as though the monster were higher level. */
+/**
+ * Item level for normal loot. Easier tiers (loot multiplier below 1) roll lower-level
+ * items; harder tiers pay in gold and drop odds, never in item level. Loot never
+ * outlevels the player: a weapon above the player's level would block the next
+ * reforge (canUpgradeWeapon needs player level >= weapon level) and stall the loop.
+ */
 export function lootLevel(monsterLevel: number, playerLevel: number, lootMultiplier = 1): number {
-  return Math.max(1, Math.floor(Math.max(monsterLevel, playerLevel) * lootMultiplier));
+  const base = Math.max(monsterLevel, playerLevel);
+  const level = Math.floor(base * Math.min(1, lootMultiplier));
+  return Math.max(1, Math.min(level, Math.floor(Math.max(1, playerLevel))));
 }
 
 /** True while `level` is a milestone whose boss has not been beaten this run. */

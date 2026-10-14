@@ -100,6 +100,14 @@ export class SimulationEngine {
   private winsAtLevel: Record<number, number> = {};
   private levelFights = 0;
   private stalledAt: number | null = null;
+  /** Fight index at which the current run (since the last reforge) started. */
+  private runStartFight = 0;
+  /** Fights per finished run (one entry per reforge). */
+  private runFights: number[] = [];
+  /** Main hand (tier label and level) going into each reforge. */
+  private rebirthWeapons: string[] = [];
+  /** Per run: fights into the run when each level was first reached. */
+  private runLevelFights: Array<Record<number, number>> = [{}];
 
   /**
    * Run a simulation. Pure with respect to global state: Math.random is restored
@@ -150,6 +158,10 @@ export class SimulationEngine {
     this.winsAtLevel = {};
     this.levelFights = 0;
     this.stalledAt = null;
+    this.runStartFight = 0;
+    this.runFights = [];
+    this.rebirthWeapons = [];
+    this.runLevelFights = [{}];
 
     this.relicService = new RelicManagerService();
     this.itemGenerator = new ItemGeneratorService(this.relicService);
@@ -225,12 +237,17 @@ export class SimulationEngine {
       }
 
       this.highestLevel = Math.max(this.highestLevel, this.players.player.level);
+      const runLevels = this.runLevelFights[this.runLevelFights.length - 1];
+      for (let l = levelBefore + 1; l <= this.players.player.level; l++) {
+        if (runLevels[l] === undefined) runLevels[l] = this.fights - this.runStartFight;
+      }
       this.levelFights = this.players.player.level === levelBefore ? this.levelFights + 1 : 0;
       if (this.config.stallFights > 0 && this.levelFights >= this.config.stallFights) {
         // No level in `stallFights` fights: the run has hit its wall.
         if (this.config.autoMode && this.config.rebirth && this.players.canUpgradeWeapon) {
           this.doRebirth();
           this.levelFights = 0;
+          if (this.config.maxRebirths > 0 && this.rebirths >= this.config.maxRebirths) break;
         } else {
           this.stalledAt = this.players.player.level;
           break;
@@ -493,6 +510,11 @@ export class SimulationEngine {
   /** Reforge and start the next run (mirrors CombatManagerService.performRebirth). */
   private doRebirth(): void {
     this.rebirthLevels.push(this.players.player.level);
+    this.runFights.push(this.fights - this.runStartFight);
+    const reforged = this.players.player.inventorySet.slots.get('Main Hand');
+    this.rebirthWeapons.push(reforged ? `${reforged.tierLabel} L${reforged.level}` : 'none');
+    this.runStartFight = this.fights;
+    this.runLevelFights.push({});
     this.players.upgradeWeapon();
     this.bossesClearedThisRun = [];
     this.gateLevel = 0;
@@ -640,6 +662,11 @@ export class SimulationEngine {
       samples: this.samples,
       wallLevel: this.computeWallLevel(),
       rebirthLevels: [...this.rebirthLevels],
+      runFights: [...this.runFights],
+      fightsAtLevel: { ...this.fightsAtLevel },
+      winsAtLevel: { ...this.winsAtLevel },
+      rebirthWeapons: [...this.rebirthWeapons],
+      runLevelFights: this.runLevelFights.map(r => ({ ...r })),
       bossesCleared: [...this.bossFirstClears].sort((a, b) => a - b),
       warnings: this.warnings
     };
@@ -718,7 +745,7 @@ export interface ClassParityRow {
   playerClass: SimClass;
   /** Rank-0 wall per seed (first rebirth level, or where the run stalled). */
   walls: number[];
-  /** Fights to reach level 60 per seed. */
+  /** Fights to reach the target level (default 60) per seed. */
   fightsTo60: number[];
   wallMedian: number;
   fightsMedian: number;
@@ -730,15 +757,62 @@ function medianOf(values: number[]): number {
 }
 
 /** Wall level and fights-to-60 per class over the given seeds (Balanced policy). */
-export function classParity(seeds: number[] = [1, 2, 3], overrides: Partial<SimConfig> = {}): ClassParityRow[] {
+export function classParity(seeds: number[] = [1, 2, 3], overrides: Partial<SimConfig> = {}, fightsTarget = 60): ClassParityRow[] {
   return (['warrior', 'rogue', 'mage'] as SimClass[]).map(playerClass => {
     const walls = seeds.map(seed => runSimulation({
       ...overrides, seed, playerClass, riskPolicy: 'Balanced', targetLevel: 400, maxFights: 40_000,
-      stallFights: 250, rebirthAfterDeaths: 0, sampleEveryFights: 0
+      stallFights: 250, rebirthAfterDeaths: 0, sampleEveryFights: 0, maxRebirths: 1
     }).wallLevel ?? 400);
     const fightsTo60 = seeds.map(seed => runSimulation({
-      ...overrides, seed, playerClass, targetLevel: 60, maxFights: 40_000, sampleEveryFights: 0
+      ...overrides, seed, playerClass, targetLevel: fightsTarget, maxFights: 40_000, sampleEveryFights: 0
     }).totalFights);
     return { playerClass, walls, fightsTo60, wallMedian: medianOf(walls), fightsMedian: medianOf(fightsTo60) };
   });
+}
+
+/** One reforge rank's row in the REFORGE LOOP report. */
+export interface ReforgeLoopRow {
+  rank: number;
+  /** Wall (level at the reforge) per seed; 0 when the run never got that far. */
+  walls: number[];
+  wallMedian: number;
+  /** Fights the run took to first reach its own wall, per seed. */
+  fightsToWall: number[];
+  /** Fights the run took to reach the previous rank's wall, per seed (rank 0: none). */
+  fightsToPrevWall: number[];
+  /**
+   * Median of (fights to the previous wall this run) / (fights the previous run took
+   * to reach that wall). 0.4 means the old wall fell in 40% of the fights. Rank 0: 0.
+   */
+  prevWallRatio: number;
+}
+
+/**
+ * The core loop (push to a wall, reforge, blast past it): one long run per seed that
+ * reforges after `stallFights` fights without a level, measured per reforge rank.
+ */
+export function reforgeLoop(seeds: number[] = [1, 2, 3, 4, 5], ranks = 6, overrides: Partial<SimConfig> = {}): ReforgeLoopRow[] {
+  const results = seeds.map(seed => runSimulation({
+    seed, riskPolicy: 'Balanced', targetLevel: 400, maxFights: 60_000,
+    stallFights: 250, rebirthAfterDeaths: 0, sampleEveryFights: 0, maxRebirths: ranks, ...overrides
+  }));
+  const rows: ReforgeLoopRow[] = [];
+  for (let rank = 0; rank < ranks; rank++) {
+    const walls = results.map(r => r.rebirthLevels[rank] ?? 0);
+    const fightsToWall = results.map((r, i) => walls[i] ? r.runLevelFights[rank]?.[walls[i]] ?? 0 : 0);
+    const ratios: number[] = [];
+    const fightsToPrevWall = results.map(r => {
+      const prev = r.rebirthLevels[rank - 1];
+      if (rank === 0 || !prev || !r.rebirthLevels[rank]) return 0;
+      const now = r.runLevelFights[rank]?.[prev] ?? 0;
+      const before = r.runLevelFights[rank - 1]?.[prev] ?? 0;
+      if (now && before) ratios.push(now / before);
+      return now;
+    });
+    rows.push({
+      rank, walls, wallMedian: medianOf(walls), fightsToWall, fightsToPrevWall,
+      prevWallRatio: ratios.length ? Math.round(medianOf(ratios) * 100) / 100 : 0
+    });
+  }
+  return rows;
 }

@@ -49,8 +49,12 @@ describe('rewards', () => {
 
   it('gives catch-up XP for a weak weapon and integral loot levels', () => {
     expect(victoryXp(100, 30, 10, 0, 1)).toBe(300);
-    expect(victoryXp(100, 30, 40, 0.5, 2)).toBe(300);
-    expect(lootLevel(10.6, 9, 1.4)).toBe(14);
+    expect(victoryXp(100, 30, 30, 0.5, 2)).toBe(300);
+    expect(victoryXp(100, 30, 60, 0, 1)).toBe(200);
+    expect(victoryXp(100, 10, 60, 0, 1)).toBe(300);
+    expect(lootLevel(10.6, 9, 1.4)).toBe(9);
+    expect(lootLevel(20, 20, 0.7)).toBe(14);
+    expect(lootLevel(40, 40, 3)).toBe(40);
   });
 });
 
