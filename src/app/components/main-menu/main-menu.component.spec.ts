@@ -91,4 +91,55 @@ describe('MainMenuComponent', () => {
   it('shows Dev Tools only outside production', () => {
     expect(component.showDevTools).toBeTrue();
   });
+
+  describe('slot cards and class cards', () => {
+    const el = () => fixture.nativeElement as HTMLElement;
+
+    it('renders old metadata without class, zone details crash', () => {
+      const card = el().querySelectorAll('.save-slot')[0];
+      expect(card.querySelector('.slot-portrait')).toBeNull();
+      expect(card.textContent).toContain('Level 10');
+    });
+
+    it('renders class, gear, zone and time for new metadata', () => {
+      saveSlotService.getAllSlots.and.returnValue([
+        { slot: 0, exists: true, metadata: { slot: 0, timestamp: Date.now() - 2 * 3600 * 1000 - 5000, playerLevel: 30,
+          totalKills: 9, classId: 'rogue', reforgeRank: 2 } }
+      ] as any);
+      component.loadSlots();
+      fixture.detectChanges();
+      const text = el().querySelector('.save-slot')!.textContent!;
+      expect(el().querySelector('.slot-portrait')).not.toBeNull();
+      expect(text).toContain('Rogue');
+      expect(text).toContain('Reforge +2');
+      expect(text).toContain('2h ago');
+      expect(text).toContain(component.slotZone(component.saveSlots[0]));
+      expect(component.slotZone(component.saveSlots[0])).not.toBe('');
+    });
+
+    it('falls back to weapon tier when never reforged', () => {
+      const slot: any = { metadata: { reforgeRank: 0, weaponTier: 'Rare' } };
+      expect(component.slotGear(slot)).toBe('Rare weapon');
+    });
+
+    it('shows three class cards with five skills, and Choose/Back work', () => {
+      component.onNewGame(1);
+      fixture.detectChanges();
+      const cards = el().querySelectorAll('.class-card');
+      expect(cards.length).toBe(3);
+      cards.forEach(c => {
+        expect(c.querySelectorAll('.class-skill').length).toBe(5);
+        expect(c.querySelector('.class-passive')).not.toBeNull();
+      });
+      const emitted: string[] = [];
+      component.classSelected.subscribe((c: string) => emitted.push(c));
+      (cards[2].querySelector('.select-class-btn') as HTMLButtonElement).click();
+      expect(emitted.length).toBe(1);
+      expect(saveSlotService.createNewGame).toHaveBeenCalledWith(1);
+      component.showClassSelection = true;
+      fixture.detectChanges();
+      (el().querySelector('.cancel-btn') as HTMLButtonElement).click();
+      expect(component.showClassSelection).toBeFalse();
+    });
+  });
 });

@@ -267,6 +267,16 @@ describe('Save slot isolation', () => {
       expect(Object.keys(players.setVault.sets).length).toBe(0);
     });
 
+    it('round-trips per-creature bestiary kills and clears them on a new game', () => {
+      players.restoreBestiaryState({ creatureKills: { 'Timber Wolf': 7 } });
+      const save = (gameSave as any).createSaveData();
+      players.restoreBestiaryState(undefined);
+      gameSave.applySaveData(save);
+      expect(players.getCreatureKills('Timber Wolf')).toBe(7);
+      gameSave.resetToNewGame();
+      expect(players.getCreatureKills('Timber Wolf')).toBe(0);
+    });
+
     it('round-trips the class and skill levels', () => {
       players.selectClass('rogue');
       const save = freshSave();

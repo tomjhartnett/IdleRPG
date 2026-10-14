@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { SaveSlotManagerService, SaveSlot } from '../../services/save-slot-manager.service';
 import { CLASSES, CLASS_INFO } from '../../models/class.model';
 import { AbilityDef, CLASS_ABILITY_IDS, ClassId, getAbility, isClassId } from '../../engine/abilities';
+import { heroImageUrl, HERO_IDS } from '../../data/creature-art';
+import { zoneForLevel } from '../../engine/zones';
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -122,6 +124,44 @@ export class MainMenuComponent implements OnInit {
   formatDate(timestamp: number): string {
     const date = new Date(timestamp);
     return date.toLocaleString();
+  }
+
+  readonly heroIds = HERO_IDS;
+  heroUrl(id: string): string { return heroImageUrl(id); }
+
+  /** Hide an image that failed to load (ability art may not exist yet). */
+  hideBroken(event: Event): void {
+    (event.target as HTMLElement).style.visibility = 'hidden';
+  }
+
+  slotClassName(slot: SaveSlot): string {
+    const id = slot.metadata?.classId;
+    return id && isClassId(id) ? CLASS_INFO[id].name : '';
+  }
+
+  slotZone(slot: SaveSlot): string {
+    const lvl = slot.metadata?.playerLevel;
+    return lvl ? zoneForLevel(lvl).name : '';
+  }
+
+  /** "Reforge +3" when reforged, else the main-hand tier, else empty. */
+  slotGear(slot: SaveSlot): string {
+    const m = slot.metadata;
+    if (!m) return '';
+    if (m.reforgeRank && m.reforgeRank > 0) return 'Reforge +' + m.reforgeRank;
+    return m.weaponTier ? m.weaponTier + ' weapon' : '';
+  }
+
+  /** "2h ago" style relative time. */
+  timeAgo(timestamp: number, now: number = Date.now()): string {
+    if (!timestamp) return '';
+    const sec = Math.max(0, Math.floor((now - timestamp) / 1000));
+    if (sec < 60) return 'just now';
+    const min = Math.floor(sec / 60);
+    if (min < 60) return min + 'm ago';
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return hr + 'h ago';
+    return Math.floor(hr / 24) + 'd ago';
   }
 
   getSlotTitle(slot: SaveSlot): string {

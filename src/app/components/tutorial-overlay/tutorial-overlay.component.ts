@@ -100,16 +100,29 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     this.tutorialService.previousStep();
   }
 
+  /** Skipping one tutorial is harmless (later ones still show), so it needs no confirmation. */
   skip(): void {
-    if (confirm('Skip this tutorial? Later tutorials will still show up.')) {
-      this.tutorialService.skipTutorial();
-    }
+    this.confirmingSkipAll = false;
+    this.tutorialService.skipTutorial();
   }
 
+  /**
+   * Two-step, in-page confirmation. window.confirm() froze the page under headless Chrome
+   * (a native modal nobody answers), so the first click only arms the button.
+   */
+  confirmingSkipAll = false;
+
   skipAll(): void {
-    if (confirm('Turn off ALL tutorials? Nothing further will pop up. Starting a new game re-enables them.')) {
-      this.tutorialService.skipAllTutorials();
+    if (!this.confirmingSkipAll) {
+      this.confirmingSkipAll = true;
+      return;
     }
+    this.confirmingSkipAll = false;
+    this.tutorialService.skipAllTutorials();
+  }
+
+  cancelSkipAll(): void {
+    this.confirmingSkipAll = false;
   }
 
   get canGoPrevious(): boolean {
@@ -146,7 +159,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // Find the target element
     const element = document.querySelector(this.currentStep.targetElement) as HTMLElement;
     if (!element) {
-      console.warn(`Tutorial target element not found: ${this.currentStep.targetElement}`);
+      this.tutorialService.warnMissingTarget(this.currentStep);
       this.highlightElement = null;
       this.highlightRect = null;
       return;

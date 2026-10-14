@@ -123,6 +123,11 @@ export class RunHistoryService {
     }
   }
 
+  /** Total combat seconds across every run (the whole save). */
+  get totalSeconds(): number {
+    return this.elapsedSeconds;
+  }
+
   /** Seconds elapsed in the current run. */
   get currentRunSeconds(): number {
     return this.elapsedSeconds - this.currentRunStartSeconds;

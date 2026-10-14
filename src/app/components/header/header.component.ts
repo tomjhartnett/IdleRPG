@@ -6,6 +6,8 @@ import {Subscription} from "rxjs";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 import {BountyService} from "../../services/bounty.service";
+import {AudioService} from "../../services/audio.service";
+import {abilitiesForClass} from "../../engine/abilities";
 import {AchievementService} from "../../services/achievement.service";
 
 @Component({
@@ -19,7 +21,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   smithingAlert = false;
   relicAlert    = false;
   prestigeAlert = false;
-  currentPage: string = 'inventory';
+  currentPage: string = 'home';
   private subs = new Subscription();
 
   get smithingUnlocked(): boolean {
@@ -47,6 +49,19 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (typeof svc.getResearchUpgradeCost !== 'function' || !svc.researchUpgrades) return false;
     const costs = Object.keys(svc.researchUpgrades).map(k => svc.getResearchUpgradeCost(k)).filter((c: number) => c > 0);
     return costs.length > 0 && this.researchCredits >= Math.min(...costs) && this.currentPage !== 'research';
+  }
+
+  /** A manual loot decision is pending (shown as a badge on the Combat button). */
+  get lootWaiting(): boolean {
+    return !!this.combatService._rewardItem;
+  }
+
+  /** Unspent skill points that can raise at least one skill. */
+  get skillPointsReady(): number {
+    const p = this.playerService.player;
+    if (!p || p.skillPoints <= 0) return 0;
+    const can = abilitiesForClass(p.classId).some(a => this.playerService.canSpendSkillPoint(a.id));
+    return can ? p.skillPoints : 0;
   }
 
   get journalClaimable(): number {
@@ -103,6 +118,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private saveSlotManager: SaveSlotManagerService,
     private bountyService: BountyService,
     private achievementService: AchievementService,
+    public audio: AudioService,
     private host: ElementRef<HTMLElement>
   ) {
   }

@@ -215,3 +215,20 @@
   .right-section { flex-wrap: wrap; margin-left: 0; width: 100%; gap: 8px; height: auto; }
   .player-summary { flex-wrap: wrap; white-space: normal; }
 }
+
+/* Polish: nav buttons size to icon + label so the label never sits on the icon */
+.header-container .left-section .icon-buttons { width: auto !important; min-width: 44px; padding: 0 10px; gap: 6px; }
+.header-container .icon-buttons mat-icon { flex: 0 0 22px; overflow: hidden; }
+.nav-label { margin-left: 0; white-space: nowrap; }
+.loot-badge { position: absolute; top: 0; right: -2px; z-index: 2; background: var(--accent); color: #111; border-radius: 8px; padding: 0 5px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.left-section { flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .nav-label { display: none; }
+  .header-container .left-section .icon-buttons { padding: 0; width: 44px !important; }
+}
+@media (max-width: 768px) {
+  .header-container .left-section .icon-buttons { width: 40px !important; }
+}
+
+.audio-row { display: block; margin-top: 6px; }
+.volume-slider { display: block; width: 100%; margin-top: 6px; }

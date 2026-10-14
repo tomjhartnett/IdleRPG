@@ -41,3 +41,13 @@
 .wb-gate { color: var(--warning); }
 .wb-continue { margin-top: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-lg); background: var(--primary); color: var(--text-primary); border: 1px solid var(--primary-light); border-radius: var(--border-radius); cursor: pointer; }
 .wb-continue:hover { background: var(--primary-light); }
+
+/* Polish: keep stats + inventory + page content inside the viewport */
+.columns { max-width: 100vw; box-sizing: border-box; }
+.rest { overflow-x: hidden; }
+@media (max-width: 1100px) {
+  .columns { flex-direction: column; }
+  .rest { order: -1; width: 100%; }
+  .inventory { order: 1; width: 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; box-sizing: border-box; }
+  app-player-stats { flex: 1 1 280px; min-width: 0; }
+}

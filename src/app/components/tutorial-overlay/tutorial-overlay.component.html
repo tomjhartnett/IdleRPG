@@ -67,7 +67,14 @@
       <button
         class="btn-skip btn-skip-all"
         (click)="skipAll()">
-        Skip All
+        {{ confirmingSkipAll ? 'Turn off all tutorials? Click again' : 'Skip All' }}
+      </button>
+
+      <button
+        *ngIf="confirmingSkipAll"
+        class="btn-skip"
+        (click)="cancelSkipAll()">
+        Cancel
       </button>
 
       <button

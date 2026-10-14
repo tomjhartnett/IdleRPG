@@ -1,4 +1,4 @@
-import type { ClassState } from './player-management.service';
+import type { ClassState, PlayerManagementService } from './player-management.service';
 import { Subject } from 'rxjs';
 
 /**
@@ -20,6 +20,7 @@ export interface SaveData {
     skillPoints: number;
     skills: any[];
     classState?: ClassState;
+    bestiaryState?: ReturnType<PlayerManagementService['getBestiaryState']>;
     inventory: any;
   };
 
@@ -81,8 +82,33 @@ export interface SaveMetadata {
   timestamp: number;
   playerLevel: number;
   totalKills: number;
+  /** Class id, best equipped reforge rank and main-hand tier. Absent in metadata written before the menu overhaul. */
+  classId?: string;
+  reforgeRank?: number;
+  weaponTier?: string;
   /** True when neither the save nor its backup could be read. */
   corrupt?: boolean;
+}
+
+/** Menu-card fields derived from a save; tolerant of missing or odd data. */
+export function extraMetadata(saveData: SaveData): Pick<SaveMetadata, 'classId' | 'reforgeRank' | 'weaponTier'> {
+  const out: Pick<SaveMetadata, 'classId' | 'reforgeRank' | 'weaponTier'> = {};
+  const classId = saveData?.player?.classState?.classId;
+  if (typeof classId === 'string') out.classId = classId;
+  const slots = saveData?.player?.inventory?.slots;
+  if (Array.isArray(slots)) {
+    let best = 0;
+    for (const entry of slots) {
+      const item = entry && (entry.item ?? entry[1]);
+      const slotName = entry && (entry.slot ?? entry[0]);
+      if (!item || typeof item !== 'object') continue;
+      const rank = Number(item.reforgeRank) || 0;
+      if (rank > best) best = rank;
+      if (slotName === 'Main Hand' && typeof item.rarity === 'string') out.weaponTier = item.rarity;
+    }
+    out.reforgeRank = best;
+  }
+  return out;
 }
 
 export type ImportResult = { ok: true } | { ok: false; error: string };

@@ -9,6 +9,7 @@ import { CombatManagerService } from '../../services/combat-manager.service';
 import { ItemFilterService } from '../../services/item-filter.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { of, Subject } from 'rxjs';
+import { AudioService } from '../../services/audio.service';
 
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
@@ -24,8 +25,8 @@ describe('HeaderComponent', () => {
       'getCurrentSlot',
       'toggleShowPercents'
     ]);
-    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['resetPlayer'], {
-      unlock$: new Subject<string>(), player: { level: 5 }, gold: 12345, researchCredits: 0,
+    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['resetPlayer', 'canSpendSkillPoint'], {
+      unlock$: new Subject<string>(), player: { level: 5, skillPoints: 0, classId: 'warrior' }, gold: 12345, researchCredits: 0,
       smithingUnlocked: false,
       relicsUnlocked: false,
       prestigeUnlocked: false
@@ -50,7 +51,8 @@ describe('HeaderComponent', () => {
         { provide: PlayerManagementService, useValue: playerSpy },
         { provide: CombatManagerService, useValue: combatSpy },
         { provide: RelicManagerService, useValue: relicSpy },
-        { provide: ItemFilterService, useValue: filterSpy }
+        { provide: ItemFilterService, useValue: filterSpy },
+        { provide: AudioService, useValue: { enabled$: of(true), volume$: of(0.4), setEnabled: () => {}, setVolume: () => {} } }
       ]
     })
     .compileComponents();

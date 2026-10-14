@@ -8,8 +8,8 @@ import { ZONES } from '../../engine/zones';
 describe('PlayerBestiaryComponent', () => {
   let fixture: ComponentFixture<PlayerBestiaryComponent>;
 
-  function setup(level: number, firstClears: number[] = []) {
-    const pms: any = { bestiary: {}, bestiaryKillCount: 0, highestMonsterLevelKilled: 0, player: { level } };
+  function setup(level: number, firstClears: number[] = [], kills: Record<string, number> = { 'Timber Wolf': 3 }) {
+    const pms: any = { bestiary: {}, bestiaryKillCount: 0, highestMonsterLevelKilled: 0, player: { level }, getCreatureKills: (n: string) => kills[n] ?? 0 };
     const cms: any = { bossFirstClears: firstClears, bossesClearedThisRun: [] };
     TestBed.configureTestingModule({
       declarations: [PlayerBestiaryComponent],
@@ -43,6 +43,7 @@ describe('PlayerBestiaryComponent', () => {
     setup(1);
     const first = root().querySelector('[data-creature="Timber Wolf"]')!;
     expect(first.textContent).toContain('Timber Wolf');
+    expect(first.textContent).toContain('3 kills');
     const later = root().querySelector('[data-creature="Highway Bandit"]')!;
     expect(later.classList).toContain('undiscovered');
     expect(later.textContent).toContain('???');

@@ -1,0 +1,43 @@
+{
+  "sheet": "assets/source_sheets/creatures/sheet_creatures_04_v01_raw.png",
+  "layout": "object",
+  "method": "adaptive",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    0,
+    249,
+    512,
+    738,
+    989,
+    1252,
+    1536
+  ],
+  "rowCuts": [
+    0,
+    263,
+    503,
+    739,
+    1024
+  ],
+  "seamCoverage": [
+    0.0283203125,
+    0.037109375,
+    0.033203125,
+    0,
+    0,
+    0,
+    0.013020833333333334,
+    0.0026041666666666665
+  ],
+  "sharedScale": 0.8982456140350877,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 7,
+  "warnings": [
+    "cell 1 (row 1, column 1): art touches the cell edge (possible clipping)",
+    "cell 3 (row 1, column 3): art touches the cell edge (possible clipping)",
+    "cell 14 (row 3, column 2): art touches the cell edge (possible clipping)",
+    "cell 15 (row 3, column 3): art touches the cell edge (possible clipping)",
+    "cell 21 (row 4, column 3): art touches the cell edge (possible clipping)"
+  ]
+}

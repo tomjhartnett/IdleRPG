@@ -62,4 +62,30 @@ describe('AchievementService', () => {
     svc.restore(undefined);
     expect(svc.unlockedCount).toBe(0);
   });
+
+  describe('titles', () => {
+    it('only lets the player select an unlocked title', () => {
+      expect(svc.setTitle('Novice')).toBeFalse();
+      kill();
+      expect(svc.availableTitles()).toContain('Novice');
+      expect(svc.setTitle('Novice')).toBeTrue();
+      expect(svc.selectedTitle).toBe('Novice');
+      expect(svc.setTitle(null)).toBeTrue();
+      expect(svc.selectedTitle).toBeNull();
+    });
+
+    it('persists the selection and drops a title that is no longer unlocked', () => {
+      kill();
+      svc.setTitle('Novice');
+      const saved = JSON.parse(JSON.stringify(svc.serialize()));
+      svc.reset();
+      expect(svc.selectedTitle).toBeNull();
+      svc.restore(saved);
+      expect(svc.selectedTitle).toBe('Novice');
+      svc.restore({ ...saved, unlocked: {} });
+      expect(svc.selectedTitle).toBeNull();
+      svc.restore({ stats: {}, unlocked: {} });
+      expect(svc.selectedTitle).toBeNull();
+    });
+  });
 });

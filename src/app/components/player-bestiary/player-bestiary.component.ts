@@ -9,6 +9,7 @@ import { compactNumber } from '../../pipes/compact-number.pipe';
 export interface CreatureCard {
   name: string;
   discovered: boolean;
+  kills: number;
   image: string;
   /** Level at which this creature first appears. */
   unlockLevel: number;
@@ -24,6 +25,7 @@ export interface ZoneView {
   bossImage: string;
   bossDefeated: boolean;
   bossSeen: boolean;
+  bossKills: number;
 }
 
 @Component({
@@ -58,8 +60,9 @@ export class PlayerBestiaryComponent {
       const step = Math.floor((zone.maxLevel - zone.minLevel + 1) / zone.creatures.length);
       const creatures = zone.creatures.map((name, i) => {
         const unlockLevel = zone.minLevel + i * step;
-        const discovered = best >= unlockLevel;
-        return { name, discovered, image: creatureImageUrl(name), unlockLevel };
+        const kills = this.playerManagementService.getCreatureKills(name);
+        const discovered = kills > 0;
+        return { name, discovered, kills, image: creatureImageUrl(name), unlockLevel };
       });
       const bossLevel = zone.maxLevel + 1;
       return {
@@ -69,7 +72,8 @@ export class PlayerBestiaryComponent {
         bossLevel,
         bossImage: creatureImageUrl(zone.boss),
         bossDefeated: clears.includes(bossLevel),
-        bossSeen: best >= zone.maxLevel || cleared.includes(bossLevel)
+        bossKills: this.playerManagementService.getCreatureKills(zone.boss),
+        bossSeen: best >= zone.maxLevel || cleared.includes(bossLevel) || this.playerManagementService.getCreatureKills(zone.boss) > 0
       };
     });
   }

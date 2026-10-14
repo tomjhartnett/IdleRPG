@@ -15,7 +15,10 @@ export class CombatPageComponent implements OnInit {
   @Input() mouseY: number = 0;
 
   /** Hero art id; another lane binds the player's class here once classes exist. */
-  @Input() heroClassId: string = 'warrior';
+  private heroOverride?: string;
+  /** Hero art id: the player's class unless a parent overrides it. */
+  @Input() set heroClassId(v: string) { this.heroOverride = v; }
+  get heroClassId(): string { return this.heroOverride ?? this.playerManagementService.player?.classId ?? 'warrior'; }
   readonly speeds = [1, 2, 5];
 
   get speed(): number { return this.combatManagerService.speed; }
