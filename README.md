@@ -11,7 +11,8 @@ npm install
 npm start          # dev server (ng serve)
 npm test           # unit tests (Karma)
 npm run build      # production build
-npm run smoke      # headless end-to-end smoke test (added by another lane)
+npm run smoke      # headless end-to-end smoke test: plays hands-off; fails on console errors, uncaught exceptions,
+                   # horizontal overflow (1400/400 px) or a stalled idle loop (level must rise 3+ in 30 s at 5x)
 ```
 
 ## Docs
