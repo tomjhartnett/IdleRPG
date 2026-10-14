@@ -1,3 +1,4 @@
+import { FeatureUnlockService } from '../services/feature-unlock.service';
 import { SimulationEngine, classParity, reforgeLoop, runSimulation } from './sim-engine';
 import { DEFAULT_SIM_CONFIG, SimConfig } from './sim-types';
 import { withSeededRandom, rollAttack } from '../utils/combat-math';
@@ -193,12 +194,11 @@ describe('SimulationEngine', () => {
       });
     });
 
-    it('accumulates research credits the player can actually spend', () => {
+    it('banks research credits until research unlocks at 150 (nothing to spend in a short run)', () => {
       runAll({ spendResearch: true }).forEach(r => {
         const bought = Object.values(r.researchLevels).reduce((a, b) => a + b, 0);
-        expect(bought)
-          .withContext(`seed ${r.config.seed} bought no research from ${r.researchCreditsEarned} credits`)
-          .toBeGreaterThan(0);
+        expect(r.researchCreditsEarned).toBeGreaterThan(0);
+        expect(bought).toBe(0);
       });
     });
 
@@ -432,6 +432,7 @@ describe('Reforge loop shape', () => {
     const rows = reforgeLoop([1, 2, 3, 4, 5], 4);
     const walls = rows.map(r => r.wallMedian);
     expect(walls[0]).toBeGreaterThanOrEqual(40);
+    // Unlock ladder: no smithing before 100, no skill points before 50, so rank 0 now walls at the 50 gate (was 75-100).
     // 110: set pieces now scale with the player and the weapon drop is guaranteed at 2x weapon
     // level (owner design, 2026-10-14), which moved the first wall from the 75 gate to the 100 gate.
     expect(walls[0]).toBeLessThanOrEqual(110);
@@ -465,5 +466,26 @@ describe('Class parity (D7)', () => {
     expect(Math.max(...fights) / Math.min(...fights)).toBeLessThanOrEqual(1.25);
     expect(Math.max(...walls) / Math.min(...walls)).toBeLessThanOrEqual(2.5);
     expect(new Set(fights).size).toBeGreaterThan(1);
+  });
+});
+
+describe('Unlock ladder', () => {
+  const svc = new FeatureUnlockService();
+
+  it('spends nothing before smithing / research / skills unlock', () => {
+    const r = runSimulation({ ...FAST, targetLevel: 40, seed: 31, spendSmithing: true, spendResearch: true, skills: true });
+    expect(r.highestLevel).toBeGreaterThan(10);
+    expect(r.highestLevel).toBeLessThan(svc.getUnlockLevel('skills'));
+    expect(r.reinforcementsBought).toBe(0);
+    expect(r.goldSpent).toBe(0);
+    expect(r.firstResearchLevel).toBeNull();
+    expect(r.firstSkillSpendLevel).toBeNull();
+  });
+
+  it('first spends land at or after each unlock level', () => {
+    const r = runSimulation({ targetLevel: 160, maxFights: 60_000, sampleEveryFights: 0, seed: 32, spendSmithing: true, spendResearch: true, skills: true });
+    if (r.firstSkillSpendLevel !== null) expect(r.firstSkillSpendLevel).toBeGreaterThanOrEqual(svc.getUnlockLevel('skills'));
+    if (r.firstReinforceLevel !== null) expect(r.firstReinforceLevel).toBeGreaterThanOrEqual(svc.getUnlockLevel('smithing'));
+    if (r.firstResearchLevel !== null) expect(r.firstResearchLevel).toBeGreaterThanOrEqual(svc.getUnlockLevel('research'));
   });
 });

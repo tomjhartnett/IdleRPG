@@ -27,6 +27,7 @@ import { ItemGeneratorService } from '../services/item-generator.service';
 import { ItemFilterService, Stat } from '../services/item-filter.service';
 import { RelicManagerService } from '../services/relic-manager.service';
 import { PrestigeService } from '../services/prestige.service';
+import { FeatureUnlockService } from '../services/feature-unlock.service';
 import { TutorialService } from '../services/tutorial.service';
 import { withSeededRandom } from '../utils/combat-math';
 import { getMilestoneBoss } from '../models/milestone-boss.model';
@@ -57,6 +58,9 @@ import {
  */
 export const REBIRTH_AFTER_DEATHS = 6;
 
+/** Smithing unlock level, read from the real service so the sim cannot drift from the game. */
+const SMITHING_LEVEL = new FeatureUnlockService().getUnlockLevel('smithing');
+
 
 export class SimulationEngine {
   private relicService!: RelicManagerService;
@@ -82,6 +86,7 @@ export class SimulationEngine {
   private reinforcements = 0;
   private firstReinforceLevel: number | null = null;
   private firstResearchLevel: number | null = null;
+  private firstSkillSpendLevel: number | null = null;
   private highestLevel = 1;
   private lootByRarity: Record<string, number> = {};
   private samples: SimSample[] = [];
@@ -144,6 +149,7 @@ export class SimulationEngine {
     this.reinforcements = 0;
     this.firstReinforceLevel = null;
     this.firstResearchLevel = null;
+    this.firstSkillSpendLevel = null;
     this.highestLevel = 1;
     this.lootByRarity = {};
     this.samples = [];
@@ -265,8 +271,8 @@ export class SimulationEngine {
         }
       }
 
-      if (this.config.spendResearch) this.spendResearchCredits();
-      if (this.config.spendSmithing) this.spendGoldOnSmithing();
+      if (this.config.spendResearch && this.players.researchUnlocked) this.spendResearchCredits();
+      if (this.config.spendSmithing && this.players.smithingUnlocked) this.spendGoldOnSmithing();
 
       this.maybeSample();
     }
@@ -342,7 +348,11 @@ export class SimulationEngine {
 
   /** Resolve a fight with the shared FightEngine, exactly as the live game does. */
   private resolveFight(monster: Monster): boolean {
-    this.players.autoSpendSkillPoints();
+    if (this.players.skillsUnlocked) {
+      const before = this.players.player.skillPoints;
+      this.players.autoSpendSkillPoints();
+      if (this.players.player.skillPoints < before) this.firstSkillSpendLevel ??= this.players.player.level;
+    }
     const player = this.players.player;
     player.heal();
     player.healMana();
@@ -359,8 +369,8 @@ export class SimulationEngine {
       playerAttacks: this.players.attacks,
       monsterAttacks: [monsterAttackProfile(weapon, monster)],
       affixes: monster.affixes,
-      relicCritDmgBonus: this.relicService.totalCritDmgBonus,
-      relicSpeedReduction: this.relicService.totalSpeedReduction,
+      relicCritDmgBonus: this.players.relicsUnlocked ? this.relicService.totalCritDmgBonus : 0,
+      relicSpeedReduction: this.players.relicsUnlocked ? this.relicService.totalSpeedReduction : 0,
       ...this.players.fightAbilitySetup(),
       ...(this.config.skills ? {} : { abilities: [] })
     });
@@ -395,13 +405,13 @@ export class SimulationEngine {
       monster.xpAwarded,
       monster.level,
       mainHand?.level ?? player.level,
-      this.relicService.totalExpBonusPercent,
+      this.players.relicsUnlocked ? this.relicService.totalExpBonusPercent : 0,
       this.players.getResearchExpMultiplier()
     );
     const xp = gatedXp(player.level, player.xp, rawXp, this.bossesClearedThisRun);
 
     player.addExp(xp);
-    this.relicService.addExp(xp);
+    if (this.players.relicsUnlocked) this.relicService.addExp(xp);
     this.prestige.addXp(1);
 
     this.players.awardResearchCredits(1);
@@ -656,6 +666,7 @@ export class SimulationEngine {
       reinforcementsBought: this.reinforcements,
       firstReinforceLevel: this.firstReinforceLevel,
       firstResearchLevel: this.firstResearchLevel,
+      firstSkillSpendLevel: this.firstSkillSpendLevel,
 
       finalStats: {
         level: player.level,
@@ -740,9 +751,9 @@ export class SimulationEngine {
 
     // Feature introduced long before it is usable.
     const firstSample = this.samples[0];
-    if (firstSample && firstSample.level >= 5 && firstSample.gold < 50) {
+    if (firstSample && firstSample.level >= SMITHING_LEVEL && firstSample.gold < 50) {
       this.warnings.push(
-        `Smithing unlocks at level 5 but the player had only ${firstSample.gold} gold ` +
+        `Smithing unlocks at level ${SMITHING_LEVEL} but the player had only ${firstSample.gold} gold ` +
         `at level ${firstSample.level}.`
       );
     }
