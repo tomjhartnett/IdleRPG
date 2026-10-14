@@ -432,7 +432,9 @@ describe('Reforge loop shape', () => {
     const rows = reforgeLoop([1, 2, 3, 4, 5], 4);
     const walls = rows.map(r => r.wallMedian);
     expect(walls[0]).toBeGreaterThanOrEqual(40);
-    expect(walls[0]).toBeLessThanOrEqual(90);
+    // 110: set pieces now scale with the player and the weapon drop is guaranteed at 2x weapon
+    // level (owner design, 2026-10-14), which moved the first wall from the 75 gate to the 100 gate.
+    expect(walls[0]).toBeLessThanOrEqual(110);
     for (let i = 1; i < walls.length; i++) expect(walls[i]).toBeGreaterThanOrEqual(walls[i - 1]);
     expect(walls[3]).toBeGreaterThanOrEqual(walls[0] + 30);
     // The first reforge clears the old wall much faster than the first run did.

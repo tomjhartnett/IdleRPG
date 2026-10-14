@@ -497,21 +497,20 @@ export class PlayerManagementService {
    * reached, with the same smithing, so swaps and rebirths carry it forward.
    */
   scaleSetItemsToLevel(): void {
+    this.normaliseSetArt();
     const level = Math.max(1, Math.floor(this.player.level));
     let changed = false;
     this.player.inventorySet.slots.forEach((item, slot) => {
       if (!item?.setId || !item.setName || Math.floor(item.level) === level) return;
       const scaled = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
       scaled.reinforceLevel = item.reinforceLevel ?? 0;
-      // Same piece, new level: keep its look and name so the gear does not change art each level.
-      scaled.imagePath = item.imagePath;
+      // Same piece, new level: keep its name; the art is fixed per set and slot.
       scaled.name = item.name;
       this.player.inventorySet.slots.set(slot, scaled);
       const sets = this.setVault?.sets;
       const vaulted = sets?.[item.setId]?.[slot];
       if (sets && vaulted && level > vaulted.level) {
         const vaultCopy = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
-        vaultCopy.imagePath = item.imagePath;
         vaultCopy.name = item.name;
         sets[item.setId][slot] = vaultCopy;
       }
@@ -520,6 +519,21 @@ export class PlayerManagementService {
       changed = true;
     });
     if (changed) this.player.inventorySet.updateObservable.next(true);
+  }
+
+  /**
+   * Set pieces used to roll a random picture each time they were re-made, so the same piece
+   * changed art on reload or level-up. Their art is now fixed per set and slot; this brings
+   * pieces from older saves (equipped and in the vault) onto that fixed art.
+   */
+  private normaliseSetArt(): void {
+    const fix = (item: Item | undefined) => {
+      const path = item ? this.itemGeneratorService.setPieceImageFor(item as any) : undefined;
+      if (item && path && item.imagePath !== path) item.imagePath = path;
+    };
+    this.player.inventorySet.slots.forEach(item => fix(item));
+    const sets = this.setVault?.sets;
+    if (sets) Object.values(sets).forEach(slots => Object.values(slots ?? {}).forEach(item => fix(item as Item)));
   }
 
   /** Copy each equipped set piece's smithing level into its vault entry (before a rebirth). */
@@ -552,7 +566,6 @@ export class PlayerManagementService {
       if (!item?.setId || !item?.setName) return;
       const placed = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
       placed.reinforceLevel = item.reinforceLevel ?? 0;
-      placed.imagePath = item.imagePath;
       placed.name = item.name;
       inventory.slots.set(slot, placed);
     };

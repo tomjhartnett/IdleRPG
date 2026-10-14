@@ -543,3 +543,15 @@ describe('ItemGeneratorService', () => {
   });
 
 });
+
+describe('ItemGeneratorService set piece art', () => {
+  it('gives the same set piece the same picture every time it is made', () => {
+    const gen = new ItemGeneratorService(new RelicManagerService());
+    for (const slot of ['Head', 'Chest', 'Main Hand', 'Off Hand']) {
+      const a = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", slot, 'Mythic');
+      const b = gen.generateSetItem(80, 'berserker_rage', "Berserker's Rage", slot, 'Mythic');
+      expect(b.imagePath).withContext(slot).toBe(a.imagePath);
+      expect(gen.setPieceImageFor(a as any)).withContext(slot).toBe(a.imagePath);
+    }
+  });
+});

@@ -10,7 +10,15 @@ import {reinforceCost} from "../../engine/economy";
   styleUrls: ['./smithing.component.css']
 })
 export class SmithingComponent implements OnInit {
-  selectedItem?: Item;
+  /**
+   * The selected SLOT, not the item object: set pieces are re-made on level-up and auto-equip
+   * swaps gear, so a remembered object goes stale and upgrades spent gold on an unequipped copy.
+   */
+  selectedSlot?: string;
+
+  get selectedItem(): Item | undefined {
+    return this.selectedSlot ? this.playerService.playerSet.slots.get(this.selectedSlot) : undefined;
+  }
   slotOrder = ["Head", "Neck", "Shoulders", "Back", "Chest", "Wrists", "Hands", "Waist", "Legs", "Feet", "Finger", "Trinket", "Main Hand", "Off Hand"];
 
   get gold(): number {
@@ -38,11 +46,21 @@ export class SmithingComponent implements OnInit {
   }
 
   selectItem(item: Item) {
-    this.selectedItem = item;
+    this.selectedSlot = item.slot;
+  }
+
+  /**
+   * The level smithing is priced at. Set pieces scale with the player and keep their +N, so
+   * pricing them at their current (post-rebirth) level would let you smith a level-1 copy
+   * cheaply and carry the +N up. Price at the highest level the piece has reached instead.
+   */
+  pricedItem(item: Item): { level: number } {
+    const vaulted = item.setId ? this.playerService.setVault?.sets?.[item.setId]?.[item.slot] : undefined;
+    return { level: Math.max(item.level || 1, vaulted?.level || 0) };
   }
 
   getUpgradeCost(item: Item): number {
-    return reinforceCost(item, item.reinforceLevel || 0, this.prestige.smithCostMultiplier);
+    return reinforceCost(this.pricedItem(item), item.reinforceLevel || 0, this.prestige.smithCostMultiplier);
   }
 
   /** Cost of the next `count` levels in a row (each level costs more than the last). */
@@ -51,7 +69,7 @@ export class SmithingComponent implements OnInit {
     const mult = this.prestige.smithCostMultiplier;
     const start = item.reinforceLevel || 0;
     for (let i = 0; i < count; i++) {
-      total += reinforceCost(item, start + i, mult);
+      total += reinforceCost(this.pricedItem(item), start + i, mult);
     }
     return total;
   }
@@ -63,7 +81,7 @@ export class SmithingComponent implements OnInit {
     const mult = this.prestige.smithCostMultiplier;
     const start = item.reinforceLevel || 0;
     while (n < limit) {
-      const cost = reinforceCost(item, start + n, mult);
+      const cost = reinforceCost(this.pricedItem(item), start + n, mult);
       if (gold < cost) break;
       gold -= cost;
       n++;

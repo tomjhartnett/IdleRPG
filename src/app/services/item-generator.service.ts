@@ -442,6 +442,28 @@ export class ItemGeneratorService {
 
   maxImages = 2;
   /** Pick a painted icon (id, noun, path) from the pool for an item type. */
+  /** Stable index in 0..max-1 for a key (FNV-1a), so a given set piece always looks the same. */
+  stableIndex(key: string, max: number): number {
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) % Math.max(1, max);
+  }
+
+  /** The fixed picture for one set's piece of this type: same set + slot, same art, every time. */
+  setPieceImage(setId: string, type: string): string {
+    return this.getRandomImage(type, pickItemIcon(type, m => this.stableIndex(setId + '|' + type, m)));
+  }
+
+  /** The fixed picture for a set item already in hand (armour by slot, weapons by weapon type). */
+  setPieceImageFor(item: { setId?: string; slot: string; weaponType?: string; type?: string }): string | undefined {
+    if (!item.setId) return undefined;
+    const type = item.slot === 'Main Hand' ? (item.weaponType ?? 'Sword') : item.slot === 'Off Hand' ? 'Shield' : item.slot;
+    return this.setPieceImage(item.setId, type);
+  }
+
   pickIcon(identifier: string) {
     return pickItemIcon(identifier, m => this._getRandomInt(m));
   }
@@ -479,11 +501,11 @@ export class ItemGeneratorService {
     // Generate the appropriate item type
     if (itemSlot === "Main Hand") {
       const weaponStats = this.getSetWeaponStats(level, focusedStat);
-      const type = this.mainHandTypes[this._getRandomInt(this.mainHandTypes.length)];
+      const type = this.mainHandTypes[this.stableIndex(setId + '|Main Hand', this.mainHandTypes.length)];
       item = new Weapon(
         this.getSetItemName(setName, itemSlot),
         itemSlot,
-        this.getRandomImage(type),
+        this.setPieceImage(setId, type),
         weaponStats.minDamage,
         weaponStats.maxDamage,
         weaponStats.attackSpeed,
@@ -502,7 +524,7 @@ export class ItemGeneratorService {
       item = new Shield(
         this.getSetItemName(setName, itemSlot),
         itemSlot,
-        this.getRandomImage(type),
+        this.setPieceImage(setId, type),
         armorStats.armor,
         armorStats.maxArmor,
         level,
@@ -515,7 +537,7 @@ export class ItemGeneratorService {
       item = new Armor(
         this.getSetItemName(setName, itemSlot),
         itemSlot,
-        this.getRandomImage(itemSlot),
+        this.setPieceImage(setId, itemSlot),
         armorStats.armor,
         armorStats.maxArmor,
         this.getRandomArmorType(),
