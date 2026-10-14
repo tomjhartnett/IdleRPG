@@ -1,4 +1,4 @@
-import type { ClassState } from './player-management.service';
+import type { ClassState, PlayerManagementService } from './player-management.service';
 import { Subject } from 'rxjs';
 
 /**
@@ -20,6 +20,7 @@ export interface SaveData {
     skillPoints: number;
     skills: any[];
     classState?: ClassState;
+    bestiaryState?: ReturnType<PlayerManagementService['getBestiaryState']>;
     inventory: any;
   };
 

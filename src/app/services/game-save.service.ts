@@ -62,6 +62,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
    * Reset game to fresh state for new game
    */
   resetToNewGame(): void {
+    this.playerService.restoreBestiaryState(undefined);
     // Create a fresh save with default values
     const freshSave: SaveData = {
       version: CURRENT_VERSION,
@@ -179,6 +180,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
         skillPoints: player.skillPoints,
         skills: [],
         classState: this.playerService.getClassState(),
+        bestiaryState: this.playerService.getBestiaryState(),
         inventory: {
           slots: Array.from(inventory.slots.entries()).map(([slot, item]) => ({
             slot,
@@ -248,6 +250,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     // Class and skill levels. Saves from before classes existed restore as a warrior,
     // and any points spent in the old (inert) skill list are refunded.
     this.playerService.restoreClassState(saveData.player.classState);
+    this.playerService.restoreBestiaryState(saveData.player.bestiaryState);
     if (!saveData.player.classState) {
       player.skillPoints += (saveData.player.skills ?? [])
         .reduce((sum: number, s: any) => sum + Math.max(0, (s?.level ?? 1) - 1), 0);
