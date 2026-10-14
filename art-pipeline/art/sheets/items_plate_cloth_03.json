@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_plate_cloth_03",
+  "category": "items",
+  "cells": [
+    "arm4_barbute",
+    "arm4_winged",
+    "arm4_tonlet",
+    "arm4_armlet",
+    "arm4_lobster",
+    "arm4_waistguard",
+    "arm4_greaves",
+    "arm4_plateboots",
+    "arm4_cowl",
+    "arm4_drape",
+    "arm4_vest",
+    "arm4_armbands",
+    "arm4_silkgloves",
+    "arm4_obi",
+    "arm4_pantaloons",
+    "arm4_footwraps",
+    "acc5_rubynecklace",
+    "acc5_jadeamulet",
+    "acc5_crescent",
+    "acc5_silverchain",
+    "acc5_emeraldring",
+    "acc5_silverband",
+    "acc5_onyxring",
+    "acc5_opalring"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

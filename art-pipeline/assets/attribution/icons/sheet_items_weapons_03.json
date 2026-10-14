@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_weapons_03",
+  "attributions": [
+    {
+      "id": "acc6_mirror",
+      "path": "runtime/items/weapons/acc6_mirror.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r4c5",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "b577fa3724e773942e2012c781fa0a1c5e79de9e79b6eb9443bb5ce9c09d0f69",
+      "dev_only": false
+    },
+    {
+      "id": "acc6_purse",
+      "path": "runtime/items/weapons/acc6_purse.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r4c6",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "f775d1432c2071325c3c3d96f2ff06066f0152a6e8fdcfde4a04af700dc2de30",
+      "dev_only": false
+    },
+    {
+      "id": "shd3_hoplon",
+      "path": "runtime/items/weapons/shd3_hoplon.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r4c4",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "0bfa79002efd373c1b9a4a99e26ff8e13d1302b6524e001babc9d97e120bc1ba",
+      "dev_only": false
+    },
+    {
+      "id": "shd3_pavise",
+      "path": "runtime/items/weapons/shd3_pavise.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r4c2",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "7ea55aaf6b9847d1d5c79dad96a1c4b74ec2bab7111d3fe4f409ead30e4c8cc2",
+      "dev_only": false
+    },
+    {
+      "id": "shd3_scutum",
+      "path": "runtime/items/weapons/shd3_scutum.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r4c1",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "7714f171aeef9ca24ba2a3bb2631221c62c1a4028c0781b9bbcbbd53ed86c87d",
+      "dev_only": false
+    },
+    {
+      "id": "shd3_spiked",
+      "path": "runtime/items/weapons/shd3_spiked.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r4c3",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "dc55bd840404c456695c6a54339218fcc5504cfaac74d92830ed5829ff8f85b2",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_backsword",
+      "path": "runtime/items/weapons/wpn3_backsword.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r1c4",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "208c8fd61b2066f6a6daa97612be6f07623bff28c4dd08048628dcc27c7f8250",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_ballock",
+      "path": "runtime/items/weapons/wpn3_ballock.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r2c4",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "2482a4fe498b3b3036c1825df230e4137c6bdf7a28f63878ec9a79d9de4cf82f",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_baselard",
+      "path": "runtime/items/weapons/wpn3_baselard.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r2c2",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "98ef62efbe991c5e44fcbfbe5c933430fbdd8114f11f63c62afb2d9efa78b195",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_boneknife",
+      "path": "runtime/items/weapons/wpn3_boneknife.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r3c1",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "43ae9dc0bc31c8ae9f013484c9f597b347feb38b73f335e98bd9863edf9231f2",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_bulbmace",
+      "path": "runtime/items/weapons/wpn3_bulbmace.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r3c6",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "083da8cbacc06f42c1b05a42ef3a605ea81aa1c86ba57495e534a8e3a64d109f",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_cinquedea",
+      "path": "runtime/items/weapons/wpn3_cinquedea.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r2c5",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "217be1f5fb3000eab8a8039a7094ada84b8654ca593d6d020ecf4d0a74290d18",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_cudgel",
+      "path": "runtime/items/weapons/wpn3_cudgel.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r3c5",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "d6664af4012a182ac8c1ebdf1bc1acd64d57db46b669c577066ad8d1c77aa08f",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_flamberge",
+      "path": "runtime/items/weapons/wpn3_flamberge.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r1c2",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "ed593c5225a63ea9c4a58b9c296bb42e6fd4e998f1cc991ab9bce51b85cb9f35",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_katana",
+      "path": "runtime/items/weapons/wpn3_katana.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r1c1",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "b52ffc1f1da904b20c755650d98b6447413fe0a293619b5f07b76977f03d21e7",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_kopis",
+      "path": "runtime/items/weapons/wpn3_kopis.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r1c5",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "fbbc4af4c136d13004c30cb4045989844d54e24ad4af363de9be5aa31b97e35f",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_lucerne",
+      "path": "runtime/items/weapons/wpn3_lucerne.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r3c2",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "c87b9918e6b304ef555f84aea5886dc85ab173332e26d357fc25bc0e2726c4a8",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_misericorde",
+      "path": "runtime/items/weapons/wpn3_misericorde.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r2c3",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "23cf5e0519efc462609c0804fa29fc0eb04168fb3b47c4306f35bbb002307929",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_nailclub",
+      "path": "runtime/items/weapons/wpn3_nailclub.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r3c3",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "b7a82c292ac48acf26fd9ea2e764bec9588f92e32857b8f8f7c6975462eea724",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_sai",
+      "path": "runtime/items/weapons/wpn3_sai.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r2c6",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "309d491f7aeb9cc906685c2dbf3d27c532f38d138627bb9319f36a100ffbe0a1",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_schiavona",
+      "path": "runtime/items/weapons/wpn3_schiavona.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r1c6",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "413f9ab1cd13dc420df4ab45a2a614d17c2019f5b71f066f6a95a337baec3914",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_shortsword",
+      "path": "runtime/items/weapons/wpn3_shortsword.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r1c3",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "fc8c483947ea5ae33d0181a8a34fedd0e9205e71fd4f2a36394fe8a3736379ea",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_starmace",
+      "path": "runtime/items/weapons/wpn3_starmace.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r3c4",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "bf52a93fe7406db5b14be1b70bb565ccb4526a2ce31485cfb81fa0d23772bcb5",
+      "dev_only": false
+    },
+    {
+      "id": "wpn3_xiphos",
+      "path": "runtime/items/weapons/wpn3_xiphos.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/items_weapons_03.json",
+        "sheet": "assets/source_sheets/items/weapons/sheet_items_weapons_03_v01_raw.png",
+        "cell": "r2c1",
+        "history": {
+          "time": "2026-10-14T08:30:36.261Z",
+          "prompt_hash": "7e2a222321d4726fd3dbdd99543e2357aa0fed85041b2255eca0e90e1b1b9aeb",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "0fc17d7f6484ca311b516f676a20d6290145767ce50997135d5ae64844bba4af",
+      "dev_only": false
+    }
+  ]
+}

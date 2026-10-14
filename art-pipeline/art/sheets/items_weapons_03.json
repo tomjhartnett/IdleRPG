@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_weapons_03",
+  "category": "items",
+  "cells": [
+    "wpn3_katana",
+    "wpn3_flamberge",
+    "wpn3_shortsword",
+    "wpn3_backsword",
+    "wpn3_kopis",
+    "wpn3_schiavona",
+    "wpn3_xiphos",
+    "wpn3_baselard",
+    "wpn3_misericorde",
+    "wpn3_ballock",
+    "wpn3_cinquedea",
+    "wpn3_sai",
+    "wpn3_boneknife",
+    "wpn3_lucerne",
+    "wpn3_nailclub",
+    "wpn3_starmace",
+    "wpn3_cudgel",
+    "wpn3_bulbmace",
+    "shd3_scutum",
+    "shd3_pavise",
+    "shd3_spiked",
+    "shd3_hoplon",
+    "acc6_mirror",
+    "acc6_purse"
+  ],
+  "runtime_dir": "items/weapons",
+  "source_dir": "items/weapons"
+}

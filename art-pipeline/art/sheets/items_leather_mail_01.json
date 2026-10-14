@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_leather_mail_01",
+  "category": "items",
+  "cells": [
+    "arm2_skullcap",
+    "arm2_shoulderpads",
+    "arm2_jerkin",
+    "arm2_wristguards",
+    "arm2_gloves",
+    "arm2_utilitybelt",
+    "arm2_breeches",
+    "arm2_walkboots",
+    "arm2_nasal",
+    "arm2_capelet",
+    "arm2_byrnie",
+    "arm2_mailsleeves",
+    "arm2_mailmitts",
+    "arm2_chainbelt",
+    "arm2_chausses",
+    "arm2_chainboots",
+    "acc2_hourglass",
+    "acc2_compass",
+    "acc2_key",
+    "acc2_vial",
+    "acc2_furmantle",
+    "acc2_longcape",
+    "acc2_ragged",
+    "acc2_quiver"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_leather_mail_04",
+  "category": "items",
+  "cells": [
+    "arm5_rangerhat",
+    "arm5_ridged",
+    "arm5_longcoat",
+    "arm5_strapcuffs",
+    "arm5_furmitts",
+    "arm5_bucklebelt",
+    "arm5_pteruges",
+    "arm5_anklebts",
+    "arm5_kettle",
+    "arm5_mailmantle",
+    "arm5_jazerant",
+    "arm5_ringedcuffs",
+    "arm5_chainmittens",
+    "arm5_linkgirdle",
+    "arm5_mailbreeches",
+    "arm5_mailshoes",
+    "acc5_featherchm",
+    "acc5_rabbitfoot",
+    "acc5_crystalball",
+    "acc5_charmpouch",
+    "acc5_indigocape",
+    "acc5_foxpelt",
+    "acc5_oilskin",
+    "acc5_tasselcape"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

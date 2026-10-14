@@ -1,0 +1,37 @@
+{
+  "sheet": "assets/source_sheets/items/armor/sheet_items_leather_mail_02_v01_raw.png",
+  "layout": "object",
+  "method": "adaptive_margin_trimmed",
+  "transparentFraction": 0,
+  "keying": "painted checkerboard, whole sheet then per cell",
+  "columnCuts": [
+    7,
+    268,
+    525,
+    763,
+    1010,
+    1258,
+    1517
+  ],
+  "rowCuts": [
+    15,
+    251,
+    490,
+    712,
+    970
+  ],
+  "seamCoverage": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sharedScale": 0.9808429118773946,
+  "hairlinesRemoved": 0,
+  "sliversRemoved": 0,
+  "warnings": []
+}
