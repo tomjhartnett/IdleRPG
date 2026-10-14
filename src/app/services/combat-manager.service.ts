@@ -12,16 +12,16 @@ import {addOrUpgradeSetItem} from "../models/set-vault.model";
 import {ITEM_SETS} from "../models/item-set.model";
 import {TutorialService} from "./tutorial.service";
 import {FeatureUnlockService} from "./feature-unlock.service";
-import {Subscription} from "rxjs";
+import {BehaviorSubject, Subscription} from "rxjs";
 import {rollAttack} from "../utils/combat-math";
 import {RunHistoryService} from "./run-history.service";
 import {EncounterService} from "./encounter.service";
 import {EncounterPlan} from "../models/encounter.model";
 import {FightEngine, FightEvent, FightOutcome, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile} from "../engine/fight-engine";
-import {GameEventsService} from "./game-events.service";
+import {GameEventsService, LootOutcome} from "./game-events.service";
 import {zoneForLevel} from "../engine/zones";
 import {
-  BossPayout, WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
+  xpToNextLevelFor, BossPayout, WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
 } from "../engine/rewards";
 
 export type CombatSpeed = 1 | 2 | 5 | 1000;
@@ -160,6 +160,28 @@ export class CombatManagerService implements OnDestroy {
 
   get monsterAttacks(): {minDmg: number, maxDmg: number, attSpd: number}[] {
     return [monsterAttackProfile(this._currentMonsterWeapon, this._currentMonster)];
+  }
+
+  /** Rested XP pool: kills pay bonus XP equal to min(base XP, pool) until it is spent. */
+  restedXp = 0;
+  readonly rested$ = new BehaviorSubject<number>(0);
+  static readonly REST_CAP_LEVELS = 1.5;
+
+  get restedCap(): number {
+    return CombatManagerService.REST_CAP_LEVELS * xpToNextLevelFor(this.playerManagementService.player.level);
+  }
+
+  setRested(v: number): void {
+    const n = typeof v === 'number' && isFinite(v) && v > 0 ? v : 0;
+    this.restedXp = Math.min(n, this.restedCap);
+    this.rested$.next(this.restedXp);
+  }
+
+  /** Adds to the pool (capped). Returns how much was actually gained. */
+  addRested(amount: number): number {
+    const before = this.restedXp;
+    this.setRested(before + Math.max(0, amount));
+    return this.restedXp - before;
   }
 
   constructor(
@@ -365,7 +387,15 @@ export class CombatManagerService implements OnDestroy {
       this.relicService.totalExpBonusPercent,
       pms.getResearchExpMultiplier()
     );
-    const xp = gatedXp(player.level, player.xp, rawXp, this.bossesClearedThisRun);
+    const baseXp = gatedXp(player.level, player.xp, rawXp, this.bossesClearedThisRun);
+    // The rested bonus is added on top of the base grant and re-gated, so it never passes the boss gate.
+    let xp = baseXp;
+    if (this.restedXp > 0 && baseXp > 0) {
+      const bonus = Math.min(baseXp, this.restedXp);
+      xp = gatedXp(player.level, player.xp, baseXp + bonus, this.bossesClearedThisRun);
+      const used = Math.max(0, xp - baseXp);
+      if (used > 0) this.setRested(this.restedXp - used);
+    }
 
     const oldLevel = player.level;
     player.addExp(xp);
@@ -464,26 +494,31 @@ export class CombatManagerService implements OnDestroy {
     const reward = this._rewardItem;
     if (!reward) return false;
     if (reward.setId) this.gameEvents.emit({ type: 'setPieceGained', setId: reward.setId });
-    if (!this.itemFilterService.isFiltering) return true;
+    if (!this.itemFilterService.isFiltering) { this.emitLoot(reward, 'pending'); return true; }
 
     // Set items are never discarded.
     if (reward.setId) {
       addOrUpgradeSetItem(pms.setVault, reward);
       pms.updateAllBonuses();
+      this.emitLoot(reward, 'vaulted');
       return false;
     }
 
-    if (this.itemFilterService.autoUpgradeSetItems && this.absorbIntoVault(reward)) return false;
+    if (this.itemFilterService.autoUpgradeSetItems && this.absorbIntoVault(reward)) {
+      this.emitLoot(reward, 'absorbed');
+      return false;
+    }
 
     if (this.itemFilterService.autoUpgradeSetItems) {
       const target = this.itemFilterService.canUpgradeSetItem(reward, player.inventorySet.slots);
       if (target) {
         this.itemFilterService.upgradeSetItem(target, reward);
+        this.emitLoot(reward, 'absorbed');
         return false;
       }
     }
 
-    if (!this.itemFilterService.isAutoEquiping) return true;
+    if (!this.itemFilterService.isAutoEquiping) { this.emitLoot(reward, 'pending'); return true; }
 
     this.itemFilterService.scoreItem(reward);
     const oldItem = player.inventorySet.slots.get(reward.slot);
@@ -493,12 +528,35 @@ export class CombatManagerService implements OnDestroy {
       // Main hand uses a DPS ratio rule rather than the weight score.
       const order = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"];
       const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
-      if (parseFloat(reward.DPS) > parseFloat(mainHand.DPS) * ratio) this.equip(reward);
+      const newDps = parseFloat(reward.DPS);
+      const oldDps = parseFloat(mainHand.DPS);
+      if (newDps > oldDps * ratio) {
+        this.equip(reward);
+        this.emitLoot(reward, 'equipped', newDps - oldDps);
+      } else {
+        this.emitLoot(reward, 'discarded', newDps - oldDps);
+      }
       return false;
     }
 
-    if (!oldItem || oldItem.lastUpdatedWeight <= reward.lastUpdatedWeight) this.equip(reward);
+    const delta = oldItem ? reward.lastUpdatedWeight - oldItem.lastUpdatedWeight : undefined;
+    if (!oldItem || oldItem.lastUpdatedWeight <= reward.lastUpdatedWeight) {
+      this.equip(reward);
+      this.emitLoot(reward, 'equipped', delta);
+    } else {
+      this.emitLoot(reward, 'discarded', delta);
+    }
     return false;
+  }
+
+  private emitLoot(item: Item, outcome: LootOutcome, upgradeDelta?: number): void {
+    const e: any = {
+      type: 'loot',
+      item: { name: item.name, rarity: item.rarity, level: item.level, slot: item.slot, setId: item.setId, iconPath: item.imagePath },
+      outcome
+    };
+    if (upgradeDelta !== undefined && isFinite(upgradeDelta)) e.upgradeDelta = upgradeDelta;
+    this.gameEvents.emit(e);
   }
 
   private equip(item: Item): void {
