@@ -19,7 +19,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   smithingAlert = false;
   relicAlert    = false;
   prestigeAlert = false;
-  currentPage: string = 'inventory';
+  currentPage: string = 'home';
   private subs = new Subscription();
 
   get smithingUnlocked(): boolean {
@@ -47,6 +47,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (typeof svc.getResearchUpgradeCost !== 'function' || !svc.researchUpgrades) return false;
     const costs = Object.keys(svc.researchUpgrades).map(k => svc.getResearchUpgradeCost(k)).filter((c: number) => c > 0);
     return costs.length > 0 && this.researchCredits >= Math.min(...costs) && this.currentPage !== 'research';
+  }
+
+  /** A manual loot decision is pending (shown as a badge on the Combat button). */
+  get lootWaiting(): boolean {
+    return !!this.combatService._rewardItem;
   }
 
   get journalClaimable(): number {
