@@ -11,6 +11,7 @@ import { RunHistoryService } from './run-history.service';
 import { EncounterService } from './encounter.service';
 import { BountyService } from './bounty.service';
 import { AchievementService } from './achievement.service';
+import { RecordsService } from './records.service';
 import { OfflineProgressService } from './offline-progress.service';
 import { take, Subject, Observable } from 'rxjs';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
@@ -49,6 +50,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     private encounterService: EncounterService,
     private bountyService: BountyService,
     private achievementService: AchievementService,
+    private recordsService: RecordsService,
     private offlineProgress: OfflineProgressService,
     private injector: Injector
   ) {
@@ -141,6 +143,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.combatService.bossesClearedThisRun = [];
     this.bountyService.reset();
     this.achievementService.reset();
+    this.recordsService.reset();
     this.offlineProgress.reset();
 
     // Generate first monster and start combat
@@ -229,7 +232,8 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       bossesClearedThisRun: [...this.combatService.bossesClearedThisRun],
       retention: {
         bounties: this.bountyService.serialize(),
-        achievements: this.achievementService.serialize()
+        achievements: this.achievementService.serialize(),
+        records: this.recordsService.serialize()
       },
       offline: this.offlineProgress.getSnapshot()
     } as SaveData;
@@ -354,6 +358,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.combatService.bossesClearedThisRun = nums(extra.bossesClearedThisRun);
     this.bountyService.restore(extra.retention?.bounties);
     this.achievementService.restore(extra.retention?.achievements);
+    this.recordsService.restore(extra.retention?.records);
     this.offlineProgress.restore(extra.offline);
 
     // Recompute every cached bonus block on the Player.
