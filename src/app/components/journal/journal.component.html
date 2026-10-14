@@ -1,0 +1,39 @@
+<div class="journal">
+  <div class="tabs">
+    <button [class.active]="tab === 'bounties'" (click)="tab = 'bounties'">Bounties
+      <span class="badge" *ngIf="bounties.claimableCount">{{ bounties.claimableCount }}</span></button>
+    <button [class.active]="tab === 'achievements'" (click)="tab = 'achievements'">Achievements
+      ({{ achievements.unlockedCount }}/{{ achievements.achievements.length }})</button>
+  </div>
+
+  <div *ngIf="tab === 'bounties'" class="bounty-list">
+    <div class="bounty" *ngFor="let b of bounties.all; trackBy: trackById" [class.daily]="b.daily" [class.complete]="done(b)">
+      <div class="b-head">
+        <span class="b-title">{{ b.description }}</span>
+        <span class="daily-badge" *ngIf="b.daily">DAILY &middot; resets in {{ countdown }}</span>
+      </div>
+      <div class="bar"><div class="fill" [style.width.%]="pct(b)"></div>
+        <span class="bar-text">{{ b.progress | compactNumber }} / {{ b.target | compactNumber }}</span></div>
+      <div class="b-foot">
+        <span class="reward">{{ b.reward.gold | compactNumber }} gold, {{ b.reward.credits | compactNumber }} research,
+          {{ b.reward.relicExp | compactNumber }} relic XP<span *ngIf="b.reward.setTokens">, {{ b.reward.setTokens }} set token</span></span>
+        <span class="actions">
+          <button class="claim" *ngIf="done(b) && !b.claimed" (click)="bounties.claim(b.id)">Claim</button>
+          <span *ngIf="b.claimed" class="claimed">Claimed</span>
+          <button class="reroll" *ngIf="!done(b) && !b.claimed" [disabled]="!bounties.canReroll(b.id)" (click)="bounties.reroll(b.id)"
+                  title="One free reroll per bounty per day">Reroll</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="tab === 'achievements'" class="ach-grid">
+    <div class="ach" *ngFor="let a of achievements.achievements; trackBy: trackById" [class.unlocked]="achievements.isUnlocked(a)" [class.locked]="!achievements.isUnlocked(a)">
+      <div class="a-name">{{ a.name }}</div>
+      <div class="a-desc">{{ a.description }}</div>
+      <div class="a-title" *ngIf="achievements.isUnlocked(a)">Title: {{ a.title }}</div>
+      <div class="bar small" *ngIf="!achievements.isUnlocked(a) && a.target > 1"><div class="fill" [style.width.%]="achPct(a)"></div>
+        <span class="bar-text">{{ achievements.progress(a) | compactNumber }} / {{ a.target | compactNumber }}</span></div>
+    </div>
+  </div>
+</div>

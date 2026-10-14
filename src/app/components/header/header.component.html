@@ -24,6 +24,13 @@
       <span class="nav-label">Research</span>
     </button>
 
+    <!-- Journal: bounties and achievements -->
+    <button class="icon-buttons" [class.active]="currentPage === 'journal'" [class.flash]="journalClaimable > 0" (click)="setPage('journal')" aria-label="Journal" title="Journal">
+      <mat-icon>assignment</mat-icon>
+      <span class="nav-label">Journal</span>
+      <span class="journal-badge" *ngIf="journalClaimable > 0">{{ journalClaimable }}</span>
+    </button>
+
     <!-- Loadouts button hidden - merged with Item Sets page -->
 
     <!-- Smithing -->
@@ -70,6 +77,8 @@
   </div>
 
   <div class="right-section">
+    <app-next-goal (navigate)="setPage($event)"></app-next-goal>
+    <app-achievement-toast></app-achievement-toast>
     <div class="testing-toggle">
       <label>
         <input type="checkbox" [checked]="isShowingPercents" (change)="toggleTooltipPercents()" />

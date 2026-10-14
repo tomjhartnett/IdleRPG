@@ -232,3 +232,6 @@
 .player-summary { display: inline-flex; gap: 12px; align-items: center; color: var(--text-secondary); font-size: 14px; white-space: nowrap; }
 .player-summary .gold { color: var(--accent-light); }
 @media (max-width: 900px) { .nav-label { display: none; } .player-summary { gap: 6px; font-size: 12px; } }
+
+.icon-buttons { position: relative; }
+.journal-badge { position: absolute; top: 0; right: 0; background: var(--danger); color: #fff; border-radius: 8px; padding: 0 5px; font-size: 10px; font-weight: 700; }
