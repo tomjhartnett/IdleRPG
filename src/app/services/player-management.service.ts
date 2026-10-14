@@ -540,9 +540,12 @@ export class PlayerManagementService {
    * pieces from older saves (equipped and in the vault) onto that fixed art.
    */
   private normaliseSetArt(): void {
+    // Set pieces take their set's armour type, fixed art and icon-noun name; normal pieces get a
+    // picture and name that fit their (unchanged) type and stats.
     const fix = (item: Item | undefined) => {
-      const path = item ? this.itemGeneratorService.setPieceImageFor(item as any) : undefined;
-      if (item && path && item.imagePath !== path) item.imagePath = path;
+      if (!item) return;
+      if (item.setId) this.itemGeneratorService.fitSetItem(item);
+      else this.itemGeneratorService.fitItemArt(item);
     };
     this.player.inventorySet.slots.forEach(item => fix(item));
     const sets = this.setVault?.sets;

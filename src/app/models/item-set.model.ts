@@ -28,6 +28,7 @@ export interface ItemSet {
   tier: 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' | 'Mythic';
   bonuses: ItemSetBonus[];  // 2-piece, 4-piece, 6-piece bonuses
   slots: string[];          // Which slots are part of this set
+  armorType?: 'Cloth' | 'Leather' | 'Mail' | 'Plate'; // Armour type of every armour piece in the set
 
   // Drop mechanics
   baseDropWeight: number;   // Base chance to drop
@@ -175,6 +176,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === WARRIOR SETS ===
   {
     id: 'berserker_rage',
+    armorType: 'Plate',
     name: "Berserker's Rage",
     description: 'Forged in the heat of battle, this armor channels raw fury into devastating power.',
     tier: 'Epic',
@@ -223,6 +225,7 @@ export const ITEM_SETS: ItemSet[] = [
 
   {
     id: 'guardian_bulwark',
+    armorType: 'Plate',
     name: "Guardian's Bulwark",
     description: 'Ancient plates blessed by protectors, offering unbreakable defense.',
     tier: 'Epic',
@@ -273,6 +276,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === ROGUE SETS ===
   {
     id: 'shadow_dance',
+    armorType: 'Leather',
     name: 'Shadow Dance',
     description: 'Woven from darkness itself, these leathers blur the line between seen and unseen.',
     tier: 'Epic',
@@ -321,6 +325,7 @@ export const ITEM_SETS: ItemSet[] = [
 
   {
     id: 'assassins_whisper',
+    armorType: 'Leather',
     name: "Assassin's Whisper",
     description: 'Deadly precision embodied in steel and shadow.',
     tier: 'Legendary',
@@ -377,6 +382,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === MAGE SETS ===
   {
     id: 'arcane_ascendance',
+    armorType: 'Cloth',
     name: 'Arcane Ascendance',
     description: 'Robes pulsing with raw magical energy, channeling the very essence of arcane power.',
     tier: 'Epic',
@@ -432,6 +438,7 @@ export const ITEM_SETS: ItemSet[] = [
 
   {
     id: 'elementalists_wrath',
+    armorType: 'Mail',
     name: "Elementalist's Wrath",
     description: 'Infused with the fury of fire, frost, and lightning.',
     tier: 'Legendary',
@@ -482,6 +489,7 @@ export const ITEM_SETS: ItemSet[] = [
   // === UNIVERSAL SET ===
   {
     id: 'eternal_wanderer',
+    armorType: 'Mail',
     name: 'Eternal Wanderer',
     description: 'Timeless equipment that adapts to any fighting style.',
     tier: 'Mythic',

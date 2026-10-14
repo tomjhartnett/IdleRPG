@@ -27,6 +27,29 @@ const arm = (...ids: string[]) => ids.map(i => icon('armor', 'arm', i));
 const acc = (...ids: string[]) => ids.map(i => icon('accessories', 'acc', i));
 const back = (...ids: string[]) => ids.map(i => icon('accessories', 'back', i));
 
+export type ArmorType = 'Cloth' | 'Leather' | 'Mail' | 'Plate';
+export const ARMOR_TYPES: ArmorType[] = ['Cloth', 'Leather', 'Mail', 'Plate'];
+export const ARMOR_SLOTS = ['Head', 'Shoulders', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet'];
+
+/**
+ * Armour icons by type then slot. Where a type has no icon of its own, the closest is reused:
+ * Shoulders: spaulder (leather, spikes) = Leather and Cloth; shoulderguard (bone and leather) = Mail.
+ * Chest: Leather reuses hauberk (no leather chest art). Wrists: Mail reuses vambrace.
+ * Legs: Cloth reuses leggings. Hands/Waist/Feet: Mail shares the Plate icon (gauntlet, girdle, sabatons).
+ */
+export const ARMOR_ICON_POOLS: Record<ArmorType, Record<string, ItemIcon[]>> = {
+  Plate: {Head: arm('great_helm'), Shoulders: arm('pauldron'), Chest: arm('breastplate'), Wrists: arm('vambrace'), Hands: arm('gauntlet'), Waist: arm('girdle'), Legs: arm('legplates'), Feet: arm('sabatons')},
+  Mail: {Head: arm('coif'), Shoulders: arm('shoulderguard'), Chest: arm('hauberk'), Wrists: arm('vambrace'), Hands: arm('gauntlet'), Waist: arm('girdle'), Legs: arm('kilt'), Feet: arm('sabatons')},
+  Leather: {Head: arm('hood'), Shoulders: arm('spaulder'), Chest: arm('hauberk'), Wrists: arm('bracer'), Hands: arm('glove'), Waist: arm('belt'), Legs: arm('leggings'), Feet: arm('boots')},
+  Cloth: {Head: arm('circlet'), Shoulders: arm('spaulder'), Chest: arm('robe'), Wrists: arm('wristwrap'), Hands: arm('glove'), Waist: arm('sash'), Legs: arm('leggings'), Feet: arm('sandals')},
+};
+
+function unionIcons(slot: string): ItemIcon[] {
+  const out: ItemIcon[] = [];
+  for (const t of ARMOR_TYPES) for (const i of ARMOR_ICON_POOLS[t][slot]) if (!out.some(o => o.id === i.id)) out.push(i);
+  return out;
+}
+
 /** Icon pool per item type (weapon type, or equipment slot for armour/accessories). */
 export const ITEM_ICON_POOLS: Record<string, ItemIcon[]> = {
   'Sword': wpn('longsword', 'broadsword', 'scimitar', 'claymore', 'rapier', 'cutlass', 'falchion', 'khopesh'),
@@ -34,14 +57,8 @@ export const ITEM_ICON_POOLS: Record<string, ItemIcon[]> = {
   'Offhand Dagger': wpn('dagger', 'kris', 'stiletto', 'dirk', 'kukri', 'main_gauche'),
   'Mace': wpn('mace', 'warhammer', 'morningstar', 'flail', 'war_club', 'scepter', 'maul'),
   'Shield': shd('heater_shield', 'round_shield', 'buckler', 'kite_shield', 'tower_shield', 'targe'),
-  'Head': arm('great_helm', 'hood', 'circlet', 'coif'),
-  'Shoulders': arm('pauldron', 'spaulder', 'shoulderguard'),
-  'Chest': arm('breastplate', 'hauberk', 'robe'),
-  'Wrists': arm('bracer', 'vambrace', 'wristwrap'),
-  'Hands': arm('gauntlet', 'glove'),
-  'Waist': arm('belt', 'girdle', 'sash'),
-  'Legs': arm('legplates', 'leggings', 'kilt'),
-  'Feet': arm('boots', 'sabatons', 'sandals'),
+  // Armour slots: every icon of any armour type (the per-type pools are ARMOR_ICON_POOLS).
+  ...Object.fromEntries(ARMOR_SLOTS.map(slot => [slot, unionIcons(slot)])),
   'Neck': acc('amulet', 'pendant', 'torc', 'choker'),
   'Finger': acc('ring', 'signet', 'band'),
   'Trinket': acc('orb', 'talisman', 'totem', 'bell', 'gemstone', 'horn', 'skull', 'crystal_shard', 'medal'),
@@ -100,4 +117,15 @@ export function assetUrl(path: string): string {
 export function pickItemIcon(type: string, rand: (max: number) => number = m => Math.floor(Math.random() * m)): ItemIcon | undefined {
   const pool = ITEM_ICON_POOLS[type];
   return pool && pool.length ? pool[rand(pool.length)] : undefined;
+}
+
+/** Pick a random icon for an armour piece of this type and slot. */
+export function pickArmorIcon(armorType: string, slot: string, rand: (max: number) => number = m => Math.floor(Math.random() * m)): ItemIcon | undefined {
+  const pool = ARMOR_ICON_POOLS[armorType as ArmorType]?.[slot];
+  return pool && pool.length ? pool[rand(pool.length)] : undefined;
+}
+
+/** True when the stored image path is one of this armour type's icons for the slot. */
+export function armorIconFits(armorType: string, slot: string, imagePath: string): boolean {
+  return !!ARMOR_ICON_POOLS[armorType as ArmorType]?.[slot]?.some(i => i.path === imagePath);
 }
