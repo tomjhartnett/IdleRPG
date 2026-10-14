@@ -61,6 +61,11 @@ Wave 3: set-bonus effects · balance pass with the simulation · docs. (The rete
 
 - DONE. Every lane is merged on `claude/overhaul` (tip 7f2f03e): gate green (1298 tests, prod build OK) and
   `npm run smoke` passes (a hands-off new game goes from level 2 to 20 in 30 s at 5x, 0 console errors).
+- Owner playtest 2026-10-14 (images cut off, layout shifting, quest text off screen, page scrolling): fixed by the
+  layout lanes against a Playwright suite (`npm run e2e`, `e2e/`) that pins master's size and placement
+  (`e2e/baseline/`). Layout merge 282e345: 47/48 e2e, 1301 unit tests. ui-cleanup (044d4f0) was checked with
+  targeted tests only, at the owner's request (skip heavy tests). Run the full `npm run e2e`, `ng test` and
+  `npm run smoke` before merging to master.
 - Not pushed and not merged into master: that is the owner's call.
 - Art: all 11 sheets exported (14 paid calls, owner-approved 10 + 4). See art-pipeline/README.md.
 - Retention analysis and patches A-G: docs/overhaul/RETENTION.md (all shipped).
