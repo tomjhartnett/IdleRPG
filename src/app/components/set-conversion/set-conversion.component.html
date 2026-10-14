@@ -17,6 +17,18 @@
       </div>
     </div>
 
+    <!-- Roll -->
+    <div class="mb-lg p-md roll-box">
+      <button class="btn btn-warning" [disabled]="!canRoll()" (click)="rollPiece()">
+        🎲 Roll a set piece ({{rollCost}} tokens)
+      </button>
+      <span class="ml-md text-secondary">{{piecesLeft}} pieces left to find</span>
+      <div *ngIf="lastRoll" class="roll-result mt-sm">
+        <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
+        Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})
+      </div>
+    </div>
+
     <!-- All Sets Collected Message -->
     <div *ngIf="hasAllSets()" class="mb-lg p-md" style="background: rgba(34, 197, 94, 0.2); border-radius: var(--border-radius); border: 2px solid #22c55e;">
       <h3 class="text-success">✅ You have collected all the sets!</h3>
@@ -28,7 +40,7 @@
       <h4 class="text-primary">ℹ️ How Set Collection Works</h4>
       <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
         <li><strong>Get sets from bosses</strong> - Every 25 levels (25, 50, 75, etc.), you fight a boss that drops a set item</li>
-        <li><strong>Missing a piece?</strong> - Use Set Tokens to buy individual pieces you don't have</li>
+        <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot)</li>
         <li><strong>Green border</strong> - You own this piece (it's in your vault)</li>
         <li><strong>Red border</strong> - You don't own this piece yet</li>
         <li><strong>Equip instantly</strong> - Click "Equip" to wear a piece you own</li>
@@ -94,15 +106,6 @@
                       class="btn btn-sm btn-primary"
                       (click)="equipPiece(set.id, slot)">
                 ⚔️ Equip
-              </button>
-
-              <!-- If not owned -->
-              <button *ngIf="!hasSetPiece(set.id, slot)"
-                      class="btn btn-sm btn-warning"
-                      [disabled]="!canBuyPiece(set.id, slot)"
-                      (click)="buyPiece(set.id, slot)">
-                <span *ngIf="canBuyPiece(set.id, slot)">💰 Buy ({{getPieceCost(set)}} tokens)</span>
-                <span *ngIf="!canBuyPiece(set.id, slot)">Need {{getPieceCost(set)}} tokens</span>
               </button>
             </div>
           </div>

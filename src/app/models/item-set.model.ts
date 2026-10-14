@@ -187,9 +187,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'strength',
-            value: 20,
+            value: 50,
             isPercentage: false,
-            description: '+20 Strength'
+            description: '+50 Strength'
           }
         ]
       },
@@ -199,9 +199,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'strength',
-            value: 15,
+            value: 40,
             isPercentage: true,
-            description: '+15% Strength'
+            description: '+40% Strength'
           }
         ]
       },
@@ -211,9 +211,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'critDamage',
-            value: 25,
+            value: 100,
             isPercentage: true,
-            description: '+25% Critical Damage'
+            description: '+100% Critical Damage'
           }
         ]
       }
@@ -236,9 +236,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'armor',
-            value: 50,
+            value: 150,
             isPercentage: false,
-            description: '+50 Armor'
+            description: '+150 Armor'
           }
         ]
       },
@@ -248,9 +248,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'stamina',
-            value: 15,
+            value: 40,
             isPercentage: true,
-            description: '+15% Stamina',
+            description: '+40% Stamina',
             tags: ['Defensive']
           }
         ]
@@ -261,9 +261,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'armor',
-            value: 25,
+            value: 70,
             isPercentage: true,
-            description: '+25% Armor'
+            description: '+70% Armor'
           }
         ]
       }
@@ -287,9 +287,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'agility',
-            value: 20,
+            value: 40,
             isPercentage: false,
-            description: '+20 Agility'
+            description: '+40 Agility'
           }
         ]
       },
@@ -299,9 +299,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'crit',
-            value: 10,
+            value: 60,
             isPercentage: true,
-            description: '+10% Critical Strike rating (more crit chance)'
+            description: '+60% Critical Strike rating (more crit chance)'
           }
         ]
       },
@@ -311,9 +311,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'critDamage',
-            value: 50,
+            value: 100,
             isPercentage: true,
-            description: '+50% Critical Damage'
+            description: '+100% Critical Damage'
           }
         ]
       }
@@ -449,9 +449,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'spirit',
-            value: 15,
+            value: 10,
             isPercentage: true,
-            description: '+15% Spirit',
+            description: '+10% Spirit',
             tags: ['Magical']
           }
         ]
@@ -462,9 +462,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'intellect',
-            value: 25,
+            value: 18,
             isPercentage: true,
-            description: '+25% Intellect'
+            description: '+18% Intellect'
           }
         ]
       },
@@ -500,16 +500,16 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'strength',
-            value: 10,
+            value: 8,
             isPercentage: true,
-            description: '+10% Strength'
+            description: '+8% Strength'
           },
           {
             type: 'stat',
             stat: 'agility',
-            value: 10,
+            value: 8,
             isPercentage: true,
-            description: '+10% Agility'
+            description: '+8% Agility'
           }
         ]
       },
@@ -519,37 +519,37 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'goldPercent',
-            value: 20,
+            value: 6,
             isPercentage: true,
-            description: '+20% Gold'
+            description: '+6% Gold'
           },
           {
             type: 'stat',
             stat: 'xpPercent',
-            value: 20,
+            value: 6,
             isPercentage: true,
-            description: '+20% XP'
+            description: '+6% XP'
           },
           {
             type: 'stat',
             stat: 'spirit',
-            value: 10,
+            value: 5,
             isPercentage: true,
-            description: '+10% Spirit'
+            description: '+5% Spirit'
           },
           {
             type: 'stat',
             stat: 'intellect',
-            value: 10,
+            value: 5,
             isPercentage: true,
-            description: '+10% Intellect'
+            description: '+5% Intellect'
           },
           {
             type: 'stat',
             stat: 'stamina',
-            value: 10,
+            value: 5,
             isPercentage: true,
-            description: '+10% Stamina'
+            description: '+5% Stamina'
           }
         ]
       },
@@ -566,9 +566,9 @@ export const ITEM_SETS: ItemSet[] = [
           {
             type: 'stat',
             stat: 'stamina',
-            value: 10,
+            value: 5,
             isPercentage: true,
-            description: '+10% Stamina (more HP)'
+            description: '+5% Stamina (more HP)'
           }
         ]
       }
