@@ -3,7 +3,7 @@ import { Subscription } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { FeatureUnlockService, FeatureUnlocks } from '../../services/feature-unlock.service';
-import { Bounty, nextBoss } from '../../models/bounty.model';
+import { Bounty, nextBoss, nextTierGoal, readyTiers, tierProgress } from '../../models/bounty.model';
 
 export interface NextGoal { text: string; page: string; icon: string; }
 
@@ -18,7 +18,7 @@ export interface GoalContext {
 
 /** Pure priority picker: claimable bounty, boss gate, reforge, research, feature unlock, closest bounty. */
 export function pickNextGoal(c: GoalContext): NextGoal | null {
-  if (c.claimable) return { text: `Claim bounty: ${c.claimable.description}`, page: 'journal', icon: 'emoji_events' };
+  if (c.claimable) return { text: `Claim bounty${readyTiers(c.claimable) > 1 ? ` ×${readyTiers(c.claimable)}` : ''}: ${c.claimable.description}`, page: 'journal', icon: 'emoji_events' };
   const boss = nextBoss(c.level);
   if (boss.levelsAway <= 10) {
     return { text: `Boss in ${boss.levelsAway} level${boss.levelsAway === 1 ? '' : 's'}: ${boss.name}`, page: 'home', icon: 'whatshot' };
@@ -27,7 +27,7 @@ export function pickNextGoal(c: GoalContext): NextGoal | null {
   if (c.researchAffordable) return { text: 'Research upgrade affordable', page: 'research', icon: 'science' };
   if (c.nextUnlock) return { text: `Reach level ${c.nextUnlock.level} to unlock ${c.nextUnlock.name}`, page: 'home', icon: 'lock_open' };
   if (c.closestBounty) {
-    return { text: `${c.closestBounty.description} (${c.closestBounty.progress}/${c.closestBounty.target})`, page: 'journal', icon: 'flag' };
+    return { text: `${c.closestBounty.description} (${tierProgress(c.closestBounty)}/${nextTierGoal(c.closestBounty)})`, page: 'journal', icon: 'flag' };
   }
   return null;
 }
@@ -82,8 +82,8 @@ export class NextGoalComponent implements OnInit, OnDestroy {
         if (info && (!nextUnlock || info.level < nextUnlock.level)) nextUnlock = { name: info.name, level: info.level };
       }
     }
-    const open = this.bounty.all.filter(b => !b.claimed && b.progress < b.target);
-    const closest = open.sort((a, b) => b.progress / b.target - a.progress / a.target)[0] ?? null;
+    const open = this.bounty.all.filter(b => readyTiers(b) < 1);
+    const closest = open.sort((a, b) => tierProgress(b) / nextTierGoal(b) - tierProgress(a) / nextTierGoal(a))[0] ?? null;
     return {
       level, claimable: this.bounty.claimable[0] ?? null, canReforge: this.safeCanReforge(),
       researchAffordable, nextUnlock, closestBounty: closest,

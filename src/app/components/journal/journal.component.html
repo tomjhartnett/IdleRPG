@@ -14,14 +14,15 @@
         <span class="daily-badge" *ngIf="b.daily">DAILY &middot; resets in {{ countdown }}</span>
       </div>
       <div class="bar"><div class="fill" [style.width.%]="pct(b)"></div>
-        <span class="bar-text">{{ b.progress | compactNumber }} / {{ b.target | compactNumber }}</span></div>
+        <span class="bar-text">{{ cur(b) | compactNumber }} / {{ goal(b) | compactNumber }}</span></div>
+      <span class="ready-chip" *ngIf="ready(b) >= 1">&times;{{ ready(b) }} ready</span>
       <div class="b-foot">
-        <span class="reward"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold reward" width="20" height="20">{{ b.reward.gold | compactNumber }} gold, <img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research reward" width="20" height="20">{{ b.reward.credits | compactNumber }} research,
-          {{ b.reward.relicExp | compactNumber }} relic XP<span *ngIf="b.reward.setTokens">, <img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token reward" width="20" height="20">{{ b.reward.setTokens }} set token</span></span>
+        <span class="reward"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold reward" width="20" height="20">{{ rew(b).gold | compactNumber }} gold, <img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research reward" width="20" height="20">{{ rew(b).credits | compactNumber }} research,
+          {{ rew(b).relicExp | compactNumber }} relic XP<span *ngIf="rew(b).setTokens">, <img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token reward" width="20" height="20">{{ rew(b).setTokens }} set token</span></span>
         <span class="actions">
-          <button class="claim" *ngIf="done(b) && !b.claimed" (click)="bounties.claim(b.id)">Claim</button>
+          <button class="claim" *ngIf="done(b)" (click)="bounties.claim(b.id)">Claim &times;{{ ready(b) }}</button>
           <span *ngIf="b.claimed" class="claimed">Claimed</span>
-          <button class="reroll" *ngIf="!done(b) && !b.claimed" [disabled]="!bounties.canReroll(b.id)" (click)="bounties.reroll(b.id)"
+          <button class="reroll" *ngIf="!done(b)" [disabled]="!bounties.canReroll(b.id)" (click)="bounties.reroll(b.id)"
                   title="One free reroll per bounty per day">Reroll</button>
         </span>
       </div>
