@@ -14,9 +14,9 @@
         <img class="portrait" [src]="heroImage" alt="player">
       </app-floating-text>
       <div class="bar-wrap">
-        <div class="health-bar"><div class="red-bar" [style.width.%]="playerHealthPercentage"></div>
+        <div class="health-bar"><div class="red-bar" [style.width.%]="playerHpPct"></div>
           <span class="bar-text">{{ playerCurrentHP | compactNumber }} / {{ playerMaxHP | compactNumber }}</span></div>
-        <div class="mana-bar"><div class="blue-bar" [style.width.%]="playerManaPercentage"></div>
+        <div class="mana-bar"><div class="blue-bar" [style.width.%]="playerManaPct"></div>
           <span class="bar-text">{{ playerCurrentMana | compactNumber }} / {{ playerMaxMana | compactNumber }}</span></div>
       </div>
     </div>
@@ -40,7 +40,7 @@
         <img class="portrait" [src]="monsterPortrait" [style.border-color]="frameColor" [alt]="monsterName">
       </app-floating-text>
       <div class="bar-wrap">
-        <div class="health-bar"><div class="red-bar" [style.width.%]="monsterHealthPercentage"></div>
+        <div class="health-bar"><div class="red-bar" [style.width.%]="monsterHpPct"></div>
           <span class="bar-text">{{ monsterCurrentHP | compactNumber }} / {{ monsterMaxHP | compactNumber }}</span></div>
       </div>
       <div class="level-text">Level {{ monsterLevel }}</div>
