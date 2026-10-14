@@ -55,9 +55,18 @@ Audit findings: `docs/overhaul/audit/{core,progression,persistence,ui}.md`. Lane
 
 Wave 1 (parallel): L1 engine (Opus) · L2 persistence · L3 progression · L4 UI hygiene. Art sheets in parallel (main session).
 Wave 2: classes and skills · set and prestige engine effects · zones and roster with art · game feel · offline progress.
-Wave 3: retention layer · balance pass with the simulation · docs.
+Wave 3: set-bonus effects · balance pass with the simulation · docs. (The retention layer landed in wave 1.)
 
-## State
+## State (2026-10-14)
 
-- Slots: `.claude/worktrees/slot-1..3` (npm installed; permanent; never deleted).
+- Merged on `claude/overhaul`: L1 engine, L2 persistence, L3 progression, L4 ui-hygiene, L5 retention, L6 art-items,
+  W2-B offline, W2-C game-feel. Gate green at aebe6ec (1193 tests, prod build OK).
+- Running: W2-A classes (slot-1, Opus), W2-D bestiary (slot-2), W2-E header (slot-3).
+- After W2-A merges, wire by hand: app.component loadNewGame -> `playerService.selectClass(id)`; game-save
+  save/restore `getClassState`/`restoreClassState`; combat-display `[heroClassId]`; smithing emits the reinforce event.
+- Art: 6 of 8 sheets exported (143 icons). creatures_01 and abilities_01 were refused twice; the 10 approved calls
+  are used. Asked the owner for 4 more (creatures split into 2 sheets drawn smaller; abilities as round medallions).
+- Next (wave 3): set-bonus engine effects, balance pass (rank-0 wall is 75, target 40-60), docs refresh,
+  headless-Chrome screenshot review.
+- Slots: `.claude/worktrees/slot-1..4` (npm installed; permanent; never deleted).
 - Gate: `npx ng test --watch=false` and `npx ng build` (production) must both pass.
