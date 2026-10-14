@@ -1,4 +1,5 @@
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { AudioService } from './services/audio.service';
 import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import {FormsModule} from "@angular/forms";
@@ -86,7 +87,10 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     AppRoutingModule,
     HttpClientModule
   ],
-  providers: [],
+  providers: [
+    // Eagerly construct AudioService so it listens from startup.
+    { provide: APP_INITIALIZER, multi: true, deps: [AudioService], useFactory: () => () => undefined }
+  ],
   exports: [
     InventorySlotComponent
   ],
