@@ -19,6 +19,8 @@ const RARITY_VAR: Record<string, string> = {
 })
 export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   @Input() playerName: string = '';
+  /** Selected achievement title, shown under the name. */
+  @Input() title: string | null = null;
   @Input() playerCurrentHP: number = 0;
   @Input() playerMaxHP: number = 0;
   @Input() playerCurrentMana: number = 0;

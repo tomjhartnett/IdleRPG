@@ -38,6 +38,7 @@
       [monsterBorderColor]="monsterBorderColor"
       [events]="recentAttacks"
       [heroClassId]="heroClassId"
+      [title]="selectedTitle"
       [playerLevel]="playerLevel"
       [monsterRarity]="monsterRarity"
       [phase]="phase"
@@ -54,6 +55,13 @@
       (discardClicked)="discardForSkill()"
       (retryClicked)="retry()">
     </app-combat-display>
+
+    <div class="vs-best" *ngIf="vsBest as p" [hidden]="!vsBestText(p)" data-test="vs-best" [class.behind]="(p.delta ?? 0) < 0">
+      Level {{ p.level }} boss: {{ vsBestText(p) }}
+    </div>
+
+    <app-wall-advisor (navigate)="navigate.emit($event)"></app-wall-advisor>
+    <app-loot-feed></app-loot-feed>
 
     <!-- What you are fighting, why it is hard, and how much risk to accept -->
     <app-encounter-panel></app-encounter-panel>

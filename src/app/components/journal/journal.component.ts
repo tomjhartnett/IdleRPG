@@ -3,6 +3,7 @@ import { Subscription, interval } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
 import { AchievementService } from '../../services/achievement.service';
 import { Achievement } from '../../models/achievement.model';
+import { RecordsService } from "../../services/records.service";
 import { Bounty } from '../../models/bounty.model';
 
 @Component({
@@ -11,11 +12,27 @@ import { Bounty } from '../../models/bounty.model';
   styleUrls: ['./journal.component.css']
 })
 export class JournalComponent implements OnInit, OnDestroy {
-  tab: 'bounties' | 'achievements' = 'bounties';
+  tab: 'bounties' | 'achievements' | 'records' = 'bounties';
   countdown = '';
   private subs = new Subscription();
 
-  constructor(public bounties: BountyService, public achievements: AchievementService) {}
+  constructor(public bounties: BountyService, public achievements: AchievementService, public records: RecordsService) {}
+
+  /** Fastest boss clears, by level ascending. */
+  get bossTimes(): { level: number; seconds: number }[] {
+    return Object.entries(this.records.bestBossSeconds)
+      .map(([l, s]) => ({ level: Number(l), seconds: s }))
+      .sort((a, b) => a.level - b.level);
+  }
+  /** Seconds as 1h 02m 03s style text. */
+  fmtTime(sec: number): string {
+    const s = Math.max(0, Math.round(sec));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m ${String(r).padStart(2, '0')}s`;
+    return m > 0 ? `${m}m ${String(r).padStart(2, '0')}s` : `${r}s`;
+  }
+  get titles(): string[] { return this.achievements.availableTitles(); }
+  pickTitle(t: string | null): void { this.achievements.setTitle(t); }
 
   ngOnInit(): void {
     this.tick();

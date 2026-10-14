@@ -82,6 +82,15 @@ describe('AppComponent banners and saves', () => {
     expect(fixture.nativeElement.querySelector('[data-test="welcome-back"]')).toBeNull();
   });
 
+  it('shows rested XP gained in the welcome-back modal only when present', () => {
+    comp.welcomeBack = { awaySec: 7200, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null };
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="wb-rested"]')).toBeNull();
+    comp.welcomeBack = { awaySec: 7200, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null, restedGained: 1234 };
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-test="wb-rested"]').textContent).toContain('1,234');
+  });
+
   it('kill callback requests a throttled save; beforeunload flushes', () => {
     comp.inGame = true;
     combat.onKillCallback();

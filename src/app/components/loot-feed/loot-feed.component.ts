@@ -1,0 +1,51 @@
+import { Component, OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { LootFeedEntry, LootFeedService } from '../../services/loot-feed.service';
+import { LootOutcome } from '../../services/game-events.service';
+
+export const OUTCOME_LABELS: Record<LootOutcome, string> = {
+  equipped: 'Equipped',
+  discarded: 'Discarded: worse',
+  absorbed: 'Absorbed',
+  vaulted: 'Vaulted',
+  pending: 'Waiting'
+};
+
+/** Compact list of recent drops plus a short banner for jackpot drops. */
+@Component({
+  selector: 'app-loot-feed',
+  templateUrl: './loot-feed.component.html',
+  styleUrls: ['./loot-feed.component.css']
+})
+export class LootFeedComponent implements OnDestroy {
+  static readonly SHOWN = 8;
+  static readonly BANNER_MS = 4000;
+  entries: LootFeedEntry[] = [];
+  banner: LootFeedEntry | null = null;
+  private bannerTimer: any = null;
+  private subs = new Subscription();
+
+  constructor(feed: LootFeedService) {
+    this.subs.add(feed.entries$.subscribe(e => { this.entries = e.slice(0, LootFeedComponent.SHOWN); }));
+    this.subs.add(feed.jackpot$.subscribe(e => this.showBanner(e)));
+  }
+
+  private showBanner(e: LootFeedEntry): void {
+    this.banner = e;
+    clearTimeout(this.bannerTimer);
+    this.bannerTimer = setTimeout(() => { this.banner = null; }, LootFeedComponent.BANNER_MS);
+  }
+
+  label(o: LootOutcome): string { return OUTCOME_LABELS[o]; }
+  color(e: LootFeedEntry): string {
+    return e.item.setId ? 'var(--rarity-set)' : `var(--rarity-${e.item.rarity.toLowerCase()})`;
+  }
+  delta(e: LootFeedEntry): string {
+    const d = e.upgradeDelta;
+    if (d === undefined || !isFinite(d) || d === 0) return '';
+    return (d > 0 ? '+' : '') + (Math.abs(d) >= 100 ? Math.round(d) : Math.round(d * 10) / 10);
+  }
+  trackAt(_: number, e: LootFeedEntry): number { return e.at; }
+
+  ngOnDestroy(): void { clearTimeout(this.bannerTimer); this.subs.unsubscribe(); }
+}

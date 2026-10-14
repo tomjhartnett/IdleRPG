@@ -8,6 +8,7 @@ import { TutorialService } from '../../services/tutorial.service';
 import { PrestigeService } from '../../services/prestige.service';
 import { Player } from '../../models/entity.model';
 import { InventorySet } from '../../models/inventory-set.model';
+import { OfflineProgressService } from '../../services/offline-progress.service';
 import { createTutorialServiceMock } from '../../testing/tutorial-service.mock';
 
 describe('PlayerStatsComponent', () => {
@@ -16,6 +17,7 @@ describe('PlayerStatsComponent', () => {
   let mockPlayerService: jasmine.SpyObj<PlayerManagementService>;
   let mockCombatService: jasmine.SpyObj<CombatManagerService>;
   let mockPlayer: Player;
+  let rested = 0;
 
   beforeEach(async () => {
     mockPlayer = new Player(new InventorySet(), 1);
@@ -47,7 +49,8 @@ describe('PlayerStatsComponent', () => {
         { provide: PlayerManagementService, useValue: mockPlayerService },
         { provide: CombatManagerService, useValue: mockCombatService },
         { provide: TutorialService, useValue: tutorialServiceMock },
-        { provide: PrestigeService, useValue: prestigeServiceMock }
+        { provide: PrestigeService, useValue: prestigeServiceMock },
+        { provide: OfflineProgressService, useValue: { get restedXp() { return rested; } } }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     })
@@ -60,5 +63,25 @@ describe('PlayerStatsComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('shows no rested segment or tag without rested XP', () => {
+    rested = 0;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.xp-rested')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.rested-tag')).toBeNull();
+  });
+
+  it('shows a rested segment ahead of current XP, capped at the bar end', () => {
+    const need = mockPlayer.xpToNextLevel;
+    mockPlayer.xp = Math.floor(need * 0.2);
+    rested = need * 0.3;
+    fixture.detectChanges();
+    expect(component.restedPercent).toBeCloseTo(30, 0);
+    expect(fixture.nativeElement.querySelector('.xp-rested')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.rested-tag').textContent).toContain('Rested');
+    rested = need * 5;
+    expect(component.restedPercent).toBeLessThanOrEqual(100 - 19);
+    rested = 0;
   });
 });

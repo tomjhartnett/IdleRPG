@@ -5,8 +5,10 @@
       <div class="stat-row">Level: {{level | compactNumber}}</div>
       <div class="xp-bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="xpPercent">
         <div class="xp-fill" [style.width.%]="xpPercent"></div>
+        <div class="xp-rested" *ngIf="restedPercent > 0" [style.width.%]="restedPercent"></div>
       </div>
-      <div class="stat-row xp-text">XP {{currentXP | compactNumber}} / {{xpToNextLevel | compactNumber}} ({{xpPercent}}%)</div>
+      <div class="stat-row xp-text">XP {{currentXP | compactNumber}} / {{xpToNextLevel | compactNumber}} ({{xpPercent}}%)
+        <span class="rested-tag" *ngIf="restedXp > 0" title="Rested XP gives bonus XP on kills until used up">Rested +{{restedXp | compactNumber}}</span></div>
       <div class="stat-row">Gold: {{goldValue | compactNumber}}</div>
     </section>
 
