@@ -44,7 +44,7 @@
   padding: var(--spacing-sm);
   box-shadow: var(--shadow-md);
 }
-.player-section, .monster-section { display: flex; flex-direction: column; align-items: center; }
+.player-section, .monster-section { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
 .monster-section.boss {
   border: 2px solid var(--danger);
@@ -135,22 +135,25 @@ app-floating-text { flex: none; margin-top: 4px; }
 .recovering-overlay img { width: 48px; height: 48px; object-fit: contain; }
 .countdown { font-size: 28px; color: var(--accent-light); }
 
-/* Loot reveal floats over the bottom of the card */
+/* Loot reveal floats over the top of the log column (oldest lines), never over the bars */
 .loot-reveal {
-  position: absolute; top: 176px; left: 0; right: 0; z-index: 8;
-  width: max-content; max-width: calc(100% - 16px); margin: 0 auto; box-sizing: border-box;
-  display: flex; align-items: center; justify-content: center; gap: var(--spacing-sm);
-  padding: 4px var(--spacing-md);
+  position: absolute; top: 6px; z-index: 8;
+  left: calc((100% - 16px) / 3.3 + 14px);
+  width: calc((100% - 16px) * 1.3 / 3.3 - 12px);
+  box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  padding: 3px var(--spacing-sm);
+  text-align: center;
   background: var(--bg-card);
   border: 2px solid var(--glow, var(--border-color));
   border-radius: var(--border-radius);
   box-shadow: 0 0 18px var(--glow, transparent);
   animation: loot-pop 0.45s ease-out;
   pointer-events: none;
-  white-space: nowrap; overflow: hidden;
+  overflow: hidden;
 }
 .loot-label { color: var(--text-muted); font-size: 12px; }
-.loot-name { font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
+.loot-name { max-width: 100%; font-size: 13px; line-height: 1.25; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
 
 @keyframes loot-pop {
   0% { opacity: 0; transform: scale(0.6); }
@@ -160,6 +163,12 @@ app-floating-text { flex: none; margin-top: 4px; }
 
 /* Item filter: fixed-height region under the card, scrolls inside */
 .filter-area { min-height: 0; overflow-y: auto; overflow-x: hidden; }
+
+/* Tall screens (1080p): a taller card and log, like master's 1920 layout; portraits stay 100x100 */
+@media (min-height: 900px) {
+  .combat-display-container { grid-template-rows: 280px 150px; }
+  .combat-container { height: 280px; }
+}
 
 @media (max-width: 1100px) {
   .combat-display-container { grid-template-rows: auto auto; }
