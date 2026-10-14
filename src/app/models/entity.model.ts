@@ -22,8 +22,8 @@ import {CLASS_SPREADS, ClassSpread} from "./class.model";
 export const MONSTER_TUNING = {
   curveScale: 50,
   curveExponent: 1,
-  bossHp: 2,
-  bossDamage: 2,
+  bossHp: 2.5,
+  bossDamage: 2.3,
   bossCurveScale: 75,
   /** Monsters below this level are weaker (half strength at level 0), easing a fresh start (0 = off). */
   earlyLevels: 30
@@ -49,7 +49,7 @@ export function bossPowerMultipliers(level: number): [number, number] {
  * damage. Mutable only for the balance specs.
  */
 export const REFORGE_TUNING = {
-  statPercentPerTier: 0.3
+  statPercentPerTier: 0.6
 };
 
 const REFORGE_STATS: string[] = ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit', 'Armor'];

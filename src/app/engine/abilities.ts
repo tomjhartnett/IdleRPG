@@ -48,12 +48,12 @@ export const TUNING = {
   masterful_strikes: { strPct: [0.02, 0.02] },
   battle_shout: { haste: [0.1, 0.01], duration: 8 },
   second_wind: { heal: [0.12, 0.015], threshold: 0.3 },
-  backstab: { dmg: [0.55, 0.05] },
-  poison_blade: { dmg: [0.9, 0.08], ticks: 6, interval: 1 },
+  backstab: { dmg: [0.75, 0.06] },
+  poison_blade: { dmg: [1.1, 0.1], ticks: 6, interval: 1 },
   evasive_maneuvers: { dodge: [0.2, 0.01], duration: 5 },
   keen_eye: { crit: [1, 0.5], critDmg: [0.03, 0.03] },
   shadowstep: { dmg: [1.0, 0.08], haste: 0.15, duration: 5 },
-  fireball: { dmg: [1.2, 0.1] },
+  fireball: { dmg: [1.5, 0.12] },
   frost_nova: { dmg: [0.4, 0.04], slow: [0.2, 0.015], duration: 5 },
   mana_surge: { mana: [0.25, 0.025] },
   arcane_intellect: { intPct: [0.02, 0.02], manaPct: [0.05, 0.02] },
@@ -61,7 +61,7 @@ export const TUNING = {
   healing_touch: { heal: [0.1, 0.01] },
   smite: { dmg: [0.8, 0.06] },
   /** Class flat passives (class.model passives). */
-  rogueCrit: 2, rogueDodge: 2, warriorArmorPct: 0.05, mageManaPct: 0.15, mageSpellPct: 0.1,
+  rogueCrit: 5, rogueDodge: 4, warriorArmorPct: 0.05, mageManaPct: 0.25, mageSpellPct: 0.1,
   /** Multiplies every manaCostPct (so a full pool affords about four casts). */
   costScale: 2.5,
   /** Mana regen per game second: spirit x this + level x regenPerLevel. */

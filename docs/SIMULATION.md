@@ -233,3 +233,35 @@ Levers (all shared with the live game):
   weapon above the monster's level speeds the climb back to the old wall.
 - `lootLevel`: loot never outlevels the player (a higher weapon blocked the next reforge); Weak tier still drops lower.
 - Not changed: XP curve, `baseGold`, ability TUNING, encounter tiers.
+
+## Balance pass 2 (W4-A balance2, 2026-10-14)
+
+- Determinism: the sim resets `ItemFilterService` weights and settings after construction (the constructor reads
+  `localStorage`, which earlier specs left skewed; that made seeded results depend on suite order).
+- Reforge: `PlayerManagementService.upgradeWeapon` rolls the reforged weapon at `max(weapon level, player level)`.
+- Economy is shared code in `engine/economy.ts` (smithing panel, research purchase, sim):
+  `reinforceCost = ceil(itemLevel x 20 x (n+1) x prestige smithCostMultiplier)`, `researchCost = 25 x 2^level`.
+- Levers changed: `bossHp` 2.5, `bossDamage` 2.3, `statPercentPerTier` 0.6, `XP_GAP_TUNING` (rewards.ts) catch-up cap
+  3 / blast cap 8 (a weapon far above the monster gets up to 8x XP); ability TUNING: backstab 0.75, poison 1.1,
+  fireball 1.5, rogueCrit 5 (matches the class text), rogueDodge 4, mageManaPct 0.25.
+
+```
+rank   wall   per seed (seeds 1-5)          fights-to-wall  to-old-wall
+0      75     75 / 125 / 75 / 100 / 25      228             -
+1      125    75 / 150 / 125 / 125 / 125    502             56%
+2      175    125 / 175 / 175 / 150 / 200   417             46%
+3      200    150 / 200 / 200 / 200 / 225   441             58%
+4      225    200 / 225 / 225 / 200 / 250   522             68%
+5      250    225 / 250 / 250 / 250 / 275   442             62%
+
+class    wall   fights-to-60 median (per seed)
+warrior  75     331 (458 / 331 / 168 / 106 / 908)
+rogue    75     225 (120 / 190 / 225 / 732 / 363)
+mage     100    138 (145 / 109 / 159 / 95 / 138)
+
+first reinforce at level (seeds 1-5): 8 / 8 / 7 / 6 / 9      first research: 17 / 14 / 15 / 19 / 21
+```
+
+Class fights are dominated by boss-attempt luck (one seed's warrior: 106 to 908 fights to 60), so a 5-seed median
+spread swings 1.1x to 3x as other levers move. The fights-to-45 parity spec stays `xit` until it uses a measure
+that is free of boss luck.

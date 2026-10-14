@@ -24,7 +24,7 @@ import { InventorySet } from '../models/inventory-set.model';
 import { Item, Weapon } from '../models/item.model';
 import { PlayerManagementService } from '../services/player-management.service';
 import { ItemGeneratorService } from '../services/item-generator.service';
-import { ItemFilterService } from '../services/item-filter.service';
+import { ItemFilterService, Stat } from '../services/item-filter.service';
 import { RelicManagerService } from '../services/relic-manager.service';
 import { PrestigeService } from '../services/prestige.service';
 import { TutorialService } from '../services/tutorial.service';
@@ -34,6 +34,7 @@ import { FightEngine, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile } from
 import {
   WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
 } from '../engine/rewards';
+import { reinforceCost } from '../engine/economy';
 import { addOrUpgradeSetItem } from '../models/set-vault.model';
 import { canDropSetItem, getSetForDrop, getSlotForSetDrop } from '../models/set-drop.model';
 import { SimConfig, SimResult, SimSample, DEFAULT_SIM_CONFIG, SimClass } from './sim-types';
@@ -79,6 +80,8 @@ export class SimulationEngine {
   private setPieces = 0;
   private milestoneKills = 0;
   private reinforcements = 0;
+  private firstReinforceLevel: number | null = null;
+  private firstResearchLevel: number | null = null;
   private highestLevel = 1;
   private lootByRarity: Record<string, number> = {};
   private samples: SimSample[] = [];
@@ -139,6 +142,8 @@ export class SimulationEngine {
     this.setPieces = 0;
     this.milestoneKills = 0;
     this.reinforcements = 0;
+    this.firstReinforceLevel = null;
+    this.firstResearchLevel = null;
     this.highestLevel = 1;
     this.lootByRarity = {};
     this.samples = [];
@@ -174,6 +179,12 @@ export class SimulationEngine {
       this.tutorial
     );
 
+    // ItemFilterService loads saved weights and settings from localStorage in its
+    // constructor. Reset every field the sim reads, so a run never depends on what
+    // other code (or an earlier spec) left in storage. Assign fields directly:
+    // setWeights() would write to localStorage.
+    this.itemFilter._weights = Object.values(Stat).map(stat => ({ stat, weight: 1 }));
+    this.itemFilter.setAutoUpgradeSetItems(true);
     this.itemFilter.setFiltering(true);
     this.itemFilter.setAutoEquip(this.config.autoEquip);
 
@@ -538,6 +549,7 @@ export class SimulationEngine {
         const cost = this.players.getResearchUpgradeCost(key);
         if (this.players.researchCredits >= cost && this.players.purchaseResearchUpgrade(key)) {
           boughtSomething = true;
+          this.firstResearchLevel ??= this.players.player.level;
         }
       }
     }
@@ -563,19 +575,14 @@ export class SimulationEngine {
 
     if (!target) return;
 
-    const cost = this.reinforcementCost(target, lowest);
+    const cost = reinforceCost(target, lowest, this.prestige.smithCostMultiplier);
     if (this.players.gold < cost) return;
 
     this.players.gold -= cost;
     this.goldSpent += cost;
     (target as any).reinforceLevel = lowest + 1;
     this.reinforcements++;
-  }
-
-  /** Matches the smithing panel: base cost doubling per reinforcement level. */
-  private reinforcementCost(item: Item, currentLevel: number): number {
-    const base = Math.max(10, Math.round(item.level * 50));
-    return base * Math.pow(2, currentLevel);
+    this.firstReinforceLevel ??= player.level;
   }
 
   // ---------------------------------------------------------------- output
@@ -642,6 +649,8 @@ export class SimulationEngine {
         ? Math.round((this.lootValueEarned / (this.simTimeMs / 1000)) * 10000) / 10000
         : 0,
       reinforcementsBought: this.reinforcements,
+      firstReinforceLevel: this.firstReinforceLevel,
+      firstResearchLevel: this.firstResearchLevel,
 
       finalStats: {
         level: player.level,

@@ -24,9 +24,17 @@ export function xpToNextLevelFor(level: number): number {
   return Math.round(10 * Math.pow(level, 1.4));
 }
 
+/** Caps on the XP level-gap multiplier (see victoryXp). */
+export const XP_GAP_TUNING = {
+  /** Weapon below the monster's level: catch-up bonus cap. */
+  catchUpCap: 3,
+  /** Weapon above the monster's level (a reforged weapon re-clearing old levels). */
+  blastCap: 8
+};
+
 /**
  * XP for a win. The further the weapon's level is from the monster's, the more XP, up
- * to 3x: a weapon below the monster's level is a catch-up bonus, and a reforged weapon
+ * to a cap (XP_GAP_TUNING): a weapon below the monster's level is a catch-up bonus, and a reforged weapon
  * above it (levels already cleared in an earlier run) blasts back to the old wall.
  * Relic and research multipliers apply after.
  */
@@ -39,7 +47,10 @@ export function victoryXp(
 ): number {
   const wLevel = Math.max(1, weaponLevel);
   const mLevel = Math.max(1, monsterLevel);
-  const expMultiplier = Math.min(3, Math.max(mLevel / wLevel, wLevel / mLevel));
+  const expMultiplier = Math.max(
+    Math.min(XP_GAP_TUNING.catchUpCap, mLevel / wLevel),
+    Math.min(XP_GAP_TUNING.blastCap, wLevel / mLevel)
+  );
   const baseExp = Math.round(monsterXpAwarded * expMultiplier);
   return Math.round(baseExp * (1 + relicExpBonus) * researchExpMultiplier);
 }

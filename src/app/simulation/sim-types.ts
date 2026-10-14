@@ -114,6 +114,10 @@ export interface SimResult {
   /** Loot value per simulated second - the number balance is built around. */
   lootRate: number;
   reinforcementsBought: number;
+  /** Player level at the first reinforcement bought (null: none bought). */
+  firstReinforceLevel: number | null;
+  /** Player level at the first research upgrade bought (null: none bought). */
+  firstResearchLevel: number | null;
 
   finalStats: {
     level: number;

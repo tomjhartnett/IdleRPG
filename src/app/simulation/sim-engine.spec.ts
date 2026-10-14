@@ -36,6 +36,25 @@ describe('SimulationEngine', () => {
       expect(a.finalStats.dps).toBe(b.finalStats.dps);
     });
 
+    it('ignores item-filter weights and settings saved in localStorage by other code', () => {
+      // Regression: the sim built a real ItemFilterService, which loads saved weights and
+      // settings from localStorage. Specs that ran earlier left skewed values behind, so
+      // seeded results changed with suite order.
+      const keys = ['weights', 'idleRpg_settings'];
+      const saved = keys.map(k => localStorage.getItem(k));
+      const clean = runSimulation({ ...FAST, seed: 9 });
+      try {
+        localStorage.setItem('weights', JSON.stringify([{ stat: 'Strength', weight: 0 }, { stat: 'Stamina', weight: 0 }, { stat: 'Intellect', weight: 50 }, { stat: 'Armor', weight: 0 }]));
+        localStorage.setItem('idleRpg_settings', JSON.stringify({ itemFilter: { onlyUpgrades: false, isFiltering: false, autoUpgradeSetItems: false } }));
+        const polluted = runSimulation({ ...FAST, seed: 9 });
+        expect(polluted.totalFights).toBe(clean.totalFights);
+        expect(polluted.finalLevel).toBe(clean.finalLevel);
+        expect(polluted.finalStats.dps).toBe(clean.finalStats.dps);
+      } finally {
+        keys.forEach((k, i) => saved[i] === null ? localStorage.removeItem(k) : localStorage.setItem(k, saved[i]!));
+      }
+    });
+
     it('produces different results for different seeds', () => {
       const a = runSimulation({ ...FAST, seed: 1 });
       const b = runSimulation({ ...FAST, seed: 999 });
@@ -381,20 +400,26 @@ describe('Encounter loop', () => {
   });
 
   it('keeps the weapon ramp going past Mythic', () => {
+    // Start on a Mythic +1 weapon, so every reforge is past Mythic. (The old probe ran
+    // seed 9 and only checked rebirths when the weapon ended Mythic; a looted Mythic
+    // weapon can get there with no reforge, so it tested luck, not the ramp.)
     const result = runSimulation({
       ...RUN,
       seed: 9,
-      targetLevel: 120,
-      maxFights: 60_000,
+      startReforgeRank: 1,
+      autoEquip: false, // keep the Mythic starter: auto-equip would swap in looted weapons
+      targetLevel: 400,
+      maxFights: 6_000,
+      maxRebirths: 2,
       stallFights: 250, // walls are boss gates: reforge on a stall, not only on death streaks
       skills: false // probes the reforge ramp
     });
 
-    // Mythic used to end the loop. Reaching it should now show a reforge rank.
-    if (result.weaponRarity === 'Mythic') {
-      expect(result.rebirths).toBeGreaterThan(0);
-    }
-    expect(result.highestLevel).toBeGreaterThan(1);
+    // Mythic used to end the loop: each reforge must now raise the reforge rank.
+    expect(result.rebirths).toBeGreaterThan(0);
+    expect(result.rebirthWeapons[0]).toContain('Mythic +1');
+    if (result.rebirths > 1) expect(result.rebirthWeapons[1]).toContain('Mythic +2');
+    expect(result.weaponRarity).toBe('Mythic');
   });
 });
 
@@ -419,9 +444,11 @@ describe('Class parity (D7)', () => {
     expect(Math.max(...walls) / Math.min(...walls)).toBeLessThanOrEqual(1.5);
   });
 
-  // Pending: after the W3-A balance pass the fights-to-45 spread is about 2x (rogue and
-  // mage slower than warrior, very seed-dependent). Needs an ability-TUNING lane; see
-  // docs/overhaul/handoffs/balance.md. Re-enable once the spread is under 25%.
+  // Pending (W4-A balance2): per-seed fights swing 3-8x on boss-attempt luck (e.g. warrior
+  // 106..908 to 60), so a 5-seed median spread is noise, not class power. With the boss
+  // tuning that keeps the loop shape (bossHp 2.5) the spread is 1.3-3x run to run; with the
+  // old bosses (2/2) it passes at 1.1-1.2x but the rank-0 wall moves to 125. Needs a
+  // boss-luck-free parity measure (or more seeds); see docs/overhaul/handoffs/balance2.md.
   xit('the classes reach level 45 within the tolerance', () => {
     // Fights to 45: past the level-25 boss but short of the rank-0 wall (50-75), where
     // boss-attempt luck swamps class differences. Fights-to-60 is printed in the report.

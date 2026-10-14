@@ -99,6 +99,12 @@ describe('Balance report', () => {
     });
 
     expect(r.samples.length).toBeGreaterThan(0);
+
+    // First purchase of each sink, per seed (targets: reinforce ~8-10, research ~20).
+    const runs = [1, 2, 3, 4, 5].map(seed => runSimulation({ ...BASE, seed, targetLevel: 40, sampleEveryFights: 0 }));
+    const lv = (v: number | null) => v === null ? '-' : String(v);
+    line('first reinforce at level (seeds 1-5): ' + runs.map(x => lv(x.firstReinforceLevel)).join(' / '));
+    line('first research at level (seeds 1-5):  ' + runs.map(x => lv(x.firstResearchLevel)).join(' / '));
   });
 
   it('prints the risk policy comparison', () => {
