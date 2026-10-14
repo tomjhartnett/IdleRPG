@@ -229,3 +229,6 @@
 @media (max-width: 768px) {
   .header-container .left-section .icon-buttons { width: 40px !important; }
 }
+
+.audio-row { display: block; margin-top: 6px; }
+.volume-slider { display: block; width: 100%; margin-top: 6px; }

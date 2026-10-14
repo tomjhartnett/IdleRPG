@@ -30,6 +30,7 @@ const KNOWN_SELECTORS: Record<string, string> = {
   'app-header button[aria-label="Item Sets"]': 'header',
   'app-header button[aria-label="Prestige"]': 'header',
   'app-header button[aria-label="Bestiary"]': 'header',
+  'app-header button[aria-label="Skills"]': 'header',
   'app-header button[aria-label="Journal"]': 'header',
 };
 
@@ -107,6 +108,17 @@ describe('TutorialService', () => {
     claimable = 1;
     events.emit(kill);
     expect(seen()).toContain('journal-intro');
+  });
+
+  it('skipAllTutorials terminates, leaves no current tutorial and an empty queue', () => {
+    events.emit({ type: 'levelUp', level: 30 });
+    let current: any = 'unset';
+    service.getCurrentTutorial().subscribe(t => current = t).unsubscribe();
+    expect(current).not.toBeNull();
+    service.skipAllTutorials();
+    service.skipAllTutorials();
+    service.getCurrentTutorial().subscribe(t => current = t).unsubscribe();
+    expect(current).toBeNull();
   });
 
   it('does not trigger when tips are off or the tutorial was already done', () => {

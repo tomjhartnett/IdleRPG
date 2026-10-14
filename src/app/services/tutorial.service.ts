@@ -251,7 +251,7 @@ export class TutorialService implements OnDestroy {
           id: 'class-skills-2',
           title: 'Skill Points',
           description: 'Each level gives a skill point. Spend them on the skills page to raise a skill up to rank 10.',
-          targetElement: 'app-player-stats',
+          targetElement: 'app-header button[aria-label="Skills"]',
           position: 'right'
         }
       ]

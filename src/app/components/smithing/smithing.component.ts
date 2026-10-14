@@ -73,6 +73,7 @@ export class SmithingComponent implements OnInit {
     const cost = this.getBulkCost(item, n);
     this.playerService.gold = Math.max(0, Math.round(this.playerService.gold - cost));
     item.reinforceLevel = (item.reinforceLevel || 0) + n;
+    this.playerService.notifyReinforced(item.reinforceLevel);
     return n;
   }
 
