@@ -200,6 +200,32 @@ describe('PlayerManagementService - progression (D6, D8-D12)', () => {
       expect(slots.get('Feet')?.setId).toBe(setB.id);
     });
 
+    it('scales equipped set pieces to the player level and keeps their smithing', () => {
+      const piece = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+      piece.reinforceLevel = 3;
+      service.player.inventorySet.addItem(piece);
+      service.setVault.sets['berserker_rage'] = { Head: gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic') };
+      service.player.level = 40;
+      service.updateAllBonuses();
+      const scaled = service.player.inventorySet.slots.get('Head')!;
+      expect(Math.floor(scaled.level)).toBe(40);
+      expect(scaled.reinforceLevel).toBe(3);
+      expect(service.setVault.sets['berserker_rage']['Head']!.reinforceLevel).toBe(3);
+    });
+
+    it('keeps set smithing through a rebirth, at the new starting level', () => {
+      const piece = gen.generateSetItem(30, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+      piece.reinforceLevel = 2;
+      service.setVault.sets['berserker_rage'] = { Head: gen.generateSetItem(30, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic') };
+      service.player.inventorySet.addItem(piece);
+      service.player.level = 30;
+      service.upgradeWeapon();
+      const after = service.player.inventorySet.slots.get('Head')!;
+      expect(after.setId).toBe('berserker_rage');
+      expect(Math.floor(after.level)).toBe(Math.floor(service.player.level));
+      expect(after.reinforceLevel).toBe(2);
+    });
+
     it('keeps the weapon smithing level through a reforge, so the two stack', () => {
       const weapon = service.player.inventorySet.slots.get('Main Hand')!;
       weapon.reinforceLevel = 4;

@@ -203,6 +203,8 @@ export class OfflineProgressService implements OnDestroy {
     const startLevel = p.level;
     const xp = gatedXp(p.level, p.xp, rawXp, this.combat.bossesClearedThisRun);
     if (xp > 0) p.addExp(xp);
+    // Level-ups here bypass the combat loop, so rescale set pieces now.
+    if (p.level !== startLevel) this.player.updateAllBonuses?.();
     const levels = p.level - startLevel;
 
     this.combat.totalKills += fights;

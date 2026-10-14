@@ -112,7 +112,7 @@ describe('CombatManagerService - rested XP and loot events', () => {
     filter._isAutoEquiping = true;
     filter._autoUpgradeSetItems = false; // no vault absorb: test the plain auto-equip path
     win();
-    expect(players.player.inventorySet.slots.get('Head')).toBe(setPiece);
+    expect(players.player.inventorySet.slots.get('Head')?.setId).toBe('berserker_rage'); // set pieces rescale to the player level
     expect(loots().pop()!.outcome).toBe('discarded');
   });
 

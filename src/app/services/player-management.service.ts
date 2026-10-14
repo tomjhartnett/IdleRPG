@@ -246,6 +246,8 @@ export class PlayerManagementService {
     // Any relic level-up, equip or ascension, and any prestige change, rebuilds every block.
     this.relicService.changed$.subscribe(() => this.updateAllBonuses());
     this.prestigeService.changed$.subscribe(() => this.updateAllBonuses());
+    // Set pieces scale with the player, so every level-up rescales them (smithing kept).
+    this.gameEvents.events$.subscribe(e => { if (e.type === 'levelUp') this.updateAllBonuses(); });
 
     // Initialize bonuses
     this.updateAllBonuses();
@@ -256,6 +258,7 @@ export class PlayerManagementService {
    * Call this after any prestige, research, or other system change
    */
   public updateAllBonuses(): void {
+    this.scaleSetItemsToLevel();
     this.applyResearchBonuses();
     this.updateSetBonuses();
     this.updatePlayerRelicBonuses();
@@ -470,6 +473,7 @@ export class PlayerManagementService {
       reforged.reforgeRank = newReforgeRank;
       // Smithing stacks with reforging: the reforged weapon keeps the gold sunk into it.
       reforged.reinforceLevel = oldWeapon.reinforceLevel ?? 0;
+      this.syncSetSmithingToVault();
       const old = this.player;
       this.player = new Player(new InventorySet([reforged]), startLevel);
       // D7: the class, skill ranks and unspent points survive a rebirth.
@@ -485,6 +489,47 @@ export class PlayerManagementService {
 
       this.gameEvents.emit({ type: 'rebirth', reforgeRank: newReforgeRank });
     }
+  }
+
+  /**
+   * Equipped set pieces scale with the player: same set and slot, re-made at the player's
+   * current level, keeping their smithing (+N). The vault keeps a copy at the highest level
+   * reached, with the same smithing, so swaps and rebirths carry it forward.
+   */
+  scaleSetItemsToLevel(): void {
+    const level = Math.max(1, Math.floor(this.player.level));
+    let changed = false;
+    this.player.inventorySet.slots.forEach((item, slot) => {
+      if (!item?.setId || !item.setName || Math.floor(item.level) === level) return;
+      const scaled = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
+      scaled.reinforceLevel = item.reinforceLevel ?? 0;
+      // Same piece, new level: keep its look and name so the gear does not change art each level.
+      scaled.imagePath = item.imagePath;
+      scaled.name = item.name;
+      this.player.inventorySet.slots.set(slot, scaled);
+      const sets = this.setVault?.sets;
+      const vaulted = sets?.[item.setId]?.[slot];
+      if (sets && vaulted && level > vaulted.level) {
+        const vaultCopy = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
+        vaultCopy.imagePath = item.imagePath;
+        vaultCopy.name = item.name;
+        sets[item.setId][slot] = vaultCopy;
+      }
+      const target = sets?.[item.setId]?.[slot];
+      if (target) target.reinforceLevel = Math.max(target.reinforceLevel ?? 0, scaled.reinforceLevel);
+      changed = true;
+    });
+    if (changed) this.player.inventorySet.updateObservable.next(true);
+  }
+
+  /** Copy each equipped set piece's smithing level into its vault entry (before a rebirth). */
+  private syncSetSmithingToVault(): void {
+    const sets = this.setVault?.sets;
+    if (!sets) return;
+    this.player.inventorySet.slots.forEach((item, slot) => {
+      const target = item?.setId ? sets[item.setId]?.[slot] : undefined;
+      if (target) target.reinforceLevel = Math.max(target.reinforceLevel ?? 0, item!.reinforceLevel ?? 0);
+    });
   }
 
   /**
@@ -505,7 +550,11 @@ export class PlayerManagementService {
 
     const place = (slot: string, item: any) => {
       if (!item?.setId || !item?.setName) return;
-      inventory.slots.set(slot, this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic'));
+      const placed = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
+      placed.reinforceLevel = item.reinforceLevel ?? 0;
+      placed.imagePath = item.imagePath;
+      placed.name = item.name;
+      inventory.slots.set(slot, placed);
     };
 
     for (const slot of owned(setIds[0])) {
