@@ -1,0 +1,90 @@
+import { Component } from '@angular/core';
+import { CombatManagerService } from '../../services/combat-manager.service';
+import { PlayerManagementService } from '../../services/player-management.service';
+import { AbilitySpec } from '../../engine/fight-engine';
+import { getAbility } from '../../engine/abilities';
+
+export interface SkillSlot {
+  id: string;
+  name: string;
+  icon: string;
+  manaCost: number;
+  cooldown: number;
+  /** Seconds until ready (game time). */
+  remaining: number;
+  /** 0..1 share of the cooldown still to run, for the sweep. */
+  sweep: number;
+  affordable: boolean;
+  justCast: boolean;
+}
+
+/** How long a cast flash lasts (real ms). */
+const CAST_FLASH_MS = 450;
+
+/**
+ * WoW-style action bar under the hero: the class skills the engine auto-casts, each with a
+ * cooldown sweep, a countdown, a dim state when mana is short, and a flash when it fires.
+ * Passive skills are not shown; they have no cooldown to watch.
+ */
+@Component({
+  selector: 'app-skill-bar',
+  templateUrl: './skill-bar.component.html',
+  styleUrls: ['./skill-bar.component.css']
+})
+export class SkillBarComponent {
+  constructor(private combat: CombatManagerService, private players: PlayerManagementService) {}
+
+  get slots(): SkillSlot[] {
+    const engine = this.combat.engine;
+    const specs: AbilitySpec[] = engine ? engine.abilities : this.idleSpecs();
+    const now = Date.now();
+    const lastCast: Record<string, number> = {};
+    for (const e of this.combat.recentAbilityEvents ?? []) {
+      if (e.type === 'ability' && !e.tick) lastCast[e.id] = Math.max(lastCast[e.id] ?? 0, e.timestamp);
+    }
+    return specs
+      .filter(a => !a.passive && !!a.effects?.length)
+      .map(a => {
+        const def = getAbility(a.id);
+        const remaining = engine ? Math.max(0, (engine.abilityReadyAt[a.id] ?? 0) - engine.elapsed) : 0;
+        const cooldown = Math.max(0.001, a.cooldownSeconds);
+        return {
+          id: a.id,
+          name: def?.name ?? a.name ?? a.id,
+          icon: def?.icon ?? `assets/gen/abilities/abl_${a.id}.webp`,
+          manaCost: a.manaCost,
+          cooldown: a.cooldownSeconds,
+          remaining,
+          sweep: Math.min(1, remaining / cooldown),
+          affordable: engine ? engine.mana >= a.manaCost : true,
+          justCast: now - (lastCast[a.id] ?? 0) < CAST_FLASH_MS
+        };
+      });
+  }
+
+  private idleSpecs(): AbilitySpec[] {
+    try {
+      return this.players.fightAbilitySetup().abilities;
+    } catch {
+      return [];
+    }
+  }
+
+  sweepStyle(s: SkillSlot): string {
+    if (s.sweep <= 0) return 'none';
+    const deg = Math.round(s.sweep * 360);
+    return `conic-gradient(rgba(0, 0, 0, 0.68) ${deg}deg, transparent ${deg}deg)`;
+  }
+
+  label(s: SkillSlot): string {
+    return `${s.name}: ${s.manaCost} mana, ${s.cooldown.toFixed(1)}s cooldown`;
+  }
+
+  trackById(_: number, s: SkillSlot): string {
+    return s.id;
+  }
+
+  hideBroken(event: Event): void {
+    (event.target as HTMLImageElement).style.visibility = 'hidden';
+  }
+}

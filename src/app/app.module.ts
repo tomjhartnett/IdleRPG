@@ -42,6 +42,7 @@ import { SetConversionComponent } from './components/set-conversion/set-conversi
 import { ResearchBankComponent } from './components/research-bank/research-bank.component';
 import { LoadoutManagerComponent } from './components/loadout-manager/loadout-manager.component';
 import { CombatDisplayComponent } from './components/combat-display/combat-display.component';
+import { SkillBarComponent } from './components/skill-bar/skill-bar.component';
 import { PlayerInfoPanelComponent } from './components/player-info-panel/player-info-panel.component';
 import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
 import { FeatureUnlockNotificationComponent } from './components/feature-unlock-notification/feature-unlock-notification.component';
@@ -78,6 +79,7 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     ResearchBankComponent,
     LoadoutManagerComponent,
     CombatDisplayComponent,
+    SkillBarComponent,
     PlayerInfoPanelComponent,
     TutorialOverlayComponent,
     FeatureUnlockNotificationComponent,
