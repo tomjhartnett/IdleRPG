@@ -1,6 +1,7 @@
 // Writes IdleRPG's art requests, glossary and presets for the runescape-simulated art tool.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { itemSheets } from './gen-items3.mjs';
 
 const root = process.argv[2];
 mkdirSync(join(root, 'art', 'sheets'), { recursive: true });
@@ -277,6 +278,7 @@ sheets.abilities_02 = { category: 'skills', runtime_dir: 'abilities', cells: she
   const motif = text.replace(/^[^:]+:\s*/, '').replace(/the tile/g, 'the medallion face');
   return [id, noun, MEDALLION(motif)];
 })};
+Object.assign(sheets, itemSheets); // second wave of item sheets
 const SUPERSEDED_TEXT = new Set(); // ids whose glossary line is redrawn by a later sheet
 for (const [id] of sheets.abilities_02.cells) SUPERSEDED_TEXT.add(id);
 

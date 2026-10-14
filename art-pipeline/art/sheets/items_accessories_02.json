@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_accessories_02",
+  "category": "items",
+  "cells": [
+    "acc6_serpentneck",
+    "acc6_discpendant",
+    "acc6_ironcollar",
+    "acc6_tusk",
+    "acc6_cluster",
+    "acc6_moonstone",
+    "acc6_twingem",
+    "acc6_serpentring",
+    "acc6_moonring",
+    "acc6_obsring",
+    "acc6_knuckle",
+    "acc6_crystalring",
+    "acc6_spyglass",
+    "acc6_dragonscale",
+    "acc6_snowglobe",
+    "acc6_cards",
+    "acc6_ship",
+    "acc6_horseshoe",
+    "acc6_leafcloak",
+    "acc6_patchwork",
+    "acc6_ermine",
+    "acc6_batwing",
+    "acc6_sheepskin",
+    "acc6_mistcloak"
+  ],
+  "runtime_dir": "items/accessories",
+  "source_dir": "items/accessories"
+}

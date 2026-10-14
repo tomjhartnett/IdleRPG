@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_leather_mail_02",
+  "category": "items",
+  "cells": [
+    "arm3_tricorn",
+    "arm3_studmantle",
+    "arm3_cuirboilli",
+    "arm3_forearm",
+    "arm3_archer",
+    "arm3_holster",
+    "arm3_chaps",
+    "arm3_riding",
+    "arm3_bascinet",
+    "arm3_scaleepaulets",
+    "arm3_scalemail",
+    "arm3_scalecuffs",
+    "arm3_chaingloves",
+    "arm3_ringbelt",
+    "arm3_scaleleggings",
+    "arm3_scaleboots",
+    "acc3_featherback",
+    "acc3_scarlet",
+    "acc3_pelt",
+    "acc3_hoodedmantle",
+    "shd2_buckler",
+    "shd2_kite",
+    "shd2_tower",
+    "shd2_oval"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_leather_mail_03",
+  "category": "items",
+  "cells": [
+    "arm4_banditmask",
+    "arm4_fringe",
+    "arm4_hidevest",
+    "arm4_lacebracers",
+    "arm4_leathergaunts",
+    "arm4_wideb",
+    "arm4_hidepants",
+    "arm4_moccasins",
+    "arm4_spangen",
+    "arm4_ringshoulders",
+    "arm4_haubergeon",
+    "arm4_chainbracers",
+    "arm4_mailgauntlets",
+    "arm4_mailskirt",
+    "arm4_mailtrousers",
+    "arm4_chaingreaves",
+    "acc5_lantern",
+    "acc5_pocketwatch",
+    "acc5_bellcharm",
+    "acc5_map",
+    "acc5_greencloak",
+    "acc5_backpack",
+    "acc5_shortcloak",
+    "acc5_bearskin"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

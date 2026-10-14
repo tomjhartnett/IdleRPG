@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_plate_cloth_04",
+  "category": "items",
+  "cells": [
+    "arm5_closehelm",
+    "arm5_spikedpauldron",
+    "arm5_corselet",
+    "arm5_platecuffs",
+    "arm5_clawgauntlets",
+    "arm5_warbelt",
+    "arm5_poleyns",
+    "arm5_steelshoes",
+    "arm5_headscarf",
+    "arm5_capelet",
+    "arm5_coat",
+    "arm5_bandages",
+    "arm5_wrapgloves",
+    "arm5_tasselbelt",
+    "arm5_harem",
+    "arm5_clothboots",
+    "acc5_emeraldcollar",
+    "acc5_claws",
+    "acc5_coral",
+    "acc5_obsidian",
+    "acc5_topaz",
+    "acc5_knotring",
+    "acc5_amethyst",
+    "acc5_copper"
+  ],
+  "runtime_dir": "items/armor",
+  "source_dir": "items/armor"
+}

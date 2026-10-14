@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_items_weapons_02",
+  "category": "items",
+  "cells": [
+    "wpn2_sabre",
+    "wpn2_gladius",
+    "wpn2_bastard",
+    "wpn2_estoc",
+    "wpn2_zweihander",
+    "wpn2_rondel",
+    "wpn2_poniard",
+    "wpn2_tanto",
+    "wpn2_katar",
+    "wpn2_throwing",
+    "wpn2_sica",
+    "wpn2_pernach",
+    "wpn2_warpick",
+    "wpn2_spiked",
+    "wpn2_knobbed",
+    "wpn2_bludgeon",
+    "shd2_targe",
+    "shd2_heater",
+    "acc4_wintercloak",
+    "acc4_hoodedcloak",
+    "acc4_amber",
+    "acc4_diamond",
+    "acc4_luckycoin",
+    "acc4_dice"
+  ],
+  "runtime_dir": "items/weapons",
+  "source_dir": "items/weapons"
+}
