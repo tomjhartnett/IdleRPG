@@ -57,55 +57,27 @@ Wave 1 (parallel): L1 engine (Opus) · L2 persistence · L3 progression · L4 UI
 Wave 2: classes and skills · set and prestige engine effects · zones and roster with art · game feel · offline progress.
 Wave 3: set-bonus effects · balance pass with the simulation · docs. (The retention layer landed in wave 1.)
 
-## State (2026-10-14, end of day)
+## State (2026-10-14, unlock ladder done)
 
-- `claude/overhaul` tip 144d67b. `master` = ec583fc/fdbf450 (merge of overhaul at that time; gate 1328/1328 + prod
-  build). Everything after that is on overhaul only. Nothing pushed (owner's call: `git push origin master`).
-- Since the master merge (all on overhaul, targeted specs + live compile only, owner rule "fast tests only"):
-  - Bestiary "How it works" always expanded; set-token roll shows the piece's icon.
-  - Gate bosses fixed per run: seeded by (completed runs, gate level, class), same name/stats/weapon (5712b8f).
-  - Endgame (merge/endgame, 701/701 targeted specs): Prestige Paragon levels (500*1.15^n, after all 15 tiers;
-    handoffs/paragon.md), Relic awakening (+20%/star, 5*1.5^n relic materials from bosses) and a 2nd relic slot
-    at reforge rank 3 (handoffs/relic-awakening.md), Set mastery (+2%/level, 100*1.2^n kills in a full set) and
-    Ancient pieces (+25%, gold frame, from the 15-token roll once a set is complete; handoffs/set-mastery.md).
-    Merge fixes b17c98a: Ancient + own +N kept when set pieces are re-made; SetMasteryService made at app start.
-  - Journal tab moved next to Combat (144d67b).
-- Next master merge: run the full gate (`npx ng test --watch=false`, `npx ng build`) first; ask the owner.
+- `claude/overhaul` tip 4a3b425 (+ this PLAN commit). Full gate on it: `ng test` 1362/1362, `ng build` (prod) EXIT 0.
+  `master` = ec583fc/fdbf450 (older overhaul merge). Nothing pushed (owner's call). Next master merge: ask the owner.
+- Earlier on overhaul since the master merge: Bestiary "How it works", set-token roll icon, fixed gate bosses (5712b8f),
+  endgame (Paragon, Relic awakening + 2nd relic slot, Set mastery + Ancient; handoffs paragon/relic-awakening/set-mastery),
+  Journal next to Combat.
+- Unlock ladder (owner-confirmed 2026-10-14), lifetime-peak based, old saves sync silently on load:
+  start Combat/Journal/Sets · 10 Bestiary · 25 Relics · 50 Skills · 100 Smithing · 150 Research · 200 Prestige ·
+  300 Set mastery + Ancient · 400 Relic awakening · 800 Paragon. Handoffs: unlock-core, unlock-ui, unlock-mechanics,
+  unlock-sim, unlock-advisor. Locked mechanics gain nothing new; earned progress keeps applying. Paragon XP waits in
+  the pool; relic materials still accrue; a completed set's 15-token roll is disabled before 300 (tokens bank).
+- Balance report after the ladder (sim, seeds 1-5): first wall L50 for every class (was ~75-100), reforge walls
+  50/125/150/150, to-old-wall 63%/61%/95% (rank 3 barely faster). "Gold sink unused" x5 is expected (smithing at 100).
+  Sim does not model prestige/mastery/awakening/paragon. One seed shows wall 0 at rank 3 (sim glitch, not chased).
 
-## NEXT: unlock ladder (owner request 2026-10-14, not started)
+## NEXT (owner to choose)
 
-Owner: walls around 350-400; "delay the mechanics out so each unlock feels like it helps your plateau"; "like lvl
-10, 25, 100, 200, 400, 800"; "bestiary and relics should be #1 and #2, then skills"; "journal starts unlocked" (done,
-it is ungated) and "maybe sets also from the start"; "rest get unlocked later in an order you think is good".
-Owner likes "fast segments into grind to next achievement, repeat".
-
-Proposed ladder (confirm the 50/100/150 steps with the owner if unsure; the order is fixed by the owner):
-| Level | Unlock | Why there |
-|---|---|---|
-| start | Combat, Journal, Sets | owner |
-| 10 | Bestiary | owner #1 |
-| 25 | Relics | owner #2 |
-| 50 | Skills | owner #3; banked skill points spend in one burst |
-| 100 | Smithing | lands on the rank-0 wall (~100); banked gold buys a burst of +N |
-| 150 | Research | banked research credits burst |
-| 200 | Prestige | |
-| 300 | Set mastery + Ancient | |
-| 400 | Relic awakening | owner's current wall; relic materials bank from bosses before it |
-| 800 | Paragon | prestige XP banks in the pool until then |
-
-Work, in `src/app/services/feature-unlock.service.ts` (UNLOCK_LEVELS, FeatureUnlocks):
-1. Add flags skills, bestiary, research(already), setMastery, awakening, paragon; drop the `sets` gate (always on).
-2. Unlock against the LIFETIME PEAK level, not the current run level, and on save load run a silent check against
-   the peak so old saves (peak ~380) keep what they have; flags already true in a save stay true.
-3. Gate the header buttons (`components/header/header.component.html`): Skills, Bestiary, Research by flag.
-4. Gate the new mechanics: paragon XP stays in the pool until unlocked (prestige.service); awakening button and
-   spend (relic-page, relic-manager; materials still accrue); mastery accrual (set-mastery.service) and Ancient roll.
-5. Tutorial/unlock triggers at fixed levels in `combat-manager.service.ts` (~line 477: newLevel === 5/10/50) and
-   the next-goal advisor must follow the new levels.
-6. Sim (`simulation/sim-engine.ts`): spendGoldOnSmithing / spendResearchCredits / skill spending must respect the
-   unlock flags (today it spends from level 1). Then re-run `balance-report.spec.ts` and re-tune or re-bound the
-   wall assertions in `sim-engine.spec.ts`; expect lower early walls (smithing moves from 5 to 100).
-7. Specs: feature-unlock.service.spec, header spec, a save-migration spec (old save with peak 380).
+- Play-feel of the 50 -> 125 -> 150 -> 150 rhythm; possible lever: a per-rank XP/gold boost in the 100-150 band.
+- Owner question open: should a completed set's token roll give something before level 300?
+- Master merge (gate is green on 4a3b425).
 
 ## Open follow-ups
 
