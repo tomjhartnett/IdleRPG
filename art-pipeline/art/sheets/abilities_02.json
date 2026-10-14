@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_abilities_02",
+  "category": "skills",
+  "cells": [
+    "abl_heroic_strike",
+    "abl_iron_defense",
+    "abl_masterful_strikes",
+    "abl_battle_shout",
+    "abl_second_wind",
+    "abl_backstab",
+    "abl_poison_blade",
+    "abl_evasive_maneuvers",
+    "abl_keen_eye",
+    "abl_shadowstep",
+    "abl_fireball",
+    "abl_frost_nova",
+    "abl_mana_surge",
+    "abl_arcane_intellect",
+    "abl_ice_barrier",
+    "abl_healing_touch",
+    "abl_smite",
+    "sts_poisoned",
+    "sts_burning",
+    "sts_frozen",
+    "sts_shielded",
+    "sts_hasted",
+    "sts_bleeding",
+    "sts_weakened"
+  ],
+  "runtime_dir": "abilities",
+  "source_dir": "abilities"
+}

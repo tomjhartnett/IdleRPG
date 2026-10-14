@@ -484,99 +484,99 @@
     },
     "abl_heroic_strike": {
       "noun": "slash",
-      "text": "Heroic Strike: a gleaming sword cutting a blazing red-orange arc across the tile"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a gleaming sword cutting a blazing red-orange arc across the medallion face, seen from the front"
     },
     "abl_iron_defense": {
       "noun": "shield wall",
-      "text": "Iron Defense: a heavy steel shield seen head-on, glowing with a silver-white protective light"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a heavy steel shield seen head-on, glowing with a silver-white protective light, seen from the front"
     },
     "abl_masterful_strikes": {
       "noun": "crossed swords",
-      "text": "Masterful Strikes: two crossed swords throwing bright golden sparks where the blades meet"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with two crossed swords throwing bright golden sparks where the blades meet, seen from the front"
     },
     "abl_battle_shout": {
       "noun": "war horn",
-      "text": "Battle Shout: a curved war horn blasting a visible red shockwave of sound"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a curved war horn blasting a visible red shockwave of sound, seen from the front"
     },
     "abl_second_wind": {
       "noun": "gust",
-      "text": "Second Wind: a swirling green gust of wind spiralling upward around a clenched armoured fist"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a swirling green gust of wind spiralling upward around a clenched armoured fist, seen from the front"
     },
     "abl_backstab": {
       "noun": "dagger strike",
-      "text": "Backstab: a dagger plunging downward out of deep purple shadow, a glint on the blade"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a dagger plunging downward out of deep purple shadow, a glint on the blade, seen from the front"
     },
     "abl_poison_blade": {
       "noun": "poisoned blade",
-      "text": "Poison Blade: a curved blade dripping bright green venom, drops falling"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a curved blade dripping bright green venom, drops falling, seen from the front"
     },
     "abl_evasive_maneuvers": {
       "noun": "blur",
-      "text": "Evasive Maneuvers: a dark figure dodging sideways, leaving three fading afterimages"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a dark figure dodging sideways, leaving three fading afterimages, seen from the front"
     },
     "abl_keen_eye": {
       "noun": "eye",
-      "text": "Keen Eye: a single fierce golden eye with a sharp narrow pupil, glowing"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a single fierce golden eye with a sharp narrow pupil, glowing, seen from the front"
     },
     "abl_shadowstep": {
       "noun": "footprints",
-      "text": "Shadowstep: glowing violet footprints fading into swirling black smoke"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with glowing violet footprints fading into swirling black smoke, seen from the front"
     },
     "abl_fireball": {
       "noun": "fireball",
-      "text": "Fireball: a roaring ball of orange and yellow fire hurtling forward with a flaming tail"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a roaring ball of orange and yellow fire hurtling forward with a flaming tail, seen from the front"
     },
     "abl_frost_nova": {
       "noun": "ice ring",
-      "text": "Frost Nova: a ring of jagged ice spikes bursting outward from a bright blue centre"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a ring of jagged ice spikes bursting outward from a bright blue centre, seen from the front"
     },
     "abl_mana_surge": {
       "noun": "vortex",
-      "text": "Mana Surge: a spiralling vortex of glowing blue mana energy"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a spiralling vortex of glowing blue mana energy, seen from the front"
     },
     "abl_arcane_intellect": {
       "noun": "open hand",
-      "text": "Arcane Intellect: an open palm with a floating glowing violet arcane orb above it"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with an open palm with a floating glowing violet arcane orb above it, seen from the front"
     },
     "abl_ice_barrier": {
       "noun": "ice dome",
-      "text": "Ice Barrier: a faceted dome of pale blue ice crystals glowing from within"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a faceted dome of pale blue ice crystals glowing from within, seen from the front"
     },
     "abl_healing_touch": {
       "noun": "glowing hands",
-      "text": "Healing Touch: two cupped hands holding warm golden-green healing light"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with two cupped hands holding warm golden-green healing light, seen from the front"
     },
     "abl_smite": {
       "noun": "light beam",
-      "text": "Smite: a column of brilliant golden light striking down from above into the ground"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a column of brilliant golden light striking down from above into the ground, seen from the front"
     },
     "sts_poisoned": {
       "noun": "venom drop",
-      "text": "Poisoned status: a big glistening drop of green venom with bubbles"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a big glistening drop of green venom with bubbles, seen from the front"
     },
     "sts_burning": {
       "noun": "flame",
-      "text": "Burning status: a single tall licking orange flame"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a single tall licking orange flame, seen from the front"
     },
     "sts_frozen": {
       "noun": "ice block",
-      "text": "Frozen status: a cube of solid blue ice with frost cracks"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a cube of solid blue ice with frost cracks, seen from the front"
     },
     "sts_shielded": {
       "noun": "bubble",
-      "text": "Shielded status: a translucent glowing golden bubble"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a translucent glowing golden bubble, seen from the front"
     },
     "sts_hasted": {
       "noun": "winged boot",
-      "text": "Hasted status: a boot with small white wings at the heel, speed lines behind it"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a boot with small white wings at the heel, speed lines behind it, seen from the front"
     },
     "sts_bleeding": {
       "noun": "blood drops",
-      "text": "Bleeding status: three falling drops of dark red blood"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with three falling drops of dark red blood, seen from the front"
     },
     "sts_weakened": {
       "noun": "broken sword",
-      "text": "Weakened status: a steel sword snapped in two, the pieces falling apart"
+      "text": "a round ornate bronze medallion with a raised rim, its face painted with a steel sword snapped in two, the pieces falling apart, seen from the front"
     },
     "rel_totem_of_precision": {
       "noun": "carved totem",
@@ -769,6 +769,102 @@
     "ui_danger": {
       "noun": "skull",
       "text": "a cracked bleached skull with dark eye sockets"
+    },
+    "crt_treant": {
+      "noun": "treant",
+      "text": "a corrupted treant: a walking gnarled tree with a bark face, glowing purple eyes and root legs, facing toward the viewer's left"
+    },
+    "crt_wisp": {
+      "noun": "wisp",
+      "text": "a will-o'-wisp: a small floating ball of pale green spirit flame with a faint face, facing toward the viewer's left"
+    },
+    "crt_naga": {
+      "noun": "naga",
+      "text": "a naga warrior: a serpent-tailed humanoid with blue scales, a scaled breastplate and a trident, facing toward the viewer's left"
+    },
+    "crt_satyr": {
+      "noun": "satyr",
+      "text": "a satyr: a goat-legged horned humanoid with a curved dagger and a leather vest, facing toward the viewer's left"
+    },
+    "crt_owlbear": {
+      "noun": "owlbear",
+      "text": "an owlbear: a huge bear with an owl's feathered head and beak, rearing up, facing toward the viewer's left"
+    },
+    "crt_basilisk": {
+      "noun": "basilisk",
+      "text": "a basilisk: a squat eight-legged lizard with spiky green scales and glowing yellow eyes, facing toward the viewer's left"
+    },
+    "crt_ogre": {
+      "noun": "ogre",
+      "text": "an ogre: a fat grey-skinned giant brute with one tusk, a loincloth and a tree-trunk club, facing toward the viewer's left"
+    },
+    "crt_orc": {
+      "noun": "orc",
+      "text": "an orc warrior: a green-skinned muscular warrior with tusks, spiked iron armour and a cleaver, facing toward the viewer's left"
+    },
+    "crt_lizardman": {
+      "noun": "lizardman",
+      "text": "a lizardman: an upright reptile warrior with a bone spear and a hide shield, facing toward the viewer's left"
+    },
+    "crt_wyvern": {
+      "noun": "wyvern",
+      "text": "a wyvern: a two-legged green dragon with bat wings folded close and a barbed tail curled around it, facing toward the viewer's left"
+    },
+    "crt_manticore": {
+      "noun": "manticore",
+      "text": "a manticore: a lion with leathery wings and a curled scorpion tail, crouched, facing toward the viewer's left"
+    },
+    "crt_beetle": {
+      "noun": "beetle",
+      "text": "a giant armoured beetle with a shiny black-green shell and big mandibles, facing toward the viewer's left"
+    },
+    "crt_minotaur": {
+      "noun": "minotaur",
+      "text": "a minotaur: a bull-headed giant warrior with a double-bladed axe, facing toward the viewer's left"
+    },
+    "crt_cyclops": {
+      "noun": "cyclops",
+      "text": "a cyclops: a one-eyed giant with a fur cloak and a stone club, facing toward the viewer's left"
+    },
+    "crt_gorgon": {
+      "noun": "gorgon",
+      "text": "a gorgon: a fully armoured serpent-haired woman with a snake tail, holding a bow, facing toward the viewer's left"
+    },
+    "crt_chimera": {
+      "noun": "chimera",
+      "text": "a chimera: a beast with a lion's body, a goat head on its back and a snake for a tail, facing toward the viewer's left"
+    },
+    "crt_crystal_golem": {
+      "noun": "crystal golem",
+      "text": "a crystal golem: a hulking humanoid of jagged violet crystals, facing toward the viewer's left"
+    },
+    "crt_phoenix": {
+      "noun": "phoenix",
+      "text": "a phoenix: a great bird of flame with spread burning wings, facing toward the viewer's left"
+    },
+    "crt_wraith": {
+      "noun": "wraith",
+      "text": "a wraith: a hooded floating shadow in tattered black robes with glowing blue eyes and a scythe, facing toward the viewer's left"
+    },
+    "crt_mummy": {
+      "noun": "mummy",
+      "text": "a mummy: a shambling undead wrapped in old bandages with glowing eyes, facing toward the viewer's left"
+    },
+    "crt_vampire": {
+      "noun": "vampire",
+      "text": "a vampire lord: a pale nobleman in a high-collared black and red cloak, facing toward the viewer's left"
+    },
+    "crt_dwarf": {
+      "noun": "dwarf",
+      "text": "a dwarf berserker: a stout bearded warrior with two axes and a horned helmet, facing toward the viewer's left"
+    },
+    "crt_crab": {
+      "noun": "crab",
+      "text": "a giant crab with a barnacled red shell and huge raised claws, facing toward the viewer's left"
+    },
+    "crt_floating_eye": {
+      "noun": "floating eye",
+      "text": "a floating eye monster: a big hovering eyeball with a toothy mouth and short tentacles beneath, facing toward the viewer's left"
     }
   }
 }

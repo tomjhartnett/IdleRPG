@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "sheet_id": "sheet_abilities_02",
+  "attributions": [
+    {
+      "id": "abl_arcane_intellect",
+      "path": "runtime/abilities/abl_arcane_intellect.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r3c2",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "122238f72abf13942d890b60dfe2dd484655d8251c2ae84e8d8aac12d999c31d",
+      "dev_only": false
+    },
+    {
+      "id": "abl_backstab",
+      "path": "runtime/abilities/abl_backstab.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r1c6",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "af52c89493f55f50864c195efe95d197d771b7b74e3b5257460afac78f61659f",
+      "dev_only": false
+    },
+    {
+      "id": "abl_battle_shout",
+      "path": "runtime/abilities/abl_battle_shout.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r1c4",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "6d9ca68087395cd0488950003b4aa9d2f7569dd0e229477147fa9a5246ee8b99",
+      "dev_only": false
+    },
+    {
+      "id": "abl_evasive_maneuvers",
+      "path": "runtime/abilities/abl_evasive_maneuvers.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r2c2",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "c26e19a223de8ab53bb8b24ef57b6fadf299583c0f5793c7d7d9ebbcda8d66cf",
+      "dev_only": false
+    },
+    {
+      "id": "abl_fireball",
+      "path": "runtime/abilities/abl_fireball.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r2c5",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "a52d82e8c52e7b42502ece5c6a128512f4500227d9e3945e32a80985db7af270",
+      "dev_only": false
+    },
+    {
+      "id": "abl_frost_nova",
+      "path": "runtime/abilities/abl_frost_nova.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r2c6",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "b6d81151e3b2688d4e9bbbcda7e408583e2ab9b5e5694579a1c6e6de586fcbac",
+      "dev_only": false
+    },
+    {
+      "id": "abl_healing_touch",
+      "path": "runtime/abilities/abl_healing_touch.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r3c4",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "d9455a9576fbe6369c09ed495496265808d9fbbcea119c69558d98e8cf4f62e2",
+      "dev_only": false
+    },
+    {
+      "id": "abl_heroic_strike",
+      "path": "runtime/abilities/abl_heroic_strike.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r1c1",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "cb090a9ac04a4e65e5fd2600edbd21c3ac4325367a421d1d66b10bd3a2656c9e",
+      "dev_only": false
+    },
+    {
+      "id": "abl_ice_barrier",
+      "path": "runtime/abilities/abl_ice_barrier.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r3c3",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "f68e3089d8c8f6e669a05bfbc65523571753665717ef5a2b386f5c0e713ab78f",
+      "dev_only": false
+    },
+    {
+      "id": "abl_iron_defense",
+      "path": "runtime/abilities/abl_iron_defense.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r1c2",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "054c5068cec0404ebd0c2d9acd93be57cc92798b684c9a9fff1a4162d45028bf",
+      "dev_only": false
+    },
+    {
+      "id": "abl_keen_eye",
+      "path": "runtime/abilities/abl_keen_eye.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r2c3",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "e030adcc22775fd6a5eff800bfc184e90588e75452b1490b81e2340626a0d250",
+      "dev_only": false
+    },
+    {
+      "id": "abl_mana_surge",
+      "path": "runtime/abilities/abl_mana_surge.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r3c1",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "1169804eace59ca0c47360ac0deb3885e66ee1bf73769f4bc58fc623b89833d8",
+      "dev_only": false
+    },
+    {
+      "id": "abl_masterful_strikes",
+      "path": "runtime/abilities/abl_masterful_strikes.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r1c3",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "20a1f1865e44218eeeb623253534e381f6543e78d1b0ef845c814b4619566660",
+      "dev_only": false
+    },
+    {
+      "id": "abl_poison_blade",
+      "path": "runtime/abilities/abl_poison_blade.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r2c1",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "81a8eb0c64034963ed691d5532d77ae43333363ca9897b9e6b8517aec729b412",
+      "dev_only": false
+    },
+    {
+      "id": "abl_second_wind",
+      "path": "runtime/abilities/abl_second_wind.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r1c5",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "c785705b8a2f63c1839b569a5b54a8e96a057fd23e616efcf6db8356805a2c85",
+      "dev_only": false
+    },
+    {
+      "id": "abl_shadowstep",
+      "path": "runtime/abilities/abl_shadowstep.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r2c4",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "5d45d13f3c99db93b33ce53f7ada01e63aa0d796802cf6b827d42c74b3d920d2",
+      "dev_only": false
+    },
+    {
+      "id": "abl_smite",
+      "path": "runtime/abilities/abl_smite.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r3c5",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "3d7ba1a300695f7a485ae3f02338563fa45b2e8e57dc6d11961c2ccb80dfbef1",
+      "dev_only": false
+    },
+    {
+      "id": "sts_bleeding",
+      "path": "runtime/abilities/sts_bleeding.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r4c5",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "62adcadf43db9ab9eae6151e3a15ed74352fda1822641e1ed17fb2b9d7932754",
+      "dev_only": false
+    },
+    {
+      "id": "sts_burning",
+      "path": "runtime/abilities/sts_burning.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r4c1",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "7739165e436377c84c747139a05c4a9e9def29194297cb8defe7bd508b9ccca4",
+      "dev_only": false
+    },
+    {
+      "id": "sts_frozen",
+      "path": "runtime/abilities/sts_frozen.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r4c2",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "f3d52c57d4112486098a306d7145dfd04e86142565b24eb82fae37374b2648f5",
+      "dev_only": false
+    },
+    {
+      "id": "sts_hasted",
+      "path": "runtime/abilities/sts_hasted.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r4c4",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "7baff6926d67e2059c9318465becb070d98a8f09554a19b07c381b302f855487",
+      "dev_only": false
+    },
+    {
+      "id": "sts_poisoned",
+      "path": "runtime/abilities/sts_poisoned.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r3c6",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "819a29aa330af6793f337f8496e6f1a07b57cc20225e33934fbb94d7461216f6",
+      "dev_only": false
+    },
+    {
+      "id": "sts_shielded",
+      "path": "runtime/abilities/sts_shielded.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r4c3",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "2cab19de3d6ac80183e9f6e3b6783fd09b2be0c0fdf472e7f5bf4f5bd1f4a44e",
+      "dev_only": false
+    },
+    {
+      "id": "sts_weakened",
+      "path": "runtime/abilities/sts_weakened.png",
+      "provenance": "generated",
+      "license": "Generated-Withermark",
+      "author": "Withermark project, generated with gpt-image-2-2026-04-21 (OpenAI image API)",
+      "source": {
+        "request": "art/sheets/abilities_02.json",
+        "sheet": "assets/source_sheets/abilities/sheet_abilities_02_v01_raw.png",
+        "cell": "r4c6",
+        "history": {
+          "time": "2026-10-14T05:09:20.756Z",
+          "prompt_hash": "af0b7f73a6ca0e7fa14f7649e2e93cda2d85d1443482e120c64e658a6929509d",
+          "model": "gpt-image-2-2026-04-21"
+        }
+      },
+      "modifications": "cut on the measured grid, fitted at one shared scale and written at 256 px; keying: painted checkerboard, whole sheet then per cell",
+      "sha256": "7f543a2945ded6795c06b9a5b59ab90bf109df1ee414c1edeb06fca069e3ce05",
+      "dev_only": false
+    }
+  ]
+}
