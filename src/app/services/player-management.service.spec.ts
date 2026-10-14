@@ -410,6 +410,36 @@ describe('PlayerManagementService', () => {
     });
   });
 
+  describe('Skills gate (fightAbilitySetup is the single gate)', () => {
+    it('sends no abilities before the Skills unlock, but still sends mana', () => {
+      service.player.level = 30;
+      service.checkUnlocks();
+      expect(service.skillsUnlocked).toBeFalse();
+      const setup = service.fightAbilitySetup();
+      expect(setup.abilities).toEqual([]);
+      expect(setup.maxMana).toBe(service.player.maxMana);
+    });
+
+    it('sends abilities once the lifetime peak reaches the Skills unlock', () => {
+      service.player.level = 50;
+      service.checkUnlocks();
+      expect(service.skillsUnlocked).toBeTrue();
+      expect(service.fightAbilitySetup().abilities.length).toBeGreaterThan(0);
+    });
+
+    it('a reforged run has its skills from fight one (unlock, peak and ranks survive)', () => {
+      service.player.level = 50;
+      service.player.peakLevel = 50; // Player.addExp bumps the peak in play
+      service.checkUnlocks();
+      service.player.skillLevels = { heroic_strike: 4 };
+      service.upgradeWeapon();
+      expect(service.player.level).toBeLessThan(50);
+      expect(service.player.peakLevel).toBeGreaterThanOrEqual(50);
+      expect(service.skillsUnlocked).toBeTrue();
+      expect(service.fightAbilitySetup().abilities.map(a => a.id)).toContain('heroic_strike');
+    });
+  });
+
   describe('Weapon upgrade', () => {
     it('should check if can upgrade weapon', () => {
       const canUpgrade = service.canUpgradeWeapon;
@@ -723,6 +753,7 @@ describe('PlayerManagementService', () => {
 
     it('skill-level bonus raises the ability ranks sent to the engine and is capped', () => {
       service.player.level = 50;
+      service.checkUnlocks(); // abilities reach the engine only after the Skills unlock
       equipSet('elementalists_wrath', 1);
       const spec0 = service.fightAbilitySetup().abilities;
       equipSet('elementalists_wrath', 6);

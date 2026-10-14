@@ -440,7 +440,11 @@ export class PlayerManagementService {
     }
   }
 
-  /** The player's castable abilities and mana for the next fight. */
+  /**
+   * The player's castable abilities and mana for the next fight. The single Skills gate:
+   * no abilities (or class passives from skills) until the Skills unlock, so live combat,
+   * the skill bar and the sim cannot drift apart.
+   */
   fightAbilitySetup(): FightAbilitySetup {
     const p = this.player;
     const atk = this.attacks[0];
@@ -451,10 +455,10 @@ export class PlayerManagementService {
       ? (raw.minDmg + raw.maxDmg) / 2 * (1 + p.intellect / 1000) * (1 + passives.spellDamagePercent)
       : p.level;
     return {
-      abilities: buildAbilitySpecs({
+      abilities: this.skillsUnlocked ? buildAbilitySpecs({
         classId: p.classId, level: p.level, skillLevels: this.effectiveSkillLevels(p),
         maxHp: p.maxHp, maxMana: p.maxMana, physicalHit, spellHit
-      }),
+      }) : [],
       mana: p.currentMana,
       maxMana: p.maxMana,
       manaRegenPerSecond: manaRegenPerSecond(p.level, p.spirit),

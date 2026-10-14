@@ -12,7 +12,7 @@ describe('SkillBarComponent', () => {
     abilityReadyAt: { fireball: 13, healing_touch: 0 }
   };
   const combat: any = { engine, recentAbilityEvents: [{ type: 'ability', id: 'healing_touch', timestamp: Date.now() }] };
-  const players: any = { fightAbilitySetup: () => ({ abilities: [] }) };
+  const players: any = { skillsUnlocked: true, fightAbilitySetup: () => ({ abilities: [] }) };
 
   it('shows active skills with cooldown, mana and cast state, and hides passives', () => {
     combat.recentAbilityEvents[0].timestamp = Date.now(); // stamp at test time: the flash lasts 450ms
@@ -30,5 +30,16 @@ describe('SkillBarComponent', () => {
     const bar = new SkillBarComponent(combat, players);
     expect(bar.sweepStyle({ sweep: 0 } as SkillSlot)).toBe('none');
     expect(bar.sweepStyle({ sweep: 0.5 } as SkillSlot)).toContain('180deg');
+  });
+});
+
+describe('SkillBarComponent gate', () => {
+  it('is hidden until the Skills unlock', () => {
+    const combat: any = { engine: null, recentAbilityEvents: [] };
+    const spec = { id: 'fireball', name: 'Fireball', manaCost: 8, cooldownSeconds: 6, effects: [{ kind: 'damage', amount: 1 }] };
+    const players: any = { skillsUnlocked: false, fightAbilitySetup: () => ({ abilities: [spec] }) };
+    expect(new SkillBarComponent(combat, players).slots).toEqual([]);
+    players.skillsUnlocked = true;
+    expect(new SkillBarComponent(combat, players).slots.length).toBe(1);
   });
 });
