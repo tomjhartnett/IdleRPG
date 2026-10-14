@@ -18,6 +18,12 @@
     Each tier unlocks powerful passive abilities—choose one per tier to specialize your build.
   </p>
 
+  <div class="active-bonuses">
+    <strong>Your prestige bonuses:</strong>
+    <span *ngIf="!activeOptions.length"> none yet. Unlock a tier and pick an option.</span>
+    <span *ngFor="let o of activeOptions; let last = last"> {{ o.name }}{{ last ? '' : ',' }}</span>
+  </div>
+
   <!-- path selection -->
   <div *ngIf="!current" class="path-selection">
     <div class="path-card" *ngFor="let p of paths" (click)="selectPath(p.id)">
@@ -27,6 +33,9 @@
         <div class="progress-info">
           <span>Tier {{ p.tierIndex }} / 3</span>
           <span class="xp-spent">{{ p.xpSpent }} XP spent</span>
+        </div>
+        <div class="path-chosen" *ngFor="let t of p.tiers; let i = index">
+          <ng-container *ngIf="i < p.tierIndex">Tier {{ i + 1 }}: {{ chosenName(p, i) || 'choose an option' }}</ng-container>
         </div>
         <button class="unlock-btn" (click)="unlockTier(p.id); $event.stopPropagation()"
                 [disabled]="p.tierIndex >= 3 || availableXP < p.xpToNext">
@@ -70,12 +79,16 @@
           >
             <strong>{{ o.name }}</strong>
             <p>{{ o.description }}</p>
+            <p class="option-state" *ngIf="current.tierIndex > i">
+              {{ current.selectedOptions[i] === o.id ? 'Active' : 'Click to switch to this option' }}
+            </p>
+            <p class="option-state" *ngIf="current.tierIndex <= i">Unlocks with Tier {{ i + 1 }} ({{ tierCost(i) }} XP)</p>
           </div>
         </div>
       </div>
     </div>
 
-    <button class="reset-btn" (click)="resetProgress()">Reset & Refund Path ({{ current.xpSpent }} XP)</button>
+    <button class="reset-btn" (click)="resetProgress()">Respec Path (refunds {{ refundFor(current) }} of {{ current.xpSpent }} XP, 75%)</button>
   </div>
 </div>
 

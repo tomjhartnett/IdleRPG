@@ -1,13 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {PrestigeOption, PrestigePath, PrestigeService} from "../../services/prestige.service";
-import {PlayerManagementService} from "../../services/player-management.service";
 
 @Component({
   selector: 'app-prestige-page',
   templateUrl: './prestige-page.component.html',
   styleUrls: ['./prestige-page.component.css']
 })
-export class PrestigePageComponent implements OnInit {
+export class PrestigePageComponent {
   readonly BASE_PRESTIGE_XP = 100;
 
   get paths(): PrestigePath[] {
@@ -26,22 +25,26 @@ export class PrestigePageComponent implements OnInit {
     return this.svc.getAvailableXP();
   }
 
-  constructor(
-    private svc: PrestigeService,
-    private playerService: PlayerManagementService
-  ) {}
+  constructor(private svc: PrestigeService) {}
 
-  ngOnInit() {
-    // Apply initial prestige bonuses
-    this.updatePrestigeBonuses();
+  /** Every option chosen so far, i.e. what the character currently gets from prestige. */
+  get activeOptions(): PrestigeOption[] {
+    return this.svc.getSelectedOptions();
   }
 
-  /**
-   * Update player prestige bonuses
-   */
-  private updatePrestigeBonuses(): void {
-    const bonuses = this.svc.calculatePrestigeBonuses();
-    this.playerService.applyPrestigeBonuses(bonuses);
+  /** XP handed back by a respec of the given path (75% of what was spent). */
+  refundFor(path: PrestigePath): number {
+    return this.svc.getRefundFor(path.id);
+  }
+
+  /** Cost of tier `tierIdx` (0-based) on a path, whether or not it is unlocked yet. */
+  tierCost(tierIdx: number): number {
+    return this.xpRequiredForTier(tierIdx);
+  }
+
+  /** Name of the option chosen for a tier, if any. */
+  chosenName(path: PrestigePath, tierIdx: number): string | undefined {
+    return path.tiers[tierIdx].find(o => o.id === path.selectedOptions[tierIdx])?.name;
   }
 
   /**
@@ -57,17 +60,11 @@ export class PrestigePageComponent implements OnInit {
   }
 
   unlockTier(pathId: string) {
-    const success = this.svc.spendXpOnPath(pathId);
-    if (success) {
-      // Update bonuses after unlocking tier
-      this.updatePrestigeBonuses();
-    }
+    this.svc.spendXpOnPath(pathId);
   }
 
   choose(path: string, tier: number, opt: PrestigeOption) {
     this.svc.chooseOption(path, tier, opt.id);
-    // Update bonuses after choosing option
-    this.updatePrestigeBonuses();
   }
 
   deselectPath() {
@@ -76,7 +73,5 @@ export class PrestigePageComponent implements OnInit {
 
   resetProgress() {
     this.svc.resetProgress();
-    // Update bonuses after reset
-    this.updatePrestigeBonuses();
   }
 }

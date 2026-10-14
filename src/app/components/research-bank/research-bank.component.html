@@ -15,10 +15,10 @@
       <!-- Combat Mastery -->
       <div class="card">
         <h4 class="text-danger">⚔️ Combat Mastery</h4>
-        <p class="text-muted">Increases all damage dealt</p>
+        <p class="text-muted">Increases Strength and Intellect</p>
         <div class="flex justify-between mb-sm">
           <span>Level: {{ getUpgradeLevel('combatMastery') }} / 10</span>
-          <span class="text-success">+{{ getUpgradeBonus('combatMastery') }}% Damage</span>
+          <span class="text-success">+{{ getUpgradeBonus('combatMastery') }}% Strength &amp; Intellect</span>
         </div>
         <div class="progress mb-md">
           <div class="progress-bar progress-bar-danger" [style.width.%]="getUpgradeLevel('combatMastery') * 10"></div>
@@ -27,17 +27,17 @@
           <span class="font-mono">Cost: {{ getCost('combatMastery') }} credits</span>
           <button class="btn btn-danger btn-sm"
                   [disabled]="!canAfford('combatMastery') || getUpgradeLevel('combatMastery') >= 10"
-                  (click)="purchaseUpgrade('combatMastery')">Upgrade</button>
+                  (click)="purchaseUpgrade('combatMastery')">{{ getUpgradeLevel('combatMastery') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
 
       <!-- Defensive Training -->
       <div class="card">
         <h4 class="text-primary">🛡️ Defensive Training</h4>
-        <p class="text-muted">Increases armor and damage reduction</p>
+        <p class="text-muted">Increases Armor and Stamina (max HP)</p>
         <div class="flex justify-between mb-sm">
           <span>Level: {{ getUpgradeLevel('defensiveTraining') }} / 10</span>
-          <span class="text-success">+{{ getUpgradeBonus('defensiveTraining') }}% Defense</span>
+          <span class="text-success">+{{ getUpgradeBonus('defensiveTraining') }}% Armor &amp; Stamina</span>
         </div>
         <div class="progress mb-md">
           <div class="progress-bar" [style.width.%]="getUpgradeLevel('defensiveTraining') * 10"></div>
@@ -46,14 +46,14 @@
           <span class="font-mono">Cost: {{ getCost('defensiveTraining') }} credits</span>
           <button class="btn btn-primary btn-sm"
                   [disabled]="!canAfford('defensiveTraining') || getUpgradeLevel('defensiveTraining') >= 10"
-                  (click)="purchaseUpgrade('defensiveTraining')">Upgrade</button>
+                  (click)="purchaseUpgrade('defensiveTraining')">{{ getUpgradeLevel('defensiveTraining') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
 
       <!-- Treasure Hunter -->
       <div class="card">
         <h4 class="text-warning">💰 Treasure Hunter</h4>
-        <p class="text-muted">Increases gold gained from kills</p>
+        <p class="text-muted">Increases gold from every source</p>
         <div class="flex justify-between mb-sm">
           <span>Level: {{ getUpgradeLevel('treasureHunter') }} / 10</span>
           <span class="text-success">+{{ getUpgradeBonus('treasureHunter') }}% Gold</span>
@@ -65,7 +65,7 @@
           <span class="font-mono">Cost: {{ getCost('treasureHunter') }} credits</span>
           <button class="btn btn-warning btn-sm"
                   [disabled]="!canAfford('treasureHunter') || getUpgradeLevel('treasureHunter') >= 10"
-                  (click)="purchaseUpgrade('treasureHunter')">Upgrade</button>
+                  (click)="purchaseUpgrade('treasureHunter')">{{ getUpgradeLevel('treasureHunter') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
 
@@ -84,7 +84,7 @@
           <span class="font-mono">Cost: {{ getCost('quickLearner') }} credits</span>
           <button class="btn btn-success btn-sm"
                   [disabled]="!canAfford('quickLearner') || getUpgradeLevel('quickLearner') >= 10"
-                  (click)="purchaseUpgrade('quickLearner')">Upgrade</button>
+                  (click)="purchaseUpgrade('quickLearner')">{{ getUpgradeLevel('quickLearner') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
     </div>

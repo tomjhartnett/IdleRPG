@@ -4,11 +4,22 @@ import {MONSTER_AFFIX_BONUSES, MonsterBonus, Player} from "../models/entity.mode
 import {InventorySet} from "../models/inventory-set.model";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Skill} from "../models/skill.model";
-import {Subject, take} from "rxjs";
+import {Subject} from "rxjs";
 import {Relic, RelicManagerService} from "./relic-manager.service";
 import {createEmptyVault, SetVault} from "../models/set-vault.model";
 import {TutorialService} from "./tutorial.service";
 import {RebirthPreview, estimateRecoverySeconds} from "../models/rebirth-preview.model";
+import {PrestigeService} from "./prestige.service";
+import {FeatureUnlockService, FeatureUnlocks} from "./feature-unlock.service";
+import {calculateSetStatBonuses, getActiveSetBonuses, ITEM_SETS} from "../models/item-set.model";
+
+/** Highest level a research upgrade can reach. */
+export const MAX_RESEARCH_LEVEL = 10;
+
+/** Phoenix Feather can never lift the starting level above this share of the last run's peak. */
+export const PHOENIX_PEAK_CAP = 0.5;
+
+type BonusBlock = Partial<Record<string, {flat: number, percent: number}>>;
 
 @Injectable({
   providedIn: 'root'
@@ -21,9 +32,22 @@ export class PlayerManagementService {
   bestiary: Record<string, number> = {};  // key = suffix, value = count
   highestMonsterLevelKilled = 0;  // Anti-farming: only count kills above this level
   gold = 0;
-  smithingUnlocked = false;
-  relicsUnlocked   = false;
-  prestigeUnlocked   = false;
+
+  // Feature unlocks live in FeatureUnlockService (the single source of truth). These
+  // keep their old names because the header and the save format use them.
+  get smithingUnlocked(): boolean { return this.featureUnlock.isUnlocked('smithing'); }
+  set smithingUnlocked(v: boolean) { this.setUnlock('smithing', v); }
+  get relicsUnlocked(): boolean { return this.featureUnlock.isUnlocked('relics'); }
+  set relicsUnlocked(v: boolean) { this.setUnlock('relics', v); }
+  get prestigeUnlocked(): boolean { return this.featureUnlock.isUnlocked('prestige'); }
+  set prestigeUnlocked(v: boolean) { this.setUnlock('prestige', v); }
+
+  private setUnlock(feature: keyof FeatureUnlocks, value: boolean): void {
+    const data = this.featureUnlock.getSaveData();
+    if (data[feature] === !!value) return;
+    data[feature] = !!value;
+    this.featureUnlock.loadSaveData(data);
+  }
 
   // Set Conversion System
   setTokens = 0;
@@ -129,7 +153,7 @@ export class PlayerManagementService {
     const nextTier = this.nextWeaponTier;
     if (!weapon || !nextTier) return null;
 
-    const bonusStartingLevels = Math.floor(this.relicService.totalRebirthBonus / 5);
+    const bonusStartingLevels = this.rebirthBonusLevels(Math.max(previousPeakLevel, this.player.level));
     const projectedStartingLevel = 1 + bonusStartingLevels;
 
     const currentStartingDps = this.currentDps;
@@ -183,18 +207,17 @@ export class PlayerManagementService {
   constructor(
     private itemGeneratorService: ItemGeneratorService,
     private relicService: RelicManagerService,
-    private tutorialService: TutorialService
+    private tutorialService: TutorialService,
+    private prestigeService: PrestigeService = new PrestigeService(),
+    private featureUnlock: FeatureUnlockService = new FeatureUnlockService()
   ) {
     let items: Item[] = [];
     items.push(itemGeneratorService.generateItem(3, "Epic", "Main Hand"));
     this.player = new Player(new InventorySet(items));
 
-    // Whenever you change equip or a relic ascends, recompute relicBonuses
-    this.relicService.getEquipped()
-      .subscribe(() => this.updatePlayerRelicBonuses());
-
-    this.relicService.ascended$
-      .subscribe(() => this.updatePlayerRelicBonuses());
+    // Any relic level-up, equip or ascension, and any prestige change, rebuilds every block.
+    this.relicService.changed$.subscribe(() => this.updateAllBonuses());
+    this.prestigeService.changed$.subscribe(() => this.updateAllBonuses());
 
     // Initialize bonuses
     this.updateAllBonuses();
@@ -207,17 +230,15 @@ export class PlayerManagementService {
   public updateAllBonuses(): void {
     this.applyResearchBonuses();
     this.updateSetBonuses();
-    // Prestige bonuses are updated separately when prestige changes via updatePlayerPrestigeBonuses
-    // Relic bonuses are updated by subscription
-    // Bestiary bonuses are updated when kills happen
+    this.updatePlayerRelicBonuses();
+    this.player.prestigeBonuses = this.prestigeService.calculatePrestigeBonuses();
+    this.player.applyBonuses(this.getAllBestiaryBonuses());
   }
 
   /**
    * Calculate and apply set bonuses from currently equipped items
    */
   private updateSetBonuses(): void {
-    const { getActiveSetBonuses, calculateSetStatBonuses, ITEM_SETS } = require('../models/item-set.model');
-
     // Get active set bonuses
     const activeBonuses = getActiveSetBonuses(this.player.inventorySet.slots, ITEM_SETS);
 
@@ -237,26 +258,27 @@ export class PlayerManagementService {
    * Apply prestige bonuses calculated by PrestigeService
    * This is called externally to avoid circular dependency
    */
-  public applyPrestigeBonuses(bonuses: Partial<Record<string, {flat: number, percent: number}>>): void {
-    this.player.prestigeBonuses = bonuses;
+  public applyPrestigeBonuses(_bonuses?: BonusBlock): void {
+    this.player.prestigeBonuses = this.prestigeService.calculatePrestigeBonuses();
   }
 
   /** Call this anytime player.level might have increased */
   public checkUnlocks(): void {
-    const lvl = this.player.level;
+    const before = this.featureUnlock.getSaveData();
+    this.featureUnlock.checkAndUnlock(this.player.level);
+    const after = this.featureUnlock.getSaveData();
+    if (!before.smithing && after.smithing) this.unlockSubject.next('smithing');
+    if (!before.relics && after.relics) this.unlockSubject.next('relics');
+    if (!before.prestige && after.prestige) this.unlockSubject.next('prestige');
+  }
 
-    if (!this.smithingUnlocked && lvl >= 5) {
-      this.smithingUnlocked = true;
-      this.unlockSubject.next('smithing');
-    }
-    if (!this.relicsUnlocked && lvl >= 10) {
-      this.relicsUnlocked = true;
-      this.unlockSubject.next('relics');
-    }
-    if (!this.prestigeUnlocked && lvl >= 50) {
-      this.prestigeUnlocked = true;
-      this.unlockSubject.next('prestige');
-    }
+  /**
+   * Starting levels granted by Phoenix Feather: 1 per 5 relic levels, but never more
+   * than half of the previous run's peak level, so it cannot trivialise the early game.
+   */
+  rebirthBonusLevels(previousPeakLevel: number): number {
+    const raw = Math.floor(this.relicService.totalRebirthBonus / 5);
+    return Math.max(0, Math.min(raw, Math.floor(previousPeakLevel * PHOENIX_PEAK_CAP)));
   }
 
   addSkillPoint() {
@@ -281,8 +303,7 @@ export class PlayerManagementService {
       const newReforgeRank = promotedRarity ? oldWeapon.reforgeRank : oldWeapon.reforgeRank + 1;
 
       // compute how many bonus levels to start at:
-      const phoenixLevels = this.relicService.totalRebirthBonus;
-      const bonusRebirthLevels = Math.floor(phoenixLevels / 5);
+      const bonusRebirthLevels = this.rebirthBonusLevels(this.player.level);
       const startLevel = 1 + bonusRebirthLevels;
 
       // Create new player with upgraded weapon
@@ -290,46 +311,55 @@ export class PlayerManagementService {
       reforged.reforgeRank = newReforgeRank;
       this.player = new Player(new InventorySet([reforged]), startLevel);
 
-      // Auto-equip best set items from vault at rebirth level
-      const vault = this.setVault;
-      const playerLevel = Math.floor(startLevel);
-      const inventory = this.player.inventorySet;
-      const slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Off Hand'];
+      // Auto-equip from the vault at the rebirth level, preferring complete sets
+      this.equipFromVault(Math.floor(startLevel));
+      this.updateAllBonuses();
+      this.player.heal();
+      this.player.healMana();
 
-      for (const slot of slots) {
-        // Find highest level set item in vault for this slot
-        let bestItem: any = null;
-        let bestLevel = 0;
+      console.log(`REBIRTH! Auto-equipped set items at level ${Math.floor(startLevel)}`);
+    }
+  }
 
-        for (const setId of Object.keys(vault.sets)) {
-          const setSlots = vault.sets[setId];
-          const item = setSlots[slot];
+  /**
+   * Fill the new run's gear slots from the vault. The set with the most owned pieces is
+   * equipped first (so its bonuses complete), then each remaining slot takes the
+   * highest-level piece from any other set.
+   */
+  private equipFromVault(level: number): void {
+    const vault = this.setVault;
+    const inventory = this.player.inventorySet;
+    const slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Off Hand'];
+    const owned = (setId: string) => slots.filter(s => !!vault.sets[setId]?.[s]);
 
-          if (item && item.level > bestLevel) {
-            bestItem = item;
-            bestLevel = item.level;
-          }
-        }
+    const setIds = Object.keys(vault.sets)
+      .filter(id => owned(id).length > 0)
+      .sort((x, y) => owned(y).length - owned(x).length);
+    if (!setIds.length) return;
 
-        // Regenerate set item at rebirth level with proper stats
-        if (bestItem && bestItem.setId && bestItem.setName) {
-          const regeneratedItem = this.itemGeneratorService.generateSetItem(
-            playerLevel,
-            bestItem.setId,
-            bestItem.setName,
-            slot,
-            'Mythic'
-          );
-          inventory.slots.set(slot, regeneratedItem);
-        }
+    const place = (slot: string, item: any) => {
+      if (!item?.setId || !item?.setName) return;
+      inventory.slots.set(slot, this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic'));
+    };
+
+    for (const slot of owned(setIds[0])) {
+      place(slot, vault.sets[setIds[0]][slot]);
+    }
+
+    for (const slot of slots) {
+      if (inventory.slots.has(slot)) continue;
+      let best: any = null;
+      for (const setId of setIds.slice(1)) {
+        const item = vault.sets[setId]?.[slot];
+        if (item && (!best || item.level > best.level)) best = item;
       }
-
-      console.log(`🔄 REBIRTH! Auto-equipped best set items at level ${playerLevel}`);
+      place(slot, best);
     }
   }
 
   registerMonsterKill(monsterName: string, monsterLevel: number): void {
-    this.addGold(1);
+    // Gold is no longer granted here: the combat engine calls addGold(base) with a
+    // level-scaled base.
 
     // Anti-farming: only count kills above our previous best
     if (monsterLevel <= this.highestMonsterLevelKilled) return;
@@ -352,11 +382,30 @@ export class PlayerManagementService {
     this.player.applyBonuses(this.getAllBestiaryBonuses());
   }
 
-  addGold(amount?: number) {
-    const bonusPct = this.relicService.totalGoldBonus; // e.g. 0.0005 * level
-    const finalAmt = Math.round((amount ?? 1) * (1 + bonusPct));
-    // Keep gold integral; boss rewards and reinforcement costs can be fractional.
-    this.gold = Math.round(this.gold + finalAmt);
+  /**
+   * Add gold from any source. `base` is the raw amount; this applies the relic gold %,
+   * the Treasure Hunter research multiplier and the prestige gold %. Fractions are
+   * rounded stochastically (floor, plus a chance of +1 equal to the fraction) so small
+   * bonuses still count on small amounts.
+   */
+  addGold(base: number = 1): void {
+    if (base < 0) {
+      // A spend/penalty: no multipliers.
+      this.gold += Math.round(base);
+      return;
+    }
+    const total = base
+      * (1 + this.relicService.totalGoldBonus)
+      * this.getResearchGoldMultiplier()
+      * (1 + this.prestigeService.getTotals().gold);
+    this.gold += PlayerManagementService.stochasticRound(total);
+  }
+
+  /** Floor plus a chance of +1 equal to the fractional part. */
+  static stochasticRound(value: number, rng: () => number = Math.random): number {
+    if (!isFinite(value) || value <= 0) return 0;
+    const floor = Math.floor(value);
+    return floor + (rng() < value - floor ? 1 : 0);
   }
 
   getBonusForStat(stat: MonsterBonus["stat"]): { flat: number; percent: number } {
@@ -385,18 +434,15 @@ export class PlayerManagementService {
     return bonuses;
   }
 
+  /** Rebuild the relic block from scratch: the equipped relic plus every ascended one, at current levels. */
   private updatePlayerRelicBonuses() {
     const player = this.player;
-    // reset
     player.relicBonuses = {};
 
-    // for each ascended relic, accumulate its effect
-    this.relicService.getRelics().pipe(take(1)).subscribe(all => {
-      const equipId = this.relicService.getEquippedSync();
-      const actives = all.filter(r => r.ascended || r.id === equipId);
-
-      actives.forEach(r => this.applyRelicBonus(player, r));
-    });
+    const equipId = this.relicService.getEquippedSync();
+    this.relicService.getRelicsSync()
+      .filter(r => r.ascended || r.id === equipId)
+      .forEach(r => this.applyRelicBonus(player, r));
   }
 
   /** Map each relic → stat or other bonus */
@@ -469,6 +515,8 @@ export class PlayerManagementService {
    * Award set tokens (from milestone boss kills)
    */
   awardSetTokens(amount: number): void {
+    // Collector prestige options raise the token yield.
+    amount = PlayerManagementService.stochasticRound(amount * (1 + this.prestigeService.getTotals().setTokens));
     this.setTokens += amount;
     console.log(`+${amount} Set Tokens! Total: ${this.setTokens}`);
   }
@@ -499,10 +547,19 @@ export class PlayerManagementService {
     return 5 * Math.pow(2, level);
   }
 
+  getResearchLevel(upgradeKey: string): number {
+    return this.researchUpgrades[upgradeKey] || 0;
+  }
+
+  isResearchMaxed(upgradeKey: string): boolean {
+    return this.getResearchLevel(upgradeKey) >= MAX_RESEARCH_LEVEL;
+  }
+
   /**
    * Purchase a research upgrade
    */
   purchaseResearchUpgrade(upgradeKey: string): boolean {
+    if (this.getResearchLevel(upgradeKey) >= MAX_RESEARCH_LEVEL) return false;
     const cost = this.getResearchUpgradeCost(upgradeKey);
     if (this.researchCredits < cost) return false;
 
@@ -520,7 +577,7 @@ export class PlayerManagementService {
   private applyResearchBonuses(): void {
     const bonuses: Partial<Record<string, {flat: number, percent: number}>> = {};
 
-    // Combat Mastery: +5% damage per level
+    // Combat Mastery: +5% Strength and +5% Intellect per level
     const combatLevel = this.researchUpgrades['combatMastery'] || 0;
     if (combatLevel > 0) {
       this.accumulate(bonuses, 'Strength', 0, combatLevel * 0.05);
@@ -534,7 +591,7 @@ export class PlayerManagementService {
       this.accumulate(bonuses, 'Stamina', 0, defenseLevel * 0.05);
     }
 
-    // Treasure Hunter: +10% gold per level (handled in combat rewards, not stat bonuses)
+    // Treasure Hunter: +10% gold per level (applied in addGold)
     // Quick Learner: +10% exp per level (handled in combat rewards, not stat bonuses)
 
     this.player.researchBonuses = bonuses;
@@ -544,8 +601,8 @@ export class PlayerManagementService {
    * Update player prestige bonuses
    * Called by PrestigeService when prestige changes
    */
-  public updatePlayerPrestigeBonuses(bonuses: Partial<Record<string, {flat: number, percent: number}>>): void {
-    this.player.prestigeBonuses = bonuses;
+  public updatePlayerPrestigeBonuses(_bonuses?: BonusBlock): void {
+    this.updateAllBonuses();
   }
 
   /**
@@ -561,6 +618,7 @@ export class PlayerManagementService {
    */
   public getResearchExpMultiplier(): number {
     const level = this.researchUpgrades['quickLearner'] || 0;
-    return 1 + (level * 0.10); // +10% per level
+    // +10% per level; prestige XP % (Arcanist, Collector) rides on the same channel
+    return 1 + (level * 0.10) + this.prestigeService.getTotals().xp;
   }
 }

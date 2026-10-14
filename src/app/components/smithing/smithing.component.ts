@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
+import {PrestigeService} from "../../services/prestige.service";
 
 @Component({
   selector: 'app-smithing',
@@ -21,7 +22,7 @@ export class SmithingComponent implements OnInit {
     return [allItems.slice(0, 7), allItems.slice(7, 14)];
   }
 
-  constructor(public playerService: PlayerManagementService) {}
+  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService) {}
 
   ngOnInit(): void {
   }
@@ -34,7 +35,45 @@ export class SmithingComponent implements OnInit {
     const reinforce = item.reinforceLevel || 0;
     // Item levels can be fractional, so round up - otherwise fractional costs leak
     // into the gold total and it stops displaying as a whole number.
-    return Math.ceil(item.level * (reinforce + 1));
+    return Math.ceil(item.level * (reinforce + 1) * this.prestige.smithCostMultiplier);
+  }
+
+  /** Cost of the next `count` levels in a row (each level costs more than the last). */
+  getBulkCost(item: Item, count: number): number {
+    let total = 0;
+    const mult = this.prestige.smithCostMultiplier;
+    const start = item.reinforceLevel || 0;
+    for (let i = 0; i < count; i++) {
+      total += Math.ceil(item.level * (start + i + 1) * mult);
+    }
+    return total;
+  }
+
+  /** How many levels the current gold can buy, up to `limit`. */
+  affordableLevels(item: Item, limit: number = 1000): number {
+    let gold = this.gold;
+    let n = 0;
+    const mult = this.prestige.smithCostMultiplier;
+    const start = item.reinforceLevel || 0;
+    while (n < limit) {
+      const cost = Math.ceil(item.level * (start + n + 1) * mult);
+      if (gold < cost) break;
+      gold -= cost;
+      n++;
+    }
+    return n;
+  }
+
+  /** Buy up to `count` levels (or as many as affordable when count is 'max'). Returns levels bought. */
+  upgradeSelectedItemBy(count: number | 'max'): number {
+    const item = this.selectedItem;
+    if (!item) return 0;
+    const n = count === 'max' ? this.affordableLevels(item) : Math.min(count, this.affordableLevels(item, count));
+    if (n <= 0) return 0;
+    const cost = this.getBulkCost(item, n);
+    this.playerService.gold = Math.max(0, Math.round(this.playerService.gold - cost));
+    item.reinforceLevel = (item.reinforceLevel || 0) + n;
+    return n;
   }
 
   getBoostedStats(item: Item): { name: string; amount: number }[] {
@@ -136,10 +175,6 @@ export class SmithingComponent implements OnInit {
 
   upgradeSelectedItem(): void {
     if (!this.selectedItem) return;
-    const cost = this.getUpgradeCost(this.selectedItem);
-    if (this.gold < cost) return;
-
-    this.playerService.gold = Math.max(0, Math.round(this.playerService.gold - cost));
-    this.selectedItem.reinforceLevel = (this.selectedItem.reinforceLevel || 0) + 1;
+    this.upgradeSelectedItemBy(1);
   }
 }

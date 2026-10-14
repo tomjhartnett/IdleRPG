@@ -72,7 +72,12 @@ export class InventorySet {
   }
 
   addItem(item: Item) {
-    this.lastEquipedItem = this.slots.get(item.slot);
+    const previous = this.slots.get(item.slot);
+    this.lastEquipedItem = previous;
+    // Reinforcement carries over to the replacement (never lowers the incoming item's own).
+    if (previous && previous !== item) {
+      item.reinforceLevel = Math.max(previous.reinforceLevel || 0, item.reinforceLevel || 0);
+    }
     this.slots.set(item.slot, item);
   }
 }

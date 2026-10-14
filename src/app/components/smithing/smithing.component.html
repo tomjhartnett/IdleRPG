@@ -44,5 +44,12 @@
     >
       Upgrade Item
     </button>
+    <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem, 10) < 10" (click)="upgradeSelectedItemBy(10)">
+      x10 ({{ getBulkCost(selectedItem, 10) }} Gold)
+    </button>
+    <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem) < 1" (click)="upgradeSelectedItemBy('max')">
+      Max ({{ affordableLevels(selectedItem) }} levels)
+    </button>
+    <p class="carry-note">Reinforcement carries over when gear is replaced in the same slot.</p>
   </div>
 </div>
