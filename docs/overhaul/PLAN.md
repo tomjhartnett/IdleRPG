@@ -57,24 +57,64 @@ Wave 1 (parallel): L1 engine (Opus) · L2 persistence · L3 progression · L4 UI
 Wave 2: classes and skills · set and prestige engine effects · zones and roster with art · game feel · offline progress.
 Wave 3: set-bonus effects · balance pass with the simulation · docs. (The retention layer landed in wave 1.)
 
-## State (2026-10-14)
+## State (2026-10-14, end of day)
 
-- DONE. Every lane is merged on `claude/overhaul` (tip 7f2f03e): gate green (1298 tests, prod build OK) and
-  `npm run smoke` passes (a hands-off new game goes from level 2 to 20 in 30 s at 5x, 0 console errors).
-- Owner playtest 2026-10-14 (images cut off, layout shifting, quest text off screen, page scrolling): fixed by the
-  layout lanes against a Playwright suite (`npm run e2e`, `e2e/`) that pins master's size and placement
-  (`e2e/baseline/`). Layout merge 282e345: 47/48 e2e, 1301 unit tests. ui-cleanup (044d4f0) was checked with
-  targeted tests only, at the owner's request (skip heavy tests). Run the full `npm run e2e`, `ng test` and
-  `npm run smoke` before merging to master.
-- Not pushed and not merged into master: that is the owner's call.
-- Art: all 11 sheets exported (14 paid calls, owner-approved 10 + 4). See art-pipeline/README.md.
-- Retention analysis and patches A-G: docs/overhaul/RETENTION.md (all shipped).
-- Open follow-ups, none blocking:
-  - Reforge ranks 4-5 take 62-68% of the previous run's fights to reach the old wall (target was 60%).
-  - Class fights-to-60 still swing on boss luck; parity is asserted before the first boss and on walls.
-  - Component CSS budget warnings in `ng build` (warnings only).
-  - Loot-rarity sound pitch only fires for set pieces (item drops other than sets do not carry rarity to audio).
-- Leftovers in `.claude/worktrees/` besides the slots: screenshot folders (`polish-shots*`) and logs from lanes.
-  An untracked `scratch-menu.log` is in the repo root. Delete only with the owner's OK.
-- Slots: `.claude/worktrees/slot-1..8` (npm installed; permanent; never deleted).
+- `claude/overhaul` tip 144d67b. `master` = ec583fc/fdbf450 (merge of overhaul at that time; gate 1328/1328 + prod
+  build). Everything after that is on overhaul only. Nothing pushed (owner's call: `git push origin master`).
+- Since the master merge (all on overhaul, targeted specs + live compile only, owner rule "fast tests only"):
+  - Bestiary "How it works" always expanded; set-token roll shows the piece's icon.
+  - Gate bosses fixed per run: seeded by (completed runs, gate level, class), same name/stats/weapon (5712b8f).
+  - Endgame (merge/endgame, 701/701 targeted specs): Prestige Paragon levels (500*1.15^n, after all 15 tiers;
+    handoffs/paragon.md), Relic awakening (+20%/star, 5*1.5^n relic materials from bosses) and a 2nd relic slot
+    at reforge rank 3 (handoffs/relic-awakening.md), Set mastery (+2%/level, 100*1.2^n kills in a full set) and
+    Ancient pieces (+25%, gold frame, from the 15-token roll once a set is complete; handoffs/set-mastery.md).
+    Merge fixes b17c98a: Ancient + own +N kept when set pieces are re-made; SetMasteryService made at app start.
+  - Journal tab moved next to Combat (144d67b).
+- Next master merge: run the full gate (`npx ng test --watch=false`, `npx ng build`) first; ask the owner.
+
+## NEXT: unlock ladder (owner request 2026-10-14, not started)
+
+Owner: walls around 350-400; "delay the mechanics out so each unlock feels like it helps your plateau"; "like lvl
+10, 25, 100, 200, 400, 800"; "bestiary and relics should be #1 and #2, then skills"; "journal starts unlocked" (done,
+it is ungated) and "maybe sets also from the start"; "rest get unlocked later in an order you think is good".
+Owner likes "fast segments into grind to next achievement, repeat".
+
+Proposed ladder (confirm the 50/100/150 steps with the owner if unsure; the order is fixed by the owner):
+| Level | Unlock | Why there |
+|---|---|---|
+| start | Combat, Journal, Sets | owner |
+| 10 | Bestiary | owner #1 |
+| 25 | Relics | owner #2 |
+| 50 | Skills | owner #3; banked skill points spend in one burst |
+| 100 | Smithing | lands on the rank-0 wall (~100); banked gold buys a burst of +N |
+| 150 | Research | banked research credits burst |
+| 200 | Prestige | |
+| 300 | Set mastery + Ancient | |
+| 400 | Relic awakening | owner's current wall; relic materials bank from bosses before it |
+| 800 | Paragon | prestige XP banks in the pool until then |
+
+Work, in `src/app/services/feature-unlock.service.ts` (UNLOCK_LEVELS, FeatureUnlocks):
+1. Add flags skills, bestiary, research(already), setMastery, awakening, paragon; drop the `sets` gate (always on).
+2. Unlock against the LIFETIME PEAK level, not the current run level, and on save load run a silent check against
+   the peak so old saves (peak ~380) keep what they have; flags already true in a save stay true.
+3. Gate the header buttons (`components/header/header.component.html`): Skills, Bestiary, Research by flag.
+4. Gate the new mechanics: paragon XP stays in the pool until unlocked (prestige.service); awakening button and
+   spend (relic-page, relic-manager; materials still accrue); mastery accrual (set-mastery.service) and Ancient roll.
+5. Tutorial/unlock triggers at fixed levels in `combat-manager.service.ts` (~line 477: newLevel === 5/10/50) and
+   the next-goal advisor must follow the new levels.
+6. Sim (`simulation/sim-engine.ts`): spendGoldOnSmithing / spendResearchCredits / skill spending must respect the
+   unlock flags (today it spends from level 1). Then re-run `balance-report.spec.ts` and re-tune or re-bound the
+   wall assertions in `sim-engine.spec.ts`; expect lower early walls (smithing moves from 5 to 100).
+7. Specs: feature-unlock.service.spec, header spec, a save-migration spec (old save with peak 380).
+
+## Open follow-ups
+
+- Loadouts do not capture relic slot 2.
+- Warriors wall earlier in the sim; reforge ranks 4-5 slightly over the 60% target; CSS budget warnings in
+  `ng build`; loot-rarity sound only for set pieces.
+- `scratch/shoot.mjs` (session scratchpad) could not attach to headless Chrome on 2026-10-14 (no page target);
+  use `npm run e2e` / Playwright for visual checks instead.
+- Leftovers awaiting the owner's OK to delete: `scratch-menu.log` (repo root); in `.claude/worktrees/`:
+  `polish-shots*`, `p1-shots`..`p4-shots`, `*.log`. Branches `lane/*` and `merge/endgame` kept.
+- Slots: `.claude/worktrees/slot-1..8` (npm installed; permanent; never deleted; all detached/clean between lanes).
 - Gate: `npx ng test --watch=false` and `npx ng build` (production) must both pass.
