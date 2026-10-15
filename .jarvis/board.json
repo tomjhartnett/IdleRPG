@@ -103,9 +103,9 @@
         "src/app/services/tutorial.service.ts",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only). Jarvis decision (recorded): drop tutorial step risk-speed-2 (risk-speed keeps only Risk Policy); tutorial.service.ts + spec added to owns for that change only."
+      "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only). Jarvis decision (recorded): drop tutorial step risk-speed-2 (risk-speed keeps only Risk Policy); tutorial.service.ts + spec added to owns for that change only. Merged into wave/w2 at 67e80d3 (ff); gate 1379/1379 EXIT 0."
     },
     {
       "id": "t-fast-tests",
@@ -120,7 +120,7 @@
         "e2e/layout.spec.ts",
         "tools/smoke/run.mjs"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "notes": "Branches from t-fast-toggle lane once its gate passes (needs the toggle selector). e2e/smoke runs are long: lane hands back the commands for the PM to run."
     }
