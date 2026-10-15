@@ -10,7 +10,7 @@ const SHIFT_PX = 2;          // region may move/resize at most this much between
 const PLACEMENT_FRAC = 0.15; // region within 15% of viewport size of master's rect
 
 test.beforeEach(async ({ page }) => {
-  await startCombat(page, 1);
+  await startCombat(page);
 });
 
 async function pageOverflow(page: Page) {
@@ -28,9 +28,9 @@ function expectNoPageScroll(o: { sh: number; ih: number; sw: number; iw: number;
 
 const NG = "window.ng.getComponent(document.querySelector('app-next-goal'))";
 
-/** Raise the player level through the debug API so Smithing, Relics and Prestige unlock. */
+/** Unlock every feature through the debug API so each gated page has its header button. */
 async function unlockAll(page: Page) {
-  await page.evaluate(`(() => { const c = ${NG}; c.player.player.level = 80; c.features.checkAndUnlock(80); c.refresh(); })()`);
+  await page.evaluate(`(() => { const c = ${NG}; c.player.player.level = 80; c.features.unlockAll(); c.refresh(); })()`);
   await page.waitForTimeout(300);
 }
 
@@ -52,7 +52,7 @@ test.describe('no page scroll', () => {
 
   for (const [label, name] of [['Journal', 'Journal'], ['Bestiary', 'Bestiary'], ['Skills', 'Skills'], ['Item Sets', 'Sets'], ['Research', 'Research'], ['Relics', 'Relics'], ['Prestige', 'Prestige'], ['Smithing', 'Smithing']]) {
     test(`${name} page`, async ({ page }) => {
-      if (['Relics', 'Prestige', 'Smithing'].includes(name)) await unlockAll(page);
+      await unlockAll(page);
       await page.locator(`app-header button[aria-label*="${label}"]`).first().click();
       await page.waitForTimeout(600);
       expectNoPageScroll(await pageOverflow(page));

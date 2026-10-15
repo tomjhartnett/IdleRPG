@@ -1,5 +1,5 @@
 // End-to-end smoke test: ng serve + headless Chrome over the DevTools protocol (no window, no extra deps).
-// usage: node tools/smoke/run.mjs [--port N] [--keep-shots] [--play-sec N]
+// usage: node tools/smoke/run.mjs [--port N] [--keep-shots] [--play-sec N] [--speed 1|5]
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, openSync, closeSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -133,8 +133,9 @@ async function main() {
   await shot('game-start');
   check(await waitFor(`!!document.querySelector('app-combat-page')`), 'combat page present');
 
-  // 5x speed
-  check(await click('.speed-btn', argVal('--speed', '5') + 'x'), 'set speed ' + argVal('--speed', '5') + 'x');
+  // fast mode via the header toggle (on by default; --speed 1 leaves it off)
+  const wantFast = argVal('--speed', '5') !== '1';
+  check(await ev(`(() => { const t=document.querySelector('[data-test="fast-toggle"]'); if(!t) return false; if(t.checked!==${wantFast}) t.click(); return t.checked===${wantFast}; })()`), 'fast mode ' + (wantFast ? 'on (5x)' : 'off (1x)'));
   const lvl0 = await level();
   check(lvl0 !== null, `read starting level (${lvl0})`);
   // Hands off: with the default loot settings the idle loop must keep fighting without clicks.
@@ -153,6 +154,9 @@ async function main() {
   }
   await size(1400); await sleep(300);
 
+  // Unlock every feature so all nav buttons render
+  await ev(`(() => { const c = window.ng.getComponent(document.querySelector('app-next-goal')); c.features.unlockAll(); c.refresh && c.refresh(); })()`);
+  await sleep(500);
   // Nav pages
   const pages = [['Combat', 'app-combat-page'], ['Bestiary', 'app-player-bestiary'], ['Sets', 'app-set-conversion'],
     ['Research', 'app-research-bank'], ['Journal', 'app-journal'], ['Skills', 'app-skills'], ['Smithing', 'app-smithing'], ['Relics', 'app-relic-page'], ['Prestige', 'app-prestige-page']];

@@ -60,7 +60,8 @@ describe('CombatPageComponent', () => {
     expect(prize!.querySelector('app-player-info-panel')).not.toBeNull();
     expect(prize!.querySelector('app-loot-feed')).not.toBeNull();
     expect(host.querySelector('.encounter-region app-wall-advisor')).not.toBeNull();
-    expect(host.querySelector('.top-row .speed-control')).not.toBeNull();
+    expect(host.querySelector('.top-row')).not.toBeNull();
+    expect(host.querySelector('.speed-control')).toBeNull();
   });
   it("describes pace against the best boss time", () => {
     const p = (delta: number | null) => ({ level: 10, recordSeconds: 50, currentSeconds: 60, delta });

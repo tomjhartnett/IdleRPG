@@ -171,3 +171,5 @@
   .header-container .left-section .icon-buttons { padding: 0; width: 44px !important; min-width: 44px; }
 }
 @media (max-width: 1399px) { .header-container .player-summary .summary-item:first-child { display: none; } }
+
+.fast-toggle { display: inline-flex; align-items: center; gap: 4px; flex: none; cursor: pointer; font-size: 12px; color: var(--text-secondary); }

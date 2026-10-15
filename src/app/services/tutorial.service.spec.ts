@@ -22,7 +22,6 @@ const KNOWN_SELECTORS: Record<string, string> = {
   '.path-selection': 'prestige-page',
   '.intro': 'prestige-page',
   '.risk-section': 'encounter-panel',
-  '.speed-control': 'combat-page',
   '.gate-banner': 'combat-display',
   '.reforge-button': 'player-stats',
   'app-header button[aria-label="Smithing"]': 'header',

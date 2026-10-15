@@ -23,7 +23,9 @@ describe('HeaderComponent', () => {
     const saveSpy = jasmine.createSpyObj('SaveSlotManagerService', [
       'saveCurrentSlot',
       'getCurrentSlot',
-      'toggleShowPercents'
+      'toggleShowPercents',
+      'toggleFastMode',
+      'getSettingsValue'
     ]);
     const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['resetPlayer', 'canSpendSkillPoint'], {
       unlock$: new Subject<string>(), player: { level: 5, skillPoints: 0, classId: 'warrior' }, gold: 12345, researchCredits: 0,
@@ -45,6 +47,7 @@ describe('HeaderComponent', () => {
     const filterSpy = jasmine.createSpyObj('ItemFilterService', ['toggleFilter']);
 
     saveSpy.getCurrentSlot.and.returnValue(1);
+    saveSpy.getSettingsValue.and.returnValue({ fastModeOn: false });
 
     await TestBed.configureTestingModule({
       declarations: [ HeaderComponent, CompactNumberPipe ],
@@ -156,11 +159,23 @@ describe('HeaderComponent', () => {
     expect(text).toContain('12.3K gold');
   });
 
-  it('no longer shows Auto or Fast Mode checkboxes', () => {
+  it('has no Auto toggle, and one Fast (dev) toggle that flips the setting', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).not.toContain('Auto');
-    expect(text).not.toContain('Fast Mode');
-    expect(fixture.nativeElement.querySelector('input[type=checkbox]')).toBeNull();
+    expect(text).toContain('Fast (dev)');
+    expect(fixture.nativeElement.querySelectorAll('[data-test="fast-toggle"]').length).toBe(1);
+    const toggle = fixture.nativeElement.querySelector('[data-test="fast-toggle"]') as HTMLInputElement;
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    toggle.click();
+    expect(saveSlotService.toggleFastMode).toHaveBeenCalled();
+  });
+
+  it('shows the Fast (dev) toggle on when the setting is on', () => {
+    saveSlotService.getSettingsValue.and.returnValue({ fastModeOn: true } as any);
+    fixture.detectChanges();
+    const toggle = fixture.nativeElement.querySelector('[data-test="fast-toggle"]') as HTMLInputElement;
+    expect(toggle.checked).toBeTrue();
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
   });
 
   describe('settings popover', () => {

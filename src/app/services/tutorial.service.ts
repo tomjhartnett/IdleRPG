@@ -268,13 +268,6 @@ export class TutorialService implements OnDestroy {
           description: 'Pick how bold you are. Riskier fights pay more but can cost you the run.',
           targetElement: '.risk-section',
           position: 'left'
-        },
-        {
-          id: 'risk-speed-2',
-          title: 'Speed',
-          description: 'Speed up the fight with these buttons. Offline time is banked too.',
-          targetElement: '.speed-control',
-          position: 'bottom'
         }
       ]
     },
