@@ -41,7 +41,7 @@
       "id": "w3",
       "goalId": "g-fast-mode",
       "index": 3,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -155,7 +155,7 @@
         "e2e/layout.spec.ts",
         "e2e/helpers.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "Done when e2e layout.spec.ts:103 (no layout shift) and :222 (combat log fixed height) pass at 1920x1080, 1366x768 and 1280x720, features locked and unlocked. Approved by Jarvis (recorded); e2e/layout.spec.ts and e2e/helpers.ts added to owns so both tests run locked and unlocked. Starts once wave/w3 is cut from wave/w2 after w2 gate."
     }
