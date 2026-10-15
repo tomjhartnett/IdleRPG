@@ -98,3 +98,10 @@ export async function setFast(page: Page, on: boolean): Promise<void> {
 export async function disableTutorials(page: Page): Promise<void> {
   await page.evaluate(`(window.ng.getComponent(document.querySelector('app-root'))).tutorialService.skipAllTutorials()`);
 }
+
+/** Unlock every header feature (FeatureUnlockService.unlockAll via app-next-goal's injected service), then let the header render. */
+export async function unlockAllFeatures(page: Page): Promise<void> {
+  await page.waitForSelector('app-next-goal');
+  await page.evaluate(`(() => { const c = window.ng.getComponent(document.querySelector('app-next-goal')); c.features.unlockAll(); c.refresh && c.refresh(); })()`);
+  await page.waitForTimeout(300);
+}

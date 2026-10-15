@@ -30,7 +30,7 @@ const NG = "window.ng.getComponent(document.querySelector('app-next-goal'))";
 
 /** Raise the player level through the debug API so Smithing, Relics and Prestige unlock. */
 async function unlockAll(page: Page) {
-  await page.evaluate(`(() => { const c = ${NG}; c.player.player.level = 80; c.features.checkAndUnlock(80); c.refresh(); })()`);
+  await page.evaluate(`(() => { const c = ${NG}; c.player.player.level = 80; c.features.unlockAll(); c.refresh(); })()`);
   await page.waitForTimeout(300);
 }
 
