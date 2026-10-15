@@ -16,7 +16,8 @@ export interface SaveSlot {
 export interface GameSettings {
   showPercents: boolean;
   autoMode: boolean;
-  fastMode: boolean;
+  /** Header "Fast (dev)" toggle: combat at 5x when on, 1x when off. The old `fastMode` key is ignored. */
+  fastModeOn: boolean;
   /** Settings schema version; 2 turned loot filtering on for everyone once (the Auto toggle used to force it). */
   version?: number;
   itemFilter: {
@@ -32,7 +33,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   version: 2,
   showPercents: false,
   autoMode: false,
-  fastMode: false,
+  fastModeOn: false,
   itemFilter: {
     minRarity: 'Common',
     minLevel: 1,
@@ -239,7 +240,7 @@ export class SaveSlotManagerService {
    */
   async toggleFastMode(): Promise<void> {
     const current = this.settings$.value;
-    this.updateSettings({ fastMode: !current.fastMode });
+    this.updateSettings({ fastModeOn: !current.fastModeOn });
     await this.saveCurrentSlot(); // Save game state after toggle
   }
 
@@ -262,6 +263,7 @@ export class SaveSlotManagerService {
       const stored = localStorage.getItem(this.SETTINGS_KEY);
       if (stored) {
         const settings = JSON.parse(stored);
+        delete settings.fastMode; // retired key; it must never turn fast mode on
         const merged: GameSettings = {
           ...DEFAULT_SETTINGS,
           ...settings,

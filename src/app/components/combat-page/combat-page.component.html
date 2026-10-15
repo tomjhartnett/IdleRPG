@@ -21,13 +21,9 @@
     </div>
   </div>
 
-  <!-- Combat column: speed row, combat card (with item filter), encounter panel -->
+  <!-- Combat column: pace row, combat card (with item filter), encounter panel -->
   <div class="right-panel">
     <div class="top-row">
-      <div class="speed-control" role="group" aria-label="Combat speed">
-        <span class="speed-label">Speed</span>
-        <button *ngFor="let n of speeds" class="speed-btn" [class.active]="speed === n" (click)="setSpeed(n)">{{ n }}x</button>
-      </div>
       <div class="vs-best" *ngIf="vsBest as p" [hidden]="!vsBestText(p)" data-test="vs-best" [class.behind]="(p.delta ?? 0) < 0"
            [title]="'Level ' + p.level + ' boss: ' + vsBestText(p)">
         Level {{ p.level }} boss: {{ vsBestText(p) }}

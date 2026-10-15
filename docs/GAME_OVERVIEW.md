@@ -61,7 +61,7 @@ One pure, deterministic `FightEngine` (`src/app/engine/fight-engine.ts`) advance
 steps. The live `CombatManagerService` drives it from a single 100 ms interval (real time x speed); the
 simulation and offline code run the same rules headless.
 
-- **Speed:** 1x, 2x, 5x buttons on the combat page. 1000x "Turbo" exists only in dev builds (dev page).
+- **Speed:** one header toggle, "Fast (dev)" (shown in all builds, saved in settings): on is 5x, off is 1x. 1000x "Turbo" exists only in dev builds (dev page).
 - **Phases:** idle, fighting, won, recovering, awaitingLoot. Each fight settles exactly once. A 600 game-second
   stalemate counts as a loss.
 - **Monster scaling:** exponential in level (`MONSTER_TUNING`: regular x exp(L/50); bosses x2.5 HP and x2.3 damage at 25, growing exp((L-25)/75); monsters under level 30 are up to 50% weaker), then rarity and encounter tier. No

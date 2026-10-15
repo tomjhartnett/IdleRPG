@@ -167,20 +167,20 @@ export class AppComponent implements OnInit, OnDestroy {
     // Apply saved settings on startup
     const settings = this.saveSlotManager.getSettingsValue();
     this.combatManagerService.showPercents = settings.showPercents;
-    // D3: there is no Auto toggle any more. The old fastMode setting maps to 5x.
-    let lastFastMode = settings.fastMode;
-    this.combatManagerService.setSpeed(settings.fastMode ? 5 : 1);
+    // The header "Fast (dev)" toggle is the only speed control: on is 5x, off is 1x.
+    let lastFastMode = settings.fastModeOn;
+    this.combatManagerService.setSpeed(settings.fastModeOn ? 5 : 1);
 
     // Subscribe to settings changes
     this.saveSlotManager.getSettings().pipe(
       takeUntil(this.destroy$)
     ).subscribe(settings => {
       this.combatManagerService.showPercents = settings.showPercents;
-      // Only react when the fast-mode setting itself changes, so a speed picked in
-      // the combat panel survives unrelated settings updates.
-      if (settings.fastMode !== lastFastMode) {
-        lastFastMode = settings.fastMode;
-        this.combatManagerService.setSpeed(settings.fastMode ? 5 : 1);
+      // Only react when the fast-mode setting itself changes, so a speed set
+      // elsewhere (dev Turbo) survives unrelated settings updates.
+      if (settings.fastModeOn !== lastFastMode) {
+        lastFastMode = settings.fastModeOn;
+        this.combatManagerService.setSpeed(settings.fastModeOn ? 5 : 1);
       }
     });
   }

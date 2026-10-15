@@ -26,8 +26,8 @@ describe('AppComponent banners and saves', () => {
       flushCurrentSlot: jasmine.createSpy('flush'),
       saveCurrentSlot: jasmine.createSpy('save').and.resolveTo(true),
       getCurrentSlotValue: () => 1,
-      getSettingsValue: () => ({ showPercents: false, fastMode: false }),
-      getSettings: () => of({ showPercents: false, fastMode: false })
+      getSettingsValue: () => ({ showPercents: false, fastModeOn: false }),
+      getSettings: () => of({ showPercents: false, fastModeOn: false })
     };
     combat = { setSpeed: jasmine.createSpy('speed'), onKillCallback: undefined, showPercents: false };
     TestBed.configureTestingModule({

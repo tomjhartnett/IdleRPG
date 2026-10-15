@@ -32,6 +32,14 @@ describe('SaveSlotManagerService settings', () => {
     expect(filter.onlyUpgrades).toBeTrue();
   });
 
+  it('ignores the old fastMode key: fast mode loads off', () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, fastMode: true }));
+    let settings: any;
+    load().getSettings().subscribe(s => settings = s).unsubscribe();
+    expect(settings.fastModeOn).toBeFalse();
+    expect(settings.fastMode).toBeUndefined();
+  });
+
   it('keeps a v2 player choice to turn filtering off', () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, itemFilter: { isFiltering: false, onlyUpgrades: false } }));
     const filter = itemFilter(load());

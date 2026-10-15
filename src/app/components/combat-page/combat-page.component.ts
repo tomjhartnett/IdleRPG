@@ -24,7 +24,6 @@ export class CombatPageComponent implements OnInit {
   get heroClassId(): string { return this.heroOverride ?? this.playerManagementService.player?.classId ?? 'warrior'; }
   /** Page id the advisor wants opened. */
   @Output() navigate = new EventEmitter<string>();
-  readonly speeds = [1, 2, 5];
 
   get selectedTitle(): string | null { return this.achievements.selectedTitle; }
   /** This run versus the record pace for the boss just cleared. */
@@ -40,8 +39,6 @@ export class CombatPageComponent implements OnInit {
     return p.delta > 0 ? `${t} ahead of your best` : `${t} behind your best`;
   }
 
-  get speed(): number { return this.combatManagerService.speed; }
-  setSpeed(n: number): void { this.combatManagerService.setSpeed(n); }
   get phase(): string { return this.combatManagerService.phase; }
   get recoveryRemaining(): number { return this.combatManagerService.recoveryRemaining; }
   get isBossGated(): boolean { return this.combatManagerService.isBossGated; }

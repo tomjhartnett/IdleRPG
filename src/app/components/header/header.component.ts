@@ -75,6 +75,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return this.combatService.showPercents;
   }
 
+  get fastModeOn(): boolean {
+    return !!this.saveSlotManager.getSettingsValue()?.fastModeOn;
+  }
+
+  toggleFast(): void {
+    this.saveSlotManager.toggleFastMode();
+  }
+
   settingsOpen = false;
 
   toggleSettings(): void {
