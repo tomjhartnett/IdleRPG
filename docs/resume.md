@@ -22,3 +22,12 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
 - After that: this board/resume update committed on master; master merged back into `claude/overhaul`, so both
   branches agree. Main checkout is on `claude/overhaul`.
 - Push off; nothing pushed (local master is ahead of origin/master). No jobs running. No open work on the board.
+
+## Next: goal g-fast-mode (breakdown ready 2026-10-15, awaiting owner approval)
+
+Wave `w2` (planned): `t-fast-toggle` (header toggle, combat-page speed row removed, legacy setting ignored), then
+`t-fast-tests` (e2e/smoke default to fast; branches from the t-fast-toggle lane after its gate). Cut `wave/w2` from
+`master`. Findings behind it: speed defaults to 1x; 1x/2x/5x buttons on the combat page are open to every player in
+every build; startup applies saved `settings.fastMode` (5x), and pre-fix saves stored that field inverted with no
+migration, so an old "fast off" save starts at 5x. Nothing in the UI sets fastMode now (`toggleFastMode` has no
+callers). 1000x Turbo is dev-only.
