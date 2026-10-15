@@ -101,9 +101,9 @@
         "src/app/services/save-slot-manager.service.spec.ts",
         "docs/GAME_OVERVIEW.md"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "owner",
-      "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only)."
+      "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only). Parked: tutorial step risk-speed-2 targets removed .speed-control (tutorial.service.ts, not owned); question sent to Jarvis. Lane commit 5d0ecf9 on lane/fast-toggle."
     },
     {
       "id": "t-fast-tests",
