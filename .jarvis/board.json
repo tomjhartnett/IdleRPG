@@ -2,10 +2,19 @@
   "version": 1,
   "project": "IdleRPG",
   "goals": [
-    { "id": "g-merge-overhaul", "title": "Merge claude/overhaul into master", "status": "open" }
+    {
+      "id": "g-merge-overhaul",
+      "title": "Merge claude/overhaul into master",
+      "status": "open"
+    }
   ],
   "waves": [
-    { "id": "w0", "goalId": "g-merge-overhaul", "index": 0, "status": "running" }
+    {
+      "id": "w0",
+      "goalId": "g-merge-overhaul",
+      "index": 0,
+      "status": "running"
+    }
   ],
   "tasks": [
     {
@@ -13,10 +22,14 @@
       "waveId": "w0",
       "goalId": "g-merge-overhaul",
       "title": "Prove the merge of claude/overhaul into master on wave/w0 and gate it",
-      "owns": [".jarvis/board.json", ".gitignore", "docs/resume.md"],
+      "owns": [
+        ".jarvis/board.json",
+        ".gitignore",
+        "docs/resume.md"
+      ],
       "status": "running",
       "proposedBy": "owner",
-      "notes": "Merge commit (master has 2 merge commits not on claude/overhaul, tree-identical to the merge base). Master moves only after owner approval."
+      "notes": "Merge proven on wave/w0 = 6cf5952 (merge commit, tree identical to claude/overhaul 876023e), gate EXIT 0 (1377/1377). Waiting on owner approval; then ff master to wave/w0."
     }
   ]
 }
