@@ -126,9 +126,9 @@
         "e2e/layout.spec.ts",
         "tools/smoke/run.mjs"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Branches from t-fast-toggle lane once its gate passes (needs the toggle selector). e2e/smoke runs are long: lane hands back the commands for the PM to run. Scope added from fu-1 (Jarvis decision, recorded): unlock every feature in e2e/smoke test setup through the unlock service (no app change), so the gated Skills/Bestiary/Research/Prestige/Smithing nav buttons exist; make the 1280x720 layout-shift phase wait robust at 5x. Pre-existing on master 5e38301: e2e 5/17 fail at 1920x1080, smoke fails Research/Skills nav. Parked at 03209fa: smoke PASS; e2e 45/51, 6 combat-layout failures need app code (portrait flicker at 5x; shift with all features unlocked). Question sent to Jarvis. Jarvis decision (recorded): unlock only in page-navigation tests, not startCombat (ee281a5); known combat-layout failures go to fu-2 (w3)."
+      "notes": "Branches from t-fast-toggle lane once its gate passes (needs the toggle selector). e2e/smoke runs are long: lane hands back the commands for the PM to run. Scope added from fu-1 (Jarvis decision, recorded): unlock every feature in e2e/smoke test setup through the unlock service (no app change), so the gated Skills/Bestiary/Research/Prestige/Smithing nav buttons exist; make the 1280x720 layout-shift phase wait robust at 5x. Pre-existing on master 5e38301: e2e 5/17 fail at 1920x1080, smoke fails Research/Skills nav. Parked at 03209fa: smoke PASS; e2e 45/51, 6 combat-layout failures need app code (portrait flicker at 5x; shift with all features unlocked). Question sent to Jarvis. Jarvis decision (recorded): unlock only in page-navigation tests, not startCombat (ee281a5); known combat-layout failures go to fu-2 (w3). Merged into wave/w2 at ee281a5 (ff). Gate 1379/1379 EXIT 0; e2e 50/51 (1 flaky, 12/12 on repeat); smoke PASS."
     },
     {
       "id": "fu-1",

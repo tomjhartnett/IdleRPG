@@ -23,11 +23,15 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   branches agree. Main checkout is on `claude/overhaul`.
 - Push off; nothing pushed (local master is ahead of origin/master). No jobs running. No open work on the board.
 
-## Next: goal g-fast-mode (breakdown ready 2026-10-15, awaiting owner approval)
+## Goal g-fast-mode (2026-10-15)
 
-Wave `w2` (planned): `t-fast-toggle` (header toggle, combat-page speed row removed, legacy setting ignored), then
-`t-fast-tests` (e2e/smoke default to fast; branches from the t-fast-toggle lane after its gate). Cut `wave/w2` from
-`master`. Findings behind it: speed defaults to 1x; 1x/2x/5x buttons on the combat page are open to every player in
-every build; startup applies saved `settings.fastMode` (5x), and pre-fix saves stored that field inverted with no
-migration, so an old "fast off" save starts at 5x. Nothing in the UI sets fastMode now (`toggleFastMode` has no
-callers). 1000x Turbo is dev-only.
+- Wave `w2` (t-fast-toggle, t-fast-tests; fu-1 folded in): `wave/w2` at `ee281a5`, cut from master `5e38301`.
+  Gate in slot-1 at ee281a5: 1379/1379, `EXIT 0`. e2e: 50/51, `E2E_EXIT 1`; the one failure is the long-bounty test at
+  1920x1080, which then passed 12 of 12 on repeat. Smoke: PASSED, `EXIT 0`. Reported ready-to-merge; waiting for the owner's merge approval.
+  On approval: `git merge --ff-only wave/w2` on master, record the gate at ee281a5 for master, report wave-done.
+- Wave `w3` (fu-2, approved): combat-layout app fix (portrait collapse at 5x; shift when features are unlocked).
+  Owns combat-display/**, combat-page/**, e2e/layout.spec.ts, e2e/helpers.ts. Cut `wave/w3` from `wave/w2`.
+- Decisions so far: Fast (dev) toggle in all builds, 2x dropped, new settings key `fastModeOn`, tutorial step
+  risk-speed-2 dropped, e2e unlocks features only in the page-navigation tests.
+- Test commands (PM runs them, in a slot): `npm run e2e -- --reporter=line` (~4 min, starts its own ng serve on 4500),
+  `npm run smoke`. Don't pipe through tail (that buffers all output until the end).
