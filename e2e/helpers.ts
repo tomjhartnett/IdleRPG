@@ -61,6 +61,7 @@ export async function waitForPhase(page: Page, wanted: string | string[], timeou
 export async function startCombat(page: Page, speed = 5): Promise<void> {
   await newGame(page);
   await skipTutorials(page);
+  await disableTutorials(page);
   await page.waitForSelector('app-combat-page');
   await setSpeed(page, speed);
   await page.waitForTimeout(500);
@@ -91,4 +92,9 @@ export async function regionRects(page: Page): Promise<Record<string, Rect | nul
 export async function setFast(page: Page, on: boolean): Promise<void> {
   const t = page.locator('[data-test="fast-toggle"]');
   if ((await t.isChecked()) !== on) await t.click();
+}
+
+/** Turn all tutorials off for good (TutorialService.skipAllTutorials: skips all, showTips=false), so none pop up later (e.g. risk-speed at level 3). */
+export async function disableTutorials(page: Page): Promise<void> {
+  await page.evaluate(`(window.ng.getComponent(document.querySelector('app-root'))).tutorialService.skipAllTutorials()`);
 }
