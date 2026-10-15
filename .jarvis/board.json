@@ -5,7 +5,7 @@
     {
       "id": "g-merge-overhaul",
       "title": "Merge claude/overhaul into master",
-      "status": "open"
+      "status": "done"
     }
   ],
   "waves": [
@@ -13,7 +13,7 @@
       "id": "w0",
       "goalId": "g-merge-overhaul",
       "index": 0,
-      "status": "running"
+      "status": "done"
     }
   ],
   "tasks": [
@@ -27,9 +27,9 @@
         ".gitignore",
         "docs/resume.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Merge proven on wave/w0 = 6cf5952 (merge commit, tree identical to claude/overhaul 876023e), gate EXIT 0 (1377/1377). Waiting on owner approval; then ff master to wave/w0."
+      "notes": "Merged: master fast-forwarded fdbf450..6cf5952 (= wave/w0, merge of claude/overhaul at 63bc07a), owner-approved 2026-10-15. Gate at 6cf5952: 1377/1377 SUCCESS, EXIT 0."
     }
   ]
 }
