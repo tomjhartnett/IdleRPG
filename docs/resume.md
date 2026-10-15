@@ -28,8 +28,10 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
 - Wave `w2`: DONE. The owner approved (inb_e1a15af1) and master was fast-forwarded `5e38301..79df1a3` with
   `git fetch . wave/w2:master`. Gate for master: `EXIT 0` (1379/1379) at ee281a5. 79df1a3 adds only the
   board and resume on top, so no re-gate. Master was then merged into claude/overhaul (d5cdb2f).
-- Wave `w3` (fu-2, running): `wave/w3` = ff to 79df1a3 + merge of lane/combat-layout 5b9f366 = `9386aa9`.
-  Gate, full e2e and smoke are running on 9386aa9 in slot-1. Then report ready-to-merge against master.
+- Wave `w3` (fu-2 done): `wave/w3` = 79df1a3 + merge of lane/combat-layout 5b9f366 = `9386aa9`, plus this
+  docs-only handoff. Gate at 9386aa9 in slot-1: 1379/1379, `EXIT 0`. e2e 57/57, `EXIT 0`. Smoke `EXIT 0`.
+  Reported ready-to-merge against master. On approval: `git fetch . wave/w3:master` in the main checkout (no switch),
+  then merge master into claude/overhaul, then report wave-done. Goal g-fast-mode is then done.
 - Decisions so far: Fast (dev) toggle in all builds, 2x dropped, new settings key `fastModeOn`, tutorial step
   risk-speed-2 dropped, e2e unlocks features only in the page-navigation tests.
 - Test commands (PM runs them, in a slot): `npm run e2e -- --reporter=line` (~4 min, starts its own ng serve on 4500),
