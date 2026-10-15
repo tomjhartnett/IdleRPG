@@ -8,8 +8,10 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 ## Slots
 
 Permanent slot worktrees (installed, never delete): `.claude/worktrees/slot-1` .. `slot-8`
-(slot-8 has no node_modules yet). slot-1 sits on `wave/w0` (merged, clean). Leave the 21 orphan folders
-`p1-shots..p4-shots`, `polish-shots..polish-shots17` in `.claude/worktrees/` alone (owner, 2026-10-15).
+(slot-8 has no node_modules yet). slot-1 sits on `wave/w0` (merged, clean). The 21 orphan folders
+`p1-shots..p4-shots`, `polish-shots..polish-shots17` (screenshots and headless-browser profiles, ~1.2 GB) were
+deleted on 2026-10-15 with the owner's approval (Inbox inb_b5a0cc82, inb_53f4a7a7): task `t-orphan-cleanup`, wave
+w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (left alone).
 `scratch-menu.log` in the main checkout is the owner's: leave it.
 
 ## State (2026-10-15): overhaul merged into master

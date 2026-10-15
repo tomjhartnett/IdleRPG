@@ -6,6 +6,11 @@
       "id": "g-merge-overhaul",
       "title": "Merge claude/overhaul into master",
       "status": "done"
+    },
+    {
+      "id": "g-orphan-cleanup",
+      "title": "Delete the 21 orphan folders in .claude/worktrees",
+      "status": "done"
     }
   ],
   "waves": [
@@ -13,6 +18,12 @@
       "id": "w0",
       "goalId": "g-merge-overhaul",
       "index": 0,
+      "status": "done"
+    },
+    {
+      "id": "w1",
+      "goalId": "g-orphan-cleanup",
+      "index": 1,
       "status": "done"
     }
   ],
@@ -30,6 +41,38 @@
       "status": "done",
       "proposedBy": "owner",
       "notes": "Merged: master fast-forwarded fdbf450..6cf5952 (= wave/w0, merge of claude/overhaul at 63bc07a), owner-approved 2026-10-15. Gate at 6cf5952: 1377/1377 SUCCESS, EXIT 0."
+    },
+    {
+      "id": "t-orphan-cleanup",
+      "waveId": "w1",
+      "goalId": "g-orphan-cleanup",
+      "title": "List the 21 orphan folders, delete each stale checkout one exact folder per command",
+      "owns": [
+        ".claude/worktrees/p1-shots",
+        ".claude/worktrees/p2-shots",
+        ".claude/worktrees/p3-shots",
+        ".claude/worktrees/p4-shots",
+        ".claude/worktrees/polish-shots",
+        ".claude/worktrees/polish-shots2",
+        ".claude/worktrees/polish-shots3",
+        ".claude/worktrees/polish-shots4",
+        ".claude/worktrees/polish-shots5",
+        ".claude/worktrees/polish-shots6",
+        ".claude/worktrees/polish-shots7",
+        ".claude/worktrees/polish-shots8",
+        ".claude/worktrees/polish-shots9",
+        ".claude/worktrees/polish-shots10",
+        ".claude/worktrees/polish-shots11",
+        ".claude/worktrees/polish-shots12",
+        ".claude/worktrees/polish-shots13",
+        ".claude/worktrees/polish-shots14",
+        ".claude/worktrees/polish-shots15",
+        ".claude/worktrees/polish-shots16",
+        ".claude/worktrees/polish-shots17"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Owner approved (Inbox inb_b5a0cc82, then inb_53f4a7a7: delete all 21 though they held screenshots/browser profiles). All 21 deleted 2026-10-15, one rm -r per folder, no force; slots and logs untouched."
     }
   ]
 }
