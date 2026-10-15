@@ -4,7 +4,7 @@
 .combat-display-container {
   position: relative;
   display: grid;
-  grid-template-rows: 214px 140px;
+  grid-template-rows: 242px 112px;
   gap: var(--spacing-sm);
   min-width: 0;
 }
@@ -29,7 +29,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
   gap: var(--spacing-sm);
-  height: 214px;
+  grid-template-rows: minmax(0, 1fr);
+  height: 242px;
   min-width: 0;
 }
 
@@ -44,7 +45,9 @@
   padding: var(--spacing-sm);
   box-shadow: var(--shadow-md);
 }
-.player-section, .monster-section { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* Skill bar slot: always reserved (34px), so equipping skills (late features) never grows the card */
+.skill-slot { height: 34px; width: 100%; flex: none; overflow: hidden; }
+.player-section, .monster-section { overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
 .monster-section.boss {
   border: 2px solid var(--danger);
