@@ -58,7 +58,7 @@ export async function waitForPhase(page: Page, wanted: string | string[], timeou
 }
 
 /** New game, tutorials skipped, on the combat page. */
-export async function startCombat(page: Page, speed = 1): Promise<void> {
+export async function startCombat(page: Page, speed = 5): Promise<void> {
   await newGame(page);
   await skipTutorials(page);
   await page.waitForSelector('app-combat-page');
@@ -85,4 +85,10 @@ export async function regionRects(page: Page): Promise<Record<string, Rect | nul
     }
     return out;
   }, REGIONS);
+}
+
+/** Turn the header "Fast (dev)" toggle on/off (on = 5x, off = 1x). */
+export async function setFast(page: Page, on: boolean): Promise<void> {
+  const t = page.locator('[data-test="fast-toggle"]');
+  if ((await t.isChecked()) !== on) await t.click();
 }

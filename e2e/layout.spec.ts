@@ -10,7 +10,7 @@ const SHIFT_PX = 2;          // region may move/resize at most this much between
 const PLACEMENT_FRAC = 0.15; // region within 15% of viewport size of master's rect
 
 test.beforeEach(async ({ page }) => {
-  await startCombat(page, 1);
+  await startCombat(page);
 });
 
 async function pageOverflow(page: Page) {
