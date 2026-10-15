@@ -15,7 +15,7 @@
     {
       "id": "g-fast-mode",
       "title": "Fast mode: manual toggle, on for automated tests",
-      "status": "open"
+      "status": "done"
     }
   ],
   "waves": [
@@ -41,7 +41,7 @@
       "id": "w3",
       "goalId": "g-fast-mode",
       "index": 3,
-      "status": "running"
+      "status": "done"
     }
   ],
   "tasks": [

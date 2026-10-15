@@ -8,7 +8,7 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 ## Slots
 
 Permanent slot worktrees (installed, never delete): `.claude/worktrees/slot-1` .. `slot-8`
-(slot-8 has no node_modules yet). slot-1 sits on `wave/w0` (merged, clean). The 21 orphan folders
+(slot-8 has no node_modules yet). slot-1 sits on `wave/w3` (merged into master, clean; untracked e2e/test-results and e2e/report only). The 21 orphan folders
 `p1-shots..p4-shots`, `polish-shots..polish-shots17` (screenshots and headless-browser profiles, ~1.2 GB) were
 deleted on 2026-10-15 with the owner's approval (Inbox inb_b5a0cc82, inb_53f4a7a7): task `t-orphan-cleanup`, wave
 w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (left alone).
@@ -23,16 +23,24 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   branches agree. Main checkout is on `claude/overhaul`.
 - Push off; nothing pushed (local master is ahead of origin/master). No jobs running. No open work on the board.
 
-## Goal g-fast-mode (2026-10-15)
+## Goal g-fast-mode: DONE (2026-10-15). Stop point, no approved work left
 
-- Wave `w2`: DONE. The owner approved (inb_e1a15af1) and master was fast-forwarded `5e38301..79df1a3` with
-  `git fetch . wave/w2:master`. Gate for master: `EXIT 0` (1379/1379) at ee281a5. 79df1a3 adds only the
-  board and resume on top, so no re-gate. Master was then merged into claude/overhaul (d5cdb2f).
-- Wave `w3` (fu-2 done): `wave/w3` = 79df1a3 + merge of lane/combat-layout 5b9f366 = `9386aa9`, plus this
-  docs-only handoff. Gate at 9386aa9 in slot-1: 1379/1379, `EXIT 0`. e2e 57/57, `EXIT 0`. Smoke `EXIT 0`.
-  Reported ready-to-merge against master. On approval: `git fetch . wave/w3:master` in the main checkout (no switch),
-  then merge master into claude/overhaul, then report wave-done. Goal g-fast-mode is then done.
-- Decisions so far: Fast (dev) toggle in all builds, 2x dropped, new settings key `fastModeOn`, tutorial step
-  risk-speed-2 dropped, e2e unlocks features only in the page-navigation tests.
-- Test commands (PM runs them, in a slot): `npm run e2e -- --reporter=line` (~4 min, starts its own ng serve on 4500),
-  `npm run smoke`. Don't pipe through tail (that buffers all output until the end).
+- Wave `w2`: master fast-forwarded `5e38301..79df1a3` (owner, inb_e1a15af1). Gate `EXIT 0` (1379/1379) at ee281a5;
+  79df1a3 adds only board and resume.
+- Wave `w3`: master fast-forwarded `79df1a3..834a61f` (owner, inb_287723ac) with `git fetch . wave/w3:master`.
+  Gate at 9386aa9: 1379/1379, `EXIT 0`. e2e 57/57, `EXIT 0`. Smoke `EXIT 0`. 834a61f adds only board and resume.
+- Master merged back into claude/overhaul (2aa086c); the main checkout stays on claude/overhaul. Push off; nothing
+  pushed, so local master is ahead of origin/master.
+- What shipped: the header "Fast (dev)" toggle (all builds; 5x on, 1x off; settings key `fastModeOn`, old `fastMode`
+  deleted on load). The combat-page 1x/2x/5x row and tutorial step risk-speed-2 are gone. e2e defaults to 5x, disables
+  tutorials, and unlocks features only in the page-navigation tests. Smoke turns fast mode on with the toggle. The
+  combat card reserves the skill-bar slot (card row 242px, filter row 112px). e2e REGIONS portraits use `.portrait`.
+  The two combat-layout tests run with features both locked and unlocked.
+- How to move master without switching the main checkout: `git fetch . wave/<id>:master` (it refuses a non-fast-forward).
+  Then merge master into claude/overhaul. Keep the handoff (board + resume) committed on the wave branch too.
+- Test commands (the PM runs them in a slot): `npm run e2e -- --reporter=line` (~4-6 min; starts its own ng serve on 4500),
+  `npm run smoke`. Don't pipe them through tail, which buffers the output.
+- Leftovers check at this stop: no orphan folders, broken entries or locks. Loose *.log files in .claude/worktrees
+  were left alone, as before. Other slots hold old lane branches (slot-3 lane/awaken-350, slot-4 lane/unlock-sim,
+  slot-5 merge/skills, slot-8 lane/docs2; slot-2/6/7 detached), all clean.
+- Board: goals g-merge-overhaul, g-orphan-cleanup and g-fast-mode are done. No open tasks.
