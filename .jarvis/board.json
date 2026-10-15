@@ -99,11 +99,13 @@
         "src/app/services/combat-manager.service.spec.ts",
         "src/app/services/save-slot-manager.service.ts",
         "src/app/services/save-slot-manager.service.spec.ts",
-        "docs/GAME_OVERVIEW.md"
+        "docs/GAME_OVERVIEW.md",
+        "src/app/services/tutorial.service.ts",
+        "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only). Parked: tutorial step risk-speed-2 targets removed .speed-control (tutorial.service.ts, not owned); question sent to Jarvis. Lane commit 5d0ecf9 on lane/fast-toggle."
+      "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only). Jarvis decision (recorded): drop tutorial step risk-speed-2 (risk-speed keeps only Risk Policy); tutorial.service.ts + spec added to owns for that change only."
     },
     {
       "id": "t-fast-tests",
