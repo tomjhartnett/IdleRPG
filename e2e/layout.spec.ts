@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
-import { skipTutorials, startCombat, waitForPhase, phase, setSpeed, gotoPage, regionRects, REGIONS, Rect } from './helpers';
+import { unlockAllFeatures, skipTutorials, startCombat, waitForPhase, phase, setSpeed, gotoPage, regionRects, REGIONS, Rect } from './helpers';
 
 const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline', 'master-rects.json'), 'utf8'));
 
@@ -100,8 +100,9 @@ test('images are not cut off', async ({ page }) => {
   expect(bad, bad.join('\n')).toEqual([]);
 });
 
-test('no layout shift between fighting, won, recovering and idle', async ({ page }) => {
+for (const unlocked of [false, true]) test(`no layout shift between fighting, won, recovering and idle${unlocked ? ' (all features unlocked)' : ''}`, async ({ page }) => {
   test.setTimeout(150_000);
+  if (unlocked) await unlockAllFeatures(page);
   await setSpeed(page, 5);
   const samples: { phase: string; rects: Record<string, Rect | null> }[] = [];
   const end = Date.now() + 20_000;
@@ -219,8 +220,9 @@ test('long bounty and goal text stays one line, ellipsised, titled, on screen', 
   expect(j.fs).toBeGreaterThanOrEqual(12);
 });
 
-test('combat log has a fixed height and scrolls internally', async ({ page }) => {
+for (const unlocked of [false, true]) test(`combat log has a fixed height and scrolls internally${unlocked ? ' (all features unlocked)' : ''}`, async ({ page }) => {
   test.setTimeout(150_000);
+  if (unlocked) await unlockAllFeatures(page);
   await setSpeed(page, 5);
   const sample = () => page.evaluate((regions) => {
     const log = document.querySelector('.combat-log') as HTMLElement | null;
