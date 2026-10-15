@@ -52,7 +52,7 @@ test.describe('no page scroll', () => {
 
   for (const [label, name] of [['Journal', 'Journal'], ['Bestiary', 'Bestiary'], ['Skills', 'Skills'], ['Item Sets', 'Sets'], ['Research', 'Research'], ['Relics', 'Relics'], ['Prestige', 'Prestige'], ['Smithing', 'Smithing']]) {
     test(`${name} page`, async ({ page }) => {
-      if (['Relics', 'Prestige', 'Smithing'].includes(name)) await unlockAll(page);
+      await unlockAll(page);
       await page.locator(`app-header button[aria-label*="${label}"]`).first().click();
       await page.waitForTimeout(600);
       expectNoPageScroll(await pageOverflow(page));

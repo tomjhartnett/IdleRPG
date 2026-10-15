@@ -62,6 +62,7 @@ export async function startCombat(page: Page, speed = 5): Promise<void> {
   await newGame(page);
   await skipTutorials(page);
   await disableTutorials(page);
+  await unlockAllFeatures(page);
   await page.waitForSelector('app-combat-page');
   await setSpeed(page, speed);
   await page.waitForTimeout(500);
