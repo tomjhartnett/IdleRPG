@@ -27,6 +27,9 @@ describe('HeaderComponent', () => {
     ]);
     const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['resetPlayer', 'canSpendSkillPoint'], {
       unlock$: new Subject<string>(), player: { level: 5, skillPoints: 0, classId: 'warrior' }, gold: 12345, researchCredits: 0,
+      skillsUnlocked: false,
+      bestiaryUnlocked: false,
+      researchUnlocked: false,
       smithingUnlocked: false,
       relicsUnlocked: false,
       prestigeUnlocked: false
@@ -80,6 +83,34 @@ describe('HeaderComponent', () => {
     expect(hasNavigationElements).toBeTruthy();
   });
 
+  describe('feature gating', () => {
+    const labels = () => Array.from(fixture.nativeElement.querySelectorAll('button[aria-label]')).map((b: any) => b.getAttribute('aria-label'));
+
+    it('hides Skills, Bestiary and Research while locked; Combat, Journal, Item Sets stay', () => {
+      const l = labels();
+      expect(l).toContain('Combat');
+      expect(l).toContain('Journal');
+      expect(l).toContain('Item Sets');
+      expect(l).not.toContain('Skills');
+      expect(l).not.toContain('Bestiary');
+      expect(l).not.toContain('Research Bank');
+    });
+
+    it('shows each button once its flag is on and reroutes locked pages to Combat', () => {
+      const svc = TestBed.inject(PlayerManagementService) as any;
+      Object.defineProperty(svc, 'skillsUnlocked', { get: () => true, configurable: true });
+      Object.defineProperty(svc, 'bestiaryUnlocked', { get: () => true, configurable: true });
+      Object.defineProperty(svc, 'researchUnlocked', { get: () => true, configurable: true });
+      fixture.detectChanges();
+      const l = labels();
+      expect(l).toContain('Skills');
+      expect(l).toContain('Bestiary');
+      expect(l).toContain('Research Bank');
+      component.setPage('smithing');
+      expect(component.currentPage).toBe('home');
+    });
+  });
+
   it('should have navigation buttons', () => {
     const compiled = fixture.nativeElement;
     const buttons = compiled.querySelectorAll('button, a');
@@ -114,7 +145,7 @@ describe('HeaderComponent', () => {
   it('shows text labels for nav buttons and no dead Logout or hardcoded welcome', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Combat');
-    expect(text).toContain('Research');
+    expect(text).toContain('Sets');
     expect(text).not.toContain('Logout');
     expect(text).not.toContain('Welcome, Hero');
   });

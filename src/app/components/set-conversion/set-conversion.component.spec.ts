@@ -25,7 +25,7 @@ describe('SetConversionComponent', () => {
       setVault: mockSetVault
     };
 
-    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['spendSetTokens']);
+    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['spendSetTokens', 'updateAllBonuses']);
     Object.defineProperty(playerSpy, 'setTokens', { get: () => 100, configurable: true });
     Object.defineProperty(playerSpy, 'inventorySet', { get: () => mockInventorySet, configurable: true });
     Object.defineProperty(playerSpy, 'player', {
@@ -103,7 +103,7 @@ describe('SetConversionComponent', () => {
       expect(itemGenService.generateSetItem).toHaveBeenCalledWith(40, item!.setId!, jasmine.any(String), item!.slot, jasmine.any(String));
     });
 
-    it('never rolls a piece it already owns and runs dry at 0 left', () => {
+    it('never rolls a piece it already owns; with everything owned it makes an Ancient piece', () => {
       const total = component.piecesLeft;
       tokens = 15 * total;
       const seen = new Set<string>();
@@ -116,9 +116,11 @@ describe('SetConversionComponent', () => {
       expect(component.piecesLeft).toBe(0);
       expect(tokens).toBe(0);
       tokens = 100;
-      expect(component.canRoll()).toBeFalse();
-      expect(component.rollPiece()).toBeNull();
-      expect(tokens).toBe(100);
+      expect(component.canRoll()).toBeTrue();
+      const ancient = component.rollPiece()!;
+      expect(ancient.ancient).toBeTrue();
+      expect(component.lastRoll!.ancient).toBeTrue();
+      expect(tokens).toBe(85);
     });
 
     it('is disabled with too few tokens', () => {

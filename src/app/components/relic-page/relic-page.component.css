@@ -65,3 +65,12 @@
 /* P3 */
 :host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
 .relic-page { height: 100%; max-height: none; box-sizing: border-box; overflow-y: auto; }
+
+.slot-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 8px; flex-shrink: 0; }
+.slot-bar .locked { opacity: 0.6; font-style: italic; }
+.stars { color: gold; }
+.awaken-btn, .slot2-btn { margin-top: 4px; font-size: 0.8rem; cursor: pointer; }
+
+.awaken-locked-card { margin: 0 auto 12px; padding: 10px 14px; max-width: 100%; box-sizing: border-box; text-align: center; border: 1px dashed gold; border-radius: 8px; flex-shrink: 0; }
+.awaken-locked-card .title { font-weight: bold; color: gold; margin-bottom: 4px; }
+.awaken-locked-card .detail { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 0.9rem; }

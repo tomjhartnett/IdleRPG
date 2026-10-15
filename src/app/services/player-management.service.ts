@@ -6,7 +6,7 @@ import {InventorySet} from "../models/inventory-set.model";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Skill} from "../models/skill.model";
 import {Subject} from "rxjs";
-import {Relic, RelicManagerService} from "./relic-manager.service";
+import {Relic, RelicManagerService, awakenMultiplier} from "./relic-manager.service";
 import {createEmptyVault, SetVault} from "../models/set-vault.model";
 import {TutorialService} from "./tutorial.service";
 import {RebirthPreview, estimateRecoverySeconds} from "../models/rebirth-preview.model";
@@ -67,6 +67,12 @@ export class PlayerManagementService {
   set relicsUnlocked(v: boolean) { this.setUnlock('relics', v); }
   get prestigeUnlocked(): boolean { return this.featureUnlock.isUnlocked('prestige'); }
   set prestigeUnlocked(v: boolean) { this.setUnlock('prestige', v); }
+  get skillsUnlocked(): boolean { return this.featureUnlock.isUnlocked('skills'); }
+  get bestiaryUnlocked(): boolean { return this.featureUnlock.isUnlocked('bestiary'); }
+  get researchUnlocked(): boolean { return this.featureUnlock.isUnlocked('research'); }
+  get setMasteryUnlocked(): boolean { return this.featureUnlock.isUnlocked('setMastery'); }
+  get awakeningUnlocked(): boolean { return this.featureUnlock.isUnlocked('awakening'); }
+  get paragonUnlocked(): boolean { return this.featureUnlock.isUnlocked('paragon'); }
 
   private setUnlock(feature: keyof FeatureUnlocks, value: boolean): void {
     const data = this.featureUnlock.getSaveData();
@@ -92,7 +98,7 @@ export class PlayerManagementService {
 
   player: Player;
 
-  private unlockSubject = new Subject<'smithing'|'relics'|'prestige'>();
+  private unlockSubject = new Subject<keyof FeatureUnlocks>();
   public  unlock$      = this.unlockSubject.asObservable();
 
   get lastReplacedItem(): Item | undefined {
@@ -321,11 +327,11 @@ export class PlayerManagementService {
   /** Call this anytime player.level might have increased */
   public checkUnlocks(): void {
     const before = this.featureUnlock.getSaveData();
-    this.featureUnlock.checkAndUnlock(this.player.level);
+    this.featureUnlock.checkAndUnlock(Math.max(this.player.level, this.player.peakLevel));
     const after = this.featureUnlock.getSaveData();
-    if (!before.smithing && after.smithing) this.unlockSubject.next('smithing');
-    if (!before.relics && after.relics) this.unlockSubject.next('relics');
-    if (!before.prestige && after.prestige) this.unlockSubject.next('prestige');
+    for (const k of Object.keys(after) as (keyof FeatureUnlocks)[]) {
+      if (!before[k] && after[k]) this.unlockSubject.next(k);
+    }
   }
 
   /**
@@ -434,7 +440,11 @@ export class PlayerManagementService {
     }
   }
 
-  /** The player's castable abilities and mana for the next fight. */
+  /**
+   * The player's castable abilities and mana for the next fight. The single Skills gate:
+   * no abilities (or class passives from skills) until the Skills unlock, so live combat,
+   * the skill bar and the sim cannot drift apart.
+   */
   fightAbilitySetup(): FightAbilitySetup {
     const p = this.player;
     const atk = this.attacks[0];
@@ -445,10 +455,10 @@ export class PlayerManagementService {
       ? (raw.minDmg + raw.maxDmg) / 2 * (1 + p.intellect / 1000) * (1 + passives.spellDamagePercent)
       : p.level;
     return {
-      abilities: buildAbilitySpecs({
+      abilities: this.skillsUnlocked ? buildAbilitySpecs({
         classId: p.classId, level: p.level, skillLevels: this.effectiveSkillLevels(p),
         maxHp: p.maxHp, maxMana: p.maxMana, physicalHit, spellHit
-      }),
+      }) : [],
       mana: p.currentMana,
       maxMana: p.maxMana,
       manaRegenPerSecond: manaRegenPerSecond(p.level, p.spirit),
@@ -517,6 +527,7 @@ export class PlayerManagementService {
       if (!item?.setId || !item.setName || Math.floor(item.level) === level) return;
       const scaled = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
       scaled.reinforceLevel = item.reinforceLevel ?? 0;
+      scaled.ancient = !!item.ancient;
       // Same piece, new level: keep its name; the art is fixed per set and slot.
       scaled.name = item.name;
       this.player.inventorySet.slots.set(slot, scaled);
@@ -525,10 +536,14 @@ export class PlayerManagementService {
       if (sets && vaulted && level > vaulted.level) {
         const vaultCopy = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
         vaultCopy.name = item.name;
+        vaultCopy.ancient = !!vaulted.ancient || !!item.ancient;
         sets[item.setId][slot] = vaultCopy;
       }
       const target = sets?.[item.setId]?.[slot];
-      if (target) target.reinforceLevel = Math.max(target.reinforceLevel ?? 0, scaled.reinforceLevel);
+      if (target) {
+        target.reinforceLevel = Math.max(target.reinforceLevel ?? 0, scaled.reinforceLevel);
+        if (scaled.ancient) target.ancient = true;
+      }
       changed = true;
     });
     if (changed) this.player.inventorySet.updateObservable.next(true);
@@ -582,6 +597,7 @@ export class PlayerManagementService {
       if (!item?.setId || !item?.setName) return;
       const placed = this.itemGeneratorService.generateSetItem(level, item.setId, item.setName, slot, 'Mythic');
       placed.reinforceLevel = item.reinforceLevel ?? 0;
+      placed.ancient = !!item.ancient;
       placed.name = item.name;
       inventory.slots.set(slot, placed);
     };
@@ -719,15 +735,17 @@ export class PlayerManagementService {
     const player = this.player;
     player.relicBonuses = {};
 
-    const equipId = this.relicService.getEquippedSync();
-    this.relicService.getRelicsSync()
-      .filter(r => r.ascended || r.id === equipId)
+    // Main-hand reforge rank gates the second relic slot (the highest ever is remembered).
+    const mainHand = player.inventorySet.slots.get('Main Hand');
+    this.relicService.noteReforgeRank(mainHand?.reforgeRank ?? 0);
+    this.relicService.getActiveRelics()
       .forEach(r => this.applyRelicBonus(player, r));
   }
 
   /** Map each relic → stat or other bonus */
   private applyRelicBonus(player: Player, r: Relic) {
-    const lvl = r.level;
+    // Awakening adds +20% of the relic's bonus per level.
+    const lvl = r.level * awakenMultiplier(r);
 
     switch (r.id) {
       case 'r1': // Totem of Precision: +0.10% Crit Chance per level

@@ -94,3 +94,29 @@ describe('CombatManagerService - rare spawns and Corruption', () => {
     expect(service._currentMonster.affixes).toEqual(plan.affixes);
   });
 });
+
+describe('CombatManagerService gate boss is fixed per run', () => {
+  it('rolls the same boss (name, stats, weapon) on every attempt at a gate this run', () => {
+    const { TestBed } = require('@angular/core/testing');
+    const { CombatManagerService } = require('./combat-manager.service');
+    const { PlayerManagementService } = require('./player-management.service');
+    const { TutorialService } = require('./tutorial.service');
+    const { createTutorialServiceMock } = require('../testing/tutorial-service.mock');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: TutorialService, useValue: createTutorialServiceMock() }] });
+    const service = TestBed.inject(CombatManagerService);
+    const players = TestBed.inject(PlayerManagementService);
+    service.stopLoop();
+    players.player.level = 25;
+    const seen: string[] = [];
+    for (let i = 0; i < 40 && seen.length < 3; i++) {
+      service.generateMonster();
+      if (service.currentBossLevel !== null) {
+        seen.push(`${service._currentMonster.name}|${service._currentMonster.maxHp}|${service._currentMonsterWeapon.DPS}`);
+      }
+    }
+    service.destroy();
+    expect(seen.length).toBeGreaterThan(1);
+    expect(new Set(seen).size).toBe(1);
+  });
+});

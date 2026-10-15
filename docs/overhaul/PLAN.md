@@ -57,24 +57,44 @@ Wave 1 (parallel): L1 engine (Opus) · L2 persistence · L3 progression · L4 UI
 Wave 2: classes and skills · set and prestige engine effects · zones and roster with art · game feel · offline progress.
 Wave 3: set-bonus effects · balance pass with the simulation · docs. (The retention layer landed in wave 1.)
 
-## State (2026-10-14)
+## State (2026-10-14, unlock ladder + follow-ups done)
 
-- DONE. Every lane is merged on `claude/overhaul` (tip 7f2f03e): gate green (1298 tests, prod build OK) and
-  `npm run smoke` passes (a hands-off new game goes from level 2 to 20 in 30 s at 5x, 0 console errors).
-- Owner playtest 2026-10-14 (images cut off, layout shifting, quest text off screen, page scrolling): fixed by the
-  layout lanes against a Playwright suite (`npm run e2e`, `e2e/`) that pins master's size and placement
-  (`e2e/baseline/`). Layout merge 282e345: 47/48 e2e, 1301 unit tests. ui-cleanup (044d4f0) was checked with
-  targeted tests only, at the owner's request (skip heavy tests). Run the full `npm run e2e`, `ng test` and
-  `npm run smoke` before merging to master.
-- Not pushed and not merged into master: that is the owner's call.
-- Art: all 11 sheets exported (14 paid calls, owner-approved 10 + 4). See art-pipeline/README.md.
-- Retention analysis and patches A-G: docs/overhaul/RETENTION.md (all shipped).
-- Open follow-ups, none blocking:
-  - Reforge ranks 4-5 take 62-68% of the previous run's fights to reach the old wall (target was 60%).
-  - Class fights-to-60 still swing on boss luck; parity is asserted before the first boss and on walls.
-  - Component CSS budget warnings in `ng build` (warnings only).
-  - Loot-rarity sound pitch only fires for set pieces (item drops other than sets do not carry rarity to audio).
-- Leftovers in `.claude/worktrees/` besides the slots: screenshot folders (`polish-shots*`) and logs from lanes.
-  An untracked `scratch-menu.log` is in the repo root. Delete only with the owner's OK.
-- Slots: `.claude/worktrees/slot-1..8` (npm installed; permanent; never deleted).
+- `claude/overhaul` tip 0359dbf (+ this PLAN commit). Full gate on merge/skills: `ng test` 1377/1377, `ng build` (prod) EXIT 0.
+  `master` = ec583fc/fdbf450 (older overhaul merge). Nothing pushed (owner's call). Next master merge: ask the owner.
+- Earlier on overhaul since the master merge: Bestiary "How it works", set-token roll icon, fixed gate bosses (5712b8f),
+  endgame (Paragon, Relic awakening + 2nd relic slot, Set mastery + Ancient; handoffs paragon/relic-awakening/set-mastery),
+  Journal next to Combat.
+- Unlock ladder (owner-confirmed 2026-10-14), lifetime-peak based, old saves sync silently on load:
+  start Combat/Journal/Sets · 10 Bestiary · 25 Relics · 50 Skills · 100 Smithing · 150 Research · 200 Prestige ·
+  300 Set mastery + Ancient · 350 Relic awakening (moved from 400 by owner) · 800 Paragon. Handoffs: unlock-core, unlock-ui, unlock-mechanics,
+  unlock-sim, unlock-advisor. Locked mechanics gain nothing new; earned progress keeps applying. Paragon XP waits in
+  the pool; relic materials still accrue; a completed set's 15-token roll is disabled before 300 (tokens bank).
+- Balance report after the ladder (sim, seeds 1-5): first wall L50 for every class (was ~75-100), reforge walls
+  50/125/150/150, to-old-wall 63%/61%/95% (rank 3 barely faster). "Gold sink unused" x5 is expected (smithing at 100).
+  Sim does not model prestige/mastery/awakening/paragon. One seed shows wall 0 at rank 3 (sim glitch, not chased).
+
+- Follow-ups merged: class skills do not cast before the Skills unlock (gate only in PlayerManagementService.fightAbilitySetup;
+  skill bar hidden); wall advisor knows boss vs mob deaths (Safe only for mob deaths; boss gate ranks skill points, relic,
+  reforge, smithing, research); Relics page card while Awakening is locked. Handoffs: skills-gate, skills-gate-fix,
+  advisor-rework, relic-locked-card.
+- Sim after the skills gate: rank-0 walls 50 (warrior/rogue), 100 (mage); 5 of 10 seeds dead-end by rank 3 (stall below
+  weapon level, cannot reforge). Owner decision 2026-10-14: leave dead ends (players grind smithing/research/relics).
+- Not done: wall-advisor set-token suggestion (no affordability getter).
+
+## NEXT (owner to choose)
+
+- Play-feel of the 50 -> 125 -> 150 -> 150 rhythm; possible lever: a per-rank XP/gold boost in the 100-150 band.
+- Owner question open: should a completed set's token roll give something before level 300?
+- Master merge (gate is green on 4a3b425).
+
+## Open follow-ups
+
+- Loadouts do not capture relic slot 2.
+- Warriors wall earlier in the sim; reforge ranks 4-5 slightly over the 60% target; CSS budget warnings in
+  `ng build`; loot-rarity sound only for set pieces.
+- `scratch/shoot.mjs` (session scratchpad) could not attach to headless Chrome on 2026-10-14 (no page target);
+  use `npm run e2e` / Playwright for visual checks instead.
+- Leftovers awaiting the owner's OK to delete: `scratch-menu.log` (repo root); in `.claude/worktrees/`:
+  `polish-shots*`, `p1-shots`..`p4-shots`, `*.log`. Branches `lane/*` and `merge/endgame` kept.
+- Slots: `.claude/worktrees/slot-1..8` (npm installed; permanent; never deleted; all detached/clean between lanes).
 - Gate: `npx ng test --watch=false` and `npx ng build` (production) must both pass.

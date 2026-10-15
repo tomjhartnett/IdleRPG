@@ -7,15 +7,22 @@
       <span class="loot-badge" *ngIf="lootWaiting && currentPage !== 'home'">Loot waiting</span>
     </button>
 
+    <!-- Journal: bounties and achievements -->
+    <button class="icon-buttons" [class.active]="currentPage === 'journal'" [class.flash]="journalClaimable > 0" (click)="setPage('journal')" aria-label="Journal" title="Journal">
+      <mat-icon>assignment</mat-icon>
+      <span class="nav-label">Journal</span>
+      <span class="journal-badge" *ngIf="journalClaimable > 0">{{ journalClaimable }}</span>
+    </button>
+
     <!-- Skills -->
-    <button class="icon-buttons" [class.active]="currentPage === 'skills'" [class.flash]="skillPointsReady > 0 && currentPage !== 'skills'" (click)="setPage('skills')" aria-label="Skills" title="Skills">
+    <button *ngIf="skillsUnlocked" class="icon-buttons" [class.active]="currentPage === 'skills'" [class.flash]="skillPointsReady > 0 && currentPage !== 'skills'" (click)="setPage('skills')" aria-label="Skills" title="Skills">
       <mat-icon>psychology</mat-icon>
       <span class="nav-label">Skills</span>
       <span class="journal-badge" *ngIf="skillPointsReady > 0">{{ skillPointsReady }}</span>
     </button>
 
     <!-- Character/Bestiary -->
-    <button class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
+    <button *ngIf="bestiaryUnlocked" class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
       <mat-icon>menu_book</mat-icon>
       <span class="nav-label">Bestiary</span>
     </button>
@@ -27,16 +34,9 @@
     </button>
 
     <!-- Research Bank -->
-    <button class="icon-buttons" [class.active]="currentPage === 'research'" [class.flash]="researchAlert" (click)="setPage('research')" aria-label="Research Bank" title="Research Bank">
+    <button *ngIf="researchUnlocked" class="icon-buttons" [class.active]="currentPage === 'research'" [class.flash]="researchAlert" (click)="setPage('research')" aria-label="Research Bank" title="Research Bank">
       <mat-icon>science</mat-icon>
       <span class="nav-label">Research</span>
-    </button>
-
-    <!-- Journal: bounties and achievements -->
-    <button class="icon-buttons" [class.active]="currentPage === 'journal'" [class.flash]="journalClaimable > 0" (click)="setPage('journal')" aria-label="Journal" title="Journal">
-      <mat-icon>assignment</mat-icon>
-      <span class="nav-label">Journal</span>
-      <span class="journal-badge" *ngIf="journalClaimable > 0">{{ journalClaimable }}</span>
     </button>
 
     <!-- Loadouts button hidden - merged with Item Sets page -->

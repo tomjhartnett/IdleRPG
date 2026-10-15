@@ -1,156 +1,128 @@
 import { TestBed } from '@angular/core/testing';
-import { FeatureUnlockService } from './feature-unlock.service';
+import { FeatureUnlockService, FeatureUnlockLevel } from './feature-unlock.service';
 
 describe('FeatureUnlockService', () => {
   let service: FeatureUnlockService;
+  const ALL = ['bestiary', 'relics', 'skills', 'smithing', 'research', 'prestige', 'setMastery', 'awakening', 'paragon'] as const;
 
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({});
     service = TestBed.inject(FeatureUnlockService);
-    service.resetUnlocks(); // Ensure we start with all features locked
+    service.resetUnlocks();
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should start with all features locked', () => {
-    const unlocks = service.getSaveData();
-    expect(unlocks.smithing).toBe(false);
-    expect(unlocks.relics).toBe(false);
-    expect(unlocks.bestiary).toBe(false);
-    expect(unlocks.sets).toBe(false);
-    expect(unlocks.prestige).toBe(false);
+  it('starts with every feature locked and no sets flag', () => {
+    const unlocks: any = service.getSaveData();
+    expect(Object.keys(unlocks).sort()).toEqual([...ALL].sort());
+    for (const k of ALL) expect(unlocks[k]).toBe(false);
   });
 
-  it('should unlock smithing at level 5', () => {
-    service.checkAndUnlock(5);
-    expect(service.isUnlocked('smithing')).toBe(true);
+  it('exposes the confirmed ladder levels', () => {
+    const expected: Record<string, number> = {
+      bestiary: 10, relics: 25, skills: 50, smithing: 100, research: 150,
+      prestige: 200, setMastery: 300, awakening: 350, paragon: 800
+    };
+    for (const k of ALL) expect(service.getUnlockLevel(k)).toBe(expected[k]);
+    expect(service.getFeatureInfo('setMastery')?.name).toBe('Set Mastery');
+    expect(service.getFeatureInfo('awakening')?.name).toBe('Relic Awakening');
   });
 
-  it('should unlock relics at level 10', () => {
+  it('unlocks in order as the level rises', () => {
+    service.checkAndUnlock(9);
+    expect(service.isUnlocked('bestiary')).toBe(false);
     service.checkAndUnlock(10);
-    expect(service.isUnlocked('relics')).toBe(true);
-    expect(service.isUnlocked('smithing')).toBe(true); // Should also unlock lower level features
-  });
-
-  it('should not unlock features below current level', () => {
-    service.checkAndUnlock(3);
+    expect(service.isUnlocked('bestiary')).toBe(true);
+    expect(service.isUnlocked('relics')).toBe(false);
+    service.checkAndUnlock(99);
+    expect(service.isUnlocked('skills')).toBe(true);
     expect(service.isUnlocked('smithing')).toBe(false);
-  });
-
-  it('should unlock all features when level is high enough', () => {
     service.checkAndUnlock(100);
     expect(service.isUnlocked('smithing')).toBe(true);
-    expect(service.isUnlocked('relics')).toBe(true);
-    expect(service.isUnlocked('bestiary')).toBe(true);
-    expect(service.isUnlocked('research')).toBe(true);
-    expect(service.isUnlocked('sets')).toBe(true);
-    expect(service.isUnlocked('prestige')).toBe(true);
   });
 
-  it('should get correct unlock level for each feature', () => {
-    expect(service.getUnlockLevel('smithing')).toBe(5);
-    expect(service.getUnlockLevel('relics')).toBe(10);
-    expect(service.getUnlockLevel('bestiary')).toBe(15);
-    expect(service.getUnlockLevel('research')).toBe(20);
-    expect(service.getUnlockLevel('sets')).toBe(25);
-    expect(service.getUnlockLevel('prestige')).toBe(50);
+  it('unlocks everything at level 800', () => {
+    service.checkAndUnlock(800);
+    for (const k of ALL) expect(service.isUnlocked(k)).toBe(true);
   });
 
-  it('should get feature info', () => {
-    const info = service.getFeatureInfo('smithing');
-    expect(info).toBeDefined();
-    expect(info?.name).toBe('Smithing');
-    expect(info?.level).toBe(5);
-    expect(info?.description).toContain('Upgrade');
-  });
-
-  it('should emit recently unlocked feature', (done) => {
+  it('announces a freshly unlocked feature', (done) => {
     service.getRecentlyUnlocked().subscribe(unlock => {
       if (unlock) {
-        expect(unlock.feature).toBe('smithing');
-        expect(unlock.level).toBe(5);
+        expect(unlock.feature).toBe('bestiary');
+        expect(unlock.level).toBe(10);
         done();
       }
     });
-    service.checkAndUnlock(5);
-  });
-
-  it('should save and load unlocks from localStorage', () => {
     service.checkAndUnlock(10);
-    expect(service.isUnlocked('smithing')).toBe(true);
-    expect(service.isUnlocked('relics')).toBe(true);
-
-    // Save to localStorage
-    const saveData = service.getSaveData();
-
-    // Clear and create new service instance
-    localStorage.clear();
-    const newService = new FeatureUnlockService();
-
-    // Load the saved data
-    newService.loadSaveData(saveData);
-    expect(newService.isUnlocked('smithing')).toBe(true);
-    expect(newService.isUnlocked('relics')).toBe(true);
   });
 
-  it('should unlock all features', () => {
+  it('unlockAll covers every key and reset clears them', () => {
     service.unlockAll();
-    expect(service.isUnlocked('smithing')).toBe(true);
-    expect(service.isUnlocked('relics')).toBe(true);
-    expect(service.isUnlocked('bestiary')).toBe(true);
-    expect(service.isUnlocked('research')).toBe(true);
-    expect(service.isUnlocked('sets')).toBe(true);
-    expect(service.isUnlocked('prestige')).toBe(true);
-  });
-
-  it('should reset unlocks', () => {
-    service.unlockAll();
+    for (const k of ALL) expect(service.isUnlocked(k)).toBe(true);
     service.resetUnlocks();
-    expect(service.isUnlocked('smithing')).toBe(false);
-    expect(service.isUnlocked('relics')).toBe(false);
+    for (const k of ALL) expect(service.isUnlocked(k)).toBe(false);
   });
 
-  it('should integrate with save data', () => {
-    service.checkAndUnlock(15);
+  it('round-trips save data', () => {
+    service.checkAndUnlock(100);
     const saveData = service.getSaveData();
-
-    expect(saveData.smithing).toBe(true);
-    expect(saveData.relics).toBe(true);
-    expect(saveData.bestiary).toBe(true);
-    expect(saveData.research).toBe(false);
-
-    const newService = new FeatureUnlockService();
-    newService.loadSaveData(saveData);
-    expect(newService.isUnlocked('smithing')).toBe(true);
-    expect(newService.isUnlocked('bestiary')).toBe(true);
-    expect(newService.isUnlocked('research')).toBe(false);
+    const other = new FeatureUnlockService();
+    other.loadSaveData(saveData);
+    expect(other.isUnlocked('smithing')).toBe(true);
+    expect(other.isUnlocked('research')).toBe(false);
+    other.ngOnDestroy();
   });
 
-  it('should not unlock same feature twice', (done) => {
-    // Use a fresh service instance
-    const testService = TestBed.inject(FeatureUnlockService);
-    testService.resetUnlocks();
+  it('does not announce the same feature twice', (done) => {
+    let count = 0;
+    const sub = service.getRecentlyUnlocked().subscribe(u => { if (u?.feature === 'bestiary') count++; });
+    service.checkAndUnlock(10);
+    service.checkAndUnlock(10);
+    service.checkAndUnlock(10);
+    setTimeout(() => { expect(count).toBe(1); sub.unsubscribe(); done(); }, 50);
+  });
 
-    let unlockCount = 0;
-    const subscription = testService.getRecentlyUnlocked().subscribe(unlock => {
-      if (unlock && unlock.feature === 'smithing') {
-        unlockCount++;
+  describe('save migration (old save, peak 380)', () => {
+    it('keeps old flags, drops "sets", syncs silently up to the peak', () => {
+      const seen: (FeatureUnlockLevel | null)[] = [];
+      const sub = service.getRecentlyUnlocked().subscribe(u => seen.push(u));
+      seen.length = 0;
+
+      service.loadSaveData({ smithing: true, relics: false, bestiary: false, research: false, sets: true, prestige: false } as any);
+      expect((service.getSaveData() as any).sets).toBeUndefined();
+      expect(service.isUnlocked('smithing')).toBe(true);
+      expect(service.isUnlocked('skills')).toBe(false); // missing key defaults false
+
+      service.syncToPeak(380);
+      for (const k of ['bestiary', 'relics', 'skills', 'smithing', 'research', 'prestige', 'setMastery', 'awakening'] as const) {
+        expect(service.isUnlocked(k)).toBe(true);
       }
+      expect(service.isUnlocked('paragon')).toBe(false);
+      expect(seen.filter(u => u !== null).length).toBe(0);
+      expect(service.getSaveData().paragon).toBe(false);
+      sub.unsubscribe();
     });
 
-    testService.checkAndUnlock(5);
-    testService.checkAndUnlock(5);
-    testService.checkAndUnlock(5);
+    it('a flag true in the save stays true even above the peak', () => {
+      service.loadSaveData({ paragon: true });
+      service.syncToPeak(10);
+      expect(service.isUnlocked('paragon')).toBe(true);
+      expect(service.isUnlocked('bestiary')).toBe(true);
+      expect(service.isUnlocked('relics')).toBe(false);
+    });
 
-    // Give a small delay for async operations
-    setTimeout(() => {
-      expect(unlockCount).toBe(1);
-      subscription.unsubscribe();
-      done();
-    }, 100);
+    it('awakening unlocks with a notification when the run later reaches 350', () => {
+      service.syncToPeak(340);
+      const seen: string[] = [];
+      const sub = service.getRecentlyUnlocked().subscribe(u => { if (u) seen.push(u.feature); });
+      service.checkAndUnlock(350);
+      expect(seen).toEqual(['awakening']);
+      sub.unsubscribe();
+    });
   });
 });
-

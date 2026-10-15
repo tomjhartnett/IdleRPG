@@ -118,6 +118,8 @@ export interface SimResult {
   firstReinforceLevel: number | null;
   /** Player level at the first research upgrade bought (null: none bought). */
   firstResearchLevel: number | null;
+  /** Level of the first skill-point spend (null if none). */
+  firstSkillSpendLevel: number | null;
 
   finalStats: {
     level: number;

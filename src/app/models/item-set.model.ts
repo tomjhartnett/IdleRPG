@@ -35,8 +35,27 @@ export interface ItemSet {
   pityCounter: number;      // Tracks drops without set piece
 }
 
+/** Each mastery level adds this fraction to that set's bonuses. */
+export const MASTERY_BONUS_PER_LEVEL = 0.02;
+
 /**
- * Get active set bonuses for currently equipped items
+ * Mastery level per set id. Kept here (published by the set vault on load and by SetMasteryService)
+ * so getActiveSetBonuses can scale bonuses without PlayerManagementService passing the vault in.
+ */
+let masteryLevels: Record<string, number> = {};
+export function setMasteryLevels(levels: Record<string, number>): void { masteryLevels = { ...levels }; }
+export function getMasteryLevel(setId: string): number { return masteryLevels[setId] ?? 0; }
+export function masteryMultiplier(level: number): number { return 1 + MASTERY_BONUS_PER_LEVEL * Math.max(0, level); }
+
+/** Scale every modifier value of a bonus by the set's mastery. */
+function scaleBonus(bonus: ItemSetBonus, level: number): ItemSetBonus {
+  if (level <= 0) return bonus;
+  const m = masteryMultiplier(level);
+  return { ...bonus, modifiers: bonus.modifiers.map(mod => ({ ...mod, value: mod.value * m })) };
+}
+
+/**
+ * Get active set bonuses for currently equipped items (values scaled by the set's mastery level)
  */
 export function getActiveSetBonuses(
   equippedItems: Map<string, { setId?: string }>,
@@ -62,7 +81,7 @@ export function getActiveSetBonuses(
     set.bonuses
       .filter(bonus => count >= bonus.pieces)
       .forEach(bonus => {
-        activeBonuses.push({ setId, bonus });
+        activeBonuses.push({ setId, bonus: scaleBonus(bonus, getMasteryLevel(setId)) });
       });
   });
 

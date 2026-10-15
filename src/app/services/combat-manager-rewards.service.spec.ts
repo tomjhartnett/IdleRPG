@@ -5,6 +5,7 @@ import { ItemGeneratorService } from './item-generator.service';
 import { TutorialService } from './tutorial.service';
 import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
 import { baseGold, bossPayout } from '../engine/rewards';
+import { RelicManagerService } from './relic-manager.service';
 
 describe('CombatManagerService - rewards', () => {
   let service: CombatManagerService;
@@ -73,6 +74,19 @@ describe('CombatManagerService - rewards', () => {
     expect(players.setTokens - tokens).toBe(repeat.setTokens);
     expect(gold).toHaveBeenCalledWith(repeat.gold);
     expect(repeat.gold).toBeLessThan(first.gold);
+  });
+
+  it('pays relic materials on a boss clear: full first, reduced on repeat', () => {
+    const relics = TestBed.inject(RelicManagerService);
+    beatBoss(50);
+    const first = bossPayout(50, true).relicMaterials;
+    expect(first).toBeGreaterThan(0);
+    expect(relics.relicMaterials).toBe(first);
+    service.resetRunState();
+    beatBoss(50);
+    const repeat = bossPayout(50, false).relicMaterials;
+    expect(repeat).toBeLessThanOrEqual(first);
+    expect(relics.relicMaterials).toBe(first + repeat);
   });
 
   it('drops set pieces at the boss level, not the post-level-up level', () => {

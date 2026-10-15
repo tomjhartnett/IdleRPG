@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PrestigeService } from './prestige.service';
+import { FeatureUnlockService } from './feature-unlock.service';
+import { PARAGON_STATS, paragonCost, PrestigeService } from './prestige.service';
 
 describe('PrestigeService', () => {
   let service: PrestigeService;
@@ -8,9 +9,126 @@ describe('PrestigeService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = TestBed.inject(PrestigeService);
+    TestBed.inject(FeatureUnlockService).unlockAll();
+    service.resetAll();
   });
+
+  describe('paragon unlock gate', () => {
+    beforeEach(() => TestBed.inject(FeatureUnlockService).resetUnlocks());
+
+    it('locked: pool XP does not convert, then converts on the first check after unlock', () => {
+      maxAllTiers();
+      expect(service.paragonUnlocked).toBeFalse();
+      service.addXp(600);
+      expect(service.paragonLevel).toBe(0);
+      expect(service.availableXP).toBe(600);
+      TestBed.inject(FeatureUnlockService).checkAndUnlock(800);
+      service.addXp(1);
+      expect(service.paragonLevel).toBe(1);
+      expect(service.availableXP).toBe(0);
+    });
+
+    it('existing Paragon progress is kept while locked', () => {
+      maxAllTiers();
+      service.loadSaveData({ ...service.getSaveData(), paragon: { level: 5, xp: 10, spent: { Strength: 2 } } } as any);
+      expect(service.paragonLevel).toBe(5);
+      expect(service.getParagonStat('Strength')).toBe(2);
+      service.addXp(100000);
+      expect(service.paragonLevel).toBe(5);
+    });
+  });
+
+  /** Buy every tier of every path (3,500 XP). */
+  function maxAllTiers(): void {
+    service.addXp(3500);
+    for (const p of service.getPaths()) {
+      for (let i = 0; i < 3; i++) service.spendXpOnPath(p.id);
+    }
+  }
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  it('paragon cost grows exponentially', () => {
+    expect(paragonCost(0)).toBe(500);
+    expect(paragonCost(1)).toBe(575);
+    expect(paragonCost(10)).toBe(Math.round(500 * Math.pow(1.15, 10)));
+    expect(paragonCost(50)).toBeGreaterThan(paragonCost(10) * 100);
+  });
+
+  it('gives no Paragon before every tier is bought', () => {
+    service.addXp(3000);
+    expect(service.paragonLevel).toBe(0);
+    expect(service.availableXP).toBe(3000);
+  });
+
+  it('overflow XP creates several levels at once with exact remainder', () => {
+    maxAllTiers();
+    expect(service.availableXP).toBe(0);
+    const xp = paragonCost(0) + paragonCost(1) + paragonCost(2) + 7;
+    service.addXp(xp);
+    expect(service.paragonLevel).toBe(3);
+    expect(service.paragonXp).toBe(7);
+    expect(service.paragonPoints).toBe(3);
+  });
+
+  it('XP left in the pool when the last tier is bought flows into Paragon', () => {
+    service.addXp(3500 + 600);
+    for (const p of service.getPaths()) for (let i = 0; i < 3; i++) service.spendXpOnPath(p.id);
+    expect(service.paragonLevel).toBe(1);
+    expect(service.paragonXp).toBe(100);
+  });
+
+  it('spent points apply to bonuses and totals', () => {
+    maxAllTiers();
+    service.addXp(paragonCost(0) + paragonCost(1) + paragonCost(2) + paragonCost(3) + paragonCost(4));
+    expect(service.paragonPoints).toBe(5);
+    const before = service.calculatePrestigeBonuses()['Strength']?.percent ?? 0;
+    const gold = service.getTotals().gold;
+    expect(service.spendParagonPoint('Strength')).toBeTrue();
+    expect(service.spendParagonPoint('Strength')).toBeTrue();
+    expect(service.spendParagonPoint('Gold')).toBeTrue();
+    expect(service.spendParagonPoint('CritDmg')).toBeTrue();
+    expect(service.spendParagonPoint('Xp')).toBeTrue();
+    expect(service.spendParagonPoint('Spirit')).toBeFalse();
+    expect(service.calculatePrestigeBonuses()['Strength']!.percent).toBeCloseTo(before + 0.01, 10);
+    expect(service.getTotals().gold).toBeCloseTo(gold + 0.01, 10);
+    expect(service.getTotals().critDmg).toBeCloseTo(0.01, 10);
+    expect(service.getTotals().xp).toBeCloseTo(0.01, 10);
+    expect(PARAGON_STATS.length).toBe(8);
+  });
+
+  it('respec returns points and forfeits partial XP', () => {
+    maxAllTiers();
+    service.addXp(paragonCost(0) + 40);
+    service.spendParagonPoint('Agility');
+    expect(service.respecParagon()).toBeTrue();
+    expect(service.paragonPoints).toBe(1);
+    expect(service.paragonXp).toBe(0);
+    expect(service.calculatePrestigeBonuses()['Agility']?.percent ?? 0).toBe(0);
+    expect(service.respecParagon()).toBeFalse();
+  });
+
+  it('round-trips through save data', () => {
+    maxAllTiers();
+    service.addXp(paragonCost(0) + paragonCost(1) + 9);
+    service.spendParagonPoint('Intellect');
+    const data = JSON.parse(JSON.stringify(service.getSaveData()));
+    service.resetAll();
+    expect(service.paragonLevel).toBe(0);
+    service.loadSaveData(data);
+    expect(service.paragonLevel).toBe(2);
+    expect(service.paragonXp).toBe(9);
+    expect(service.paragonPoints).toBe(1);
+    expect(service.getParagonStat('Intellect')).toBe(1);
+  });
+
+  it('old saves without paragon default to level 0', () => {
+    service.loadSaveData({ totalPrestigeXP: 250, paths: [] });
+    expect(service.paragonLevel).toBe(0);
+    expect(service.paragonXp).toBe(0);
+    expect(service.paragonPoints).toBe(0);
+    expect(service.getAvailableXP()).toBe(250);
   });
 });

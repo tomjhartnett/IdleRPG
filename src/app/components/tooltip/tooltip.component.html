@@ -8,6 +8,7 @@
     <img *ngIf="item.imagePath" class="tooltip-icon" [src]="iconUrl" alt="" width="40" height="40" (error)="iconFailed = true" [hidden]="iconFailed">
     <span>{{ item.name }}<span *ngIf="item.reinforceLevel && item.reinforceLevel > 0"> +{{ item.reinforceLevel }}</span></span>
   </div>
+  <div class="tooltip-row ancient-line" *ngIf="item.ancient" style="color:#facc15;font-weight:700">Ancient (+25% stats)</div>
   <div class="tooltip-row rarity-name" [ngStyle]="{color: rarityColor}">{{ rarityLabel }}</div>
   <div class="tooltip-row item-level-color">Item Level {{itemLevel}}</div>
 

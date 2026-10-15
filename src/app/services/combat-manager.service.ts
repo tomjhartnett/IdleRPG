@@ -13,7 +13,7 @@ import {ITEM_SETS} from "../models/item-set.model";
 import {TutorialService} from "./tutorial.service";
 import {FeatureUnlockService} from "./feature-unlock.service";
 import {BehaviorSubject, Subscription} from "rxjs";
-import {rollAttack} from "../utils/combat-math";
+import {rollAttack, withSeededRandom } from "../utils/combat-math";
 import {RunHistoryService} from "./run-history.service";
 import {EncounterService} from "./encounter.service";
 import {EncounterPlan} from "../models/encounter.model";
@@ -459,6 +459,7 @@ export class CombatManagerService implements OnDestroy {
     if (payout.setTokens > 0) pms.awardSetTokens(payout.setTokens);
     for (let i = 0; i < payout.skillPoints; i++) pms.addSkillPoint();
     if (payout.gold > 0) pms.addGold(payout.gold);
+    if (payout.relicMaterials > 0) this.relicService.addMaterials(payout.relicMaterials);
     this.lastBossClear = { level, firstClear, payout };
     this.gameEvents.emit({ type: 'bossClear', level, firstClear });
   }
@@ -466,20 +467,20 @@ export class CombatManagerService implements OnDestroy {
   private onLevelUp(newLevel: number): void {
     this.gameEvents.emit({ type: 'levelUp', level: newLevel });
     try {
-      this.featureUnlockService.checkAndUnlock(newLevel);
+      this.featureUnlockService.checkAndUnlock(Math.max(newLevel, this.playerManagementService.player.peakLevel));
     } catch (e) {
       console.warn('Could not check feature unlocks:', e);
     }
 
     if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
       this.tutorialService.checkAndTriggerTutorial(newLevel);
-      if (newLevel === 5 && !this.playerManagementService.smithingUnlocked) {
+      if (newLevel === 100 && !this.playerManagementService.smithingUnlocked) {
         this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
       }
-      if (newLevel === 10 && !this.playerManagementService.relicsUnlocked) {
+      if (newLevel === 25 && !this.playerManagementService.relicsUnlocked) {
         this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstRelicEquip');
       }
-      if (newLevel === 50 && !this.playerManagementService.prestigeUnlocked) {
+      if (newLevel === 200 && !this.playerManagementService.prestigeUnlocked) {
         this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstPrestigeView');
       }
     }
@@ -668,13 +669,20 @@ export class CombatManagerService implements OnDestroy {
       if (!vaultItem || !vaultItem.setId || !vaultItem.setName || reward.level <= vaultItem.level) continue;
 
       const newLevel = Math.floor(reward.level);
-      vault.sets[setId][reward.slot] = this.itemGeneratorService.generateSetItem(
+      // The piece moves up in level but stays the same piece: its smithing, Ancient frame and name stay.
+      const rescaled = this.itemGeneratorService.generateSetItem(
         newLevel, vaultItem.setId, vaultItem.setName, vaultItem.slot, 'Mythic');
+      rescaled.reinforceLevel = vaultItem.reinforceLevel ?? 0;
+      rescaled.ancient = !!vaultItem.ancient;
+      rescaled.name = vaultItem.name;
+      vault.sets[setId][reward.slot] = rescaled;
 
       const equipped = pms.player.inventorySet.slots.get(reward.slot);
       if (equipped && equipped.setId === setId && equipped.slot === vaultItem.slot && equipped.setName) {
         const upgraded = this.itemGeneratorService.generateSetItem(newLevel, setId, equipped.setName, reward.slot, 'Mythic');
         upgraded.reinforceLevel = equipped.reinforceLevel ?? 0;
+        upgraded.ancient = !!equipped.ancient;
+        upgraded.name = equipped.name;
         pms.player.inventorySet.slots.set(reward.slot, upgraded);
         pms.player.inventorySet.updateObservable.next(true);
       }
@@ -712,6 +720,15 @@ export class CombatManagerService implements OnDestroy {
     if (this.routeLoot(this._rewardItem)) return;
     this.phase = 'won';
     this.waitSeconds = WIN_PAUSE_SECONDS;
+  }
+
+  /** Seed for a gate boss: fixed for this run (completed-run count) and this gate level. */
+  private bossSeed(gateLevel: number): number {
+    const run = this.runHistory.getHistoryValue().length;
+    const key = `${run}|${gateLevel}|${this.playerManagementService.player.classId}`;
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
   }
 
   resetCombatState(): void {
@@ -759,17 +776,27 @@ export class CombatManagerService implements OnDestroy {
     if (bossLevel === null && !rarity && this.rareSpawnsEnabled) this.rareSpawn = rollRareSpawn(this.rareRandom);
 
     if (bossLevel !== null) {
-      this._currentMonster = new Monster(bossLevel, "Boss");
-      this._currentMonster.name = getMilestoneBoss(bossLevel)?.name ?? this._currentMonster.name;
+      // A gate boss is the same fight on every attempt this run (same name, stats and weapon),
+      // so the player and the wall advisor face one known opponent rather than a fresh roll.
+      const gate = bossLevel;
+      withSeededRandom(this.bossSeed(gate), () => {
+        this._currentMonster = new Monster(gate, "Boss");
+        this._currentMonster.name = getMilestoneBoss(gate)?.name ?? this._currentMonster.name;
+        this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
+          gate, undefined, "Main Hand", false, "Mythic"
+        ) as Weapon;
+      });
     } else {
       this._currentMonster = new Monster(level * this.generateOffset(), rarity ?? this.getRarity());
     }
     const monster = this._currentMonster;
 
     // Generate the weapon first so the danger estimate uses this monster's weapon.
-    this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
-      monster.level, undefined, "Main Hand", false, monster.rarity === "Boss" ? "Mythic" : monster.rarity
-    ) as Weapon;
+    if (bossLevel === null) {
+      this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
+        monster.level, undefined, "Main Hand", false, monster.rarity === "Boss" ? "Mythic" : monster.rarity
+      ) as Weapon;
+    }
 
     if (monster.rarity !== "Boss") {
       this.currentEncounter = this.encounterService.planNext({

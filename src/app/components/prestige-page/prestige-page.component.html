@@ -24,6 +24,29 @@
     <span *ngFor="let o of activeOptions; let last = last"> {{ o.name }}{{ last ? '' : ',' }}</span>
   </div>
 
+  <!-- paragon -->
+  <div class="paragon" data-testid="paragon">
+    <div class="paragon-head">
+      <strong>Paragon {{ paragonLevel }}</strong>
+      <span class="paragon-points">{{ paragonPoints }} unspent point{{ paragonPoints === 1 ? '' : 's' }}</span>
+      <button class="paragon-respec" (click)="respecParagon()" [disabled]="!canRespecParagon"
+              title="Returns every point; forfeits the XP progress toward the next level">Respec</button>
+    </div>
+    <div class="paragon-locked" *ngIf="!paragonUnlocked" data-testid="paragon-locked">Paragon unlocks at level {{ paragonUnlockLevel }}. Prestige XP waits in the pool until then.</div>
+    <div class="paragon-bar"><div class="paragon-fill" [style.width.%]="paragonPercent"></div></div>
+    <div class="paragon-next">
+      <span *ngIf="!allTiersBought">Paragon starts once every tier of every path is bought; prestige XP then flows here.</span>
+      <span *ngIf="allTiersBought">Next level in {{ paragonRemaining }} XP ({{ paragonXp }} / {{ paragonXpToNext }})</span>
+    </div>
+    <div class="paragon-stats">
+      <div class="paragon-stat" *ngFor="let st of paragonStats">
+        <span class="paragon-stat-name">{{ st.name }}</span>
+        <span class="paragon-stat-total">{{ paragonTotal(st.id) }} ({{ paragonPointsIn(st.id) }})</span>
+        <button (click)="spendParagon(st.id)" [disabled]="paragonPoints < 1">+1</button>
+      </div>
+    </div>
+  </div>
+
   <!-- path selection -->
   <div *ngIf="!current" class="path-selection">
     <div class="path-card" *ngFor="let p of paths" (click)="selectPath(p.id)">

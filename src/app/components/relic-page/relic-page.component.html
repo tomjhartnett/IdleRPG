@@ -1,30 +1,50 @@
 <div class="relic-page">
   <h1 class="page-title">Relics</h1>
   <p class="description">
-    Equip one Relic at a time to gain its unique passive bonus.
-    As you fight, your equipped Relic earns XP and levels up—at Level 50 it <strong>ascends</strong>, becomes permanently active,
-    and frees your slot so you can start powering up another.
-    Watch the Relics icon flash when you unlock a new slot!
+    Equip a Relic to level it; at Level 50 it <strong>ascends</strong> and stays active for good.
+    Ascended relics can be <strong>awakened</strong> with boss relic materials: +{{ awakenPct }}% bonus per star, each costing more.
   </p>
+
+  <div class="slot-bar">
+    <span class="materials">Relic materials: <strong>{{ materials | number:'1.0-0' }}</strong></span>
+    <span class="slot">Slot 1: {{ nameOf(equippedId) }}</span>
+    <span class="slot" [class.locked]="!secondSlotUnlocked">
+      Slot 2: {{ secondSlotUnlocked ? nameOf(equippedId2) : 'Unlocks at reforge rank ' + secondSlotRank }}
+    </span>
+  </div>
+
+  <div class="awaken-locked-card" *ngIf="!awakeningUnlocked" data-testid="awaken-locked-card">
+    <div class="title" data-testid="awaken-locked">
+      <ng-container *ngIf="allAscended">All relics ascended. </ng-container>Relic Awakening unlocks at level {{ awakeningUnlockLevel }}
+    </div>
+    <div class="detail">
+      <span data-testid="awaken-peak">Your lifetime peak: {{ peakLevel }}</span>
+      <span>Relic materials banked: {{ materials | number:'1.0-0' }}</span>
+      <span>Awakening gives +{{ awakenPct }}% per star</span>
+    </div>
+  </div>
 
   <div class="relic-list">
     <div
       *ngFor="let relic of relics"
       class="relic-card"
-      [class.equipped]="relic.id === equippedId"
+      [class.equipped]="relic.id === equippedId || relic.id === equippedId2"
       [class.ascended]="relic.ascended"
       (click)="onEquip(relic)"
     >
       <img class="relic-icon" *ngIf="iconFor(relic.id) as src" [src]="src" [alt]="relic.name + ' icon'" width="48" height="48">
-      <div class="name">{{ relic.name }}</div>
+      <div class="name">{{ relic.name }}<span class="stars" *ngIf="relic.awakening"> ★{{ relic.awakening }}</span></div>
       <div class="level">Lvl {{ relic.level }}</div>
       <div class="xp">{{ relic.xp }} / {{ relic.xpToNext }} XP</div>
       <div class="effect">
-        {{ (relic.level * relic.perLevel) | number:'1.0-2' }} {{ relic.effectLabel }}
+        {{ (relic.level * relic.perLevel * (1 + 0.2 * (relic.awakening || 0))) | number:'1.0-2' }} {{ relic.effectLabel }}
       </div>
-      <div class="per-level">
-        (+{{ relic.perLevel }} {{ relic.effectLabel }} per lvl)
-      </div>
+      <button *ngIf="relic.ascended && awakeningUnlocked" class="awaken-btn" type="button"
+              [disabled]="!canAwaken(relic)" (click)="onAwaken(relic, $event)">
+        Awaken ★{{ (relic.awakening || 0) + 1 }} ({{ cost(relic) }})
+      </button>
+      <button *ngIf="!relic.ascended && secondSlotUnlocked && relic.id !== equippedId2" class="slot2-btn" type="button"
+              (click)="onEquipSlot2(relic, $event)">Slot 2</button>
     </div>
   </div>
 </div>

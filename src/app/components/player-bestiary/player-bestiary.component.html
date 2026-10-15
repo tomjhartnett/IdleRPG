@@ -1,8 +1,8 @@
 <div class="bestiary-container">
   <h2 class="bestiary-title">📖 Bestiary: {{ totalDiscovered }} / {{ totalCount }} discovered</h2>
 
-  <details class="bestiary-help">
-    <summary>How it works</summary>
+  <section class="bestiary-help" aria-label="How the bestiary works">
+    <h3 class="bestiary-help-title">How it works</h3>
     <p><strong>Kill unique monster affixes to gain permanent bonuses!</strong></p>
     <p class="small-text">Only kills at or above your highest level count. Bonuses stack and persist through rebirth.
       Affix kills so far: {{ fmt(bestiaryLevel) }}.</p>
@@ -19,7 +19,7 @@
         </td>
       </tr>
     </table>
-  </details>
+  </section>
 
   <div class="zones-scroll">
   <section *ngFor="let z of zoneViews; trackBy: trackZone" class="zone" [class.locked]="z.locked" [class.current]="z.current"

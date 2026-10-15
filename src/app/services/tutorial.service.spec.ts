@@ -73,17 +73,27 @@ describe('TutorialService', () => {
   });
 
   it('a level-up triggers class-skills but not the level-gated ones', () => {
-    events.emit({ type: 'levelUp', level: 2 });
-    expect(seen()).toContain('class-skills');
+    events.emit({ type: 'levelUp', level: 9 });
+    expect(seen()).not.toContain('class-skills');
     expect(seen()).not.toContain('risk-speed');
     expect(seen()).not.toContain('bestiary-intro');
   });
 
-  it('risk-speed triggers at level 3 and bestiary at level 15', () => {
-    events.emit({ type: 'levelUp', level: 3 });
-    expect(seen()).toContain('risk-speed');
-    events.emit({ type: 'levelUp', level: 15 });
+  it('risk-speed triggers from level 3 and bestiary at level 10', () => {
+    events.emit({ type: 'levelUp', level: 2 });
+    expect(seen()).toEqual([]);
+    events.emit({ type: 'levelUp', level: 9 });
+    expect(seen()).not.toContain('bestiary-intro');
+    events.emit({ type: 'levelUp', level: 10 });
     expect(seen()).toContain('bestiary-intro');
+    expect(seen()).not.toContain('class-skills');
+  });
+
+  it('class-skills triggers at level 50, when skills unlock', () => {
+    events.emit({ type: 'levelUp', level: 49 });
+    expect(seen()).not.toContain('class-skills');
+    events.emit({ type: 'levelUp', level: 50 });
+    expect(seen()).toContain('class-skills');
   });
 
   it('boss-gate triggers at level 25', () => {

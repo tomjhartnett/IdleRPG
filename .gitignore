@@ -48,3 +48,7 @@ tools/smoke/out/
 # Playwright
 e2e/test-results/
 e2e/report/
+
+# Jarvis station logs (local)
+.jarvis/gate.log
+.jarvis/gate-history.log

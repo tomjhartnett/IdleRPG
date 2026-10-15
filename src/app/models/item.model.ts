@@ -1,3 +1,6 @@
+/** Stat multiplier of an Ancient set piece. */
+export const ANCIENT_MULTIPLIER = 1.25;
+
 export abstract class Item {
   name: string;
   slot: string;
@@ -22,6 +25,9 @@ export abstract class Item {
   setId?: string;        // ID of the set this item belongs to
   setName?: string;      // Display name of the set
 
+  /** Ancient copy of a set piece (set-token roll after completing a set): +25% stats, gold frame. */
+  ancient: boolean = false;
+
   get reinforceMultiplier(): number {
     return 1 + 0.1 * (this.reinforceLevel || 0); // 10% per level
   }
@@ -37,12 +43,16 @@ export abstract class Item {
     return Math.pow(1.25, this.reforgeRank || 0);
   }
 
+  get ancientMultiplier(): number {
+    return this.ancient ? ANCIENT_MULTIPLIER : 1;
+  }
+
   /**
    * Combined power scaling from reinforcement (gold) and reforging (rebirth).
    * All stat and damage getters scale by this.
    */
   get powerMultiplier(): number {
-    return this.reinforceMultiplier * this.reforgeMultiplier;
+    return this.reinforceMultiplier * this.reforgeMultiplier * this.ancientMultiplier;
   }
 
   /** Display label for the item's tier, e.g. "Mythic" or "Mythic ★3" (★ = reforge rank; "+N" is smithing). */

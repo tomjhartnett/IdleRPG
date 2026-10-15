@@ -25,7 +25,7 @@
       <span class="ml-md text-secondary">{{piecesLeft}} pieces left to find</span>
       <div *ngIf="lastRoll" class="roll-result mt-sm">
         <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
-        Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})
+        <strong *ngIf="lastRoll.ancient" class="ancient-text">Ancient!</strong> Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})
       </div>
     </div>
 
@@ -40,7 +40,7 @@
       <h4 class="text-primary">ℹ️ How Set Collection Works</h4>
       <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
         <li><strong>Get sets from bosses</strong> - Every 25 levels (25, 50, 75, etc.), you fight a boss that drops a set item</li>
-        <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot)</li>
+        <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot). Once you own every piece, a roll makes a random piece Ancient (+25% stats, gold frame)</li>
         <li><strong>Green border</strong> - You own this piece (it's in your vault)</li>
         <li><strong>Red border</strong> - You don't own this piece yet</li>
         <li><strong>Equip instantly</strong> - Click "Equip" to wear a piece you own</li>
@@ -66,6 +66,13 @@
               ✓ Complete
             </div>
           </div>
+        </div>
+
+        <div class="text-secondary text-sm mb-sm" *ngIf="!masteryUnlocked" data-testid="mastery-locked">Set Mastery and Ancient pieces unlock at level {{masteryUnlockLevel}}.</div>
+        <div class="mastery-row mb-sm">
+          <span>Mastery <strong>{{getMastery(set.id).level}}</strong> (+{{getMastery(set.id).bonusPct}}% set bonuses)</span>
+          <div class="mastery-bar"><div class="mastery-fill" [style.width.%]="getMastery(set.id).pct"></div></div>
+          <span class="text-secondary text-sm">{{getMastery(set.id).xp}} / {{getMastery(set.id).needed}} kills with all 6 worn</span>
         </div>
 
         <!-- Set Pieces Grid -->

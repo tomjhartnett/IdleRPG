@@ -30,6 +30,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   get relicsUnlocked(): boolean {
     return this.playerService.relicsUnlocked;
   }
+  get skillsUnlocked(): boolean { return this.playerService.skillsUnlocked; }
+  get bestiaryUnlocked(): boolean { return this.playerService.bestiaryUnlocked; }
+  get researchUnlocked(): boolean { return this.playerService.researchUnlocked; }
   get prestigeUnlocked(): boolean {
     return this.playerService.prestigeUnlocked;
   }
@@ -48,7 +51,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     const svc: any = this.playerService;
     if (typeof svc.getResearchUpgradeCost !== 'function' || !svc.researchUpgrades) return false;
     const costs = Object.keys(svc.researchUpgrades).map(k => svc.getResearchUpgradeCost(k)).filter((c: number) => c > 0);
-    return costs.length > 0 && this.researchCredits >= Math.min(...costs) && this.currentPage !== 'research';
+    return this.researchUnlocked && costs.length > 0 && this.researchCredits >= Math.min(...costs) && this.currentPage !== 'research';
   }
 
   /** A manual loot decision is pending (shown as a badge on the Combat button). */
@@ -59,7 +62,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   /** Unspent skill points that can raise at least one skill. */
   get skillPointsReady(): number {
     const p = this.playerService.player;
-    if (!p || p.skillPoints <= 0) return 0;
+    if (!this.skillsUnlocked || !p || p.skillPoints <= 0) return 0;
     const can = abilitiesForClass(p.classId).some(a => this.playerService.canSpendSkillPoint(a.id));
     return can ? p.skillPoints : 0;
   }
@@ -124,11 +127,25 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   setPage(page: string) {
+    if (!this.pageAllowed(page)) page = 'home';
     this.currentPage = page;
     this.pageChange.emit(page);
     if (page === 'smithing') this.smithingAlert = false;
     if (page === 'relics')   this.relicAlert    = false;
     if (page === 'prestige') this.prestigeAlert = false;
+  }
+
+  /** Locked pages fall back to Combat (links, tutorials and saved pages can name them). */
+  private pageAllowed(page: string): boolean {
+    switch (page) {
+      case 'skills': return this.skillsUnlocked;
+      case 'bestiary': return this.bestiaryUnlocked;
+      case 'research': return this.researchUnlocked;
+      case 'smithing': return this.smithingUnlocked;
+      case 'relics': return this.relicsUnlocked;
+      case 'prestige': return this.prestigeUnlocked;
+      default: return true;
+    }
   }
 
   onReturnToMenu() {

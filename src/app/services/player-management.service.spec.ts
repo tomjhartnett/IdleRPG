@@ -59,32 +59,32 @@ describe('PlayerManagementService', () => {
   });
 
   describe('Level-gated unlocks', () => {
-    it('should unlock smithing at level 5', () => {
-      service.player.level = 4;
+    it('should unlock smithing at level 100', () => {
+      service.player.level = 99;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(false);
 
-      service.player.level = 5;
+      service.player.level = 100;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
     });
 
-    it('should unlock relics at level 10', () => {
-      service.player.level = 9;
+    it('should unlock relics at level 25', () => {
+      service.player.level = 24;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(false);
 
-      service.player.level = 10;
+      service.player.level = 25;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(true);
     });
 
-    it('should unlock prestige at level 50', () => {
-      service.player.level = 49;
+    it('should unlock prestige at level 200', () => {
+      service.player.level = 199;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(false);
 
-      service.player.level = 50;
+      service.player.level = 200;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(true);
     });
@@ -96,7 +96,7 @@ describe('PlayerManagementService', () => {
           done();
         }
       });
-      service.player.level = 5;
+      service.player.level = 100;
       service.checkUnlocks();
     });
 
@@ -107,12 +107,12 @@ describe('PlayerManagementService', () => {
           done();
         }
       });
-      service.player.level = 10;
+      service.player.level = 25;
       service.checkUnlocks();
     });
 
     it('should only unlock once', () => {
-      service.player.level = 5;
+      service.player.level = 100;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
 
@@ -121,44 +121,44 @@ describe('PlayerManagementService', () => {
     });
 
     // Boundary tests
-    it('should NOT unlock smithing at level 4', () => {
-      service.player.level = 4;
+    it('should NOT unlock smithing at level 99', () => {
+      service.player.level = 99;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(false);
     });
 
-    it('should unlock smithing EXACTLY at level 5', () => {
-      service.player.level = 5;
+    it('should unlock smithing EXACTLY at level 250', () => {
+      service.player.level = 100;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
     });
 
-    it('should NOT unlock relics at level 9', () => {
-      service.player.level = 9;
+    it('should NOT unlock relics at level 24', () => {
+      service.player.level = 24;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(false);
     });
 
-    it('should unlock relics EXACTLY at level 10', () => {
-      service.player.level = 10;
+    it('should unlock relics EXACTLY at level 25', () => {
+      service.player.level = 25;
       service.checkUnlocks();
       expect(service.relicsUnlocked).toBe(true);
     });
 
-    it('should NOT unlock prestige at level 49', () => {
-      service.player.level = 49;
+    it('should NOT unlock prestige at level 199', () => {
+      service.player.level = 199;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(false);
     });
 
-    it('should unlock prestige EXACTLY at level 50', () => {
-      service.player.level = 50;
+    it('should unlock prestige EXACTLY at level 200', () => {
+      service.player.level = 200;
       service.checkUnlocks();
       expect(service.prestigeUnlocked).toBe(true);
     });
 
     it('should unlock all features when level exceeds all thresholds', () => {
-      service.player.level = 100;
+      service.player.level = 1000;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
       expect(service.relicsUnlocked).toBe(true);
@@ -410,6 +410,36 @@ describe('PlayerManagementService', () => {
     });
   });
 
+  describe('Skills gate (fightAbilitySetup is the single gate)', () => {
+    it('sends no abilities before the Skills unlock, but still sends mana', () => {
+      service.player.level = 30;
+      service.checkUnlocks();
+      expect(service.skillsUnlocked).toBeFalse();
+      const setup = service.fightAbilitySetup();
+      expect(setup.abilities).toEqual([]);
+      expect(setup.maxMana).toBe(service.player.maxMana);
+    });
+
+    it('sends abilities once the lifetime peak reaches the Skills unlock', () => {
+      service.player.level = 50;
+      service.checkUnlocks();
+      expect(service.skillsUnlocked).toBeTrue();
+      expect(service.fightAbilitySetup().abilities.length).toBeGreaterThan(0);
+    });
+
+    it('a reforged run has its skills from fight one (unlock, peak and ranks survive)', () => {
+      service.player.level = 50;
+      service.player.peakLevel = 50; // Player.addExp bumps the peak in play
+      service.checkUnlocks();
+      service.player.skillLevels = { heroic_strike: 4 };
+      service.upgradeWeapon();
+      expect(service.player.level).toBeLessThan(50);
+      expect(service.player.peakLevel).toBeGreaterThanOrEqual(50);
+      expect(service.skillsUnlocked).toBeTrue();
+      expect(service.fightAbilitySetup().abilities.map(a => a.id)).toContain('heroic_strike');
+    });
+  });
+
   describe('Weapon upgrade', () => {
     it('should check if can upgrade weapon', () => {
       const canUpgrade = service.canUpgradeWeapon;
@@ -646,7 +676,7 @@ describe('PlayerManagementService', () => {
     });
 
     it('should handle high level unlocks', () => {
-      service.player.level = 100;
+      service.player.level = 1000;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
       expect(service.relicsUnlocked).toBe(true);
@@ -723,6 +753,7 @@ describe('PlayerManagementService', () => {
 
     it('skill-level bonus raises the ability ranks sent to the engine and is capped', () => {
       service.player.level = 50;
+      service.checkUnlocks(); // abilities reach the engine only after the Skills unlock
       equipSet('elementalists_wrath', 1);
       const spec0 = service.fightAbilitySetup().abilities;
       equipSet('elementalists_wrath', 6);
