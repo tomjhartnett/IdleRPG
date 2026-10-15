@@ -35,7 +35,7 @@
       "id": "w2",
       "goalId": "g-fast-mode",
       "index": 2,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -101,7 +101,7 @@
         "src/app/services/save-slot-manager.service.spec.ts",
         "docs/GAME_OVERVIEW.md"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "owner",
       "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only)."
     },
@@ -118,7 +118,7 @@
         "e2e/layout.spec.ts",
         "tools/smoke/run.mjs"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
       "notes": "Branches from t-fast-toggle lane once its gate passes (needs the toggle selector). e2e/smoke runs are long: lane hands back the commands for the PM to run."
     }
