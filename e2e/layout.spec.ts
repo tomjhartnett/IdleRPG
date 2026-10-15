@@ -28,7 +28,7 @@ function expectNoPageScroll(o: { sh: number; ih: number; sw: number; iw: number;
 
 const NG = "window.ng.getComponent(document.querySelector('app-next-goal'))";
 
-/** Raise the player level through the debug API so Smithing, Relics and Prestige unlock. */
+/** Unlock every feature through the debug API so each gated page has its header button. */
 async function unlockAll(page: Page) {
   await page.evaluate(`(() => { const c = ${NG}; c.player.player.level = 80; c.features.unlockAll(); c.refresh(); })()`);
   await page.waitForTimeout(300);
