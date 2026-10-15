@@ -11,6 +11,11 @@
       "id": "g-orphan-cleanup",
       "title": "Delete the 21 orphan folders in .claude/worktrees",
       "status": "done"
+    },
+    {
+      "id": "g-fast-mode",
+      "title": "Fast mode: manual toggle, on for automated tests",
+      "status": "open"
     }
   ],
   "waves": [
@@ -25,6 +30,12 @@
       "goalId": "g-orphan-cleanup",
       "index": 1,
       "status": "done"
+    },
+    {
+      "id": "w2",
+      "goalId": "g-fast-mode",
+      "index": 2,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -73,6 +84,43 @@
       "status": "done",
       "proposedBy": "owner",
       "notes": "Owner approved (Inbox inb_b5a0cc82, then inb_53f4a7a7: delete all 21 though they held screenshots/browser profiles). All 21 deleted 2026-10-15, one rm -r per folder, no force; slots and logs untouched."
+    },
+    {
+      "id": "t-fast-toggle",
+      "waveId": "w2",
+      "goalId": "g-fast-mode",
+      "title": "Fast mode becomes one manual header toggle (on=5x, off=1x); remove the 1x/2x/5x row from the combat page; legacy saved fastMode never turns it on",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/components/combat-page/**",
+        "src/app/app.component.ts",
+        "src/app/app.component.spec.ts",
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/combat-manager.service.spec.ts",
+        "src/app/services/save-slot-manager.service.ts",
+        "src/app/services/save-slot-manager.service.spec.ts",
+        "docs/GAME_OVERVIEW.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Toggle shown in all builds for now (owner: \"for now\"), labelled Fast (dev). Persisted under a new settings key so pre-overhaul inverted fastMode values are ignored. setSpeed(n) stays callable for tests; 1000x Turbo unchanged (dev page only)."
+    },
+    {
+      "id": "t-fast-tests",
+      "waveId": "w2",
+      "goalId": "g-fast-mode",
+      "after": [
+        "t-fast-toggle"
+      ],
+      "title": "Automated runs use fast mode: e2e startCombat defaults to 5x (1x kept only where a spec checks 1x), smoke turns fast on via the header toggle",
+      "owns": [
+        "e2e/helpers.ts",
+        "e2e/layout.spec.ts",
+        "tools/smoke/run.mjs"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Branches from t-fast-toggle lane once its gate passes (needs the toggle selector). e2e/smoke runs are long: lane hands back the commands for the PM to run."
     }
   ]
 }
