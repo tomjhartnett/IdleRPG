@@ -445,7 +445,8 @@ describe('Reforge loop shape', () => {
     // Unlock ladder: no smithing before 50, no skill points before 50, so rank 0 now walls at the 50 gate (was 75-100).
     // 110: set pieces now scale with the player and the weapon drop is guaranteed at 2x weapon
     // level (owner design, 2026-10-14), which moved the first wall from the 75 gate to the 100 gate.
-    expect(walls[0]).toBeLessThanOrEqual(110);
+    // 130: Smithing unlocks at 50 (Q-3 a, w7 fu-26), so the first wall has a tool; rank 0 median moved to ~125.
+    expect(walls[0]).toBeLessThanOrEqual(130);
     for (let i = 1; i < walls.length; i++) expect(walls[i]).withContext(ctx).toBeGreaterThanOrEqual(walls[i - 1]);
     expect(walls[3]).withContext(ctx).toBeGreaterThanOrEqual(walls[0] + 30);
     // Every reforge reaches the previous wall in fewer fights than the run before it did.

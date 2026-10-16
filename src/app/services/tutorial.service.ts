@@ -295,7 +295,7 @@ export class TutorialService implements OnDestroy {
         {
           id: 'boss-gate-1',
           title: 'Boss Gate',
-          description: 'A boss guards every 25th level. You earn almost no XP until it falls. It attempts you every 2nd fight.',
+          description: 'A boss guards every 25th level. You earn almost no XP until it falls. It attempts you every 4th fight.',
           targetElement: '.gate-banner',
           position: 'bottom'
         }
