@@ -692,7 +692,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15. Lane committed 0c050a5 (A11Y-1, A11Y-4, SHELL-11, A11Y-9, SHELL-7, SHELL-10, SHELL-12 match). Not built/tested by the lane (pool full): PM runs specs before merge. Leftovers: JRN-10 -> fu-43; ONB-11/Q-30 -> fu-44; SHELL-12 wildcard redirect -> fu-34."
     },
     {
       "id": "fu-16",
@@ -1009,7 +1009,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15).",
       "after": [
         "fu-35"
       ]
@@ -1163,7 +1163,24 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a). Approved by Jarvis."
+      "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a). Approved by Jarvis. Also JRN-10 (next-goal.component.ts:21), split from fu-15."
+    },
+    {
+      "id": "fu-44",
+      "waveId": "w8",
+      "title": "ONB-11 / Q-30 remainder: feature-unlock notification (no emoji, location text, first-time-only dismissal)",
+      "owns": [
+        "src/app/components/feature-unlock-notification/**",
+        "src/app/services/feature-unlock.service.ts",
+        "src/app/services/feature-unlock*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "after": [
+        "fu-26"
+      ],
+      "notes": "Split from fu-15 (B11): files outside its owns. Follows Q-30 (a)+(d). w8 because fu-26 (w7) owns feature-unlock.service.ts. Split-off inside the audit set (Jarvis rule: board + next wave report)."
     }
   ]
 }
