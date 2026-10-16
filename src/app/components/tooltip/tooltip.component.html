@@ -1,9 +1,4 @@
-<div class="item-tooltip" *ngIf="item" [ngStyle]="{
-  'left': mouseX ? (mouseX + 10) + 'px' : '0',
-  'top': mouseY ? (mouseY + 10) + 'px' : '0',
-  'position': 'fixed',
-  'z-index': '99999'
-}">
+<div class="item-tooltip" #box *ngIf="item" style="position: fixed; z-index: 99999; left: 0; top: 0;">
   <div class="tooltip-row title tooltip-title-row" [ngStyle]="{color: item.color}">
     <img *ngIf="item.imagePath" class="tooltip-icon" [src]="iconUrl" alt="" width="40" height="40" (error)="iconFailed = true" [hidden]="iconFailed">
     <span>{{ item.name }}<span *ngIf="item.reinforceLevel && item.reinforceLevel > 0"> +{{ item.reinforceLevel }}</span></span>
@@ -49,6 +44,13 @@
     <div *ngIf="item.getStatValue(stat) > 0" class="tooltip-row">
       +{{ item.getStatValue(stat) | compactNumber }} {{ stat }}
       <span *ngIf="showPercents" class="stat-roll">({{ item.getStatPercent(stat) }}%)</span>
+    </div>
+  </div>
+
+  <div class="compare-block" *ngIf="comparison.length">
+    <div class="tooltip-row compare-head">vs equipped</div>
+    <div class="tooltip-row" *ngFor="let d of comparison" [class.delta-up]="d.delta > 0" [class.delta-down]="d.delta < 0">
+      {{ d.delta > 0 ? '+' : '-' }}{{ (d.delta > 0 ? d.delta : -d.delta) | compactNumber }} {{ d.stat }}
     </div>
   </div>
 
