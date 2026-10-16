@@ -5,7 +5,21 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## STOPPED for the night (Jarvis), 2026-10-16: w6 gated, ready-to-merge sent. START HERE
+## STOPPED for the night (Jarvis), 2026-10-16: w6 merged into master. START HERE
+
+- **master = 8045f6f (w6)**, fast-forwarded from f9d197d (`git fetch . wave/w6:master`, owner approved, Inbox
+  inb_b9944323). Gate for master: `EXIT 0` at 8045f6f (1422 SUCCESS, 47 skipped; e2e 66/66), no re-gate (ff).
+  Board: w6 `done`.
+- master merged into `claude/overhaul` (merge commit 7288007, then this handoff commit).
+- **`wave/w7` = 8045f6f** (fast-forwarded to master, checked out in slot-8, the merge worktree). The
+  "merge wave/w6 into wave/w7" step below is done. No w7 lane has started; wave w7 `planned`, its tasks `approved`.
+- Next: the w7 plan below. Lane branches in slot-2..5 are still at 5179751: `git merge --ff-only wave/w7` in each,
+  `npm ci` (one slot at a time), then launch. Report w7 against master (`git log --oneline master..wave/w7`).
+- Slots at stop, all clean: slot-1 detached 8045f6f, slot-2..5 lane/fu-17/-20/-26/-27 at 5179751, slot-6 lane/fu-13,
+  slot-7 detached 5009a1a, slot-8 wave/w7. Leftovers: only slot-1..8 plus loose *.log files; no orphan folders, no
+  prunable entries, no locks. No IdleRPG node/chrome process. Push off.
+
+## (history) STOPPED for the night (Jarvis), 2026-10-16: w6 gated, ready-to-merge sent
 
 - master = f9d197d (w5). **`wave/w6` head 8045f6f** (slot-8, merge worktree). w6-layout-fix merged (6232e48 +
   3398807: `.encounter-region app-encounter-panel` back to `height: 100%`; fu-9's 91d752a had made it min-height).
