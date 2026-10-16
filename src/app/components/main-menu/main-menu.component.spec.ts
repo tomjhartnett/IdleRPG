@@ -142,4 +142,19 @@ describe('MainMenuComponent', () => {
       expect(component.showClassSelection).toBeFalse();
     });
   });
+
+  // fu-4: html/body are overflow:hidden, so a class-select screen taller than the window left Choose unreachable (looked frozen).
+  it('class select scrolls on its own so Choose is reachable in a short window', () => {
+    component.onNewGame(1);
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('.class-selection') as HTMLElement;
+    expect(el).toBeTruthy();
+    expect(['auto', 'scroll']).toContain(getComputedStyle(el).overflowY);
+    expect(getComputedStyle(el).alignItems).not.toBe('center');
+  });
+
+  it('main menu scrolls on its own too', () => {
+    const el = fixture.nativeElement.querySelector('.main-menu') as HTMLElement;
+    expect(['auto', 'scroll']).toContain(getComputedStyle(el).overflowY);
+  });
 });
