@@ -155,16 +155,15 @@ async function main() {
   await size(1400); await sleep(300);
 
   // Unlock every feature so all nav buttons render
-  await ev(`(() => { const c = window.ng.getComponent(document.querySelector('app-next-goal')); c.features.unlockAll(); c.refresh && c.refresh(); })()`);
-  await sleep(500);
+  await ev(`(() => { const c = window.ng.getComponent(document.querySelector('app-next-goal')); c.player.player.level = Math.max(c.player.player.level, 80); c.features.unlockAll(); c.refresh && c.refresh(); })()`);
+  check(await waitFor(`[...document.querySelectorAll('.left-section .nav-label')].some(e=>e.textContent.trim()==='Prestige')`, 5000), 'late nav buttons render after unlockAll');
   // Nav pages
   const pages = [['Combat', 'app-combat-page'], ['Bestiary', 'app-player-bestiary'], ['Sets', 'app-set-conversion'],
     ['Research', 'app-research-bank'], ['Journal', 'app-journal'], ['Skills', 'app-skills'], ['Smithing', 'app-smithing'], ['Relics', 'app-relic-page'], ['Prestige', 'app-prestige-page']];
   for (const [label, sel] of pages) {
     const present = await ev(`[...document.querySelectorAll('.left-section .nav-label')].some(e=>e.textContent.trim()===${JSON.stringify(label)})`);
     if (!present) {
-      if (['Combat', 'Bestiary', 'Sets', 'Research', 'Journal', 'Skills'].includes(label)) check(false, `nav button ${label} exists`);
-      else steps.push(`SKIP ${label} (not unlocked)`);
+      check(false, `nav button ${label} exists (late pages must not be skipped)`);
       continue;
     }
     await ev(`[...document.querySelectorAll('.left-section .icon-buttons')].find(b=>b.querySelector('.nav-label')?.textContent.trim()===${JSON.stringify(label)}).click()`);

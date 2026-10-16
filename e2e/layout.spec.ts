@@ -31,7 +31,7 @@ const NG = "window.ng.getComponent(document.querySelector('app-next-goal'))";
 /** Unlock every feature through the debug API so each gated page has its header button. */
 async function unlockAll(page: Page) {
   await page.evaluate(`(() => { const c = ${NG}; c.player.player.level = 80; c.features.unlockAll(); c.refresh(); })()`);
-  await page.waitForTimeout(300);
+  await expect(page.locator('app-header button[aria-label*="Prestige"]').first()).toBeVisible();
 }
 
 const LONG = 'Defeat an extraordinarily long-named monster in the deepest zone of the world while wearing only common items and never once drinking a potion. '.repeat(2);
@@ -53,8 +53,9 @@ test.describe('no page scroll', () => {
   for (const [label, name] of [['Journal', 'Journal'], ['Bestiary', 'Bestiary'], ['Skills', 'Skills'], ['Item Sets', 'Sets'], ['Research', 'Research'], ['Relics', 'Relics'], ['Prestige', 'Prestige'], ['Smithing', 'Smithing']]) {
     test(`${name} page`, async ({ page }) => {
       await unlockAll(page);
-      await page.locator(`app-header button[aria-label*="${label}"]`).first().click();
-      await page.waitForTimeout(600);
+      const btn = page.locator(`app-header button[aria-label*="${label}"]`).first();
+      await btn.click();
+      await expect(btn).toHaveClass(/active/);
       expectNoPageScroll(await pageOverflow(page));
     });
   }
@@ -273,7 +274,8 @@ test('placement stays close to master', async ({ page }) => {
 
 test('images all load on the combat screen (no broken icons)', async ({ page }) => {
   await setSpeed(page, 5);
-  await page.waitForTimeout(6000);
+  await waitForPhase(page, ['won', 'recovering', 'awaitingLoot']);
+  await page.waitForLoadState('networkidle');
   const broken = await page.evaluate(() => Array.from(document.querySelectorAll('img'))
     .filter(i => { const r = i.getBoundingClientRect(); return r.width > 0 && r.height > 0 && i.offsetParent !== null; })
     .filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src')));
