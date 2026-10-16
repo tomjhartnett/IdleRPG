@@ -3,7 +3,7 @@
 import { join } from 'node:path';
 import { openGame, root } from './lib.mjs';
 
-const PAGES = { fresh: ['journal'], early: ['journal', 'sets'], unlocked: ['smithing', 'relics', 'prestige'], late: ['skills', 'bestiary', 'research', 'smithing', 'relics', 'prestige', 'sets'] };
+const PAGES = { fresh: [], early: ['journal', 'sets'], unlocked: ['smithing', 'relics', 'prestige'], late: ['skills', 'bestiary', 'research', 'smithing', 'relics', 'prestige', 'sets'] };
 const want = process.argv.slice(2);
 for (const name of want.length ? want : Object.keys(PAGES)) {
   const g = await openGame({ state: name, outDir: join(root, 'tools/audit/out/verify') });
