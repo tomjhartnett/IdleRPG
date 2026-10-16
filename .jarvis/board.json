@@ -314,9 +314,9 @@
         "docs/audit/2026-10/ui-meta.md",
         "docs/audit/2026-10/shots/ui-meta/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-meta."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-meta. Merged into wave/w4. 15 findings: P1 2, P2 7, P3 6; 8 owner questions."
     },
     {
       "id": "a-art",
