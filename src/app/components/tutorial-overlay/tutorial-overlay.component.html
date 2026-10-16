@@ -2,35 +2,31 @@
   <!-- Darkened background -->
   <div class="overlay-backdrop"></div>
 
-  <!-- Spotlight on target element -->
-  <div *ngIf="highlightRect"
+  <!-- Spotlight on target element (limited to the visible part) -->
+  <div *ngIf="spotlightRect"
        class="spotlight"
-       [style.top.px]="highlightRect.top"
-       [style.left.px]="highlightRect.left"
-       [style.width.px]="highlightRect.width"
-       [style.height.px]="highlightRect.height">
+       [style.top.px]="spotlightRect.top"
+       [style.left.px]="spotlightRect.left"
+       [style.width.px]="spotlightRect.width"
+       [style.height.px]="spotlightRect.height">
   </div>
 
-  <!-- Animated arrow pointing to element -->
-  <div *ngIf="highlightRect"
+  <!-- Animated arrow on the target edge facing the card, pointing at the target -->
+  <div *ngIf="spotlightRect && placedSide"
        class="pointer-arrow"
-       [class.arrow-top]="currentStep.position === 'top'"
-       [class.arrow-bottom]="currentStep.position === 'bottom'"
-       [class.arrow-left]="currentStep.position === 'left'"
-       [class.arrow-right]="currentStep.position === 'right'"
-       [style.top.px]="highlightRect.top + highlightRect.height / 2"
-       [style.left.px]="highlightRect.right + 10">
-    ▶
+       [class.arrow-top]="placedSide === 'bottom'"
+       [class.arrow-bottom]="placedSide === 'top'"
+       [class.arrow-left]="placedSide === 'right'"
+       [class.arrow-right]="placedSide === 'left'"
+       [style.top.px]="arrowPosition.top"
+       [style.left.px]="arrowPosition.left">
+    <span>▶</span>
   </div>
 
   <!-- Tooltip box -->
-  <div class="tutorial-tooltip"
-       [style.top]="tooltipPosition.top"
-       [style.left]="tooltipPosition.left"
-       [class.position-top]="currentStep.position === 'top'"
-       [class.position-bottom]="currentStep.position === 'bottom'"
-       [class.position-left]="currentStep.position === 'left'"
-       [class.position-right]="currentStep.position === 'right'">
+  <div class="tutorial-tooltip" #tooltipBox
+       [style.top.px]="tooltipPosition.top"
+       [style.left.px]="tooltipPosition.left">
 
     <!-- Header -->
     <div class="tooltip-header">
@@ -88,7 +84,7 @@
         *ngIf="isLastStep"
         class="btn-primary"
         (click)="next()">
-        Finish ✓
+        {{ isSingleStep ? 'Got it ✓' : 'Finish ✓' }}
       </button>
     </div>
 

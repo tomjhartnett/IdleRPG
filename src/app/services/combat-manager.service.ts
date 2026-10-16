@@ -32,6 +32,11 @@ export type CombatPhase = 'idle' | 'fighting' | 'won' | 'recovering' | 'awaiting
 export const LOOP_INTERVAL_MS = 100;
 /** A throttled background tab catches up by real elapsed time, capped at this per tick. */
 export const MAX_CATCHUP_REAL_SECONDS = 60;
+/**
+ * Catch-up time beyond the per-tick cap (or the step guard) is carried into the next ticks
+ * instead of dropped, up to this many real seconds' worth of game time. Beyond it, time is lost.
+ */
+export const MAX_BACKLOG_REAL_SECONDS = 300;
 /** Safety cap on phase transitions inside one advance() call. */
 const MAX_STEPS_PER_ADVANCE = 5000;
 /** Saves triggered by kills are throttled to one per this many real milliseconds. */
@@ -137,6 +142,9 @@ export class CombatManagerService implements OnDestroy {
   private gateFightIndex = 0;
   private loopHandle: ReturnType<typeof setInterval> | undefined;
   private lastTickAt = 0;
+  /** Game seconds that were due but not yet simulated (see MAX_BACKLOG_REAL_SECONDS). */
+  private backlogSeconds = 0;
+  private haltedInAdvance = false;
   private destroyed = false;
   private timers: ReturnType<typeof setTimeout>[] = [];
   private lastKillSaveAt = 0;
@@ -145,9 +153,9 @@ export class CombatManagerService implements OnDestroy {
   // Callback for saving after kills (set by AppComponent to avoid circular dependency)
   onKillCallback?: () => void;
 
-  /** @deprecated Attack speeds are game seconds now; kept for old callers. */
-  get defaultTick(): number {
-    return 1000;
+  /** Game seconds still owed to the simulation from earlier ticks (read-only, for UI and tests). */
+  get catchUpBacklogSeconds(): number {
+    return this.backlogSeconds;
   }
 
   get combatActive(): boolean {
@@ -242,6 +250,7 @@ export class CombatManagerService implements OnDestroy {
   startLoop(): void {
     if (this.loopHandle !== undefined || this.destroyed) return;
     this.lastTickAt = Date.now();
+    this.backlogSeconds = 0;
     this.loopHandle = setInterval(() => this.tick(), LOOP_INTERVAL_MS);
   }
 
@@ -269,18 +278,35 @@ export class CombatManagerService implements OnDestroy {
   /** One loop tick: convert real elapsed time to game time and advance. */
   tick(): void {
     const now = Date.now();
-    const realSeconds = Math.min(MAX_CATCHUP_REAL_SECONDS, Math.max(0, (now - this.lastTickAt) / 1000));
+    const elapsed = Math.max(0, (now - this.lastTickAt) / 1000);
     this.lastTickAt = now;
-    this.advance(realSeconds * this._speed);
+    // Time owed = carried backlog + this tick's elapsed time. One tick simulates at most
+    // MAX_CATCHUP_REAL_SECONDS of it; the rest (and anything the step guard left over) waits
+    // for the next tick, capped at MAX_BACKLOG_REAL_SECONDS so a long sleep cannot run forever.
+    const owed = this.backlogSeconds + elapsed * this._speed;
+    const budget = Math.min(owed, MAX_CATCHUP_REAL_SECONDS * this._speed);
+    const unspent = this.advanceCore(budget);
+    // Time that passed while halted (pause, tutorial, loot decision) is not owed.
+    const carry = this.haltedInAdvance ? 0 : owed - budget + unspent;
+    this.backlogSeconds = Math.min(carry, MAX_BACKLOG_REAL_SECONDS * this._speed);
   }
 
   /** Advance combat by `gameSeconds` of game time. Public so tests can drive it. */
   advance(gameSeconds: number): void {
+    this.advanceCore(gameSeconds);
+  }
+
+  /**
+   * Runs the loop and returns the game seconds it did not get to because the step guard ended
+   * it. Time discarded while halted (pause, tutorial, loot decision) is not owed and returns 0.
+   */
+  private advanceCore(gameSeconds: number): number {
     let remaining = gameSeconds;
+    this.haltedInAdvance = false;
     for (let guard = 0; guard < MAX_STEPS_PER_ADVANCE && remaining > 1e-9; guard++) {
       this.restoreFilteringIfTutorialGone();
       this.autoResolvePendingLoot();
-      if (this.isHalted) return;
+      if (this.isHalted) { this.haltedInAdvance = true; return 0; }
 
       if (this.phase === 'idle') {
         this.generateMonster();
@@ -309,9 +335,10 @@ export class CombatManagerService implements OnDestroy {
         }
         if (engine.outcome) this.settle(engine.outcome);
       } else {
-        return;
+        return 0;
       }
     }
+    return remaining > 1e-9 ? remaining : 0;
   }
 
   /** @deprecated Kept for old callers: ensures the loop runs and a fight exists. No heal. */
@@ -576,7 +603,8 @@ export class CombatManagerService implements OnDestroy {
     if (!this.itemFilterService.isAutoEquiping) { this.emitLoot(reward, 'pending'); return true; }
 
     const oldItem = player.inventorySet.slots.get(reward.slot);
-    // Score the drop at the current item's smithing level (base strength); it keeps its own +N.
+    // Score the drop at the current item's smithing level so the comparison is like for like;
+    // equip() then carries that +N to the drop.
     const ownReinforce = reward.reinforceLevel;
     if (oldItem) reward.reinforceLevel = oldItem.reinforceLevel || 0;
     this.itemFilterService.scoreItem(reward);
@@ -597,7 +625,7 @@ export class CombatManagerService implements OnDestroy {
       const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
       const newDps = parseFloat(reward.DPS);
       const oldDps = parseFloat(mainHand.DPS);
-      // Judged on base strength (at the current weapon's stars and smithing); it keeps its own.
+      // Judged on base strength (at the current weapon's stars and smithing).
       if (weaponBeats(reward, mainHand as Weapon, ratio)) {
         this.equip(reward);
         this.emitLoot(reward, 'equipped', newDps - oldDps);
@@ -628,6 +656,9 @@ export class CombatManagerService implements OnDestroy {
   }
 
   private equip(item: Item): void {
+    // Auto-equip carries the replaced piece's smithing (+N) to the new one (owner Q-23 (a)).
+    const previous = this.playerManagementService.player.inventorySet.slots.get(item.slot);
+    if (previous) item.reinforceLevel = previous.reinforceLevel || 0;
     this.autoEquipRewardName = item.name;
     this.playerManagementService.player.inventorySet.addItem(item);
     this.playerManagementService.updateAllBonuses();
@@ -691,11 +722,6 @@ export class CombatManagerService implements OnDestroy {
     return false;
   }
 
-  /**
-   * A drop held for a manual decision is resolved by the filter as soon as filtering and
-   * auto-equip are both on again (e.g. after the item tutorial is skipped or the player turns
-   * the settings on). Without this the held drop stopped the idle loop for good.
-   */
 /**
    * Filtering is paused for the item tutorial and restored when that tutorial closes. If the
    * tutorial never shows (Skip All emptied the queue, or tips were turned off), restore it here,
@@ -714,6 +740,11 @@ export class CombatManagerService implements OnDestroy {
     if (!pending) this.restoreFilteringAfterTutorial();
   }
 
+  /**
+   * A drop held for a manual decision is resolved by the filter as soon as filtering and
+   * auto-equip are both on again (e.g. after the item tutorial is skipped or the player turns
+   * the settings on). Without this the held drop stopped the idle loop for good.
+   */
   autoResolvePendingLoot(): void {
     if (this.phase !== 'awaitingLoot' || this.tutorialActive || !this._rewardItem) return;
     if (!this.itemFilterService.isFiltering || !this.itemFilterService.isAutoEquiping) return;
@@ -867,7 +898,7 @@ export class CombatManagerService implements OnDestroy {
     }
   }
 
-  //generates a random +- 20% for level
+  // Random level multiplier from 0.81 to 1.20 (-19% to +20%).
   generateOffset(): number {
     return (1 + ((Math.floor(Math.random() * 40) - 19)/100));
   }
@@ -887,16 +918,6 @@ export class CombatManagerService implements OnDestroy {
     } else {
       return "Common"
     }
-  }
-
-  /** @deprecated Combat now halts for any tutorial; kept for old callers. */
-  pauseFastModeForTutorial(): void {
-    this.tutorialActive = true;
-  }
-
-  /** @deprecated See pauseFastModeForTutorial. */
-  resumeFastModeAfterTutorial(): void {
-    this.tutorialActive = false;
   }
 
   /** Clear per-run state (the boss gate). Called by performRebirth. */
@@ -922,6 +943,9 @@ export class CombatManagerService implements OnDestroy {
       this.playerManagementService.currentDps,
       weapon?.tierLabel ?? 'Unknown'
     );
+    // The reforge swaps the Player object, so drop the old fight and begin the next run's first one.
+    this.resetCombatState();
+    this.generateMonster();
   }
 
   /** Suppress item filtering for the duration of `tutorialId`. */

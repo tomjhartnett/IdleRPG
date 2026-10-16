@@ -1,5 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Item } from '../../models/item.model';
+import { LootFeedService } from '../../services/loot-feed.service';
+import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
 
 @Component({
   selector: 'app-player-info-panel',
@@ -20,6 +22,17 @@ export class PlayerInfoPanelComponent {
   @Output() retryClicked = new EventEmitter<void>();
 
   hoveredItem: Item | null | undefined = null;
+
+  constructor(private lootFeed: LootFeedService) {}
+
+  /** Outcome text when the newest feed entry for this prize was already settled automatically (RWD-2), else ''. */
+  get autoHandled(): string {
+    const r = this.rewardItem;
+    const last = this.lootFeed.snapshot[0];
+    if (!r || !last || last.outcome === 'pending') return '';
+    if (last.item.name !== r.name || last.item.level !== r.level) return '';
+    return OUTCOME_LABELS[last.outcome].toLowerCase();
+  }
 
   /** Tooltip sits up and to the left of the cursor so it never covers the Equip / Discard buttons below the items. */
   get tooltipX(): number { return Math.max(8, this.mouseX - 290); }
