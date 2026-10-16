@@ -89,14 +89,14 @@ describe('HeaderComponent', () => {
   describe('feature gating', () => {
     const labels = () => Array.from(fixture.nativeElement.querySelectorAll('button[aria-label]')).map((b: any) => b.getAttribute('aria-label'));
 
-    it('hides Skills, Bestiary and Research while locked; Combat, Journal, Item Sets stay', () => {
+    it('shows Skills, Bestiary and Research greyed with a level while locked; Combat, Journal, Sets stay', () => {
       const l = labels();
       expect(l).toContain('Combat');
       expect(l).toContain('Journal');
-      expect(l).toContain('Item Sets');
-      expect(l).not.toContain('Skills');
-      expect(l).not.toContain('Bestiary');
-      expect(l).not.toContain('Research Bank');
+      expect(l).toContain('Item Sets and Set Item Vault');
+      const locked = Array.from(fixture.nativeElement.querySelectorAll('button.locked')).map((b: any) => b.getAttribute('aria-label'));
+      expect(locked).toEqual(['Skills', 'Bestiary', 'Research Bank', 'Smithing', 'Relics', 'Prestige']);
+      expect(fixture.nativeElement.querySelector('button.locked .lock-level').textContent).toMatch(/Lv [0-9]+/);
     });
 
     it('shows each button once its flag is on and reroutes locked pages to Combat', () => {

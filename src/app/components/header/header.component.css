@@ -174,10 +174,18 @@
 .header-container .icon-buttons.active, .header-container .icon-buttons.active:hover { transform: none; }
 .header-container .journal-badge, .header-container .loot-badge { position: absolute; pointer-events: none; top: -4px; right: -4px; }
 .settings-popover { top: 52px; }
+/* Q-17: labels stay visible down to laptop widths (compact padding); icon-only only below 1100px. */
 @media (max-width: 1599px) {
-  .header-container .nav-label { display: none; }
-  .header-container .left-section .icon-buttons { padding: 0; width: 44px !important; min-width: 44px; }
+  .header-container .left-section .icon-buttons { padding: 0 6px; gap: 3px; }
+  .header-container .nav-label { font-size: 12px; }
 }
 @media (max-width: 1399px) { .header-container .player-summary .summary-item:first-child { display: none; } }
 
 .fast-toggle { display: inline-flex; align-items: center; gap: 4px; flex: none; cursor: pointer; font-size: 12px; color: var(--text-secondary); }
+
+.header-container .icon-buttons.locked { opacity: 0.5; cursor: not-allowed; }
+.lock-level { font-size: 10px; font-weight: 700; margin-left: 2px; white-space: nowrap; }
+@media (max-width: 1100px) { .lock-level { display: none; } }
+.settings-volume-label { font-size: 11px; margin-top: 2px; }
+.export-save { margin-top: 8px; cursor: pointer; }
+.settings-note { margin-top: 6px; font-size: 11px; max-width: 240px; white-space: normal; }
