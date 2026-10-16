@@ -3,7 +3,7 @@
 
   <div class="gate-banner" *ngIf="isBossGated" role="status">
     <img src="assets/gen/ui/ui_boss.webp" alt="" width="32" height="32">
-    <span>Boss gate — defeat {{ gateBossName }} to pass level {{ gateLevel }}. Attempt every 4th fight.</span>
+    <span>Boss gate — defeat {{ gateBossName }} to pass level {{ gateLevel }}. Attempt every {{ bossAttemptEvery }} fights.</span>
   </div>
 
   <div class="combat-container">

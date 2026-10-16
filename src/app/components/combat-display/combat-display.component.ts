@@ -2,6 +2,7 @@ import { Component, DoCheck, EventEmitter, Input, OnChanges, OnDestroy, Output, 
 import { Item } from '../../models/item.model';
 import { creatureImageUrl, heroImageUrl } from '../../data/creature-art';
 import { FxEvent, LOG_CAP, NewEventTracker, logLine } from '../combat-fx/combat-log';
+import { BOSS_ATTEMPT_EVERY } from '../../engine/rewards';
 import { rarityColor } from '../../pipes/rarity';
 
 interface Banner { text: string; icon: string; kind: 'levelup' | 'zone' | 'boss'; }
@@ -66,6 +67,7 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   @Output() discardClicked = new EventEmitter<void>();
   @Output() retryClicked = new EventEmitter<void>();
 
+  readonly bossAttemptEvery = BOSS_ATTEMPT_EVERY;
   log: string[] = [];
   banner: Banner | null = null;
   lootKey = 0;
