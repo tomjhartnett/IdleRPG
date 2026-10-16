@@ -13,8 +13,8 @@ export type MonsterRarity = 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary
 /** Game seconds between a win and the next fight (gives the UI a beat). */
 export const WIN_PAUSE_SECONDS = 1;
 
-/** On a gated milestone level, every Nth fight is a boss attempt (the first one included). 2 (was 4): smooths boss-attempt luck (Q-11 b, B23). */
-export const BOSS_ATTEMPT_EVERY = 2;
+/** On a gated milestone level, every Nth fight is a boss attempt (the first one included). */
+export const BOSS_ATTEMPT_EVERY = 4;
 
 /** Repeat clears of a boss level (after a rebirth) pay this fraction of the full reward. */
 export const REPEAT_BOSS_PAYOUT = 0.25;
