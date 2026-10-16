@@ -132,4 +132,24 @@ describe('SetConversionComponent', () => {
       expect(component.canRoll()).toBeTrue();
     });
   });
+  describe('vault tab and roll result actions', () => {
+    it('switches to the vault tab', () => {
+      const el: HTMLElement = fixture.nativeElement;
+      expect(el.querySelector('app-loadout-manager')).toBeNull();
+      (el.querySelector('[data-testid=tab-vault]') as HTMLElement).click();
+      fixture.detectChanges();
+      expect(component.tab).toBe('vault');
+      expect(el.querySelector('app-loadout-manager')).not.toBeNull();
+    });
+
+    it('shows Equip and Show in set buttons on a roll result', () => {
+      component.lastRoll = { setId: 'basic_warrior', name: 'X', setName: 'Y', slot: 'Chest', imagePath: '', ancient: false };
+      fixture.detectChanges();
+      const el: HTMLElement = fixture.nativeElement;
+      const btns = Array.from(el.querySelectorAll('[data-testid=roll-result] button')).map(b => b.textContent!.trim());
+      expect(btns).toEqual(['Equip', 'Show in set']);
+      component.jumpToSet('basic_warrior');
+      expect(component.isExpanded('basic_warrior')).toBeTrue();
+    });
+  });
 });
