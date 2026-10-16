@@ -55,5 +55,28 @@ describe('ResearchBankComponent', () => {
     const bonus = component.getUpgradeBonus('combatMastery');
     expect(bonus).toBeGreaterThanOrEqual(0);
   });
-});
 
+  it('uses one name for the currency and previews the next level', () => {
+    fixture.detectChanges();
+    const t = fixture.nativeElement.textContent;
+    expect(t).toContain('Research credits');
+    expect(t).not.toContain('Kill Credits');
+    expect(component.getNextBonus('combatMastery')).toBe(10);
+    expect(component.getNextBonus('treasureHunter')).toBe(10);
+  });
+
+  it('gives feedback on purchase success and failure', () => {
+    playerService.purchaseResearchUpgrade.and.returnValue(true);
+    component.purchaseUpgrade('combatMastery');
+    expect(component.feedback).toContain('Combat Mastery');
+    expect(component.feedbackOk).toBeTrue();
+    playerService.purchaseResearchUpgrade.and.returnValue(false);
+    component.purchaseUpgrade('combatMastery');
+    expect(component.feedbackOk).toBeFalse();
+  });
+
+  it('explains why an upgrade is disabled', () => {
+    playerService.getResearchUpgradeCost.and.returnValue(150);
+    expect(component.disabledReason('combatMastery')).toContain('50 more');
+  });
+});

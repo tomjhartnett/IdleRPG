@@ -203,4 +203,33 @@ export class SmithingComponent implements OnInit {
     if (!this.selectedItem) return;
     this.upgradeSelectedItemBy(1);
   }
+
+  // Feedback line for the last upgrade (Q-13: toast-level feedback for buys).
+  feedback = '';
+  private feedbackTimer?: ReturnType<typeof setTimeout>;
+
+  // Buy levels and report what happened in the feedback line.
+  buy(count: number | 'max'): void {
+    const item = this.selectedItem;
+    if (!item) return;
+    const n = this.upgradeSelectedItemBy(count);
+    if (n > 0) {
+      this.feedback = `${item.name} upgraded to +${item.reinforceLevel} (${n} ${n === 1 ? 'level' : 'levels'}).`;
+    } else {
+      this.feedback = `Not enough gold to upgrade ${item.name}.`;
+    }
+    if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = setTimeout(() => this.feedback = '', 4000);
+  }
+
+  // Why a button is disabled, or empty when it is not.
+  disabledReason(item: Item, count: number): string {
+    const need = this.getBulkCost(item, count);
+    if (this.affordableLevels(item, count) >= count) return '';
+    return `Need ${Math.ceil(need - this.gold)} more gold`;
+  }
+
+  slotLabel(slot: string, item?: Item): string {
+    return item ? `${slot}: ${item.name}, +${item.reinforceLevel || 0}` : `${slot}: empty`;
+  }
 }
