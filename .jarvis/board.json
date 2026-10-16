@@ -580,7 +580,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Committed 9c5a71b: tooltip flip + 8px clamp (CMB-1, SHELL-2, SHELL-3 edges), vs-equipped deltas (ITEM-6, Q-7a). Specs not run (pool full): PM runs them. Remainder (one tooltip owner, clear on scroll/popover, hide on leave) split to fu-46 (w8)."
     },
     {
       "id": "fu-9",
@@ -1201,6 +1201,24 @@
         "fu-11"
       ],
       "notes": "Split from fu-11 (B7 was planned as two lanes). Same owns as fu-11, so the next wave. Split-off inside the audit set (Jarvis rule: board + next wave report)."
+    },
+    {
+      "id": "fu-46",
+      "waveId": "w8",
+      "title": "B4 remainder: one tooltip owner, clear on scroll and popover open, hide on leave (SHELL-3, CMB-1)",
+      "owns": [
+        "src/app/app.component.ts",
+        "src/app/components/player-info-panel/**",
+        "src/app/components/skill-bar/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "after": [
+        "fu-8",
+        "fu-17"
+      ],
+      "notes": "Split from fu-8: files outside its owns. w8 because fu-17 (w7) owns app.component.ts. Split-off inside the audit set (Jarvis rule: board + next wave report)."
     }
   ]
 }
