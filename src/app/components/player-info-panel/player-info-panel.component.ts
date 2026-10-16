@@ -23,6 +23,17 @@ export class PlayerInfoPanelComponent {
 
   hoveredItem: Item | null | undefined = null;
 
+  constructor(private lootFeed: LootFeedService) {}
+
+  /** Outcome text when the newest feed entry for this prize was already settled automatically (RWD-2), else ''. */
+  get autoHandled(): string {
+    const r = this.rewardItem;
+    const last = this.lootFeed.snapshot[0];
+    if (!r || !last || last.outcome === 'pending') return '';
+    if (last.item.name !== r.name || last.item.level !== r.level) return '';
+    return OUTCOME_LABELS[last.outcome].toLowerCase();
+  }
+
   /** Tooltip sits up and to the left of the cursor so it never covers the Equip / Discard buttons below the items. */
   get tooltipX(): number { return Math.max(8, this.mouseX - 290); }
   get tooltipY(): number { return Math.max(8, this.mouseY - 180); }
