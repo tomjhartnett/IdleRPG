@@ -1,6 +1,18 @@
 {
   "version": 1,
   "project": "IdleRPG",
+  "branches": [
+    {
+      "name": "claude/overhaul",
+      "status": "parked",
+      "reason": "Main checkout work branch for PM handoff only (76 commits ahead of master touch only .jarvis/board.json and docs/resume.md); master is merged into it after each wave; never merged into a wave."
+    },
+    {
+      "name": "scratch/w7-no-fu27",
+      "status": "parked",
+      "reason": "PM experiment 2026-10-16: wave/w7 at 0604474 plus a revert of the fu-27 merge (0c01346), used to show fu-27 caused the sim/combat failures. Not merged, kept (not deleted). The same revert is on wave/w7 as 58034d3."
+    }
+  ],
   "goals": [
     {
       "id": "g-merge-overhaul",
@@ -15,6 +27,11 @@
     {
       "id": "g-fast-mode",
       "title": "Fast mode: manual toggle, on for automated tests",
+      "status": "done"
+    },
+    {
+      "id": "g-audit",
+      "title": "Full audit of IdleRPG: code plus a full UI/UX audit (findings first, fixes as follow-ups)",
       "status": "open"
     }
   ],
@@ -41,7 +58,62 @@
       "id": "w3",
       "goalId": "g-fast-mode",
       "index": 3,
-      "status": "running"
+      "status": "done"
+    },
+    {
+      "id": "w4",
+      "goalId": "g-audit",
+      "index": 4,
+      "status": "done"
+    },
+    {
+      "id": "w5",
+      "goalId": "g-audit",
+      "index": 5,
+      "status": "done"
+    },
+    {
+      "id": "w6",
+      "goalId": "g-audit",
+      "index": 6,
+      "status": "done"
+    },
+    {
+      "id": "w7",
+      "goalId": "g-audit",
+      "index": 7,
+      "status": "running",
+      "notes": "Stopped 2026-10-16: wave/w7 8dad337 unit gate EXIT 0; e2e fails (layout/flow), not ready-to-merge. See docs/resume.md."
+    },
+    {
+      "id": "w8",
+      "goalId": "g-audit",
+      "index": 8,
+      "status": "planned"
+    },
+    {
+      "id": "w9",
+      "goalId": "g-audit",
+      "index": 9,
+      "status": "planned"
+    },
+    {
+      "id": "w10",
+      "goalId": "g-audit",
+      "index": 10,
+      "status": "planned"
+    },
+    {
+      "id": "w11",
+      "goalId": "g-audit",
+      "index": 11,
+      "status": "planned"
+    },
+    {
+      "id": "w12",
+      "goalId": "g-audit",
+      "index": 12,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -158,6 +230,1156 @@
       "status": "done",
       "proposedBy": "pm",
       "notes": "Done when e2e layout.spec.ts:103 (no layout shift) and :222 (combat log fixed height) pass at 1920x1080, 1366x768 and 1280x720, features locked and unlocked. Approved by Jarvis (recorded); e2e/layout.spec.ts and e2e/helpers.ts added to owns so both tests run locked and unlocked. Starts once wave/w3 is cut from wave/w2 after w2 gate. Merged into wave/w3 (9386aa9). Cause (a): the test selector matched the 18px boss-plate icon (REGIONS now .portrait). Cause (b): the skill bar added 34px when unlocked; the slot is now reserved, card 242px, filter row 112px. Gate 1379/1379 EXIT 0; e2e 57/57 EXIT 0; smoke EXIT 0."
+    },
+    {
+      "id": "a-harness",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Audit harness: headless capture tool (static-served build, windowless Chrome, preset game states fresh/early/all-unlocked/late) and the method doc (finding format, severity P0-P3, categories)",
+      "owns": [
+        "tools/audit/**",
+        ".gitignore",
+        "docs/audit/2026-10/README.md"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause (stop request) at WIP cfde856 on lane/a-harness (slot-1): serve.mjs, lib.mjs, make-states.mjs, verify.mjs, 4 state JSONs, .gitignore done; presets not yet checked by eye (re-run node tools/audit/verify.mjs and look at the shots); README method doc and finding format still to write. Relaunched from WIP after the redeploy (2026-10-15). Merged into wave/w4 (b839bd1). Presets checked: fresh L3 with tutorial, early L13, unlocked L13 all nav, late L420."
+    },
+    {
+      "id": "a-ui-onboarding",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: main menu, save slots (new, load, export, import, delete), class select, tutorials, feature-unlock notifications, welcome-back/offline modal, save banners",
+      "owns": [
+        "docs/audit/2026-10/ui-onboarding.md",
+        "docs/audit/2026-10/shots/ui-onboarding/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-ui-onboarding. Merged into wave/w4. 11 findings: P2 5, P3 6; 4 owner questions. fu-4 freeze not reproduced there; its Choose-below-fold finding passed to fu-4."
+    },
+    {
+      "id": "a-ui-combat",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: combat screen core (combat display, combat FX, skill bar and tooltips, encounter panel: tier, danger, affixes, risk policy; death/recovery; Fast toggle response; combat sounds)",
+      "owns": [
+        "docs/audit/2026-10/ui-combat.md",
+        "docs/audit/2026-10/shots/ui-combat/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-2 on lane/a-ui-combat. Merged into wave/w4. 10 findings: P2 6, P3 4; 4 owner questions. Late-preset Level 1 quirk not a real bug."
+    },
+    {
+      "id": "a-ui-rewards",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: rewards loop (loot prize panel, equip/discard, auto-equip, loot feed, next goal, wall advisor, bosses, reforge and rebirth preview)",
+      "owns": [
+        "docs/audit/2026-10/ui-rewards.md",
+        "docs/audit/2026-10/shots/ui-rewards/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-ui-rewards. Merged into wave/w4. 10 findings: P1 2, P2 6, P3 2; 4 owner questions."
+    },
+    {
+      "id": "a-ui-shell",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: app shell (header nav, badges/flashes, locked items, settings panel, Menu return, global tooltip, banners, layout at 1920/1366/1280 and narrow widths, dev page gating)",
+      "owns": [
+        "docs/audit/2026-10/ui-shell.md",
+        "docs/audit/2026-10/shots/ui-shell/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-4 on lane/a-ui-shell. Merged into wave/w4. 12 findings: P1 1, P2 4, P3 7; 5 owner questions. Note SHELL flags the Fast (dev) toggle shown to players, which the owner chose in g-fast-mode."
+    },
+    {
+      "id": "a-ui-items",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: character and items (player stats, inventory and slots, item tooltip and comparison, item filter and weights, loadout manager)",
+      "owns": [
+        "docs/audit/2026-10/ui-items.md",
+        "docs/audit/2026-10/shots/ui-items/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-items. Merged into wave/w4. 11 findings: P1 1, P2 6, P3 4; 6 owner questions."
+    },
+    {
+      "id": "a-ui-crafting",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: Skills, Research bank, Smithing pages",
+      "owns": [
+        "docs/audit/2026-10/ui-crafting.md",
+        "docs/audit/2026-10/shots/ui-crafting/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-2 on lane/a-ui-crafting. Merged into wave/w4. 12 findings: P2 5, P3 7; 4 owner questions."
+    },
+    {
+      "id": "a-ui-sets-relics",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: Sets (set conversion, vault, mastery) and Relics pages",
+      "owns": [
+        "docs/audit/2026-10/ui-sets-relics.md",
+        "docs/audit/2026-10/shots/ui-sets-relics/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-4 on lane/a-ui-sets-relics. Merged into wave/w4. 13 findings: P1 1, P2 6, P3 6; 5 owner questions."
+    },
+    {
+      "id": "a-ui-meta",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: Prestige, Journal, Bestiary pages",
+      "owns": [
+        "docs/audit/2026-10/ui-meta.md",
+        "docs/audit/2026-10/shots/ui-meta/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-meta. Merged into wave/w4. 15 findings: P1 2, P2 7, P3 6; 8 owner questions."
+    },
+    {
+      "id": "a-art",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "Pictures and audio audit: every image in use (gen webp and old jpg), missing or fallback art, style consistency, scaling/crispness, alt text, unused assets, art coverage for items/creatures/abilities/relics, sound cues",
+      "owns": [
+        "docs/audit/2026-10/art.md",
+        "docs/audit/2026-10/shots/art/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-art. Merged into wave/w4. 8 findings: P2 3, P3 5; 5 owner questions. 0 missing files, 0 broken images."
+    },
+    {
+      "id": "a-journeys",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UX journeys audit: end-to-end workflows (first 15 min, core fight-loot-equip-reforge loop, first prestige), clicks per action, cross-screen consistency of terms, buttons and feedback, overall clutter and density, copy clarity, GAME_OVERVIEW accuracy",
+      "owns": [
+        "docs/audit/2026-10/journeys.md",
+        "docs/audit/2026-10/shots/journeys/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Cross-cutting view; per-screen detail stays with the ui-* tasks. Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-journeys. Merged into wave/w4. 14 findings: P1 3, P2 8, P3 3; 5 owner questions."
+    },
+    {
+      "id": "a-a11y",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "Accessibility audit: keyboard-only play, focus order and visibility, ARIA roles and names, contrast (computed in page), colour-only signals (rarity), 200% zoom, reduced motion",
+      "owns": [
+        "docs/audit/2026-10/a11y.md",
+        "docs/audit/2026-10/shots/a11y/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "No new dependency (no axe): Playwright accessibility snapshot plus in-page contrast computation. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-2 on lane/a-a11y. Merged into wave/w4. 9 findings: P2 4, P3 5; 3 owner questions. Contrast 0 failures; reduced motion honoured."
+    },
+    {
+      "id": "a-gameplay",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Functionality and balance audit: each system works as docs/GAME_OVERVIEW.md says; pacing, walls, economy, offline progress, prestige loop, using the existing simulation",
+      "owns": [
+        "docs/audit/2026-10/gameplay.md"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Code reading plus the sim in src/app/simulation. Long sim runs are handed back for the PM to run in the background. Balance and game-feel choices are flagged as owner questions, not decided. Owner fast-track, approved. Jarvis dec_a2fa790f. Merged into wave/w4 (3206698). 13 findings: P1 3, P2 8, P3 2; 7 owner questions. PLAY-10 (late-game sim at level 150+) needs a scratch spec; left for triage."
+    },
+    {
+      "id": "a-perf",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Performance audit: bundle size and build warnings, load time, CPU per tick at 1x/5x, memory growth over a long run, save size and save time, change-detection hot spots, asset weight",
+      "owns": [
+        "docs/audit/2026-10/perf.md",
+        "docs/audit/2026-10/shots/perf/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-perf, alone. Merged into wave/w4 (f556513). 5 findings: P2 3, P3 2. Bundle 985 kB initial (244 kB gzip main), FCP ~0.4 s, heap +0.1 MB/min (no leak), save 17 kB."
+    },
+    {
+      "id": "a-code-core",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Code health audit: services, engine, models, utils, simulation (structure, size, duplication, dead code, typing, error handling, save/migration robustness, import validation, RNG determinism)",
+      "owns": [
+        "docs/audit/2026-10/code-core.md"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Read-only on src; findings cite file:line. Owner fast-track, approved. Jarvis dec_a2fa790f. Merged into wave/w4 (48b1c90, ff). 18 findings: P1 1, P2 8, P3 9."
+    },
+    {
+      "id": "a-code-ui",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Code health audit: components and project config (Angular patterns, change detection, subscription leaks, template complexity, CSS duplication and tokens, dependency versions incl. Angular 14 vs Material 13, npm audit read-only, tsconfig strictness, build warnings, no linter)",
+      "owns": [
+        "docs/audit/2026-10/code-ui.md"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Read-only on src; no dependency changes. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause at WIP bd3f8e4 on lane/a-code-ui (slot-4): 9 findings so far (P1 1, P2 6, P3 2), Not covered list filled; resume to finish the uncovered items, then merge. Relaunched from WIP after the redeploy (2026-10-15). Merged into wave/w4 (20c2a63). 12 findings: P1 1, P2 6, P3 5."
+    },
+    {
+      "id": "a-tests",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Test audit: unit test quality and coverage (karma --code-coverage in a slot), untested services/components, e2e and smoke coverage gaps, flakiness, gate run time",
+      "owns": [
+        "docs/audit/2026-10/tests.md"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Coverage output stays in git-ignored /coverage. Owner fast-track, approved. Jarvis dec_a2fa790f. Merged into wave/w4. 11 findings: P1 3, P2 5, P3 3. Coverage run disconnected at spec 50/1379 (ping timeout), so no coverage numbers (TEST-1)."
+    },
+    {
+      "id": "a-triage",
+      "waveId": "w5",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness",
+        "a-ui-onboarding",
+        "a-ui-combat",
+        "a-ui-rewards",
+        "a-ui-shell",
+        "a-ui-items",
+        "a-ui-crafting",
+        "a-ui-sets-relics",
+        "a-ui-meta",
+        "a-art",
+        "a-journeys",
+        "a-a11y",
+        "a-gameplay",
+        "a-perf",
+        "a-code-core",
+        "a-code-ui",
+        "a-tests"
+      ],
+      "title": "Triage: merge all w4 findings into one ranked, de-duplicated list with fix size, and a batched list of design/game-feel questions for the owner",
+      "owns": [
+        "docs/audit/2026-10/RANKED.md",
+        "docs/audit/2026-10/QUESTIONS.md"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Opus (planning). After merge, the PM files fixes as propose_followup items (grouped into owner-sized tasks) and sends QUESTIONS.md items to Jarvis as question reports, one decision each, sent together. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-triage, from wave/w5 (cut from wave/w4 f556513). Merged into wave/w5 (92c86d4). 185 raw findings, 141 ranked (16 P1, 74 P2, 51 P3); 38 fix batches proposed as fu-5..fu-42; 31 owner questions sent as one batched question (owner Inbox inb_0cb6570c)."
+    },
+    {
+      "id": "fu-3",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Disable the Angular CLI persistent build cache (cli.cache in angular.json)",
+      "owns": [
+        "angular.json"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From the 2026-10-15 disk cleanup: .angular/cache was ~35.5 GB of 39 GB. Runs only once approved and the project resumes. Approved by Jarvis (dec_1a687a2f). Lane in slot-3 on lane/fu-3. Merged into wave/w4 (c4d2927, commit 052e637); ng build OK. Gate runs with the wave."
+    },
+    {
+      "id": "fu-4",
+      "waveId": "w4",
+      "title": "Fix: game freezes on the character select screen on a new save (owner bug report)",
+      "owns": [
+        "src/app/components/main-menu/**",
+        "src/app/components/tutorial-overlay/**",
+        "src/app/app.component.ts",
+        "src/app/app.component.spec.ts",
+        "src/app/services/player-management.service.ts",
+        "src/app/services/player-management.service.spec.ts",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/game-save.service.ts",
+        "e2e/new-save.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "Owner report via Jarvis: froze on character select on a new save (station game demo, ng serve 4210). Reproduce headless, find cause, fix, add test. Approved by Jarvis (dec_14aed521). Lane in slot-6 on lane/fu-4. Attempt 1 (static dev build, headless): not reproduced, no fix committed. Attempt 2 running under real ng serve on 4210. Reproduced under ng serve: html/body overflow hidden (styles.css:403), class-select 1087px tall, Choose at y=877 unreachable at 1366x650/768. Fixed in main-menu.component.css (menu and class select scroll themselves; narrow card overflow). 2 new unit specs, e2e/new-save.spec.ts. Merged into wave/w4. Fixes the ONB Choose-below-fold and narrow-card findings."
+    },
+    {
+      "id": "fu-5",
+      "waveId": "w6",
+      "title": "B1 Audit fix: prize panel and loot feed",
+      "owns": [
+        "src/app/components/player-info-panel/**",
+        "src/app/components/loot-feed/**",
+        "src/app/components/player-stats/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B1. Owner questions (Q-7 for RWD-3, ITEM-11): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Merged into wave/w6 (8eefdd3; lane ran 10/10 specs). Done RWD-1, RWD-2, RWD-3 text, ITEM-11, RWD-8/ITEM-5. Remainder: RWD-4 + RWD-5 -> fu-46; RWD-3 main-hand prompt -> fu-28; A11Y-8 -> fu-16."
+    },
+    {
+      "id": "fu-6",
+      "waveId": "w6",
+      "title": "B2 Audit fix: item filter panel",
+      "owns": [
+        "src/app/components/item-filter/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B2. Owner questions (Q-6 layout part, Q-7 for RWD-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-1 on lane/fu-6 (resumed after redeploy). Lane 47018e6: ITEM-4 (weights clamped 0-999, Custom weights label), RWD-6 (Q-7a, auto-equip shown, disabled without auto-discard); specs 10/10. Merged into wave/w6 (433869a). Remainder CMB-5/RWD-7/ITEM-3 (Q-6a): clipping comes from combat-page .filter-area fixed 112px height -> fu-25."
+    },
+    {
+      "id": "fu-7",
+      "waveId": "w6",
+      "title": "B3 Audit fix: tutorial overlay viewport clamp and triggers (P1 JRN-1)",
+      "owns": [
+        "src/app/components/tutorial-overlay/**",
+        "src/app/services/tutorial.service.ts",
+        "src/app/services/tutorial.service.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B3. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-1 on lane/fu-7. Merged into wave/w6 (aef7563; lane ran 20/20). All steps of 12 tutorials fit at 4 viewports. JRN-4 cause: new-game clearAllTimeouts kills the firstCombat timer; tutorial.service now queues Combat Basics on the first low-level kill."
+    },
+    {
+      "id": "fu-8",
+      "waveId": "w6",
+      "title": "B4 Audit fix: tooltips",
+      "owns": [
+        "src/app/components/tooltip/**",
+        "src/app/components/inventory/**",
+        "src/app/components/skill-tooltip/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Committed 9c5a71b: tooltip flip + 8px clamp (CMB-1, SHELL-2, SHELL-3 edges), vs-equipped deltas (ITEM-6, Q-7a). Specs not run (pool full): PM runs them. Remainder (one tooltip owner, clear on scroll/popover, hide on leave) split to fu-46 (w8). Parked by redeploy stop (graceful): code committed at slot-4 lane/fu-8 9c5a71b, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (decorator split from class); PM fixed on lane/fu-8, merged wave/w6 in, re-running specs. PM re-ran specs: 25/25 SUCCESS. Merged into wave/w6 (8f1d638)."
+    },
+    {
+      "id": "fu-9",
+      "waveId": "w6",
+      "title": "B5 Audit fix: combat screen clipping and skill bar",
+      "owns": [
+        "src/app/components/combat-display/**",
+        "src/app/components/skill-bar/**",
+        "src/app/components/combat-page/**",
+        "src/app/components/combat-fx/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-4 on lane/fu-9. Lane committed 91d752a (CMB-2, -3, -8 done; CMB-6 scroll done, the safer-encounters notice is in encounter-panel: goes to fu-10). RWD-10 split out as fu-43. Specs and e2e not run by the lane (pool full): PM runs them before merge. PM ran its specs: 21/21 SUCCESS. Merged into wave/w6 (18ba4b4). e2e runs with the wave gate. w6 e2e at fff7415: 5 layout.spec failures (encounter panel height varies). Fix lane w6-layout-fix paused by redeploy: slot-1 lane/w6-layout-fix WIP 6232e48 (see docs/resume.md). w6 e2e found encounter-panel height following content (91d752a min-height); fixed by PM lane w6-layout-fix (3398807), merged 8045f6f."
+    },
+    {
+      "id": "fu-10",
+      "waveId": "w7",
+      "title": "B6 Audit fix: combat death state and tier labels",
+      "owns": [
+        "src/app/components/combat-display/**",
+        "src/app/components/encounter-panel/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B6. Owner questions (Q-9, Q-22): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also: CMB-6 remainder (move the Steering-toward-safer-encounters notice above the affix list in encounter-panel).",
+      "after": [
+        "fu-9"
+      ]
+    },
+    {
+      "id": "fu-11",
+      "waveId": "w6",
+      "title": "B7 Audit fix: save robustness then typing (P1 CORE-1)",
+      "owns": [
+        "src/app/services/save-load.service.ts",
+        "src/app/services/game-save.service.ts",
+        "src/app/utils/item-serialization.ts",
+        "src/app/services/save-load*.spec.ts",
+        "src/app/services/game-save*.spec.ts",
+        "src/app/utils/item-serialization*.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-3 on lane/fu-11. Part 1 committed fbe7a94 (+merge ec210cf): CORE-1 metadata, CORE-2/10 applySaveData returns {ok}|{ok:false,error} with snapshot rollback, 5 MB import cap, migrateSave throws and load() falls back to backup, validateSerializedItem; TEST-4 spec. Specs not run by the lane (pool full): PM runs them. Part 2 (typing CORE-6/12/18) split to fu-45 (w7). Parked by redeploy stop (graceful): code committed at slot-3 lane/fu-11 ec210cf, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. PM ran its specs after resume: 113/113 SUCCESS. Merged into wave/w6 (00d032a)."
+    },
+    {
+      "id": "fu-12",
+      "waveId": "w7",
+      "title": "B8 Audit fix: main menu",
+      "owns": [
+        "src/app/components/main-menu/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B8. Owner questions (Q-30 for ONB-5; Q-13 confirm style): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-11"
+      ]
+    },
+    {
+      "id": "fu-13",
+      "waveId": "w6",
+      "title": "B9 Audit fix: combat loop catch-up and rebirth contract",
+      "owns": [
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/combat-manager*.spec.ts",
+        "src/app/models/milestone-boss.model.ts",
+        "src/app/components/rebirth-preview/rebirth-preview.component.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Owner questions (Q-23 for CORE-5): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-6 on lane/fu-13. Committed 9e36404 (+merge a991201): CORE-4 catch-up backlog (max 60 s per tick, cap 300 s, cleared on startLoop/halt), CORE-5 reinforcement carries over (Q-23 a), CORE-8 performRebirth resets combat and spawns, CORE-14 comments and dead methods. Specs not confirmed (pool full): PM runs them. Lane first edited the main checkout by mistake and reverted it; PM verified the main checkout clean. PM ran combat-manager specs: 39/39 SUCCESS. Merged into wave/w6."
+    },
+    {
+      "id": "fu-14",
+      "waveId": "w8",
+      "title": "B10 Audit fix: offline and hidden-tab policy",
+      "owns": [
+        "src/app/services/offline-progress.service.ts",
+        "src/app/services/offline-progress*.spec.ts",
+        "src/app/app.component.html"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B10. Owner questions (Q-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-15",
+      "waveId": "w6",
+      "title": "B11 Audit fix: shell header, landmarks, banners",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/app.component.ts",
+        "src/app/app.component.html",
+        "src/app/app.component.css",
+        "src/app/app.component.spec.ts",
+        "src/styles.css"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15. Lane committed 0c050a5 (A11Y-1, A11Y-4, SHELL-11, A11Y-9, SHELL-7, SHELL-10, SHELL-12 match). Not built/tested by the lane (pool full): PM runs specs before merge. Leftovers: JRN-10 -> fu-43; ONB-11/Q-30 -> fu-44; SHELL-12 wildcard redirect -> fu-34. Parked by redeploy stop (graceful): code committed at slot-5 lane/fu-15 0c050a5, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (/dev regex literal); PM fixed on lane/fu-15, merged wave/w6 in, re-running specs. PM re-ran specs: 23/23 SUCCESS. Merged into wave/w6."
+    },
+    {
+      "id": "fu-16",
+      "waveId": "w7",
+      "title": "B12 Audit fix: header nav labels, locked preview, settings",
+      "owns": [
+        "src/app/components/header/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B12. Owner questions (Q-17, Q-3): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-5: A11Y-8 focusable XP div (likely in header). w7: also does B16 header vault entry (fu-20 must not edit header).",
+      "after": [
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-17",
+      "waveId": "w7",
+      "title": "B13 Audit fix: reforge, rebirth preview and modals (P1 JRN-2)",
+      "owns": [
+        "src/app/components/rebirth-preview/**",
+        "src/app/app.component.ts",
+        "src/app/app.component.html",
+        "src/app/services/player-management.service.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B13. Owner questions (Q-5, Q-10, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-11: app.component.ts loadGameFromUrl (~:276) must check the applySaveData result; on failure show save damaged and route to /menu. resetToNewGame ignores the result too.",
+      "after": [
+        "fu-13",
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-18",
+      "waveId": "w7",
+      "title": "B14 Audit fix: Prestige page",
+      "owns": [
+        "src/app/components/prestige-page/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B14. Owner questions (Q-4, Q-5, Q-12, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-19",
+      "waveId": "w7",
+      "title": "B15 Audit fix: Relics page",
+      "owns": [
+        "src/app/components/relic-page/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B15. Owner questions (Q-20, Q-13 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-20",
+      "waveId": "w7",
+      "title": "B16 Audit fix: Sets page and Set Item Vault entry (P1)",
+      "owns": [
+        "src/app/components/set-conversion/**",
+        "src/app/components/loadout-manager/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B16. Owner questions (Q-2, Q-12, Q-19): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-21",
+      "waveId": "w7",
+      "title": "B17 Audit fix: Skills, Research Bank, Smithing pages",
+      "owns": [
+        "src/app/components/skills/**",
+        "src/app/components/research-bank/**",
+        "src/app/components/smithing/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B17. Owner questions (Q-5, Q-12, Q-13, Q-31 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-22",
+      "waveId": "w7",
+      "title": "B18 Audit fix: Journal, Bestiary, Records",
+      "owns": [
+        "src/app/components/journal/**",
+        "src/app/components/player-bestiary/**",
+        "src/app/services/records.service.ts",
+        "src/app/services/records*.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B18. Owner questions (Q-12, Q-21 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-23",
+      "waveId": "w8",
+      "title": "B19 Audit fix: number formatting sweep",
+      "owns": [
+        "src/app/pipes/**",
+        "src/app/components/smithing/**",
+        "src/app/components/relic-page/**",
+        "src/app/components/prestige-page/**",
+        "src/app/components/journal/**",
+        "src/app/components/player-stats/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats. From fu-17: JRN-13 reforge button states and JRN-5 record-chip gating are in player-stats.",
+      "after": [
+        "fu-5",
+        "fu-18",
+        "fu-19",
+        "fu-21",
+        "fu-22"
+      ]
+    },
+    {
+      "id": "fu-24",
+      "waveId": "w9",
+      "title": "B20 Audit fix: narrow-width layout (P1 SHELL-1)",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/components/combat-page/**",
+        "src/app/components/player-stats/**",
+        "src/app/components/set-conversion/**",
+        "src/app/components/relic-page/**",
+        "src/styles.css"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-43: clipped next-goal nav pill at narrow widths.",
+      "after": [
+        "fu-16",
+        "fu-20",
+        "fu-23",
+        "fu-25"
+      ]
+    },
+    {
+      "id": "fu-25",
+      "waveId": "w8",
+      "title": "B21 Audit fix: combat screen density redesign",
+      "owns": [
+        "src/app/components/combat-page/**",
+        "src/app/components/item-filter/**",
+        "src/app/components/encounter-panel/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72).",
+      "after": [
+        "fu-6",
+        "fu-9",
+        "fu-10"
+      ]
+    },
+    {
+      "id": "fu-26",
+      "waveId": "w7",
+      "title": "B22 Audit fix: balance, unlock ladder and gold sink (P1)",
+      "owns": [
+        "src/app/services/feature-unlock.service.ts",
+        "src/app/services/feature-unlock*.spec.ts",
+        "src/app/engine/economy.ts",
+        "src/app/engine/economy*.spec.ts",
+        "src/app/services/tutorial.service.ts",
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/player-management.service.spec.ts",
+        "src/app/simulation/sim-engine.spec.ts",
+        "src/app/services/wall-advisor.service.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B22. Owner questions (Q-3; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: PARKED on Jarvis question (owns extension: smithing 100->50 also in tutorial.service.ts:99, combat-manager.service.ts:504, player-management.service.spec.ts, fixture specs). Code at lane/fu-26 8e30367, untested. Unparked: owns extension approved by Jarvis dec_9926be51 (combat-manager.service.ts line 504 only; wall-advisor.service.spec.ts added since it is outside fu-43). Same lane after fu-17 merges; then PM re-runs late-game sim seeds 3 and 4. w7: reforge-loop invariant rank-0 wall bound 110 -> 130 (median now ~125 with Smithing at 50); PM merge fix 8dad337.",
+      "after": [
+        "fu-39",
+        "fu-17"
+      ]
+    },
+    {
+      "id": "fu-27",
+      "waveId": "w8",
+      "title": "B23 Audit fix: balance, class parity (P1)",
+      "owns": [
+        "src/app/engine/abilities.ts",
+        "src/app/engine/rewards.ts",
+        "src/app/engine/abilities*.spec.ts",
+        "src/app/engine/rewards*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: did Q-11 (b) only (BOSS_ATTEMPT_EVERY 4 -> 2). (a) rogue retune waits on a class-parity sim run (sim-engine.spec Class parity); if spread > ~2x, retune rogue TUNING abilities.ts:46-50. w7: REVERTED from wave/w7 (58034d3). The lane read Q-11 (b) as BOSS_ATTEMPT_EVERY 4 -> 2; that broke 5 gate invariants (wins > losses seed 1, class parity bands, wall floor 25 < 40, combat-manager boss-gate specs). Attempts are already deterministic every 4th gate fight, so (b) smoothing must mean something else (e.g. pity on boss win odds or attempt after a loss streak): investigate first with the sim (sim-engine Class parity, Balance invariants), keep every invariant green, then (a) rogue retune if spread > ~2x. Moved to w8. Branch lane/fu-27 kept.",
+      "after": [
+        "fu-39"
+      ]
+    },
+    {
+      "id": "fu-28",
+      "waveId": "w8",
+      "title": "B24 Audit fix: balance, risk policy, research curve, prestige XP",
+      "owns": [
+        "src/app/engine/loot*.ts",
+        "src/app/engine/economy.ts",
+        "src/app/services/prestige.service.ts",
+        "src/app/services/prestige*.spec.ts",
+        "src/app/services/combat-manager.service.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). From fu-18 (META-2): Total XP Earned drops on respec: needs prestige.service.ts.",
+      "after": [
+        "fu-13",
+        "fu-26"
+      ]
+    },
+    {
+      "id": "fu-29",
+      "waveId": "w8",
+      "title": "B25 Audit fix: docs refresh (GAME_OVERVIEW stale)",
+      "owns": [
+        "docs/GAME_OVERVIEW.md",
+        "docs/SIMULATION.md",
+        "docs/DEV_REVIEW.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Owner questions (Q-31 for PLAY-7): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-13: state the catch-up policy in GAME_OVERVIEW section 14 (max 60 real s simulated per tick, backlog carried, cap 300 s, cleared on loop start/halt). From fu-27 (Q-11 b): boss attempt every 2nd gate fight (was 4th): docs/GAME_OVERVIEW.md:83, docs/overhaul/handoffs/engine.md:5. From fu-22: GAME_OVERVIEW.md still says 29 achievements.",
+      "after": [
+        "fu-26"
+      ]
+    },
+    {
+      "id": "fu-30",
+      "waveId": "w7",
+      "title": "B26 Audit fix: audio cues and mute",
+      "owns": [
+        "src/app/services/audio.service.ts",
+        "src/app/services/audio*.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B26. Owner questions (Q-18): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-31",
+      "waveId": "w7",
+      "title": "B27 Audit fix: art assets and empty-slot fallback",
+      "owns": [
+        "src/app/components/inventory-slot/**",
+        "src/app/utils/art.ts",
+        "src/assets/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B27. Owner questions (Q-19; paid art needs owner approval): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Paid art still needs a separate owner OK. w7: dashed CSS empty slot, removed unreferenced empty.jpg + 8 jfifs (Q-19 a). ART-1/ART-5 passed to fu-32/fu-42. No paid art."
+    },
+    {
+      "id": "fu-32",
+      "waveId": "w8",
+      "title": "B28 Audit fix: perf paint and layout cost",
+      "owns": [
+        "src/app/components/combat-display/**",
+        "src/app/components/combat-fx/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-1, Q-19 a): wire the 7 unused status-effect icons under HP bars in combat-display.",
+      "after": [
+        "fu-9",
+        "fu-10"
+      ]
+    },
+    {
+      "id": "fu-33",
+      "waveId": "w10",
+      "title": "B29 Audit fix: OnPush, trackBy, template getters",
+      "owns": [
+        "src/app/components/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B29. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-24",
+        "fu-42"
+      ]
+    },
+    {
+      "id": "fu-34",
+      "waveId": "w9",
+      "title": "B30 Audit fix: bundle budget, lazy-load, fonts",
+      "owns": [
+        "angular.json",
+        "src/app/app-routing.module.ts",
+        "src/index.html",
+        "src/assets/fonts/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15).",
+      "after": [
+        "fu-35"
+      ]
+    },
+    {
+      "id": "fu-35",
+      "waveId": "w8",
+      "title": "B31 Audit fix: dead code and code hygiene",
+      "owns": [
+        "src/app/models/**",
+        "src/app/utils/**",
+        "src/app/app.module.ts",
+        "src/app/services/run-history.service.ts",
+        "tsconfig.app.json"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B31. Owner questions (Q-2 (loadout model); backend-sync removal waits on the owner (Q-29 delete)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Backend-sync removal approved by the owner (Q-29). From fu-20 (ITEM-2): named loadouts need loadout.model + game-save.service (fu-20 only added a vault sort toggle); Q-2 (a).",
+      "after": [
+        "fu-11",
+        "fu-31"
+      ]
+    },
+    {
+      "id": "fu-36",
+      "waveId": "w6",
+      "title": "B32 Audit fix: test infrastructure, coverage run (P1 TEST-1)",
+      "owns": [
+        "karma.conf.js",
+        "src/app/simulation/balance-report.spec.ts",
+        "src/app/simulation/sim-engine.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-2 on lane/fu-36. Merged into wave/w6. Coverage run completes: statements 83.8%, branches 74.2%, functions 81.1%, lines 85.6%. Gate 1375 pass + 7 skipped (balance report opt-in via BALANCE_REPORT=1); Karma random order on. TEST-6 Date.now sites in other specs left (B33)."
+    },
+    {
+      "id": "fu-37",
+      "waveId": "w7",
+      "title": "B33 Audit fix: test depth, coverage floor, CSS/template hygiene",
+      "owns": [
+        "src/app/testing/**",
+        "package.json",
+        "src/app/components/dev-page/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B33. Owner questions (Q-26 for TEST-2, TEST-10): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also TEST-6 remainder from fu-36: Date.now/random sites in other spec files.",
+      "after": [
+        "fu-36"
+      ]
+    },
+    {
+      "id": "fu-38",
+      "waveId": "w7",
+      "title": "B34 Audit fix: e2e flows and flake (P1 TEST-8)",
+      "owns": [
+        "e2e/**",
+        "tools/smoke/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B34. Owner questions (Q-26 for TEST-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-36"
+      ]
+    },
+    {
+      "id": "fu-39",
+      "waveId": "w6",
+      "title": "B35 Audit fix: sim tooling, late-game run 150+",
+      "owns": [
+        "src/app/simulation/late-game*.spec.ts",
+        "tools/sim/**",
+        "docs/DEV_REVIEW.md"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B35. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-2 on lane/fu-39. Lane 495986b: late-game.spec.ts (4 variants x seeds 1-10 to lvl 150, opt-in), tools/sim/README.md, DEV_REVIEW section; proof run lvl 20 seed 1 passed. Merged into wave/w6 (5b2b613). Full run is PM-side (see tools/sim/README.md). Note: spec reuses --balance-report (karma.conf.js passes only that); a dedicated LATE_GAME_SIM flag needs a one-line karma.conf.js change (spec already accepts --late-game). PM full run failed: one synchronous it blocked Chrome past browserNoActivityTimeout (300 s), disconnected 3x, EXIT 1 after ~28 min. Fix lane on lane/fu-39 in slot-2: split into per-variant x seed its / yield. Fix c9c5418 (40 its, one per variant x seed) merged (cc9d8d7). PM full run: 40/40 SUCCESS in 7m17s; results in tools/sim/late-game-2026-10-16.md (5179751). Seed 3 walls at L75 in all variants, seed 4 at L100 without smithing."
+    },
+    {
+      "id": "fu-40",
+      "waveId": "w10",
+      "title": "B36 Audit fix: split combat-manager god service",
+      "owns": [
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/player-management.service.ts",
+        "src/app/services/loot-router.service.ts",
+        "src/app/services/monster-spawner.service.ts",
+        "src/app/services/bonus-aggregator.service.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B36. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-13",
+        "fu-17",
+        "fu-28"
+      ]
+    },
+    {
+      "id": "fu-41",
+      "waveId": "w6",
+      "title": "B37 Audit fix: bump Angular Material to 14.2 (CODEUI-1, Q-24); Angular upgrade and lint later",
+      "owns": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Owner questions (Q-24, Q-26; new dependencies are the owner's): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Owner (Q-24): Material 14.2 now, Angular upgrade later; this task is only the Material bump. The Angular upgrade, CODEUI-2 and lint (CODEUI-9) come back as a new follow-up after the page batches. Lane in slot-1 on lane/fu-41 from 433869a. Lane could not get a lease; PM ran npm install in slot-1: material/cdk 13.0.0 -> 14.2.7, commit 8fb30c1 (package.json + lockfile only). Build running. ng build EXIT 0 (only the existing CSS budget warnings, fu-34). Merged into wave/w6 (fff7415); unit suite runs as the wave gate."
+    },
+    {
+      "id": "fu-42",
+      "waveId": "w9",
+      "title": "B38 Audit fix: accessibility semantics sweep",
+      "owns": [
+        "src/app/components/inventory-slot/**",
+        "src/app/components/inventory/**",
+        "src/app/components/encounter-panel/**",
+        "src/app/components/journal/**",
+        "src/app/components/item-filter/**",
+        "src/app/app.component.html"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-5, Q-19 a): CSS rarity tint on inventory-slot icons.",
+      "after": [
+        "fu-8",
+        "fu-25",
+        "fu-31",
+        "fu-14"
+      ]
+    },
+    {
+      "id": "fu-43",
+      "waveId": "w7",
+      "title": "RWD-10 remainder: wall-advisor wording, boss-gate banner placement, next-goal truncation and rotation (Q-21)",
+      "owns": [
+        "src/app/components/wall-advisor/**",
+        "src/app/components/next-goal/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a). Approved by Jarvis. Also JRN-10 (next-goal.component.ts:21), split from fu-15. From fu-26: next-goal.component.spec.ts:8 fixture smithing: 100 -> 50 (consistency only)."
+    },
+    {
+      "id": "fu-44",
+      "waveId": "w8",
+      "title": "ONB-11 / Q-30 remainder: feature-unlock notification (no emoji, location text, first-time-only dismissal)",
+      "owns": [
+        "src/app/components/feature-unlock-notification/**",
+        "src/app/services/feature-unlock.service.ts",
+        "src/app/services/feature-unlock*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "after": [
+        "fu-26"
+      ],
+      "notes": "Split from fu-15 (B11): files outside its owns. Follows Q-30 (a)+(d). w8 because fu-26 (w7) owns feature-unlock.service.ts. Split-off inside the audit set (Jarvis rule: board + next wave report)."
+    },
+    {
+      "id": "fu-45",
+      "waveId": "w7",
+      "title": "B7 part 2: save typing (CORE-6, CORE-12, CORE-18)",
+      "owns": [
+        "src/app/services/save-load.service.ts",
+        "src/app/services/game-save.service.ts",
+        "src/app/utils/item-serialization.ts",
+        "src/app/services/save-load*.spec.ts",
+        "src/app/services/game-save*.spec.ts",
+        "src/app/utils/item-serialization*.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "after": [
+        "fu-11"
+      ],
+      "notes": "Split from fu-11 (B7 was planned as two lanes). Same owns as fu-11, so the next wave. Split-off inside the audit set (Jarvis rule: board + next wave report). From fu-17: resetToNewGame in game-save.service.ts returns void; return a result so app.component loadGameFromUrl can check it."
+    },
+    {
+      "id": "fu-46",
+      "waveId": "w8",
+      "title": "B4 remainder: one tooltip owner, clear on scroll and popover open, hide on leave (SHELL-3, CMB-1)",
+      "owns": [
+        "src/app/app.component.ts",
+        "src/app/components/player-info-panel/**",
+        "src/app/components/skill-bar/**",
+        "src/app/services/loot-feed.service.ts",
+        "src/app/services/loot-feed*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "after": [
+        "fu-8",
+        "fu-17"
+      ],
+      "notes": "Split from fu-8: files outside its owns. w8 because fu-17 (w7) owns app.component.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Also from fu-5: RWD-4 (update the feed row after Equip/Discard: loot-feed.service.ts, app.component.ts) and RWD-5 (toast, slot flash, skill-point count; if its files are outside these owns, hand back). From fu-10 (Q-9 c): the Try Again button in player-info-panel.component.html should go or become the overlay Skip (fu-10 added Skip in encounter-panel)."
+    },
+    {
+      "id": "fu-47",
+      "waveId": "w11",
+      "goalId": "g-audit",
+      "title": "B26 remainder: wire audio cues and header mute (fu-30 split-off)",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/components/journal/journal.component.ts",
+        "src/app/components/research-bank/research-bank.component.ts",
+        "src/app/components/smithing/smithing.component.ts",
+        "src/app/components/relic-page/relic-page.component.ts",
+        "src/app/services/loot-router.service.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "after": [
+        "fu-30",
+        "fu-23",
+        "fu-24",
+        "fu-33",
+        "fu-40"
+      ],
+      "notes": "Approved by Jarvis dec_182628f6 into new wave w11 (after w10: fu-33 owns components/**, fu-40 owns loot-router). Callers: bounty claim -> cue(bounty); research/smithing purchase -> cue(purchase); relic equip -> cue(relicEquip); header mute icon bound to audio.enabled$ calling toggleMute(); emit loot event at the drop point."
+    },
+    {
+      "id": "fu-48",
+      "waveId": "w10",
+      "goalId": "g-audit",
+      "title": "B33 remainder: CSS tokens, spec builders, fixed clock in specs (fu-37 split-off)",
+      "owns": [
+        "src/styles.css",
+        "src/app/**/*.spec.ts",
+        "src/app/testing/**",
+        "karma.conf.js"
+      ],
+      "status": "dropped",
+      "proposedBy": "pm",
+      "after": [
+        "fu-37"
+      ],
+      "notes": "Split per Jarvis dec_b0064544 into fu-48a (w8), fu-48b (w8), fu-48c (w9), fu-48d (w12)."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48a",
+      "waveId": "w8",
+      "title": "B33 remainder (a): shared spec builders in src/app/testing + random-order seed in karma.conf.js (TEST-7, TEST-6)",
+      "owns": [
+        "src/app/testing/**",
+        "karma.conf.js"
+      ],
+      "after": [
+        "fu-37"
+      ],
+      "notes": "Builders for prestige, combat manager and player state in src/app/testing; print the Karma random-order seed (karma.conf.js:12-14). Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48b",
+      "waveId": "w8",
+      "title": "B33 remainder (b): spec-only fixes, w8 set (TEST-5, TEST-6, TEST-7)",
+      "owns": [
+        "src/app/components/inventory/inventory.component.spec.ts",
+        "src/app/components/main-menu/main-menu.component.spec.ts",
+        "src/app/services/game-save.service.spec.ts",
+        "src/app/services/save-migration.spec.ts"
+      ],
+      "after": [
+        "fu-48a"
+      ],
+      "notes": "inventory spec: real assertions (TEST-5). main-menu, game-save, save-migration specs: Date.now via fixedClock (TEST-6), use the fu-48a builders and drop as-any casts (TEST-7). Spec files only. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48c",
+      "waveId": "w9",
+      "title": "B33 remainder (c): spec-only fixes, w9 set (TEST-5, TEST-6, TEST-7)",
+      "owns": [
+        "src/app/components/skill-bar/skill-bar.component.spec.ts",
+        "src/app/models/loadout.model.spec.ts",
+        "src/app/models/set-vault.model.spec.ts",
+        "src/app/components/prestige-page/prestige-page.component.spec.ts",
+        "src/app/services/prestige.service.spec.ts",
+        "src/app/services/offline-progress.service.spec.ts",
+        "src/app/services/feature-unlock.service.spec.ts"
+      ],
+      "after": [
+        "fu-48a",
+        "fu-46",
+        "fu-35",
+        "fu-23",
+        "fu-28",
+        "fu-14",
+        "fu-44"
+      ],
+      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48d",
+      "waveId": "w12",
+      "title": "B33 remainder (d): CSS z-index/colour tokens, !important cleanup, template refactors (CODEUI-7, CODEUI-8, CODEUI-12)",
+      "owns": [
+        "src/styles.css",
+        "src/app/app.component.css",
+        "src/app/app.component.html",
+        "src/app/components/combat-display/combat-display.component.css",
+        "src/app/components/combat-page/combat-page.component.css",
+        "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css",
+        "src/app/components/header/header.component.css",
+        "src/app/components/loot-feed/loot-feed.component.css",
+        "src/app/components/player-bestiary/player-bestiary.component.css",
+        "src/app/components/player-info-panel/player-info-panel.component.css",
+        "src/app/components/rebirth-preview/**",
+        "src/app/components/set-conversion/**",
+        "src/app/components/skill-bar/skill-bar.component.css",
+        "src/app/components/skills/skills.component.css",
+        "src/app/components/smithing/smithing.component.css",
+        "src/app/components/tooltip/tooltip.component.css",
+        "src/app/components/tutorial-overlay/**"
+      ],
+      "after": [
+        "fu-33",
+        "fu-47"
+      ],
+      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
     }
   ]
 }
