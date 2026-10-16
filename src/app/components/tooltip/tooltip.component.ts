@@ -5,11 +5,6 @@ import {assetUrl} from "../../data/art";
 import {ITEM_SETS} from "../../models/item-set.model";
 import {PlayerManagementService} from "../../services/player-management.service";
 
-@Component({
-  selector: 'app-tooltip',
-  templateUrl: './tooltip.component.html',
-  styleUrls: ['./tooltip.component.css']
-})
 const TIP_GAP = 10;
 const TIP_MARGIN = 8;
 const COMPARE_STATS = ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit'];
@@ -29,6 +24,11 @@ export function computeTooltipPosition(mouseX: number, mouseY: number, width: nu
   return {left, top};
 }
 
+@Component({
+  selector: 'app-tooltip',
+  templateUrl: './tooltip.component.html',
+  styleUrls: ['./tooltip.component.css']
+})
 export class TooltipComponent implements OnInit, AfterViewChecked {
 
   @ViewChild('box') box?: ElementRef<HTMLElement>;
