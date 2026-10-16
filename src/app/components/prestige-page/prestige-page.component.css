@@ -282,3 +282,10 @@
 .paragon-stat { display: flex; align-items: center; gap: 8px; }
 .paragon-stat-name { flex: 1; }
 .paragon-stat-total { color: var(--text-secondary); font-size: 0.85rem; }
+
+.cur-icon { width: 32px; height: 32px; vertical-align: middle; opacity: 1; }
+.pending-banner { margin: 8px 0; padding: 8px 12px; border: 1px solid #e0b040; border-radius: 6px; background: rgba(224, 176, 64, 0.15); font-weight: 600; }
+.needs-choice { color: #e0b040; font-weight: 700; }
+.option.needs-choice { border-color: #e0b040; }
+.active-badge { color: #6fcf6f; font-weight: 700; }
+.paragon-toggle { margin-left: 8px; }
