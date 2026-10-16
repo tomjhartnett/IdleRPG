@@ -360,7 +360,7 @@ describe('GameSaveService', () => {
       const saved = service.load(0);
 
       expect(saved?.setVault).toBeDefined();
-      expect(saved?.setVault.sets).toEqual({});
+      expect((saved?.setVault as { sets: unknown }).sets).toEqual({});
     });
 
     it('should save and load vault with set items', () => {

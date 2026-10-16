@@ -1,4 +1,13 @@
 import type { ClassState, PlayerManagementService } from './player-management.service';
+import type { TutorialService } from './tutorial.service';
+import type { FeatureUnlockService } from './feature-unlock.service';
+import type { RunHistoryService } from './run-history.service';
+import type { EncounterService } from './encounter.service';
+import type { BountyService } from './bounty.service';
+import type { AchievementService } from './achievement.service';
+import type { RecordsService } from './records.service';
+import type { OfflineProgressService } from './offline-progress.service';
+import type { SerializedItem } from '../utils/item-serialization';
 import { Subject } from 'rxjs';
 
 /**
@@ -18,10 +27,10 @@ export interface SaveData {
     level: number;
     xp: number;
     skillPoints: number;
-    skills: any[];
+    skills: unknown[];
     classState?: ClassState;
     bestiaryState?: ReturnType<PlayerManagementService['getBestiaryState']>;
-    inventory: any;
+    inventory: { slots: Array<{ slot: string; item: SerializedItem | null } | null> };
   };
 
   // Progression data
@@ -51,13 +60,13 @@ export interface SaveData {
   highestReforgeRank?: number;
 
   // Prestige data
-  prestigePath: any | null;
+  prestigePath: unknown | null;
 
   // Loadouts data
-  loadouts?: any[];
+  loadouts?: unknown[];
 
   // Set Vault data (stores collected set items)
-  setVault?: any;
+  setVault?: unknown;
 
   // Set Conversion data
   setTokens?: number;
@@ -67,18 +76,30 @@ export interface SaveData {
   researchUpgrades?: Record<string, number>;
 
   // v2: Modifier system integration
-  activeModifiers?: any[];
-  modifierSnapshot?: any;
+  activeModifiers?: unknown[];
+  modifierSnapshot?: unknown;
 
   // Onboarding state, stored per save slot. Null/absent means "not yet seen".
-  tutorialProgress?: any;
-  featureUnlocks?: any;
+  tutorialProgress?: ReturnType<TutorialService['exportProgress']>;
+  featureUnlocks?: ReturnType<FeatureUnlockService['getSaveData']>;
 
   /** Per-run history powering the rebirth recovery comparison. */
-  runHistory?: any;
+  runHistory?: ReturnType<RunHistoryService['getSaveData']>;
 
   /** Player-chosen risk policy for encounter selection. */
-  encounter?: any;
+  encounter?: ReturnType<EncounterService['getSaveData']>;
+
+  // Boss bookkeeping (absent in older saves, restored to empty).
+  bossFirstClears?: number[];
+  bossesClearedThisRun?: number[];
+  // Retention layer: bounties, achievements, records.
+  retention?: {
+    bounties?: ReturnType<BountyService['serialize']>;
+    achievements?: ReturnType<AchievementService['serialize']>;
+    records?: ReturnType<RecordsService['serialize']>;
+  };
+  // Offline-progress snapshot.
+  offline?: ReturnType<OfflineProgressService['getSnapshot']>;
 }
 
 export interface SaveMetadata {
@@ -103,8 +124,8 @@ export function extraMetadata(saveData: SaveData): Pick<SaveMetadata, 'classId' 
   if (Array.isArray(slots)) {
     let best = 0;
     for (const entry of slots) {
-      const item = entry && (entry.item ?? entry[1]);
-      const slotName = entry && (entry.slot ?? entry[0]);
+      const item = (entry && (entry.item ?? (entry as unknown as unknown[])[1])) as Partial<SerializedItem> | null | undefined;
+      const slotName = entry && (entry.slot ?? (entry as unknown as unknown[])[0]);
       if (!item || typeof item !== 'object') continue;
       const rank = Number(item.reforgeRank) || 0;
       if (rank > best) best = rank;
@@ -503,7 +524,7 @@ export class SaveLoadService {
     a.href = url;
     a.download = `idleRpg_save_${slot}_${Date.now()}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
     return true;
   }
 

@@ -79,7 +79,7 @@ export function serializeItem(item: Item): SerializedItem {
       armorType: item.armorType
     };
   } else { // Shield
-    const shield = item as any; // Shield extends DefensiveItem
+    const shield = item as Shield; // Shield extends DefensiveItem
     return {
       ...baseData,
       armor: shield._armor,
@@ -141,7 +141,7 @@ export function deserializeItem(data: SerializedItem): Item {
       data.level,
       data.stats ?? [],
       data.maxStats ?? [],
-      data.rarity as any,
+      data.rarity as Item['rarity'],
       data.reinforceLevel
     );
   } else if (data.type === 'Armor') {
@@ -151,11 +151,11 @@ export function deserializeItem(data: SerializedItem): Item {
       data.imagePath,
       data.armor!,
       data.maxArmor!,
-      data.armorType as any || 'Plate',
+      (data.armorType as Armor['armorType'] | undefined) || 'Plate',
       data.level,
       data.stats ?? [],
       data.maxStats ?? [],
-      data.rarity as any,
+      data.rarity as Item['rarity'],
       data.reinforceLevel
     );
   } else { // Shield
@@ -168,7 +168,7 @@ export function deserializeItem(data: SerializedItem): Item {
       data.level,
       data.stats ?? [],
       data.maxStats ?? [],
-      data.rarity as any,
+      data.rarity as Item['rarity'],
       data.reinforceLevel
     );
   }

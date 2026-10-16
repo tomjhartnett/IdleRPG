@@ -32,6 +32,8 @@ interface PreparedSave {
 }
 
 const MAX_LEVEL = 100000;
+// Fresh research levels; shared by new-game reset and load defaults.
+const defaultResearch = (): Record<string, number> => ({ combatMastery: 0, defensiveTraining: 0, treasureHunter: 0, quickLearner: 0 });
 const clampNum = (v: unknown, min: number, max: number = Number.MAX_SAFE_INTEGER): number =>
   typeof v === 'number' && isFinite(v) ? Math.min(max, Math.max(min, v)) : min;
 const isPlain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -60,7 +62,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
 
   private activeSlot: number | null = null;
   private lastWriteAt = 0;
-  private pendingTimer?: any;
+  private pendingTimer?: ReturnType<typeof setTimeout>;
   private conflicted = false;
   private readonly conflictSubject = new Subject<string>();
   /** Emits when another tab writes the slot this tab is playing. Autosaving stops until resolved. */
@@ -93,7 +95,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
   /**
    * Reset game to fresh state for new game
    */
-  resetToNewGame(): void {
+  resetToNewGame(): boolean {
     this.playerService.restoreBestiaryState(undefined);
     // Create a fresh save with default values
     const freshSave: SaveData = {
@@ -127,12 +129,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       // Set Conversion & Research Bank - RESET FOR NEW GAME
       setTokens: 0,
       researchCredits: 0,
-      researchUpgrades: {
-        combatMastery: 0,
-        defensiveTraining: 0,
-        treasureHunter: 0,
-        quickLearner: 0
-      },
+      researchUpgrades: defaultResearch(),
 
       // Set Vault - EMPTY FOR NEW GAME
       setVault: {
@@ -152,7 +149,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     inventory.slots.clear();
 
     // Apply the fresh state
-    this.applySaveData(freshSave);
+    const applied = this.applySaveData(freshSave);
 
     // Generate and equip a starter weapon (Epic Main Hand level 3)
     const starterWeapon = this.itemGenerator.generateItem(3, "Epic", "Main Hand");
@@ -181,6 +178,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.combatService.combatStart();
 
     console.log('Game reset to fresh state with starter weapon and combat started');
+    return applied;
   }
 
   /**
@@ -270,7 +268,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
         records: this.recordsService.serialize()
       },
       offline: this.offlineProgress.getSnapshot()
-    } as SaveData;
+    };
   }
 
   /**
@@ -447,10 +445,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.playerService.setTokens = saveData.setTokens ?? 0;
     this.playerService.researchCredits = saveData.researchCredits ?? 0;
     this.playerService.researchUpgrades = {
-      combatMastery: 0,
-      defensiveTraining: 0,
-      treasureHunter: 0,
-      quickLearner: 0,
+      ...defaultResearch(),
       ...(saveData.researchUpgrades ?? {})
     };
     this.playerService.setVault = deserializeVault(saveData.setVault ?? null);
@@ -475,8 +470,8 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.encounterService.loadSaveData(saveData.encounter ?? undefined);
 
     // Missing fields (old saves) restore to defaults.
-    const extra = saveData as any;
-    const nums = (v: any): number[] => Array.isArray(v) ? v.filter((n: any) => typeof n === 'number') : [];
+    const extra = saveData;
+    const nums = (v: unknown): number[] => Array.isArray(v) ? v.filter((n): n is number => typeof n === 'number') : [];
     this.combatService.bossFirstClears = nums(extra.bossFirstClears);
     this.combatService.bossesClearedThisRun = nums(extra.bossesClearedThisRun);
     this.bountyService.restore(extra.retention?.bounties);
@@ -620,7 +615,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     const result = super.save(slot);
 
     // If backend integration is enabled, push the save async
-    if ((environment as any).useBackend) {
+    if (environment.useBackend) {
       try {
         // Resolve backend service via injector
         let api: BackendApiService | null = null;
@@ -649,7 +644,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.setActiveSlot(slot);
     const local = super.load(slot);
 
-    if ((environment as any).useBackend) {
+    if (environment.useBackend) {
       try {
         let api: BackendApiService | null = null;
         try { api = this.injector.get(BackendApiService); } catch { api = null; }
