@@ -1,5 +1,5 @@
-<div class="header-container">
-  <div class="left-section">
+<header class="header-container">
+  <nav class="left-section" aria-label="Main">
     <!-- Combat -->
     <button class="icon-buttons" [class.active]="currentPage === 'home'" (click)="setPage('home')" aria-label="Combat" title="Combat">
       <mat-icon>sports_martial_arts</mat-icon>
@@ -18,6 +18,7 @@
     <button *ngIf="skillsUnlocked" class="icon-buttons" [class.active]="currentPage === 'skills'" [class.flash]="skillPointsReady > 0 && currentPage !== 'skills'" (click)="setPage('skills')" aria-label="Skills" title="Skills">
       <mat-icon>psychology</mat-icon>
       <span class="nav-label">Skills</span>
+      <span class="new-dot" *ngIf="isNew('skills')" aria-hidden="true"></span>
       <span class="journal-badge" *ngIf="skillPointsReady > 0">{{ skillPointsReady }}</span>
     </button>
 
@@ -25,18 +26,21 @@
     <button *ngIf="bestiaryUnlocked" class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
       <mat-icon>menu_book</mat-icon>
       <span class="nav-label">Bestiary</span>
+      <span class="new-dot" *ngIf="isNew('bestiary')" aria-hidden="true"></span>
     </button>
 
     <!-- Item Sets -->
     <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets" title="Item Sets">
       <mat-icon>diamond</mat-icon>
       <span class="nav-label">Sets</span>
+      <span class="new-dot" *ngIf="isNew('sets')" aria-hidden="true"></span>
     </button>
 
     <!-- Research Bank -->
     <button *ngIf="researchUnlocked" class="icon-buttons" [class.active]="currentPage === 'research'" [class.flash]="researchAlert" (click)="setPage('research')" aria-label="Research Bank" title="Research Bank">
       <mat-icon>science</mat-icon>
       <span class="nav-label">Research</span>
+      <span class="new-dot" *ngIf="isNew('research')" aria-hidden="true"></span>
     </button>
 
     <!-- Loadouts button hidden - merged with Item Sets page -->
@@ -53,6 +57,7 @@
     >
       <mat-icon>construction</mat-icon>
       <span class="nav-label">Smithing</span>
+      <span class="new-dot" *ngIf="isNew('smithing')" aria-hidden="true"></span>
     </button>
 
     <!-- Relics -->
@@ -67,6 +72,7 @@
     >
       <mat-icon>extension</mat-icon>
       <span class="nav-label">Relics</span>
+      <span class="new-dot" *ngIf="isNew('relics')" aria-hidden="true"></span>
     </button>
 
     <!-- Prestige -->
@@ -81,8 +87,9 @@
     >
       <mat-icon>star</mat-icon>
       <span class="nav-label">Prestige</span>
+      <span class="new-dot" *ngIf="isNew('prestige')" aria-hidden="true"></span>
     </button>
-  </div>
+  </nav>
 
   <div class="right-section">
     <app-next-goal (navigate)="setPage($event)"></app-next-goal>
@@ -112,7 +119,6 @@
         <input type="range" class="volume-slider" min="0" max="1" step="0.05" [value]="audio.volume$ | async" (input)="audio.setVolume(+$any($event.target).value)" aria-label="Volume" />
       </div>
     </div>
-    <button class="menu-button" (click)="onReturnToMenu()">Menu</button>
+    <button class="menu-button" (click)="onReturnToMenu()" title="Saves your game, then returns to the main menu" aria-label="Menu (saves your game)">Menu</button>
   </div>
-</div>
-
+</header>

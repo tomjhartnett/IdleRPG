@@ -1,7 +1,27 @@
-import { serializeItem, deserializeItem } from './item-serialization';
+import { serializeItem, deserializeItem, validateSerializedItem } from './item-serialization';
 import { Weapon, Armor, Shield } from '../models/item.model';
 
 describe('Item Serialization', () => {
+
+  describe('Malformed data', () => {
+    const armor = (over: any = {}): any => ({
+      type: 'Armor', name: 'Plate', slot: 'Chest', imagePath: 'x.png', level: 3, rarity: 'Rare',
+      reinforceLevel: 0, armor: 10, maxArmor: 20, armorType: 'Plate', stats: [], maxStats: [], ...over
+    });
+
+    it('accepts a well-formed item and an old one without reforge fields', () => {
+      expect(validateSerializedItem(armor())).toBeNull();
+      expect(deserializeItem(armor()).reforgeRank).toBe(0);
+    });
+
+    it('throws on items that are not objects or have wrong-typed fields', () => {
+      const bad: any[] = [null, 'x', 5, [], armor({ level: 'high' }), armor({ name: 3 }), armor({ stats: 'x' }),
+        armor({ stats: [{ stat: 'str' }] }), armor({ armor: NaN }), armor({ type: 'Weapon' })];
+      for (const b of bad) {
+        expect(() => deserializeItem(b)).withContext(JSON.stringify(b)).toThrow();
+      }
+    });
+  });
 
   describe('Weapon serialization', () => {
     it('should serialize a weapon correctly', () => {

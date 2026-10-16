@@ -45,7 +45,8 @@
 
 app-combat-display { display: block; min-width: 0; }
 
-.encounter-region { position: relative; min-height: 0; min-width: 0; }
+.encounter-region { position: relative; min-height: 0; min-width: 0; overflow-y: auto; }
+/* Fixed box (height, not min-height) so the panel never follows its content; the region scrolls overflow. */
 .encounter-region app-encounter-panel { display: block; height: 100%; }
 /* The wall advisor floats over the encounter region; it never pushes layout. */
 .advisor-overlay { position: absolute; inset: 0; z-index: 20; overflow-y: auto; pointer-events: none; }

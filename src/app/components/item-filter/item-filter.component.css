@@ -70,8 +70,10 @@
 .presets { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); align-items: center; margin-top: var(--spacing-sm); color: var(--text-secondary); font-size: 13px; }
 .preset-button { padding: 4px 10px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer; font-size: 13px; }
 .preset-button.active { background: var(--primary); border-color: var(--primary-light); }
-.preset-button.custom { cursor: default; opacity: 0.6; }
-.preset-button.custom.active { opacity: 1; }
+.custom-label { font-size: 12px; font-style: italic; color: var(--text-secondary); }
+.checkbox.disabled { opacity: 0.6; }
+.checkbox.disabled label, .checkbox.disabled input { cursor: not-allowed; }
+.reason { font-style: italic; }
 .advanced { margin-top: var(--spacing-sm); width: 100%; color: var(--text-secondary); font-size: 13px; }
 .advanced summary { cursor: pointer; }
 

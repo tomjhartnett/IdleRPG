@@ -98,4 +98,14 @@ describe('AppComponent banners and saves', () => {
     comp.onBeforeUnload();
     expect(slots.flushCurrentSlot).toHaveBeenCalled();
   });
+
+  it('sets the document title and page heading from the current page', () => {
+    comp.inGame = true;
+    comp.currentPage = 'journal';
+    expect(document.title).toBe('Journal - IdleRPG');
+    expect(comp.pageHeading).toBe('Journal');
+    comp.inGame = false;
+    comp.currentPage = 'home';
+    expect(document.title).toBe('IdleRPG');
+  });
 });

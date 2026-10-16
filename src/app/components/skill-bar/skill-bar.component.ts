@@ -4,6 +4,8 @@ import { PlayerManagementService } from '../../services/player-management.servic
 import { AbilitySpec } from '../../engine/fight-engine';
 import { getAbility } from '../../engine/abilities';
 
+export interface SkillTip { title: string; detail: string; left: number; top: number; }
+
 export interface SkillSlot {
   id: string;
   name: string;
@@ -82,6 +84,24 @@ export class SkillBarComponent {
     const desc = def ? ` - ${def.description}` : '';
     return `${s.name}: ${s.manaCost} mana, ${s.cooldown.toFixed(1)}s cooldown${desc}`;
   }
+
+  tip: SkillTip | null = null;
+
+  /** Show the empty-state hint only once Skills are unlocked. */
+  get showEmptyHint(): boolean { return !!this.players.skillsUnlocked && this.slots.length === 0; }
+
+  showTip(s: SkillSlot, ev: Event): void {
+    const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
+    const def = getAbility(s.id);
+    this.tip = {
+      title: s.name,
+      detail: `${s.manaCost} mana${s.affordable ? '' : ' (not enough mana)'}, ${s.cooldown.toFixed(1)}s cooldown${def ? '. ' + def.description : ''}`,
+      left: Math.min(Math.max(r.left + r.width / 2, 130), window.innerWidth - 130),
+      top: r.top - 6
+    };
+  }
+
+  hideTip(): void { this.tip = null; }
 
   trackById(_: number, s: SkillSlot): string {
     return s.id;
