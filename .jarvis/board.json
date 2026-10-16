@@ -52,7 +52,7 @@
       "id": "w4",
       "goalId": "g-audit",
       "index": 4,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w5",
@@ -186,9 +186,9 @@
         ".gitignore",
         "docs/audit/2026-10/README.md"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it."
+      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-onboarding",
@@ -202,9 +202,9 @@
         "docs/audit/2026-10/ui-onboarding.md",
         "docs/audit/2026-10/shots/ui-onboarding/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-combat",
@@ -218,9 +218,9 @@
         "docs/audit/2026-10/ui-combat.md",
         "docs/audit/2026-10/shots/ui-combat/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-rewards",
@@ -234,9 +234,9 @@
         "docs/audit/2026-10/ui-rewards.md",
         "docs/audit/2026-10/shots/ui-rewards/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-shell",
@@ -250,9 +250,9 @@
         "docs/audit/2026-10/ui-shell.md",
         "docs/audit/2026-10/shots/ui-shell/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-items",
@@ -266,9 +266,9 @@
         "docs/audit/2026-10/ui-items.md",
         "docs/audit/2026-10/shots/ui-items/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-crafting",
@@ -282,9 +282,9 @@
         "docs/audit/2026-10/ui-crafting.md",
         "docs/audit/2026-10/shots/ui-crafting/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-sets-relics",
@@ -298,9 +298,9 @@
         "docs/audit/2026-10/ui-sets-relics.md",
         "docs/audit/2026-10/shots/ui-sets-relics/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-ui-meta",
@@ -314,9 +314,9 @@
         "docs/audit/2026-10/ui-meta.md",
         "docs/audit/2026-10/shots/ui-meta/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-art",
@@ -330,9 +330,9 @@
         "docs/audit/2026-10/art.md",
         "docs/audit/2026-10/shots/art/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation."
+      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-journeys",
@@ -346,9 +346,9 @@
         "docs/audit/2026-10/journeys.md",
         "docs/audit/2026-10/shots/journeys/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Cross-cutting view; per-screen detail stays with the ui-* tasks. Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+      "notes": "Cross-cutting view; per-screen detail stays with the ui-* tasks. Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-a11y",
@@ -362,9 +362,9 @@
         "docs/audit/2026-10/a11y.md",
         "docs/audit/2026-10/shots/a11y/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "No new dependency (no axe): Playwright accessibility snapshot plus in-page contrast computation."
+      "notes": "No new dependency (no axe): Playwright accessibility snapshot plus in-page contrast computation. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-gameplay",
@@ -374,9 +374,9 @@
       "owns": [
         "docs/audit/2026-10/gameplay.md"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Code reading plus the sim in src/app/simulation. Long sim runs are handed back for the PM to run in the background. Balance and game-feel choices are flagged as owner questions, not decided."
+      "notes": "Code reading plus the sim in src/app/simulation. Long sim runs are handed back for the PM to run in the background. Balance and game-feel choices are flagged as owner questions, not decided. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-perf",
@@ -387,9 +387,9 @@
         "docs/audit/2026-10/perf.md",
         "docs/audit/2026-10/shots/perf/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run."
+      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-code-core",
@@ -399,9 +399,9 @@
       "owns": [
         "docs/audit/2026-10/code-core.md"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Read-only on src; findings cite file:line."
+      "notes": "Read-only on src; findings cite file:line. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-code-ui",
@@ -411,9 +411,9 @@
       "owns": [
         "docs/audit/2026-10/code-ui.md"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Read-only on src; no dependency changes."
+      "notes": "Read-only on src; no dependency changes. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-tests",
@@ -423,9 +423,9 @@
       "owns": [
         "docs/audit/2026-10/tests.md"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Coverage output stays in git-ignored /coverage."
+      "notes": "Coverage output stays in git-ignored /coverage. Owner fast-track, approved. Jarvis dec_a2fa790f."
     },
     {
       "id": "a-triage",
@@ -455,9 +455,9 @@
         "docs/audit/2026-10/RANKED.md",
         "docs/audit/2026-10/QUESTIONS.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Opus (planning). After merge, the PM files fixes as propose_followup items (grouped into owner-sized tasks) and sends QUESTIONS.md items to Jarvis as question reports, one decision each, sent together."
+      "notes": "Opus (planning). After merge, the PM files fixes as propose_followup items (grouped into owner-sized tasks) and sends QUESTIONS.md items to Jarvis as question reports, one decision each, sent together. Owner fast-track, approved. Jarvis dec_a2fa790f."
     }
   ]
 }
