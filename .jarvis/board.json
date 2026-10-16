@@ -549,10 +549,10 @@
       "owns": [
         "src/app/components/item-filter/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B2. Owner questions (Q-6 layout part, Q-7 for RWD-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-1 on lane/fu-6 (resumed after redeploy)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B2. Owner questions (Q-6 layout part, Q-7 for RWD-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-1 on lane/fu-6 (resumed after redeploy). Lane 47018e6: ITEM-4 (weights clamped 0-999, Custom weights label), RWD-6 (Q-7a, auto-equip shown, disabled without auto-discard); specs 10/10. Merged into wave/w6 (433869a). Remainder CMB-5/RWD-7/ITEM-3 (Q-6a): clipping comes from combat-page .filter-area fixed 112px height -> fu-25."
     },
     {
       "id": "fu-7",
@@ -689,10 +689,10 @@
         "src/app/app.component.spec.ts",
         "src/styles.css"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15. Lane committed 0c050a5 (A11Y-1, A11Y-4, SHELL-11, A11Y-9, SHELL-7, SHELL-10, SHELL-12 match). Not built/tested by the lane (pool full): PM runs specs before merge. Leftovers: JRN-10 -> fu-43; ONB-11/Q-30 -> fu-44; SHELL-12 wildcard redirect -> fu-34. Parked by redeploy stop (graceful): code committed at slot-5 lane/fu-15 0c050a5, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (/dev regex literal); PM fixed on lane/fu-15, merged wave/w6 in, re-running specs."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15. Lane committed 0c050a5 (A11Y-1, A11Y-4, SHELL-11, A11Y-9, SHELL-7, SHELL-10, SHELL-12 match). Not built/tested by the lane (pool full): PM runs specs before merge. Leftovers: JRN-10 -> fu-43; ONB-11/Q-30 -> fu-44; SHELL-12 wildcard redirect -> fu-34. Parked by redeploy stop (graceful): code committed at slot-5 lane/fu-15 0c050a5, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (/dev regex literal); PM fixed on lane/fu-15, merged wave/w6 in, re-running specs. PM re-ran specs: 23/23 SUCCESS. Merged into wave/w6."
     },
     {
       "id": "fu-16",
@@ -853,7 +853,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout).",
       "after": [
         "fu-6",
         "fu-9",
@@ -1124,10 +1124,10 @@
         "package.json",
         "package-lock.json"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Owner questions (Q-24, Q-26; new dependencies are the owner's): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Owner (Q-24): Material 14.2 now, Angular upgrade later; this task is only the Material bump. The Angular upgrade, CODEUI-2 and lint (CODEUI-9) come back as a new follow-up after the page batches."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Owner questions (Q-24, Q-26; new dependencies are the owner's): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Owner (Q-24): Material 14.2 now, Angular upgrade later; this task is only the Material bump. The Angular upgrade, CODEUI-2 and lint (CODEUI-9) come back as a new follow-up after the page batches. Lane in slot-1 on lane/fu-41 from 433869a."
     },
     {
       "id": "fu-42",
