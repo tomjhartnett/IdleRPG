@@ -56,19 +56,42 @@ export class RelicPageComponent implements OnInit, OnDestroy {
     return this.relics.find(r => r.id === id)?.name ?? 'Empty';
   }
 
-  /** Click a relic: fills slot 1, or slot 2 if slot 1 is already that relic and slot 2 is open. */
+  // Last action feedback, shown in a live region.
+  notice = '';
+  // Relic id whose Awaken button is armed (second click confirms).
+  confirmingId: string | null = null;
+
+  isEquipped(r: Relic): boolean { return r.id === this.equippedId || r.id === this.equippedId2; }
+  stateLabel(r: Relic): string {
+    if (r.ascended) return 'Ascended (always active)';
+    if (r.id === this.equippedId) return 'Equipped, slot 1';
+    if (r.id === this.equippedId2) return 'Equipped, slot 2';
+    return 'Idle (no XP)';
+  }
+
+  // Click a relic: equips it to slot 1; clicking an equipped relic unequips it (XP is kept).
   onEquip(r: Relic) {
-    if (r.ascended) return;
-    if (this.secondSlotUnlocked && this.equippedId === r.id) {
-      this.relicService.equipRelic(r.id, 2);
+    this.confirmingId = null;
+    if (r.ascended) {
+      this.notice = r.name + ' is ascended: it is always active and cannot be equipped or unequipped.';
+      return;
+    }
+    if (this.isEquipped(r)) {
+      (this.relicService as any).unequipRelic?.(r.id);
+      this.notice = r.name + ' unequipped. It keeps its XP but gains none while idle.';
     } else {
       this.relicService.equipRelic(r.id);
+      this.notice = r.name + ' equipped. Only equipped relics gain XP.';
     }
   }
 
   onEquipSlot2(r: Relic, ev: Event) {
     ev.stopPropagation();
-    if (!r.ascended && this.secondSlotUnlocked) this.relicService.equipRelic(r.id, 2);
+    this.confirmingId = null;
+    if (!r.ascended && this.secondSlotUnlocked) {
+      this.relicService.equipRelic(r.id, 2);
+      this.notice = r.name + ' equipped in slot 2. Only equipped relics gain XP.';
+    }
   }
 
   get awakeningUnlocked(): boolean { return this.relicService.awakeningUnlocked; }

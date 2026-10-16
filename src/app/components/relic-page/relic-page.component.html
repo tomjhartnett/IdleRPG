@@ -1,7 +1,7 @@
 <div class="relic-page">
   <h1 class="page-title">Relics</h1>
   <p class="description">
-    Equip a Relic to level it; at Level 50 it <strong>ascends</strong> and stays active for good.
+    Equip a Relic to level it (only equipped relics gain XP; click an equipped relic to unequip it, XP is kept); at Level 50 it <strong>ascends</strong> and stays active for good.
     Ascended relics can be <strong>awakened</strong> with boss relic materials: +{{ awakenPct }}% bonus per star, each costing more.
   </p>
 
@@ -12,6 +12,8 @@
       Slot 2: {{ secondSlotUnlocked ? nameOf(equippedId2) : 'Unlocks at reforge rank ' + secondSlotRank }}
     </span>
   </div>
+
+  <div class="notice" role="status" aria-live="polite" data-testid="relic-notice">{{ notice }}</div>
 
   <div class="awaken-locked-card" *ngIf="!awakeningUnlocked" data-testid="awaken-locked-card">
     <div class="title" data-testid="awaken-locked">
@@ -28,10 +30,12 @@
     <div
       *ngFor="let relic of relics"
       class="relic-card"
-      [class.equipped]="relic.id === equippedId || relic.id === equippedId2"
+      [class.equipped]="isEquipped(relic)"
+      [class.idle]="!isEquipped(relic) && !relic.ascended"
       [class.ascended]="relic.ascended"
       (click)="onEquip(relic)"
     >
+      <div class="state-badge" data-testid="relic-state">{{ stateLabel(relic) }}</div>
       <img class="relic-icon" *ngIf="iconFor(relic.id) as src" [src]="src" [alt]="relic.name + ' icon'" width="48" height="48">
       <div class="name">{{ relic.name }}<span class="stars" *ngIf="relic.awakening"> ★{{ relic.awakening }}</span></div>
       <div class="level">Lvl {{ relic.level }}</div>
