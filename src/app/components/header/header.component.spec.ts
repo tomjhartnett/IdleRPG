@@ -94,7 +94,9 @@ describe('HeaderComponent', () => {
       expect(l).toContain('Combat');
       expect(l).toContain('Journal');
       expect(l).toContain('Item Sets and Set Item Vault');
-const locked = Array.from(fixture.nativeElement.querySelectorAll('button.locked')).map((b: any) => b.getAttribute('aria-label'));      expect(locked).toEqual(['Skills', 'Bestiary', 'Research Bank', 'Smithing', 'Relics', 'Prestige']);      expect(fixture.nativeElement.querySelector('button.locked .lock-level').textContent).toContain('Lv');
+      const locked = Array.from(fixture.nativeElement.querySelectorAll('button.locked')).map((b: any) => b.getAttribute('aria-label'));
+      expect(locked).toEqual(['Skills', 'Bestiary', 'Research Bank', 'Smithing', 'Relics', 'Prestige']);
+      expect(fixture.nativeElement.querySelector('button.locked .lock-level').textContent).toContain('Lv');
     });
 
     it('shows each button once its flag is on and reroutes locked pages to Combat', () => {
