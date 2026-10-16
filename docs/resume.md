@@ -55,3 +55,21 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   (tools/audit, headless, static-served build, preset game states) goes first; every UI task waits for it. `a-perf`
   runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
   sends design questions to Jarvis together.
+
+## g-audit wave w4: STOPPED by owner pause (2026-10-15). Resume here
+
+- Approved by Jarvis (dec_a2fa790f): all 18 tasks. `wave/w4` cut from master 834a61f. Merge worktree: **slot-8** is
+  checked out on `wave/w4` (no node_modules; used only for doc merges). wave/w4 head 3206698.
+- Merged into wave/w4: `a-code-core` (48b1c90, 18 findings), `a-tests` (11 findings; coverage run disconnected at
+  spec 50/1379, TEST-1), `a-gameplay` (13 findings, 7 owner questions; PLAY-10 late-game sim not run, left for triage).
+- Paused lanes (relaunch each in its same slot, on its branch, resume-from-WIP, before any new task):
+  - `a-harness`: slot-1, `lane/a-harness`, WIP cfde856. Tools built (serve.mjs, lib.mjs, make-states.mjs,
+    verify.mjs, 4 states, .gitignore). Left: run `node tools/audit/verify.mjs`, look at the shots, fix; write the README
+    method doc and finding format (brief: board task notes + the format used in code-core.md).
+  - `a-code-ui`: slot-4, `lane/a-code-ui`, WIP bd3f8e4. 9 findings; finish its "Not covered" list, then merge.
+- Then: the 11 UI tasks (wait for a-harness), `a-perf` last and alone, then w5 `a-triage`.
+- Brief rule to add for every lane: kill only processes you started, by PID, never by name (`a-tests` ran
+  `pkill -f chrome`, which can kill other lanes' browsers and the owner's Chrome).
+- Leftovers check at this stop: no orphan folders, no broken entries, no locks. No headless Chrome or IdleRPG node
+  process left (checked by command line). Slots 1-5 and 8 clean; slot-6/7 detached and clean (their lockfile differs
+  from master: a lane there needs `npm ci` first). Push off.

@@ -186,9 +186,9 @@
         ".gitignore",
         "docs/audit/2026-10/README.md"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "owner",
-      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it. Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause (stop request) at WIP cfde856 on lane/a-harness (slot-1): serve.mjs, lib.mjs, make-states.mjs, verify.mjs, 4 state JSONs, .gitignore done; presets not yet checked by eye (re-run node tools/audit/verify.mjs and look at the shots); README method doc and finding format still to write."
     },
     {
       "id": "a-ui-onboarding",
@@ -411,9 +411,9 @@
       "owns": [
         "docs/audit/2026-10/code-ui.md"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "owner",
-      "notes": "Read-only on src; no dependency changes. Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Read-only on src; no dependency changes. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause at WIP bd3f8e4 on lane/a-code-ui (slot-4): 9 findings so far (P1 1, P2 6, P3 2), Not covered list filled; resume to finish the uncovered items, then merge."
     },
     {
       "id": "a-tests",
