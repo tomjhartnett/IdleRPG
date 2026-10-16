@@ -279,6 +279,13 @@ Disabling research produced *higher* final DPS (1041 vs 725); disabling smithing
 this is a lead rather than a conclusion — but both gold/credit sinks are currently
 plausible to skip entirely, which is worth a proper multi-seed sweep.
 
+**Late-game run (B35 / PLAY-10).** To answer 3.1-3.3 past level 60, run `tools/sim/README.md`'s command
+(`late-game.spec.ts`: target 150, seeds 1-10, variants both on / no smithing / no research / neither). Read the `[LATE]`
+table: `reached` is seeds that hit the target, `peak`/`fights`/`dps` are medians per variant. Smithing pays if "both on"
+or "no research" beats "no smithing"/"neither" on peak or fights-to-target; research likewise against "no research".
+`1st-reinf`/`1st-research` showing `-` means the system was never reached. The sim still does not model prestige,
+mastery, awakening or Paragon.
+
 ### 3.4 🟡 Set tokens are far out of reach
 
 Each missing piece costs **15 tokens**. Tokens come from milestone bosses — which, per §2.1,
