@@ -17,20 +17,20 @@ interface Float { id: number; text: string; kind: FxKind; x: number; }
   styles: [`
     :host { display: block; }
     .fx-wrap { position: relative; display: inline-block; max-width: 100%; }
-    .float { position: absolute; top: 20%; transform: translateX(-50%); font-weight: 800; font-size: 22px; color: #fff;
-      text-shadow: 0 0 4px #000, 0 2px 2px #000; pointer-events: none; animation: float-up 1.1s ease-out forwards; white-space: nowrap; z-index: 3; }
+    .float { position: absolute; top: 45%; transform: translateX(-50%); font-weight: 800; font-size: 22px; color: #fff;
+      text-shadow: 0 0 4px #000, 0 2px 2px #000; pointer-events: none; animation: float-up 0.8s ease-out forwards; white-space: nowrap; z-index: 3; }
     .float-crit { font-size: 32px; color: var(--accent-light, #fbbf24); }
     .float-dodge { font-size: 16px; color: var(--text-muted, #94a3b8); font-style: italic; }
     .float-heal { color: var(--success, #10b981); }
     .float-other { font-size: 16px; color: var(--info, #3b82f6); }
     .hit-a { animation: hit-shake-a 0.3s; }
     .hit-b { animation: hit-shake-b 0.3s; }
-    @keyframes float-up { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -70px; } }
+    @keyframes float-up { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -36px; } }
     /* Hit flash: brightness only, no movement, so the portrait never shifts layout or position */
     @keyframes hit-shake-a { 0%,100% { filter: none; } 25% { filter: brightness(2) saturate(0.5) drop-shadow(0 0 6px #ef4444); } 60% { filter: brightness(1.3); } }
     @keyframes hit-shake-b { 0%,100% { filter: none; } 25% { filter: brightness(2) saturate(0.5) drop-shadow(0 0 6px #ef4444); } 60% { filter: brightness(1.3); } }
     @media (prefers-reduced-motion: reduce) {
-      .float { animation: fade-only 1.1s linear forwards; }
+      .float { animation: fade-only 0.8s linear forwards; }
       .hit-a, .hit-b { animation: none; }
       @keyframes fade-only { from { opacity: 1; } to { opacity: 0; } }
     }
@@ -62,7 +62,7 @@ export class FloatingTextComponent implements DoCheck, OnDestroy {
       const timer = setTimeout(() => {
         this.timers.delete(timer);
         this.floats = this.floats.filter(f => f.id !== id);
-      }, 1100);
+      }, 800);
       this.timers.add(timer);
     }
   }
