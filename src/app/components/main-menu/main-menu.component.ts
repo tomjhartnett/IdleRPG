@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { SaveSlotManagerService, SaveSlot } from '../../services/save-slot-manager.service';
 import { CLASSES, CLASS_INFO } from '../../models/class.model';
@@ -12,7 +12,7 @@ import { environment } from '../../../environments/environment';
   templateUrl: './main-menu.component.html',
   styleUrls: ['./main-menu.component.css']
 })
-export class MainMenuComponent implements OnInit {
+export class MainMenuComponent implements OnInit, OnDestroy {
   saveSlots: SaveSlot[] = [];
   showClassSelection = false;
   selectedSlot: number | null = null;
@@ -25,6 +25,10 @@ export class MainMenuComponent implements OnInit {
   /** Message from the last import/export/restore action. */
   notice: { slot: number; text: string; error: boolean } | null = null;
 
+  /** Import waiting for the player to confirm replacing an existing save (ONB-3). */
+  pendingImport: { slot: number; file: File; input: HTMLInputElement } | null = null;
+  private noticeTimer: ReturnType<typeof setTimeout> | null = null;
+
   constructor(
     private saveSlotManager: SaveSlotManagerService,
     private router: Router
@@ -32,6 +36,61 @@ export class MainMenuComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadSlots();
+    this.verifySlots();
+  }
+
+  ngOnDestroy(): void {
+    if (this.noticeTimer) clearTimeout(this.noticeTimer);
+  }
+
+  /**
+   * ONB-7: check every saved slot when the menu opens, so a damaged save shows as damaged
+   * before the player clicks it, and a silent fall back to the backup is announced.
+   */
+  private verifySlots(): void {
+    const previous = this.saveSlotManager.getCurrentSlotValue?.() ?? null;
+    let changed = false;
+    for (const slot of this.saveSlots) {
+      if (!slot.exists || slot.corrupt) continue;
+      const data = this.saveSlotManager.loadSlot(slot.slot);
+      const stamp = slot.metadata?.timestamp ?? 0;
+      if (!data) {
+        changed = true;
+      } else if (stamp && data.timestamp && data.timestamp < stamp - 1000) {
+        changed = true;
+        this.setNotice(slot.slot, 'Your latest save was damaged, so your previous save from '
+          + this.timeAgo(data.timestamp) + ' was loaded.', true, false);
+      }
+    }
+    if (previous !== null) this.saveSlotManager.setCurrentSlot(previous);
+    if (changed) {
+      const keep = this.notice;
+      this.loadSlots();
+      this.notice = keep;
+    }
+  }
+
+  /** Slots to show: every used slot plus only the first empty one (ONB-5, Q-30). */
+  get visibleSlots(): SaveSlot[] {
+    let seenEmpty = false;
+    return this.saveSlots.filter(s => {
+      if (s.exists) return true;
+      if (seenEmpty) return false;
+      seenEmpty = true;
+      return true;
+    });
+  }
+
+  get hiddenEmptyCount(): number {
+    return this.saveSlots.length - this.visibleSlots.length;
+  }
+
+  private setNotice(slot: number, text: string, error: boolean, autoClear = true): void {
+    if (this.noticeTimer) clearTimeout(this.noticeTimer);
+    this.notice = { slot, text, error };
+    if (autoClear) {
+      this.noticeTimer = setTimeout(() => { this.notice = null; }, 6000);
+    }
   }
 
   loadSlots(): void {
@@ -73,24 +132,46 @@ export class MainMenuComponent implements OnInit {
 
   onRestoreBackup(slot: number): void {
     const ok = this.saveSlotManager.restoreBackup(slot);
-    this.notice = { slot, error: !ok, text: ok ? 'Backup restored.' : 'No readable backup was found.' };
+    this.setNotice(slot, ok ? 'Backup restored.' : 'No readable backup was found.', !ok);
     this.loadSlots();
   }
 
   onExport(slot: number): void {
     const ok = this.saveSlotManager.exportSlot(slot);
-    this.notice = { slot, error: !ok, text: ok ? 'Save exported.' : 'Nothing valid to export.' };
+    this.setNotice(slot, ok ? 'Save exported. Check your downloads folder for the .json file.' : 'Nothing valid to export.', !ok);
   }
 
-  async onImportFile(slot: number, event: Event): Promise<void> {
+  onImportFile(slot: number, event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
     const file = input.files && input.files[0];
-    if (!file) return;
+    if (!file) return Promise.resolve();
+    const existing = this.saveSlots.find(s => s.slot === slot);
+    if (existing && existing.exists) {
+      // ONB-3: replacing a save needs a second click.
+      this.pendingImport = { slot, file, input };
+      return Promise.resolve();
+    }
+    return this.runImport(slot, file, input);
+  }
+
+  confirmImport(): Promise<void> {
+    const p = this.pendingImport;
+    this.pendingImport = null;
+    return p ? this.runImport(p.slot, p.file, p.input) : Promise.resolve();
+  }
+
+  cancelImport(): void {
+    if (this.pendingImport) {
+      try { this.pendingImport.input.value = ''; } catch { /* harmless */ }
+    }
+    this.pendingImport = null;
+  }
+
+  private async runImport(slot: number, file: File, input: HTMLInputElement): Promise<void> {
     const result = await this.saveSlotManager.importSlot(file, slot);
     try { input.value = ''; } catch { /* some browsers refuse; harmless */ }
-    this.notice = result.ok
-      ? { slot, error: false, text: 'Save imported.' }
-      : { slot, error: true, text: 'Import failed: ' + result.error };
+    if (result.ok) this.setNotice(slot, 'Save imported.', false);
+    else this.setNotice(slot, 'Import failed: ' + result.error, true);
     this.loadSlots();
   }
 
