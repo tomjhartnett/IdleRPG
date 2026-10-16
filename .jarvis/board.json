@@ -96,12 +96,6 @@
       "goalId": "g-audit",
       "index": 10,
       "status": "planned"
-    },
-    {
-      "id": "w11",
-      "goalId": "g-audit",
-      "index": 11,
-      "status": "planned"
     }
   ],
   "tasks": [
@@ -546,7 +540,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B1. Waits on owner: Q-7 for RWD-3, ITEM-11. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B1. Owner questions (Q-7 for RWD-3, ITEM-11): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-6",
@@ -558,7 +552,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B2. Waits on owner: Q-6 layout part, Q-7 for RWD-6. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B2. Owner questions (Q-6 layout part, Q-7 for RWD-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-7",
@@ -572,7 +566,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B3. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B3. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-8",
@@ -586,7 +580,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Waits on owner: Q-7 for ITEM-6. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-9",
@@ -601,7 +595,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-10",
@@ -614,7 +608,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B6. Waits on owner: Q-9, Q-22. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B6. Owner questions (Q-9, Q-22): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-9"
       ]
@@ -634,7 +628,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-12",
@@ -646,7 +640,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B8. Waits on owner: Q-30 for ONB-5; Q-13 confirm style. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B8. Owner questions (Q-30 for ONB-5; Q-13 confirm style): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-11"
       ]
@@ -664,7 +658,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Waits on owner: Q-23 for CORE-5. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Owner questions (Q-23 for CORE-5): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-14",
@@ -678,7 +672,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B10. Waits on owner: Q-8. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B10. Owner questions (Q-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-15"
       ]
@@ -698,7 +692,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Waits on owner: Q-30 for the toast part. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-16",
@@ -710,7 +704,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B12. Waits on owner: Q-17, Q-3. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B12. Owner questions (Q-17, Q-3): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-15"
       ]
@@ -728,7 +722,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B13. Waits on owner: Q-5, Q-10, Q-13. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B13. Owner questions (Q-5, Q-10, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-13",
         "fu-15"
@@ -744,7 +738,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B14. Waits on owner: Q-4, Q-5, Q-12, Q-13. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B14. Owner questions (Q-4, Q-5, Q-12, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-19",
@@ -756,7 +750,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B15. Waits on owner: Q-20, Q-13 (parts). Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B15. Owner questions (Q-20, Q-13 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-20",
@@ -769,7 +763,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B16. Waits on owner: Q-2, Q-12, Q-19. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B16. Owner questions (Q-2, Q-12, Q-19): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-21",
@@ -783,7 +777,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B17. Waits on owner: Q-5, Q-12, Q-13, Q-31 (parts). Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B17. Owner questions (Q-5, Q-12, Q-13, Q-31 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-22",
@@ -798,7 +792,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B18. Waits on owner: Q-12, Q-21 (parts). Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B18. Owner questions (Q-12, Q-21 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-23",
@@ -815,7 +809,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-5",
         "fu-18",
@@ -839,7 +833,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Waits on owner: Q-1. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-16",
         "fu-20",
@@ -859,7 +853,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Waits on owner: Q-6. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-6",
         "fu-9",
@@ -879,7 +873,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B22. Waits on owner: Q-3; needs the B35 sim run. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B22. Owner questions (Q-3; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis.",
       "after": [
         "fu-39"
       ]
@@ -897,7 +891,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Waits on owner: Q-11; needs the B35 sim run. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis.",
       "after": [
         "fu-39"
       ]
@@ -916,7 +910,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Waits on owner: Q-14, Q-15, Q-16. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis.",
       "after": [
         "fu-13",
         "fu-26"
@@ -934,7 +928,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Waits on owner: Q-31 for PLAY-7. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Owner questions (Q-31 for PLAY-7): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-26"
       ]
@@ -950,7 +944,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B26. Waits on owner: Q-18. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B26. Owner questions (Q-18): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-15"
       ]
@@ -967,7 +961,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B27. Waits on owner: Q-19; paid art needs owner approval. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B27. Owner questions (Q-19; paid art needs owner approval): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Paid art still needs a separate owner OK."
     },
     {
       "id": "fu-32",
@@ -980,7 +974,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-9",
         "fu-10"
@@ -996,7 +990,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B29. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B29. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-24",
         "fu-42"
@@ -1015,7 +1009,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Waits on owner: Q-25. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-35"
       ]
@@ -1034,7 +1028,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B31. Waits on owner: Q-2 (loadout model); backend-sync removal waits on the owner (Q-29 delete). Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B31. Owner questions (Q-2 (loadout model); backend-sync removal waits on the owner (Q-29 delete)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Backend-sync removal approved by the owner (Q-29).",
       "after": [
         "fu-11",
         "fu-31"
@@ -1052,7 +1046,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-37",
@@ -1066,7 +1060,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B33. Waits on owner: Q-26 for TEST-2, TEST-10. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B33. Owner questions (Q-26 for TEST-2, TEST-10): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-36"
       ]
@@ -1082,7 +1076,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B34. Waits on owner: Q-26 for TEST-8. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B34. Owner questions (Q-26 for TEST-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-36"
       ]
@@ -1099,7 +1093,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B35. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B35. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
     },
     {
       "id": "fu-40",
@@ -1115,7 +1109,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B36. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B36. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-13",
         "fu-17",
@@ -1124,25 +1118,16 @@
     },
     {
       "id": "fu-41",
-      "waveId": "w11",
-      "title": "B37 Audit fix: dependency upgrade and lint (P1 CODEUI-1)",
+      "waveId": "w6",
+      "title": "B37 Audit fix: bump Angular Material to 14.2 (CODEUI-1, Q-24); Angular upgrade and lint later",
       "owns": [
         "package.json",
-        "package-lock.json",
-        "angular.json",
-        "tsconfig.json",
-        "tsconfig.app.json",
-        "tsconfig.spec.json",
-        ".eslintrc.json"
+        "package-lock.json"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Waits on owner: Q-24, Q-26; new dependencies are the owner's. Not approved: waits on the owner (Q-24 Material/dependency, Q-26).",
-      "after": [
-        "fu-33",
-        "fu-40"
-      ]
+      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Owner questions (Q-24, Q-26; new dependencies are the owner's): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Owner (Q-24): Material 14.2 now, Angular upgrade later; this task is only the Material bump. The Angular upgrade, CODEUI-2 and lint (CODEUI-9) come back as a new follow-up after the page batches."
     },
     {
       "id": "fu-42",
@@ -1159,7 +1144,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Waits on owner: Q-27. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
       "after": [
         "fu-8",
         "fu-25",
