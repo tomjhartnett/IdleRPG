@@ -73,3 +73,14 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
 - Leftovers check at this stop: no orphan folders, no broken entries, no locks. No headless Chrome or IdleRPG node
   process left (checked by command line). Slots 1-5 and 8 clean; slot-6/7 detached and clean (their lockfile differs
   from master: a lane there needs `npm ci` first). Push off.
+
+## Disk cleanup job (2026-10-15, owner, during the w4 pause). Nothing deleted
+
+- Inventory: `.claude/worktrees/` holds only slot-1..8 (30 GB by du; npm, not pnpm, so du is close to true) plus
+  loose *.log files (~0.9 MB). No `agent-*` worktrees, so the wt-done rule deleted nothing (0 freed). No orphan
+  folders, no prunable entries, no locks. All slots clean.
+- The disk is almost all Angular build cache: `.angular/` = 8.9 GB in the main checkout plus slot-1 7.0, slot-2 7.4,
+  slot-3 4.9, slot-4 3.2, slot-5 0.95, slot-6 2.7, slot-7 0.4 GB (~35.5 GB of ~39 GB). It is regenerable; deleting it
+  only makes the next build slower. node_modules is ~0.38 GB per checkout; dist/ under 20 MB each.
+- Sent to the owner for approval by name: delete `.angular/` in each checkout. Suggested follow-up: cap or disable
+  the cache (`cli.cache` in angular.json) so it cannot grow back. Lanes stay paused (a-harness slot-1, a-code-ui slot-4).
