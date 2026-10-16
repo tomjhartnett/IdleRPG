@@ -5,7 +5,37 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## STOPPED for station redeploy (graceful), 2026-10-15, mid-w6. START HERE
+## STOPPED for station redeploy (urgent), 2026-10-16, end of w6. START HERE
+
+- master = f9d197d (w5). `wave/w6` head **5179751** (slot-8, merge worktree, no node_modules). Every w6 task is merged
+  and `done` on the board: fu-36, fu-9, fu-5, fu-13, fu-7, fu-11 (113/113), fu-8 (PM fixed a decorator slip, 25/25),
+  fu-39 (+ fix c9c5418), fu-15 (PM fixed a /dev regex slip, 23/23), fu-6 (part; remainder CMB-5/RWD-7/ITEM-3 noted on
+  fu-25), fu-41 (Material/CDK 13.0.0 -> 14.2.7, ng build EXIT 0; the PM ran npm install, the lane had no lease).
+- Gate at fff7415 (all of w6 except the fu-39 fix and the sim results): 1422 SUCCESS, 8 skipped, `EXIT 0` (slot-1).
+  **Not yet gated at 5179751**; .jarvis/gate.log was not updated (still an old EXIT 0).
+- e2e at fff7415: 61 passed, **5 failed**, all e2e/layout.spec.ts: "no layout shift between fighting, won, recovering
+  and idle" (1366x768, 1280x720, all-unlocked 1280x720: `encounter.h varies`) and "combat log has a fixed height"
+  (1280x720 x2: only `encounter` height changes). Encounter panel height now depends on phase/content; cause is in w6
+  (combat-page/skill-bar from fu-9, item-filter fu-6, or shell fu-15). Log: `.claude/worktrees/w6-e2e.log`.
+- **Paused lane (relaunch first, same slot, resume-from-WIP brief):** `w6-layout-fix`, slot-1, branch
+  `lane/w6-layout-fix` from cc9d8d7, **WIP commit 6232e48** (the PM committed it; the lane did not answer in time;
+  its playwright run and ng serve on 4500 were stopped by PID). WIP = one line in combat-page.component.css:
+  `.encounter-region app-encounter-panel` `min-height: 100%` -> `height: 100%` (untested hypothesis). Brief: find the cause, fix within combat-page/**,
+  skill-bar/**, item-filter/**, combat-display/**, app.component.css, styles.css (report if the fix belongs in
+  encounter-panel); don't edit the e2e tests; run `npx playwright test -c e2e/playwright.config.ts layout.spec.ts
+  --reporter=line --workers=1` then the unit specs of touched dirs. slot-1 node_modules has Material 14.2.
+- Then: merge lane/w6-layout-fix into wave/w6 (slot-8), gate wave/w6 in slot-1 (detached) + full e2e, report
+  ready-to-merge (against main: `git log --oneline master..wave/w6`), cut wave/w7 from wave/w6, pull ready w7 tasks.
+  Slots 2-6 have Material 13 node_modules: a lane there on w7 needs `npm ci` first (stagger installs).
+- B35 sim: full run done (40/40, 7m17s), results committed in `tools/sim/late-game-2026-10-16.md`; noted on fu-26/27/28.
+  Seed 3 walls at L75 in all variants (68M gold unspent), seed 4 at L100 without smithing. fu-39 note: spec reuses
+  --balance-report; a dedicated LATE_GAME_SIM flag needs one karma.conf.js line (no task owns it; not filed).
+- List in the w6 report: split-offs fu-43..fu-46 (from the earlier w6 session) and fu-6's remainder to fu-25.
+- Pool: the hook reported "6 leases held" while only one heavy job of ours ran; looked like stale leases. Retry later.
+- Leftovers check: `.claude/worktrees/` holds slot-1..8 plus loose *.log files (fu-*-spec.log, w6-e2e.log,
+  late-game-full.log, fu-41-build.log, ours, left); no orphan folders, no prunable entries, no locks. Push off.
+
+## (history) STOPPED for station redeploy (graceful), 2026-10-15, mid-w6
 
 - master = f9d197d (w5). Last recorded gate: 1381/1381 `EXIT 0` at 9a7fe9a (w5). **wave/w6 is NOT gated yet.**
 - `wave/w6` head **aef7563** (cut from wave/w5 f9d197d; checked out in slot-8, the merge worktree). Merged and
