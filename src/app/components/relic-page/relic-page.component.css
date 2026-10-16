@@ -43,7 +43,8 @@
   transition: border-color 0.2s;
 }
 .relic-card.equipped { border-color: #4fc75d; }
-.relic-card.ascended { opacity: 0.5; cursor: default; border-color: #4fc75d; }
+.relic-card.ascended { opacity: 0.75; cursor: default; border-color: gold; }
+.relic-card.idle { border-style: dashed; }
 
 .relic-card .name { font-weight: bold; margin-bottom: 4px; }
 .relic-card .level,
@@ -64,10 +65,17 @@
 
 /* P3 */
 :host { display: block; height: calc(100vh - 96px); height: var(--page-h, calc(100vh - 96px)); overflow: hidden; box-sizing: border-box; }
-.relic-page { height: 100%; max-height: none; box-sizing: border-box; overflow-y: auto; }
+.relic-page { height: 100%; max-height: none; box-sizing: border-box; overflow-y: auto; scrollbar-gutter: stable; }
+.relic-page::after { content: ""; position: sticky; bottom: 0; display: block; height: 16px; flex-shrink: 0; background: linear-gradient(transparent, rgba(0,0,0,0.35)); pointer-events: none; }
 
 .slot-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 8px; flex-shrink: 0; }
-.slot-bar .locked { opacity: 0.6; font-style: italic; }
+.slot-bar .locked { opacity: 0.85; font-style: italic; }
+.state-badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.relic-card.equipped .state-badge { color: #4fc75d; }
+.relic-card.ascended .state-badge { color: gold; }
+.relic-card.idle .state-badge { color: #aaa; }
+.notice { min-height: 1.4em; text-align: center; font-size: 0.9rem; margin-bottom: 8px; flex-shrink: 0; }
+.awaken-reason { font-size: 0.75rem; color: #ccc; margin-top: 2px; }
 .stars { color: gold; }
 .awaken-btn, .slot2-btn { margin-top: 4px; font-size: 0.8rem; cursor: pointer; }
 
