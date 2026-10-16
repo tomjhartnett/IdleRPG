@@ -14,7 +14,7 @@ export class InventorySlotComponent implements OnInit {
   @Input() slotName = '';
 
   get imageSource() {
-    return assetUrl(this.item ? this.item.imagePath : 'empty.jpg');
+    return this.item ? assetUrl(this.item.imagePath) : '';
   }
 
   get borderColor() {
