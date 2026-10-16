@@ -22,8 +22,8 @@
 <!-- Confirmation preview -->
 <div *ngIf="isOpen && preview" class="rebirth-backdrop" (click)="cancel()"></div>
 
-<div *ngIf="isOpen && preview" class="rebirth-panel">
-  <h2 class="rebirth-title">Reforge and Rebirth</h2>
+<div *ngIf="isOpen && preview" class="rebirth-panel" role="dialog" aria-modal="true" aria-labelledby="rebirth-title">
+  <h2 class="rebirth-title" id="rebirth-title">Reforge</h2>
   <p class="rebirth-subtitle">
     Your weapon is reforged and carried forward. Everything else starts over.
   </p>
@@ -128,7 +128,7 @@
       [disabled]="!preview.unlocked"
       [title]="preview.unlocked ? '' : ('Reach level ' + preview.requiredLevel + ' first')"
       (click)="confirm()">
-      {{ preview.unlocked ? 'Reforge and Rebirth' : 'Locked until level ' + preview.requiredLevel }}
+      {{ preview.unlocked ? 'Reforge' : 'Locked until level ' + preview.requiredLevel }}
     </button>
   </div>
 </div>
