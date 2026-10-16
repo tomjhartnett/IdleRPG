@@ -7,7 +7,7 @@
   overflow: hidden;
   background: var(--bg-primary);
 }
-.game-container > app-header { flex: 0 0 auto; }
+.game-container > app-header { flex: 0 0 auto; display: block; position: sticky; top: 0; z-index: 1000; }
 
 .columns {
   flex: 1 1 0;
@@ -38,7 +38,8 @@
 }
 
 .banner-stack { position: fixed; top: var(--spacing-sm); left: 50%; transform: translateX(-50%); z-index: 11000; display: flex; flex-direction: column; gap: var(--spacing-xs); max-width: 90vw; }
-.banner { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--border-radius); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); box-shadow: var(--shadow-md); }
+.banner-stack.in-game { position: static; transform: none; max-width: none; align-items: center; padding: var(--spacing-xs) var(--spacing-md) 0; z-index: auto; }
+.banner { flex-wrap: wrap; display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--border-radius); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); box-shadow: var(--shadow-md); }
 .banner-error { border-color: var(--danger); }
 .banner-warn { border-color: var(--warning); }
 .banner button { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: var(--spacing-xs) var(--spacing-sm); cursor: pointer; }

@@ -101,10 +101,15 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Pages unlocked this session and not yet visited (persistent "new" dot). */
+  private newPages = new Set<string>();
+  isNew(page: string): boolean { return this.newPages.has(page) && this.currentPage !== page; }
+
   ngOnInit(): void {
     // flash when player first unlocks smithing or relics
     this.subs.add(
       this.playerService.unlock$.subscribe(page => {
+        this.newPages.add(page as string);
         if (page === 'smithing') this.smithingAlert = true;
         if (page === 'relics')   this.relicAlert    = true;
         if (page === 'prestige') this.prestigeAlert = true;
@@ -137,6 +142,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   setPage(page: string) {
     if (!this.pageAllowed(page)) page = 'home';
     this.currentPage = page;
+    this.newPages.delete(page);
     this.pageChange.emit(page);
     if (page === 'smithing') this.smithingAlert = false;
     if (page === 'relics')   this.relicAlert    = false;

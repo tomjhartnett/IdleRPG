@@ -10,6 +10,7 @@
 
 <div *ngIf="inGame" class="game-container">
   <app-header (pageChange)="changePage($event)" (returnToMenu)="returnToMenu()"></app-header>
+  <ng-container *ngTemplateOutlet="bannerTpl"></ng-container>
 
   <!-- Global tooltip for inventory items - follows mouse, doesn't affect layout -->
   <app-tooltip
@@ -22,11 +23,12 @@
   </app-tooltip>
 
   <div class="columns">
-    <div class="inventory">
+    <aside class="inventory" aria-label="Character and inventory">
       <app-player-stats></app-player-stats>
       <app-inventory></app-inventory>
-    </div>
-    <div class="rest">
+    </aside>
+    <main class="rest" id="main-content">
+      <h1 class="visually-hidden">{{ pageHeading }}</h1>
       <!-- Combat Page -->
       <app-combat-page *ngIf="currentPage==='home'" [mouseX]="mouseX" [mouseY]="mouseY" (navigate)="goToPage($event)"></app-combat-page>
 
@@ -56,13 +58,14 @@
 
       <!-- Prestige Page -->
       <app-prestige-page *ngIf="currentPage==='prestige'"></app-prestige-page>
-    </div>
+    </main>
   </div>
 </div>
 
 
-<!-- Non-blocking banners -->
-<div class="banner-stack" *ngIf="saveErrorMessage || conflictActive" role="status" aria-live="polite">
+<!-- Non-blocking banners: in flow under the header in game (never cover the nav), fixed on the menu -->
+<ng-template #bannerTpl>
+<div class="banner-stack" [class.in-game]="inGame" *ngIf="saveErrorMessage || conflictActive" role="status" aria-live="polite">
   <div class="banner banner-error" *ngIf="saveErrorMessage" data-test="save-error-banner">
     <span>Save problem: {{ saveErrorMessage }}</span>
     <button type="button" (click)="dismissSaveError()">Dismiss</button>
@@ -73,6 +76,8 @@
     <button type="button" (click)="reloadPage()">Reload</button>
   </div>
 </div>
+</ng-template>
+<ng-container *ngIf="!inGame"><ng-container *ngTemplateOutlet="bannerTpl"></ng-container></ng-container>
 
 <!-- Welcome back -->
 <div class="modal-backdrop" *ngIf="welcomeBack" data-test="welcome-back">
