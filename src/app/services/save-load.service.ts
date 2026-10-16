@@ -117,6 +117,9 @@ export function extraMetadata(saveData: SaveData): Pick<SaveMetadata, 'classId' 
 
 export type ImportResult = { ok: true } | { ok: false; error: string };
 
+/** Largest save file importSave will read (a real save is well under 1 MB). */
+export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+
 export const CURRENT_VERSION = 3;
 export const SAVE_KEY_PREFIX = 'idleRpg_save_';
 export const BACKUP_SUFFIX = '_backup';
@@ -157,6 +160,33 @@ export function validateSaveShape(data: any): string | null {
     return 'Save file is from a newer or unknown version.';
   }
   if (data.player.skills !== undefined && !Array.isArray(data.player.skills)) return 'Save file has invalid skills.';
+  return validateSaveFields(data);
+}
+
+const isPlainObject = (v: unknown): boolean => !!v && typeof v === 'object' && !Array.isArray(v);
+const isFiniteNum = (v: unknown): boolean => typeof v === 'number' && isFinite(v);
+
+/** Type checks on the fields applySaveData reads. Absent fields are fine (old saves). */
+function validateSaveFields(data: any): string | null {
+  const numeric: Array<[any, string]> = [
+    [data.player.xp, 'xp'], [data.player.skillPoints, 'skill points'], [data.gold, 'gold'],
+    [data.totalKills, 'kill count'], [data.highestMonsterLevelKilled, 'highest monster level'],
+    [data.setTokens, 'set tokens'], [data.researchCredits, 'research credits'],
+    [data.relicMaterials, 'relic materials'], [data.highestReforgeRank, 'reforge rank']
+  ];
+  for (const [value, label] of numeric) {
+    if (value !== undefined && value !== null && !isFiniteNum(value)) return `Save file has an invalid ${label} value.`;
+  }
+  if (data.relics !== undefined && !Array.isArray(data.relics)) return 'Save file has invalid relics.';
+  if (data.player.inventory !== undefined && data.player.inventory !== null) {
+    if (!isPlainObject(data.player.inventory)) return 'Save file has invalid inventory data.';
+    const slots = data.player.inventory.slots;
+    if (slots !== undefined && !Array.isArray(slots)) return 'Save file has invalid inventory slots.';
+  }
+  const objects: Array<[any, string]> = [[data.bestiary, 'bestiary'], [data.researchUpgrades, 'research upgrades']];
+  for (const [value, label] of objects) {
+    if (value !== undefined && value !== null && !isPlainObject(value)) return `Save file has invalid ${label} data.`;
+  }
   return null;
 }
 
@@ -230,11 +260,10 @@ export function migrateV2toV3(data: any): any {
   return out;
 }
 
-/** Run the migration chain on parsed save data. */
+/** Run the migration chain on parsed save data. Throws when a migration step fails. */
 export function migrateSave(data: any): SaveData {
   let current = { ...data };
   const start = current.version || 0;
-  const backup = JSON.stringify(current);
   try {
     for (let v = start; v < CURRENT_VERSION; v++) {
       const fn = MIGRATIONS.get(v);
@@ -243,8 +272,8 @@ export function migrateSave(data: any): SaveData {
     }
     return current as SaveData;
   } catch (error) {
-    console.error('Migration failed, keeping original data:', error);
-    return JSON.parse(backup) as SaveData;
+    console.error('Migration failed:', error);
+    throw new Error('The save could not be upgraded to the current version.');
   }
 }
 
@@ -321,18 +350,32 @@ export class SaveLoadService {
   load(slot: number = 0): SaveData | null {
     const main = this.readKey(this.key(slot));
     if (main.ok) {
-      this.setCorrupt(slot, false);
-      return migrateSave(main.raw);
+      try {
+        const migrated = migrateSave(main.raw);
+        this.setCorrupt(slot, false);
+        return migrated;
+      } catch {
+        console.error(`Save in slot ${slot} could not be migrated, trying backup`);
+        return this.loadBackup(slot);
+      }
     }
     if (main.missing) {
       return null;
     }
     console.error(`Save in slot ${slot} is damaged, trying backup`);
+    return this.loadBackup(slot);
+  }
+
+  /** Load the slot's backup (restoring it as the main save); marks the slot corrupt when unusable. */
+  private loadBackup(slot: number): SaveData | null {
     const backup = this.readKey(this.backupKey(slot));
     if (backup.ok) {
-      try { localStorage.setItem(this.key(slot), backup.text); } catch { /* use the backup in memory */ }
-      this.setCorrupt(slot, false);
-      return migrateSave(backup.raw);
+      try {
+        const migrated = migrateSave(backup.raw);
+        try { localStorage.setItem(this.key(slot), backup.text); } catch { /* use the backup in memory */ }
+        this.setCorrupt(slot, false);
+        return migrated;
+      } catch { /* fall through to corrupt */ }
     }
     this.setCorrupt(slot, true);
     return null;
@@ -364,9 +407,13 @@ export class SaveLoadService {
 
   /** Delete a save slot, its backup, and its metadata */
   deleteSave(slot: number): void {
-    localStorage.removeItem(this.key(slot));
-    localStorage.removeItem(this.backupKey(slot));
-    localStorage.removeItem(`${SAVE_KEY_PREFIX}${slot}_temp`); // legacy temp key
+    try {
+      localStorage.removeItem(this.key(slot));
+      localStorage.removeItem(this.backupKey(slot));
+      localStorage.removeItem(`${SAVE_KEY_PREFIX}${slot}_temp`); // legacy temp key
+    } catch (error) {
+      console.warn('Could not delete save keys:', error);
+    }
     this.removeMetadata(slot);
   }
 
@@ -407,22 +454,35 @@ export class SaveLoadService {
     try { localStorage.setItem(METADATA_KEY, JSON.stringify(all)); } catch { /* ignore */ }
   }
 
+  /**
+   * Refresh the slot's menu-card metadata. Never throws: metadata is derived data that can be
+   * rebuilt from the slots, so a failed write must not make a landed save look failed.
+   */
   private updateMetadata(slot: number, saveData: SaveData): void {
-    const all = this.getAllSaveMetadata();
-    const existingIndex = all.findIndex(m => m.slot === slot);
-    const metadata: SaveMetadata = {
-      slot,
-      timestamp: saveData.timestamp,
-      playerLevel: saveData.player.level,
-      totalKills: saveData.totalKills
-    };
-    if (existingIndex >= 0) all[existingIndex] = metadata; else all.push(metadata);
-    localStorage.setItem(METADATA_KEY, JSON.stringify(all));
+    try {
+      const all = this.getAllSaveMetadata();
+      const existingIndex = all.findIndex(m => m.slot === slot);
+      const metadata: SaveMetadata = {
+        slot,
+        timestamp: saveData.timestamp,
+        playerLevel: saveData.player.level,
+        totalKills: saveData.totalKills,
+        ...extraMetadata(saveData)
+      };
+      if (existingIndex >= 0) all[existingIndex] = metadata; else all.push(metadata);
+      localStorage.setItem(METADATA_KEY, JSON.stringify(all));
+    } catch (error) {
+      console.warn('Could not update save metadata:', error);
+    }
   }
 
   private removeMetadata(slot: number): void {
-    const filtered = this.getAllSaveMetadata().filter(m => m.slot !== slot);
-    localStorage.setItem(METADATA_KEY, JSON.stringify(filtered));
+    try {
+      const filtered = this.getAllSaveMetadata().filter(m => m.slot !== slot);
+      localStorage.setItem(METADATA_KEY, JSON.stringify(filtered));
+    } catch (error) {
+      console.warn('Could not remove save metadata:', error);
+    }
   }
 
   /** The validated stored JSON text of a slot (main, else backup), or null. */
@@ -452,6 +512,9 @@ export class SaveLoadService {
    * is written, so a bad file never touches the existing save.
    */
   importSaveText(text: string, slot: number): ImportResult {
+    if (typeof text !== 'string' || text.length > MAX_IMPORT_BYTES) {
+      return { ok: false, error: 'That file is too large to be a save.' };
+    }
     let data: any;
     try {
       data = JSON.parse(text);
@@ -463,7 +526,12 @@ export class SaveLoadService {
     if (!validateChecksum(data)) {
       return { ok: false, error: 'The save failed its integrity check and may be damaged or edited.' };
     }
-    const migrated = migrateSave(data);
+    let migrated: SaveData;
+    try {
+      migrated = migrateSave(data);
+    } catch {
+      return { ok: false, error: 'The save could not be upgraded to the current version.' };
+    }
     if (!this.writeSlot(slot, migrated)) {
       return { ok: false, error: 'Could not write the save to browser storage.' };
     }
@@ -471,6 +539,9 @@ export class SaveLoadService {
   }
 
   async importSave(file: File, slot: number): Promise<ImportResult> {
+    if (file.size > MAX_IMPORT_BYTES) {
+      return { ok: false, error: 'That file is too large to be a save.' };
+    }
     try {
       return this.importSaveText(await file.text(), slot);
     } catch {
