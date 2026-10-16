@@ -1,8 +1,8 @@
-# Code health audit: components and project config (WIP)
+# Code health audit: components and project config
 
 Scope: src/app/components/** (30), app.component.*, app.module.ts, styles.css, pipes, angular.json, tsconfig*, package.json, karma.conf.js.
-Method: grep/read review, `npm outdated`, `npm audit` (read-only), one `npx ng build` (production). Base 834a61f (wave/w4). Status: WIP, stopped early on owner pause.
-Counts: P0 0, P1 1, P2 6, P3 2.
+Method: grep/read review, `npm outdated`, `npm audit` (read-only), one `npx ng build` (production). Base 834a61f (wave/w4). Status: complete (read-only; spec quality and a karma run not done).
+Counts: P0 0, P1 1, P2 6, P3 5.
 
 ### CODEUI-1 Production dependencies carry high-severity advisories (Angular 14 end-of-life)
 - Severity: P1; Category: code/deps
@@ -58,11 +58,29 @@ Counts: P0 0, P1 1, P2 6, P3 2.
 - Suggestion: add angular-eslint matching the Angular major after the upgrade; enable noUnusedLocals.
 - Size: S; Owner question: yes (new dependency).
 
+### CODEUI-10 Dead production code: five files only imported by specs, plus an unused component
+- Severity: P3; Category: code/dead
+- Evidence: models/loadout.model.ts, models/smithing.model.ts, models/tag-modifier.model.ts, utils/seeded-random.ts, utils/stat-curves.ts have no non-spec importers (grep `from '.../<name>'` excluding *.spec.ts; they only import each other). These are the build's "unused TS file" warnings (CODEUI-6). SkillTooltipComponent (app-skill-tooltip) is declared at app.module.ts:63 but its selector is used in no template. app.module.ts:64-65 declares SkillsComponent twice (harmless duplicate). `exports: [InventorySlotComponent]` (app.module.ts:~108) is pointless in a root module.
+- Suggestion: confirm with owner whether the model files are planned features; otherwise delete with their specs. Remove SkillTooltipComponent and the duplicate declaration.
+- Size: S; Owner question: yes (planned vs dead).
+
+### CODEUI-11 Accessibility gaps: click handlers on non-interactive elements, few ARIA hooks
+- Severity: P3; Category: a11y
+- Evidence: 2 (click) handlers on div/span/li/td; 6 <button> without aria-label (icon-only buttons need one); only 15 tabindex/role attributes across 30 templates; all <img> have bound alt (ok); 29 @media rules total, so responsive coverage is thin. Hover-only tooltips from the overhaul audit not re-verified.
+- Suggestion: make clickable divs buttons (or add role, tabindex, keydown); label icon buttons.
+- Size: S; Owner question: no.
+
+### CODEUI-12 Large templates and inline style in app shell
+- Severity: P3; Category: code
+- Evidence: biggest templates dev-page 191 lines, set-conversion 136, rebirth-preview 134, header 118, prestige-page 117 (1900 lines over all templates). These hold the function-call bindings of CODEUI-4. app.component.html:21 inline `position: fixed; z-index: 10000; pointer-events: none` belongs in app.component.css with a z-index token (CODEUI-7). Pipes folder is small and fine: compact-number, rarity pipes are pure (default pure) wrappers over functions in rarity.ts, with a spec for compact-number only (rarity pipes untested).
+- Suggestion: split dev-page (dev-only, lazy-load per CODEUI-6) and set-conversion into child components; add a small spec for rarity pipes.
+- Size: M; Owner question: no.
+
 ## Older audit (docs/overhaul/audit/ui.md) code items
 - 184 hex in component CSS: known (overhaul audit), now 178. tabs stub component: fixed since (no components/tabs directory). Other items (hover-only tooltips, div click save slots, dead Logout) not re-checked.
 
 ## Not covered
-- Per-component read of the 30 templates (a11y, dead inputs/outputs, unused components), dead CSS selectors, template complexity of set-conversion/header/tutorial-overlay in depth.
-- Pipes folder review, app.module.ts contents, spec quality, karma run.
-- Which of the unused TS files are truly dead; inline styles in app.component.html.
-- Re-check of remaining overhaul-audit items (a11y, responsive).
+- Spec quality beyond counts (81 spec files; 3 with a single it(): inventory, prestige-page, set-power; no focused/skipped tests found) and a karma run (not allowed: unit-test gate).
+- Dead CSS selectors per component (needs tooling such as PurgeCSS; not available read-only).
+- Per-component dead @Input/@Output check: grep approach was too noisy (inputs used via TS or parent templates); not done.
+- Hover-only tooltips, div save slots, dead Logout, responsive behaviour from the overhaul audit: need a browser run.
