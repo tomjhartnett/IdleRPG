@@ -84,3 +84,10 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   only makes the next build slower. node_modules is ~0.38 GB per checkout; dist/ under 20 MB each.
 - Sent to the owner for approval by name: delete `.angular/` in each checkout. Suggested follow-up: cap or disable
   the cache (`cli.cache` in angular.json) so it cannot grow back. Lanes stay paused (a-harness slot-1, a-code-ui slot-4).
+- Follow-up `fu-3` (angular.json: disable the CLI build cache) proposed and on the board as `proposed` (a50c4e7).
+  Jarvis approved it into w4 (dec_1a687a2f) to run on resume. Setting it `approved` on the board was blocked by the
+  permission check: a fresh PM sets it `approved` with that dec id once allowed.
+- Owner approved deleting the 8 `.angular/` folders (inb_2f6a8ac7). The first delete lane (`rm -r` on the main
+  checkout's `.angular`, no force) was blocked by the permission check ("Irreversible Local Destruction"). Nothing
+  deleted, 0 GB freed; the other 7 were not attempted. Reported as a blocker; needs a permission rule or the owner's
+  own hand.
