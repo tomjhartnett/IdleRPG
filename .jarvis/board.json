@@ -577,10 +577,10 @@
         "src/app/components/inventory/**",
         "src/app/components/skill-tooltip/**"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Committed 9c5a71b: tooltip flip + 8px clamp (CMB-1, SHELL-2, SHELL-3 edges), vs-equipped deltas (ITEM-6, Q-7a). Specs not run (pool full): PM runs them. Remainder (one tooltip owner, clear on scroll/popover, hide on leave) split to fu-46 (w8). Parked by redeploy stop (graceful): code committed at slot-4 lane/fu-8 9c5a71b, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Committed 9c5a71b: tooltip flip + 8px clamp (CMB-1, SHELL-2, SHELL-3 edges), vs-equipped deltas (ITEM-6, Q-7a). Specs not run (pool full): PM runs them. Remainder (one tooltip owner, clear on scroll/popover, hide on leave) split to fu-46 (w8). Parked by redeploy stop (graceful): code committed at slot-4 lane/fu-8 9c5a71b, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (decorator split from class); PM fixed on lane/fu-8, merged wave/w6 in, re-running specs."
     },
     {
       "id": "fu-9",
@@ -625,10 +625,10 @@
         "src/app/services/game-save*.spec.ts",
         "src/app/utils/item-serialization*.spec.ts"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-3 on lane/fu-11. Part 1 committed fbe7a94 (+merge ec210cf): CORE-1 metadata, CORE-2/10 applySaveData returns {ok}|{ok:false,error} with snapshot rollback, 5 MB import cap, migrateSave throws and load() falls back to backup, validateSerializedItem; TEST-4 spec. Specs not run by the lane (pool full): PM runs them. Part 2 (typing CORE-6/12/18) split to fu-45 (w7). Parked by redeploy stop (graceful): code committed at slot-3 lane/fu-11 ec210cf, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-3 on lane/fu-11. Part 1 committed fbe7a94 (+merge ec210cf): CORE-1 metadata, CORE-2/10 applySaveData returns {ok}|{ok:false,error} with snapshot rollback, 5 MB import cap, migrateSave throws and load() falls back to backup, validateSerializedItem; TEST-4 spec. Specs not run by the lane (pool full): PM runs them. Part 2 (typing CORE-6/12/18) split to fu-45 (w7). Parked by redeploy stop (graceful): code committed at slot-3 lane/fu-11 ec210cf, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. PM ran its specs after resume: 113/113 SUCCESS. Merged into wave/w6 (00d032a)."
     },
     {
       "id": "fu-12",
@@ -689,10 +689,10 @@
         "src/app/app.component.spec.ts",
         "src/styles.css"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15. Lane committed 0c050a5 (A11Y-1, A11Y-4, SHELL-11, A11Y-9, SHELL-7, SHELL-10, SHELL-12 match). Not built/tested by the lane (pool full): PM runs specs before merge. Leftovers: JRN-10 -> fu-43; ONB-11/Q-30 -> fu-44; SHELL-12 wildcard redirect -> fu-34. Parked by redeploy stop (graceful): code committed at slot-5 lane/fu-15 0c050a5, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15. Lane committed 0c050a5 (A11Y-1, A11Y-4, SHELL-11, A11Y-9, SHELL-7, SHELL-10, SHELL-12 match). Not built/tested by the lane (pool full): PM runs specs before merge. Leftovers: JRN-10 -> fu-43; ONB-11/Q-30 -> fu-44; SHELL-12 wildcard redirect -> fu-34. Parked by redeploy stop (graceful): code committed at slot-5 lane/fu-15 0c050a5, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (/dev regex literal); PM fixed on lane/fu-15, merged wave/w6 in, re-running specs."
     },
     {
       "id": "fu-16",
