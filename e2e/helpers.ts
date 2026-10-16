@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { Page, expect } from '@playwright/test';
 
 /** Region selectors shared by master (old) and the overhaul. */
 export const REGIONS: Record<string, string> = {
@@ -48,13 +48,9 @@ export async function phase(page: Page): Promise<string> {
 
 export async function waitForPhase(page: Page, wanted: string | string[], timeoutMs = 60_000): Promise<string> {
   const list = Array.isArray(wanted) ? wanted : [wanted];
-  const end = Date.now() + timeoutMs;
-  while (Date.now() < end) {
-    const p = await phase(page);
-    if (list.includes(p)) return p;
-    await page.waitForTimeout(100);
-  }
-  throw new Error(`phase never reached ${list.join('/')}; last=${await phase(page)}`);
+  let last = '';
+  await expect.poll(async () => list.includes((last = await phase(page))), { timeout: timeoutMs, message: `phase never reached ${list.join('/')}` }).toBe(true);
+  return last;
 }
 
 /** New game, tutorials skipped, on the combat page. */
