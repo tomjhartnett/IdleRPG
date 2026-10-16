@@ -201,6 +201,12 @@
 /* Actions */
 
 .rebirth-actions {
+  position: sticky;
+  bottom: -24px;
+  margin: 0 -24px -24px;
+  padding: 12px 24px;
+  background: var(--bg-secondary, #1e293b);
+  border-top: 1px solid var(--border-color, #334155);
   display: flex;
   justify-content: flex-end;
   gap: 10px;
