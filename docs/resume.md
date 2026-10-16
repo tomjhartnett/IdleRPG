@@ -8,7 +8,7 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 ## Slots
 
 Permanent slot worktrees (installed, never delete): `.claude/worktrees/slot-1` .. `slot-8`
-(slot-8 has no node_modules yet). slot-1 sits on `wave/w0` (merged, clean). The 21 orphan folders
+(slot-8 has no node_modules yet). slot-1 sits on `wave/w3` (merged into master, clean; untracked e2e/test-results and e2e/report only). The 21 orphan folders
 `p1-shots..p4-shots`, `polish-shots..polish-shots17` (screenshots and headless-browser profiles, ~1.2 GB) were
 deleted on 2026-10-15 with the owner's approval (Inbox inb_b5a0cc82, inb_53f4a7a7): task `t-orphan-cleanup`, wave
 w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (left alone).
@@ -23,16 +23,97 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   branches agree. Main checkout is on `claude/overhaul`.
 - Push off; nothing pushed (local master is ahead of origin/master). No jobs running. No open work on the board.
 
-## Goal g-fast-mode (2026-10-15)
+## Goal g-fast-mode: DONE (2026-10-15). Stop point, no approved work left
 
-- Wave `w2`: DONE. The owner approved (inb_e1a15af1) and master was fast-forwarded `5e38301..79df1a3` with
-  `git fetch . wave/w2:master`. Gate for master: `EXIT 0` (1379/1379) at ee281a5. 79df1a3 adds only the
-  board and resume on top, so no re-gate. Master was then merged into claude/overhaul (d5cdb2f).
-- Wave `w3` (fu-2 done): `wave/w3` = 79df1a3 + merge of lane/combat-layout 5b9f366 = `9386aa9`, plus this
-  docs-only handoff. Gate at 9386aa9 in slot-1: 1379/1379, `EXIT 0`. e2e 57/57, `EXIT 0`. Smoke `EXIT 0`.
-  Reported ready-to-merge against master. On approval: `git fetch . wave/w3:master` in the main checkout (no switch),
-  then merge master into claude/overhaul, then report wave-done. Goal g-fast-mode is then done.
-- Decisions so far: Fast (dev) toggle in all builds, 2x dropped, new settings key `fastModeOn`, tutorial step
-  risk-speed-2 dropped, e2e unlocks features only in the page-navigation tests.
-- Test commands (PM runs them, in a slot): `npm run e2e -- --reporter=line` (~4 min, starts its own ng serve on 4500),
-  `npm run smoke`. Don't pipe through tail (that buffers all output until the end).
+- Wave `w2`: master fast-forwarded `5e38301..79df1a3` (owner, inb_e1a15af1). Gate `EXIT 0` (1379/1379) at ee281a5;
+  79df1a3 adds only board and resume.
+- Wave `w3`: master fast-forwarded `79df1a3..834a61f` (owner, inb_287723ac) with `git fetch . wave/w3:master`.
+  Gate at 9386aa9: 1379/1379, `EXIT 0`. e2e 57/57, `EXIT 0`. Smoke `EXIT 0`. 834a61f adds only board and resume.
+- Master merged back into claude/overhaul (2aa086c); the main checkout stays on claude/overhaul. Push off; nothing
+  pushed, so local master is ahead of origin/master.
+- What shipped: the header "Fast (dev)" toggle (all builds; 5x on, 1x off; settings key `fastModeOn`, old `fastMode`
+  deleted on load). The combat-page 1x/2x/5x row and tutorial step risk-speed-2 are gone. e2e defaults to 5x, disables
+  tutorials, and unlocks features only in the page-navigation tests. Smoke turns fast mode on with the toggle. The
+  combat card reserves the skill-bar slot (card row 242px, filter row 112px). e2e REGIONS portraits use `.portrait`.
+  The two combat-layout tests run with features both locked and unlocked.
+- How to move master without switching the main checkout: `git fetch . wave/<id>:master` (it refuses a non-fast-forward).
+  Then merge master into claude/overhaul. Keep the handoff (board + resume) committed on the wave branch too.
+- Test commands (the PM runs them in a slot): `npm run e2e -- --reporter=line` (~4-6 min; starts its own ng serve on 4500),
+  `npm run smoke`. Don't pipe them through tail, which buffers the output.
+- Leftovers check at this stop: no orphan folders, broken entries or locks. Loose *.log files in .claude/worktrees
+  were left alone, as before. Other slots hold old lane branches (slot-3 lane/awaken-350, slot-4 lane/unlock-sim,
+  slot-5 merge/skills, slot-8 lane/docs2; slot-2/6/7 detached), all clean.
+- Board: goals g-merge-overhaul, g-orphan-cleanup and g-fast-mode are done. No open tasks.
+
+## Goal g-audit: breakdown ready (2026-10-15), awaiting approval. No task started
+
+- Goal: full audit, code plus full UI/UX. Findings first, fixes later as follow-ups. Board: waves w4 (17 audit tasks)
+  and w5 (`a-triage`), all `proposed`.
+- Base: `master` at 834a61f. claude/overhaul differs from it only in board and resume, so `wave/w4` is cut from master
+  when approved.
+- Findings go in `docs/audit/2026-10/<area>.md`; cited screenshots in `docs/audit/2026-10/shots/<area>/`. `a-harness`
+  (tools/audit, headless, static-served build, preset game states) goes first; every UI task waits for it. `a-perf`
+  runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
+  sends design questions to Jarvis together.
+
+## g-audit w4 GATED, awaiting merge approval; w5 a-triage running (2026-10-15, after redeploy). Resume here
+
+- `wave/w4` head **f556513**: all 17 w4 audits + fu-3 (angular.json `cli.cache.enabled=false`) + fu-4 merged.
+  Gate in slot-2 (detached at f556513): 1381/1381 SUCCESS, `EXIT 0`. e2e 66/66 passed (6.5 min). Reported
+  `ready-to-merge`; push off. On `[jarvis] merge approved for w4`: `git fetch . wave/w4:master` (ff), record EXIT 0 at
+  f556513 for master, merge master into claude/overhaul, report `wave-done` for w4 (not a stop point while w5 runs).
+- fu-4 (owner bug "froze on character select on a new save"): cause html/body `overflow:hidden` (src/styles.css:403)
+  with a 1087px class-select screen, so Choose sat below the fold at 1366x768 and could not be scrolled to. Fixed in
+  main-menu.component.css; 2 unit specs + e2e/new-save.spec.ts. Only reproduced under real `ng serve`, not on the
+  static build (first attempt).
+- `wave/w5` cut from wave/w4 f556513. `a-triage` lane in slot-3 on `lane/a-triage` (writes RANKED.md, QUESTIONS.md).
+  After it merges: gate wave/w5 (docs only, but gate anyway), ready-to-merge, then file fix batches from RANKED.md as
+  `propose_followup` and send the owner questions to Jarvis as one batched `question` (settled: game-feel and gameplay
+  questions go in one batched report).
+- Slots: slot-1 lane/a-perf, slot-2 detached f556513 (gate), slot-3 lane/a-triage, slot-4 lane/a-ui-sets-relics,
+  slot-5 lane/a-ui-meta, slot-6 lane/fu-4 (node_modules older than lockfile; `npm ci` was refused "another install is
+  running"), slot-7 detached, slot-8 wave/w4 (merge worktree, no node_modules). All merged lane branches are kept.
+- `claude/overhaul` (main checkout's branch): 48 ahead / 0 behind master, and the 48 commits touch only
+  `.jarvis/board.json` and `docs/resume.md` (the PM handoff). It is not the owner's work and holds no code. Kept, not
+  merged into a wave. Recorded in the board's top-level `branches` list. After each wave reaches master, master is
+  merged into it. The untracked `scratch-menu.log` (730 KB, 2026-10-14) is the owner's: never committed, not ignored,
+  leave it alone.
+- This resume is also committed on wave/w4 (docs/resume.md only, after the gate at f556513).
+- Found during w4: slot-3's `.angular/` is gone (deleted outside this session); other `.angular/` folders not checked.
+  A headless Chrome seen at the end belonged to runescape-simulated (its playwright worker), not to us: left alone.
+
+## (history) g-audit wave w4: STOPPED by owner pause (2026-10-15)
+
+- Approved by Jarvis (dec_a2fa790f): all 18 tasks. `wave/w4` cut from master 834a61f. Merge worktree: **slot-8** is
+  checked out on `wave/w4` (no node_modules; used only for doc merges). wave/w4 head 3206698.
+- Merged into wave/w4: `a-code-core` (48b1c90, 18 findings), `a-tests` (11 findings; coverage run disconnected at
+  spec 50/1379, TEST-1), `a-gameplay` (13 findings, 7 owner questions; PLAY-10 late-game sim not run, left for triage).
+- Paused lanes (relaunch each in its same slot, on its branch, resume-from-WIP, before any new task):
+  - `a-harness`: slot-1, `lane/a-harness`, WIP cfde856. Tools built (serve.mjs, lib.mjs, make-states.mjs,
+    verify.mjs, 4 states, .gitignore). Left: run `node tools/audit/verify.mjs`, look at the shots, fix; write the README
+    method doc and finding format (brief: board task notes + the format used in code-core.md).
+  - `a-code-ui`: slot-4, `lane/a-code-ui`, WIP bd3f8e4. 9 findings; finish its "Not covered" list, then merge.
+- Then: the 11 UI tasks (wait for a-harness), `a-perf` last and alone, then w5 `a-triage`.
+- Brief rule to add for every lane: kill only processes you started, by PID, never by name (`a-tests` ran
+  `pkill -f chrome`, which can kill other lanes' browsers and the owner's Chrome).
+- Leftovers check at this stop: no orphan folders, no broken entries, no locks. No headless Chrome or IdleRPG node
+  process left (checked by command line). Slots 1-5 and 8 clean; slot-6/7 detached and clean (their lockfile differs
+  from master: a lane there needs `npm ci` first). Push off.
+
+## Disk cleanup job (2026-10-15, owner, during the w4 pause). Nothing deleted
+
+- Inventory: `.claude/worktrees/` holds only slot-1..8 (30 GB by du; npm, not pnpm, so du is close to true) plus
+  loose *.log files (~0.9 MB). No `agent-*` worktrees, so the wt-done rule deleted nothing (0 freed). No orphan
+  folders, no prunable entries, no locks. All slots clean.
+- The disk is almost all Angular build cache: `.angular/` = 8.9 GB in the main checkout plus slot-1 7.0, slot-2 7.4,
+  slot-3 4.9, slot-4 3.2, slot-5 0.95, slot-6 2.7, slot-7 0.4 GB (~35.5 GB of ~39 GB). It is regenerable; deleting it
+  only makes the next build slower. node_modules is ~0.38 GB per checkout; dist/ under 20 MB each.
+- Sent to the owner for approval by name: delete `.angular/` in each checkout. Suggested follow-up: cap or disable
+  the cache (`cli.cache` in angular.json) so it cannot grow back. Lanes stay paused (a-harness slot-1, a-code-ui slot-4).
+- Follow-up `fu-3` (angular.json: disable the CLI build cache) proposed and on the board as `proposed` (a50c4e7).
+  Jarvis approved it into w4 (dec_1a687a2f) to run on resume. Setting it `approved` on the board was blocked by the
+  permission check: a fresh PM sets it `approved` with that dec id once allowed.
+- Owner approved deleting the 8 `.angular/` folders (inb_2f6a8ac7). The first delete lane (`rm -r` on the main
+  checkout's `.angular`, no force) was blocked by the permission check ("Irreversible Local Destruction"). Nothing
+  deleted, 0 GB freed; the other 7 were not attempted. Reported as a blocker; needs a permission rule or the owner's
+  own hand.
