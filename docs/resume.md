@@ -56,7 +56,27 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
   sends design questions to Jarvis together.
 
-## g-audit wave w4: STOPPED by owner pause (2026-10-15). Resume here
+## g-audit w4 GATED, awaiting merge approval; w5 a-triage running (2026-10-15, after redeploy). Resume here
+
+- `wave/w4` head **f556513**: all 17 w4 audits + fu-3 (angular.json `cli.cache.enabled=false`) + fu-4 merged.
+  Gate in slot-2 (detached at f556513): 1381/1381 SUCCESS, `EXIT 0`. e2e 66/66 passed (6.5 min). Reported
+  `ready-to-merge`; push off. On `[jarvis] merge approved for w4`: `git fetch . wave/w4:master` (ff), record EXIT 0 at
+  f556513 for master, merge master into claude/overhaul, report `wave-done` for w4 (not a stop point while w5 runs).
+- fu-4 (owner bug "froze on character select on a new save"): cause html/body `overflow:hidden` (src/styles.css:403)
+  with a 1087px class-select screen, so Choose sat below the fold at 1366x768 and could not be scrolled to. Fixed in
+  main-menu.component.css; 2 unit specs + e2e/new-save.spec.ts. Only reproduced under real `ng serve`, not on the
+  static build (first attempt).
+- `wave/w5` cut from wave/w4 f556513. `a-triage` lane in slot-3 on `lane/a-triage` (writes RANKED.md, QUESTIONS.md).
+  After it merges: gate wave/w5 (docs only, but gate anyway), ready-to-merge, then file fix batches from RANKED.md as
+  `propose_followup` and send the owner questions to Jarvis as one batched `question` (settled: game-feel and gameplay
+  questions go in one batched report).
+- Slots: slot-1 lane/a-perf, slot-2 detached f556513 (gate), slot-3 lane/a-triage, slot-4 lane/a-ui-sets-relics,
+  slot-5 lane/a-ui-meta, slot-6 lane/fu-4 (node_modules older than lockfile; `npm ci` was refused "another install is
+  running"), slot-7 detached, slot-8 wave/w4 (merge worktree, no node_modules). All merged lane branches are kept.
+- Found during w4: slot-3's `.angular/` is gone (deleted outside this session); other `.angular/` folders not checked.
+  A headless Chrome seen at the end belonged to runescape-simulated (its playwright worker), not to us: left alone.
+
+## (history) g-audit wave w4: STOPPED by owner pause (2026-10-15)
 
 - Approved by Jarvis (dec_a2fa790f): all 18 tasks. `wave/w4` cut from master 834a61f. Merge worktree: **slot-8** is
   checked out on `wave/w4` (no node_modules; used only for doc merges). wave/w4 head 3206698.
