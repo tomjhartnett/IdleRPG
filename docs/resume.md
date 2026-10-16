@@ -73,6 +73,12 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
 - Slots: slot-1 lane/a-perf, slot-2 detached f556513 (gate), slot-3 lane/a-triage, slot-4 lane/a-ui-sets-relics,
   slot-5 lane/a-ui-meta, slot-6 lane/fu-4 (node_modules older than lockfile; `npm ci` was refused "another install is
   running"), slot-7 detached, slot-8 wave/w4 (merge worktree, no node_modules). All merged lane branches are kept.
+- `claude/overhaul` (main checkout's branch): 48 ahead / 0 behind master, and the 48 commits touch only
+  `.jarvis/board.json` and `docs/resume.md` (the PM handoff). It is not the owner's work and holds no code. Kept, not
+  merged into a wave. Recorded in the board's top-level `branches` list. After each wave reaches master, master is
+  merged into it. The untracked `scratch-menu.log` (730 KB, 2026-10-14) is the owner's: never committed, not ignored,
+  leave it alone.
+- This resume is also committed on wave/w4 (docs/resume.md only, after the gate at f556513).
 - Found during w4: slot-3's `.angular/` is gone (deleted outside this session); other `.angular/` folders not checked.
   A headless Chrome seen at the end belonged to runescape-simulated (its playwright worker), not to us: left alone.
 

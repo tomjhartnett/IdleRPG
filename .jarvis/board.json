@@ -1,6 +1,13 @@
 {
   "version": 1,
   "project": "IdleRPG",
+  "branches": [
+    {
+      "name": "claude/overhaul",
+      "status": "kept",
+      "reason": "PM handoff branch the main checkout sits on: 48 ahead / 0 behind master, commits touch only .jarvis/board.json and docs/resume.md; no code. Master is merged back into it after each wave. Not merged into a wave. The untracked scratch-menu.log in the main checkout is the owner's and is not on any branch."
+    }
+  ],
   "goals": [
     {
       "id": "g-merge-overhaul",
