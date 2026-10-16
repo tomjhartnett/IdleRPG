@@ -186,9 +186,9 @@
         ".gitignore",
         "docs/audit/2026-10/README.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause (stop request) at WIP cfde856 on lane/a-harness (slot-1): serve.mjs, lib.mjs, make-states.mjs, verify.mjs, 4 state JSONs, .gitignore done; presets not yet checked by eye (re-run node tools/audit/verify.mjs and look at the shots); README method doc and finding format still to write. Relaunched from WIP after the redeploy (2026-10-15)."
+      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause (stop request) at WIP cfde856 on lane/a-harness (slot-1): serve.mjs, lib.mjs, make-states.mjs, verify.mjs, 4 state JSONs, .gitignore done; presets not yet checked by eye (re-run node tools/audit/verify.mjs and look at the shots); README method doc and finding format still to write. Relaunched from WIP after the redeploy (2026-10-15). Merged into wave/w4 (b839bd1). Presets checked: fresh L3 with tutorial, early L13, unlocked L13 all nav, late L420."
     },
     {
       "id": "a-ui-onboarding",
@@ -202,9 +202,9 @@
         "docs/audit/2026-10/ui-onboarding.md",
         "docs/audit/2026-10/shots/ui-onboarding/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-ui-onboarding."
     },
     {
       "id": "a-ui-combat",
@@ -218,9 +218,9 @@
         "docs/audit/2026-10/ui-combat.md",
         "docs/audit/2026-10/shots/ui-combat/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-2 on lane/a-ui-combat."
     },
     {
       "id": "a-ui-rewards",
@@ -234,9 +234,9 @@
         "docs/audit/2026-10/ui-rewards.md",
         "docs/audit/2026-10/shots/ui-rewards/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-ui-rewards."
     },
     {
       "id": "a-ui-shell",
@@ -250,9 +250,9 @@
         "docs/audit/2026-10/ui-shell.md",
         "docs/audit/2026-10/shots/ui-shell/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-4 on lane/a-ui-shell."
     },
     {
       "id": "a-ui-items",
@@ -266,9 +266,9 @@
         "docs/audit/2026-10/ui-items.md",
         "docs/audit/2026-10/shots/ui-items/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-items."
     },
     {
       "id": "a-ui-crafting",
@@ -470,6 +470,26 @@
       "status": "done",
       "proposedBy": "pm",
       "notes": "From the 2026-10-15 disk cleanup: .angular/cache was ~35.5 GB of 39 GB. Runs only once approved and the project resumes. Approved by Jarvis (dec_1a687a2f). Lane in slot-3 on lane/fu-3. Merged into wave/w4 (c4d2927, commit 052e637); ng build OK. Gate runs with the wave."
+    },
+    {
+      "id": "fu-4",
+      "waveId": "w4",
+      "title": "Fix: game freezes on the character select screen on a new save (owner bug report)",
+      "owns": [
+        "src/app/components/main-menu/**",
+        "src/app/components/tutorial-overlay/**",
+        "src/app/app.component.ts",
+        "src/app/app.component.spec.ts",
+        "src/app/services/player-management.service.ts",
+        "src/app/services/player-management.service.spec.ts",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/game-save.service.ts",
+        "e2e/new-save.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "Owner report via Jarvis: froze on character select on a new save (station game demo, ng serve 4210). Reproduce headless, find cause, fix, add test."
     }
   ]
 }
