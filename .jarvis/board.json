@@ -16,6 +16,11 @@
       "id": "g-fast-mode",
       "title": "Fast mode: manual toggle, on for automated tests",
       "status": "done"
+    },
+    {
+      "id": "g-audit",
+      "title": "Full audit of IdleRPG: code plus a full UI/UX audit (findings first, fixes as follow-ups)",
+      "status": "open"
     }
   ],
   "waves": [
@@ -42,6 +47,18 @@
       "goalId": "g-fast-mode",
       "index": 3,
       "status": "done"
+    },
+    {
+      "id": "w4",
+      "goalId": "g-audit",
+      "index": 4,
+      "status": "planned"
+    },
+    {
+      "id": "w5",
+      "goalId": "g-audit",
+      "index": 5,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -158,6 +175,289 @@
       "status": "done",
       "proposedBy": "pm",
       "notes": "Done when e2e layout.spec.ts:103 (no layout shift) and :222 (combat log fixed height) pass at 1920x1080, 1366x768 and 1280x720, features locked and unlocked. Approved by Jarvis (recorded); e2e/layout.spec.ts and e2e/helpers.ts added to owns so both tests run locked and unlocked. Starts once wave/w3 is cut from wave/w2 after w2 gate. Merged into wave/w3 (9386aa9). Cause (a): the test selector matched the 18px boss-plate icon (REGIONS now .portrait). Cause (b): the skill bar added 34px when unlocked; the slot is now reserved, card 242px, filter row 112px. Gate 1379/1379 EXIT 0; e2e 57/57 EXIT 0; smoke EXIT 0."
+    },
+    {
+      "id": "a-harness",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Audit harness: headless capture tool (static-served build, windowless Chrome, preset game states fresh/early/all-unlocked/late) and the method doc (finding format, severity P0-P3, categories)",
+      "owns": [
+        "tools/audit/**",
+        ".gitignore",
+        "docs/audit/2026-10/README.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Reuses the e2e/smoke patterns (Playwright already a dev dependency, no new dependency). Serves a built dist with a small node static server instead of ng serve, so a UI lane holds one heavy worker (the browser). Raw captures go to git-ignored tools/audit/out/. Every other w4 UI task waits for it."
+    },
+    {
+      "id": "a-ui-onboarding",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: main menu, save slots (new, load, export, import, delete), class select, tutorials, feature-unlock notifications, welcome-back/offline modal, save banners",
+      "owns": [
+        "docs/audit/2026-10/ui-onboarding.md",
+        "docs/audit/2026-10/shots/ui-onboarding/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-ui-combat",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: combat screen core (combat display, combat FX, skill bar and tooltips, encounter panel: tier, danger, affixes, risk policy; death/recovery; Fast toggle response; combat sounds)",
+      "owns": [
+        "docs/audit/2026-10/ui-combat.md",
+        "docs/audit/2026-10/shots/ui-combat/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-ui-rewards",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: rewards loop (loot prize panel, equip/discard, auto-equip, loot feed, next goal, wall advisor, bosses, reforge and rebirth preview)",
+      "owns": [
+        "docs/audit/2026-10/ui-rewards.md",
+        "docs/audit/2026-10/shots/ui-rewards/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-ui-shell",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: app shell (header nav, badges/flashes, locked items, settings panel, Menu return, global tooltip, banners, layout at 1920/1366/1280 and narrow widths, dev page gating)",
+      "owns": [
+        "docs/audit/2026-10/ui-shell.md",
+        "docs/audit/2026-10/shots/ui-shell/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-ui-items",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: character and items (player stats, inventory and slots, item tooltip and comparison, item filter and weights, loadout manager)",
+      "owns": [
+        "docs/audit/2026-10/ui-items.md",
+        "docs/audit/2026-10/shots/ui-items/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-ui-crafting",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: Skills, Research bank, Smithing pages",
+      "owns": [
+        "docs/audit/2026-10/ui-crafting.md",
+        "docs/audit/2026-10/shots/ui-crafting/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-ui-sets-relics",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: Sets (set conversion, vault, mastery) and Relics pages",
+      "owns": [
+        "docs/audit/2026-10/ui-sets-relics.md",
+        "docs/audit/2026-10/shots/ui-sets-relics/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-ui-meta",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UI audit: Prestige, Journal, Bestiary pages",
+      "owns": [
+        "docs/audit/2026-10/ui-meta.md",
+        "docs/audit/2026-10/shots/ui-meta/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-art",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "Pictures and audio audit: every image in use (gen webp and old jpg), missing or fallback art, style consistency, scaling/crispness, alt text, unused assets, art coverage for items/creatures/abilities/relics, sound cues",
+      "owns": [
+        "docs/audit/2026-10/art.md",
+        "docs/audit/2026-10/shots/art/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation."
+    },
+    {
+      "id": "a-journeys",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "UX journeys audit: end-to-end workflows (first 15 min, core fight-loot-equip-reforge loop, first prestige), clicks per action, cross-screen consistency of terms, buttons and feedback, overall clutter and density, copy clarity, GAME_OVERVIEW accuracy",
+      "owns": [
+        "docs/audit/2026-10/journeys.md",
+        "docs/audit/2026-10/shots/journeys/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Cross-cutting view; per-screen detail stays with the ui-* tasks. Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB)."
+    },
+    {
+      "id": "a-a11y",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness"
+      ],
+      "title": "Accessibility audit: keyboard-only play, focus order and visibility, ARIA roles and names, contrast (computed in page), colour-only signals (rarity), 200% zoom, reduced motion",
+      "owns": [
+        "docs/audit/2026-10/a11y.md",
+        "docs/audit/2026-10/shots/a11y/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "No new dependency (no axe): Playwright accessibility snapshot plus in-page contrast computation."
+    },
+    {
+      "id": "a-gameplay",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Functionality and balance audit: each system works as docs/GAME_OVERVIEW.md says; pacing, walls, economy, offline progress, prestige loop, using the existing simulation",
+      "owns": [
+        "docs/audit/2026-10/gameplay.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Code reading plus the sim in src/app/simulation. Long sim runs are handed back for the PM to run in the background. Balance and game-feel choices are flagged as owner questions, not decided."
+    },
+    {
+      "id": "a-perf",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Performance audit: bundle size and build warnings, load time, CPU per tick at 1x/5x, memory growth over a long run, save size and save time, change-detection hot spots, asset weight",
+      "owns": [
+        "docs/audit/2026-10/perf.md",
+        "docs/audit/2026-10/shots/perf/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run."
+    },
+    {
+      "id": "a-code-core",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Code health audit: services, engine, models, utils, simulation (structure, size, duplication, dead code, typing, error handling, save/migration robustness, import validation, RNG determinism)",
+      "owns": [
+        "docs/audit/2026-10/code-core.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Read-only on src; findings cite file:line."
+    },
+    {
+      "id": "a-code-ui",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Code health audit: components and project config (Angular patterns, change detection, subscription leaks, template complexity, CSS duplication and tokens, dependency versions incl. Angular 14 vs Material 13, npm audit read-only, tsconfig strictness, build warnings, no linter)",
+      "owns": [
+        "docs/audit/2026-10/code-ui.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Read-only on src; no dependency changes."
+    },
+    {
+      "id": "a-tests",
+      "waveId": "w4",
+      "goalId": "g-audit",
+      "title": "Test audit: unit test quality and coverage (karma --code-coverage in a slot), untested services/components, e2e and smoke coverage gaps, flakiness, gate run time",
+      "owns": [
+        "docs/audit/2026-10/tests.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Coverage output stays in git-ignored /coverage."
+    },
+    {
+      "id": "a-triage",
+      "waveId": "w5",
+      "goalId": "g-audit",
+      "after": [
+        "a-harness",
+        "a-ui-onboarding",
+        "a-ui-combat",
+        "a-ui-rewards",
+        "a-ui-shell",
+        "a-ui-items",
+        "a-ui-crafting",
+        "a-ui-sets-relics",
+        "a-ui-meta",
+        "a-art",
+        "a-journeys",
+        "a-a11y",
+        "a-gameplay",
+        "a-perf",
+        "a-code-core",
+        "a-code-ui",
+        "a-tests"
+      ],
+      "title": "Triage: merge all w4 findings into one ranked, de-duplicated list with fix size, and a batched list of design/game-feel questions for the owner",
+      "owns": [
+        "docs/audit/2026-10/RANKED.md",
+        "docs/audit/2026-10/QUESTIONS.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Opus (planning). After merge, the PM files fixes as propose_followup items (grouped into owner-sized tasks) and sends QUESTIONS.md items to Jarvis as question reports, one decision each, sent together."
     }
   ]
 }

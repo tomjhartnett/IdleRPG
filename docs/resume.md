@@ -44,3 +44,14 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   were left alone, as before. Other slots hold old lane branches (slot-3 lane/awaken-350, slot-4 lane/unlock-sim,
   slot-5 merge/skills, slot-8 lane/docs2; slot-2/6/7 detached), all clean.
 - Board: goals g-merge-overhaul, g-orphan-cleanup and g-fast-mode are done. No open tasks.
+
+## Goal g-audit: breakdown ready (2026-10-15), awaiting approval. No task started
+
+- Goal: full audit, code plus full UI/UX. Findings first, fixes later as follow-ups. Board: waves w4 (17 audit tasks)
+  and w5 (`a-triage`), all `proposed`.
+- Base: `master` at 834a61f. claude/overhaul differs from it only in board and resume, so `wave/w4` is cut from master
+  when approved.
+- Findings go in `docs/audit/2026-10/<area>.md`; cited screenshots in `docs/audit/2026-10/shots/<area>/`. `a-harness`
+  (tools/audit, headless, static-served build, preset game states) goes first; every UI task waits for it. `a-perf`
+  runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
+  sends design questions to Jarvis together.
