@@ -891,7 +891,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267.",
       "after": [
         "fu-39"
       ]
@@ -1043,10 +1043,10 @@
         "src/app/simulation/balance-report.spec.ts",
         "src/app/simulation/sim-engine.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-2 on lane/fu-36."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-2 on lane/fu-36. Merged into wave/w6. Coverage run completes: statements 83.8%, branches 74.2%, functions 81.1%, lines 85.6%. Gate 1375 pass + 7 skipped (balance report opt-in via BALANCE_REPORT=1); Karma random order on. TEST-6 Date.now sites in other specs left (B33)."
     },
     {
       "id": "fu-37",
@@ -1060,7 +1060,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B33. Owner questions (Q-26 for TEST-2, TEST-10): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B33. Owner questions (Q-26 for TEST-2, TEST-10): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also TEST-6 remainder from fu-36: Date.now/random sites in other spec files.",
       "after": [
         "fu-36"
       ]
