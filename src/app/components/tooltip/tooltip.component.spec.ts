@@ -2,6 +2,7 @@ import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TooltipComponent } from './tooltip.component';
 import { PlayerManagementService } from '../../services/player-management.service';
+import { computeTooltipPosition } from './tooltip.component';
 import { ItemGeneratorService } from '../../services/item-generator.service';
 
 describe('TooltipComponent', () => {
@@ -29,6 +30,26 @@ describe('TooltipComponent', () => {
     players.player.inventorySet.addItem(chest);
     component.item = head;
     expect(component.setEquippedCount).toBe(2);
+  });
+
+  describe('computeTooltipPosition', () => {
+    for (const [w, h] of [[1366, 768], [1280, 720], [400, 800]]) {
+      it('keeps a 250x320 box inside ' + w + 'x' + h + ' at every corner', () => {
+        for (const [x, y] of [[0, 0], [w, 0], [0, h], [w, h], [w - 5, h - 5], [w / 2, h / 2]]) {
+          const p = computeTooltipPosition(x, y, 250, 320, w, h);
+          expect(p.left).toBeGreaterThanOrEqual(0);
+          expect(p.top).toBeGreaterThanOrEqual(0);
+          expect(p.left + 250).toBeLessThanOrEqual(w);
+          expect(p.top + 320).toBeLessThanOrEqual(h);
+        }
+      });
+    }
+    it('places right/below the pointer when there is room and flips otherwise', () => {
+      expect(computeTooltipPosition(100, 100, 250, 300, 1366, 768)).toEqual({left: 110, top: 110});
+      const p = computeTooltipPosition(1300, 700, 250, 300, 1366, 768);
+      expect(p.left).toBe(1040);
+      expect(p.top).toBe(390);
+    });
   });
 
   it('should create', () => {

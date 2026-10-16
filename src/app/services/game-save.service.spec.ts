@@ -8,6 +8,7 @@ import { TutorialService } from './tutorial.service';
 import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
 
 describe('GameSaveService', () => {
+  let failTutorialReset = false;
   let service: GameSaveService;
   let playerService: PlayerManagementService;
 
@@ -15,7 +16,13 @@ describe('GameSaveService', () => {
     // Clear localStorage before each test
     localStorage.clear();
 
-    const tutorialServiceMock = createTutorialServiceMock();
+    failTutorialReset = false;
+    const tutorialServiceMock: any = createTutorialServiceMock();
+    const realStop = tutorialServiceMock.stopActiveTutorial;
+    tutorialServiceMock.stopActiveTutorial = (...args: any[]) => {
+      if (failTutorialReset) { failTutorialReset = false; throw new Error('boom'); }
+      return realStop?.apply(tutorialServiceMock, args);
+    };
 
     TestBed.configureTestingModule({
       providers: [
@@ -38,6 +45,77 @@ describe('GameSaveService', () => {
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  describe('Safe apply (malformed saves)', () => {
+    const good = () => { service.save(0); return JSON.parse(localStorage.getItem('idleRpg_save_0')!); };
+
+    it('records the class id in a written slot metadata', () => {
+      service.save(1);
+      expect(typeof service.getMetadata(1)?.classId).toBe('string');
+    });
+
+    it('refuses a malformed save and leaves the current character untouched', () => {
+      playerService.player.level = 12;
+      playerService.gold = 777;
+      const bad = good();
+      bad.gold = 'lots';
+      bad.player.level = 99;
+      const res = service.applySaveData(bad);
+      expect(res.ok).toBe(false);
+      expect(playerService.player.level).toBe(12);
+      expect(playerService.gold).toBe(777);
+    });
+
+    it('refuses a damaged inventory item before changing anything', () => {
+      playerService.gold = 321;
+      const bad = good();
+      bad.gold = 5;
+      bad.player.inventory.slots = [{ slot: 'Head', item: { type: 'Armor', name: 'x', slot: 'Head', level: 'NaN' } }];
+      const res = service.applySaveData(bad);
+      expect(res.ok).toBe(false);
+      expect(playerService.gold).toBe(321);
+    });
+
+    it('refuses non-array relics, non-object bestiary and bad vault data', () => {
+      playerService.gold = 42;
+      const patches: any[] = [{ relics: 'x' }, { bestiary: 'x' }, { researchUpgrades: 5 }, { setVault: 'x' }];
+      for (const patch of patches) {
+        const bad = { ...good(), gold: 1, ...patch };
+        expect(service.applySaveData(bad).ok).withContext(JSON.stringify(patch)).toBe(false);
+      }
+      expect(playerService.gold).toBe(42);
+    });
+
+    it('restores the previous state when applying fails part-way', () => {
+      playerService.player.level = 9;
+      playerService.gold = 500;
+      const data = good();
+      data.gold = 1;
+      data.player.level = 30;
+      // Passes validation, then throws inside the apply after player and gold were overwritten.
+      failTutorialReset = true;
+      const res = service.applySaveData(data);
+      expect(res.ok).toBe(false);
+      expect(playerService.player.level).toBe(9);
+      expect(playerService.gold).toBe(500);
+    });
+
+    it('clamps negative numbers instead of loading them', () => {
+      const data = good();
+      data.gold = -50;
+      data.totalKills = -1;
+      expect(service.applySaveData(data).ok).toBe(true);
+      expect(playerService.gold).toBe(0);
+    });
+
+    it('applies a valid save and reports ok', () => {
+      playerService.gold = 100;
+      const data = good();
+      playerService.gold = 5;
+      expect(service.applySaveData(data)).toEqual({ ok: true });
+      expect(playerService.gold).toBe(100);
+    });
   });
 
   describe('Save functionality', () => {
