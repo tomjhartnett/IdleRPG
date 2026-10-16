@@ -577,10 +577,10 @@
         "src/app/components/inventory/**",
         "src/app/components/skill-tooltip/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Committed 9c5a71b: tooltip flip + 8px clamp (CMB-1, SHELL-2, SHELL-3 edges), vs-equipped deltas (ITEM-6, Q-7a). Specs not run (pool full): PM runs them. Remainder (one tooltip owner, clear on scroll/popover, hide on leave) split to fu-46 (w8). Parked by redeploy stop (graceful): code committed at slot-4 lane/fu-8 9c5a71b, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (decorator split from class); PM fixed on lane/fu-8, merged wave/w6 in, re-running specs."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Owner questions (Q-7 for ITEM-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Committed 9c5a71b: tooltip flip + 8px clamp (CMB-1, SHELL-2, SHELL-3 edges), vs-equipped deltas (ITEM-6, Q-7a). Specs not run (pool full): PM runs them. Remainder (one tooltip owner, clear on scroll/popover, hide on leave) split to fu-46 (w8). Parked by redeploy stop (graceful): code committed at slot-4 lane/fu-8 9c5a71b, specs not yet run (pool full). Resume: PM runs the lane specs in that slot, then merges into wave/w6. Resume: first spec run failed to compile (decorator split from class); PM fixed on lane/fu-8, merged wave/w6 in, re-running specs. PM re-ran specs: 25/25 SUCCESS. Merged into wave/w6 (8f1d638)."
     },
     {
       "id": "fu-9",
