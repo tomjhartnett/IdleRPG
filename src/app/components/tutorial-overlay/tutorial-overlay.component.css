@@ -86,8 +86,10 @@
   border-radius: var(--border-radius);
   box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--primary-rgb), 0.5);
   padding: var(--spacing-md);
-  max-width: 400px;
-  min-width: 300px;
+  max-width: min(420px, calc(100vw - 16px));
+  min-width: min(300px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
   z-index: 100003;
   pointer-events: auto;
   animation: fadeInScale 0.3s ease-out;
@@ -157,6 +159,7 @@
   display: flex;
   gap: var(--spacing-sm);
   justify-content: flex-end;
+  flex-wrap: wrap;
   margin-bottom: var(--spacing-xs);
 }
 
@@ -166,6 +169,7 @@
   border-radius: var(--border-radius-sm);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -231,12 +235,13 @@ kbd {
   font-family: monospace;
   font-size: 10px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Mobile responsive */
 @media (max-width: 768px) {
   .tutorial-tooltip {
-    max-width: 90vw;
+    max-width: calc(100vw - 16px);
     min-width: unset;
     left: 50% !important;
     top: auto !important;
