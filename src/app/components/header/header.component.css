@@ -38,8 +38,16 @@
   user-select: none;
   position: relative;
   flex-shrink: 0;
-  outline: none;
 }
+
+.header-container .icon-buttons:focus-visible,
+.header-container .menu-button:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+/* Persistent "new" marker until the page is first visited */
+.new-dot { position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 1px solid var(--bg-primary); }
 
 .header-container .icon-buttons mat-icon {
   font-size: 22px !important;

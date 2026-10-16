@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, HostListener, ViewChild } from '@angular/core';
 import { HeaderComponent } from './components/header/header.component';
 import { Router, NavigationEnd } from '@angular/router';
+import { Title } from '@angular/platform-browser';
 import { Item } from "./models/item.model";
 import { PlayerManagementService } from "./services/player-management.service";
 import { Skill } from "./models/skill.model";
@@ -22,7 +23,18 @@ import { SetMasteryService } from './services/set-mastery.service';
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'IdleRPG';
-  currentPage: string = 'home';
+  private _currentPage = 'home';
+  get currentPage(): string { return this._currentPage; }
+  set currentPage(page: string) {
+    this._currentPage = page;
+    this.documentTitle.setTitle(this.inGame ? `${AppComponent.PAGE_NAMES[page] ?? 'Game'} - IdleRPG` : 'IdleRPG');
+  }
+  static readonly PAGE_NAMES: Record<string, string> = {
+    home: 'Combat', skills: 'Skills', bestiary: 'Bestiary', sets: 'Item Sets', research: 'Research Bank',
+    loadouts: 'Loadouts', smithing: 'Smithing', relics: 'Relics', journal: 'Journal', prestige: 'Prestige'
+  };
+  /** Visually hidden h1 so every page has one heading (page components keep their own h2s). */
+  get pageHeading(): string { return AppComponent.PAGE_NAMES[this._currentPage] ?? 'Game'; }
   inGame: boolean = false;
   showDevPage: boolean = false;
   mouseX: number = 0;
@@ -113,6 +125,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private gameSaveService: GameSaveService,
     private saveSlotManager: SaveSlotManagerService,
     private router: Router,
+    private documentTitle: Title,
     private tutorialService: TutorialService,
     private offlineProgress: OfflineProgressService,
     // Created at start so set mastery accrues on every kill, not only while the Sets page is open.
@@ -226,7 +239,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private handleRouteChange(): void {
     const url = this.router.url;
 
-    if (url.includes('/dev')) {
+    if (//dev(?:[/?#]|$)/.test(url)) {
       // Show dev page
       this.showDevPage = true;
       this.inGame = false;
