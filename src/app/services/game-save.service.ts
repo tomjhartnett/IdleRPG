@@ -95,7 +95,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
   /**
    * Reset game to fresh state for new game
    */
-  resetToNewGame(): boolean {
+  resetToNewGame(): ApplyResult {
     this.playerService.restoreBestiaryState(undefined);
     // Create a fresh save with default values
     const freshSave: SaveData = {
