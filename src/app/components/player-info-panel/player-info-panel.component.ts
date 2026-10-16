@@ -1,5 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Item } from '../../models/item.model';
+import { LootFeedService } from '../../services/loot-feed.service';
+import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
 
 @Component({
   selector: 'app-player-info-panel',

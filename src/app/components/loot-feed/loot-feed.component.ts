@@ -38,7 +38,11 @@ export class LootFeedComponent implements OnDestroy {
   }
 
   icon(e: LootFeedEntry): string { return assetUrl(e.item.iconPath!); }
-  label(o: LootOutcome): string { return OUTCOME_LABELS[o]; }
+  label(o: LootOutcome, e?: LootFeedEntry): string {
+    // A positive delta with a discard means the slot rule (e.g. main hand needs a clear DPS gain) held it back.
+    if (e && o === 'discarded' && (e.upgradeDelta ?? 0) > 0) return 'Discarded: gain too small to auto-equip';
+    return OUTCOME_LABELS[o];
+  }
   color(e: LootFeedEntry): string {
     return e.item.setId ? 'var(--rarity-set)' : `var(--rarity-${e.item.rarity.toLowerCase()})`;
   }
