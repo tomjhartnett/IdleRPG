@@ -51,4 +51,45 @@ describe('PrestigePageComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  const path = (over: any = {}) => ({ id: 'a', name: 'A', description: 'd', tierIndex: 1, xpSpent: 100, xpToNext: 200, selectedOptions: [undefined], tiers: [[{ id: 'o1', name: 'O1', description: '' }], [], []], ...over });
+
+  it('counts unlocked tiers with no option chosen and shows the banner', () => {
+    mockPrestigeService.getPaths.and.returnValue([path()] as any);
+    fixture.detectChanges();
+    expect(component.pendingChoices).toBe(1);
+    expect(fixture.nativeElement.querySelector('[data-testid=pending-banner]')).toBeTruthy();
+  });
+
+  it('opens the path after unlocking a tier so the option can be chosen', () => {
+    const paths = [path({ tierIndex: 0, xpSpent: 0 })];
+    mockPrestigeService.getPaths.and.callFake(() => paths as any);
+    mockPrestigeService.spendXpOnPath.and.callFake(() => { paths[0].tierIndex = 1; return true as any; });
+    component.unlockTier('a');
+    expect(mockPrestigeService.selectPath).toHaveBeenCalledWith('a');
+  });
+
+  it('path respec needs a second click', () => {
+    (mockPrestigeService as any).resetProgress = jasmine.createSpy('resetProgress');
+    component.resetProgress();
+    expect((mockPrestigeService as any).resetProgress).not.toHaveBeenCalled();
+    expect(component.confirmPathRespec).toBeTrue();
+    component.resetProgress();
+    expect((mockPrestigeService as any).resetProgress).toHaveBeenCalledTimes(1);
+  });
+
+  it('paragon respec needs a second click', () => {
+    (mockPrestigeService as any).respecParagon = jasmine.createSpy('respecParagon');
+    component.respecParagon();
+    expect((mockPrestigeService as any).respecParagon).not.toHaveBeenCalled();
+    component.respecParagon();
+    expect((mockPrestigeService as any).respecParagon).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows spent XP and a spend-only intro, paragon collapsed by default', () => {
+    mockPrestigeService.getPaths.and.returnValue([path({ xpSpent: 300 }), path({ xpSpent: 100 })] as any);
+    fixture.detectChanges();
+    expect(component.spentXP).toBe(400);
+    expect(fixture.nativeElement.querySelector('[data-testid=intro]').textContent).toContain('spend-only');
+    expect(fixture.nativeElement.querySelector('.paragon-stats')).toBeNull();
+  });
 });
