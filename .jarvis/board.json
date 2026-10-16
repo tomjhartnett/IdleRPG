@@ -374,9 +374,9 @@
       "owns": [
         "docs/audit/2026-10/gameplay.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Code reading plus the sim in src/app/simulation. Long sim runs are handed back for the PM to run in the background. Balance and game-feel choices are flagged as owner questions, not decided. Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Code reading plus the sim in src/app/simulation. Long sim runs are handed back for the PM to run in the background. Balance and game-feel choices are flagged as owner questions, not decided. Owner fast-track, approved. Jarvis dec_a2fa790f. Merged into wave/w4 (3206698). 13 findings: P1 3, P2 8, P3 2; 7 owner questions. PLAY-10 (late-game sim at level 150+) needs a scratch spec; left for triage."
     },
     {
       "id": "a-perf",
