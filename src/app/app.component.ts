@@ -230,6 +230,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   closeWelcomeBack(): void { this.welcomeBack = null; }
 
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void { if (this.welcomeBack) this.closeWelcomeBack(); }
+
   formatAway(sec: number): string {
     const h = Math.floor(sec / 3600);
     const m = Math.floor((sec % 3600) / 60);
@@ -286,7 +289,12 @@ export class AppComponent implements OnInit, OnDestroy {
     const data = this.saveSlotManager.loadSlot(slot);
     if (data) {
       this.saveSlotManager.setCurrentSlot(slot); // Set active slot
-      this.gameSaveService.applySaveData(data);
+      const applied = this.gameSaveService.applySaveData(data);
+      if (!applied.ok) {
+        this.saveErrorMessage = 'Save damaged: this slot could not be loaded.';
+        this.router.navigate(['/menu']).then();
+        return;
+      }
       this.inGame = true;
       this.currentPage = 'home';
       this.conflictActive = false;

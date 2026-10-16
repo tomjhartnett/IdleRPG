@@ -1,5 +1,12 @@
+<!-- New-run summary after a manual reforge -->
+<div *ngIf="lastReforge && !recovery" class="recovery-banner" data-test="reforge-summary">
+  <div class="recovery-headline">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
+  <button class="recovery-dismiss" (click)="lastReforge = null">Dismiss</button>
+</div>
+
 <!-- Result banner: shown after any rebirth, including automatic ones in Auto mode -->
 <div *ngIf="recovery" class="recovery-banner" [class.slower]="recovery.percentFaster < 0">
+  <div class="recovery-detail" *ngIf="lastReforge">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
   <div class="recovery-headline">
     <ng-container *ngIf="recovery.percentFaster > 0">
       Reached your previous record <strong>{{ recovery.percentFaster }}% faster</strong>.
@@ -22,8 +29,8 @@
 <!-- Confirmation preview -->
 <div *ngIf="isOpen && preview" class="rebirth-backdrop" (click)="cancel()"></div>
 
-<div *ngIf="isOpen && preview" class="rebirth-panel">
-  <h2 class="rebirth-title">Reforge and Rebirth</h2>
+<div *ngIf="isOpen && preview" class="rebirth-panel" role="dialog" aria-modal="true" aria-labelledby="rebirth-title">
+  <h2 class="rebirth-title" id="rebirth-title">Reforge</h2>
   <p class="rebirth-subtitle">
     Your weapon is reforged and carried forward. Everything else starts over.
   </p>
@@ -128,7 +135,7 @@
       [disabled]="!preview.unlocked"
       [title]="preview.unlocked ? '' : ('Reach level ' + preview.requiredLevel + ' first')"
       (click)="confirm()">
-      {{ preview.unlocked ? 'Reforge and Rebirth' : 'Locked until level ' + preview.requiredLevel }}
+      {{ preview.unlocked ? 'Reforge' : 'Locked until level ' + preview.requiredLevel }}
     </button>
   </div>
 </div>
