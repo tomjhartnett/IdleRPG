@@ -6,6 +6,11 @@
       "name": "claude/overhaul",
       "status": "parked",
       "reason": "Main checkout work branch for PM handoff only (76 commits ahead of master touch only .jarvis/board.json and docs/resume.md); master is merged into it after each wave; never merged into a wave."
+    },
+    {
+      "name": "scratch/w7-no-fu27",
+      "status": "parked",
+      "reason": "PM experiment 2026-10-16: wave/w7 at 0604474 plus a revert of the fu-27 merge (0c01346), used to show fu-27 caused the sim/combat failures. Not merged, kept (not deleted). The same revert is on wave/w7 as 58034d3."
     }
   ],
   "goals": [
