@@ -486,10 +486,10 @@
         "src/app/services/game-save.service.ts",
         "e2e/new-save.spec.ts"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "Owner report via Jarvis: froze on character select on a new save (station game demo, ng serve 4210). Reproduce headless, find cause, fix, add test."
+      "notes": "Owner report via Jarvis: froze on character select on a new save (station game demo, ng serve 4210). Reproduce headless, find cause, fix, add test. Approved by Jarvis (dec_14aed521). Lane in slot-6 on lane/fu-4."
     }
   ]
 }
