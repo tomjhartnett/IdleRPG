@@ -33,7 +33,8 @@ describe('InventorySlotComponent', () => {
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.textContent).toContain('Head');
-    expect(el.querySelector('img')?.getAttribute('alt')).toBe('Empty Head slot');
+    expect(el.querySelector('img')).toBeNull();
+    expect(el.querySelector('.empty-frame')?.getAttribute('aria-label')).toBe('Empty Head slot');
     expect(el.querySelector('[tabindex]')).toBeTruthy();
   });
 });
