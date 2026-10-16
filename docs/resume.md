@@ -20,7 +20,10 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 - **Paused lane (relaunch first, same slot, resume-from-WIP brief):** `w6-layout-fix`, slot-1, branch
   `lane/w6-layout-fix` from cc9d8d7, **WIP commit 6232e48** (the PM committed it; the lane did not answer in time;
   its playwright run and ng serve on 4500 were stopped by PID). WIP = one line in combat-page.component.css:
-  `.encounter-region app-encounter-panel` `min-height: 100%` -> `height: 100%` (untested hypothesis). Brief: find the cause, fix within combat-page/**,
+  `.encounter-region app-encounter-panel` `min-height: 100%` -> `height: 100%`. Lane's root cause: fu-9 commit 91d752a
+  changed that rule from `height` to `min-height` (and added `overflow-y: auto` on the region, kept); the e2e
+  "encounter" region is app-encounter-panel itself, so its height followed content. Not verified: the lane's one
+  layout run got ERR_CONNECTION_REFUSED on 4500 (likely the PM stopping its server). Unit specs not run. Brief: find the cause, fix within combat-page/**,
   skill-bar/**, item-filter/**, combat-display/**, app.component.css, styles.css (report if the fix belongs in
   encounter-panel); don't edit the e2e tests; run `npx playwright test -c e2e/playwright.config.ts layout.spec.ts
   --reporter=line --workers=1` then the unit specs of touched dirs. slot-1 node_modules has Material 14.2.
