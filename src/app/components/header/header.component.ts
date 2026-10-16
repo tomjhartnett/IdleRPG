@@ -84,6 +84,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   settingsOpen = false;
+  exportNotice = '';
+
+  exportSave(): void {
+    const slot = this.saveSlotManager.getCurrentSlotValue();
+    const ok = slot !== null && this.saveSlotManager.exportSlot(slot);
+    this.exportNotice = ok ? 'Save exported.' : 'Nothing valid to export.';
+  }
 
   toggleSettings(): void {
     this.settingsOpen = !this.settingsOpen;

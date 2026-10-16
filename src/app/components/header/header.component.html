@@ -15,31 +15,34 @@
     </button>
 
     <!-- Skills -->
-    <button *ngIf="skillsUnlocked" class="icon-buttons" [class.active]="currentPage === 'skills'" [class.flash]="skillPointsReady > 0 && currentPage !== 'skills'" (click)="setPage('skills')" aria-label="Skills" title="Skills">
+    <button  class="icon-buttons" [class.active]="currentPage === 'skills'" [class.flash]="skillPointsReady > 0 && currentPage !== 'skills'" [class.locked]="!skillsUnlocked" [attr.aria-disabled]="!skillsUnlocked ? true : null" (click)="skillsUnlocked && setPage('skills')" aria-label="Skills" title="Skills">
       <mat-icon>psychology</mat-icon>
       <span class="nav-label">Skills</span>
+      <span class="lock-level" *ngIf="!skillsUnlocked">Lv 50</span>
       <span class="new-dot" *ngIf="isNew('skills')" aria-hidden="true"></span>
       <span class="journal-badge" *ngIf="skillPointsReady > 0">{{ skillPointsReady }}</span>
     </button>
 
     <!-- Character/Bestiary -->
-    <button *ngIf="bestiaryUnlocked" class="icon-buttons" [class.active]="currentPage === 'bestiary'" (click)="setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
+    <button  class="icon-buttons" [class.active]="currentPage === 'bestiary'" [class.locked]="!bestiaryUnlocked" [attr.aria-disabled]="!bestiaryUnlocked ? true : null" (click)="bestiaryUnlocked && setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
       <mat-icon>menu_book</mat-icon>
       <span class="nav-label">Bestiary</span>
+      <span class="lock-level" *ngIf="!bestiaryUnlocked">Lv 10</span>
       <span class="new-dot" *ngIf="isNew('bestiary')" aria-hidden="true"></span>
     </button>
 
     <!-- Item Sets -->
-    <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets" title="Item Sets">
+    <button class="icon-buttons" [class.active]="currentPage === 'sets'" (click)="setPage('sets')" aria-label="Item Sets and Set Item Vault" title="Item Sets and Set Item Vault">
       <mat-icon>diamond</mat-icon>
-      <span class="nav-label">Sets</span>
+      <span class="nav-label">Sets &amp; Vault</span>
       <span class="new-dot" *ngIf="isNew('sets')" aria-hidden="true"></span>
     </button>
 
     <!-- Research Bank -->
-    <button *ngIf="researchUnlocked" class="icon-buttons" [class.active]="currentPage === 'research'" [class.flash]="researchAlert" (click)="setPage('research')" aria-label="Research Bank" title="Research Bank">
+    <button  class="icon-buttons" [class.active]="currentPage === 'research'" [class.flash]="researchAlert" [class.locked]="!researchUnlocked" [attr.aria-disabled]="!researchUnlocked ? true : null" (click)="researchUnlocked && setPage('research')" aria-label="Research Bank" title="Research Bank">
       <mat-icon>science</mat-icon>
       <span class="nav-label">Research</span>
+      <span class="lock-level" *ngIf="!researchUnlocked">Lv 150</span>
       <span class="new-dot" *ngIf="isNew('research')" aria-hidden="true"></span>
     </button>
 
@@ -47,46 +50,49 @@
 
     <!-- Smithing -->
     <button
-      *ngIf="smithingUnlocked"
+      
       class="icon-buttons"
       [class.active]="currentPage === 'smithing'"
       [ngClass]="{ flash: smithingAlert }"
-      (click)="setPage('smithing')"
+      [class.locked]="!smithingUnlocked" [attr.aria-disabled]="!smithingUnlocked ? true : null" (click)="smithingUnlocked && setPage('smithing')"
       aria-label="Smithing"
       title="Smithing"
     >
       <mat-icon>construction</mat-icon>
       <span class="nav-label">Smithing</span>
+      <span class="lock-level" *ngIf="!smithingUnlocked">Lv 100</span>
       <span class="new-dot" *ngIf="isNew('smithing')" aria-hidden="true"></span>
     </button>
 
     <!-- Relics -->
     <button
-      *ngIf="relicsUnlocked"
+      
       class="icon-buttons"
       [class.active]="currentPage === 'relics'"
       [ngClass]="{ flash: relicAlert }"
-      (click)="setPage('relics')"
+      [class.locked]="!relicsUnlocked" [attr.aria-disabled]="!relicsUnlocked ? true : null" (click)="relicsUnlocked && setPage('relics')"
       aria-label="Relics"
       title="Relics"
     >
       <mat-icon>extension</mat-icon>
       <span class="nav-label">Relics</span>
+      <span class="lock-level" *ngIf="!relicsUnlocked">Lv 25</span>
       <span class="new-dot" *ngIf="isNew('relics')" aria-hidden="true"></span>
     </button>
 
     <!-- Prestige -->
     <button
-      *ngIf="prestigeUnlocked"
+      
       class="icon-buttons"
       [class.active]="currentPage === 'prestige'"
       [ngClass]="{ flash: prestigeAlert }"
-      (click)="setPage('prestige')"
+      [class.locked]="!prestigeUnlocked" [attr.aria-disabled]="!prestigeUnlocked ? true : null" (click)="prestigeUnlocked && setPage('prestige')"
       aria-label="Prestige"
       title="Prestige"
     >
       <mat-icon>star</mat-icon>
       <span class="nav-label">Prestige</span>
+      <span class="lock-level" *ngIf="!prestigeUnlocked">Lv 200</span>
       <span class="new-dot" *ngIf="isNew('prestige')" aria-hidden="true"></span>
     </button>
   </nav>
@@ -117,6 +123,10 @@
           Sound
         </label>
         <input type="range" class="volume-slider" min="0" max="1" step="0.05" [value]="audio.volume$ | async" (input)="audio.setVolume(+$any($event.target).value)" aria-label="Volume" />
+        <div class="settings-volume-label" aria-hidden="true">Volume</div>
+        <button type="button" class="export-save" (click)="exportSave()">Export save</button>
+        <div class="settings-note" *ngIf="exportNotice">{{ exportNotice }}</div>
+        <div class="settings-note">Import a save from the main menu. Combat speed is the Fast toggle in the header. Press Esc to close this panel.</div>
       </div>
     </div>
     <button class="menu-button" (click)="onReturnToMenu()" title="Saves your game, then returns to the main menu" aria-label="Menu (saves your game)">Menu</button>
