@@ -202,9 +202,9 @@
         "docs/audit/2026-10/ui-onboarding.md",
         "docs/audit/2026-10/shots/ui-onboarding/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-ui-onboarding."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-ui-onboarding. Merged into wave/w4. 11 findings: P2 5, P3 6; 4 owner questions. fu-4 freeze not reproduced there; its Choose-below-fold finding passed to fu-4."
     },
     {
       "id": "a-ui-combat",
@@ -330,9 +330,9 @@
         "docs/audit/2026-10/art.md",
         "docs/audit/2026-10/shots/art/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation. Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-art."
     },
     {
       "id": "a-journeys",
