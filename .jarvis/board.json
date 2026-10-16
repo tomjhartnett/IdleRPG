@@ -362,9 +362,9 @@
         "docs/audit/2026-10/a11y.md",
         "docs/audit/2026-10/shots/a11y/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "No new dependency (no axe): Playwright accessibility snapshot plus in-page contrast computation. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-2 on lane/a-a11y."
+      "notes": "No new dependency (no axe): Playwright accessibility snapshot plus in-page contrast computation. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-2 on lane/a-a11y. Merged into wave/w4. 9 findings: P2 4, P3 5; 3 owner questions. Contrast 0 failures; reduced motion honoured."
     },
     {
       "id": "a-gameplay",
