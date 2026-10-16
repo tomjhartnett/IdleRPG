@@ -346,9 +346,9 @@
         "docs/audit/2026-10/journeys.md",
         "docs/audit/2026-10/shots/journeys/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Cross-cutting view; per-screen detail stays with the ui-* tasks. Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-journeys."
+      "notes": "Cross-cutting view; per-screen detail stays with the ui-* tasks. Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-journeys. Merged into wave/w4. 14 findings: P1 3, P2 8, P3 3; 5 owner questions."
     },
     {
       "id": "a-a11y",
@@ -387,9 +387,9 @@
         "docs/audit/2026-10/perf.md",
         "docs/audit/2026-10/shots/perf/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run. Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-perf, alone."
     },
     {
       "id": "a-code-core",
