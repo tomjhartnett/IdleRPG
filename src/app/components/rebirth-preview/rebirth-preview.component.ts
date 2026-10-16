@@ -31,6 +31,8 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
   preview: RebirthPreview | null = null;
   recovery: RecoveryComparison | null = null;
   private wasPaused = false;
+  /** One-line summary of the last reforge, shown with the record banner (JRN-5). */
+  lastReforge: { tier: string; startingLevel: number } | null = null;
 
   constructor(
     private playerService: PlayerManagementService,
@@ -97,11 +99,13 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
     if (!this.preview?.unlocked || !this.playerService.canUpgradeWeapon) return;
 
     this.resumeCombat();
+    this.lastReforge = { tier: this.preview.nextWeaponTier, startingLevel: this.preview.projectedStartingLevel };
     this.preview = null;
     this.combatService.performRebirth();
   }
 
   dismissRecovery(): void {
+    this.lastReforge = null;
     this.runHistory.dismissRecoveryComparison();
   }
 

@@ -108,4 +108,22 @@ describe('AppComponent banners and saves', () => {
     comp.currentPage = 'home';
     expect(document.title).toBe('IdleRPG');
   });
+
+  it('closes the welcome-back modal on Escape', () => {
+    comp.welcomeBack = { awaySec: 60, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null };
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(comp.welcomeBack).toBeNull();
+  });
+
+  it('loadGameFromUrl on a damaged save shows an error and routes to the menu', () => {
+    const gameSave = TestBed.inject(GameSaveService) as any;
+    gameSave.applySaveData = jasmine.createSpy('apply').and.returnValue({ ok: false, error: 'bad' });
+    slots.loadSlot = () => ({ version: 1 });
+    slots.setCurrentSlot = () => {};
+    const nav = spyOn((comp as any).router, 'navigate').and.resolveTo(true);
+    (comp as any).loadGameFromUrl(1);
+    expect(comp.saveErrorMessage).toContain('damaged');
+    expect(nav).toHaveBeenCalledWith(['/menu']);
+    expect(comp.inGame).toBeFalse();
+  });
 });

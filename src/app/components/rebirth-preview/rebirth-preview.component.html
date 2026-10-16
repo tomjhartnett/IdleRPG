@@ -1,5 +1,12 @@
+<!-- New-run summary after a manual reforge -->
+<div *ngIf="lastReforge && !recovery" class="recovery-banner" data-test="reforge-summary">
+  <div class="recovery-headline">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
+  <button class="recovery-dismiss" (click)="lastReforge = null">Dismiss</button>
+</div>
+
 <!-- Result banner: shown after any rebirth, including automatic ones in Auto mode -->
 <div *ngIf="recovery" class="recovery-banner" [class.slower]="recovery.percentFaster < 0">
+  <div class="recovery-detail" *ngIf="lastReforge">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
   <div class="recovery-headline">
     <ng-container *ngIf="recovery.percentFaster > 0">
       Reached your previous record <strong>{{ recovery.percentFaster }}% faster</strong>.
