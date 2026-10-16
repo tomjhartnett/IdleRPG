@@ -99,9 +99,22 @@ export class RelicPageComponent implements OnInit, OnDestroy {
   cost(r: Relic): number { return this.relicService.nextAwakenCost(r.id); }
   canAwaken(r: Relic): boolean { return this.relicService.canAwaken(r.id); }
 
+  awakenReason(r: Relic): string {
+    if (this.canAwaken(r)) return "";
+    const need = this.cost(r) - this.relicService.relicMaterials;
+    return need > 0 ? "Need " + need + " more relic materials" : "Cannot awaken right now";
+  }
+
+  // Two-click confirm: first click arms, second awakens.
   onAwaken(r: Relic, ev: Event) {
     ev.stopPropagation();
-    this.relicService.awaken(r.id);
+    if (this.confirmingId !== r.id) {
+      this.confirmingId = r.id;
+      this.notice = "Click Awaken again to confirm (" + this.cost(r) + " materials).";
+      return;
+    }
+    this.confirmingId = null;
+    if (this.relicService.awaken(r.id)) this.notice = r.name + " awakened.";
   }
 
   ngOnDestroy() {

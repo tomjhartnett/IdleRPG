@@ -45,8 +45,9 @@
       </div>
       <button *ngIf="relic.ascended && awakeningUnlocked" class="awaken-btn" type="button"
               [disabled]="!canAwaken(relic)" (click)="onAwaken(relic, $event)">
-        Awaken ★{{ (relic.awakening || 0) + 1 }} ({{ cost(relic) }})
+        {{ confirmingId === relic.id ? "Confirm " : "" }}Awaken ★{{ (relic.awakening || 0) + 1 }} ({{ cost(relic) }})
       </button>
+      <div class="awaken-reason" *ngIf="relic.ascended && awakeningUnlocked && !canAwaken(relic)" data-testid="awaken-reason">{{ awakenReason(relic) }}</div>
       <button *ngIf="!relic.ascended && secondSlotUnlocked && relic.id !== equippedId2" class="slot2-btn" type="button"
               (click)="onEquipSlot2(relic, $event)">Slot 2</button>
     </div>

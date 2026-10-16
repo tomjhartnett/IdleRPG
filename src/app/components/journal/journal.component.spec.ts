@@ -88,7 +88,7 @@ describe('JournalComponent records and titles', () => {
   });
 
   it('claim gives visible feedback', () => {
-    const b: any = { id: 'x', kind: 'kill', description: 'Slay', target: 5, progress: 10, daily: false };
+    const b: any = { id: 'x', kind: 'kill', description: 'Slay', target: 5, progress: 10, daily: false, reward: { gold: 50, credits: 0, setTokens: 0, relicExp: 0 } };
     (c.bounties as any).claim = jasmine.createSpy('claim').and.returnValue(true);
     c.claim(b);
     expect(c.feedback).toContain('Claimed 2 tiers');

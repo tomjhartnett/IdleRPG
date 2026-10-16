@@ -37,7 +37,7 @@ describe('rankAdviceOptions', () => {
     const none: AdviceInputs = { reforge: null, research: null, smithing: null, policy: 'Safe', nextLocked: { name: 'Smithing', level: 50 } };
     const o = rankAdviceOptions(none);
     expect(o.map(x => x.kind)).toEqual(['keep-pushing']);
-    expect(o[0].label).toContain('Smithing unlocks at level 100');
+    expect(o[0].label).toContain('Smithing unlocks at level 50');
     expect(rankAdviceOptions({ ...none, policy: 'Balanced', deathCause: 'mob' }).map(x => x.kind)).toEqual(['safer-policy']);
   });
 
