@@ -36,16 +36,40 @@ function median(values: number[]): number {
 const lv = (v: number | null) => (v === null ? '-' : String(v));
 
 (ENABLED ? describe : xdescribe)('Late-game run', () => {
-  it(`simulates to level ${LATE_TARGET} over ${LATE_SEEDS.length} seeds`, () => {
-    line(`target L${LATE_TARGET}, seeds ${LATE_SEEDS.join(',')}, maxFights ${LATE_MAX_FIGHTS}`);
-    line('variant       reached  peak(med)  fights(med)  rebirths(med)  gold(med)  dps(med)  1st-reinf  1st-research  ms(sum)');
+  const all: Record<string, SimResult[]> = {};
 
-    const all: Record<string, SimResult[]> = {};
-    for (const [label, overrides] of VARIANTS) {
-      const rs = LATE_SEEDS.map(seed => runSimulation({
-        targetLevel: LATE_TARGET, maxFights: LATE_MAX_FIGHTS, sampleEveryFights: 0, seed, ...overrides
-      }));
-      all[label] = rs;
+  beforeAll(() => {
+    line(`target L${LATE_TARGET}, seeds ${LATE_SEEDS.join(',')}, maxFights ${LATE_MAX_FIGHTS}`);
+  });
+
+  // One it per variant x seed: each finishes on its own so Karma hears from the browser between units
+  // (browserNoActivityTimeout is 5 min and a sync run blocks the page).
+  for (const [label, overrides] of VARIANTS) {
+    for (const seed of LATE_SEEDS) {
+      it(`${label} seed ${seed} to L${LATE_TARGET}`, () => {
+        const r = runSimulation({
+          targetLevel: LATE_TARGET, maxFights: LATE_MAX_FIGHTS, sampleEveryFights: 0, seed, ...overrides
+        });
+        (all[label] ??= []).push(r);
+        line(
+          `${label.padEnd(12)} seed ${String(seed).padEnd(3)} reached=${r.reachedTarget} peak=${r.highestLevel} ` +
+          `fights=${r.totalFights} rebirths=${r.rebirths} gold=${r.goldEarned} dps=${Math.round(r.finalStats.dps)} ` +
+          `reinf=${lv(r.firstReinforceLevel)} research=${lv(r.firstResearchLevel)} ms=${Math.round(r.computeMs)}`
+        );
+        expect(r.highestLevel).toBeGreaterThan(0);
+      }, 600_000);
+    }
+  }
+
+  afterAll(() => {
+    line('variant       reached  peak(med)  fights(med)  rebirths(med)  gold(med)  dps(med)  1st-reinf  1st-research  ms(sum)');
+    for (const [label] of VARIANTS) {
+      const rs = all[label] ?? [];
+      if (!rs.length) { continue; }
+      const mid = (f: (r: SimResult) => number | null, none = 9999) => {
+        const m = median(rs.map(r => f(r) ?? none));
+        return m === none ? null : m;
+      };
       line(
         label.padEnd(14) +
         `${rs.filter(r => r.reachedTarget).length}/${rs.length}`.padEnd(9) +
@@ -54,27 +78,17 @@ const lv = (v: number | null) => (v === null ? '-' : String(v));
         String(median(rs.map(r => r.rebirths))).padEnd(15) +
         String(median(rs.map(r => r.goldEarned))).padEnd(11) +
         String(Math.round(median(rs.map(r => r.finalStats.dps)))).padEnd(10) +
-        String(lv(median(rs.map(r => r.firstReinforceLevel ?? 9999)) === 9999 ? null : median(rs.map(r => r.firstReinforceLevel ?? 9999)))).padEnd(11) +
-        String(lv(median(rs.map(r => r.firstResearchLevel ?? 9999)) === 9999 ? null : median(rs.map(r => r.firstResearchLevel ?? 9999)))).padEnd(14) +
-        rs.reduce((s, r) => s + r.computeMs, 0)
+        lv(mid(r => r.firstReinforceLevel)).padEnd(11) +
+        lv(mid(r => r.firstResearchLevel)).padEnd(14) +
+        Math.round(rs.reduce((s, r) => s + r.computeMs, 0))
       );
     }
-
-    line('per seed peak level (seeds in order):');
-    for (const [label] of VARIANTS) {
-      line(`  ${label.padEnd(12)} ${all[label].map(r => r.highestLevel).join(' / ')}`);
-    }
-    line('per seed first reinforce / first research level, both on:');
-    line('  ' + all['both on'].map(r => `${lv(r.firstReinforceLevel)}/${lv(r.firstResearchLevel)}`).join('  '));
-
     const w = new Map<string, number>();
     Object.values(all).flat().forEach(r => r.warnings.forEach(x => {
-      const k = x.replace(/\d+(\.\d+)?/g, 'N');
+      const k = x.replace(/d+(.d+)?/g, 'N');
       w.set(k, (w.get(k) ?? 0) + 1);
     }));
     line(w.size ? 'warnings:' : 'warnings: none');
     [...w.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).forEach(([k, n]) => line(`  x${n} ${k}`));
-
-    expect(Object.keys(all).length).toBe(VARIANTS.length);
   });
 });
