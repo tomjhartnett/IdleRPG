@@ -1090,10 +1090,10 @@
         "tools/sim/**",
         "docs/DEV_REVIEW.md"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B35. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-2 on lane/fu-39. Lane 495986b: late-game.spec.ts (4 variants x seeds 1-10 to lvl 150, opt-in), tools/sim/README.md, DEV_REVIEW section; proof run lvl 20 seed 1 passed. Merged into wave/w6 (5b2b613). Full run is PM-side (see tools/sim/README.md). Note: spec reuses --balance-report (karma.conf.js passes only that); a dedicated LATE_GAME_SIM flag needs a one-line karma.conf.js change (spec already accepts --late-game)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B35. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-2 on lane/fu-39. Lane 495986b: late-game.spec.ts (4 variants x seeds 1-10 to lvl 150, opt-in), tools/sim/README.md, DEV_REVIEW section; proof run lvl 20 seed 1 passed. Merged into wave/w6 (5b2b613). Full run is PM-side (see tools/sim/README.md). Note: spec reuses --balance-report (karma.conf.js passes only that); a dedicated LATE_GAME_SIM flag needs a one-line karma.conf.js change (spec already accepts --late-game). PM full run failed: one synchronous it blocked Chrome past browserNoActivityTimeout (300 s), disconnected 3x, EXIT 1 after ~28 min. Fix lane on lane/fu-39 in slot-2: split into per-variant x seed its / yield."
     },
     {
       "id": "fu-40",
@@ -1127,7 +1127,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Owner questions (Q-24, Q-26; new dependencies are the owner's): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Owner (Q-24): Material 14.2 now, Angular upgrade later; this task is only the Material bump. The Angular upgrade, CODEUI-2 and lint (CODEUI-9) come back as a new follow-up after the page batches. Lane in slot-1 on lane/fu-41 from 433869a."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Owner questions (Q-24, Q-26; new dependencies are the owner's): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Owner (Q-24): Material 14.2 now, Angular upgrade later; this task is only the Material bump. The Angular upgrade, CODEUI-2 and lint (CODEUI-9) come back as a new follow-up after the page batches. Lane in slot-1 on lane/fu-41 from 433869a. Lane could not get a lease; PM ran npm install in slot-1: material/cdk 13.0.0 -> 14.2.7, commit 8fb30c1 (package.json + lockfile only). Build running."
     },
     {
       "id": "fu-42",
