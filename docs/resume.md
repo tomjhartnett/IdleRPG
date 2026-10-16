@@ -56,7 +56,17 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
   sends design questions to Jarvis together.
 
-## g-audit: w5 GATED (awaiting merge approval); w6 audit-fix wave starting (2026-10-15). Resume here
+## g-audit: w5 ON MASTER; w6 audit-fix wave running (2026-10-15). Resume here
+
+- w5 merge approved by Jarvis: master fast-forwarded bd1e189..f9d197d (`git fetch . wave/w5:master`). Gate for master:
+  1381/1381 `EXIT 0` at 9a7fe9a (f9d197d adds docs/resume.md only). Master merged into claude/overhaul.
+- Owner accepted all 31 Q recommendations (inb_0cb6570c): every fix task follows docs/audit/2026-10/QUESTIONS.md.
+  fu-41 is now only the Material 14.2 bump (w6); propose a new follow-up for the Angular upgrade + CODEUI-2 + lint
+  after the page batches (Jarvis wants it sent to him). Balance tasks (fu-26/27/28) wait for the fu-39 sim run.
+  Paid art (fu-31) needs a separate owner OK. Wave layout w6-w10 accepted by Jarvis.
+- w6 lanes running (each on lane/<id> from wave/w6): fu-7 slot-1, fu-36 slot-2, fu-11 slot-3, fu-9 slot-4,
+  fu-15 slot-5, fu-13 slot-6. Queued for w6: fu-5, fu-6, fu-8, fu-39, then fu-41 last (lockfile change).
+  Merge worktree: slot-8 (doc merges only, no node_modules); lane merges with code go there too, gate in a free slot.
 
 - w5: `a-triage` merged into wave/w5 (92c86d4), then wave/w4 merged in (9a7fe9a). Gate in slot-2 (detached at
   9a7fe9a): 1381/1381 SUCCESS, `EXIT 0`. Docs only: docs/audit/2026-10/RANKED.md, QUESTIONS.md. Reported ready-to-merge.

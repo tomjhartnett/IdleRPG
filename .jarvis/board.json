@@ -65,7 +65,7 @@
       "id": "w5",
       "goalId": "g-audit",
       "index": 5,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w6",
@@ -563,10 +563,10 @@
         "src/app/services/tutorial.service.ts",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B3. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B3. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-1 on lane/fu-7."
     },
     {
       "id": "fu-8",
@@ -592,10 +592,10 @@
         "src/app/components/combat-page/**",
         "src/app/components/combat-fx/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-4 on lane/fu-9."
     },
     {
       "id": "fu-10",
@@ -625,10 +625,10 @@
         "src/app/services/game-save*.spec.ts",
         "src/app/utils/item-serialization*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-3 on lane/fu-11."
     },
     {
       "id": "fu-12",
@@ -655,10 +655,10 @@
         "src/app/models/milestone-boss.model.ts",
         "src/app/components/rebirth-preview/rebirth-preview.component.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Owner questions (Q-23 for CORE-5): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Owner questions (Q-23 for CORE-5): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-6 on lane/fu-13."
     },
     {
       "id": "fu-14",
@@ -689,10 +689,10 @@
         "src/app/app.component.spec.ts",
         "src/styles.css"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Owner questions (Q-30 for the toast part): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-5 on lane/fu-15."
     },
     {
       "id": "fu-16",
@@ -1043,10 +1043,10 @@
         "src/app/simulation/balance-report.spec.ts",
         "src/app/simulation/sim-engine.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-2 on lane/fu-36."
     },
     {
       "id": "fu-37",
