@@ -84,6 +84,39 @@ describe('AudioService', () => {
     expect(svc.played.length).toBe(7);
   });
 
+  const drop = (rarity: string, outcome: string) => ({
+    type: 'loot', item: { name: 'x', rarity, level: 1, slot: 'weapon', iconPath: '' }, outcome } as any);
+
+  it('scales loot cues by rarity and silences discarded drops', () => {
+    events.emit(drop('Common', 'vaulted'));
+    events.emit(drop('Rare', 'pending'));
+    events.emit(drop('Epic', 'vaulted'));
+    events.emit(drop('Epic', 'equipped'));
+    events.emit(drop('Epic', 'discarded'));
+    events.emit(drop('Epic', 'absorbed'));
+    expect(svc.played).toEqual(['loot', 'lootRare', 'lootEpic', 'equip']);
+  });
+
+  it('rate limits loot cues above 1x', () => {
+    combat.speed = 5;
+    for (let i = 0; i < 20; i++) events.emit(drop('Epic', 'vaulted'));
+    expect(svc.played.length).toBe(6);
+    combat.speed = 1000;
+    clock = 5000;
+    events.emit(drop('Epic', 'vaulted'));
+    expect(svc.played.length).toBe(6);
+  });
+
+  it('cue plays caller sounds and toggleMute flips and persists', () => {
+    svc.cue('bounty'); svc.cue('purchase'); svc.cue('relicEquip');
+    expect(svc.played).toEqual(['bounty', 'purchase', 'relicEquip']);
+    svc.toggleMute();
+    expect(svc.enabled).toBeFalse();
+    expect(JSON.parse(localStorage.getItem('idleRpg_audio')!).enabled).toBeFalse();
+    svc.toggleMute();
+    expect(svc.enabled).toBeTrue();
+  });
+
   it('is a safe no-op without AudioContext', () => {
     const w = window as any;
     const saved = [w.AudioContext, w.webkitAudioContext];

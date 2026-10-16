@@ -6,6 +6,7 @@ import { CombatManagerService } from './combat-manager.service';
 
 export type SoundKind =
   | 'hit' | 'crit' | 'dodge' | 'monsterDeath' | 'playerDeath' | 'levelUp' | 'loot' | 'boss'
+  | 'lootRare' | 'lootEpic' | 'equip' | 'bounty' | 'purchase' | 'relicEquip'
   | 'achievement' | 'reforge' | 'fire' | 'frost' | 'heal' | 'ability';
 
 const STORAGE_KEY = 'idleRpg_audio';
@@ -60,6 +61,12 @@ export class AudioService implements OnDestroy {
   get enabled(): boolean { return this.enabled$.value; }
   get volume(): number { return this.volume$.value; }
 
+  // Header mute button: flips enabled and persists.
+  toggleMute(): void { this.setEnabled(!this.enabled); }
+
+  // Public cue entry for callers without a game event (bounty claim, purchase, relic equip).
+  cue(kind: 'bounty' | 'purchase' | 'relicEquip' | 'equip'): void { this.play(kind); }
+
   setEnabled(v: boolean): void {
     this.enabled$.next(!!v);
     this.applyVolume();
@@ -94,7 +101,18 @@ export class AudioService implements OnDestroy {
       case 'setPieceGained':
       case 'researchPurchased':
       case 'relicAscended': this.play('loot'); break;
+      case 'loot': this.lootCue(e as any); break;
     }
+  }
+
+  // Loot drop cue scaled by rarity; discarded/absorbed drops are silent. Rate limited like hits.
+  private lootCue(e: { item?: { rarity?: string }; outcome?: string }): void {
+    if (e.outcome === 'discarded' || e.outcome === 'absorbed') return;
+    const r = (e.item?.rarity ?? '').toLowerCase();
+    const kind: SoundKind = e.outcome === 'equipped' ? 'equip'
+      : /legend|mythic|unique|epic/.test(r) ? 'lootEpic'
+      : /rare/.test(r) ? 'lootRare' : 'loot';
+    this.limited(kind);
   }
 
   /** Polls the combat manager's recent arrays; each entry sounds once. */
@@ -128,7 +146,9 @@ export class AudioService implements OnDestroy {
     else this.play('ability');
   }
 
-  private hitSound(kind: SoundKind): void {
+  private hitSound(kind: SoundKind): void { this.limited(kind); }
+
+  private limited(kind: SoundKind): void {
     const speed = (this.combat as any)?.speed ?? 1;
     if (speed >= 1000) return;
     if (speed > 1) {
@@ -267,6 +287,24 @@ export class AudioService implements OnDestroy {
       case 'frost':
         arp([2093, 1760, 2637], 0.05, 'sine', 0.3, 0.12);
         this.noise(ctx, out, { dur: 0.25, freq: 6000, filter: 'highpass', gain: 0.1 });
+        break;
+      case 'lootRare': arp([1175, 1568, 2093], 0.06, 'sine', 0.22, 0.18); break;
+      case 'lootEpic':
+        arp([1047, 1319, 1568, 2093], 0.07, 'triangle', 0.3, 0.2);
+        this.tone(ctx, out, { type: 'sine', f0: 3136, at: 0.3, dur: 0.4, gain: 0.1 });
+        break;
+      case 'equip':
+        this.noise(ctx, out, { dur: 0.07, freq: 1800, gain: 0.2 });
+        this.tone(ctx, out, { type: 'triangle', f0: 330, f1: 520, dur: 0.1, gain: 0.15 });
+        break;
+      case 'bounty': arp([659, 880, 1175], 0.07, 'square', 0.18, 0.1); break;
+      case 'purchase':
+        this.tone(ctx, out, { type: 'sine', f0: 1568, dur: 0.08, gain: 0.15 });
+        this.tone(ctx, out, { type: 'sine', f0: 2093, at: 0.07, dur: 0.15, gain: 0.15 });
+        break;
+      case 'relicEquip':
+        this.tone(ctx, out, { type: 'triangle', f0: 392, f1: 784, dur: 0.35, gain: 0.2 });
+        this.tone(ctx, out, { type: 'sine', f0: 1175, at: 0.2, dur: 0.4, gain: 0.12 });
         break;
       case 'heal': arp([587, 740, 880], 0.08, 'sine', 0.3, 0.2); break;
       default:
