@@ -411,9 +411,9 @@
       "owns": [
         "docs/audit/2026-10/code-ui.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Read-only on src; no dependency changes. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause at WIP bd3f8e4 on lane/a-code-ui (slot-4): 9 findings so far (P1 1, P2 6, P3 2), Not covered list filled; resume to finish the uncovered items, then merge. Relaunched from WIP after the redeploy (2026-10-15)."
+      "notes": "Read-only on src; no dependency changes. Owner fast-track, approved. Jarvis dec_a2fa790f. Parked by owner pause at WIP bd3f8e4 on lane/a-code-ui (slot-4): 9 findings so far (P1 1, P2 6, P3 2), Not covered list filled; resume to finish the uncovered items, then merge. Relaunched from WIP after the redeploy (2026-10-15). Merged into wave/w4 (20c2a63). 12 findings: P1 1, P2 6, P3 5."
     },
     {
       "id": "a-tests",
@@ -467,9 +467,9 @@
       "owns": [
         "angular.json"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From the 2026-10-15 disk cleanup: .angular/cache was ~35.5 GB of 39 GB. Runs only once approved and the project resumes. Approved by Jarvis (dec_1a687a2f). Lane in slot-3 on lane/fu-3."
+      "notes": "From the 2026-10-15 disk cleanup: .angular/cache was ~35.5 GB of 39 GB. Runs only once approved and the project resumes. Approved by Jarvis (dec_1a687a2f). Lane in slot-3 on lane/fu-3. Merged into wave/w4 (c4d2927, commit 052e637); ng build OK. Gate runs with the wave."
     }
   ]
 }
