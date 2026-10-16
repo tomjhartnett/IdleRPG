@@ -37,6 +37,22 @@ describe('CombatDisplayComponent', () => {
     expect(el().querySelector('.recovering-overlay')!.textContent).toContain('2s');
   });
 
+  it('names the killer and resume countdown in the overlay', () => {
+    c.phase = 'recovering'; c.recoveryRemaining = 2;
+    fixture.detectChanges();
+    const txt = el().querySelector('.recovering-overlay')!.textContent!;
+    expect(txt).toContain('Defeated by Banshee');
+    expect(txt).toContain('Resuming in');
+  });
+
+  it('Skip button emits retryClicked', () => {
+    c.phase = 'recovering'; c.recoveryRemaining = 2;
+    let n = 0; c.retryClicked.subscribe(() => n++);
+    fixture.detectChanges();
+    (el().querySelector('.recovering-overlay .skip-btn') as HTMLButtonElement).click();
+    expect(n).toBe(1);
+  });
+
   it('renders the boss gate banner and boss frame', () => {
     c.isBossGated = true; c.gateBossName = 'Gnarlfang'; c.gateLevel = 25; c.monsterRarity = 'Boss';
     fixture.detectChanges();
