@@ -423,9 +423,9 @@
       "owns": [
         "docs/audit/2026-10/tests.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Coverage output stays in git-ignored /coverage. Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Coverage output stays in git-ignored /coverage. Owner fast-track, approved. Jarvis dec_a2fa790f. Merged into wave/w4. 11 findings: P1 3, P2 5, P3 3. Coverage run disconnected at spec 50/1379 (ping timeout), so no coverage numbers (TEST-1)."
     },
     {
       "id": "a-triage",
