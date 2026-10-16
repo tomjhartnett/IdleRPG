@@ -5,7 +5,30 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## STOPPED for station redeploy (urgent), 2026-10-16, end of w6. START HERE
+## STOPPED for the night (Jarvis), 2026-10-16: w6 gated, ready-to-merge sent. START HERE
+
+- master = f9d197d (w5). **`wave/w6` head 8045f6f** (slot-8, merge worktree). w6-layout-fix merged (6232e48 +
+  3398807: `.encounter-region app-encounter-panel` back to `height: 100%`; fu-9's 91d752a had made it min-height).
+- **Gate at 8045f6f** (slot-1, detached): 1422 SUCCESS, 47 skipped (40 are fu-39's opt-in late-game sim specs),
+  `EXIT 0`; .jarvis/gate.log updated. **e2e at 8045f6f: 66 passed (6.1m)**, the 5 layout failures are gone.
+- `ready-to-merge` for w6 sent (push off, no PR). The merge waits on the owner's Inbox. On
+  `[jarvis] merge approved for w6`: `git fetch . wave/w6:master` (ff), EXIT 0 at 8045f6f stands for master (no re-gate),
+  merge master into claude/overhaul, set w6 `done` on the board, report `wave-done` for w6.
+- **`wave/w7` is cut** from wave/w6 at 5179751 (before the layout-fix merge): first run `git merge wave/w6` on wave/w7
+  (merge, never rebase) to pick up 8045f6f. No w7 lane has started; every w7 task is `approved`, wave w7 `planned`.
+- Empty lane branches made for w7 (no commits, at 5179751; switched but no lane ran): slot-2 `lane/fu-17`, slot-3
+  `lane/fu-20`, slot-4 `lane/fu-26`, slot-5 `lane/fu-27`. Reuse them: `git merge --ff-only wave/w7` after the step
+  above, then launch. Their node_modules are still Material 13: run `npm ci` first, one slot at a time (the hook
+  serializes installs machine-wide: "another install is running" means retry later). slot-1 has Material 14.2.
+- w7 plan: P1s first (fu-17 B13, fu-20 B16, fu-26 B22, fu-27 B23, fu-38 B34), then fu-10, -12, -16, -18, -19, -21,
+  -22, -30, -31 (no paid art), -37, -43, -45. Notes for briefs: B16 mentions a header vault entry, but header is fu-16's:
+  fu-20 must not edit header (run fu-16 first or split). B22 mentions tutorial levels outside fu-26's owns: report if
+  needed. fu-10 owns encounter-panel; keep the panel's fixed-height box (layout.spec).
+- Slots at stop, all clean: slot-1 detached 8045f6f, slot-2..5 as above, slot-6 lane/fu-13, slot-7 detached 5009a1a,
+  slot-8 wave/w6. Leftovers check: only slot-1..8 plus loose *.log files; no orphan folders, no prunable entries, no
+  locks. No IdleRPG node/chrome process running, nothing listening on 4500. Push off.
+
+## (history) STOPPED for station redeploy (urgent), 2026-10-16, end of w6
 
 - master = f9d197d (w5). `wave/w6` head **5179751** (slot-8, merge worktree, no node_modules). Every w6 task is merged
   and `done` on the board: fu-36, fu-9, fu-5, fu-13, fu-7, fu-11 (113/113), fu-8 (PM fixed a decorator slip, 25/25),
