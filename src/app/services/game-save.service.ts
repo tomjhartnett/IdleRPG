@@ -1,5 +1,5 @@
 import { Injectable, Injector, OnDestroy } from '@angular/core';
-import { SaveLoadService, SaveData, CURRENT_VERSION, SAVE_KEY_PREFIX, TAB_ID } from './save-load.service';
+import { SaveLoadService, SaveData, CURRENT_VERSION, SAVE_KEY_PREFIX, TAB_ID, validateSaveShape } from './save-load.service';
 import { PlayerManagementService } from './player-management.service';
 import { CombatManagerService } from './combat-manager.service';
 import { RelicManagerService } from './relic-manager.service';
@@ -14,12 +14,36 @@ import { AchievementService } from './achievement.service';
 import { RecordsService } from './records.service';
 import { OfflineProgressService } from './offline-progress.service';
 import { take, Subject, Observable } from 'rxjs';
-import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
+import { serializeItem, deserializeItem, SerializedItem, validateSerializedItem } from '../utils/item-serialization';
+import type { Item } from '../models/item.model';
 import { serializeVault, deserializeVault } from '../models/set-vault.model';
 import { BackendApiService } from './backend-api.service';
 import { environment } from '../../environments/environment';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
+
+/** Result of applying a save to the live game: ok, or a message the caller can show. */
+export type ApplyResult = { ok: true } | { ok: false; error: string };
+
+/** A save that passed validation: numbers clamped, collections checked, items already built. */
+interface PreparedSave {
+  data: SaveData;
+  items: Array<[string, Item]>;
+}
+
+const MAX_LEVEL = 100000;
+const clampNum = (v: unknown, min: number, max: number = Number.MAX_SAFE_INTEGER): number =>
+  typeof v === 'number' && isFinite(v) ? Math.min(max, Math.max(min, v)) : min;
+const isPlain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const cleanNumberMap = (v: unknown): Record<string, number> => {
+  const out: Record<string, number> = {};
+  if (isPlain(v)) {
+    for (const [k, n] of Object.entries(v)) {
+      if (typeof n === 'number' && isFinite(n)) out[k] = Math.max(0, n);
+    }
+  }
+  return out;
+};
 
 @Injectable({
   providedIn: 'root'
@@ -250,9 +274,100 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
   }
 
   /**
-   * Apply loaded save data to game state
+   * Validate a save and build everything that can fail (items) WITHOUT touching game state.
+   * Returns the cleaned save, or an error message. Missing fields stay allowed (old saves).
    */
-  applySaveData(saveData: SaveData): void {
+  private prepareSave(saveData: SaveData): PreparedSave | string {
+    const shapeError = validateSaveShape(saveData);
+    if (shapeError) return shapeError;
+    const src: any = saveData;
+
+    const relics: any[] = src.relics ?? [];
+    for (const r of relics) {
+      if (!isPlain(r) || typeof r['id'] !== 'string') return 'Save file has an invalid relic entry.';
+      for (const k of ['level', 'xp', 'xpToNext']) {
+        if (r[k] !== undefined && !(typeof r[k] === 'number' && isFinite(r[k] as number))) return 'Save file has an invalid relic value.';
+      }
+    }
+
+    const vault = src.setVault;
+    if (vault !== undefined && vault !== null) {
+      if (!isPlain(vault)) return 'Save file has invalid set vault data.';
+      if (vault['sets'] !== undefined && vault['sets'] !== null) {
+        if (!isPlain(vault['sets'])) return 'Save file has invalid set vault data.';
+        if (Object.values(vault['sets']).some(slots => !isPlain(slots))) return 'Save file has invalid set vault data.';
+      }
+    }
+
+    const items: Array<[string, Item]> = [];
+    for (const entry of (src.player.inventory?.slots ?? []) as any[]) {
+      if (entry === null || entry === undefined) continue;
+      if (!isPlain(entry)) return 'Save file has an invalid inventory slot.';
+      if (!entry['item']) continue;
+      if (typeof entry['slot'] !== 'string') return 'Save file has an inventory slot with no name.';
+      const problem = validateSerializedItem(entry['item']);
+      if (problem) return `Save file has a damaged item (${problem}).`;
+      try {
+        items.push([entry['slot'], deserializeItem(entry['item'] as SerializedItem)]);
+      } catch (e) {
+        return `Save file has a damaged item (${e instanceof Error ? e.message : String(e)}).`;
+      }
+    }
+
+    const data: SaveData = {
+      ...saveData,
+      player: {
+        ...saveData.player,
+        level: clampNum(saveData.player.level, 1, MAX_LEVEL),
+        xp: clampNum(saveData.player.xp, 0),
+        skillPoints: clampNum(saveData.player.skillPoints, 0)
+      },
+      gold: clampNum(saveData.gold, 0),
+      totalKills: clampNum(saveData.totalKills, 0),
+      highestMonsterLevelKilled: clampNum(saveData.highestMonsterLevelKilled, 0),
+      bestiary: cleanNumberMap(saveData.bestiary),
+      relics,
+      relicMaterials: clampNum(saveData.relicMaterials, 0),
+      highestReforgeRank: clampNum(saveData.highestReforgeRank, 0),
+      setTokens: clampNum(saveData.setTokens, 0),
+      researchCredits: clampNum(saveData.researchCredits, 0),
+      researchUpgrades: cleanNumberMap(saveData.researchUpgrades)
+    };
+    return { data, items };
+  }
+
+  /**
+   * Apply loaded save data to game state, all or nothing. The save is validated first, so a
+   * malformed file is refused before anything changes; if applying still fails part-way the
+   * previous state is put back. Returns a typed result the caller can show.
+   */
+  applySaveData(saveData: SaveData): ApplyResult {
+    const prepared = this.prepareSave(saveData);
+    if (typeof prepared === 'string') {
+      console.error('Refusing to apply save:', prepared);
+      return { ok: false, error: prepared };
+    }
+
+    let snapshot: PreparedSave | null = null;
+    try {
+      const before = this.prepareSave(this.createSaveData());
+      if (typeof before !== 'string') snapshot = before;
+    } catch { /* no snapshot: validation above is the main guard */ }
+
+    try {
+      this.applyPrepared(prepared);
+      return { ok: true };
+    } catch (error) {
+      console.error('Applying save failed, restoring previous state:', error);
+      if (snapshot) {
+        try { this.applyPrepared(snapshot); } catch (e) { console.error('Could not restore previous state:', e); }
+      }
+      return { ok: false, error: 'The save is damaged and could not be loaded.' };
+    }
+  }
+
+  private applyPrepared(prepared: PreparedSave): void {
+    const saveData = prepared.data;
     // Restore player data
     const player = this.playerService.player;
     const inventory = player.inventorySet;
@@ -275,14 +390,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     inventory.slots.clear();
 
     // Restore inventory items
-    if (saveData.player.inventory?.slots) {
-      saveData.player.inventory.slots.forEach((slotData: any) => {
-        if (slotData.item) {
-          const item = deserializeItem(slotData.item as SerializedItem);
-          inventory.slots.set(slotData.slot, item);
-        }
-      });
-    }
+    prepared.items.forEach(([slotName, item]) => inventory.slots.set(slotName, item));
     // TODO: Full implementation would restore actual items with item generator
 
     // Restore progression
@@ -553,7 +661,11 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
              const serverTs = serverSave.timestamp || 0;
              const localTs = local?.timestamp || 0;
              if (serverTs > localTs) {
-               this.applySaveData(serverSave);
+               const applied = this.applySaveData(serverSave);
+               if (!applied.ok) {
+                 console.warn(`Ignored backend save for slot ${slot}: ${applied.error}`);
+                 return;
+               }
                super.save(slot);
                console.log(`Applied backend save for slot ${slot} (server newer).`);
              }
