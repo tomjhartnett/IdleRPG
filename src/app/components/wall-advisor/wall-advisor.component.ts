@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { AdviceOption, WallAdvice, WallAdvisorService } from '../../services/wall-advisor.service';
 import { EncounterService } from '../../services/encounter.service';
 import { MONSTER_AFFIXES } from '../../models/monster-affix.model';
+import { bossZoneForMilestone } from '../../engine/zones';
 import { RebirthPreviewComponent } from '../rebirth-preview/rebirth-preview.component';
 
 /** Card shown after repeated deaths on one boss gate: what beat you and ranked ways forward. */
@@ -22,7 +23,10 @@ export class WallAdvisorComponent implements OnDestroy {
     this.sub = advisor.advice$.subscribe(a => { this.advice = a; });
   }
 
+  // Gate boss for this level (advice.bossName can be the current regular monster).
   /** Icon for a counter description, matched back to its affix. */
+  gateBossName(a: WallAdvice): string { return bossZoneForMilestone(a.gateLevel).bossName; }
+
   affixIcon(counters: string): string | null {
     const a = Object.values(MONSTER_AFFIXES).find(x => x.counters === counters);
     return a ? `assets/gen/ui/afx_${a.id}.webp` : null;
