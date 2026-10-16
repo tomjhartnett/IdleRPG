@@ -84,7 +84,7 @@ describe('MainMenuComponent', () => {
     saveSlotService.importSlot.and.resolveTo({ ok: false, error: 'bad file' });
     const input = document.createElement('input');
     Object.defineProperty(input, 'files', { value: [new File(['x'], 'x.json')] });
-    await component.onImportFile(0, { target: input } as any);
+    await component.onImportFile(1, { target: input } as any);
     expect(component.notice?.error).toBeTrue();
     expect(component.notice?.text).toContain('bad file');
   });
