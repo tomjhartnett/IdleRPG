@@ -82,8 +82,6 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
 
     this.preview = null;
     this.combatService.performRebirth();
-    this.combatService.resetCombatState();
-    this.combatService.generateMonster();
   }
 
   dismissRecovery(): void {

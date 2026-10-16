@@ -34,21 +34,21 @@ export interface BossReward {
 }
 
 /**
- * Check if player is at a milestone boss level (every 50 levels)
+ * Check if player is at a milestone boss level (every 25 levels)
  */
 export function isMilestoneBossLevel(level: number): boolean {
   return level > 0 && level % 25 === 0;
 }
 
 /**
- * Check if player is at a regular boss level (every 50 levels)
+ * Check if player is at a regular boss level (every 25 levels)
  */
 export function isRegularBossLevel(level: number): boolean {
   return isMilestoneBossLevel(level);
 }
 
 /**
- * Check if player should encounter any type of boss (every 50 levels)
+ * Check if player should encounter any type of boss (every 25 levels)
  */
 export function isBossLevel(level: number): boolean {
   return isMilestoneBossLevel(level);
