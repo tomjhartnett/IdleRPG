@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {AfterViewChecked, Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 import {Item} from "../../models/item.model";
 import {rarityColor, rarityLabel} from "../../pipes/rarity";
 import {assetUrl} from "../../data/art";
@@ -10,7 +10,51 @@ import {PlayerManagementService} from "../../services/player-management.service"
   templateUrl: './tooltip.component.html',
   styleUrls: ['./tooltip.component.css']
 })
-export class TooltipComponent implements OnInit {
+const TIP_GAP = 10;
+const TIP_MARGIN = 8;
+const COMPARE_STATS = ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit'];
+
+/**
+ * Places a tooltip box next to the pointer and keeps it inside the viewport:
+ * flips to the left / above the pointer when it would overflow, then clamps to the margin.
+ */
+export function computeTooltipPosition(mouseX: number, mouseY: number, width: number, height: number,
+                                       viewW: number, viewH: number): {left: number, top: number} {
+  let left = mouseX + TIP_GAP;
+  if (left + width + TIP_MARGIN > viewW) left = mouseX - TIP_GAP - width;
+  let top = mouseY + TIP_GAP;
+  if (top + height + TIP_MARGIN > viewH) top = mouseY - TIP_GAP - height;
+  left = Math.max(TIP_MARGIN, Math.min(left, viewW - width - TIP_MARGIN));
+  top = Math.max(TIP_MARGIN, Math.min(top, viewH - height - TIP_MARGIN));
+  return {left, top};
+}
+
+export class TooltipComponent implements OnInit, AfterViewChecked {
+
+  @ViewChild('box') box?: ElementRef<HTMLElement>;
+  /** Compare against the equipped piece (off for tooltips that already show the equipped item). */
+  @Input() compare = true;
+
+  /** Stat deltas of the hovered item versus the item worn in the same slot (empty when it is the worn item). */
+  get comparison(): {stat: string, delta: number}[] {
+    if (!this.compare || !this.item) return [];
+    const worn = this.playerService?.playerSet?.slots.get(this.item.slot);
+    if (!worn || worn === this.item) return [];
+    return COMPARE_STATS
+      .map(stat => ({stat, delta: Math.round(this.item.getStatValue(stat) - worn.getStatValue(stat))}))
+      .filter(d => d.delta !== 0);
+  }
+
+  ngAfterViewChecked() {
+    const el = this.box?.nativeElement;
+    if (!el || this.mouseX === undefined || this.mouseY === undefined) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    el.style.maxHeight = (vh - 16) + 'px';
+    const pos = computeTooltipPosition(this.mouseX, this.mouseY, el.offsetWidth, el.offsetHeight, vw, vh);
+    el.style.left = pos.left + 'px';
+    el.style.top = pos.top + 'px';
+  }
+
 
   @Input() item!: Item;
   @Input() showPercents = false;
