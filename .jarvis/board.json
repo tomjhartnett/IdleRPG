@@ -467,9 +467,9 @@
       "owns": [
         "angular.json"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From the 2026-10-15 disk cleanup: .angular/cache was ~35.5 GB of 39 GB. Runs only once approved and the project resumes. Approved by Jarvis (dec_1a687a2f)."
+      "notes": "From the 2026-10-15 disk cleanup: .angular/cache was ~35.5 GB of 39 GB. Runs only once approved and the project resumes. Approved by Jarvis (dec_1a687a2f). Lane in slot-3 on lane/fu-3."
     }
   ]
 }
