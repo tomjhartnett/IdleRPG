@@ -64,33 +64,19 @@
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
 }
 
-.arrow-right {
-  transform: translateY(-50%);
+/* The wrapper sits on the target edge facing the card; the glyph points right and is rotated toward the target. */
+.pointer-arrow span {
+  display: block;
+  line-height: 1;
 }
-
-.arrow-left {
-  transform: translateY(-50%) rotate(180deg);
-  left: auto !important;
-  right: calc(100% - var(--left) + 10px);
-}
-
-.arrow-bottom {
-  transform: translateX(-50%) rotate(90deg);
-  top: auto !important;
-  bottom: calc(100% - var(--top) + 10px);
-}
-
-.arrow-top {
-  transform: translateX(-50%) rotate(-90deg);
-}
+.arrow-right { transform: translate(-100%, -50%); }
+.arrow-left { transform: translate(0, -50%) rotate(180deg); }
+.arrow-top { transform: translate(-50%, 0) rotate(-90deg); transform-origin: center; }
+.arrow-bottom { transform: translate(-50%, -100%) rotate(90deg); transform-origin: center; }
 
 @keyframes bounce {
-  0%, 100% {
-    transform: translateY(-50%) translateX(0);
-  }
-  50% {
-    transform: translateY(-50%) translateX(10px);
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 .tutorial-tooltip {
@@ -116,26 +102,6 @@
     opacity: 1;
     transform: scale(1);
   }
-}
-
-.position-top {
-  transform: translate(-50%, -100%);
-  margin-top: -20px;
-}
-
-.position-bottom {
-  transform: translate(-50%, 0);
-  margin-top: 20px;
-}
-
-.position-left {
-  transform: translate(-100%, -50%);
-  margin-left: -20px;
-}
-
-.position-right {
-  transform: translate(0, -50%);
-  margin-left: 20px;
 }
 
 .tooltip-header {
