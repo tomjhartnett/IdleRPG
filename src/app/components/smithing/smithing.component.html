@@ -1,31 +1,37 @@
 <div class="smithing-page">
   <h1 class="page-title">Smithing Upgrades</h1>
-  <p class="description">
-    Spend the Gold you earn from defeating monsters to reinforce your gear!
-    Each reinforcement level boosts all of that item’s stats by 10%.
-    Select an item below to preview its next upgrade, see the Gold cost,
-    and get an instant breakdown of DPS &amp; EHP gains.
-  </p>
+  <details class="description">
+    <summary>How smithing works</summary>
+    <p>
+      Spend the gold you earn to reinforce your gear. Each reinforcement level boosts all of that item's stats by 10%.
+      Select an item to preview its next upgrade, see the gold cost, and see the DPS and EHP gain.
+    </p>
+  </details>
 
-  <div class="gold-count">Gold (from kills): {{ gold.toFixed(0) }}</div>
+  <div class="gold-count">Gold: {{ gold.toFixed(0) }}</div>
 
   <div class="smithing-grid">
     <div class="smithing-row" *ngFor="let row of slotRows; trackBy: trackByIndex">
-      <div
-        *ngFor="let item of row; trackBy: trackByIndex"
+      <button type="button"
+        *ngFor="let item of row; trackBy: trackByIndex; let i = index"
         class="smithing-slot"
+        [disabled]="!item"
+        [attr.aria-label]="slotLabel(item ? item.slot : 'Slot', item)"
+        [attr.aria-pressed]="item === selectedItem"
+        [title]="item ? item.name : 'Empty slot'"
         [class.selected]="item === selectedItem"
         [class.empty]="!item"
         (click)="item && selectItem(item)"
       >
         <app-inventory-slot [item]="item"></app-inventory-slot>
         <div *ngIf="item" class="smithing-level">+{{ item.reinforceLevel || 0 }}<span *ngIf="item.reforgeRank" class="smithing-star"> ★{{ item.reforgeRank }}</span></div>
-      </div>
+      </button>
     </div>
   </div>
 
   <div *ngIf="selectedItem" class="smithing-details">
-    <h3>Upgrade Preview</h3>
+    <div class="smithing-feedback" role="status" aria-live="polite" *ngIf="feedback">{{ feedback }}</div>
+    <h3>Upgrade Preview: {{ selectedItem.name }} (+{{ selectedItem.reinforceLevel || 0 }})</h3>
     <div class="upgrade-cost">
       Upgrade to +{{ selectedItem.reinforceLevel + 1 }}
       (Cost: {{ getUpgradeCost(selectedItem).toFixed(0) }} Gold)
@@ -40,16 +46,18 @@
     <button
       class="upgrade-btn"
       [disabled]="gold < getUpgradeCost(selectedItem)"
-      (click)="upgradeSelectedItem()"
+      (click)="buy(1)"
+      [title]="disabledReason(selectedItem, 1)"
     >
-      <img class="cur-icon" src="/assets/gen/relics/cur_reforge.webp" alt="Anvil" width="20" height="20"> Upgrade Item
+      <img class="cur-icon" src="/assets/gen/relics/cur_reforge.webp" alt="Anvil" width="20" height="20"> Upgrade ({{ getUpgradeCost(selectedItem).toFixed(0) }} Gold)
     </button>
-    <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem, 10) < 10" (click)="upgradeSelectedItemBy(10)">
+    <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem, 10) < 10" [title]="disabledReason(selectedItem, 10)" (click)="buy(10)">
       x10 ({{ getBulkCost(selectedItem, 10) }} Gold)
     </button>
-    <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem) < 1" (click)="upgradeSelectedItemBy('max')">
-      Max ({{ affordableLevels(selectedItem) }} levels)
+    <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem) < 1" [title]="affordableLevels(selectedItem) < 1 ? disabledReason(selectedItem, 1) : ''" (click)="buy('max')">
+      Max ({{ affordableLevels(selectedItem) }} {{ affordableLevels(selectedItem) === 1 ? 'level' : 'levels' }})
     </button>
+    <p class="reason" *ngIf="disabledReason(selectedItem, 1)">{{ disabledReason(selectedItem, 1) }}</p>
     <p class="carry-note">Reinforcement stays with the item. A replacement keeps its own level.</p>
   </div>
 </div>
