@@ -3,8 +3,9 @@ import { Subscription, interval } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
 import { AchievementService } from '../../services/achievement.service';
 import { Achievement } from '../../models/achievement.model';
+import { compactNumber } from '../../pipes/compact-number.pipe';
 import { RecordsService } from "../../services/records.service";
-import { Bounty, nextTierGoal, readyTiers, rewardFor, tierProgress } from '../../models/bounty.model';
+import { Bounty, MAX_TIERS, nextTierGoal, readyTiers, rewardFor, tierProgress } from '../../models/bounty.model';
 
 @Component({
   selector: 'app-journal',
@@ -14,6 +15,12 @@ import { Bounty, nextTierGoal, readyTiers, rewardFor, tierProgress } from '../..
 export class JournalComponent implements OnInit, OnDestroy {
   tab: 'bounties' | 'achievements' | 'records' = 'bounties';
   countdown = '';
+  readonly maxTiers = MAX_TIERS;
+  // Achievement list filter.
+  achFilter: 'all' | 'locked' | 'unlocked' = 'all';
+  // Last claim or reroll result, shown under the tabs for a few seconds.
+  feedback = '';
+  private feedbackTimer: ReturnType<typeof setTimeout> | null = null;
   private subs = new Subscription();
 
   constructor(public bounties: BountyService, public achievements: AchievementService, public records: RecordsService) {}
@@ -38,7 +45,60 @@ export class JournalComponent implements OnInit, OnDestroy {
     this.tick();
     this.subs.add(interval(1000).subscribe(() => this.tick()));
   }
-  ngOnDestroy(): void { this.subs.unsubscribe(); }
+  ngOnDestroy(): void {
+    this.subs.unsubscribe();
+    if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
+  }
+
+  private say(msg: string): void {
+    this.feedback = msg;
+    if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = setTimeout(() => { this.feedback = ''; this.feedbackTimer = null; }, 5000);
+  }
+  private rewardText(r: { gold?: number; credits?: number; relicExp?: number; setTokens?: number }): string {
+    const parts: string[] = [];
+    if (r.gold) parts.push('+' + compactNumber(r.gold) + ' gold');
+    if (r.credits) parts.push('+' + compactNumber(r.credits) + ' research');
+    if (r.relicExp) parts.push('+' + compactNumber(r.relicExp) + ' relic XP');
+    if (r.setTokens) parts.push('+' + r.setTokens + ' set token' + (r.setTokens > 1 ? 's' : ''));
+    return parts.join(', ');
+  }
+  claim(b: Bounty): void {
+    const tiers = readyTiers(b);
+    const r = rewardFor(b, Math.max(1, tiers));
+    if (this.bounties.claim(b.id)) this.say('Claimed ' + tiers + (tiers > 1 ? ' tiers' : ' tier') + ': ' + this.rewardText(r));
+  }
+  // Claim every ready bounty at once.
+  claimAll(): void {
+    let gold = 0, credits = 0, relicExp = 0, setTokens = 0, n = 0;
+    for (const b of this.bounties.all.filter(x => readyTiers(x) >= 1)) {
+      const r = rewardFor(b, readyTiers(b));
+      if (this.bounties.claim(b.id)) { n++; gold += r.gold ?? 0; credits += r.credits ?? 0; relicExp += r.relicExp ?? 0; setTokens += r.setTokens ?? 0; }
+    }
+    if (n) this.say('Claimed ' + n + ' bount' + (n > 1 ? 'ies' : 'y') + ': ' + this.rewardText({ gold, credits, relicExp, setTokens }));
+  }
+  reroll(b: Bounty): void {
+    if (this.bounties.reroll(b.id)) this.say('Bounty rerolled. That was your free reroll for this bounty slot today.');
+  }
+  // True when this bounty can't be rerolled only because the daily reroll is spent.
+  rerollUsed(b: Bounty): boolean { return !this.done(b) && !this.bounties.canReroll(b.id); }
+  get readyCount(): number { return this.bounties.all.filter(b => readyTiers(b) >= 1).length; }
+
+  get filteredAchievements(): Achievement[] {
+    const list = this.achievements.achievements;
+    if (this.achFilter === 'locked') return list.filter(a => !this.achievements.isUnlocked(a));
+    if (this.achFilter === 'unlocked') return list.filter(a => this.achievements.isUnlocked(a));
+    return list;
+  }
+  // Reward line for an achievement card.
+  achReward(a: Achievement): string {
+    const r = a.reward;
+    const parts: string[] = [];
+    if (r.skillPoints) parts.push(r.skillPoints + ' skill point' + (r.skillPoints > 1 ? 's' : ''));
+    if (r.gold) parts.push(compactNumber(r.gold) + ' gold');
+    if (r.credits) parts.push(compactNumber(r.credits) + ' research');
+    return parts.join(', ');
+  }
 
   private tick(): void {
     this.bounties.fill(); // rolls the daily when the date changes

@@ -69,4 +69,29 @@ describe('JournalComponent records and titles', () => {
     btns[0].click();
     expect(achievements.setTitle).toHaveBeenCalledWith(null);
   });
+
+  it('shows an achievement reward line and filters locked', () => {
+    const a1: any = { id: 'a', name: 'A', description: 'd', title: 'T', stat: 's', target: 5, reward: { skillPoints: 1, gold: 500, credits: 0 } };
+    const a2: any = { id: 'b', name: 'B', description: 'd', title: 'U', stat: 's', target: 1, reward: { skillPoints: 0, gold: 50, credits: 0 } };
+    achievements.achievements = [a1, a2];
+    achievements.isUnlocked = (a: any) => a.id === 'b';
+    c.tab = 'achievements';
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('.ach').length).toBe(2);
+    expect(c.achReward(a1)).toBe('1 skill point, 500 gold');
+    expect(el.textContent).toContain('Reward: 1 skill point');
+    c.achFilter = 'locked';
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.ach').length).toBe(1);
+    expect(c.filteredAchievements[0].id).toBe('a');
+  });
+
+  it('claim gives visible feedback', () => {
+    const b: any = { id: 'x', kind: 'kill', description: 'Slay', target: 5, progress: 10, daily: false };
+    (c.bounties as any).claim = jasmine.createSpy('claim').and.returnValue(true);
+    c.claim(b);
+    expect(c.feedback).toContain('Claimed 2 tiers');
+    expect(c.feedback).toContain('gold');
+  });
 });
