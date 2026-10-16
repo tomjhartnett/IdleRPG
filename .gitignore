@@ -52,3 +52,6 @@ e2e/report/
 # Jarvis station logs (local)
 .jarvis/gate.log
 .jarvis/gate-history.log
+
+# Audit harness scratch (build, drivers, shots)
+tools/audit/out/
