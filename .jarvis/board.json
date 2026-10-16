@@ -719,7 +719,7 @@
         "src/app/app.component.html",
         "src/app/services/player-management.service.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B13. Owner questions (Q-5, Q-10, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-11: app.component.ts loadGameFromUrl (~:276) must check the applySaveData result; on failure show save damaged and route to /menu. resetToNewGame ignores the result too.",
@@ -809,7 +809,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats. From fu-17: JRN-13 reforge button states and JRN-5 record-chip gating are in player-stats.",
       "after": [
         "fu-5",
         "fu-18",
@@ -875,7 +875,7 @@
         "src/app/simulation/sim-engine.spec.ts",
         "src/app/services/wall-advisor.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B22. Owner questions (Q-3; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: PARKED on Jarvis question (owns extension: smithing 100->50 also in tutorial.service.ts:99, combat-manager.service.ts:504, player-management.service.spec.ts, fixture specs). Code at lane/fu-26 8e30367, untested. Unparked: owns extension approved by Jarvis dec_9926be51 (combat-manager.service.ts line 504 only; wall-advisor.service.spec.ts added since it is outside fu-43). Same lane after fu-17 merges; then PM re-runs late-game sim seeds 3 and 4.",
