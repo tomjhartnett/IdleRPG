@@ -512,3 +512,17 @@ describe('Skills gate', () => {
     expect(on.timeSeconds).toBe(off.timeSeconds);
   });
 });
+
+describe('Balance invariants (fixed seeds, asserted)', () => {
+  it('keeps the three classes within a parity band on wall level and fights-to-60', () => {
+    const rows = classParity([1, 2, 3]);
+    const walls = rows.map(r => r.wallMedian);
+    const fights = rows.map(r => r.fightsMedian);
+    walls.forEach(w => expect(w).withContext('wall level floor').toBeGreaterThanOrEqual(WALL_FLOOR));
+    expect(Math.max(...walls) / Math.min(...walls)).withContext('wall spread').toBeLessThanOrEqual(WALL_SPREAD);
+    expect(Math.max(...fights) / Math.min(...fights)).withContext('fights-to-60 spread').toBeLessThanOrEqual(FIGHTS_SPREAD);
+  });
+});
+// Characterised 2026-10 at seeds 1-3: walls 50/50/100, fights-to-60 446/5871/267 (rogue is slow, a known
+// balance gap). Bands leave headroom; they catch regressions, not the current gap.
+const WALL_FLOOR = 40, WALL_SPREAD = 3, FIGHTS_SPREAD = 40;

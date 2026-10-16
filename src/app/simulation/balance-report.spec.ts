@@ -9,7 +9,7 @@ import { SimConfig, SimResult } from './sim-types';
  * balance changes can be eyeballed without launching the game. It is fast enough
  * (a few hundred ms) to leave switched on.
  *
- * Read it with:  npx ng test --watch=false 2>&1 | grep "\[BALANCE\]"
+ * Read it with:  BALANCE_REPORT=1 npx ng test --watch=false 2>&1 | grep "\[BALANCE\]"
  */
 
 function line(text = ''): void {
@@ -33,7 +33,11 @@ function summarise(label: string, r: SimResult): void {
   );
 }
 
-describe('Balance report', () => {
+const ENABLED = ((window as any).__karma__?.config?.args ?? []).includes('--balance-report');
+
+// Off by default (heavy sims, console noise, broke the coverage run - TEST-1/TEST-3).
+// Run:  BALANCE_REPORT=1 npx ng test --watch=false 2>&1 | grep "[BALANCE]"
+(ENABLED ? describe : xdescribe)('Balance report', () => {
   const BASE: Partial<SimConfig> = {
     targetLevel: 60,
     maxFights: 40_000,
