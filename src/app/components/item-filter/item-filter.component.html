@@ -7,10 +7,11 @@
       Auto-discard weaker items
     </label>
   </div>
-  <div class="checkbox" *ngIf="autoFilterItems">
-    <label>
-      <input type="checkbox" [ngModel]="autoEquipItems" (change)="autoEquip()">
+  <div class="checkbox" [class.disabled]="!autoFilterItems">
+    <label [attr.title]="autoFilterItems ? null : 'Needs auto-discard'">
+      <input type="checkbox" [ngModel]="autoEquipItems" (change)="autoEquip()" [disabled]="!autoFilterItems">
       Auto-equip upgrades (except Main Hand)
+      <span class="reason" *ngIf="!autoFilterItems">(needs auto-discard)</span>
     </label>
   </div>
   <div class="checkbox">
@@ -25,14 +26,14 @@
     <button type="button" *ngFor="let p of presetNames" class="preset-button"
             [class.active]="activePreset === p" [attr.aria-pressed]="activePreset === p"
             (click)="applyPreset(p)">{{ p }}</button>
-    <span class="preset-button custom" [class.active]="activePreset === 'Custom'">Custom</span>
+    <span class="custom-label" *ngIf="activePreset === 'Custom'">Custom weights</span>
   </div>
 
   <details class="advanced" *ngIf="autoFilterItems">
     <summary>Advanced: stat weights</summary>
     <div *ngFor="let weight of weights" class="row">
       <label [for]="'weight-' + weight.stat">{{ weight.stat }}:</label>
-      <input [id]="'weight-' + weight.stat" type="number" [(ngModel)]="weight.weight" (input)="changeWeights()" min="0" max="999">
+      <input [id]="'weight-' + weight.stat" type="number" [(ngModel)]="weight.weight" (input)="changeWeights()" min="0" max="999" step="1">
     </div>
   </details>
 </div>
