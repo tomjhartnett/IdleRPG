@@ -455,7 +455,7 @@ describe('Save migration v2 to v3', () => {
     expect(loaded.encounter).toBeNull();
     expect(loaded.setTokens).toBe(0);
     expect(loaded.researchCredits).toBe(0);
-    expect(loaded.player.inventory.slots[0].item.reforgeRank).toBe(0);
+    expect(loaded.player.inventory.slots[0]!.item!.reforgeRank).toBe(0);
   });
 
   it('keeps values that were already present', () => {
@@ -469,6 +469,6 @@ describe('Save migration v2 to v3', () => {
     localStorage.setItem('idleRpg_save_0', JSON.stringify(v2));
     const loaded = service.load(0)!;
     expect(loaded.setTokens).toBe(12);
-    expect(loaded.encounter).toEqual({ policy: 'Bold' });
+    expect(loaded.encounter).toEqual({ policy: 'Bold' } as never);
   });
 });
