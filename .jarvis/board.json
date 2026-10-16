@@ -1160,10 +1160,10 @@
         "src/app/components/wall-advisor/**",
         "src/app/components/next-goal/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a)."
+      "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a). Approved by Jarvis."
     }
   ]
 }
