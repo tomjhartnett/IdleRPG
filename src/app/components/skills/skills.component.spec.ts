@@ -61,6 +61,8 @@ describe('SkillsComponent', () => {
     pms.gold = 0;
     expect(component.canRespec).toBeFalse();
     pms.gold = component.respecCost;
+    component.respec(); // first click arms (CRAFT-11)
+    expect(pms.gold).toBe(component.respecCost);
     component.respec();
     expect(pms.gold).toBe(0);
     expect(pms.player.skillPoints).toBe(3);

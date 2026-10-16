@@ -53,7 +53,7 @@ describe('WallAdvisorComponent', () => {
     fixture.detectChanges();
     const t = el().textContent ?? '';
     expect(t).toContain('level 10');
-    expect(t).toContain('Gravelord');
+    expect(t).toContain(c.gateBossName(ADVICE)); // boss comes from the gate level, not advice.bossName
     expect(t).toContain('3 times');
     expect(t).toContain('What beat you');
     expect(t).toContain(MONSTER_AFFIXES.armored.counters);
