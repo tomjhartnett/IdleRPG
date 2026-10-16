@@ -637,7 +637,7 @@
       "owns": [
         "src/app/components/main-menu/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B8. Owner questions (Q-30 for ONB-5; Q-13 confirm style): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -1079,7 +1079,7 @@
         "e2e/**",
         "tools/smoke/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B34. Owner questions (Q-26 for TEST-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
