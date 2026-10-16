@@ -628,7 +628,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-3 on lane/fu-11."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-3 on lane/fu-11. Part 1 committed fbe7a94 (+merge ec210cf): CORE-1 metadata, CORE-2/10 applySaveData returns {ok}|{ok:false,error} with snapshot rollback, 5 MB import cap, migrateSave throws and load() falls back to backup, validateSerializedItem; TEST-4 spec. Specs not run by the lane (pool full): PM runs them. Part 2 (typing CORE-6/12/18) split to fu-45 (w7)."
     },
     {
       "id": "fu-12",
@@ -658,7 +658,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Owner questions (Q-23 for CORE-5): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-6 on lane/fu-13."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Owner questions (Q-23 for CORE-5): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-6 on lane/fu-13. Committed 9e36404 (+merge a991201): CORE-4 catch-up backlog (max 60 s per tick, cap 300 s, cleared on startLoop/halt), CORE-5 reinforcement carries over (Q-23 a), CORE-8 performRebirth resets combat and spawns, CORE-14 comments and dead methods. Specs not confirmed (pool full): PM runs them. Lane first edited the main checkout by mistake and reverted it; PM verified the main checkout clean."
     },
     {
       "id": "fu-14",
@@ -722,7 +722,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B13. Owner questions (Q-5, Q-10, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B13. Owner questions (Q-5, Q-10, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-11: app.component.ts loadGameFromUrl (~:276) must check the applySaveData result; on failure show save damaged and route to /menu. resetToNewGame ignores the result too.",
       "after": [
         "fu-13",
         "fu-15"
@@ -928,7 +928,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Owner questions (Q-31 for PLAY-7): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Owner questions (Q-31 for PLAY-7): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-13: state the catch-up policy in GAME_OVERVIEW section 14 (max 60 real s simulated per tick, backlog carried, cap 300 s, cleared on loop start/halt).",
       "after": [
         "fu-26"
       ]
@@ -1181,6 +1181,26 @@
         "fu-26"
       ],
       "notes": "Split from fu-15 (B11): files outside its owns. Follows Q-30 (a)+(d). w8 because fu-26 (w7) owns feature-unlock.service.ts. Split-off inside the audit set (Jarvis rule: board + next wave report)."
+    },
+    {
+      "id": "fu-45",
+      "waveId": "w7",
+      "title": "B7 part 2: save typing (CORE-6, CORE-12, CORE-18)",
+      "owns": [
+        "src/app/services/save-load.service.ts",
+        "src/app/services/game-save.service.ts",
+        "src/app/utils/item-serialization.ts",
+        "src/app/services/save-load*.spec.ts",
+        "src/app/services/game-save*.spec.ts",
+        "src/app/utils/item-serialization*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "after": [
+        "fu-11"
+      ],
+      "notes": "Split from fu-11 (B7 was planned as two lanes). Same owns as fu-11, so the next wave. Split-off inside the audit set (Jarvis rule: board + next wave report)."
     }
   ]
 }
