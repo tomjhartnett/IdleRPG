@@ -17,7 +17,8 @@ describe('MainMenuComponent', () => {
       'setCurrentSlot',
       'restoreBackup',
       'exportSlot',
-      'importSlot'
+      'importSlot',
+      'getCurrentSlotValue'
     ]);
 
     saveSpy.getAllSlots.and.returnValue([
@@ -156,5 +157,78 @@ describe('MainMenuComponent', () => {
   it('main menu scrolls on its own too', () => {
     const el = fixture.nativeElement.querySelector('.main-menu') as HTMLElement;
     expect(['auto', 'scroll']).toContain(getComputedStyle(el).overflowY);
+  });
+
+  describe('B8 menu fixes', () => {
+    const el = () => fixture.nativeElement as HTMLElement;
+    const fileInput = () => {
+      const input = document.createElement('input');
+      Object.defineProperty(input, 'files', { value: [new File(['x'], 'x.json')] });
+      return input;
+    };
+
+    it('ONB-3: importing over an existing save waits for a second click', async () => {
+      saveSlotService.importSlot.and.resolveTo({ ok: true });
+      await component.onImportFile(0, { target: fileInput() } as any);
+      expect(saveSlotService.importSlot).not.toHaveBeenCalled();
+      expect(component.pendingImport?.slot).toBe(0);
+      fixture.detectChanges();
+      expect(el().textContent).toContain('Replace this save');
+      await component.confirmImport();
+      expect(saveSlotService.importSlot).toHaveBeenCalled();
+      expect(component.pendingImport).toBeNull();
+    });
+
+    it('ONB-3: cancel keeps the save; empty slot imports straight away', async () => {
+      await component.onImportFile(0, { target: fileInput() } as any);
+      component.cancelImport();
+      expect(saveSlotService.importSlot).not.toHaveBeenCalled();
+      saveSlotService.importSlot.and.resolveTo({ ok: true });
+      await component.onImportFile(1, { target: fileInput() } as any);
+      expect(saveSlotService.importSlot).toHaveBeenCalled();
+    });
+
+    it('ONB-4: shows help text and notices clear themselves', () => {
+      jasmine.clock().install();
+      try {
+        expect(el().textContent).toContain('Export downloads a .json file');
+        saveSlotService.exportSlot.and.returnValue(true);
+        component.onExport(0);
+        expect(component.notice).not.toBeNull();
+        jasmine.clock().tick(6001);
+        expect(component.notice).toBeNull();
+      } finally { jasmine.clock().uninstall(); }
+    });
+
+    it('ONB-5: only the first empty slot is shown', () => {
+      saveSlotService.getAllSlots.and.returnValue([0, 1, 2, 3, 4].map(i => i === 0
+        ? { slot: 0, exists: true, metadata: { slot: 0, timestamp: Date.now(), playerLevel: 3, totalKills: 1 } }
+        : { slot: i, exists: false, metadata: null }) as any);
+      component.loadSlots();
+      fixture.detectChanges();
+      expect(el().querySelectorAll('.save-slot').length).toBe(2);
+      expect(component.hiddenEmptyCount).toBe(3);
+    });
+
+    it('ONB-7: verifies saved slots on load', () => {
+      expect(saveSlotService.loadSlot).toHaveBeenCalledWith(0);
+      expect(saveSlotService.loadSlot).not.toHaveBeenCalledWith(1);
+    });
+
+    it('ONB-7: announces when an older backup was used', () => {
+      const now = Date.now();
+      saveSlotService.getAllSlots.and.returnValue([
+        { slot: 0, exists: true, metadata: { slot: 0, timestamp: now, playerLevel: 3, totalKills: 1 } }
+      ] as any);
+      saveSlotService.loadSlot.and.returnValue({ timestamp: now - 3600_000 } as any);
+      component.ngOnInit();
+      expect(component.notice?.text).toContain('previous save');
+    });
+
+    it('ONB-6: Dev Tools is a corner link, not inline under the tagline', () => {
+      const btn = el().querySelector('.btn-dev') as HTMLElement;
+      expect(btn).toBeTruthy();
+      expect(getComputedStyle(btn).position).toBe('absolute');
+    });
   });
 });

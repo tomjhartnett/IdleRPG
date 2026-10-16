@@ -1,20 +1,18 @@
 <div class="main-menu" *ngIf="!showClassSelection">
   <div class="menu-container">
+    <button type="button" *ngIf="showDevTools" class="btn-dev" (click)="goToDevTools()">Dev Tools</button>
     <div class="hero-row" aria-hidden="true">
       <img *ngFor="let h of heroIds" class="hero-backdrop" [src]="heroUrl(h)" alt="" (error)="hideBroken($event)">
     </div>
     <h1 class="game-title">Idle RPG</h1>
     <p class="tagline">Push. Fall. Reforge. Return stronger.</p>
 
-    <div class="dev-tools-button" *ngIf="showDevTools">
-      <button type="button" class="btn-dev" (click)="goToDevTools()">Dev Tools</button>
-    </div>
-
     <div class="save-slots">
       <h2>Save Slots</h2>
+      <p class="slots-help">Export downloads a .json file; Import loads one into a slot.</p>
 
       <div class="slot-list">
-        <div *ngFor="let slot of saveSlots" class="save-slot"
+        <div *ngFor="let slot of visibleSlots" class="save-slot"
              [class.empty]="!slot.exists"
              [class.damaged]="slot.corrupt">
 
@@ -44,6 +42,9 @@
             </span>
           </div>
 
+          <div *ngIf="notice && notice.slot === slot.slot" class="slot-notice"
+               [class.error]="notice.error" role="status">{{ notice.text }}</div>
+
           <div class="slot-actions">
             <button type="button" *ngIf="slot.corrupt && slot.hasBackup" class="action-btn"
                     (click)="onRestoreBackup(slot.slot)">Restore backup</button>
@@ -65,10 +66,14 @@
             <button type="button" class="action-btn" (click)="cancelDelete()">Keep it</button>
           </div>
 
-          <div *ngIf="notice && notice.slot === slot.slot" class="slot-notice"
-               [class.error]="notice.error" role="status">{{ notice.text }}</div>
+          <div *ngIf="pendingImport && pendingImport.slot === slot.slot" class="confirm-delete" role="alertdialog">
+            <span>Replace this save with the imported file?</span>
+            <button type="button" class="action-btn danger" (click)="confirmImport()">Yes, replace</button>
+            <button type="button" class="action-btn" (click)="cancelImport()">Keep it</button>
+          </div>
         </div>
       </div>
+      <p class="slots-help" *ngIf="hiddenEmptyCount > 0">{{ hiddenEmptyCount }} more empty slot{{ hiddenEmptyCount === 1 ? '' : 's' }} appear as you fill these.</p>
     </div>
   </div>
 </div>
