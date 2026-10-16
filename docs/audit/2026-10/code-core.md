@@ -3,7 +3,7 @@
 - Scope: src/app/services, engine, models, utils, simulation, data (code, not art). Paths below are relative to src/app.
 - Method: read-only review by reading and grep (no tests run). Re-checked docs/overhaul/audit/core.md, persistence.md and progression.md (base 49636db) item by item. Most of that audit is fixed (the combat loop was rewritten); only items still true are carried as findings, the rest are in "Old audit status".
 - Base commit: 834a61f (wave/w4).
-- Counts: P0 0, P1 1, P2 7, P3 10 (18 findings).
+- Counts: P0 0, P1 1, P2 8, P3 9 (18 findings).
 
 ## Findings
 
