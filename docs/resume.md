@@ -56,7 +56,11 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
   sends design questions to Jarvis together.
 
-## g-audit w4 GATED, awaiting merge approval; w5 a-triage running (2026-10-15, after redeploy). Resume here
+## g-audit w4 ON MASTER; w5 a-triage running (2026-10-15, after redeploy). Resume here
+
+- w4 merge approved by Jarvis: master fast-forwarded 834a61f..bd1e189 (`git fetch . wave/w4:master`). Gate for master:
+  1381/1381 `EXIT 0` at f556513 (bd1e189 adds docs/resume.md only). Master merged into claude/overhaul (475a8d4).
+  Wave w4 done on the board.
 
 - `wave/w4` head **f556513**: all 17 w4 audits + fu-3 (angular.json `cli.cache.enabled=false`) + fu-4 merged.
   Gate in slot-2 (detached at f556513): 1381/1381 SUCCESS, `EXIT 0`. e2e 66/66 passed (6.5 min). Reported
