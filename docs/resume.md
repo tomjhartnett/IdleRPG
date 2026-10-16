@@ -56,7 +56,24 @@ w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (l
   runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
   sends design questions to Jarvis together.
 
-## g-audit w4 ON MASTER; w5 a-triage running (2026-10-15, after redeploy). Resume here
+## g-audit: w5 GATED (awaiting merge approval); w6 audit-fix wave starting (2026-10-15). Resume here
+
+- w5: `a-triage` merged into wave/w5 (92c86d4), then wave/w4 merged in (9a7fe9a). Gate in slot-2 (detached at
+  9a7fe9a): 1381/1381 SUCCESS, `EXIT 0`. Docs only: docs/audit/2026-10/RANKED.md, QUESTIONS.md. Reported ready-to-merge.
+  On approval: `git fetch . wave/w5:master`, merge master into claude/overhaul, report wave-done for w5.
+- Triage: 185 raw findings, 141 ranked (16 P1). 38 fix batches B1-B38 proposed as fu-5..fu-42. 31 owner questions
+  sent as ONE batched question (owner Inbox inb_0cb6570c). Parts of tasks that wait on a Q stay parked until Jarvis
+  relays the answer.
+- Jarvis approved all fix batches as a set (dec_eb44283f) except fu-41 (B37 dependency upgrade, Q-24) and the
+  backend-sync removal inside fu-35 (B31, Q-29 delete): those wait on the owner. A batch that grows past its owns, or
+  changes economy, art spend or game feel beyond its Q answer, goes back to Jarvis.
+- Wave layout (no overlapping owns within a wave; after-orders kept): w6 fu-5 B1, fu-6 B2, fu-7 B3, fu-8 B4, fu-9
+  B5, fu-11 B7, fu-13 B9, fu-15 B11, fu-36 B32, fu-39 B35. w7 fu-10, -12, -16, -17, -18, -19, -20, -21, -22, -26,
+  -27, -30, -31, -37, -38. w8 fu-14, -23, -25, -28, -29, -32, -35. w9 fu-24, -34, -42. w10 fu-33 (B29, all
+  components), fu-40 (B36). w11 fu-41 (B37). Batch text and IDs: docs/audit/2026-10/RANKED.md "Proposed fix batches".
+- wave/w6 is cut from wave/w5 (gate passed), pipelined.
+
+## (history) g-audit w4 ON MASTER; w5 a-triage running (2026-10-15, after redeploy). Resume here
 
 - w4 merge approved by Jarvis: master fast-forwarded 834a61f..bd1e189 (`git fetch . wave/w4:master`). Gate for master:
   1381/1381 `EXIT 0` at f556513 (bd1e189 adds docs/resume.md only). Master merged into claude/overhaul (475a8d4).

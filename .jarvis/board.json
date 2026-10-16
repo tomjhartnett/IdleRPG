@@ -66,6 +66,42 @@
       "goalId": "g-audit",
       "index": 5,
       "status": "running"
+    },
+    {
+      "id": "w6",
+      "goalId": "g-audit",
+      "index": 6,
+      "status": "running"
+    },
+    {
+      "id": "w7",
+      "goalId": "g-audit",
+      "index": 7,
+      "status": "planned"
+    },
+    {
+      "id": "w8",
+      "goalId": "g-audit",
+      "index": 8,
+      "status": "planned"
+    },
+    {
+      "id": "w9",
+      "goalId": "g-audit",
+      "index": 9,
+      "status": "planned"
+    },
+    {
+      "id": "w10",
+      "goalId": "g-audit",
+      "index": 10,
+      "status": "planned"
+    },
+    {
+      "id": "w11",
+      "goalId": "g-audit",
+      "index": 11,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -462,9 +498,9 @@
         "docs/audit/2026-10/RANKED.md",
         "docs/audit/2026-10/QUESTIONS.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Opus (planning). After merge, the PM files fixes as propose_followup items (grouped into owner-sized tasks) and sends QUESTIONS.md items to Jarvis as question reports, one decision each, sent together. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-triage, from wave/w5 (cut from wave/w4 f556513)."
+      "notes": "Opus (planning). After merge, the PM files fixes as propose_followup items (grouped into owner-sized tasks) and sends QUESTIONS.md items to Jarvis as question reports, one decision each, sent together. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-3 on lane/a-triage, from wave/w5 (cut from wave/w4 f556513). Merged into wave/w5 (92c86d4). 185 raw findings, 141 ranked (16 P1, 74 P2, 51 P3); 38 fix batches proposed as fu-5..fu-42; 31 owner questions sent as one batched question (owner Inbox inb_0cb6570c)."
     },
     {
       "id": "fu-3",
@@ -497,6 +533,639 @@
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "Owner report via Jarvis: froze on character select on a new save (station game demo, ng serve 4210). Reproduce headless, find cause, fix, add test. Approved by Jarvis (dec_14aed521). Lane in slot-6 on lane/fu-4. Attempt 1 (static dev build, headless): not reproduced, no fix committed. Attempt 2 running under real ng serve on 4210. Reproduced under ng serve: html/body overflow hidden (styles.css:403), class-select 1087px tall, Choose at y=877 unreachable at 1366x650/768. Fixed in main-menu.component.css (menu and class select scroll themselves; narrow card overflow). 2 new unit specs, e2e/new-save.spec.ts. Merged into wave/w4. Fixes the ONB Choose-below-fold and narrow-card findings."
+    },
+    {
+      "id": "fu-5",
+      "waveId": "w6",
+      "title": "B1 Audit fix: prize panel and loot feed",
+      "owns": [
+        "src/app/components/player-info-panel/**",
+        "src/app/components/loot-feed/**",
+        "src/app/components/player-stats/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B1. Waits on owner: Q-7 for RWD-3, ITEM-11. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-6",
+      "waveId": "w6",
+      "title": "B2 Audit fix: item filter panel",
+      "owns": [
+        "src/app/components/item-filter/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B2. Waits on owner: Q-6 layout part, Q-7 for RWD-6. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-7",
+      "waveId": "w6",
+      "title": "B3 Audit fix: tutorial overlay viewport clamp and triggers (P1 JRN-1)",
+      "owns": [
+        "src/app/components/tutorial-overlay/**",
+        "src/app/services/tutorial.service.ts",
+        "src/app/services/tutorial.service.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B3. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-8",
+      "waveId": "w6",
+      "title": "B4 Audit fix: tooltips",
+      "owns": [
+        "src/app/components/tooltip/**",
+        "src/app/components/inventory/**",
+        "src/app/components/skill-tooltip/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B4. Waits on owner: Q-7 for ITEM-6. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-9",
+      "waveId": "w6",
+      "title": "B5 Audit fix: combat screen clipping and skill bar",
+      "owns": [
+        "src/app/components/combat-display/**",
+        "src/app/components/skill-bar/**",
+        "src/app/components/combat-page/**",
+        "src/app/components/combat-fx/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-10",
+      "waveId": "w7",
+      "title": "B6 Audit fix: combat death state and tier labels",
+      "owns": [
+        "src/app/components/combat-display/**",
+        "src/app/components/encounter-panel/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B6. Waits on owner: Q-9, Q-22. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-9"
+      ]
+    },
+    {
+      "id": "fu-11",
+      "waveId": "w6",
+      "title": "B7 Audit fix: save robustness then typing (P1 CORE-1)",
+      "owns": [
+        "src/app/services/save-load.service.ts",
+        "src/app/services/game-save.service.ts",
+        "src/app/utils/item-serialization.ts",
+        "src/app/services/save-load*.spec.ts",
+        "src/app/services/game-save*.spec.ts",
+        "src/app/utils/item-serialization*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B7. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-12",
+      "waveId": "w7",
+      "title": "B8 Audit fix: main menu",
+      "owns": [
+        "src/app/components/main-menu/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B8. Waits on owner: Q-30 for ONB-5; Q-13 confirm style. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-11"
+      ]
+    },
+    {
+      "id": "fu-13",
+      "waveId": "w6",
+      "title": "B9 Audit fix: combat loop catch-up and rebirth contract",
+      "owns": [
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/combat-manager*.spec.ts",
+        "src/app/models/milestone-boss.model.ts",
+        "src/app/components/rebirth-preview/rebirth-preview.component.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B9. Waits on owner: Q-23 for CORE-5. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-14",
+      "waveId": "w8",
+      "title": "B10 Audit fix: offline and hidden-tab policy",
+      "owns": [
+        "src/app/services/offline-progress.service.ts",
+        "src/app/services/offline-progress*.spec.ts",
+        "src/app/app.component.html"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B10. Waits on owner: Q-8. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-15",
+      "waveId": "w6",
+      "title": "B11 Audit fix: shell header, landmarks, banners",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/app.component.ts",
+        "src/app/app.component.html",
+        "src/app/app.component.css",
+        "src/app/app.component.spec.ts",
+        "src/styles.css"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B11. Waits on owner: Q-30 for the toast part. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-16",
+      "waveId": "w7",
+      "title": "B12 Audit fix: header nav labels, locked preview, settings",
+      "owns": [
+        "src/app/components/header/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B12. Waits on owner: Q-17, Q-3. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-17",
+      "waveId": "w7",
+      "title": "B13 Audit fix: reforge, rebirth preview and modals (P1 JRN-2)",
+      "owns": [
+        "src/app/components/rebirth-preview/**",
+        "src/app/app.component.ts",
+        "src/app/app.component.html",
+        "src/app/services/player-management.service.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B13. Waits on owner: Q-5, Q-10, Q-13. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-13",
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-18",
+      "waveId": "w7",
+      "title": "B14 Audit fix: Prestige page",
+      "owns": [
+        "src/app/components/prestige-page/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B14. Waits on owner: Q-4, Q-5, Q-12, Q-13. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-19",
+      "waveId": "w7",
+      "title": "B15 Audit fix: Relics page",
+      "owns": [
+        "src/app/components/relic-page/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B15. Waits on owner: Q-20, Q-13 (parts). Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-20",
+      "waveId": "w7",
+      "title": "B16 Audit fix: Sets page and Set Item Vault entry (P1)",
+      "owns": [
+        "src/app/components/set-conversion/**",
+        "src/app/components/loadout-manager/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B16. Waits on owner: Q-2, Q-12, Q-19. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-21",
+      "waveId": "w7",
+      "title": "B17 Audit fix: Skills, Research Bank, Smithing pages",
+      "owns": [
+        "src/app/components/skills/**",
+        "src/app/components/research-bank/**",
+        "src/app/components/smithing/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B17. Waits on owner: Q-5, Q-12, Q-13, Q-31 (parts). Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-22",
+      "waveId": "w7",
+      "title": "B18 Audit fix: Journal, Bestiary, Records",
+      "owns": [
+        "src/app/components/journal/**",
+        "src/app/components/player-bestiary/**",
+        "src/app/services/records.service.ts",
+        "src/app/services/records*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B18. Waits on owner: Q-12, Q-21 (parts). Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-23",
+      "waveId": "w8",
+      "title": "B19 Audit fix: number formatting sweep",
+      "owns": [
+        "src/app/pipes/**",
+        "src/app/components/smithing/**",
+        "src/app/components/relic-page/**",
+        "src/app/components/prestige-page/**",
+        "src/app/components/journal/**",
+        "src/app/components/player-stats/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-5",
+        "fu-18",
+        "fu-19",
+        "fu-21",
+        "fu-22"
+      ]
+    },
+    {
+      "id": "fu-24",
+      "waveId": "w9",
+      "title": "B20 Audit fix: narrow-width layout (P1 SHELL-1)",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/components/combat-page/**",
+        "src/app/components/player-stats/**",
+        "src/app/components/set-conversion/**",
+        "src/app/components/relic-page/**",
+        "src/styles.css"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Waits on owner: Q-1. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-16",
+        "fu-20",
+        "fu-23",
+        "fu-25"
+      ]
+    },
+    {
+      "id": "fu-25",
+      "waveId": "w8",
+      "title": "B21 Audit fix: combat screen density redesign",
+      "owns": [
+        "src/app/components/combat-page/**",
+        "src/app/components/item-filter/**",
+        "src/app/components/encounter-panel/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Waits on owner: Q-6. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-6",
+        "fu-9",
+        "fu-10"
+      ]
+    },
+    {
+      "id": "fu-26",
+      "waveId": "w7",
+      "title": "B22 Audit fix: balance, unlock ladder and gold sink (P1)",
+      "owns": [
+        "src/app/services/feature-unlock.service.ts",
+        "src/app/services/feature-unlock*.spec.ts",
+        "src/app/engine/economy.ts",
+        "src/app/engine/economy*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B22. Waits on owner: Q-3; needs the B35 sim run. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-39"
+      ]
+    },
+    {
+      "id": "fu-27",
+      "waveId": "w7",
+      "title": "B23 Audit fix: balance, class parity (P1)",
+      "owns": [
+        "src/app/engine/abilities.ts",
+        "src/app/engine/rewards.ts",
+        "src/app/engine/abilities*.spec.ts",
+        "src/app/engine/rewards*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Waits on owner: Q-11; needs the B35 sim run. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-39"
+      ]
+    },
+    {
+      "id": "fu-28",
+      "waveId": "w8",
+      "title": "B24 Audit fix: balance, risk policy, research curve, prestige XP",
+      "owns": [
+        "src/app/engine/loot*.ts",
+        "src/app/engine/economy.ts",
+        "src/app/services/prestige.service.ts",
+        "src/app/services/prestige*.spec.ts",
+        "src/app/services/combat-manager.service.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Waits on owner: Q-14, Q-15, Q-16. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-13",
+        "fu-26"
+      ]
+    },
+    {
+      "id": "fu-29",
+      "waveId": "w8",
+      "title": "B25 Audit fix: docs refresh (GAME_OVERVIEW stale)",
+      "owns": [
+        "docs/GAME_OVERVIEW.md",
+        "docs/SIMULATION.md",
+        "docs/DEV_REVIEW.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Waits on owner: Q-31 for PLAY-7. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-26"
+      ]
+    },
+    {
+      "id": "fu-30",
+      "waveId": "w7",
+      "title": "B26 Audit fix: audio cues and mute",
+      "owns": [
+        "src/app/services/audio.service.ts",
+        "src/app/services/audio*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B26. Waits on owner: Q-18. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-15"
+      ]
+    },
+    {
+      "id": "fu-31",
+      "waveId": "w7",
+      "title": "B27 Audit fix: art assets and empty-slot fallback",
+      "owns": [
+        "src/app/components/inventory-slot/**",
+        "src/app/utils/art.ts",
+        "src/assets/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B27. Waits on owner: Q-19; paid art needs owner approval. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-32",
+      "waveId": "w8",
+      "title": "B28 Audit fix: perf paint and layout cost",
+      "owns": [
+        "src/app/components/combat-display/**",
+        "src/app/components/combat-fx/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-9",
+        "fu-10"
+      ]
+    },
+    {
+      "id": "fu-33",
+      "waveId": "w10",
+      "title": "B29 Audit fix: OnPush, trackBy, template getters",
+      "owns": [
+        "src/app/components/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B29. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-24",
+        "fu-42"
+      ]
+    },
+    {
+      "id": "fu-34",
+      "waveId": "w9",
+      "title": "B30 Audit fix: bundle budget, lazy-load, fonts",
+      "owns": [
+        "angular.json",
+        "src/app/app-routing.module.ts",
+        "src/index.html",
+        "src/assets/fonts/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Waits on owner: Q-25. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-35"
+      ]
+    },
+    {
+      "id": "fu-35",
+      "waveId": "w8",
+      "title": "B31 Audit fix: dead code and code hygiene",
+      "owns": [
+        "src/app/models/**",
+        "src/app/utils/**",
+        "src/app/app.module.ts",
+        "src/app/services/run-history.service.ts",
+        "tsconfig.app.json"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B31. Waits on owner: Q-2 (loadout model); backend-sync removal waits on the owner (Q-29 delete). Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-11",
+        "fu-31"
+      ]
+    },
+    {
+      "id": "fu-36",
+      "waveId": "w6",
+      "title": "B32 Audit fix: test infrastructure, coverage run (P1 TEST-1)",
+      "owns": [
+        "karma.conf.js",
+        "src/app/simulation/balance-report.spec.ts",
+        "src/app/simulation/sim-engine.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B32. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-37",
+      "waveId": "w7",
+      "title": "B33 Audit fix: test depth, coverage floor, CSS/template hygiene",
+      "owns": [
+        "src/app/testing/**",
+        "package.json",
+        "src/app/components/dev-page/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B33. Waits on owner: Q-26 for TEST-2, TEST-10. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-36"
+      ]
+    },
+    {
+      "id": "fu-38",
+      "waveId": "w7",
+      "title": "B34 Audit fix: e2e flows and flake (P1 TEST-8)",
+      "owns": [
+        "e2e/**",
+        "tools/smoke/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B34. Waits on owner: Q-26 for TEST-8. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-36"
+      ]
+    },
+    {
+      "id": "fu-39",
+      "waveId": "w6",
+      "title": "B35 Audit fix: sim tooling, late-game run 150+",
+      "owns": [
+        "src/app/simulation/late-game*.spec.ts",
+        "tools/sim/**",
+        "docs/DEV_REVIEW.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B35. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f)."
+    },
+    {
+      "id": "fu-40",
+      "waveId": "w10",
+      "title": "B36 Audit fix: split combat-manager god service",
+      "owns": [
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/player-management.service.ts",
+        "src/app/services/loot-router.service.ts",
+        "src/app/services/monster-spawner.service.ts",
+        "src/app/services/bonus-aggregator.service.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B36. Waits on owner: none. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-13",
+        "fu-17",
+        "fu-28"
+      ]
+    },
+    {
+      "id": "fu-41",
+      "waveId": "w11",
+      "title": "B37 Audit fix: dependency upgrade and lint (P1 CODEUI-1)",
+      "owns": [
+        "package.json",
+        "package-lock.json",
+        "angular.json",
+        "tsconfig.json",
+        "tsconfig.app.json",
+        "tsconfig.spec.json",
+        ".eslintrc.json"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B37. Waits on owner: Q-24, Q-26; new dependencies are the owner's. Not approved: waits on the owner (Q-24 Material/dependency, Q-26).",
+      "after": [
+        "fu-33",
+        "fu-40"
+      ]
+    },
+    {
+      "id": "fu-42",
+      "waveId": "w9",
+      "title": "B38 Audit fix: accessibility semantics sweep",
+      "owns": [
+        "src/app/components/inventory-slot/**",
+        "src/app/components/inventory/**",
+        "src/app/components/encounter-panel/**",
+        "src/app/components/journal/**",
+        "src/app/components/item-filter/**",
+        "src/app/app.component.html"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Waits on owner: Q-27. Approved by Jarvis as a set (dec_eb44283f).",
+      "after": [
+        "fu-8",
+        "fu-25",
+        "fu-31",
+        "fu-14"
+      ]
     }
   ]
 }
