@@ -148,4 +148,19 @@ describe('TutorialService', () => {
     service.warnMissingTarget(step);
     expect(warn).toHaveBeenCalledTimes(1);
   });
+
+  it('queues Combat Basics on the first early kill when the timer-based trigger was lost (JRN-4)', () => {
+    const kill: GameEvent = { type: 'kill', monsterLevel: 1, rarity: 'common', tier: null, affixes: [], zoneId: 'z', isBoss: false };
+    events.emit(kill);
+    expect(seen()).toEqual(['combat-basics']);
+    expect(service.exportProgress().firstTimeFlags.firstCombat).toBeTrue();
+  });
+
+  it('does not queue Combat Basics for a high-level kill or once it has run', () => {
+    events.emit({ type: 'kill', monsterLevel: 40, rarity: 'common', tier: null, affixes: [], zoneId: 'z', isBoss: false });
+    expect(seen()).not.toContain('combat-basics');
+    service.markFirstTime('firstCombat');
+    events.emit({ type: 'kill', monsterLevel: 1, rarity: 'common', tier: null, affixes: [], zoneId: 'z', isBoss: false });
+    expect(seen()).not.toContain('combat-basics');
+  });
 });
