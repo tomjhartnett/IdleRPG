@@ -100,4 +100,12 @@ describe('WallAdvisorComponent', () => {
     expect(advisor.clear).toHaveBeenCalled();
     expect(el().querySelector('[data-test="advisor"]')).toBeNull();
   });
+
+  it('names the gate boss, not the current monster', () => {
+    advice$.next({ ...ADVICE, bossName: 'Twisted Crocolisk of Fortitude', gateLevel: 25 });
+    fixture.detectChanges();
+    const txt = fixture.nativeElement.querySelector('.adv-sub').textContent;
+    expect(txt).not.toContain('Crocolisk');
+    expect(txt).toContain(c.gateBossName(ADVICE as any).length ? c.gateBossName({ ...ADVICE, gateLevel: 25 }) : '');
+  });
 });
