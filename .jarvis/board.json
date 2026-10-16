@@ -330,9 +330,9 @@
         "docs/audit/2026-10/art.md",
         "docs/audit/2026-10/shots/art/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-art."
+      "notes": "Static coverage check against src/app/data plus headless screenshots of art in context. No paid generation. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-art. Merged into wave/w4. 8 findings: P2 3, P3 5; 5 owner questions. 0 missing files, 0 broken images."
     },
     {
       "id": "a-journeys",
