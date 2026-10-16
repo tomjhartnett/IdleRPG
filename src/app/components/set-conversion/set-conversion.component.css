@@ -226,3 +226,11 @@
 .mastery-bar { flex: 0 0 160px; height: 8px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
 .mastery-fill { height: 100%; background: #a78bfa; }
 .ancient-text { color: #facc15; }
+
+.sets-tabs { display: flex; gap: 8px; }
+.set-toggle { cursor: pointer; }
+.help-box { background: rgba(59, 130, 246, 0.1); border-radius: var(--border-radius); border: 1px solid var(--primary); }
+.help-box summary { cursor: pointer; font-weight: bold; }
+.help-box ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-secondary); }
+.roll-box { position: sticky; top: 0; z-index: 5; background: var(--bg-card, #1f2937); }
+.item-placeholder { border: 2px dashed var(--border-color, #555); }

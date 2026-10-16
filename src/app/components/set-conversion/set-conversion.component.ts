@@ -25,6 +25,26 @@ export class SetConversionComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  /** Page tab: the collection or the Set Item Vault (swap workflow). */
+  tab: 'collection' | 'vault' = 'collection';
+  /** Set ids whose tiles are open; the rest show only their header. */
+  private expanded = new Set<string>();
+  readonly dropHint = 'Drops from set bosses (every 25 levels) or roll for it';
+
+  isExpanded(setId: string): boolean { return this.expanded.has(setId); }
+  toggleSet(setId: string): void {
+    if (!this.expanded.delete(setId)) this.expanded.add(setId);
+  }
+
+  /** Tokens still needed for a roll (0 when affordable). */
+  get rollShortfall(): number { return Math.max(0, this.rollCost - this.setTokens); }
+
+  /** Open the rolled set and scroll to it. */
+  jumpToSet(setId: string): void {
+    this.expanded.add(setId);
+    setTimeout(() => document.getElementById('set-' + setId)?.scrollIntoView({ block: 'start' }));
+  }
+
   get masteryUnlocked(): boolean { return this.mastery.unlocked; }
   get masteryUnlockLevel(): number { return this.mastery.unlockLevel; }
 
@@ -121,7 +141,7 @@ export class SetConversionComponent implements OnInit {
   /** Token cost of one roll (single constant in set-vault.model). */
   readonly rollCost = SET_ROLL_COST;
   /** What the last roll produced, shown as a result line. */
-  lastRoll: { name: string; setName: string; slot: string; imagePath: string; ancient: boolean } | null = null;
+  lastRoll: { setId: string; name: string; setName: string; slot: string; imagePath: string; ancient: boolean } | null = null;
 
   /** Set pieces the player does not own yet (vault or worn). */
   getUnownedPieces(): UnownedSetPiece[] {
@@ -154,14 +174,14 @@ export class SetConversionComponent implements OnInit {
       makePieceAncient(this.playerService.setVault, slots, set.id, pick.slot);
       this.playerService.updateAllBonuses();
       const owned = (slots.get(pick.slot)?.setId === set.id ? slots.get(pick.slot) : getSetItem(this.playerService.setVault, set.id, pick.slot))!;
-      this.lastRoll = { name: owned.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(owned.imagePath), ancient: true };
+      this.lastRoll = { setId: set.id, name: owned.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(owned.imagePath), ancient: true };
       return owned;
     }
     const item = this.itemGenerator.generateSetItem(
       this.playerService.player.level, set.id, set.name, pick.slot, set.tier
     );
     addOrUpgradeSetItem(this.playerService.setVault, item);
-    this.lastRoll = { name: item.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(item.imagePath), ancient: false };
+    this.lastRoll = { setId: set.id, name: item.name, setName: set.name, slot: pick.slot, imagePath: assetUrl(item.imagePath), ancient: false };
     return item;
   }
 

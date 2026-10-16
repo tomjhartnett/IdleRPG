@@ -14,6 +14,12 @@ export class LoadoutManagerComponent implements OnInit {
   slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Off Hand'];
   availableSets: ItemSet[] = ITEM_SETS;
   Math = Math; // Expose Math for template
+  /** Feedback line after a swap. */
+  swapMessage = "";
+  /** Sort vaulted pieces per slot by level (true) or by set name (false). */
+  sortByLevel = false;
+
+  toggleSort(): void { this.sortByLevel = !this.sortByLevel; }
 
   constructor(
     public playerService: PlayerManagementService,
@@ -50,7 +56,9 @@ export class LoadoutManagerComponent implements OnInit {
       }
     });
 
-    return items;
+    return items.sort((a, b) => this.sortByLevel
+      ? b.item.level - a.item.level
+      : this.getSetName(a.setId).localeCompare(this.getSetName(b.setId)));
   }
 
   /**
@@ -64,6 +72,7 @@ export class LoadoutManagerComponent implements OnInit {
     if (itemToEquip) {
       this.playerService.player.inventorySet.addItem(itemToEquip);
       this.playerService.updateAllBonuses();
+      this.swapMessage = `Equipped ${itemToEquip.name} in ${slot}`;
     }
   }
 
@@ -86,7 +95,7 @@ export class LoadoutManagerComponent implements OnInit {
   /**
    * Get active set bonuses for display
    */
-  getActiveSetBonuses(): { setName: string; piecesEquipped: number; bonuses: string[] }[] {
+  getActiveSetBonuses(): { setName: string; piecesEquipped: number; totalPieces: number; bonuses: string[] }[] {
     const activeBonuses = getActiveSetBonuses(this.playerService.player.inventorySet.slots, ITEM_SETS);
 
     // Group by set
@@ -99,7 +108,7 @@ export class LoadoutManagerComponent implements OnInit {
     });
 
     // Convert to display format
-    const result: { setName: string; piecesEquipped: number; bonuses: string[] }[] = [];
+    const result: { setName: string; piecesEquipped: number; totalPieces: number; bonuses: string[] }[] = [];
     setGroups.forEach((bonuses, setId) => {
       const set = this.availableSets.find(s => s.id === setId);
       if (set) {
@@ -113,6 +122,7 @@ export class LoadoutManagerComponent implements OnInit {
         result.push({
           setName: set.name,
           piecesEquipped,
+          totalPieces: set.slots.length,
           bonuses: bonusDescriptions
         });
       }

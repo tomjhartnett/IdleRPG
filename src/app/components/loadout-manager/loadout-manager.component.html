@@ -8,9 +8,9 @@
     </p>
 
     <!-- Vault Stats -->
-    <div class="mb-lg p-md" style="background: rgba(147, 51, 234, 0.1); border-radius: var(--border-radius); border: 1px solid #9333ea;">
+    <div class="mb-lg p-md vault-note">
       <div class="flex justify-between">
-        <span>📦 Total Vaulted Items: <strong>{{ getTotalVaultedItems() }}</strong></span>
+        <span title="Counted across all slots">📦 Total Vaulted Items (all slots): <strong>{{ getTotalVaultedItems() }}</strong></span>
         <span>✨ Active Set Bonuses: <strong>{{ getActiveSetBonuses().length }}</strong></span>
       </div>
     </div>
@@ -19,16 +19,20 @@
     <div *ngIf="getActiveSetBonuses().length > 0" class="mb-lg">
       <h4 class="mb-md">⚡ Active Set Bonuses</h4>
       <div class="grid grid-cols-2 gap-md">
-        <div *ngFor="let setBonus of getActiveSetBonuses()" class="card" style="border: 2px solid #9333ea;">
+        <div *ngFor="let setBonus of getActiveSetBonuses()" class="card active-set-card">
           <h5 class="text-primary">{{ setBonus.setName }}</h5>
-          <p class="text-sm text-secondary mb-sm">{{ setBonus.piecesEquipped }}/6 pieces equipped</p>
-          <ul class="text-sm" style="margin: 0; padding-left: 20px;">
+          <p class="text-sm text-secondary mb-sm">{{ setBonus.piecesEquipped }}/{{ setBonus.totalPieces }} pieces equipped</p>
+          <ul class="text-sm bonus-list">
             <li *ngFor="let bonus of setBonus.bonuses" class="text-success">✓ {{ bonus }}</li>
           </ul>
         </div>
       </div>
     </div>
 
+    <div *ngIf="swapMessage" class="swap-feedback mb-md" data-testid="swap-feedback">{{ swapMessage }}</div>
+    <div class="vault-toolbar mb-md">
+      <button class="btn btn-sm" data-testid="sort-toggle" (click)="toggleSort()">Sort vaulted sets: {{ sortByLevel ? 'highest level' : 'set name' }}</button>
+    </div>
     <!-- Vault Grid - Side by Side -->
     <div class="vault-grid">
       <div *ngFor="let slot of slots" class="vault-row mb-md">
@@ -37,12 +41,12 @@
 
           <div class="flex gap-md">
             <!-- Left: Currently Equipped -->
-            <div class="equipped-section" style="flex: 1; padding: 12px; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
+            <div class="equipped-section">
               <div class="text-sm text-secondary mb-sm"><strong>Equipped:</strong></div>
               <div *ngIf="getEquippedItem(slot)" class="item-display">
                 <div class="flex justify-between items-center">
                   <div>
-                    <div [style.color]="getEquippedItem(slot)?.color" style="font-weight: bold;">
+                    <div [style.color]="getEquippedItem(slot)?.color" class="item-name">
                       {{ getEquippedItem(slot)?.name }}
                     </div>
                     <div class="text-sm text-secondary">
@@ -63,13 +67,13 @@
             </div>
 
             <!-- Right: Vaulted Set Items -->
-            <div class="vaulted-section" style="flex: 1; padding: 12px; background: rgba(147, 51, 234, 0.1); border-radius: 8px;">
+            <div class="vaulted-section">
               <div class="text-sm text-secondary mb-sm"><strong>Vaulted Sets:</strong></div>
               <div *ngIf="getVaultedItemsForSlot(slot).length > 0">
                 <div *ngFor="let vaulted of getVaultedItemsForSlot(slot)" class="mb-sm">
                   <div class="flex justify-between items-center">
-                    <div style="flex: 1;">
-                      <div [style.color]="vaulted.item.color" style="font-weight: bold;">
+                    <div class="flex-1">
+                      <div [style.color]="vaulted.item.color" class="item-name">
                         {{ vaulted.item.name }}
                         <span *ngIf="isEquipped(vaulted.setId, slot)" class="text-success">★</span>
                       </div>
@@ -94,14 +98,14 @@
     </div>
 
     <!-- Help Section -->
-    <div class="mt-lg p-md" style="background: rgba(59, 130, 246, 0.1); border-radius: var(--border-radius); border: 1px solid var(--primary);">
+    <div class="mt-lg p-md vault-help">
       <h4 class="text-primary">ℹ️ How the Set Vault Works</h4>
-      <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+      <ul>
         <li>Set items are automatically stored in the vault when you obtain them</li>
         <li>Click "Swap" to instantly equip a vaulted set item (free and instant)</li>
         <li>Equipping a non-set item automatically upgrades all vaulted set items in that slot to the new level</li>
         <li>★ indicates the currently equipped item from the vault</li>
-        <li>Collect full sets (6 pieces) to unlock powerful set bonuses</li>
+        <li>Collect full sets to unlock powerful set bonuses</li>
       </ul>
     </div>
   </div>
