@@ -239,7 +239,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private handleRouteChange(): void {
     const url = this.router.url;
 
-    if (//dev(?:[/?#]|$)/.test(url)) {
+    if (/\/dev(?:[/?#]|$)/.test(url)) {
       // Show dev page
       this.showDevPage = true;
       this.inGame = false;
