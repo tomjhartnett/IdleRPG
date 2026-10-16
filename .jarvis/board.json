@@ -387,9 +387,9 @@
         "docs/audit/2026-10/perf.md",
         "docs/audit/2026-10/shots/perf/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-perf, alone."
+      "notes": "Timing checks run only when nothing else heavy runs: the PM starts it last in w4, alone. Long runs handed back for the PM to run. Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-1 on lane/a-perf, alone. Merged into wave/w4 (f556513). 5 findings: P2 3, P3 2. Bundle 985 kB initial (244 kB gzip main), FCP ~0.4 s, heap +0.1 MB/min (no leak), save 17 kB."
     },
     {
       "id": "a-code-core",
