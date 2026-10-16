@@ -64,4 +64,26 @@ describe('PlayerBestiaryComponent', () => {
     expect(boss.textContent).toContain('Defeated');
     expect(root().querySelector('.bestiary-title')!.textContent).toMatch(/\d+ \/ 66 discovered/);
   });
+
+  it('filters by search text and jumps to a zone', () => {
+    setup(1);
+    const c = fixture.componentInstance;
+    c.search = 'timber';
+    fixture.detectChanges();
+    expect(root().querySelectorAll('.zone').length).toBe(1);
+    expect(root().querySelector('[data-creature="Timber Wolf"]')).toBeTruthy();
+    c.search = '';
+    c.zoneFilter = 'mirefen';
+    fixture.detectChanges();
+    expect(root().querySelectorAll('.zone').length).toBe(1);
+  });
+
+  it('opens a detail panel and gives portraits alt text', () => {
+    setup(1);
+    (root().querySelector('[data-creature="Timber Wolf"]') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(root().querySelector('[data-test="detail"]')!.textContent).toContain('Timber Wolf');
+    expect(root().querySelector('[data-creature="Timber Wolf"] img')!.getAttribute('alt')).toBe('Timber Wolf');
+    expect(root().querySelector('[data-creature="Highway Bandit"] img')!.getAttribute('alt')).toBe('Undiscovered creature');
+  });
 });

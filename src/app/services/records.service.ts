@@ -48,13 +48,13 @@ export class RecordsService {
           this.totalKills++;
           this.winStreak++;
           this.longestWinStreak = Math.max(this.longestWinStreak, this.winStreak);
-          this.highestLevel = Math.max(this.highestLevel, e.monsterLevel);
+          this.highestLevel = Math.max(this.highestLevel, Math.floor(e.monsterLevel));
           break;
         case 'death':
           this.winStreak = 0;
           break;
         case 'levelUp':
-          this.highestLevel = Math.max(this.highestLevel, e.level);
+          this.highestLevel = Math.max(this.highestLevel, Math.floor(e.level));
           break;
         case 'bossClear': {
           const t = this.runHistory.currentRunSeconds;
@@ -62,7 +62,7 @@ export class RecordsService {
           if (inRun === undefined || t < inRun) this.runBossSeconds[e.level] = t;
           const best = this.bestBossSeconds[e.level];
           if (best === undefined || t < best) this.bestBossSeconds[e.level] = t;
-          this.highestLevel = Math.max(this.highestLevel, e.level);
+          this.highestLevel = Math.max(this.highestLevel, Math.floor(e.level));
           break;
         }
         case 'rebirth':
@@ -104,7 +104,7 @@ export class RecordsService {
   restore(data: Partial<RecordsSave> | undefined): void {
     this.reset();
     if (data) {
-      this.highestLevel = Math.max(1, data.highestLevel ?? 1);
+      this.highestLevel = Math.max(1, Math.floor(data.highestLevel ?? 1));
       this.highestReforgeRank = data.highestReforgeRank ?? 0;
       for (const [k, v] of Object.entries(data.bestBossSeconds ?? {})) {
         if (typeof v === 'number' && isFinite(v) && v >= 0) this.bestBossSeconds[Number(k)] = v;
