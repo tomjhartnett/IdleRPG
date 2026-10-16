@@ -595,7 +595,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-4 on lane/fu-9."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B5. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Lane in slot-4 on lane/fu-9. Lane committed 91d752a (CMB-2, -3, -8 done; CMB-6 scroll done, the safer-encounters notice is in encounter-panel: goes to fu-10). RWD-10 split out as fu-43. Specs and e2e not run by the lane (pool full): PM runs them before merge."
     },
     {
       "id": "fu-10",
@@ -608,7 +608,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B6. Owner questions (Q-9, Q-22): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B6. Owner questions (Q-9, Q-22): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also: CMB-6 remainder (move the Steering-toward-safer-encounters notice above the affix list in encounter-panel).",
       "after": [
         "fu-9"
       ]
@@ -1151,6 +1151,19 @@
         "fu-31",
         "fu-14"
       ]
+    },
+    {
+      "id": "fu-43",
+      "waveId": "w7",
+      "title": "RWD-10 remainder: wall-advisor wording, boss-gate banner placement, next-goal truncation and rotation (Q-21)",
+      "owns": [
+        "src/app/components/wall-advisor/**",
+        "src/app/components/next-goal/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a)."
     }
   ]
 }
