@@ -77,7 +77,7 @@
       "id": "w7",
       "goalId": "g-audit",
       "index": 7,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w8",
@@ -605,7 +605,7 @@
         "src/app/components/combat-display/**",
         "src/app/components/encounter-panel/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B6. Owner questions (Q-9, Q-22): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also: CMB-6 remainder (move the Steering-toward-safer-encounters notice above the affix list in encounter-panel).",
@@ -701,10 +701,10 @@
       "owns": [
         "src/app/components/header/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B12. Owner questions (Q-17, Q-3): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-5: A11Y-8 focusable XP div (likely in header).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B12. Owner questions (Q-17, Q-3): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-5: A11Y-8 focusable XP div (likely in header). w7: also does B16 header vault entry (fu-20 must not edit header).",
       "after": [
         "fu-15"
       ]
@@ -719,7 +719,7 @@
         "src/app/app.component.html",
         "src/app/services/player-management.service.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B13. Owner questions (Q-5, Q-10, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-11: app.component.ts loadGameFromUrl (~:276) must check the applySaveData result; on failure show save damaged and route to /menu. resetToNewGame ignores the result too.",
@@ -760,7 +760,7 @@
         "src/app/components/set-conversion/**",
         "src/app/components/loadout-manager/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B16. Owner questions (Q-2, Q-12, Q-19): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
@@ -870,7 +870,7 @@
         "src/app/engine/economy.ts",
         "src/app/engine/economy*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B22. Owner questions (Q-3; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6).",
@@ -888,7 +888,7 @@
         "src/app/engine/abilities*.spec.ts",
         "src/app/engine/rewards*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6).",
@@ -1073,7 +1073,7 @@
         "e2e/**",
         "tools/smoke/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B34. Owner questions (Q-26 for TEST-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
