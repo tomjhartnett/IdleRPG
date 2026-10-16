@@ -94,6 +94,10 @@ export class ItemFilterComponent implements OnInit {
       // Save filtering state
       this.saveSlotManager.updateItemFilter({ isFiltering: newValue });
     }
+    this.weights.forEach(w => {
+      const n = Number(w.weight);
+      w.weight = Number.isFinite(n) ? Math.min(999, Math.max(0, Math.round(n))) : 0;
+    });
     this.itemFilterService.setWeights(this.weights);
   }
 }
