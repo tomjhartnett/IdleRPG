@@ -24,11 +24,11 @@ describe('rewards', () => {
     expect(granted).toBe(toReach25 + xpToNextLevelFor(25) - 1);
   });
 
-  it('gates only uncleared milestone levels, every 4th fight a boss', () => {
+  it('gates only uncleared milestone levels, every 2nd fight a boss', () => {
     expect(isGatedLevel(25, [])).toBeTrue();
     expect(isGatedLevel(25, [25])).toBeFalse();
     expect(isGatedLevel(26, [])).toBeFalse();
-    expect([0, 1, 2, 3, 4].map(isBossAttempt)).toEqual([true, false, false, false, true]);
+    expect([0, 1, 2, 3, 4].map(isBossAttempt)).toEqual([true, false, true, false, true]);
   });
 
   it('pays the full boss reward on a first clear and 25% on repeats', () => {
