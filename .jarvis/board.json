@@ -605,7 +605,7 @@
         "src/app/components/combat-display/**",
         "src/app/components/encounter-panel/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B6. Owner questions (Q-9, Q-22): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also: CMB-6 remainder (move the Steering-toward-safer-encounters notice above the affix list in encounter-panel).",
@@ -701,7 +701,7 @@
       "owns": [
         "src/app/components/header/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B12. Owner questions (Q-17, Q-3): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-5: A11Y-8 focusable XP div (likely in header). w7: also does B16 header vault entry (fu-20 must not edit header).",
@@ -735,7 +735,7 @@
       "owns": [
         "src/app/components/prestige-page/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B14. Owner questions (Q-4, Q-5, Q-12, Q-13): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
@@ -747,7 +747,7 @@
       "owns": [
         "src/app/components/relic-page/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B15. Owner questions (Q-20, Q-13 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
@@ -774,7 +774,7 @@
         "src/app/components/research-bank/**",
         "src/app/components/smithing/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B17. Owner questions (Q-5, Q-12, Q-13, Q-31 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
@@ -789,7 +789,7 @@
         "src/app/services/records.service.ts",
         "src/app/services/records*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B18. Owner questions (Q-12, Q-21 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
@@ -875,7 +875,7 @@
         "src/app/simulation/sim-engine.spec.ts",
         "src/app/services/wall-advisor.service.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B22. Owner questions (Q-3; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: PARKED on Jarvis question (owns extension: smithing 100->50 also in tutorial.service.ts:99, combat-manager.service.ts:504, player-management.service.spec.ts, fixture specs). Code at lane/fu-26 8e30367, untested. Unparked: owns extension approved by Jarvis dec_9926be51 (combat-manager.service.ts line 504 only; wall-advisor.service.spec.ts added since it is outside fu-43). Same lane after fu-17 merges; then PM re-runs late-game sim seeds 3 and 4.",
@@ -894,10 +894,10 @@
         "src/app/engine/abilities*.spec.ts",
         "src/app/engine/rewards*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: did Q-11 (b) only (BOSS_ATTEMPT_EVERY 4 -> 2). (a) rogue retune waits on a class-parity sim run (sim-engine.spec Class parity); if spread > ~2x, retune rogue TUNING abilities.ts:46-50.",
       "after": [
         "fu-39"
       ]
@@ -916,7 +916,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). From fu-18 (META-2): Total XP Earned drops on respec: needs prestige.service.ts.",
       "after": [
         "fu-13",
         "fu-26"
@@ -947,7 +947,7 @@
         "src/app/services/audio.service.ts",
         "src/app/services/audio*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B26. Owner questions (Q-18): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -1063,7 +1063,7 @@
         "package.json",
         "src/app/components/dev-page/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B33. Owner questions (Q-26 for TEST-2, TEST-10): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also TEST-6 remainder from fu-36: Date.now/random sites in other spec files.",
@@ -1166,7 +1166,7 @@
         "src/app/components/wall-advisor/**",
         "src/app/components/next-goal/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a). Approved by Jarvis. Also JRN-10 (next-goal.component.ts:21), split from fu-15. From fu-26: next-goal.component.spec.ts:8 fixture smithing: 100 -> 50 (consistency only)."
@@ -1200,7 +1200,7 @@
         "src/app/services/game-save*.spec.ts",
         "src/app/utils/item-serialization*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "after": [
