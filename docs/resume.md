@@ -5,6 +5,44 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
+## STOPPED for station redeploy (graceful), 2026-10-15, mid-w6. START HERE
+
+- master = f9d197d (w5). Last recorded gate: 1381/1381 `EXIT 0` at 9a7fe9a (w5). **wave/w6 is NOT gated yet.**
+- `wave/w6` head **aef7563** (cut from wave/w5 f9d197d; checked out in slot-8, the merge worktree). Merged and
+  lane-tested: fu-36 B32 (karma timeouts, coverage completes; balance report opt-in BALANCE_REPORT=1; Karma random
+  order ON, so watch the gate for order-dependent specs), fu-9 B5 (PM ran specs 21/21), fu-5 B1 (lane 10/10),
+  fu-13 B9 (PM ran combat-manager specs 39/39), fu-7 B3 (lane 20/20).
+- Parked, code committed, specs NOT run (pool was full). Resume: run each command in its slot; if green, merge the
+  lane branch into wave/w6 in slot-8 and set the task done:
+  - fu-11 B7 part 1, slot-3, lane/fu-11 ec210cf: `npx ng test --watch=false --browsers=ChromeHeadless
+    --include='src/app/services/save-load*.spec.ts' --include='src/app/services/game-save*.spec.ts'
+    --include='src/app/utils/item-serialization*.spec.ts' --include=src/app/services/save-isolation.spec.ts
+    --include=src/app/services/save-migration.spec.ts`
+  - fu-15 B11, slot-5, lane/fu-15 0c050a5: `npx ng test --watch=false --browsers=ChromeHeadless
+    --include=src/app/app.component.spec.ts --include=src/app/components/header`
+  - fu-8 B4, slot-4, lane/fu-8 9c5a71b: `npx ng test --watch=false --browsers=ChromeHeadless
+    --include=src/app/components/tooltip --include=src/app/components/inventory --include=src/app/components/skill-tooltip`
+- w6 tasks not started (approved): fu-6 B2 (item filter), fu-39 B35 (sim tooling), fu-41 (Material 14.2 bump only;
+  run it LAST in w6, it changes the lockfile). Then: gate wave/w6 in a free slot (+ `npm run e2e -- --reporter=line`,
+  the combat layout and header changed), ready-to-merge, cut wave/w7 from wave/w6.
+- Split-offs added this session (approved; list them in the next wave report): fu-43 (w7, RWD-10 + JRN-10;
+  wall-advisor, next-goal), fu-44 (w8, ONB-11/Q-30; feature-unlock-notification + service), fu-45 (w7, B7 part 2
+  typing), fu-46 (w8, tooltip owner, hide-on-leave, RWD-4/RWD-5; app.component.ts, player-info-panel, skill-bar,
+  loot-feed.service). Remainder notes also added to fu-10, fu-16, fu-17, fu-28, fu-29, fu-34, fu-37 (see board notes).
+- Jarvis rules from this session: split-offs inside the audit set whose owns overlap nothing in their wave need no
+  separate report (board + next wave report). A batch that grows past its owns, or changes economy, art spend or
+  game feel beyond its Q answer, goes to Jarvis. Propose the Angular upgrade + CODEUI-2 + lint follow-up to Jarvis
+  after the page batches. Paid art needs a separate owner OK.
+- The machine pool was very busy (other PMs): lanes often could not run Karma. Briefs tell lanes to finish code,
+  then hand back the exact test command; the PM runs it.
+- Slots at stop (all clean, all branches kept): slot-1 lane/fu-7, slot-2 lane/fu-5, slot-3 lane/fu-11, slot-4
+  lane/fu-8, slot-5 lane/fu-15, slot-6 lane/fu-13 (node_modules may predate the lockfile; npm ci was refused),
+  slot-7 detached 5009a1a (needs npm ci), slot-8 wave/w6 (no node_modules).
+- Leftovers check at this stop: `.claude/worktrees/` holds only slot-1..8 plus loose *.log files; no orphan
+  folders, no prunable entries, no locks. No IdleRPG node/chrome process running. Push off: nothing pushed.
+- Lane mishap: fu-13's lane first edited the main checkout by mistake and reverted it; the main checkout was
+  verified clean (only the owner's untracked scratch-menu.log).
+
 ## Slots
 
 Permanent slot worktrees (installed, never delete): `.claude/worktrees/slot-1` .. `slot-8`
