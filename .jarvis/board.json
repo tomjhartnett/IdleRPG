@@ -774,7 +774,7 @@
         "src/app/components/research-bank/**",
         "src/app/components/smithing/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B17. Owner questions (Q-5, Q-12, Q-13, Q-31 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
@@ -789,7 +789,7 @@
         "src/app/services/records.service.ts",
         "src/app/services/records*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B18. Owner questions (Q-12, Q-21 (parts)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f)."
@@ -833,7 +833,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-43: clipped next-goal nav pill at narrow widths.",
       "after": [
         "fu-16",
         "fu-20",
@@ -853,7 +853,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72).",
       "after": [
         "fu-6",
         "fu-9",
@@ -934,7 +934,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Owner questions (Q-31 for PLAY-7): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-13: state the catch-up policy in GAME_OVERVIEW section 14 (max 60 real s simulated per tick, backlog carried, cap 300 s, cleared on loop start/halt). From fu-27 (Q-11 b): boss attempt every 2nd gate fight (was 4th): docs/GAME_OVERVIEW.md:83, docs/overhaul/handoffs/engine.md:5.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B25. Owner questions (Q-31 for PLAY-7): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-13: state the catch-up policy in GAME_OVERVIEW section 14 (max 60 real s simulated per tick, backlog carried, cap 300 s, cleared on loop start/halt). From fu-27 (Q-11 b): boss attempt every 2nd gate fight (was 4th): docs/GAME_OVERVIEW.md:83, docs/overhaul/handoffs/engine.md:5. From fu-22: GAME_OVERVIEW.md still says 29 achievements.",
       "after": [
         "fu-26"
       ]
@@ -947,7 +947,7 @@
         "src/app/services/audio.service.ts",
         "src/app/services/audio*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B26. Owner questions (Q-18): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -964,10 +964,10 @@
         "src/app/utils/art.ts",
         "src/assets/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B27. Owner questions (Q-19; paid art needs owner approval): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Paid art still needs a separate owner OK."
+      "notes": "From docs/audit/2026-10/RANKED.md batch B27. Owner questions (Q-19; paid art needs owner approval): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Paid art still needs a separate owner OK. w7: dashed CSS empty slot, removed unreferenced empty.jpg + 8 jfifs (Q-19 a). ART-1/ART-5 passed to fu-32/fu-42. No paid art."
     },
     {
       "id": "fu-32",
@@ -980,7 +980,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-1, Q-19 a): wire the 7 unused status-effect icons under HP bars in combat-display.",
       "after": [
         "fu-9",
         "fu-10"
@@ -1063,7 +1063,7 @@
         "package.json",
         "src/app/components/dev-page/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B33. Owner questions (Q-26 for TEST-2, TEST-10): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also TEST-6 remainder from fu-36: Date.now/random sites in other spec files.",
@@ -1150,7 +1150,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-5, Q-19 a): CSS rarity tint on inventory-slot icons.",
       "after": [
         "fu-8",
         "fu-25",
@@ -1166,7 +1166,7 @@
         "src/app/components/wall-advisor/**",
         "src/app/components/next-goal/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "Split from fu-9 (B5): files outside its owns. Follows Q-21 (a). Approved by Jarvis. Also JRN-10 (next-goal.component.ts:21), split from fu-15. From fu-26: next-goal.component.spec.ts:8 fixture smithing: 100 -> 50 (consistency only)."
@@ -1227,6 +1227,45 @@
         "fu-17"
       ],
       "notes": "Split from fu-8: files outside its owns. w8 because fu-17 (w7) owns app.component.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Also from fu-5: RWD-4 (update the feed row after Equip/Discard: loot-feed.service.ts, app.component.ts) and RWD-5 (toast, slot flash, skill-point count; if its files are outside these owns, hand back). From fu-10 (Q-9 c): the Try Again button in player-info-panel.component.html should go or become the overlay Skip (fu-10 added Skip in encounter-panel)."
+    },
+    {
+      "id": "fu-47",
+      "waveId": "w9",
+      "goalId": "g-audit",
+      "title": "B26 remainder: wire audio cues and header mute (fu-30 split-off)",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/components/journal/journal.component.ts",
+        "src/app/components/research-bank/research-bank.component.ts",
+        "src/app/components/smithing/smithing.component.ts",
+        "src/app/components/relic-page/relic-page.component.ts",
+        "src/app/services/loot-router.service.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-30",
+        "fu-23"
+      ],
+      "notes": "Proposed via propose_followup. See fu-30 report in resume."
+    },
+    {
+      "id": "fu-48",
+      "waveId": "w10",
+      "goalId": "g-audit",
+      "title": "B33 remainder: CSS tokens, spec builders, fixed clock in specs (fu-37 split-off)",
+      "owns": [
+        "src/styles.css",
+        "src/app/**/*.spec.ts",
+        "src/app/testing/**",
+        "karma.conf.js"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-37"
+      ],
+      "notes": "Proposed via propose_followup. Overlaps fu-33 (components/**) in w10: run after it or split."
     }
   ]
 }
