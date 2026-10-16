@@ -96,6 +96,18 @@
       "goalId": "g-audit",
       "index": 10,
       "status": "planned"
+    },
+    {
+      "id": "w11",
+      "goalId": "g-audit",
+      "index": 11,
+      "status": "planned"
+    },
+    {
+      "id": "w12",
+      "goalId": "g-audit",
+      "index": 12,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -1230,7 +1242,7 @@
     },
     {
       "id": "fu-47",
-      "waveId": "w9",
+      "waveId": "w11",
       "goalId": "g-audit",
       "title": "B26 remainder: wire audio cues and header mute (fu-30 split-off)",
       "owns": [
@@ -1241,13 +1253,16 @@
         "src/app/components/relic-page/relic-page.component.ts",
         "src/app/services/loot-router.service.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "after": [
         "fu-30",
-        "fu-23"
+        "fu-23",
+        "fu-24",
+        "fu-33",
+        "fu-40"
       ],
-      "notes": "Proposed via propose_followup. See fu-30 report in resume."
+      "notes": "Approved by Jarvis dec_182628f6 into new wave w11 (after w10: fu-33 owns components/**, fu-40 owns loot-router). Callers: bounty claim -> cue(bounty); research/smithing purchase -> cue(purchase); relic equip -> cue(relicEquip); header mute icon bound to audio.enabled$ calling toggleMute(); emit loot event at the drop point."
     },
     {
       "id": "fu-48",
@@ -1260,12 +1275,105 @@
         "src/app/testing/**",
         "karma.conf.js"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
       "after": [
         "fu-37"
       ],
-      "notes": "Proposed via propose_followup. Overlaps fu-33 (components/**) in w10: run after it or split."
+      "notes": "Split per Jarvis dec_b0064544 into fu-48a (w8), fu-48b (w8), fu-48c (w9), fu-48d (w12)."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48a",
+      "waveId": "w8",
+      "title": "B33 remainder (a): shared spec builders in src/app/testing + random-order seed in karma.conf.js (TEST-7, TEST-6)",
+      "owns": [
+        "src/app/testing/**",
+        "karma.conf.js"
+      ],
+      "after": [
+        "fu-37"
+      ],
+      "notes": "Builders for prestige, combat manager and player state in src/app/testing; print the Karma random-order seed (karma.conf.js:12-14). Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48b",
+      "waveId": "w8",
+      "title": "B33 remainder (b): spec-only fixes, w8 set (TEST-5, TEST-6, TEST-7)",
+      "owns": [
+        "src/app/components/inventory/inventory.component.spec.ts",
+        "src/app/components/main-menu/main-menu.component.spec.ts",
+        "src/app/services/game-save.service.spec.ts",
+        "src/app/services/save-migration.spec.ts"
+      ],
+      "after": [
+        "fu-48a"
+      ],
+      "notes": "inventory spec: real assertions (TEST-5). main-menu, game-save, save-migration specs: Date.now via fixedClock (TEST-6), use the fu-48a builders and drop as-any casts (TEST-7). Spec files only. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48c",
+      "waveId": "w9",
+      "title": "B33 remainder (c): spec-only fixes, w9 set (TEST-5, TEST-6, TEST-7)",
+      "owns": [
+        "src/app/components/skill-bar/skill-bar.component.spec.ts",
+        "src/app/models/loadout.model.spec.ts",
+        "src/app/models/set-vault.model.spec.ts",
+        "src/app/components/prestige-page/prestige-page.component.spec.ts",
+        "src/app/services/prestige.service.spec.ts",
+        "src/app/services/offline-progress.service.spec.ts",
+        "src/app/services/feature-unlock.service.spec.ts"
+      ],
+      "after": [
+        "fu-48a",
+        "fu-46",
+        "fu-35",
+        "fu-23",
+        "fu-28",
+        "fu-14",
+        "fu-44"
+      ],
+      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+    },
+    {
+      "goalId": "g-audit",
+      "status": "approved",
+      "proposedBy": "pm",
+      "id": "fu-48d",
+      "waveId": "w12",
+      "title": "B33 remainder (d): CSS z-index/colour tokens, !important cleanup, template refactors (CODEUI-7, CODEUI-8, CODEUI-12)",
+      "owns": [
+        "src/styles.css",
+        "src/app/app.component.css",
+        "src/app/app.component.html",
+        "src/app/components/combat-display/combat-display.component.css",
+        "src/app/components/combat-page/combat-page.component.css",
+        "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css",
+        "src/app/components/header/header.component.css",
+        "src/app/components/loot-feed/loot-feed.component.css",
+        "src/app/components/player-bestiary/player-bestiary.component.css",
+        "src/app/components/player-info-panel/player-info-panel.component.css",
+        "src/app/components/rebirth-preview/**",
+        "src/app/components/set-conversion/**",
+        "src/app/components/skill-bar/skill-bar.component.css",
+        "src/app/components/skills/skills.component.css",
+        "src/app/components/smithing/smithing.component.css",
+        "src/app/components/tooltip/tooltip.component.css",
+        "src/app/components/tutorial-overlay/**"
+      ],
+      "after": [
+        "fu-33",
+        "fu-47"
+      ],
+      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
     }
   ]
 }
