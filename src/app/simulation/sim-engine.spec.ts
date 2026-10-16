@@ -442,7 +442,7 @@ describe('Reforge loop shape', () => {
     // 5 of 10 with the Skills gate (2026-10-14): a known issue for the balance pass, not a target.
     expect(deadEnds).withContext(ctx).toBeLessThanOrEqual(5);
     expect(walls[0]).toBeGreaterThanOrEqual(40);
-    // Unlock ladder: no smithing before 100, no skill points before 50, so rank 0 now walls at the 50 gate (was 75-100).
+    // Unlock ladder: no smithing before 50, no skill points before 50, so rank 0 now walls at the 50 gate (was 75-100).
     // 110: set pieces now scale with the player and the weapon drop is guaranteed at 2x weapon
     // level (owner design, 2026-10-14), which moved the first wall from the 75 gate to the 100 gate.
     expect(walls[0]).toBeLessThanOrEqual(110);
