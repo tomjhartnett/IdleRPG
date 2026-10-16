@@ -77,7 +77,8 @@
       "id": "w7",
       "goalId": "g-audit",
       "index": 7,
-      "status": "running"
+      "status": "running",
+      "notes": "Stopped 2026-10-16: wave/w7 8dad337 unit gate EXIT 0; e2e fails (layout/flow), not ready-to-merge. See docs/resume.md."
     },
     {
       "id": "w8",

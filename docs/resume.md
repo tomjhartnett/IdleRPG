@@ -5,7 +5,41 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## STOPPED for the night (Jarvis), 2026-10-16: w6 merged into master. START HERE
+## STOPPED (owner wind-down + station stop), 2026-10-16: w7 merged into wave/w7, unit gate EXIT 0, e2e FAILS. START HERE
+
+- master = 8045f6f (w6), unchanged. **`wave/w7` head 8dad337** (slot-8, merge worktree): 49 commits, 98 files,
+  +1493/-298 vs master. NOT reported ready-to-merge: e2e fails (below).
+- Merged into wave/w7: fu-17, -38, -20, -45 (+ PM fix 8ff0667 resetToNewGame returns ApplyResult), -18, -26
+  (owns extended by Jarvis dec_9926be51: Smithing unlock 100 -> 50 everywhere), -10, -16, -19, -12, -37, -43, -21, -22,
+  -31 (free art only: dashed CSS empty slot, 9 unreferenced jpg/jfif deleted per Q-19 a), -30, and lane/w7-specfix
+  (fb7da22: 5 spec slips; relic-page awaken two-click confirm was missing and is now built).
+- **fu-27 REVERTED** (58034d3): its BOSS_ATTEMPT_EVERY 4 -> 2 broke 5 sim/combat invariants. Moved to w8 with a
+  re-plan note on the board (investigate Q-11 b first). PM merge fixes 8dad337: tutorial boss text back to "every 4th
+  fight"; sim-engine reforge-loop rank-0 wall bound 110 -> 130 (median ~125 with Smithing at 50).
+- **Unit gate at 8dad337 (slot-1, detached): 1464 SUCCESS, 47 skipped, `EXIT 0`.** .jarvis/gate.log written.
+  The first gate at 0604474 was 11 FAILED (fixed by the specfix lane, the fu-27 revert and 8dad337).
+- **e2e FAILS** (run at 0604474, i.e. with fu-27 and before the specfix; stopped at the 30-min background limit after
+  78 of 75+retries; log `.claude/worktrees/w7-e2e.log`). Failures, all viewports: flow.spec.ts:19 "every header page
+  opens and renders its component" (fu-38's new spec vs fu-16's locked nav buttons? check), layout.spec.ts:104 "no layout
+  shift between fighting, won, recovering and idle" (phases seen lack recovering/idle; fu-10 overlay/Skip?),
+  layout.spec.ts:224 "combat log has a fixed height" ("a region moved while the log grew"), layout.spec.ts:40 "no page
+  scroll, combat in combat" at 1920x1080 ("page scrollWidth 1962 vs innerWidth 1920": likely fu-43's next-goal pill
+  min(560px)). Its ng serve/playwright were stopped by PID; nothing listens on 4500.
+- **Next:** re-run e2e at 8dad337 in a slot (`npx playwright test -c e2e/playwright.config.ts --reporter=line --workers=1`,
+  background, timeout >= 45 min); brief one fix lane for what still fails (owns: the components named above; don't
+  weaken the e2e tests); merge, re-gate, then report ready-to-merge for w7 (against master). Then the late-game sim
+  for fu-26 seeds 3 and 4 (Jarvis asked; not run, pool full then wind-down): `BALANCE_REPORT=1 npx ng test
+  --watch=false --browsers=ChromeHeadless --include='src/app/simulation/late-game*.spec.ts'` (tools/sim/README.md).
+- Not started (approved): w8 fu-14, -23, -25, -27 (re-plan), -28, -29, -32, -35, -44, -46, -48a, -48b; w9 fu-24, -34,
+  -42, -48c; w10 fu-33, -40; w11 fu-47 (Jarvis dec_182628f6); w12 fu-48d. fu-48 was split per Jarvis dec_b0064544
+  (a/b/c/d; report the split ids to Jarvis: not yet sent). wave/w8 is NOT cut.
+- Remainder notes from w7 lanes are on the board (fu-23, -24, -25, -28, -29, -32, -35, -42, -43, -45, -46).
+- Slots at stop, all clean: slot-1 detached 8dad337, slot-2 detached 0604474, slot-3 lane/w7-specfix, slot-4
+  lane/fu-22, slot-5 lane/fu-43, slot-6 lane/fu-30, slot-7 lane/fu-37, slot-8 wave/w7. All slots have Material 14.2
+  node_modules (npm ci done today). Local scratch branch `scratch/w7-no-fu27` (fu-27 revert experiment, not merged;
+  kept). Leftovers: only slot-1..8 plus loose *.log files; no orphan folders, prunable entries or locks. Push off.
+
+## (history) STOPPED for the night (Jarvis), 2026-10-16: w6 merged into master
 
 - **master = 8045f6f (w6)**, fast-forwarded from f9d197d (`git fetch . wave/w6:master`, owner approved, Inbox
   inb_b9944323). Gate for master: `EXIT 0` at 8045f6f (1422 SUCCESS, 47 skipped; e2e 66/66), no re-gate (ff).
