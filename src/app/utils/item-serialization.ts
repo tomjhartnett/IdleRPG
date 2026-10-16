@@ -88,10 +88,42 @@ export function serializeItem(item: Item): SerializedItem {
   }
 }
 
+const isNum = (v: unknown): boolean => typeof v === 'number' && isFinite(v);
+const isStatList = (v: unknown): boolean =>
+  Array.isArray(v) && v.every(s => !!s && typeof s === 'object' && typeof (s as any).stat === 'string' && isNum((s as any).amount));
+
 /**
- * Deserialize a saved item back into an Item instance
+ * Returns a reason string when the value is not a usable serialized item, otherwise null.
+ * Lenient about fields that older saves lack (reforge rank, set ids, ancient flag).
+ */
+export function validateSerializedItem(data: unknown): string | null {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return 'item is not an object';
+  const d = data as Record<string, unknown>;
+  if (typeof d['name'] !== 'string') return 'item has no name';
+  if (typeof d['slot'] !== 'string') return 'item has no slot';
+  if (!isNum(d['level'])) return 'item has an invalid level';
+  if (d['stats'] !== undefined && !isStatList(d['stats'])) return 'item has invalid stats';
+  if (d['maxStats'] !== undefined && !isStatList(d['maxStats'])) return 'item has invalid max stats';
+  if (d['reinforceLevel'] !== undefined && !isNum(d['reinforceLevel'])) return 'item has an invalid reinforce level';
+  if (d['reforgeRank'] !== undefined && !isNum(d['reforgeRank'])) return 'item has an invalid reforge rank';
+  if (d['type'] === 'Weapon') {
+    for (const k of ['minDamage', 'maxDamage', 'attackSpeed', 'maxMinDamage', 'maxMaxDamage', 'maxAttackSpeed']) {
+      if (!isNum(d[k])) return `weapon has an invalid ${k}`;
+    }
+  } else if (!isNum(d['armor']) || !isNum(d['maxArmor'])) {
+    // Armor, or Shield (the fallback for any other type, as before).
+    return 'armor has invalid armor values';
+  }
+  return null;
+}
+
+/**
+ * Deserialize a saved item back into an Item instance.
+ * Throws an Error when the data is not a well-formed serialized item.
  */
 export function deserializeItem(data: SerializedItem): Item {
+  const problem = validateSerializedItem(data);
+  if (problem) throw new Error(`Invalid saved item: ${problem}`);
   let item: Item;
 
   if (data.type === 'Weapon') {
@@ -107,8 +139,8 @@ export function deserializeItem(data: SerializedItem): Item {
       data.maxAttackSpeed!,
       data.weaponType!,
       data.level,
-      data.stats,
-      data.maxStats,
+      data.stats ?? [],
+      data.maxStats ?? [],
       data.rarity as any,
       data.reinforceLevel
     );
@@ -121,8 +153,8 @@ export function deserializeItem(data: SerializedItem): Item {
       data.maxArmor!,
       data.armorType as any || 'Plate',
       data.level,
-      data.stats,
-      data.maxStats,
+      data.stats ?? [],
+      data.maxStats ?? [],
       data.rarity as any,
       data.reinforceLevel
     );
@@ -134,8 +166,8 @@ export function deserializeItem(data: SerializedItem): Item {
       data.armor!,
       data.maxArmor!,
       data.level,
-      data.stats,
-      data.maxStats,
+      data.stats ?? [],
+      data.maxStats ?? [],
       data.rarity as any,
       data.reinforceLevel
     );
