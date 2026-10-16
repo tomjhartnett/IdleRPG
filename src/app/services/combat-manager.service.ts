@@ -501,7 +501,7 @@ export class CombatManagerService implements OnDestroy {
 
     if (this.tutorialService && typeof this.tutorialService.checkAndTriggerTutorial === 'function') {
       this.tutorialService.checkAndTriggerTutorial(newLevel);
-      if (newLevel === 100 && !this.playerManagementService.smithingUnlocked) {
+      if (newLevel === 50 && !this.playerManagementService.smithingUnlocked) {
         this.tutorialService.checkAndTriggerTutorial(newLevel, 'firstSmithingUse');
       }
       if (newLevel === 25 && !this.playerManagementService.relicsUnlocked) {

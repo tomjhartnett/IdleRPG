@@ -59,12 +59,12 @@ describe('PlayerManagementService', () => {
   });
 
   describe('Level-gated unlocks', () => {
-    it('should unlock smithing at level 100', () => {
-      service.player.level = 99;
+    it('should unlock smithing at level 50', () => {
+      service.player.level = 49;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(false);
 
-      service.player.level = 100;
+      service.player.level = 50;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(true);
     });
@@ -96,7 +96,7 @@ describe('PlayerManagementService', () => {
           done();
         }
       });
-      service.player.level = 100;
+      service.player.level = 50;
       service.checkUnlocks();
     });
 
@@ -121,8 +121,8 @@ describe('PlayerManagementService', () => {
     });
 
     // Boundary tests
-    it('should NOT unlock smithing at level 99', () => {
-      service.player.level = 99;
+    it('should NOT unlock smithing at level 49', () => {
+      service.player.level = 49;
       service.checkUnlocks();
       expect(service.smithingUnlocked).toBe(false);
     });
