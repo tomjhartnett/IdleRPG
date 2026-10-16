@@ -86,6 +86,10 @@ export class PlayerStatsComponent implements OnInit {
   get canUndoEquip(): boolean {
     return !!this.playerManagementService.lastReplacedItem
   }
+  get undoLabel(): string {
+    const n = this.playerManagementService.lastReplacedItem?.name;
+    return n ? 'Undo: restore ' + n : 'Undo Last Equip';
+  }
   get EHP(): number {
     return this.playerManagementService.player.EHP;
   }

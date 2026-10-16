@@ -1,7 +1,8 @@
 <div class="comparison-container">
   <!-- Item Comparison (when combat ends AND PLAYER WINS AND items are different) -->
   <div *ngIf="shouldShowComparison" class="comparison-content">
-    <div class="win-message">You win! Here's your prize.</div>
+    <div class="win-message" *ngIf="!autoHandled">You win! Here's your prize.</div>
+    <div class="win-message handled" *ngIf="autoHandled" role="status">Auto-handled: {{ autoHandled }}. Nothing to decide.</div>
 
     <!-- Side-by-side item comparison -->
     <div class="items-row">
@@ -32,13 +33,6 @@
       </div>
     </div>
 
-    <!-- Action buttons -->
-    <div class="action-buttons">
-      <button class="equip-button" (click)="equip()">Equip</button>
-      <button class="discard-button" (click)="discardForSkill()" aria-describedby="discard-hint">Discard for skill point</button>
-      <div class="action-hint" id="discard-hint">Equip swaps it in. Discarding destroys it and gives 1 skill point.</div>
-    </div>
-
     <!-- Stat comparison summary -->
     <div *ngIf="rewardEquivalent" class="stat-summary">
       <div class="summary-title">Stat Changes:</div>
@@ -67,6 +61,12 @@
           </span>
         </div>
       </div>
+    </div>
+    <!-- Action buttons -->
+    <div class="action-buttons" *ngIf="!autoHandled">
+      <button class="equip-button" (click)="equip()">Equip</button>
+      <button class="discard-button" (click)="discardForSkill()" aria-describedby="discard-hint">Discard for skill point</button>
+      <div class="action-hint" id="discard-hint">Equip swaps it in. Discarding destroys it and gives 1 skill point. An unclaimed prize is lost when the next fight starts.</div>
     </div>
   </div>
 

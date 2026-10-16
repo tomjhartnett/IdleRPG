@@ -91,4 +91,9 @@
   .stat-container { width: 100%; flex: none; overflow: visible; }
 }
 
-.undo-equip { width: 100%; height: 26px; margin-bottom: 4px; font-size: 12px; }
+.undo-equip { width: 100%; box-sizing: border-box; min-height: 26px; margin-bottom: 4px; padding: 2px 8px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); cursor: pointer; }
+.undo-equip:hover:not(:disabled) { background: var(--bg-secondary); }
+.undo-equip:disabled { cursor: default; }
+/* Scroll affordance: the stat list scrolls inside its box (ITEM-5). */
+.stat-container { scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }

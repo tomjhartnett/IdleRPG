@@ -1,5 +1,6 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild } from '@angular/core';
 import { TutorialService, Tutorial, TutorialStep } from '../../services/tutorial.service';
+import { computePlacement, clampBoxToViewport, Side, Box } from './tutorial-placement';
 import { Subject, takeUntil, combineLatest } from 'rxjs';
 
 @Component({
@@ -17,7 +18,19 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   highlightElement: HTMLElement | null = null;
   highlightRect: DOMRect | null = null;
-  tooltipPosition: { top: string; left: string; } = { top: '50%', left: '50%' };
+  /** Final tooltip position in px (already clamped into the viewport). */
+  tooltipPosition: { top: number; left: number; } = { top: 80, left: 80 };
+  /** Spotlight box, limited to what is visible in the viewport. */
+  spotlightRect: Box | null = null;
+  /** Side of the target the card sits on (null = docked / no target); drives the arrow. */
+  placedSide: Side | null = null;
+  arrowPosition: { top: number; left: number } = { top: 0, left: 0 };
+  private measureTimer: any = null;
+
+  @ViewChild('tooltipBox') set tooltipBox(ref: ElementRef<HTMLElement> | undefined) {
+    this.tooltipEl = ref?.nativeElement ?? null;
+  }
+  private tooltipEl: HTMLElement | null = null;
   private previousHighlightElement: HTMLElement | null = null;
 
   constructor(private tutorialService: TutorialService) {}
@@ -142,6 +155,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     return ((this.currentStepIndex + 1) / this.totalSteps) * 100;
   }
 
+  get isSingleStep(): boolean {
+    return this.totalSteps === 1;
+  }
+
   private updateHighlight(): void {
     // Remove highlight from previous element
     if (this.previousHighlightElement) {
@@ -152,7 +169,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     if (!this.currentStep?.targetElement) {
       this.highlightElement = null;
       this.highlightRect = null;
-      this.tooltipPosition = { top: '50%', left: '50%' };
+      this.calculateTooltipPosition();
       return;
     }
 
@@ -162,52 +179,65 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       this.tutorialService.warnMissingTarget(this.currentStep);
       this.highlightElement = null;
       this.highlightRect = null;
+      this.calculateTooltipPosition();
       return;
     }
 
     this.highlightElement = element;
+    this.revealTarget(element);
     this.highlightRect = element.getBoundingClientRect();
 
     // Add highlight class to the actual element
     element.classList.add('tutorial-highlight');
     this.previousHighlightElement = element;
 
-    // Calculate tooltip position based on preferred position
     this.calculateTooltipPosition();
   }
 
+  /** html/body do not scroll for the player, but scrollIntoView still moves them in code. */
+  private revealTarget(element: HTMLElement): void {
+    const r = element.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    if (r.top >= 0 && r.bottom <= vh && r.left >= 0 && r.right <= vw) return;
+    // A target taller than the viewport is aligned to its top; the card docks around it.
+    element.scrollIntoView?.({ block: r.height > vh ? 'start' : 'center', inline: 'nearest' });
+  }
+
   private calculateTooltipPosition(): void {
-    if (!this.highlightRect) return;
+    const vp = { width: window.innerWidth, height: window.innerHeight };
+    const measured = this.tooltipEl?.getBoundingClientRect();
+    const tip = measured && measured.width > 0
+      ? { width: measured.width, height: measured.height }
+      : { width: Math.min(420, vp.width - 16), height: 260 };
+    const vis = this.highlightRect ? clampBoxToViewport(this.highlightRect, vp) : null;
+    this.spotlightRect = vis && vis.width > 0 && vis.height > 0 ? vis : null;
 
-    const position = this.currentStep?.position || 'bottom';
-    const padding = 20;
+    const preferred: Side = this.currentStep?.position || 'bottom';
+    const p = computePlacement(this.highlightRect, preferred, tip, vp);
+    this.tooltipPosition = { top: p.top, left: p.left };
+    this.placedSide = p.side;
 
-    switch (position) {
-      case 'top':
-        this.tooltipPosition = {
-          top: `${this.highlightRect.top - padding}px`,
-          left: `${this.highlightRect.left + this.highlightRect.width / 2}px`
-        };
-        break;
-      case 'bottom':
-        this.tooltipPosition = {
-          top: `${this.highlightRect.bottom + padding}px`,
-          left: `${this.highlightRect.left + this.highlightRect.width / 2}px`
-        };
-        break;
-      case 'left':
-        this.tooltipPosition = {
-          top: `${this.highlightRect.top + this.highlightRect.height / 2}px`,
-          left: `${this.highlightRect.left - padding}px`
-        };
-        break;
-      case 'right':
-        this.tooltipPosition = {
-          top: `${this.highlightRect.top + this.highlightRect.height / 2}px`,
-          left: `${this.highlightRect.right + padding}px`
-        };
-        break;
+    // Arrow sits on the target edge that faces the card and points at the target.
+    const s = this.spotlightRect;
+    if (s && p.side) {
+      const cx = s.left + s.width / 2;
+      const cy = s.top + s.height / 2;
+      switch (p.side) {
+        case 'bottom': this.arrowPosition = { top: s.top + s.height + 4, left: cx }; break;
+        case 'top': this.arrowPosition = { top: s.top - 4, left: cx }; break;
+        case 'left': this.arrowPosition = { top: cy, left: s.left - 4 }; break;
+        case 'right': this.arrowPosition = { top: cy, left: s.left + s.width + 4 }; break;
+      }
+    }
+
+    // The card's real size is only known after it renders: re-place once with it.
+    if (!measured || measured.width === 0) {
+      if (this.measureTimer) clearTimeout(this.measureTimer);
+      this.measureTimer = setTimeout(() => {
+        this.measureTimer = null;
+        if (this.tooltipEl && this.currentStep) this.calculateTooltipPosition();
+      }, 0);
     }
   }
 }
-

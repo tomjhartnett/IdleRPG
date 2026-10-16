@@ -364,9 +364,20 @@ export class TutorialService implements OnDestroy {
         if (this.lastLevel >= 25) this.triggerByEvent('reforge', this.lastLevel);
         break;
       case 'kill':
+        this.ensureCombatBasics(e.monsterLevel);
         if (this.hasClaimableBounty()) this.triggerByEvent('bounty', this.lastLevel);
         break;
     }
+  }
+
+  /**
+   * Safety net for JRN-4: the combat-manager fires 'firstCombat' from a 1 s timer at the first
+   * fight, but starting a new game clears that timer, so on a clean save Combat Basics never showed.
+   * The first early kill queues it here instead (a no-op once the flag is set).
+   */
+  private ensureCombatBasics(monsterLevel: number): void {
+    if (monsterLevel > 3 || this.progressSubject.value.firstTimeFlags.firstCombat) return;
+    this.checkAndTriggerTutorial(1, 'firstCombat');
   }
 
   private hasClaimableBounty(): boolean {

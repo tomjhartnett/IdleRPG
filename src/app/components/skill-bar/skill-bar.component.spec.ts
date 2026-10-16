@@ -42,4 +42,12 @@ describe('SkillBarComponent gate', () => {
     players.skillsUnlocked = true;
     expect(new SkillBarComponent(combat, players).slots.length).toBe(1);
   });
+
+  it('shows the empty hint only when unlocked with nothing equipped', () => {
+    const combat: any = { engine: null, recentAbilityEvents: [] };
+    const players: any = { skillsUnlocked: false, fightAbilitySetup: () => ({ abilities: [] }) };
+    expect(new SkillBarComponent(combat, players).showEmptyHint).toBeFalse();
+    players.skillsUnlocked = true;
+    expect(new SkillBarComponent(combat, players).showEmptyHint).toBeTrue();
+  });
 });

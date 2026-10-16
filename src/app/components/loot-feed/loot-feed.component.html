@@ -11,7 +11,7 @@
       <img *ngIf="e.item.iconPath" class="feed-icon" [src]="icon(e)" alt="" width="24" height="24">
       <span class="feed-name" [style.color]="color(e)" [title]="e.item.name">{{ e.item.name }}</span>
       <span class="delta" *ngIf="delta(e)" [class.up]="e.upgradeDelta! > 0" [class.down]="e.upgradeDelta! < 0">{{ delta(e) }}</span>
-      <span class="outcome" [ngClass]="'o-' + e.outcome">{{ label(e.outcome) }}</span>
+      <span class="outcome" [ngClass]="'o-' + e.outcome">{{ label(e.outcome, e) }}</span>
     </li>
   </ul>
 </section>

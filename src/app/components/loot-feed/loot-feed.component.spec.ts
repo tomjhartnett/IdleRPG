@@ -60,6 +60,11 @@ describe('LootFeedComponent', () => {
       .toEqual(['Equipped', 'Discarded: worse', 'Absorbed', 'Vaulted', 'Waiting']);
   });
 
+  it('relabels a discard that carries a positive delta (RWD-3)', () => {
+    expect(fixture.componentInstance.label('discarded', entry({ outcome: 'discarded', upgradeDelta: 12 }))).toContain('too small');
+    expect(fixture.componentInstance.label('discarded', entry({ outcome: 'discarded', upgradeDelta: -2 }))).toBe('Discarded: worse');
+  });
+
   it('omits the delta when there is none', () => {
     expect(fixture.componentInstance.delta(entry({ upgradeDelta: undefined }))).toBe('');
   });

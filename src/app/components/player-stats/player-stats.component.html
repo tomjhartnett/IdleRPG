@@ -41,7 +41,7 @@
   </div>
   <div class="rows">
     <!-- Space is always reserved so the Reforge button never moves when this appears. -->
-    <button class="undo-equip" [style.visibility]="canUndoEquip ? 'visible' : 'hidden'" [disabled]="!canUndoEquip" (click)="undoEquip()">Undo Last Equip</button>
+    <button class="undo-equip" [style.visibility]="canUndoEquip ? 'visible' : 'hidden'" [disabled]="!canUndoEquip" [attr.aria-hidden]="canUndoEquip ? null : true" [attr.tabindex]="canUndoEquip ? null : -1" (click)="undoEquip()">{{ undoLabel }}</button>
     <!-- Always shown. Dulled while locked, but still opens the panel so the player
          can see why it is not available yet. -->
     <button

@@ -16,9 +16,12 @@ module.exports = function (config) {
       jasmine: {
         // you can add configuration options for Jasmine here
         // the possible options are listed at https://jasmine.github.io/api/edge/Configuration.html
-        // for example, you can disable the random execution with `random: false`
+        // random order is on; Jasmine prints the seed on failure (TEST-6). Pin with `seed: 4321`.
+        random: true
         // or set a specific seed with `seed: 4321`
       },
+      // BALANCE_REPORT=1 enables the printing balance-report.spec.ts (off by default, TEST-3)
+      args: process.env.BALANCE_REPORT ? ["--balance-report"] : [],
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },
     jasmineHtmlReporter: {
@@ -29,7 +32,8 @@ module.exports = function (config) {
       subdir: '.',
       reporters: [
         { type: 'html' },
-        { type: 'text-summary' }
+        { type: 'text-summary' },
+        { type: 'json-summary' }
       ]
     },
     reporters: ['progress', 'kjhtml'],
@@ -39,6 +43,12 @@ module.exports = function (config) {
     autoWatch: false,
     browsers: ['ChromeHeadless'],
     singleRun: true,
+    // Instrumented (--code-coverage) runs block the browser for long stretches (TEST-1)
+    browserNoActivityTimeout: 300000,
+    browserDisconnectTimeout: 60000,
+    browserDisconnectTolerance: 2,
+    pingTimeout: 120000,
+    captureTimeout: 180000,
     restartOnFileChange: false
   });
 };
