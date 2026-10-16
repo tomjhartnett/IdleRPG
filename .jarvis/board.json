@@ -266,9 +266,9 @@
         "docs/audit/2026-10/ui-items.md",
         "docs/audit/2026-10/shots/ui-items/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-items."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-items. Merged into wave/w4. 11 findings: P1 1, P2 6, P3 4; 6 owner questions."
     },
     {
       "id": "a-ui-crafting",
@@ -314,9 +314,9 @@
         "docs/audit/2026-10/ui-meta.md",
         "docs/audit/2026-10/shots/ui-meta/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f."
+      "notes": "Checks every owner aspect per screen: UI, user experience, workflow, actions and their response/feedback, clarity, clutter, pictures/art, functionality. Headless only; screenshots cited by findings committed (keep under ~5 MB). Owner fast-track, approved. Jarvis dec_a2fa790f. Lane in slot-5 on lane/a-ui-meta."
     },
     {
       "id": "a-art",
@@ -489,7 +489,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "Owner report via Jarvis: froze on character select on a new save (station game demo, ng serve 4210). Reproduce headless, find cause, fix, add test. Approved by Jarvis (dec_14aed521). Lane in slot-6 on lane/fu-4."
+      "notes": "Owner report via Jarvis: froze on character select on a new save (station game demo, ng serve 4210). Reproduce headless, find cause, fix, add test. Approved by Jarvis (dec_14aed521). Lane in slot-6 on lane/fu-4. Attempt 1 (static dev build, headless): not reproduced, no fix committed. Attempt 2 running under real ng serve on 4210."
     }
   ]
 }
