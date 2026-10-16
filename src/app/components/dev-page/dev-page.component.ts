@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, Inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { runSimulation } from '../../simulation/sim-engine';
@@ -71,7 +72,7 @@ export class DevPageComponent implements OnInit {
   results: ClassTestResult[] = [];
   startTime: number = 0;
 
-  constructor(private router: Router, private combatService: CombatManagerService) {}
+  constructor(private router: Router, private combatService: CombatManagerService, @Inject(DOCUMENT) private doc: Document) {}
 
   /** Dev tool: 1000x combat speed (ignored outside dev mode) or back to 1x. */
   setTurbo(on: boolean): void {
@@ -237,12 +238,13 @@ export class DevPageComponent implements OnInit {
 
   private download(filename: string, contents: string, mime: string): void {
     const blob = new Blob([contents], { type: mime });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const view = this.doc.defaultView ?? window;
+    const url = view.URL.createObjectURL(blob);
+    const link = this.doc.createElement('a');
     link.href = url;
     link.download = filename;
     link.click();
-    window.URL.revokeObjectURL(url);
+    view.URL.revokeObjectURL(url);
   }
 
   private nextFrame(): Promise<void> {
