@@ -1558,9 +1558,9 @@
         "src/app/simulation/sim-engine.ts",
         "docs/SIMULATION.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-52: encounter.service.ts ~98 and sim-engine.ts ~335 call buildPlan without the policy. Approved by Jarvis dec_d507a2ba (placed w9; pulled into w8: fu-29 merged). If fu-58 is approved it must not share a wave with fu-59 (sim-engine.ts). Lane in slot-3.",
+      "notes": "From fu-52: encounter.service.ts ~98 and sim-engine.ts ~335 call buildPlan without the policy. Approved by Jarvis dec_d507a2ba (placed w9; pulled into w8: fu-29 merged). If fu-58 is approved it must not share a wave with fu-59 (sim-engine.ts). Lane in slot-3. Merged 2dc1db2 (simulation 54, engine pass). SIMULATION.md uses fu-52 numbers (sim not re-run).",
       "after": [
         "fu-52"
       ],
