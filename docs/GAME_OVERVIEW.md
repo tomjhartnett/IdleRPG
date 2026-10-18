@@ -5,8 +5,10 @@ overhaul design decisions (D1 to D15) are in `docs/overhaul/PLAN.md`; per-lane d
 `docs/overhaul/handoffs/`. The pre-overhaul version of this document described a game with a
 rebirth-after-every-kill loop and inert classes; that is gone (see `docs/DEV_REVIEW.md` for the history).
 
-> **Balance status.** Numbers below are the current code values. The rank-0 wall is about level 75 (target
-> 40 to 90); the fights-to-45 class parity spec is still skipped. See section 21 and `docs/SIMULATION.md`.
+> **Balance status (as of 2026-10-18).** Mechanisms below match the code; exact tuning numbers are being
+> retuned (rogue tuning, risk policy, research curve, prestige XP) and may change, so read constants from
+> `src/app/engine/` and `src/app/models/entity.model.ts`. Feature unlock levels are in section 1a. See section 21
+> and `docs/SIMULATION.md`.
 
 ---
 
@@ -16,13 +18,33 @@ A browser idle RPG in Angular that runs entirely client-side. The player picks a
 character fights automatically. There is no manual combat input: decisions are about gear, smithing,
 relics, research, prestige, the risk policy and when to reforge.
 
+## 1a. Feature unlock ladder
+
+Gated features open at a player level (`FeatureUnlockService`, `UNLOCK_LEVELS`). The level is the character's
+current level, so after a reforge the features stay unlocked (saved flags).
+
+| Feature | Unlocks at level |
+|---|---|
+| Bestiary | 10 |
+| Relics | 25 |
+| Skills (the Skills page; skills only cast from here) | 50 |
+| Smithing | 50 |
+| Research | 150 |
+| Prestige | 200 |
+| Set Mastery (Ancient pieces) | 300 |
+| Relic Awakening | 350 |
+| Paragon | 800 |
+
+Item sets have no level gate: the Sets page and set drops are available from the start. The ladder is a
+design lever and is under review; the code table is the source of truth.
+
 ## 2. The core loop
 
 **Push, boss gate, reforge, return stronger.**
 
 1. The hero fights an endless ladder of level-scaled monsters and climbs.
 2. Every 25 levels a **boss gate** stops progress until that zone's boss is beaten.
-3. When the wall holds, the player **reforges** (rebirth): the main-hand weapon gains a reforge rank
+3. When the wall holds, the player **reforges** (the button reads "Reforge and Rebirth"): the main-hand weapon gains a reforge rank
    (+60% to primary stats and armor per tier, compounding), the character restarts at level 1 and keeps permanent systems.
 4. The run is faster and goes further the next time, so the wall moves up.
 
@@ -36,7 +58,7 @@ Three classes (Warrior, Rogue, Mage). Class stats grow about 22 points per level
 and each class has a passive set (Warrior armour and Masterful Strikes, Rogue crit and dodge, Mage mana and
 spell damage). Class, skill levels and unspent points are saved and survive reforging. Set bonuses can add skill levels (section 11).
 
-Skills are auto-cast in combat from mana and cooldowns (`src/app/engine/abilities.ts`, 17 skills):
+Skills are auto-cast in combat from level 50 (the Skills unlock; abilities unlock at the levels below but do not cast before it) using mana and cooldowns (`src/app/engine/abilities.ts`, 17 skills):
 
 | Class | Skills (unlock level 1 / 5 / 10 / 20 / 30) |
 |---|---|
@@ -45,7 +67,10 @@ Skills are auto-cast in combat from mana and cooldowns (`src/app/engine/abilitie
 | Mage | Fireball, Frost Nova, Mana Surge, Arcane Intellect (passive), Ice Barrier |
 | Any | Healing Touch (L1), Smite (L5) |
 
-A skill is rank 1 for free at its unlock level; skill points raise it to rank 10. The cast AI checks every
+A skill is rank 1 for free at its unlock level; skill points raise it to rank 10 (rank r costs r points).
+**Skill points are earned only by levels above the lifetime peak level** (`peakLevel`), not every level. A player
+reaches the Skills unlock with about 49 banked points, and after a reforge no points are earned until the old peak is passed
+(confirmed as intended, audit Q-31). Achievements can also grant points. The cast AI checks every
 1.5 game seconds: Second Wind trigger, heal or defend under 40% HP, Mana Surge under 30% mana, defend under
 70%, buffs, then the strongest attack. Effects: damage, guaranteed crit, poison DoT, shield, dodge, haste,
 slow, heal, mana restore. Mana regenerates from Spirit and level. The **Skills page** (header button, with a badge and flash when unspent points can raise a skill) lists each skill with its rank and spends points. "Reset skills" refunds every point for
@@ -53,7 +78,7 @@ slow, heal, mana restore. Mana regenerates from Spirit and level. The **Skills p
 
 Derived stats (unchanged formulas): Max HP `level x 10 + stamina + spirit`; crit and dodge use soft-cap curves
 against level; damage reduction `min(0.9, armour / (armour + 5000 + level x 100))`.
-XP to next level: `round(10 x level^1.4)`; each level gives a skill point and a full heal.
+XP to next level: `round(10 x level^1.4)`; each level gives a full heal (and a skill point only above the lifetime peak, see above).
 
 ## 4. Combat engine
 
@@ -64,7 +89,7 @@ simulation and offline code run the same rules headless.
 - **Speed:** one header toggle, "Fast (dev)" (shown in all builds, saved in settings): on is 5x, off is 1x. 1000x "Turbo" exists only in dev builds (dev page).
 - **Phases:** idle, fighting, won, recovering, awaitingLoot. Each fight settles exactly once. A 600 game-second
   stalemate counts as a loss.
-- **Monster scaling:** exponential in level (`MONSTER_TUNING`: regular x exp(L/50); bosses x2.5 HP and x2.3 damage at 25, growing exp((L-25)/75); monsters under level 30 are up to 50% weaker), then rarity and encounter tier. No
+- **Monster scaling:** exponential in level (`MONSTER_TUNING`: regular x exp(L/50); bosses get an extra HP and damage multiplier (`bossHp`, `bossDamage`) that grows with level beyond 25; monsters under level 30 are up to 50% weaker), then rarity and encounter tier. No
   lifetime-kill scaling and no rubber-banding. Kill XP is multiplied up to 3x (catch-up) or 8x (blast) by the gap between weapon and monster level.
 - **Encounter tiers** (weights are the Balanced policy base):
 
@@ -81,7 +106,7 @@ simulation and offline code run the same rules headless.
 - **Risk policy** (Safe / Balanced / Aggressive / Reckless) biases which tier is rolled. The encounter panel
   rates the upcoming fight Favored / Even / Dangerous. After repeated deaths the allowed tiers narrow to safer ones.
 - **Boss gate:** at each multiple of 25 the player is gated until that boss is cleared this run. Every 4th
-  fight at the gate is a boss attempt. XP stops one short of the next level while gated.
+  fight at the gate (the 1st, 5th, 9th and so on) is a boss attempt (`BOSS_ATTEMPT_EVERY`). XP stops one short of the next level while gated.
 - **Death:** no rewards, 3 s recovery, next fight.
 
 ## 5. Zones and bosses
@@ -111,29 +136,30 @@ Gold per kill scales with monster level, rarity and tier (`baseGold`), then goes
 presets with per-stat weights under Advanced, auto-filter, auto-equip (default on) and set-piece auto-upgrade.
 Main Hand is replaced only when the new weapon's DPS clearly beats the current one.
 
-## 7. Smithing (level 5)
+## 7. Smithing (level 50)
 
 Reinforce equipped items (+10% stats per level) with x10 and Max buttons and a preview of stat and EHP gain. Cost from `engine/economy.ts`: `ceil(itemLevel x 20 x (n+1) x prestige multiplier)` for reinforcement n to n+1. Reinforcing plays the reforge clang.
 **Carry-over:** when auto-equip replaces an item in the same slot, the reinforcement level carries to the new item.
 Prestige can discount smithing cost.
 
-## 8. Relics (level 10)
+## 8. Relics (level 25)
 
-20 relics; one equipped at a time. The equipped relic earns XP and levels; at level 50 it ascends and its bonus
-becomes permanent when unequipped. Phoenix levels on reforge are capped at 50% of the run's peak level.
+15 relics. Slot 1 is open at the unlock; **slot 2 opens at reforge rank 3** (the highest rank ever reached). An equipped relic
+earns XP and levels; at level 50 it ascends and its bonus becomes permanent when unequipped. **Relic Awakening** (level 350,
+using relic materials) adds stars to relics. Phoenix levels on reforge are capped at 50% of the run's peak level.
 
-## 9. Bestiary (level 15)
+## 9. Bestiary (level 10)
 
 Zone-by-zone page: creature cards (silhouette until discovered), boss cards, a per-creature "N kills" label and discovery from recorded kill counts (boss kills too). Affix kills
 still give small permanent bonuses. Saves from before per-creature counts show creatures as undiscovered until re-killed. The Bestiary lists the six base zones only, not the Corrupted rosters.
 
-## 10. Research (level 20)
+## 10. Research (level 150)
 
 Spend kill credits on four permanent upgrades (Combat Mastery: Strength and Intellect; Defensive Training:
 Armor and Stamina; Treasure Hunter: gold, applied to all gold; Quick Learner: XP). **Cap is level 10** and the
-page shows MAX. Cost `25 x 2^level` credits (`researchCost`); a first purchase lands around level 14 to 21.
+page shows MAX. Cost grows exponentially with level (`researchCost`, base and curve in `engine/economy.ts`, under review). Because Research unlocks at 150, the first purchase comes late in a first run.
 
-## 11. Item sets and tokens (level 25)
+## 11. Item sets and tokens (no level gate)
 
 Seven sets of six pieces, kept in a permanent vault and re-equipped after a reforge (biggest set first, then
 best piece per remaining slot). Set pieces get painted icons. Missing pieces cost set tokens (15 per piece). Every bonus is a live stat:
@@ -150,24 +176,34 @@ best piece per remaining slot). Set pieces get painted icons. Missing pieces cos
 
 Skill-level bonuses add to every unlocked skill in combat (capped at max); the Skills page shows unboosted ranks.
 
-## 12. Prestige (level 50)
+## 12. Prestige (level 200)
 
 Five paths (Blademaster, Juggernaut, Arcanist, Stalker, Collector), three tiers each, with 45 options that each apply
 a typed effect (stats, crit damage, smith cost, gold, XP, relic XP, rare drop, set tokens). Choices are real;
 respec refunds 75%. The page lists active bonuses. Every permanent bonus is recomputed after a reforge, load,
-relic change or prestige change.
+relic change or prestige change. The Prestige page also holds the **Paragon** block (level 800, endless growth) and **Set Mastery**
+(level 300) adds Ancient set pieces.
 
 ## 13. Bounties, achievements and the Journal
 
 Journal page with tabs for Bounties, Achievements and Records. Bounties: 7 templates, 3 active plus 1 daily, one reroll per bounty per day.
-Achievements: 29, rewarding titles, skill points, gold or credits, with a toast. A title picker (None plus unlocked titles) sits above the grid; the chosen title shows under the hero name in combat. A next-goal tracker in the
+Achievements: 28 (22 listed in `models/achievement.model.ts` plus one first-clear achievement per base zone boss), rewarding titles, skill points, gold or credits, with a toast. A title picker (None plus unlocked titles) sits above the grid; the chosen title shows under the hero name in combat. A next-goal tracker in the
 header shows the nearest claimable item, boss, reforge, research or unlock. All are driven by `GameEventsService`.
 
 ## 14. Offline progress
 
 Rates (fights, gold, XP, credits) are sampled every 30 s. On load or tab return after more than 60 s away the
-game pays rate x away time x 0.5, with away time capped at 8 h. XP stops short of an uncleared boss gate. A
+game pays rate x away time x 0.5 (`EFFICIENCY`), with away time capped at 8 h. Offline pays gold, XP, credits and prestige XP only (no item drops, boss attempts or bounty progress). XP stops short of an uncleared boss gate. A
 "Welcome back" modal summarises it, including Rested XP stored (section 19).
+
+### Live catch-up policy (throttled or hidden tab)
+
+The live loop is one 100 ms interval; browsers throttle it in background tabs, so each tick works out the real time that has
+passed. A tick simulates **at most 60 real seconds** (`MAX_CATCHUP_REAL_SECONDS`, times the game speed). Any more time owed
+is **carried as a backlog** into the following ticks, which pay it down, and the backlog is **capped at 300 real seconds**
+(`MAX_BACKLOG_REAL_SECONDS`) so a long sleep cannot run the loop forever. The backlog is **cleared when the loop starts** and
+time that passes while combat is **halted** (tutorial, pending manual loot decision, pause) is not owed. Longer absences go
+through the offline path above.
 
 ## 15. Saves
 
@@ -177,7 +213,7 @@ throttled (one per 5 s, flushed on unload) and a multi-tab conflict banner offer
 
 ## 16. Onboarding
 
-Scripted tutorials for combat, items, smithing, relics, sets, skills and prestige. Skip All uses an in-page two-step confirm (click twice), not a native dialog.
+Twelve scripted tutorials: combat basics, items, smithing, relics, set items, prestige, class and skills, risk policy and speed, bestiary, boss gate, reforge and journal. Skip All uses an in-page two-step confirm (click twice), not a native dialog.
 
 ## 17. Art pipeline
 
@@ -217,18 +253,12 @@ game is silent until then. A Sound checkbox and volume slider sit in the header 
 
 ## 21. Balance snapshot (reforge loop)
 
-Wall level by reforge rank, median of seeds 1-5, Balanced policy (`docs/SIMULATION.md`, balance pass 2):
-
-| Rank | Wall | Fights to wall, % of fights to the previous wall |
-|---|---|---|
-| 0 | 75 | - |
-| 1 | 125 | 56% |
-| 2 | 175 | 46% |
-| 3 | 200 | 58% |
-| 4 | 225 | 68% |
-| 5 | 250 | 62% |
-
-The first reinforce lands at level 6 to 9. Class parity (fights to level 60) is still noisy because of boss luck.
+The loop is: hit a wall at a boss gate, reforge (+60% primary stats and armor per tier, compounding), and push further. The wall
+level per reforge rank is a sim output, not a design constant, and it moves with every balance pass. The last audit run
+(2026-10, Balanced policy, seeds 1-5) gave walls of about 50, 50, 75, 75, 125, 125 for ranks 0 to 5, below the earlier
+passes' 75/125/175/200/225/250 (the latter is kept as history in `docs/SIMULATION.md`). Treat both as "as of 2026-10-18";
+regenerate with the commands in `docs/SIMULATION.md`. Smithing unlocks at 50 and Research at 150, so the 60-level sim
+runs do not reach them (see `tools/sim/README.md` for the 150+ late-game run). Class parity is noisy because of boss luck.
 
 ## 22. Where to look in the code
 
