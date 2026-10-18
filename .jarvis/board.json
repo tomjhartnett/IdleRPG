@@ -912,10 +912,10 @@
         "src/app/engine/abilities*.spec.ts",
         "src/app/engine/rewards*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: did Q-11 (b) only (BOSS_ATTEMPT_EVERY 4 -> 2). (a) rogue retune waits on a class-parity sim run (sim-engine.spec Class parity); if spread > ~2x, retune rogue TUNING abilities.ts:46-50. w7: REVERTED from wave/w7 (58034d3). The lane read Q-11 (b) as BOSS_ATTEMPT_EVERY 4 -> 2; that broke 5 gate invariants (wins > losses seed 1, class parity bands, wall floor 25 < 40, combat-manager boss-gate specs). Attempts are already deterministic every 4th gate fight, so (b) smoothing must mean something else (e.g. pity on boss win odds or attempt after a loss streak): investigate first with the sim (sim-engine Class parity, Balance invariants), keep every invariant green, then (a) rogue retune if spread > ~2x. Moved to w8. Branch lane/fu-27 kept.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: did Q-11 (b) only (BOSS_ATTEMPT_EVERY 4 -> 2). (a) rogue retune waits on a class-parity sim run (sim-engine.spec Class parity); if spread > ~2x, retune rogue TUNING abilities.ts:46-50. w7: REVERTED from wave/w7 (58034d3). The lane read Q-11 (b) as BOSS_ATTEMPT_EVERY 4 -> 2; that broke 5 gate invariants (wins > losses seed 1, class parity bands, wall floor 25 < 40, combat-manager boss-gate specs). Attempts are already deterministic every 4th gate fight, so (b) smoothing must mean something else (e.g. pity on boss win odds or attempt after a loss streak): investigate first with the sim (sim-engine Class parity, Balance invariants), keep every invariant green, then (a) rogue retune if spread > ~2x. Moved to w8. Branch lane/fu-27 kept. Merged 6d980c2 (lane/fu-27-r2): rogueDodge 4->16, keen_eye critDmg 0.15; 30-seed fights-to-60 median W 293 / R 340->271 / M 763. (b) skipped -> fu-58. Text -> fu-56, mage -> fu-57.",
       "after": [
         "fu-39"
       ]
@@ -1491,11 +1491,61 @@
         "src/index.html",
         "src/assets/fonts/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34. Approved by Jarvis dec_8c185f02 (placed w10 after fu-34; pulled into w8: fu-34 merged, no running owner of index.html). Keep licence files. Lane in slot-4.",
+      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34. Approved by Jarvis dec_8c185f02 (placed w10 after fu-34; pulled into w8: fu-34 merged, no running owner of index.html). Keep licence files. Lane in slot-4. Merged 9391624 (Roboto variable latin 43 KB + OFL, Material Icons 128 KB + Apache 2.0).",
       "after": [
         "fu-34"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-56",
+      "waveId": "w9",
+      "title": "fu-27 remainder: rogue passive text and stale parity comment",
+      "owns": [
+        "src/app/models/class.model.ts",
+        "src/app/simulation/sim-engine.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers.",
+      "after": [
+        "fu-27"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-57",
+      "waveId": "w9",
+      "title": "Class parity: mage retune (2.6x warrior fights-to-60 over 30 seeds)",
+      "owns": [
+        "src/app/engine/abilities.ts",
+        "src/app/engine/abilities*.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293.",
+      "after": [
+        "fu-27"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-58",
+      "waveId": "w9",
+      "title": "Q-11 (b): boss pity after failed attempts",
+      "owns": [
+        "src/app/engine/rewards.ts",
+        "src/app/engine/rewards*.spec.ts",
+        "src/app/simulation/sim-engine.ts",
+        "src/app/services/combat-manager.service.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-27: needs sim-engine spawnMonster + combat-manager generateMonster + rewards helper. Overlaps fu-40 (w10).",
+      "after": [
+        "fu-27"
       ],
       "goalId": "g-audit"
     }
