@@ -39,6 +39,13 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   private static pct(cur: number, max: number): number {
     return max > 0 ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0;
   }
+  /** Active status effect ids (burning, bleeding, poisoned, shielded, weakened, frozen, hasted). The parent binds these once the engine exposes them. */
+  @Input() playerStatuses: readonly string[] = [];
+  @Input() monsterStatuses: readonly string[] = [];
+  statusIcon(id: string): string { return "assets/gen/abilities/sts_" + id + ".webp"; }
+  trackStatus(_: number, id: string): string { return id; }
+  /** Bars animate transform (compositor) instead of width (layout). */
+  barScale(pct: number): string { return "scaleX(" + (pct / 100) + ")"; }
   get playerHpPct(): number { return CombatDisplayComponent.pct(this.playerCurrentHP, this.playerMaxHP); }
   get playerManaPct(): number { return CombatDisplayComponent.pct(this.playerCurrentMana, this.playerMaxMana); }
   get monsterHpPct(): number { return CombatDisplayComponent.pct(this.monsterCurrentHP, this.monsterMaxHP); }
