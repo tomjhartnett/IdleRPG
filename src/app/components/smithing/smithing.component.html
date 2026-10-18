@@ -8,7 +8,7 @@
     </p>
   </details>
 
-  <div class="gold-count">Gold: {{ gold.toFixed(0) }}</div>
+  <div class="gold-count">Gold: {{ gold | compactNumber:1:true }}</div>
 
   <div class="smithing-grid">
     <div class="smithing-row" *ngFor="let row of slotRows; trackBy: trackByIndex">
@@ -34,14 +34,14 @@
     <h3>Upgrade Preview: {{ selectedItem.name }} (+{{ selectedItem.reinforceLevel || 0 }})</h3>
     <div class="upgrade-cost">
       Upgrade to +{{ selectedItem.reinforceLevel + 1 }}
-      (Cost: {{ getUpgradeCost(selectedItem).toFixed(0) }} Gold)
+      (Cost: {{ getUpgradeCost(selectedItem) | compactNumber:1:true }} Gold)
     </div>
 
     <div class="stat-preview" *ngFor="let stat of getBoostedStats(selectedItem)">
-      +{{ stat.amount }} {{ stat.name }}
+      +{{ stat.amount | compactNumber:1:true }} {{ stat.name }}
     </div>
-    <div *ngIf="getDpsIncrease(selectedItem) > 0">+{{ getDpsIncrease(selectedItem) }} DPS</div>
-    <div *ngIf="getEhpIncrease(selectedItem) > 0">+{{ getEhpIncrease(selectedItem) }} EHP</div>
+    <div *ngIf="getDpsIncrease(selectedItem) > 0">+{{ getDpsIncrease(selectedItem) | compactNumber:1:true }} DPS</div>
+    <div *ngIf="getEhpIncrease(selectedItem) > 0">+{{ getEhpIncrease(selectedItem) | compactNumber:1:true }} EHP</div>
 
     <button
       class="upgrade-btn"
@@ -49,10 +49,10 @@
       (click)="buy(1)"
       [title]="disabledReason(selectedItem, 1)"
     >
-      <img class="cur-icon" src="/assets/gen/relics/cur_reforge.webp" alt="Anvil" width="20" height="20"> Upgrade ({{ getUpgradeCost(selectedItem).toFixed(0) }} Gold)
+      <img class="cur-icon" src="/assets/gen/relics/cur_reforge.webp" alt="Anvil" width="20" height="20"> Upgrade ({{ getUpgradeCost(selectedItem) | compactNumber:1:true }} Gold)
     </button>
     <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem, 10) < 10" [title]="disabledReason(selectedItem, 10)" (click)="buy(10)">
-      x10 ({{ getBulkCost(selectedItem, 10) }} Gold)
+      x10 ({{ getBulkCost(selectedItem, 10) | compactNumber:1:true }} Gold)
     </button>
     <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem) < 1" [title]="affordableLevels(selectedItem) < 1 ? disabledReason(selectedItem, 1) : ''" (click)="buy('max')">
       Max ({{ affordableLevels(selectedItem) }} {{ affordableLevels(selectedItem) === 1 ? 'level' : 'levels' }})

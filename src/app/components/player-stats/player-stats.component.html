@@ -52,9 +52,8 @@
         ? ('Reforge your weapon to ' + (nextWeaponTier || 'the next tier') + ' and restart the run')
         : ('Reach level ' + reforgeRequiredLevel + ' to reforge (' + levelsUntilReforge + ' to go)')"
       (click)="openRebirthPreview()">
-      Reforge and Rebirth
+      {{ canUpgradeWeapon ? 'Reforge' : 'Reforge at level ' + reforgeRequiredLevel }}
       <span class="next-tier" *ngIf="canUpgradeWeapon && nextWeaponTier">→ {{ nextWeaponTier }}</span>
-      <span class="lock-hint" *ngIf="!canUpgradeWeapon">Lv {{ reforgeRequiredLevel }}</span>
     </button>
   </div>
 </div>

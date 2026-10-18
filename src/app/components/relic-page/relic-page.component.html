@@ -6,7 +6,7 @@
   </p>
 
   <div class="slot-bar">
-    <span class="materials">Relic materials: <strong>{{ materials | number:'1.0-0' }}</strong></span>
+    <span class="materials">Relic materials: <strong>{{ materials | compactNumber:1:true }}</strong></span>
     <span class="slot">Slot 1: {{ nameOf(equippedId) }}</span>
     <span class="slot" [class.locked]="!secondSlotUnlocked">
       Slot 2: {{ secondSlotUnlocked ? nameOf(equippedId2) : 'Unlocks at reforge rank ' + secondSlotRank }}
@@ -21,7 +21,7 @@
     </div>
     <div class="detail">
       <span data-testid="awaken-peak">Your lifetime peak: {{ peakLevel }}</span>
-      <span>Relic materials banked: {{ materials | number:'1.0-0' }}</span>
+      <span>Relic materials banked: {{ materials | compactNumber:1:true }}</span>
       <span>Awakening gives +{{ awakenPct }}% per star</span>
     </div>
   </div>
@@ -39,13 +39,13 @@
       <img class="relic-icon" *ngIf="iconFor(relic.id) as src" [src]="src" [alt]="relic.name + ' icon'" width="48" height="48">
       <div class="name">{{ relic.name }}<span class="stars" *ngIf="relic.awakening"> ★{{ relic.awakening }}</span></div>
       <div class="level">Lvl {{ relic.level }}</div>
-      <div class="xp">{{ relic.xp }} / {{ relic.xpToNext }} XP</div>
+      <div class="xp">{{ floor(relic.xp) | compactNumber:1:true }} / {{ relic.xpToNext | compactNumber:1:true }} XP</div>
       <div class="effect">
-        {{ (relic.level * relic.perLevel * (1 + 0.2 * (relic.awakening || 0))) | number:'1.0-2' }} {{ relic.effectLabel }}
+        {{ effectValue(relic) }} {{ relic.effectLabel }}
       </div>
       <button *ngIf="relic.ascended && awakeningUnlocked" class="awaken-btn" type="button"
               [disabled]="!canAwaken(relic)" (click)="onAwaken(relic, $event)">
-        {{ confirmingId === relic.id ? "Confirm " : "" }}Awaken ★{{ (relic.awakening || 0) + 1 }} ({{ cost(relic) }})
+        {{ confirmingId === relic.id ? "Confirm " : "" }}Awaken ★{{ (relic.awakening || 0) + 1 }} ({{ cost(relic) | compactNumber:1:true }})
       </button>
       <div class="awaken-reason" *ngIf="relic.ascended && awakeningUnlocked && !canAwaken(relic)" data-testid="awaken-reason">{{ awakenReason(relic) }}</div>
       <button *ngIf="!relic.ascended && secondSlotUnlocked && relic.id !== equippedId2" class="slot2-btn" type="button"

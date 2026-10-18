@@ -4,15 +4,15 @@
   <div class="prestige-xp-display">
     <div class="xp-stat">
       <img class="cur-icon" src="/assets/gen/relics/cur_prestige.webp" alt="Prestige XP" width="32" height="32"> <span class="label">Total Prestige XP Earned:</span>
-      <span class="value">{{ totalPrestigeXP }}</span>
+      <span class="value">{{ totalPrestigeXP | compactNumber:1:true }}</span>
     </div>
     <div class="xp-stat">
       <span class="label">Available to Spend:</span>
-      <span class="value available">{{ availableXP }}</span>
+      <span class="value available">{{ availableXP | compactNumber:1:true }}</span>
     </div>
     <div class="xp-stat" data-testid="spent-xp">
       <span class="label">Spent on paths:</span>
-      <span class="value">{{ spentXP }}</span>
+      <span class="value">{{ spentXP | compactNumber:1:true }}</span>
     </div>
   </div>
 
@@ -41,14 +41,14 @@
       <div class="path-progress">
         <div class="progress-info">
           <span>Tier {{ p.tierIndex }} / 3</span>
-          <span class="xp-spent">{{ p.xpSpent }} XP spent</span>
+          <span class="xp-spent">{{ p.xpSpent | compactNumber:1:true }} XP spent</span>
         </div>
         <div class="path-chosen" *ngFor="let t of p.tiers; let i = index">
           <ng-container *ngIf="i < p.tierIndex">Tier {{ i + 1 }}: <span *ngIf="chosenName(p, i)">{{ chosenName(p, i) }}</span><span class="needs-choice" *ngIf="!chosenName(p, i)">Choose an option</span></ng-container>
         </div>
         <button class="unlock-btn" (click)="unlockTier(p.id); $event.stopPropagation()"
                 [disabled]="p.tierIndex >= 3 || availableXP < p.xpToNext">
-          {{ p.tierIndex >= 3 ? 'Maxed' : 'Unlock Next (' + p.xpToNext + ' XP)' }}
+          {{ p.tierIndex >= 3 ? 'Maxed' : 'Unlock Next (' + (p.xpToNext | compactNumber:1:true) + ' XP)' }}
         </button>
       </div>
     </div>
@@ -62,11 +62,11 @@
     <div class="path-xp-bar">
       <div class="xp-info">
         <span>Tier {{ current.tierIndex }} / 3</span>
-        <span class="xp-spent">{{ current.xpSpent }} XP invested</span>
+        <span class="xp-spent">{{ current.xpSpent | compactNumber:1:true }} XP invested</span>
       </div>
       <button class="unlock-tier-btn" (click)="unlockTier(current.id)"
               [disabled]="current.tierIndex >= 3 || availableXP < current.xpToNext">
-        {{ current.tierIndex >= 3 ? 'All Tiers Unlocked!' : 'Unlock Tier ' + (current.tierIndex + 1) + ' (' + current.xpToNext + ' XP)' }}
+        {{ current.tierIndex >= 3 ? 'All Tiers Unlocked!' : 'Unlock Tier ' + (current.tierIndex + 1) + ' (' + (current.xpToNext | compactNumber:1:true) + ' XP)' }}
       </button>
     </div>
 
@@ -93,7 +93,7 @@
               <span class="active-badge" *ngIf="current.selectedOptions[i] === o.id">&#10003; Active</span>
               <ng-container *ngIf="current.selectedOptions[i] !== o.id">{{ current.selectedOptions[i] ? 'Click to switch to this option' : 'Click to choose this option' }}</ng-container>
             </p>
-            <p class="option-state" *ngIf="current.tierIndex <= i">Unlocks with Tier {{ i + 1 }} ({{ tierCost(i) }} XP)</p>
+            <p class="option-state" *ngIf="current.tierIndex <= i">Unlocks with Tier {{ i + 1 }} ({{ tierCost(i) | compactNumber:1:true }} XP)</p>
           </div>
         </div>
       </div>
@@ -115,7 +115,7 @@
     <div class="paragon-bar"><div class="paragon-fill" [style.width.%]="paragonPercent"></div></div>
     <div class="paragon-next">
       <span *ngIf="!allTiersBought">Paragon starts once every tier of every path is bought; prestige XP then flows here.</span>
-      <span *ngIf="allTiersBought">Next level in {{ paragonRemaining }} XP ({{ paragonXp }} / {{ paragonXpToNext }})</span>
+      <span *ngIf="allTiersBought">Next level in {{ paragonRemaining | compactNumber:1:true }} XP ({{ paragonXp | compactNumber:1:true }} / {{ paragonXpToNext | compactNumber:1:true }})</span>
     </div>
     <div class="paragon-stats" *ngIf="paragonOpen">
       <div class="paragon-stat" *ngFor="let st of paragonStats">
