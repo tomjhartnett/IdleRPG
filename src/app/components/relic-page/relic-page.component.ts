@@ -96,6 +96,17 @@ export class RelicPageComponent implements OnInit, OnDestroy {
 
   get awakeningUnlocked(): boolean { return this.relicService.awakeningUnlocked; }
   get awakeningUnlockLevel(): number { return this.relicService.awakeningUnlockLevel; }
+  floor(n: number): number { return Math.floor(n); }
+
+  /** Effect at the current level; small values keep enough precision not to read as 0. */
+  effectValue(r: Relic): string {
+    const v = r.level * r.perLevel * (1 + 0.2 * (r.awakening || 0));
+    if (!isFinite(v)) return "—";
+    const abs = Math.abs(v);
+    const d = abs >= 100 ? 0 : abs >= 1 ? 2 : abs >= 0.01 ? 3 : 4;
+    return String(Number(v.toFixed(d)));
+  }
+
   cost(r: Relic): number { return this.relicService.nextAwakenCost(r.id); }
   canAwaken(r: Relic): boolean { return this.relicService.canAwaken(r.id); }
 

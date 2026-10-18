@@ -7,7 +7,7 @@
         <div class="xp-fill" [style.width.%]="xpPercent"></div>
         <div class="xp-rested" *ngIf="restedPercent > 0" [style.width.%]="restedPercent"></div>
       </div>
-      <div class="stat-row xp-text">XP {{currentXP | compactNumber}} / {{xpToNextLevel | compactNumber}} ({{xpPercent}}%)
+      <div class="stat-row xp-text">XP {{fmtXp(currentXP)}} / {{fmtXp(xpToNextLevel)}} ({{xpPercent}}%)
         <span class="rested-tag" *ngIf="restedXp > 0" title="Rested XP gives bonus XP on kills until used up">Rested +{{restedXp | compactNumber}}</span></div>
       <div class="stat-row">Gold: {{goldValue | compactNumber}}</div>
     </section>
@@ -21,7 +21,8 @@
       <div class="stat-row">Crit Chance: {{critChance}}%</div>
       <div class="attacks">
         <div class="stat-row">Attacks:</div>
-        <div *ngFor="let attack of attacks">
+        <div *ngFor="let attack of attacks; let i = index">
+          <div class="stat-row attack-label" *ngIf="attacks.length > 1">{{ i === 0 ? 'Main hand' : 'Off hand' }}</div>
           <div class="stat-row">Dmg: {{attack.minDmg | compactNumber}}-{{attack.maxDmg | compactNumber}} at {{attackSpeed(attack)}} Speed</div>
           <div class="stat-row">({{dps(attack)}} DPS)</div>
         </div>
@@ -52,9 +53,8 @@
         ? ('Reforge your weapon to ' + (nextWeaponTier || 'the next tier') + ' and restart the run')
         : ('Reach level ' + reforgeRequiredLevel + ' to reforge (' + levelsUntilReforge + ' to go)')"
       (click)="openRebirthPreview()">
-      Reforge and Rebirth
+      {{ canUpgradeWeapon ? 'Reforge' : 'Reforge at level ' + reforgeRequiredLevel }}
       <span class="next-tier" *ngIf="canUpgradeWeapon && nextWeaponTier">→ {{ nextWeaponTier }}</span>
-      <span class="lock-hint" *ngIf="!canUpgradeWeapon">Lv {{ reforgeRequiredLevel }}</span>
     </button>
   </div>
 </div>

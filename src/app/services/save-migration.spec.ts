@@ -6,12 +6,14 @@ import { RelicManagerService } from './relic-manager.service';
 import { PrestigeService } from './prestige.service';
 import { TutorialService } from './tutorial.service';
 import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
+import { fixedClock, FIXED_NOW } from '../testing/fixed-clock';
 
 describe('Save Schema vNext + Migrations (P0.2)', () => {
   let service: GameSaveService;
   let playerService: PlayerManagementService;
 
   beforeEach(() => {
+    fixedClock.install();
     localStorage.clear();
 
     const tutorialServiceMock = createTutorialServiceMock();
@@ -32,6 +34,7 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
   });
 
   afterEach(() => {
+    fixedClock.uninstall();
     localStorage.clear();
   });
 
@@ -52,6 +55,7 @@ describe('Save Schema vNext + Migrations (P0.2)', () => {
 
       expect(saved?.timestamp).toBeGreaterThanOrEqual(before);
       expect(saved?.timestamp).toBeLessThanOrEqual(after);
+      expect(saved?.timestamp).toBe(FIXED_NOW.getTime());
     });
   });
 
@@ -425,6 +429,7 @@ describe('Save migration v2 to v3', () => {
   let service: GameSaveService;
 
   beforeEach(() => {
+    fixedClock.install();
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [{ provide: TutorialService, useValue: createTutorialServiceMock() }]
@@ -432,7 +437,10 @@ describe('Save migration v2 to v3', () => {
     service = TestBed.inject(GameSaveService);
   });
 
-  afterEach(() => localStorage.clear());
+  afterEach(() => {
+    fixedClock.uninstall();
+    localStorage.clear();
+  });
 
   it('defaults every field added since v2 and gives items a reforge rank', () => {
     const v2 = {

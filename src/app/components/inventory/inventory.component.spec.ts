@@ -5,6 +5,7 @@ import { InventoryComponent } from './inventory.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemFilterService } from '../../services/item-filter.service';
 import { BehaviorSubject } from 'rxjs';
+import { Item } from '../../models/item.model';
 
 describe('InventoryComponent', () => {
   let component: InventoryComponent;
@@ -51,5 +52,36 @@ describe('InventoryComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('renders one slot per left and right slot name', () => {
+    const slots = (fixture.nativeElement as HTMLElement).querySelectorAll('app-inventory-slot');
+    expect(slots.length).toBe(component.leftSlots.length + component.rightSlots.length);
+    expect(slots.length).toBe(14);
+  });
+
+  it('reads equipped items from the player set by slot name', () => {
+    const helm = { name: 'Test Helm' } as Item;
+    mockPlayerService.playerSet.slots.set('Head', helm);
+    expect(component.helmet).toBe(helm);
+    expect(component.chest).toBeUndefined();
+  });
+
+  it('sets the hover item and shows the tooltip only when an item is given', () => {
+    const helm = { name: 'Test Helm' } as Item;
+    component.setHoverItem(undefined);
+    expect(mockPlayerService.showTooltip).toBeFalsy();
+    component.setHoverItem(helm);
+    expect(mockPlayerService._hoverItem).toBe(helm);
+    expect(mockPlayerService.showTooltip).toBeTrue();
+    component.removeHoverItem();
+    expect(mockPlayerService.showTooltip).toBeFalse();
+  });
+
+  it('marks for check when the inventory observable emits', () => {
+    const cdr = (component as unknown as { _changeDetectorRef: { markForCheck: () => void } })._changeDetectorRef;
+    spyOn(cdr, 'markForCheck');
+    mockPlayerService.playerSet.updateObservable.next(true);
+    expect(cdr.markForCheck).toHaveBeenCalled();
   });
 });

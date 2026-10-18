@@ -74,6 +74,11 @@ export class PlayerStatsComponent implements OnInit {
   get level(): number {
     return this.playerManagementService.player.level;
   }
+  /** Compact on both sides of the XP line: 1684 shows as 1.7K, not exact next to 47.0K. */
+  fmtXp(v: number): string {
+    return isFinite(v) && Math.abs(v) >= 1000 && Math.abs(v) < 10000 ? (v / 1000).toFixed(1) + 'K' : compactNumber(v);
+  }
+
   get currentXP(): number {
     return this.playerManagementService.player.xp;
   }

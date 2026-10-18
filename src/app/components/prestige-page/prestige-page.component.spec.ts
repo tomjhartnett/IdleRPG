@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PrestigePageComponent } from './prestige-page.component';
 import { PrestigeService } from '../../services/prestige.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
@@ -33,7 +34,7 @@ describe('PrestigePageComponent', () => {
     mockPlayerService = jasmine.createSpyObj('PlayerManagementService', ['applyPrestigeBonuses']);
 
     await TestBed.configureTestingModule({
-      declarations: [ PrestigePageComponent ],
+      declarations: [ PrestigePageComponent, CompactNumberPipe ],
       providers: [
         { provide: PrestigeService, useValue: mockPrestigeService },
         { provide: CombatManagerService, useValue: mockCombatService },

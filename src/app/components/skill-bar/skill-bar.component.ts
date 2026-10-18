@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { AbilitySpec } from '../../engine/fight-engine';
@@ -33,8 +33,21 @@ const CAST_FLASH_MS = 450;
   templateUrl: './skill-bar.component.html',
   styleUrls: ['./skill-bar.component.css']
 })
-export class SkillBarComponent {
+export class SkillBarComponent implements OnInit, OnDestroy {
   constructor(private combat: CombatManagerService, private players: PlayerManagementService) {}
+
+  private readonly clear = () => { this.tip = null; };
+
+  ngOnInit(): void {
+    // Scroll and toggle do not bubble, so listen in capture: any scroll or popover open clears the tip.
+    document.addEventListener('scroll', this.clear, true);
+    document.addEventListener('toggle', this.clear, true);
+  }
+
+  ngOnDestroy(): void {
+    document.removeEventListener('scroll', this.clear, true);
+    document.removeEventListener('toggle', this.clear, true);
+  }
 
   get slots(): SkillSlot[] {
     if (!this.players.skillsUnlocked) return [];
@@ -91,6 +104,8 @@ export class SkillBarComponent {
   get showEmptyHint(): boolean { return !!this.players.skillsUnlocked && this.slots.length === 0; }
 
   showTip(s: SkillSlot, ev: Event): void {
+    // One tooltip owner: drop the item tooltip while a skill tip shows.
+    this.players.showTooltip = false;
     const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
     const def = getAbility(s.id);
     this.tip = {

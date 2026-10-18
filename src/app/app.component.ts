@@ -57,6 +57,15 @@ export class AppComponent implements OnInit, OnDestroy {
     this.mouseY = event.clientY;
   }
 
+  // One tooltip owner: clear item and skill tooltips on scroll, popover open and pointer leaving the page.
+  clearTooltips = (): void => {
+    this.playerManagerService.showTooltip = false;
+    this.playerManagerService.showSkillTooltip = false;
+  };
+
+  @HostListener('document:mouseleave')
+  onDocumentLeave(): void { this.clearTooltips(); }
+
   /** Keyboard focus places the tooltip beside the focused element, not at the last mouse position. */
   @HostListener('document:focusin', ['$event'])
   onFocusIn(event: FocusEvent): void {
@@ -134,6 +143,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    document.addEventListener('scroll', this.clearTooltips, true);
+    document.addEventListener('toggle', this.clearTooltips, true);
     // Set up save callback for kills (to avoid circular dependency)
     this.combatManagerService.onKillCallback = () => {
       // Throttled: the save manager collapses bursts into one write.
@@ -199,6 +210,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    document.removeEventListener('scroll', this.clearTooltips, true);
+    document.removeEventListener('toggle', this.clearTooltips, true);
     // Complete the destroy subject to unsubscribe from all observables
     this.destroy$.next();
     this.destroy$.complete();
