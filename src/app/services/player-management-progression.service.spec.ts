@@ -27,9 +27,12 @@ describe('PlayerManagementService - progression (D6, D8-D12)', () => {
   afterEach(() => unlocks.ngOnDestroy());
 
   function pickPrestige(pathId: string, optionId: string, tier = 0) {
+    unlocks.unlockAll(); // Q-16 (b): prestige XP accrues only after the unlock
     prestige.addXp(100000);
     const path = prestige.getPaths().find(p => p.id === pathId)!;
-    while (path.tierIndex <= tier) prestige.spendXpOnPath(pathId);
+    // Bounded so a regression fails this spec instead of hanging Karma.
+    for (let i = 0; i < 50 && path.tierIndex <= tier; i++) prestige.spendXpOnPath(pathId);
+    expect(path.tierIndex).withContext(`${pathId} tier`).toBeGreaterThan(tier);
     prestige.chooseOption(pathId, tier, optionId);
   }
 
