@@ -58,4 +58,11 @@ describe('RecordsService', () => {
     expect(other.totalKills).toBe(0);
     expect(other.bestBossSeconds).toEqual({});
   });
+
+  it('stores highest level as a whole number', () => {
+    kill(447.7);
+    expect(rec.highestLevel).toBe(447);
+    rec.restore({ highestLevel: 12.9 });
+    expect(rec.highestLevel).toBe(12);
+  });
 });

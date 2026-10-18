@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
+import { fixedClock } from '../../testing/fixed-clock';
 import { DevPageComponent } from './dev-page.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { FormsModule } from '@angular/forms';
@@ -59,10 +61,24 @@ describe('DevPageComponent', () => {
   });
 
   it('should format elapsed time', () => {
-    component.startTime = Date.now() - 125000; // 2:05 elapsed
-    component.isRunning = true;
-    const time = component.getElapsedTime();
-    expect(time).toMatch(/2:0[45]/); // Allow for slight timing variations
+    fixedClock.install();
+    try {
+      component.startTime = Date.now() - 125000; // 2:05 elapsed
+      component.isRunning = true;
+      expect(component.getElapsedTime()).toMatch(/^2:05$/);
+    } finally {
+      fixedClock.uninstall();
+    }
+  });
+
+  it('downloads the markdown report through the injected document', () => {
+    const link: any = { href: '', download: '', click: jasmine.createSpy('click') };
+    spyOn(TestBed.inject(DOCUMENT), 'createElement').and.returnValue(link);
+    spyOn(URL, 'createObjectURL').and.returnValue('blob:x');
+    spyOn(URL, 'revokeObjectURL');
+    component.downloadMarkdownReport();
+    expect(link.click).toHaveBeenCalled();
+    expect(link.download.startsWith('balance_report_')).toBeTrue();
   });
 
   it('should generate markdown report', () => {

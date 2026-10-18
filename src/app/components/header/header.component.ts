@@ -8,6 +8,7 @@ import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 import {BountyService} from "../../services/bounty.service";
 import {AudioService} from "../../services/audio.service";
 import {abilitiesForClass} from "../../engine/abilities";
+import {FeatureUnlockService, FeatureUnlocks} from "../../services/feature-unlock.service";
 import {AchievementService} from "../../services/achievement.service";
 
 @Component({
@@ -84,6 +85,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   settingsOpen = false;
+  exportNotice = '';
+
+  // Level at which a page unlocks, read from FeatureUnlockService (never hard-coded here).
+  unlockLevel(page: string): number {
+    return this.featureUnlock.getUnlockLevel(page as keyof FeatureUnlocks);
+  }
+
+  exportSave(): void {
+    const slot = this.saveSlotManager.getCurrentSlotValue();
+    const ok = slot !== null && this.saveSlotManager.exportSlot(slot);
+    this.exportNotice = ok ? 'Save exported.' : 'Nothing valid to export.';
+  }
 
   toggleSettings(): void {
     this.settingsOpen = !this.settingsOpen;
@@ -133,6 +146,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private playerService: PlayerManagementService,
     private saveSlotManager: SaveSlotManagerService,
     private bountyService: BountyService,
+    private featureUnlock: FeatureUnlockService,
     private achievementService: AchievementService,
     public audio: AudioService,
     private host: ElementRef<HTMLElement>

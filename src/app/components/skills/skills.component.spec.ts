@@ -61,6 +61,8 @@ describe('SkillsComponent', () => {
     pms.gold = 0;
     expect(component.canRespec).toBeFalse();
     pms.gold = component.respecCost;
+    component.respec(); // first click arms (CRAFT-11)
+    expect(pms.gold).toBe(component.respecCost);
     component.respec();
     expect(pms.gold).toBe(0);
     expect(pms.player.skillPoints).toBe(3);
@@ -71,5 +73,18 @@ describe('SkillsComponent', () => {
     component.setHoverSkill(component.skills[0]);
     expect(pms._hoverSkill.name).toBe('Backstab');
     expect(pms.showSkillTooltip).toBeTrue();
+  });
+
+  it('shows a title, spent points and the earning rule', () => {
+    const t = fixture.nativeElement.textContent;
+    expect(t).toContain('Skills');
+    expect(t).toContain('spent:');
+    expect(t).toContain('highest level ever reached');
+  });
+
+  it('cancel disarms the reset confirmation', () => {
+    component.respec();
+    component.cancelRespec();
+    expect(component.confirmingRespec).toBeFalse();
   });
 });

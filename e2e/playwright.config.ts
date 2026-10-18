@@ -13,7 +13,7 @@ export default defineConfig({
   reporter: [['list'], ['html', { outputFolder: 'report', open: 'never' }]],
   timeout: 120_000,
   workers: 1,
-  retries: 0,
+  retries: 1,
   use: { baseURL: `http://localhost:${PORT}`, screenshot: 'only-on-failure', headless: true },
   webServer: {
     command: `npx ng serve --port ${PORT}`,

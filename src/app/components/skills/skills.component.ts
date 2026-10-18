@@ -63,8 +63,26 @@ export class SkillsComponent {
     this.playerManagementService.spendSkillPoint(row.def.id);
   }
 
+  // Points currently spent across all skills.
+  get spentPoints(): number {
+    return this.playerManagementService.spentSkillPoints();
+  }
+
+  // True after the first click on Reset; the second click confirms (Q-13).
+  confirmingRespec = false;
+
+  // Two-click inline confirm: first click arms, second refunds.
   respec(): void {
+    if (!this.confirmingRespec) {
+      this.confirmingRespec = true;
+      return;
+    }
+    this.confirmingRespec = false;
     this.playerManagementService.respecSkills();
+  }
+
+  cancelRespec(): void {
+    this.confirmingRespec = false;
   }
 
   trackById(_: number, row: SkillRow): string {

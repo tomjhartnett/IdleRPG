@@ -126,7 +126,14 @@
 .bestiary-title { margin: 0 0 var(--spacing-sm); flex: 0 0 auto; }
 .bestiary-help { flex: 0 0 auto; margin-bottom: var(--spacing-sm); }
 .bestiary-help[open] { max-height: 40%; overflow-y: auto; }
+.bestiary-help:not([open]) { max-height: none; }
 .zones-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: var(--spacing-xs); }
 
-.bestiary-help-title { margin: 0 0 4px; font-size: 14px; color: var(--text-primary); }
+.bestiary-help-title { margin: 0 0 4px; font-size: 14px; color: var(--text-primary); cursor: pointer; }
 .bestiary-help { max-height: 40%; overflow-y: auto; }
+.bestiary-tools { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin-bottom: var(--spacing-sm); flex: 0 0 auto; }
+.bestiary-search { flex: 1 1 160px; min-width: 0; }
+.card { cursor: pointer; }
+.detail { display: flex; align-items: center; gap: var(--spacing-sm); flex: 0 0 auto; margin-bottom: var(--spacing-sm); padding: var(--spacing-xs); border: 1px solid var(--accent); border-radius: var(--border-radius-sm); background: var(--bg-card); }
+.detail .portrait { width: 64px; flex: 0 0 64px; }
+.detail-text { flex: 1 1 auto; min-width: 0; font-size: 0.85rem; }

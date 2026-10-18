@@ -3,7 +3,7 @@
     <h3>Stuck on level {{ a.gateLevel }}?</h3>
     <button type="button" class="dismiss" aria-label="Dismiss advice" (click)="dismiss()">&times;</button>
   </header>
-  <p class="adv-sub">{{ a.bossName }} has beaten you {{ a.attempts }} times.</p>
+  <p class="adv-sub">{{ gateBossName(a) }} has beaten you {{ a.attempts }} times.</p>
   <div class="cause">
     <h4>What beat you</h4>
     <p>It deals about <strong>{{ a.cause.monsterDps | compactNumber }}</strong> damage per second against your

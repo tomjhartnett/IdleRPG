@@ -96,7 +96,7 @@ export class TutorialService implements OnDestroy {
     {
       id: 'smithing-unlock',
       name: 'Smithing',
-      triggerLevel: 100,
+      triggerLevel: 50,
       triggerFlag: 'firstSmithingUse',
       skippable: true,
       steps: [

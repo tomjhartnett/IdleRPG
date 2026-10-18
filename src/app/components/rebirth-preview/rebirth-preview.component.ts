@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
@@ -30,6 +30,9 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
 
   preview: RebirthPreview | null = null;
   recovery: RecoveryComparison | null = null;
+  private wasPaused = false;
+  /** One-line summary of the last reforge, shown with the record banner (JRN-5). */
+  lastReforge: { tier: string; startingLevel: number } | null = null;
 
   constructor(
     private playerService: PlayerManagementService,
@@ -44,6 +47,7 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.preview) this.resumeCombat();
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -69,9 +73,23 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
       previousRun ? previousRun.peakLevel : this.runHistory.currentPeak,
       previousRun ? previousRun.durationSeconds : null
     );
+    // Pause combat while open so the quoted start state cannot change (Q-10).
+    if (!this.wasPaused) this.wasPaused = this.combatService.isPaused;
+    this.combatService.isPaused = true;
+  }
+
+  private resumeCombat(): void {
+    this.combatService.isPaused = this.wasPaused;
+    this.wasPaused = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.preview) this.cancel();
   }
 
   cancel(): void {
+    if (this.preview) this.resumeCombat();
     this.preview = null;
   }
 
@@ -80,11 +98,14 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
     // finishes and changes eligibility underneath it.
     if (!this.preview?.unlocked || !this.playerService.canUpgradeWeapon) return;
 
+    this.resumeCombat();
+    this.lastReforge = { tier: this.preview.nextWeaponTier, startingLevel: this.preview.projectedStartingLevel };
     this.preview = null;
     this.combatService.performRebirth();
   }
 
   dismissRecovery(): void {
+    this.lastReforge = null;
     this.runHistory.dismissRecoveryComparison();
   }
 

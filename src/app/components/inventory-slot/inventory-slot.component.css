@@ -44,3 +44,15 @@
 /* Ancient set piece: gold frame */
 .slot.ancient .item-picture { box-shadow: 0 0 6px 1px #facc15; }
 .ancient-badge { position: absolute; top: 2px; right: 2px; font-size: 11px; font-weight: 700; line-height: 1; padding: 2px 3px; border-radius: 4px; background: rgba(0, 0, 0, 0.75); color: #facc15; pointer-events: none; }
+
+/* B27 empty inventory slot: a dashed frame the same size as an item picture (60px + 5px border),
+   so the inventory columns keep their width whether slots are empty or filled. */
+.empty-frame {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  border: 5px dashed var(--border-color, #475569);
+  background: #0f1117;
+  box-sizing: content-box;
+  opacity: 0.6;
+}

@@ -17,19 +17,32 @@ export interface GoalContext {
 }
 
 /** Pure priority picker: claimable bounty, boss gate, reforge, research, feature unlock, closest bounty. */
-export function pickNextGoal(c: GoalContext): NextGoal | null {
-  if (c.claimable) return { text: `Claim bounty${readyTiers(c.claimable) > 1 ? ` ×${readyTiers(c.claimable)}` : ''}: ${c.claimable.description}`, page: 'journal', icon: 'emoji_events' };
+export function eligibleGoals(c: GoalContext): NextGoal[] {
+  const out: NextGoal[] = [];
+  if (c.claimable) {
+    const n = readyTiers(c.claimable);
+    out.push({ text: `Claim bounty${n > 1 ? ` (${n} ready)` : ''}: ${c.claimable.description}`, page: 'journal', icon: 'emoji_events' });
+  }
   const boss = nextBoss(c.level);
   if (boss.levelsAway <= 10) {
-    return { text: `Boss in ${boss.levelsAway} level${boss.levelsAway === 1 ? '' : 's'}: ${boss.name}`, page: 'home', icon: 'whatshot' };
+    out.push({ text: `Boss in ${boss.levelsAway} level${boss.levelsAway === 1 ? '' : 's'}: ${boss.name}`, page: 'home', icon: 'whatshot' });
   }
-  if (c.canReforge) return { text: 'Reforge available', page: 'smithing', icon: 'construction' };
-  if (c.researchAffordable) return { text: 'Research upgrade affordable', page: 'research', icon: 'science' };
-  if (c.nextUnlock) return { text: `Reach level ${c.nextUnlock.level} to unlock ${c.nextUnlock.name}`, page: 'home', icon: 'lock_open' };
+  if (c.canReforge) out.push({ text: 'Reforge available', page: 'smithing', icon: 'construction' });
+  if (c.researchAffordable) out.push({ text: 'Research upgrade affordable', page: 'research', icon: 'science' });
+  if (c.nextUnlock) out.push({ text: `Reach level ${c.nextUnlock.level} to unlock ${c.nextUnlock.name}`, page: 'home', icon: 'lock_open' });
   if (c.closestBounty) {
-    return { text: `${c.closestBounty.description} (${tierProgress(c.closestBounty)}/${nextTierGoal(c.closestBounty)})`, page: 'journal', icon: 'flag' };
+    out.push({ text: `${c.closestBounty.description} (${tierProgress(c.closestBounty)}/${nextTierGoal(c.closestBounty)})`, page: 'journal', icon: 'flag' });
   }
-  return null;
+  return out;
+}
+
+// rotation 0 gives the top priority; higher values cycle through eligible goals.
+// The closest-bounty fallback only shows when nothing else is eligible.
+export function pickNextGoal(c: GoalContext, rotation = 0): NextGoal | null {
+  const all = eligibleGoals(c);
+  if (!all.length) return null;
+  const list = all.length > 1 ? all.filter(g => g.icon !== 'flag') : all;
+  return list[((rotation % list.length) + list.length) % list.length];
 }
 
 @Component({
@@ -37,10 +50,10 @@ export function pickNextGoal(c: GoalContext): NextGoal | null {
   template: `
     <button *ngIf="goal" class="next-goal" (click)="navigate.emit(goal.page)" [title]="goal.text">
       <mat-icon>{{ goal.icon }}</mat-icon>
-      <span class="goal-text">{{ goal.text }}</span>
+      <span class="goal-text" [title]="goal.text">{{ goal.text }}</span>
     </button>`,
   styles: [`
-    .next-goal { display: inline-flex; align-items: center; gap: var(--spacing-xs); max-width: 420px; min-width: 0; box-sizing: border-box; height: 32px;
+    .next-goal { display: inline-flex; align-items: center; gap: var(--spacing-xs); max-width: min(560px, 100%); min-width: 0; box-sizing: border-box; height: 32px;
       background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color);
       border-radius: var(--border-radius-sm); padding: 2px var(--spacing-sm); cursor: pointer; font-size: 13px; line-height: 1.2; }
     .next-goal:hover { background: var(--bg-hover); }
@@ -53,6 +66,8 @@ export class NextGoalComponent implements OnInit, OnDestroy {
   goal: NextGoal | null = null;
   private unlocks: FeatureUnlocks | null = null;
   private subs = new Subscription();
+  private rotation = 0;
+  private tick = 0;
 
   constructor(private bounty: BountyService, private player: PlayerManagementService, private features: FeatureUnlockService) {}
 
@@ -60,7 +75,11 @@ export class NextGoalComponent implements OnInit, OnDestroy {
     this.subs.add(this.features.getUnlocks().subscribe(u => { this.unlocks = u; this.refresh(); }));
     this.subs.add(this.bounty.changed$.subscribe(() => this.refresh()));
     // level, gold and credits change without events here: cheap poll
-    const t = setInterval(() => this.refresh(), 2000);
+    const t = setInterval(() => {
+      // rotate the shown goal every ~8 s so lower-priority hints get a turn
+      if (++this.tick % 4 === 0) this.rotation++;
+      this.refresh();
+    }, 2000);
     this.subs.add(() => clearInterval(t));
   }
 
@@ -94,5 +113,5 @@ export class NextGoalComponent implements OnInit, OnDestroy {
     try { return this.player.canUpgradeWeapon; } catch { return false; }
   }
 
-  refresh(): void { this.goal = pickNextGoal(this.context()); }
+  refresh(): void { this.goal = pickNextGoal(this.context(), this.rotation); }
 }

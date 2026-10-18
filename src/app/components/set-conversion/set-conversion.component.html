@@ -3,6 +3,12 @@
     💎 Item Set Collection
   </div>
   <div class="card-body">
+    <div class="sets-tabs mb-md" role="tablist">
+      <button class="btn btn-sm" [class.btn-primary]="tab==='collection'" role="tab" data-testid="tab-collection" (click)="tab='collection'">Collection</button>
+      <button class="btn btn-sm" [class.btn-primary]="tab==='vault'" role="tab" data-testid="tab-vault" (click)="tab='vault'">Set Item Vault</button>
+    </div>
+    <app-loadout-manager *ngIf="tab==='vault'"></app-loadout-manager>
+    <ng-container *ngIf="tab==='collection'">
     <!-- Summary -->
     <div class="summary-section mb-lg">
       <div class="flex justify-between items-center">
@@ -12,20 +18,24 @@
         </div>
         <div class="text-right">
           <h3>Sets Collected: <span class="font-mono" [class.text-success]="hasAllSets()">{{getCompleteSetsCount()}} / {{getSets().length}}</span></h3>
-          <p class="text-secondary text-sm">Collect all 6 pieces of a set to count as complete</p>
+          <p class="text-secondary text-sm">Collect every piece of a set to count as complete</p>
         </div>
       </div>
     </div>
 
     <!-- Roll -->
-    <div class="mb-lg p-md roll-box">
+    <div class="mb-lg p-md roll-box" data-testid="roll-box">
       <button class="btn btn-warning" [disabled]="!canRoll()" (click)="rollPiece()">
         🎲 Roll a set piece ({{rollCost}} tokens)
       </button>
       <span class="ml-md text-secondary">{{piecesLeft}} pieces left to find</span>
-      <div *ngIf="lastRoll" class="roll-result mt-sm">
+      <span *ngIf="rollShortfall > 0" class="ml-md text-danger" data-testid="roll-shortfall">Need {{rollCost}} tokens, have {{setTokens}} ({{rollShortfall}} more)</span>
+      <span *ngIf="rollShortfall === 0 && piecesLeft === 0 && !canRoll()" class="ml-md text-secondary">Nothing left to roll.</span>
+      <div *ngIf="lastRoll" class="roll-result mt-sm" data-testid="roll-result">
         <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
-        <strong *ngIf="lastRoll.ancient" class="ancient-text">Ancient!</strong> Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})
+        <span><strong *ngIf="lastRoll.ancient" class="ancient-text">Ancient!</strong> Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})</span>
+        <button class="btn btn-sm btn-primary ml-md" *ngIf="!isEquipped(lastRoll.setId, lastRoll.slot)" (click)="equipPiece(lastRoll.setId, lastRoll.slot)">Equip</button>
+        <button class="btn btn-sm ml-sm" (click)="jumpToSet(lastRoll.setId)">Show in set</button>
       </div>
     </div>
 
@@ -36,23 +46,23 @@
     </div>
 
     <!-- Help Text -->
-    <div class="mb-lg p-md" style="background: rgba(59, 130, 246, 0.1); border-radius: var(--border-radius); border: 1px solid var(--primary);">
-      <h4 class="text-primary">ℹ️ How Set Collection Works</h4>
+    <details class="mb-lg p-md help-box" data-testid="sets-help">
+      <summary class="text-primary">ℹ️ How Set Collection Works</summary>
       <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
         <li><strong>Get sets from bosses</strong> - Every 25 levels (25, 50, 75, etc.), you fight a boss that drops a set item</li>
-        <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot). Once you own every piece, a roll makes a random piece Ancient (+25% stats, gold frame)</li>
-        <li><strong>Green border</strong> - You own this piece (it's in your vault)</li>
-        <li><strong>Red border</strong> - You don't own this piece yet</li>
+        <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot). Once you own every piece, a roll makes a random piece Ancient (+25% stats)</li>
+        <li><strong>Owned pieces</strong> - Shown with their item rarity frame; the Equip button wears them</li>
+        <li><strong>Missing pieces</strong> - Shown as a dashed "?" tile with where they drop</li>
         <li><strong>Equip instantly</strong> - Click "Equip" to wear a piece you own</li>
-        <li><strong>Set bonuses</strong> - Equip 2, 4, or 6 pieces for powerful bonuses</li>
+        <li><strong>Set bonuses</strong> - Wear more pieces of one set to switch on its bonus tiers (listed under each set)</li>
       </ul>
-    </div>
+    </details>
 
     <!-- Sets Grid -->
     <div class="sets-container">
-      <div *ngFor="let set of getSets()" class="set-section mb-xl">
+      <div *ngFor="let set of getSets()" class="set-section mb-xl" [id]="'set-' + set.id">
         <!-- Set Header -->
-        <div class="set-header mb-md" [class.complete]="isSetComplete(set.id)">
+        <div class="set-header mb-md set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" role="button" [attr.aria-expanded]="isExpanded(set.id)">
           <div class="flex justify-between items-center">
             <div>
               <h3 class="mb-xs">{{set.name}}</h3>
@@ -65,14 +75,16 @@
             <div *ngIf="isSetComplete(set.id)" class="complete-badge">
               ✓ Complete
             </div>
+            <span class="text-secondary">{{isExpanded(set.id) ? '▾' : '▸'}}</span>
           </div>
         </div>
 
+        <ng-container *ngIf="isExpanded(set.id)">
         <div class="text-secondary text-sm mb-sm" *ngIf="!masteryUnlocked" data-testid="mastery-locked">Set Mastery and Ancient pieces unlock at level {{masteryUnlockLevel}}.</div>
-        <div class="mastery-row mb-sm">
-          <span>Mastery <strong>{{getMastery(set.id).level}}</strong> (+{{getMastery(set.id).bonusPct}}% set bonuses)</span>
+        <div class="mastery-row mb-sm" *ngIf="masteryUnlocked" title="Mastery raises the strength of this set's bonuses. It levels up by killing enemies while wearing the whole set.">
+          <span>Mastery <strong>{{getMastery(set.id).level}}</strong> (+{{getMastery(set.id).bonusPct}}% to this set's bonus effects)</span>
           <div class="mastery-bar"><div class="mastery-fill" [style.width.%]="getMastery(set.id).pct"></div></div>
-          <span class="text-secondary text-sm">{{getMastery(set.id).xp}} / {{getMastery(set.id).needed}} kills with all 6 worn</span>
+          <span class="text-secondary text-sm">{{getMastery(set.id).xp}} / {{getMastery(set.id).needed}} kills with all {{set.slots.length}} worn</span>
         </div>
 
         <!-- Set Pieces Grid -->
@@ -97,6 +109,7 @@
                 <div class="placeholder-icon">?</div>
                 <div class="item-name">{{slot}}</div>
                 <div class="text-sm text-muted">Not Collected</div>
+                <div class="text-sm text-muted" data-testid="drop-hint">{{dropHint}}</div>
               </div>
             </div>
 
@@ -129,8 +142,10 @@
             </div>
           </div>
         </div>
+        </ng-container>
       </div>
     </div>
+    </ng-container>
   </div>
 </div>
 

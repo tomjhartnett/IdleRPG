@@ -49,4 +49,8 @@ describe('SmithingComponent', () => {
     expect(rows[0].length).toBe(7);
     expect(rows[1].length).toBe(7);
   });
+
+  it('labels empty slots and items for assistive tech', () => {
+    expect(component.slotLabel('Head')).toBe('Head: empty');
+  });
 });

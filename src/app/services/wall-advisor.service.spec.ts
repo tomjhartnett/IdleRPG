@@ -34,10 +34,10 @@ describe('rankAdviceOptions', () => {
   });
 
   it('hints at the next locked feature only when nothing else is offered', () => {
-    const none: AdviceInputs = { reforge: null, research: null, smithing: null, policy: 'Safe', nextLocked: { name: 'Smithing', level: 100 } };
+    const none: AdviceInputs = { reforge: null, research: null, smithing: null, policy: 'Safe', nextLocked: { name: 'Smithing', level: 50 } };
     const o = rankAdviceOptions(none);
     expect(o.map(x => x.kind)).toEqual(['keep-pushing']);
-    expect(o[0].label).toContain('Smithing unlocks at level 100');
+    expect(o[0].label).toContain('Smithing unlocks at level 50');
     expect(rankAdviceOptions({ ...none, policy: 'Balanced', deathCause: 'mob' }).map(x => x.kind)).toEqual(['safer-policy']);
   });
 
@@ -127,7 +127,7 @@ describe('WallAdvisorService trigger', () => {
 
   it('suggests nothing locked when features are locked', () => {
     unlocks.isUnlocked = () => false;
-    unlocks.getUnlockLevel = (k: string) => ({ smithing: 100, research: 150, prestige: 200 } as any)[k];
+    unlocks.getUnlockLevel = (k: string) => ({ smithing: 50, research: 150, prestige: 200 } as any)[k];
     pmsRef.gold = 1000; pmsRef.researchCredits = 1000; pmsRef.canUpgradeWeapon = true;
     pmsRef.playerSet.slots.set('Helmet', { level: 10, reinforceLevel: 0 });
     for (let i = 0; i < WALL_ATTEMPTS; i++) events.emit({ type: 'death' });

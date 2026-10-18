@@ -29,12 +29,47 @@ export class ResearchBankComponent implements OnInit {
     return !this.playerService.isResearchMaxed(upgradeKey) && this.researchCredits >= this.getCost(upgradeKey);
   }
 
+  // Feedback line for the last purchase attempt (Q-13: toast-level feedback for buys).
+  feedback = '';
+  feedbackOk = true;
+  private feedbackTimer?: ReturnType<typeof setTimeout>;
+
+  readonly upgradeNames: Record<string, string> = {
+    combatMastery: 'Combat Mastery',
+    defensiveTraining: 'Defensive Training',
+    treasureHunter: 'Treasure Hunter',
+    quickLearner: 'Quick Learner'
+  };
+
   purchaseUpgrade(upgradeKey: string): void {
+    const name = this.upgradeNames[upgradeKey] || upgradeKey;
     if (this.playerService.purchaseResearchUpgrade(upgradeKey)) {
-      console.log(`✅ Purchased ${upgradeKey} upgrade!`);
+      this.setFeedback(`${name} is now level ${this.getUpgradeLevel(upgradeKey)} (+${this.getUpgradeBonus(upgradeKey)}%).`, true);
     } else {
-      console.log(`❌ Cannot afford ${upgradeKey} upgrade`);
+      this.setFeedback(`Not enough research credits for ${name}.`, false);
     }
+  }
+
+  private setFeedback(text: string, ok: boolean): void {
+    this.feedback = text;
+    this.feedbackOk = ok;
+    if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = setTimeout(() => this.feedback = '', 4000);
+  }
+
+  // Bonus percent at the next level, or the current one when maxed.
+  getNextBonus(upgradeKey: string): number {
+    const step = upgradeKey === 'combatMastery' || upgradeKey === 'defensiveTraining' ? 5 : 10;
+    return this.getUpgradeLevel(upgradeKey) >= 10 ? this.getUpgradeBonus(upgradeKey) : this.getUpgradeBonus(upgradeKey) + step;
+  }
+
+  // Why the Upgrade button is disabled, or empty when it is not.
+  disabledReason(upgradeKey: string): string {
+    if (this.getUpgradeLevel(upgradeKey) >= 10) return 'Max level reached';
+    if (this.researchCredits < this.getCost(upgradeKey)) {
+      return `Need ${this.getCost(upgradeKey) - this.researchCredits} more research credits`;
+    }
+    return '';
   }
 
   getUpgradeLevel(upgradeKey: string): number {

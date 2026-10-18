@@ -86,4 +86,55 @@ describe('RelicPageComponent', () => {
       expect(q("awaken-locked-card")).toBeNull();
     });
   });
+
+  describe("B15 actions", () => {
+    const q = (id: string) => fixture.nativeElement.querySelector('[data-testid="' + id + '"]');
+    const relic = (o: any = {}) => ({id: "r1", name: "R", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended: false, ...o} as any);
+
+    it("equips an idle relic and says only equipped gain XP", () => {
+      component.onEquip(relic());
+      expect(mockRelicService.equipRelic).toHaveBeenCalledWith("r1");
+      expect(component.notice).toContain("Only equipped relics gain XP");
+    });
+
+    it("unequips an equipped relic on click", () => {
+      (mockRelicService as any).unequipRelic = jasmine.createSpy("unequipRelic");
+      component.equippedId = "r1";
+      component.onEquip(relic());
+      expect((mockRelicService as any).unequipRelic).toHaveBeenCalledWith("r1");
+      expect(component.notice).toContain("keeps its XP");
+    });
+
+    it("explains why ascended cards ignore clicks", () => {
+      component.onEquip(relic({ascended: true}));
+      expect(mockRelicService.equipRelic).not.toHaveBeenCalled();
+      expect(component.notice).toContain("ascended");
+    });
+
+    it("shows a state label per card", () => {
+      component.equippedId = "r1";
+      expect(component.stateLabel(relic())).toContain("Equipped");
+      expect(component.stateLabel(relic({id: "r2"}))).toContain("Idle");
+      expect(component.stateLabel(relic({ascended: true}))).toContain("Ascended");
+    });
+
+    it("awaken needs two clicks and shows a can't-afford reason", () => {
+      const awaken = jasmine.createSpy("awaken").and.returnValue(true);
+      Object.assign(mockRelicService as any, {
+        awakeningUnlocked: true, relicMaterials: 5, awaken,
+        nextAwakenCost: () => 10, canAwaken: () => false
+      });
+      const r = relic({ascended: true});
+      component.relics = [r];
+      fixture.detectChanges();
+      expect(q("awaken-reason").textContent).toContain("Need 5 more");
+      (mockRelicService as any).canAwaken = () => true;
+      const ev = new Event("click");
+      component.onAwaken(r, ev);
+      expect(awaken).not.toHaveBeenCalled();
+      component.onAwaken(r, ev);
+      expect(awaken).toHaveBeenCalledWith("r1");
+      expect(component.notice).toContain("awakened");
+    });
+  });
 });

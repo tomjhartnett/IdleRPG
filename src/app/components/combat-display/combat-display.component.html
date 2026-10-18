@@ -3,7 +3,7 @@
 
   <div class="gate-banner" *ngIf="isBossGated" role="status">
     <img src="assets/gen/ui/ui_boss.webp" alt="" width="32" height="32">
-    <span>Boss gate — defeat {{ gateBossName }} to pass level {{ gateLevel }}. Attempt every 4th fight.</span>
+    <span>Boss gate — defeat {{ gateBossName }} to pass level {{ gateLevel }}. Attempt every {{ bossAttemptEvery }} fights.</span>
   </div>
 
   <div class="combat-container">
@@ -27,8 +27,10 @@
     <div class="combat-section log-section">
       <div class="recovering-overlay" *ngIf="recovering">
         <img src="assets/gen/ui/ui_rest.webp" alt="" width="48" height="48">
-        <div>Recovering…</div>
+        <div>Defeated by {{ monsterName || 'the monster' }}</div>
+        <div class="resume-line">Resuming in</div>
         <div class="countdown">{{ recoveryRemaining | number:'1.0-0' }}s</div>
+        <button type="button" class="skip-btn" (click)="retry()">Skip</button>
       </div>
       <ol class="combat-log" aria-label="Combat log">
         <li *ngFor="let line of visibleLogNewestFirst; let i = index" [class.old]="i >= 4">{{ line }}</li>

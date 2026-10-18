@@ -41,7 +41,7 @@ export class FeatureUnlockService implements OnDestroy {
     { feature: 'bestiary', level: 10, name: 'Bestiary', description: 'Track your monster kills', icon: 'menu_book' },
     { feature: 'relics', level: 25, name: 'Relics', description: 'Powerful passive bonuses', icon: 'auto_awesome' },
     { feature: 'skills', level: 50, name: 'Skills', description: 'Your class abilities awaken', icon: 'psychology' },
-    { feature: 'smithing', level: 100, name: 'Smithing', description: 'Upgrade your gear!', icon: 'construction' },
+    { feature: 'smithing', level: 50, name: 'Smithing', description: 'Upgrade your gear!', icon: 'construction' },
     { feature: 'research', level: 150, name: 'Research', description: 'Permanent upgrades', icon: 'science' },
     { feature: 'prestige', level: 200, name: 'Prestige', description: 'Ultimate power awaits!', icon: 'stars' },
     { feature: 'setMastery', level: 300, name: 'Set Mastery', description: 'Master your sets and find Ancient pieces', icon: 'diamond' },

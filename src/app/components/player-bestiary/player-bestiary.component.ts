@@ -26,6 +26,20 @@ export interface ZoneView {
   bossDefeated: boolean;
   bossSeen: boolean;
   bossKills: number;
+  // Set by the search filter when the boss card should be hidden.
+  bossHidden?: boolean;
+}
+
+export interface CreatureDetail {
+  name: string;
+  zoneName: string;
+  boss: boolean;
+  minLevel: number;
+  maxLevel: number;
+  kills: number;
+  discovered: boolean;
+  image: string;
+  milestone: string;
 }
 
 @Component({
@@ -34,6 +48,11 @@ export interface ZoneView {
   styleUrls: ['./player-bestiary.component.css']
 })
 export class PlayerBestiaryComponent {
+
+  // Name search, zone jump target and the card currently opened for detail.
+  search = '';
+  zoneFilter = 'all';
+  selected: CreatureDetail | null = null;
 
   constructor(
     public playerManagementService: PlayerManagementService,
@@ -91,6 +110,44 @@ export class PlayerBestiaryComponent {
   fmt(n: number): string {
     return compactNumber(n);
   }
+
+  get zoneOptions(): { id: string; name: string }[] {
+    return this.zoneViews.map(z => ({ id: z.zone.id, name: z.zone.name }));
+  }
+
+  // Zones and creatures that match the search text and zone filter.
+  get visibleZones(): ZoneView[] {
+    const q = this.search.trim().toLowerCase();
+    return this.zoneViews
+      .filter(z => this.zoneFilter === 'all' || z.zone.id === this.zoneFilter)
+      .map(z => {
+        if (!q) return z;
+        const nameMatch = z.zone.name.toLowerCase().includes(q);
+        const creatures = nameMatch ? z.creatures : z.creatures.filter(c => c.discovered && !z.locked && c.name.toLowerCase().includes(q));
+        const bossMatch = nameMatch || (z.bossSeen && !z.locked && z.zone.boss.toLowerCase().includes(q));
+        return { ...z, creatures, bossHidden: !bossMatch } as ZoneView;
+      })
+      .filter(z => !q || z.creatures.length > 0 || !z.bossHidden);
+  }
+
+  creatureDetail(z: ZoneView, c: CreatureCard): CreatureDetail {
+    const idx = z.creatures.findIndex(x => x.name === c.name);
+    const next = z.creatures[idx + 1];
+    return {
+      name: c.name, zoneName: z.zone.name, boss: false, minLevel: c.unlockLevel, maxLevel: z.zone.maxLevel,
+      kills: c.kills, discovered: c.discovered && !z.locked, image: c.image,
+      milestone: next ? 'Next creature in this zone appears at level ' + next.unlockLevel + '.' : 'Boss of this zone appears at level ' + z.bossLevel + '.'
+    };
+  }
+  bossDetail(z: ZoneView): CreatureDetail {
+    return {
+      name: z.zone.boss, zoneName: z.zone.name, boss: true, minLevel: z.bossLevel, maxLevel: z.bossLevel,
+      kills: z.bossKills, discovered: z.bossSeen && !z.locked, image: z.bossImage,
+      milestone: z.bossDefeated ? 'First clear done.' : 'Defeat it at level ' + z.bossLevel + ' for the first-clear reward.'
+    };
+  }
+  open(d: CreatureDetail): void { this.selected = d; }
+  close(): void { this.selected = null; }
 
   trackZone(_: number, z: ZoneView): string { return z.zone.id; }
 

@@ -63,18 +63,46 @@ export class PrestigePageComponent {
   }
 
   unlockTier(pathId: string) {
+    const before = this.paths.find(p => p.id === pathId)?.tierIndex ?? 0;
     this.svc.spendXpOnPath(pathId);
+    // Prompt for the option: open the path whose tier was just unlocked.
+    const after = this.paths.find(p => p.id === pathId);
+    if (after && after.tierIndex > before && !after.selectedOptions[after.tierIndex - 1]) {
+      this.svc.selectPath(pathId);
+    }
   }
+
+  // Prestige XP currently invested in paths (separate from the earned total).
+  get spentXP(): number {
+    return this.paths.reduce((s, p) => s + p.xpSpent, 0);
+  }
+
+  // Unlocked tiers across all paths that have no option chosen yet.
+  get pendingChoices(): number {
+    let n = 0;
+    for (const p of this.paths) {
+      for (let i = 0; i < p.tierIndex; i++) if (!p.selectedOptions[i]) n++;
+    }
+    return n;
+  }
+
+  paragonOpen = false;
+  confirmPathRespec = false;
+  confirmParagonRespec = false;
 
   choose(path: string, tier: number, opt: PrestigeOption) {
     this.svc.chooseOption(path, tier, opt.id);
   }
 
   deselectPath() {
+    this.confirmPathRespec = false;
     this.svc.deselectPath();
   }
 
+  // Two-click confirm: the first click arms, the second respecs.
   resetProgress() {
+    if (!this.confirmPathRespec) { this.confirmPathRespec = true; return; }
+    this.confirmPathRespec = false;
     this.svc.resetProgress();
   }
 
@@ -98,6 +126,10 @@ export class PrestigePageComponent {
 
   paragonPointsIn(id: ParagonStat): number { return this.svc.getParagonStat(id); }
   spendParagon(id: ParagonStat) { this.svc.spendParagonPoint(id); }
-  respecParagon() { this.svc.respecParagon(); }
+  respecParagon() {
+    if (!this.confirmParagonRespec) { this.confirmParagonRespec = true; return; }
+    this.confirmParagonRespec = false;
+    this.svc.respecParagon();
+  }
   get canRespecParagon(): boolean { return this.svc.paragonPointsSpent() > 0; }
 }

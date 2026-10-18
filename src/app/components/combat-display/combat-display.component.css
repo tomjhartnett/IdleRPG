@@ -187,3 +187,6 @@ app-floating-text { flex: none; margin-top: 4px; }
   .red-bar, .blue-bar { transition: none; }
 }
 app-floating-text { display: flex; justify-content: center; }
+
+.resume-line { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.skip-btn { padding: 2px 12px; font-size: 12px; cursor: pointer; }

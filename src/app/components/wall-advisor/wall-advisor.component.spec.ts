@@ -53,7 +53,7 @@ describe('WallAdvisorComponent', () => {
     fixture.detectChanges();
     const t = el().textContent ?? '';
     expect(t).toContain('level 10');
-    expect(t).toContain('Gravelord');
+    expect(t).toContain(c.gateBossName(ADVICE)); // boss comes from the gate level, not advice.bossName
     expect(t).toContain('3 times');
     expect(t).toContain('What beat you');
     expect(t).toContain(MONSTER_AFFIXES.armored.counters);
@@ -99,5 +99,13 @@ describe('WallAdvisorComponent', () => {
     fixture.detectChanges();
     expect(advisor.clear).toHaveBeenCalled();
     expect(el().querySelector('[data-test="advisor"]')).toBeNull();
+  });
+
+  it('names the gate boss, not the current monster', () => {
+    advice$.next({ ...ADVICE, bossName: 'Twisted Crocolisk of Fortitude', gateLevel: 25 });
+    fixture.detectChanges();
+    const txt = fixture.nativeElement.querySelector('.adv-sub').textContent;
+    expect(txt).not.toContain('Crocolisk');
+    expect(txt).toContain(c.gateBossName(ADVICE as any).length ? c.gateBossName({ ...ADVICE, gateLevel: 25 }) : '');
   });
 });

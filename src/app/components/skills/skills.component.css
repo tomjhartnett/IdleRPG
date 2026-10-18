@@ -71,3 +71,7 @@
 .skill-list .skill-level { text-align: right; margin: 0; }
 .skill-list { align-items: stretch; }
 .skill-list .skill-row { width: 100%; max-width: 760px; box-sizing: border-box; align-self: center; }
+
+.skills-title { margin: 0 0 4px; }
+.skills-help { margin: 0 0 8px; font-size: 0.85rem; color: var(--text-secondary); }
+.add-point { width: auto !important; padding: 0 10px; white-space: nowrap; }

@@ -12,3 +12,10 @@
 :host > .card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; margin: 0; }
 :host > .card > .card-header { flex: 0 0 auto; }
 :host > .card > .card-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+.research-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.7); }
+.research-feedback { margin: 8px 0; padding: 6px 10px; border-radius: var(--border-radius); border: 1px solid var(--success); color: var(--success); }
+.research-feedback.fail { border-color: var(--danger); color: var(--danger); }
+.how-it-works { padding: 8px 12px; border-radius: var(--border-radius); border: 1px solid var(--success); background: rgba(16, 185, 129, 0.1); color: var(--text-secondary); }
+.how-it-works summary { cursor: pointer; font-weight: bold; color: var(--success); }
+.how-it-works ul { margin: 6px 0 0; padding-left: 20px; }

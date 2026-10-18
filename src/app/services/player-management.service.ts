@@ -204,13 +204,13 @@ export class PlayerManagementService {
       'Prestige XP and unlocked path tiers',
       'Relic levels and ascended relics',
       'Set vault and collected set pieces',
-      'Bestiary kill bonuses'
+      'Bestiary kill bonuses',
+      `Gold (${Math.floor(this.gold).toLocaleString()})`
     ];
 
     const lost: string[] = [
       `Character level (back to ${projectedStartingLevel})`,
       'All equipped gear except the weapon',
-      `Gold (${Math.floor(this.gold).toLocaleString()})`,
       'Item reinforcements on lost gear'
     ];
 
