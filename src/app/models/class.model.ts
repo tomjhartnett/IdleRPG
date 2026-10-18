@@ -93,7 +93,7 @@ export const CLASSES: ClassDefinition[] = [
         source: 'Class:rogue',
         tags: ['Passive'],
         stat: 'Dodge',
-        additive: 5 // +5% dodge chance
+        additive: 16 // +16% dodge chance (matches TUNING.rogueDodge)
       }
     ],
     statUnlockLevels: [
