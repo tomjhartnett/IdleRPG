@@ -4,9 +4,10 @@
       <mat-icon>{{ recentlyUnlocked.icon }}</mat-icon>
     </div>
     <div class="unlock-text">
-      <div class="unlock-title">🔓 NEW FEATURE UNLOCKED! 🔓</div>
+      <div class="unlock-title">NEW FEATURE UNLOCKED</div>
       <div class="unlock-name">{{ recentlyUnlocked.name }}</div>
       <div class="unlock-description">{{ recentlyUnlocked.description }}</div>
+      <div class="unlock-location" *ngIf="recentlyUnlocked.location">Find it: {{ recentlyUnlocked.location }}</div>
     </div>
     <button class="dismiss-button" (click)="dismiss()" mat-icon-button>
       <mat-icon>close</mat-icon>

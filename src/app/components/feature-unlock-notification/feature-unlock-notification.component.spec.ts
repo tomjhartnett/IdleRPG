@@ -17,7 +17,8 @@ describe('FeatureUnlockNotificationComponent', () => {
     featureUnlockServiceSpy = jasmine.createSpyObj('FeatureUnlockService', [
       'checkAndUnlock',
       'resetUnlocks',
-      'getRecentlyUnlocked'
+      'getRecentlyUnlocked',
+      'markDismissed'
     ]);
     featureUnlockServiceSpy.getRecentlyUnlocked.and.returnValue(unlockSubject.asObservable());
 
@@ -66,6 +67,11 @@ describe('FeatureUnlockNotificationComponent', () => {
 
     flush();
   }));
+
+  it('calls markDismissed when dismissed', () => {
+    component.dismiss();
+    expect(featureUnlockServiceSpy.markDismissed).toHaveBeenCalled();
+  });
 
   it('should dismiss notification', fakeAsync(() => {
     unlockSubject.next({

@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FeatureUnlockService, FeatureUnlockLevel } from './feature-unlock.service';
 
 describe('FeatureUnlockService', () => {
@@ -87,6 +87,23 @@ describe('FeatureUnlockService', () => {
     service.checkAndUnlock(10);
     service.checkAndUnlock(10);
     setTimeout(() => { expect(count).toBe(1); sub.unsubscribe(); done(); }, 50);
+  });
+
+  describe('first-time dismissal', () => {
+    it('keeps the first notification until dismissed, then auto-hides later ones', fakeAsync(() => {
+      service.checkAndUnlock(10);
+      tick(6000);
+      let cur: FeatureUnlockLevel | null = null;
+      service.getRecentlyUnlocked().subscribe(u => cur = u).unsubscribe();
+      expect(cur).not.toBeNull();
+      expect(cur!.location).toBeTruthy();
+      service.markDismissed();
+      expect(service.hasDismissedBefore()).toBe(true);
+      service.checkAndUnlock(25);
+      tick(6000);
+      service.getRecentlyUnlocked().subscribe(u => cur = u).unsubscribe();
+      expect(cur).toBeNull();
+    }));
   });
 
   describe('save migration (old save, peak 380)', () => {

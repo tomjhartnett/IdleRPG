@@ -29,6 +29,7 @@ export class FeatureUnlockNotificationComponent implements OnInit, OnDestroy {
 
   dismiss(): void {
     this.recentlyUnlocked = null;
+    this.featureUnlockService.markDismissed();
   }
 }
 
