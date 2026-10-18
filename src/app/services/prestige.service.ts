@@ -189,6 +189,8 @@ export class PrestigeService {
 
   // Total prestige XP earned (from all monster kills)
   private totalPrestigeXP: number = 0;
+  /** XP lost to the 25% respec cut. Kept apart so Total XP Earned never drops (META-2). */
+  private xpForfeited: number = 0;
 
   /** Fires whenever tiers, choices or the XP pool change so bonuses can be recomputed. */
   private changedSubject = new Subject<void>();
@@ -201,7 +203,7 @@ export class PrestigeService {
 
   // Available prestige XP to spend
   public get availableXP(): number {
-    return this.totalPrestigeXP - this.totalSpent;
+    return this.totalPrestigeXP - this.totalSpent - this.xpForfeited;
   }
 
   private paths: PrestigePath[] = createPaths();
@@ -292,6 +294,8 @@ export class PrestigeService {
    * This tracks total earned, not tied to any specific path
    */
   addXp(amount: number): void {
+    // Q-16 (b): XP only accrues once Prestige is unlocked.
+    if (this.featureUnlock && !this.featureUnlock.isUnlocked("prestige")) return;
     this.totalPrestigeXP += amount;
     const before = this.paragonLevelValue;
     this.absorbOverflow();
@@ -357,7 +361,7 @@ export class PrestigeService {
     if (!p) return;
 
     const lost = p.xpSpent - this.getRefundFor(pathId);
-    this.totalPrestigeXP -= lost;
+    this.xpForfeited += lost;
     this.clearPath(p);
     this.changedSubject.next();
   }
@@ -384,6 +388,7 @@ export class PrestigeService {
    */
   resetAll(): void {
     this.totalPrestigeXP = 0;
+    this.xpForfeited = 0;
     this.paragonLevelValue = 0;
     this.paragonXpValue = 0;
     this.paragonSpent = {};
@@ -396,6 +401,7 @@ export class PrestigeService {
   getSaveData(): any {
     return {
       totalPrestigeXP: this.totalPrestigeXP,
+      xpForfeited: this.xpForfeited,
       paths: this.paths.map(p => ({
         id: p.id,
         xpSpent: p.xpSpent,
@@ -412,6 +418,7 @@ export class PrestigeService {
     if (!data) return;
 
     this.totalPrestigeXP = data.totalPrestigeXP || 0;
+    this.xpForfeited = data.xpForfeited || 0;
 
     if (data.paths) {
       data.paths.forEach((savedPath: any) => {
