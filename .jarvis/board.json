@@ -1022,7 +1022,7 @@
     },
     {
       "id": "fu-34",
-      "waveId": "w9",
+      "waveId": "w8",
       "title": "B30 Audit fix: bundle budget, lazy-load, fonts",
       "owns": [
         "angular.json",
@@ -1030,7 +1030,7 @@
         "src/index.html",
         "src/assets/fonts/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15).",
@@ -1049,7 +1049,7 @@
         "src/app/services/run-history.service.ts",
         "tsconfig.app.json"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B31. Owner questions (Q-2 (loadout model); backend-sync removal waits on the owner (Q-29 delete)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Backend-sync removal approved by the owner (Q-29). From fu-20 (ITEM-2): named loadouts need loadout.model + game-save.service (fu-20 only added a vault sort toggle); Q-2 (a).",
@@ -1380,6 +1380,49 @@
         "fu-47"
       ],
       "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+    },
+    {
+      "id": "fu-49",
+      "waveId": "w10",
+      "title": "B31 remainder: backend-sync removal (Q-29), save stub fields and HttpClientModule",
+      "owns": [
+        "src/app/services/game-save.service.ts",
+        "src/app/services/backend-api.service.ts",
+        "src/app/services/save-load.service.ts",
+        "src/environments/**",
+        "src/app/app.module.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule.",
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-50",
+      "waveId": "w10",
+      "title": "B31 remainder: delete the unused skill-tooltip component",
+      "owns": [
+        "src/app/components/skill-tooltip/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-35: SkillTooltipComponent dropped from app.module; folder and spec unused.",
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-51",
+      "waveId": "w10",
+      "title": "RWD-5 remainder: equip toast, slot flash, skill-point count",
+      "owns": [
+        "src/app/components/player-stats/**",
+        "src/app/components/inventory/inventory.component.ts",
+        "src/app/components/inventory/inventory.component.html",
+        "src/app/components/inventory/inventory.component.css"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-46: RWD-5 and inventory item-tooltip wiring need player-stats and inventory files.",
+      "goalId": "g-audit"
     }
   ]
 }
