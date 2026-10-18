@@ -1491,9 +1491,9 @@
         "src/index.html",
         "src/assets/fonts/**"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34.",
+      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34. Approved by Jarvis dec_8c185f02 (placed w10 after fu-34; pulled into w8: fu-34 merged, no running owner of index.html). Keep licence files. Lane in slot-4.",
       "after": [
         "fu-34"
       ],
