@@ -1237,7 +1237,7 @@
         "src/app/services/loot-feed.service.ts",
         "src/app/services/loot-feed*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "after": [
@@ -1290,7 +1290,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "id": "fu-48a",
       "waveId": "w8",
@@ -1306,7 +1306,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "id": "fu-48b",
       "waveId": "w8",
