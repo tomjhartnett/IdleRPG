@@ -90,8 +90,10 @@
       <li><span>Experience</span><strong>{{ welcomeBack.xp | number:'1.0-0' }}<ng-container *ngIf="welcomeBack.levels > 0"> (+{{ welcomeBack.levels }} levels)</ng-container></strong></li>
       <li><span>Gold</span><strong>{{ welcomeBack.gold | number:'1.0-0' }}</strong></li>
       <li *ngIf="welcomeBack.restedGained" data-test="wb-rested"><span>Rested XP stored</span><strong class="wb-rested">+{{ welcomeBack.restedGained | number:'1.0-0' }}</strong></li>
+      <li *ngIf="welcomeBack.restedGained" class="wb-hint" data-test="wb-rested-hint"><span>Rested XP gives bonus experience on your next kills until it runs out.</span></li>
       <li *ngIf="welcomeBack.credits > 0"><span>Research credits</span><strong>{{ welcomeBack.credits | number:'1.0-0' }}</strong></li>
     </ul>
+    <p class="wb-note" data-test="wb-no-items">No items drop while you are away.</p>
     <p class="wb-gate" *ngIf="welcomeBack.gated">Progress stopped at a boss gate{{ welcomeBack.bossName ? ': ' + welcomeBack.bossName : '' }}. Beat the boss to keep levelling.</p>
     <button type="button" class="wb-continue" (click)="closeWelcomeBack()">Continue</button>
   </div>

@@ -114,4 +114,29 @@ describe('OfflineProgressService', () => {
     svc.restore({ rates: null, lastSeen: 1, restedXp: 7 });
     expect(combat.restedXp).toBe(7);
   });
+
+  it('replays offline kills as kill events, capped', () => {
+    const { svc } = make();
+    const emitted: any[] = [];
+    (svc as any).events = { emit: (e: any) => emitted.push(e) };
+    svc.restore({ rates: { kills: 1, gold: 1, xp: 0, credits: 0 }, lastSeen: 1 });
+    svc.claim(1 + 1000_000); // 500 fights
+    expect(emitted.length).toBe(500);
+    expect(emitted[0].type).toBe('kill');
+    emitted.length = 0;
+    svc.restore({ rates: { kills: 10, gold: 1, xp: 0, credits: 0 }, lastSeen: 1 });
+    svc.claim(1 + 1000_000); // 5000 fights
+    expect(emitted.length).toBe(OfflineProgressService.MAX_REPLAY_KILLS);
+  });
+
+  it('skips a sample when total XP fell (rebirth)', () => {
+    const { svc, player } = make({ level: 5 });
+    svc.start();
+    svc.sample(Date.now() + 30_000);
+    const before = svc.rates;
+    player.level = 1;
+    svc.sample(Date.now() + 60_000);
+    expect(svc.rates).toEqual(before);
+    svc.stop();
+  });
 });

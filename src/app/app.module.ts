@@ -16,7 +16,6 @@ import {EncounterPanelComponent} from "./components/encounter-panel/encounter-pa
 import {CombatPageComponent} from "./components/combat-page/combat-page.component";
 import { ItemFilterComponent } from './components/item-filter/item-filter.component';
 import {SkillsComponent} from "./components/skills/skills.component";
-import {SkillTooltipComponent} from "./components/skill-tooltip/skill-tooltip.component";
 import {PlayerBestiaryComponent} from "./components/player-bestiary/player-bestiary.component";
 import {HeaderComponent} from "./components/header/header.component";
 import {JournalComponent} from "./components/journal/journal.component";
@@ -59,8 +58,6 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     CombatPageComponent,
     ItemFilterComponent,
     SkillsComponent,
-    SkillsComponent,
-    SkillTooltipComponent,
     PlayerBestiaryComponent,
     HeaderComponent,
     SmithingComponent,
@@ -99,9 +96,6 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
   providers: [
     // Eagerly construct AudioService so it listens from startup.
     { provide: APP_INITIALIZER, multi: true, deps: [AudioService], useFactory: () => () => undefined }
-  ],
-  exports: [
-    InventorySlotComponent
   ],
   bootstrap: [AppComponent]
 })
