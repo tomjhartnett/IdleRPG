@@ -1,3 +1,4 @@
+import { fixedClock, FIXED_NOW } from '../testing/fixed-clock';
 import {
   LoadoutData,
   SerializedLoadout,
@@ -21,6 +22,9 @@ import { Weapon } from './item.model';
 import { Skill } from './skill.model';
 
 describe('Loadout System', () => {
+  beforeEach(() => fixedClock.install());
+  afterEach(() => fixedClock.uninstall());
+
 
   describe('createEmptyLoadout', () => {
     it('should create empty loadout with correct ID', () => {
@@ -37,12 +41,9 @@ describe('Loadout System', () => {
     });
 
     it('should set timestamp', () => {
-      const before = Date.now();
       const loadout = createEmptyLoadout(0);
-      const after = Date.now();
 
-      expect(loadout.lastModified).toBeGreaterThanOrEqual(before);
-      expect(loadout.lastModified).toBeLessThanOrEqual(after);
+      expect(loadout.lastModified).toBe(FIXED_NOW.getTime());
     });
   });
 

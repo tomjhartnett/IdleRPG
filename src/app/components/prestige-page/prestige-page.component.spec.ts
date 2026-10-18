@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PrestigePageComponent } from './prestige-page.component';
+import { buildPrestigeStub, PrestigeStub } from '../../testing/builders';
 import { PrestigeService } from '../../services/prestige.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -9,7 +10,7 @@ import { PlayerManagementService } from '../../services/player-management.servic
 describe('PrestigePageComponent', () => {
   let component: PrestigePageComponent;
   let fixture: ComponentFixture<PrestigePageComponent>;
-  let mockPrestigeService: jasmine.SpyObj<PrestigeService>;
+  let mockPrestigeService: PrestigeStub & jasmine.SpyObj<PrestigeService>;
   let mockCombatService: jasmine.SpyObj<CombatManagerService>;
   let mockPlayerService: jasmine.SpyObj<PlayerManagementService>;
 
