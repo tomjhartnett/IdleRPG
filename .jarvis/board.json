@@ -1030,10 +1030,10 @@
         "src/index.html",
         "src/assets/fonts/**"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15). Parked: lane done (lane/fu-34: budget raise + wildcard; no lazy-load, no fonts); 2 questions to Jarvis (Q-25 a lazy-load scope, self-hosted fonts).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15). Parked: lane done (lane/fu-34: budget raise + wildcard; no lazy-load, no fonts); 2 questions to Jarvis (Q-25 a lazy-load scope, self-hosted fonts). Merged a426e67 as is per Jarvis dec_7836111d (interim budget raise + wildcard). Lazy-load -> fu-54. Fonts wait on owner (Inbox inb_a675c5f6); Google Fonts links unchanged.",
       "after": [
         "fu-35"
       ]
@@ -1198,13 +1198,13 @@
         "src/app/services/feature-unlock.service.ts",
         "src/app/services/feature-unlock*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "after": [
         "fu-26"
       ],
-      "notes": "Split from fu-15 (B11): files outside its owns. Follows Q-30 (a)+(d). w8 because fu-26 (w7) owns feature-unlock.service.ts. Split-off inside the audit set (Jarvis rule: board + next wave report)."
+      "notes": "Split from fu-15 (B11): files outside its owns. Follows Q-30 (a)+(d). w8 because fu-26 (w7) owns feature-unlock.service.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Merged fb0e664."
     },
     {
       "id": "fu-45",
@@ -1458,6 +1458,28 @@
       "notes": "From fu-23. Approved by Jarvis dec_a17d2bba into w8. Lane in slot-5.",
       "after": [
         "fu-23"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-54",
+      "waveId": "w10",
+      "title": "Q-25 (a): lazy-load dev-page, prestige, relics, smithing, journal, research; restore budgets",
+      "owns": [
+        "src/app/app.component.ts",
+        "src/app/app.component.html",
+        "src/app/app.component.css",
+        "src/app/app.component.spec.ts",
+        "src/app/app.module.ts",
+        "src/app/app-routing.module.ts",
+        "angular.json"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "From fu-34. Approved by Jarvis on arrival (dec_7836111d). Must restore initial budget to 1 MB error and component-style limits (or trim main-menu.component.css under 6 kB). w10: earliest after fu-49 with no overlap (w9 fu-42 owns app.component.html).",
+      "after": [
+        "fu-49",
+        "fu-34"
       ],
       "goalId": "g-audit"
     }
