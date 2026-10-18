@@ -7,7 +7,8 @@ const routes: Routes = [
   { path: '', redirectTo: '/menu', pathMatch: 'full' },
   { path: 'menu', children: [] }, // Handled by AppComponent
   ...(environment.production ? [] : [{ path: 'dev', children: [] }]), // Dev page for balance testing (dev builds only)
-  { path: 'game/:slot', children: [] } // Game with slot parameter
+  { path: 'game/:slot', children: [] }, // Game with slot parameter
+  { path: '**', redirectTo: '/menu' } // Unknown URLs fall back to the menu
 ];
 
 @NgModule({
