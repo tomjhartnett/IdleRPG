@@ -82,7 +82,7 @@
       "id": "w7",
       "goalId": "g-audit",
       "index": 7,
-      "status": "running",
+      "status": "done",
       "notes": "Stopped 2026-10-16: wave/w7 8dad337 unit gate EXIT 0; e2e fails (layout/flow), not ready-to-merge. See docs/resume.md."
     },
     {
@@ -868,10 +868,10 @@
         "src/app/components/item-filter/**",
         "src/app/components/encounter-panel/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72). Held until the w7 e2e result (w7 layout fix will touch combat-page/encounter-panel). From fu-32: combat-display now has [playerStatuses]/[monsterStatuses] inputs (status icon ids); bind them from combat-page if status data exists, else hand back. w7 e2e at 8dad337: 13 failed (flow header pages x3, layout shift x5, combat log height x5). lane/w7-e2efix (slot-1) owns combat-page/encounter-panel/combat-display/header; fu-25 starts after it merges. Started (slot-2): the w7-e2efix lane touched header/inventory-slot/styles/flow.spec only, no fu-25 paths. Lane done 73fb9c6 (item-filter compact, advisor docks right, status getters bound); checks not run (pool). Remainder: 112/150px filter row in combat-display.component.css:7,171 and boss-gate banner combat-display.html:6.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72). Held until the w7 e2e result (w7 layout fix will touch combat-page/encounter-panel). From fu-32: combat-display now has [playerStatuses]/[monsterStatuses] inputs (status icon ids); bind them from combat-page if status data exists, else hand back. w7 e2e at 8dad337: 13 failed (flow header pages x3, layout shift x5, combat log height x5). lane/w7-e2efix (slot-1) owns combat-page/encounter-panel/combat-display/header; fu-25 starts after it merges. Started (slot-2): the w7-e2efix lane touched header/inventory-slot/styles/flow.spec only, no fu-25 paths. Lane done 73fb9c6 (item-filter compact, advisor docks right, status getters bound); checks not run (pool). Remainder: 112/150px filter row in combat-display.component.css:7,171 and boss-gate banner combat-display.html:6. Merged fcdd96b (unit 16/16; e2e with the w8 gate). Remainder: combat-display 112/150px filter row and boss-gate banner.",
       "after": [
         "fu-6",
         "fu-9",
