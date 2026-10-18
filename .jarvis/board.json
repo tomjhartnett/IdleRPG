@@ -931,10 +931,10 @@
         "src/app/services/prestige*.spec.ts",
         "src/app/services/combat-manager.service.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). From fu-18 (META-2): Total XP Earned drops on respec: needs prestige.service.ts. Lane done d0b115a (Q-16 b, META-2, RWD-3); checks pending (pool full). Q-14/Q-15 remainder -> fu-52.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). From fu-18 (META-2): Total XP Earned drops on respec: needs prestige.service.ts. Lane done d0b115a (Q-16 b, META-2, RWD-3); checks pending (pool full). Q-14/Q-15 remainder -> fu-52. Merged 4723527 (checks: prestige 13, combat-manager 39, engine 54, simulation 41).",
       "after": [
         "fu-13",
         "fu-26"
@@ -1392,9 +1392,9 @@
         "src/environments/**",
         "src/app/app.module.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule. Approved by Jarvis dec_17ff6937 (placed w9; pulled into w8: fu-35 merged).",
+      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule. Approved by Jarvis dec_17ff6937 (placed w9; pulled into w8: fu-35 merged). Merged c1c7a08 (game-save 31, save-* 74, app 8; ng build ok bar main-menu css budget). Stub fields kept in save-load migrations so old saves load.",
       "goalId": "g-audit",
       "after": [
         "fu-35"
@@ -1407,9 +1407,9 @@
       "owns": [
         "src/app/components/skill-tooltip/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-35: SkillTooltipComponent dropped from app.module; folder and spec unused. Approved by Jarvis dec_17ff6937. Bundled with fu-49 in one lane (slot-4).",
+      "notes": "From fu-35: SkillTooltipComponent dropped from app.module; folder and spec unused. Approved by Jarvis dec_17ff6937. Bundled with fu-49 in one lane (slot-4). Merged with fu-49 (c1c7a08).",
       "goalId": "g-audit"
     },
     {
@@ -1429,16 +1429,16 @@
     },
     {
       "id": "fu-52",
-      "waveId": "w9",
+      "waveId": "w8",
       "title": "B24 remainder: risk-policy multipliers (Q-14) and research copy fix (Q-15)",
       "owns": [
         "src/app/models/encounter.model.ts",
         "src/app/models/encounter*.spec.ts",
         "src/app/components/research-bank/research-bank.component.html"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question.",
+      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3.",
       "after": [
         "fu-28"
       ],
