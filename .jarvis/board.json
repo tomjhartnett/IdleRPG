@@ -1030,10 +1030,10 @@
         "src/index.html",
         "src/assets/fonts/**"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15). Parked: lane done (lane/fu-34: budget raise + wildcard; no lazy-load, no fonts); 2 questions to Jarvis (Q-25 a lazy-load scope, self-hosted fonts).",
       "after": [
         "fu-35"
       ]
