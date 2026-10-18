@@ -110,6 +110,7 @@ describe('Save slot isolation', () => {
   });
 
   it('resets prestige XP and tiers when loading a character that has none', () => {
+    features.unlockAll(); // Q-16 (b): prestige XP accrues only after the unlock
     prestige.addXp(5000);
     expect(prestige.availableXP).toBeGreaterThan(0);
 
