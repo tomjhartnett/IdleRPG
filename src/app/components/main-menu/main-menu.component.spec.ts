@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MainMenuComponent } from './main-menu.component';
 import { SaveSlotManagerService } from '../../services/save-slot-manager.service';
+import { fixedClock } from '../../testing/fixed-clock';
 
 describe('MainMenuComponent', () => {
   let component: MainMenuComponent;
@@ -9,6 +10,7 @@ describe('MainMenuComponent', () => {
   let saveSlotService: jasmine.SpyObj<SaveSlotManagerService>;
 
   beforeEach(async () => {
+    fixedClock.install();
     const saveSpy = jasmine.createSpyObj('SaveSlotManagerService', [
       'getAllSlots',
       'deleteSlot',
@@ -38,6 +40,8 @@ describe('MainMenuComponent', () => {
 
     saveSlotService = TestBed.inject(SaveSlotManagerService) as jasmine.SpyObj<SaveSlotManagerService>;
   });
+
+  afterEach(() => fixedClock.uninstall());
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MainMenuComponent);
@@ -189,15 +193,12 @@ describe('MainMenuComponent', () => {
     });
 
     it('ONB-4: shows help text and notices clear themselves', () => {
-      jasmine.clock().install();
-      try {
-        expect(el().textContent).toContain('Export downloads a .json file');
-        saveSlotService.exportSlot.and.returnValue(true);
-        component.onExport(0);
-        expect(component.notice).not.toBeNull();
-        jasmine.clock().tick(6001);
-        expect(component.notice).toBeNull();
-      } finally { jasmine.clock().uninstall(); }
+      expect(el().textContent).toContain('Export downloads a .json file');
+      saveSlotService.exportSlot.and.returnValue(true);
+      component.onExport(0);
+      expect(component.notice).not.toBeNull();
+      jasmine.clock().tick(6001);
+      expect(component.notice).toBeNull();
     });
 
     it('ONB-5: only the first empty slot is shown', () => {

@@ -6,6 +6,7 @@ import { RelicManagerService } from './relic-manager.service';
 import { PrestigeService } from './prestige.service';
 import { TutorialService } from './tutorial.service';
 import { createTutorialServiceMock } from '../testing/tutorial-service.mock';
+import { fixedClock, FIXED_NOW } from '../testing/fixed-clock';
 
 describe('GameSaveService', () => {
   let failTutorialReset = false;
@@ -13,6 +14,7 @@ describe('GameSaveService', () => {
   let playerService: PlayerManagementService;
 
   beforeEach(() => {
+    fixedClock.install();
     // Clear localStorage before each test
     localStorage.clear();
 
@@ -40,6 +42,7 @@ describe('GameSaveService', () => {
   });
 
   afterEach(() => {
+    fixedClock.uninstall();
     localStorage.clear();
   });
 
@@ -177,6 +180,7 @@ describe('GameSaveService', () => {
       expect(saved?.version).toBe(3);
       expect(saved?.timestamp).toBeGreaterThanOrEqual(beforeSave);
       expect(saved?.timestamp).toBeLessThanOrEqual(afterSave);
+      expect(saved?.timestamp).toBe(FIXED_NOW.getTime());
     });
   });
 
