@@ -406,14 +406,3 @@ html, body { max-width: 100%; }
 /* Screen-reader only text (page h1) */
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* B27 empty inventory slot: a dashed frame the same size as an item picture (60px + 5px border),
-   so the inventory columns keep their width whether slots are empty or filled. */
-app-inventory-slot .empty-frame {
-  display: inline-block;
-  width: 60px;
-  height: 60px;
-  border: 5px dashed var(--border-color, #475569);
-  background: #0f1117;
-  box-sizing: content-box;
-  opacity: 0.6;
-}
