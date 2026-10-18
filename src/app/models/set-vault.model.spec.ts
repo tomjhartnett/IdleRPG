@@ -1,3 +1,4 @@
+import { fixedClock, FIXED_NOW } from '../testing/fixed-clock';
 import {
   createEmptyVault,
   addOrUpgradeSetItem,
@@ -22,6 +23,7 @@ describe('SetVault Model', () => {
   let itemGenService: ItemGeneratorService;
 
   beforeEach(() => {
+    fixedClock.install();
     TestBed.configureTestingModule({
       providers: [ItemGeneratorService]
     });
@@ -40,6 +42,8 @@ describe('SetVault Model', () => {
 
     nonSetItem = itemGenService.generateItem(15, 'Rare', 'Main Hand');
   });
+
+  afterEach(() => fixedClock.uninstall());
 
   describe('createEmptyVault', () => {
     it('should create an empty vault', () => {
@@ -82,10 +86,11 @@ describe('SetVault Model', () => {
     });
 
     it('should update lastModified when item added', () => {
-      const beforeTime = Date.now();
+      const beforeTime = FIXED_NOW.getTime() + 5000;
+      fixedClock.at(beforeTime);
       addOrUpgradeSetItem(vault, setItem1);
 
-      expect(vault.lastModified).toBeGreaterThanOrEqual(beforeTime);
+      expect(vault.lastModified).toBe(beforeTime);
     });
 
     it('should handle multiple set items in same set', () => {
@@ -252,10 +257,11 @@ describe('SetVault Model', () => {
     });
 
     it('should update lastModified when upgraded', () => {
-      const beforeTime = Date.now();
+      const beforeTime = FIXED_NOW.getTime() + 5000;
+      fixedClock.at(beforeTime);
       upgradeVaultSetItemLevel(vault, 'flame_set', 'Main Hand', 25);
 
-      expect(vault.lastModified).toBeGreaterThanOrEqual(beforeTime);
+      expect(vault.lastModified).toBe(beforeTime);
     });
   });
 

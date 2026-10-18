@@ -526,4 +526,5 @@ describe('Balance invariants (fixed seeds, asserted)', () => {
 });
 // Characterised 2026-10 at seeds 1-3: walls 50/50/100, fights-to-60 446/5871/267 (rogue is slow, a known
 // balance gap). Bands leave headroom; they catch regressions, not the current gap.
+// Updated 2026-10-18 after fu-27 (30-seed medians, fights to level 60): warrior 293, rogue 271, mage 763.
 const WALL_FLOOR = 40, WALL_SPREAD = 3, FIGHTS_SPREAD = 40;
