@@ -1507,9 +1507,9 @@
         "src/app/models/class.model.ts",
         "src/app/simulation/sim-engine.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers. Approved by Jarvis dec_e5061a4a (placed w9; pulled into w8: fu-35 merged). Lane in slot-2.",
+      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers. Approved by Jarvis dec_e5061a4a (placed w9; pulled into w8: fu-35 merged). Lane in slot-2. Merged 1af1ee6 (class specs 52/52; PM aligned unused passives array dodge 5 -> 16).",
       "after": [
         "fu-27"
       ],
