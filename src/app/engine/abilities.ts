@@ -51,7 +51,7 @@ export const TUNING = {
   backstab: { dmg: [0.75, 0.06] },
   poison_blade: { dmg: [1.1, 0.1], ticks: 6, interval: 1 },
   evasive_maneuvers: { dodge: [0.2, 0.01], duration: 5 },
-  keen_eye: { crit: [1, 0.5], critDmg: [0.03, 0.03] },
+  keen_eye: { crit: [1, 0.5], critDmg: [0.15, 0.03] },
   shadowstep: { dmg: [1.0, 0.08], haste: 0.15, duration: 5 },
   fireball: { dmg: [2.2, 0.12] },
   frost_nova: { dmg: [0.4, 0.04], slow: [0.2, 0.015], duration: 5 },
@@ -60,8 +60,12 @@ export const TUNING = {
   ice_barrier: { shield: [0.1, 0.01], duration: 8 },
   healing_touch: { heal: [0.1, 0.01] },
   smite: { dmg: [0.8, 0.06] },
-  /** Class flat passives (class.model passives). */
-  rogueCrit: 5, rogueDodge: 4, warriorArmorPct: 0.05, mageManaPct: 0.25, mageSpellPct: 0.1,
+  /**
+   * Class flat passives (class.model passives). rogueDodge 16 and keen_eye critDmg 0.15 (fu-27, Q-11 a):
+   * at 4 / 0.03 the rogue lost most early boss attempts (30 seeds: 8 walls at 25, 7 runs over 1000
+   * fights to 60); now its fights-to-60 spread matches the warrior's (median 271 vs 293, q75 387 vs 384).
+   */
+  rogueCrit: 5, rogueDodge: 16, warriorArmorPct: 0.05, mageManaPct: 0.25, mageSpellPct: 0.1,
   /** Multiplies every manaCostPct (so a full pool affords about four casts). */
   costScale: 2.5,
   /** Mana regen per game second: spirit x this + level x regenPerLevel. */
@@ -91,7 +95,7 @@ export const ABILITIES: AbilityDef[] = [
   def('evasive_maneuvers', 'Evasive Maneuvers', 'rogue', 'active', 'defense', 0.1, 20, 10,
     'Dodge a large share of attacks for 6s.', '+2% dodge per rank'),
   def('keen_eye', 'Keen Eye', 'rogue', 'passive', 'passive', 0, 0, 20,
-    'Passive. Increases critical strike chance and critical damage.', '+1% crit chance and +5% crit damage per rank'),
+    'Passive. Increases critical strike chance and critical damage.', '+0.5% crit chance and +3% crit damage per rank'),
   def('shadowstep', 'Shadowstep', 'rogue', 'active', 'damage', 0.12, 18, 30,
     'Step through the shadows and strike, then attack 20% faster for 5s.', '+18% weapon damage per rank'),
 
