@@ -14,7 +14,10 @@ describe('PrestigeService', () => {
   });
 
   describe('paragon unlock gate', () => {
-    beforeEach(() => TestBed.inject(FeatureUnlockService).resetUnlocks());
+    beforeEach(() => {
+      TestBed.inject(FeatureUnlockService).resetUnlocks();
+      TestBed.inject(FeatureUnlockService).checkAndUnlock(200); // Prestige on, Paragon still locked
+    });
 
     it('locked: pool XP does not convert, then converts on the first check after unlock', () => {
       maxAllTiers();
@@ -35,6 +38,28 @@ describe('PrestigeService', () => {
       expect(service.getParagonStat('Strength')).toBe(2);
       service.addXp(100000);
       expect(service.paragonLevel).toBe(5);
+    });
+  });
+
+  describe('accrual and respec', () => {
+    it('XP does not accrue before Prestige unlocks (Q-16)', () => {
+      const fu = TestBed.inject(FeatureUnlockService);
+      fu.resetUnlocks();
+      service.addXp(100);
+      expect(service.getTotalPrestigeXP()).toBe(0);
+      fu.checkAndUnlock(200);
+      service.addXp(100);
+      expect(service.getTotalPrestigeXP()).toBe(100);
+    });
+
+    it('respec keeps Total XP Earned and takes the 25% from the pool (META-2)', () => {
+      service.addXp(1000);
+      const p = service.getPaths()[0];
+      service.spendXpOnPath(p.id);
+      const spent = p.xpSpent;
+      service.resetPath(p.id);
+      expect(service.getTotalPrestigeXP()).toBe(1000);
+      expect(service.availableXP).toBe(1000 - (spent - Math.floor(spent * 0.75)));
     });
   });
 

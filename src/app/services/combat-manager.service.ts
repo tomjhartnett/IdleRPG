@@ -629,6 +629,10 @@ export class CombatManagerService implements OnDestroy {
       if (weaponBeats(reward, mainHand as Weapon, ratio)) {
         this.equip(reward);
         this.emitLoot(reward, 'equipped', newDps - oldDps);
+      } else if (newDps > oldDps) {
+        // RWD-3 / Q-7 (a): a real but sub-threshold main-hand upgrade is the player's call, not "Discarded: worse".
+        this.emitLoot(reward, 'pending', newDps - oldDps);
+        return true;
       } else {
         this.emitLoot(reward, 'discarded', newDps - oldDps);
       }
