@@ -4,7 +4,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import {FormsModule} from "@angular/forms";
 import { AppRoutingModule } from './app-routing.module';
-import { HttpClientModule } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 import { InventoryComponent } from './components/inventory/inventory.component';
@@ -90,8 +89,7 @@ import { FeatureUnlockNotificationComponent } from './components/feature-unlock-
     FormsModule,
     BrowserAnimationsModule,
     MatIconModule,
-    AppRoutingModule,
-    HttpClientModule
+    AppRoutingModule
   ],
   providers: [
     // Eagerly construct AudioService so it listens from startup.

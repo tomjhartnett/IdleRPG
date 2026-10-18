@@ -1,4 +1,4 @@
-import { Injectable, Injector, OnDestroy } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 import { SaveLoadService, SaveData, CURRENT_VERSION, SAVE_KEY_PREFIX, TAB_ID, validateSaveShape } from './save-load.service';
 import { PlayerManagementService } from './player-management.service';
 import { CombatManagerService } from './combat-manager.service';
@@ -17,10 +17,6 @@ import { take, Subject, Observable } from 'rxjs';
 import { serializeItem, deserializeItem, SerializedItem, validateSerializedItem } from '../utils/item-serialization';
 import type { Item } from '../models/item.model';
 import { serializeVault, deserializeVault } from '../models/set-vault.model';
-import { BackendApiService } from './backend-api.service';
-import { environment } from '../../environments/environment';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
 
 /** Result of applying a save to the live game: ok, or a message the caller can show. */
 export type ApplyResult = { ok: true } | { ok: false; error: string };
@@ -83,8 +79,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     private bountyService: BountyService,
     private achievementService: AchievementService,
     private recordsService: RecordsService,
-    private offlineProgress: OfflineProgressService,
-    private injector: Injector
+    private offlineProgress: OfflineProgressService
   ) {
     super();
     if (typeof window !== 'undefined') {
@@ -137,10 +132,6 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
         setItems: {}
       },
 
-      loadouts: [],
-
-      activeModifiers: [],
-      modifierSnapshot: null
     };
 
     // First clear the current inventory
@@ -246,12 +237,6 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       // Set Vault
       setVault: serializeVault(this.playerService.setVault),
 
-      // Loadouts (TODO: implement proper loadout service)
-      loadouts: [],
-
-      // v2: Modifier system (placeholder for future integration)
-      activeModifiers: [],
-      modifierSnapshot: null,
 
       // Onboarding state travels with the slot, not the browser
       tutorialProgress: this.tutorialService.exportProgress(),
@@ -606,7 +591,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
   }
 
   /**
-   * Override save to perform local save (super) and optionally sync to backend
+   * Override save to perform the local save (super)
    */
   override save(slot: number = 0): boolean {
     if (this.conflicted && slot === this.activeSlot) return false;
@@ -614,64 +599,15 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.lastWriteAt = Date.now();
     const result = super.save(slot);
 
-    // If backend integration is enabled, push the save async
-    if (environment.useBackend) {
-      try {
-        // Resolve backend service via injector
-        let api: BackendApiService | null = null;
-        try { api = this.injector.get(BackendApiService); } catch { api = null; }
-        if (!api) return result;
-        const payload = this.createSaveData();
-        api.saveSave(slot, payload).pipe(
-          catchError((_err: any) => {
-            console.error('Backend save failed, will continue using local save:', _err);
-            return of(null);
-          })
-        ).subscribe(() => {});
-      } catch (err) {
-        // If backend service cannot be resolved, fall back gracefully
-        // Do not treat as fatal — local save remains primary
-      }
-    }
-
     return result;
   }
 
   /**
-   * Override load to attempt to merge/replace with backend save when available
+   * Override load to set the active slot before loading
    */
   override load(slot: number = 0): SaveData | null {
     this.setActiveSlot(slot);
     const local = super.load(slot);
-
-    if (environment.useBackend) {
-      try {
-        let api: BackendApiService | null = null;
-        try { api = this.injector.get(BackendApiService); } catch { api = null; }
-        if (!api) return local;
-        api.getSave(slot).pipe(catchError((_err: any) => of(null as any))).subscribe((serverResp: any) => {
-           if (!serverResp || !serverResp.payload) return;
-           try {
-             const serverSave = serverResp.payload as SaveData;
-             const serverTs = serverSave.timestamp || 0;
-             const localTs = local?.timestamp || 0;
-             if (serverTs > localTs) {
-               const applied = this.applySaveData(serverSave);
-               if (!applied.ok) {
-                 console.warn(`Ignored backend save for slot ${slot}: ${applied.error}`);
-                 return;
-               }
-               super.save(slot);
-               console.log(`Applied backend save for slot ${slot} (server newer).`);
-             }
-           } catch (err) {
-             console.error('Failed to apply backend save:', err);
-           }
-         });
-       } catch (err) {
-         // ignore if backend cannot be reached/resolved
-       }
-     }
 
     return local;
   }
