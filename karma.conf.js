@@ -1,6 +1,10 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/1.0/config/configuration-file.html
 
+// Random-order seed: JASMINE_SEED replays a failing order, otherwise a fresh one per run.
+const jasmineSeed = process.env.JASMINE_SEED || String(Math.floor(Math.random() * 100000));
+console.log('Jasmine random seed: ' + jasmineSeed + ' (replay with JASMINE_SEED=' + jasmineSeed + ')');
+
 module.exports = function (config) {
   config.set({
     basePath: '',
@@ -16,9 +20,10 @@ module.exports = function (config) {
       jasmine: {
         // you can add configuration options for Jasmine here
         // the possible options are listed at https://jasmine.github.io/api/edge/Configuration.html
-        // random order is on; Jasmine prints the seed on failure (TEST-6). Pin with `seed: 4321`.
-        random: true
-        // or set a specific seed with `seed: 4321`
+        // Random order stays on. The seed is printed at the start of every run and can be
+        // replayed with JASMINE_SEED=<n> (TEST-6).
+        random: true,
+        seed: jasmineSeed
       },
       // BALANCE_REPORT=1 enables the printing balance-report.spec.ts (off by default, TEST-3)
       args: process.env.BALANCE_REPORT ? ["--balance-report"] : [],
