@@ -871,7 +871,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72). Held until the w7 e2e result (w7 layout fix will touch combat-page/encounter-panel).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72). Held until the w7 e2e result (w7 layout fix will touch combat-page/encounter-panel). From fu-32: combat-display now has [playerStatuses]/[monsterStatuses] inputs (status icon ids); bind them from combat-page if status data exists, else hand back.",
       "after": [
         "fu-6",
         "fu-9",
@@ -995,10 +995,10 @@
         "src/app/components/combat-display/**",
         "src/app/components/combat-fx/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-1, Q-19 a): wire the 7 unused status-effect icons under HP bars in combat-display. Lane in slot-5 (started before the w7 e2e result; stays in combat-display/combat-fx).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-1, Q-19 a): wire the 7 unused status-effect icons under HP bars in combat-display. Lane in slot-5 (started before the w7 e2e result; stays in combat-display/combat-fx). Merged 1c6e2df (specs 9 + 5). Status-icon rows (18px) hidden until combat-page binds [playerStatuses]/[monsterStatuses]; no engine status model yet. Check layout e2e.",
       "after": [
         "fu-9",
         "fu-10"
