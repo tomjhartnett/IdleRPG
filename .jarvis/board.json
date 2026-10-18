@@ -824,10 +824,10 @@
         "src/app/components/journal/**",
         "src/app/components/player-stats/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats. From fu-17: JRN-13 reforge button states and JRN-5 record-chip gating are in player-stats.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats. From fu-17: JRN-13 reforge button states and JRN-5 record-chip gating are in player-stats. Merged 7703038 (incl. ITEM-9). A11Y-8: no tabindex on XP bar, nothing to do. JRN-5 -> fu-53.",
       "after": [
         "fu-5",
         "fu-18",
@@ -1237,14 +1237,14 @@
         "src/app/services/loot-feed.service.ts",
         "src/app/services/loot-feed*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "after": [
         "fu-8",
         "fu-17"
       ],
-      "notes": "Split from fu-8: files outside its owns. w8 because fu-17 (w7) owns app.component.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Also from fu-5: RWD-4 (update the feed row after Equip/Discard: loot-feed.service.ts, app.component.ts) and RWD-5 (toast, slot flash, skill-point count; if its files are outside these owns, hand back). From fu-10 (Q-9 c): the Try Again button in player-info-panel.component.html should go or become the overlay Skip (fu-10 added Skip in encounter-panel)."
+      "notes": "Split from fu-8: files outside its owns. w8 because fu-17 (w7) owns app.component.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Also from fu-5: RWD-4 (update the feed row after Equip/Discard: loot-feed.service.ts, app.component.ts) and RWD-5 (toast, slot flash, skill-point count; if its files are outside these owns, hand back). From fu-10 (Q-9 c): the Try Again button in player-info-panel.component.html should go or become the overlay Skip (fu-10 added Skip in encounter-panel). Merged bbd94b2 (checks: app 4/4, skill-bar 8/8). RWD-5 -> fu-51."
     },
     {
       "id": "fu-47",
@@ -1441,6 +1441,23 @@
       "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question.",
       "after": [
         "fu-28"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-53",
+      "waveId": "w8",
+      "title": "JRN-5 remainder: record chip gating and new-run summary after reforge (rebirth-preview)",
+      "owns": [
+        "src/app/components/rebirth-preview/rebirth-preview.component.ts",
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
+      ],
+      "status": "running",
+      "proposedBy": "pm",
+      "notes": "From fu-23. Approved by Jarvis dec_a17d2bba into w8. Lane in slot-5.",
+      "after": [
+        "fu-23"
       ],
       "goalId": "g-audit"
     }
