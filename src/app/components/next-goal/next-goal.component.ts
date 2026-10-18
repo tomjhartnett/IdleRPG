@@ -50,7 +50,7 @@ export function pickNextGoal(c: GoalContext, rotation = 0): NextGoal | null {
   template: `
     <button *ngIf="goal" class="next-goal" (click)="navigate.emit(goal.page)" [title]="goal.text">
       <mat-icon>{{ goal.icon }}</mat-icon>
-      <span class="goal-text">{{ goal.text }}</span>
+      <span class="goal-text" [title]="goal.text">{{ goal.text }}</span>
     </button>`,
   styles: [`
     .next-goal { display: inline-flex; align-items: center; gap: var(--spacing-xs); max-width: min(560px, 100%); min-width: 0; box-sizing: border-box; height: 32px;
