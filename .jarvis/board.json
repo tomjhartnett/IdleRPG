@@ -1517,15 +1517,15 @@
     },
     {
       "id": "fu-57",
-      "waveId": "w8",
+      "waveId": "w9",
       "title": "Class parity: mage retune (2.6x warrior fights-to-60 over 30 seeds)",
       "owns": [
         "src/app/engine/abilities.ts",
         "src/app/engine/abilities*.spec.ts"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis.",
+      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis. Un-parked per Jarvis dec_d99956e6: w9 lane (Sonnet high), branched from fc17c50, merges into wave/w9.",
       "after": [
         "fu-27"
       ],
