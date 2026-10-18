@@ -1436,9 +1436,9 @@
         "src/app/models/encounter*.spec.ts",
         "src/app/components/research-bank/research-bank.component.html"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3. Q-15: already done on wave/w8 (504571f, B17). Q-14 answered (Jarvis dec_c83b93a6): per-policy loot multiplier in encounter.model.ts, sim-tuned; tierBias unchanged; numbers + sim before/after go in ready-to-merge.",
+      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3. Q-15: already done on wave/w8 (504571f, B17). Q-14 answered (Jarvis dec_c83b93a6): per-policy loot multiplier in encounter.model.ts, sim-tuned; tierBias unchanged; numbers + sim before/after go in ready-to-merge. Merged becaeea. RISK_POLICIES lootMultiplier Safe 1.0, Balanced 1.0, Aggressive 1.2, Reckless 1.2. Loot rate (balance-report sim, L60, seeds 1-5) before/after: Safe 0.1485/0.1485, Balanced 0.1707/0.1707, Aggressive 0.1490/0.1836, Reckless 0.1601/0.1948. Restricted-tier path -> fu-59.",
       "after": [
         "fu-28"
       ],
@@ -1546,6 +1546,23 @@
       "notes": "From fu-27: needs sim-engine spawnMonster + combat-manager generateMonster + rewards helper. Overlaps fu-40 (w10). Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text).",
       "after": [
         "fu-27"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-59",
+      "waveId": "w9",
+      "title": "fu-52 remainder: pass risk policy on the restricted-tier path; SIMULATION.md risk-policy update (PLAY-3)",
+      "owns": [
+        "src/app/services/encounter.service.ts",
+        "src/app/simulation/sim-engine.ts",
+        "docs/SIMULATION.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-52: encounter.service.ts ~98 and sim-engine.ts ~335 call buildPlan without the policy.",
+      "after": [
+        "fu-52"
       ],
       "goalId": "g-audit"
     }
