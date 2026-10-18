@@ -92,11 +92,22 @@ Run at target level 60, seeds 1-5, all four risk policies.
 | Aggressive | 0.1628 | 82.3% | 41 | 13 / 40 / 31 / 13 / 2 |
 | Reckless | 0.1732 | 78.9% | 44 | 5 / 23 / 39 / 23 / 10 |
 
-Riskier policies trade win rate for loot rate as intended, and the spread is 1.23x
-rather than a runaway. Reckless is currently mildly ahead for a strong auto-equipped
-build; for a weaker build the expected-value maths reverses the ordering (see the
-`expectedLootRate` tests). **Tuning lead:** if Reckless should not be the default best
-for a strong build, raise the recovery cost or lower the Elite/Nemesis loot multipliers.
+Riskier policies trade win rate for loot rate as intended (older run; see the update below).
+
+Loot rate, L60 seeds 1-5, before -> after fu-52 (per-policy `lootMultiplier`: Safe 1.0, Balanced 1.0, Aggressive 1.2,
+Reckless 1.2; also applied on the capped tier-pool path after repeated deaths, fu-59). Updated 2026-10-18.
+
+| Policy | Loot rate before | Loot rate after |
+|---|---|---|
+| Safe | 0.1485 | 0.1485 |
+| Balanced | 0.1707 | 0.1707 |
+| Aggressive | 0.1490 | 0.1836 |
+| Reckless | 0.1601 | 0.1948 |
+
+Reckless now leads again for a strong auto-equipped build (the multiplier pays for the extra deaths); Safe is lowest.
+The table above this one is the older pre-fu-52 run, kept for the win/death/tier-mix columns. For a weaker build the
+expected-value maths can reverse the ordering (see the `expectedLootRate` tests). **Tuning lead:** if Reckless should
+not be best for a strong build, lower the Aggressive/Reckless `lootMultiplier` or raise the recovery cost.
 
 ### Combat has a failure state again
 

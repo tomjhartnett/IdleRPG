@@ -95,7 +95,7 @@ export class EncounterService {
       // the restricted list rather than letting the policy roll freely.
       const tier = rollTier(this.policy, random, allowed);
       const affixes = rollAffixes(ENCOUNTER_TIERS[tier].affixCount, random);
-      plan = buildPlan(tier, affixes, stats);
+      plan = buildPlan(tier, affixes, stats, this.policy);
     }
 
     this.currentSubject.next(plan);

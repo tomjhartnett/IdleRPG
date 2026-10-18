@@ -332,7 +332,7 @@ export class SimulationEngine {
       return planEncounter(this.config.riskPolicy, Math.random, stats);
     }
     const tier = rollTier(this.config.riskPolicy, Math.random, allowed);
-    return buildPlan(tier, rollAffixes(ENCOUNTER_TIERS[tier].affixCount, Math.random), stats);
+    return buildPlan(tier, rollAffixes(ENCOUNTER_TIERS[tier].affixCount, Math.random), stats, this.config.riskPolicy);
   }
 
   private monsterWeapon: Weapon | null = null;
