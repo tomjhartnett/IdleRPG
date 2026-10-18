@@ -89,7 +89,7 @@
       "id": "w8",
       "goalId": "g-audit",
       "index": 8,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w9",
@@ -687,7 +687,7 @@
         "src/app/services/offline-progress*.spec.ts",
         "src/app/app.component.html"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B10. Owner questions (Q-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -824,7 +824,7 @@
         "src/app/components/journal/**",
         "src/app/components/player-stats/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats. From fu-17: JRN-13 reforge button states and JRN-5 record-chip gating are in player-stats.",
@@ -912,7 +912,7 @@
         "src/app/engine/abilities*.spec.ts",
         "src/app/engine/rewards*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: did Q-11 (b) only (BOSS_ATTEMPT_EVERY 4 -> 2). (a) rogue retune waits on a class-parity sim run (sim-engine.spec Class parity); if spread > ~2x, retune rogue TUNING abilities.ts:46-50. w7: REVERTED from wave/w7 (58034d3). The lane read Q-11 (b) as BOSS_ATTEMPT_EVERY 4 -> 2; that broke 5 gate invariants (wins > losses seed 1, class parity bands, wall floor 25 < 40, combat-manager boss-gate specs). Attempts are already deterministic every 4th gate fight, so (b) smoothing must mean something else (e.g. pity on boss win odds or attempt after a loss streak): investigate first with the sim (sim-engine Class parity, Balance invariants), keep every invariant green, then (a) rogue retune if spread > ~2x. Moved to w8. Branch lane/fu-27 kept.",
@@ -931,7 +931,7 @@
         "src/app/services/prestige*.spec.ts",
         "src/app/services/combat-manager.service.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). From fu-18 (META-2): Total XP Earned drops on respec: needs prestige.service.ts.",
@@ -1049,7 +1049,7 @@
         "src/app/services/run-history.service.ts",
         "tsconfig.app.json"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B31. Owner questions (Q-2 (loadout model); backend-sync removal waits on the owner (Q-29 delete)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Backend-sync removal approved by the owner (Q-29). From fu-20 (ITEM-2): named loadouts need loadout.model + game-save.service (fu-20 only added a vault sort toggle); Q-2 (a).",
@@ -1290,7 +1290,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "id": "fu-48a",
       "waveId": "w8",
