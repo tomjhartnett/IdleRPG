@@ -1,3 +1,4 @@
+import { fixedClock } from '../testing/fixed-clock';
 import { OfflineProgressService } from './offline-progress.service';
 import { xpToNextLevelFor } from '../engine/rewards';
 
@@ -19,6 +20,9 @@ function make(over: { level?: number; xp?: number; speed?: number; cleared?: num
 }
 
 describe('OfflineProgressService', () => {
+  beforeEach(() => fixedClock.install());
+  afterEach(() => fixedClock.uninstall());
+
   it('awards nothing with no rate history', () => {
     const { svc, pms } = make();
     svc.restore({ rates: null, lastSeen: 1000 });

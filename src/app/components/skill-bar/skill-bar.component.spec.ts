@@ -1,3 +1,4 @@
+import { fixedClock, FIXED_NOW } from '../../testing/fixed-clock';
 import { SkillBarComponent, SkillSlot } from './skill-bar.component';
 
 describe('SkillBarComponent', () => {
@@ -11,7 +12,10 @@ describe('SkillBarComponent', () => {
     ],
     abilityReadyAt: { fireball: 13, healing_touch: 0 }
   };
-  const combat: any = { engine, recentAbilityEvents: [{ type: 'ability', id: 'healing_touch', timestamp: Date.now() }] };
+  const combat: any = { engine, recentAbilityEvents: [{ type: 'ability', id: 'healing_touch', timestamp: FIXED_NOW.getTime() }] };
+
+  beforeEach(() => fixedClock.install());
+  afterEach(() => fixedClock.uninstall());
   const players: any = { skillsUnlocked: true, fightAbilitySetup: () => ({ abilities: [] }) };
 
   it('shows active skills with cooldown, mana and cast state, and hides passives', () => {
