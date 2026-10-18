@@ -1383,7 +1383,7 @@
     },
     {
       "id": "fu-49",
-      "waveId": "w10",
+      "waveId": "w8",
       "title": "B31 remainder: backend-sync removal (Q-29), save stub fields and HttpClientModule",
       "owns": [
         "src/app/services/game-save.service.ts",
@@ -1392,26 +1392,29 @@
         "src/environments/**",
         "src/app/app.module.ts"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule.",
-      "goalId": "g-audit"
+      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule. Approved by Jarvis dec_17ff6937 (placed w9; pulled into w8: fu-35 merged).",
+      "goalId": "g-audit",
+      "after": [
+        "fu-35"
+      ]
     },
     {
       "id": "fu-50",
-      "waveId": "w10",
+      "waveId": "w8",
       "title": "B31 remainder: delete the unused skill-tooltip component",
       "owns": [
         "src/app/components/skill-tooltip/**"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-35: SkillTooltipComponent dropped from app.module; folder and spec unused.",
+      "notes": "From fu-35: SkillTooltipComponent dropped from app.module; folder and spec unused. Approved by Jarvis dec_17ff6937. Bundled with fu-49 in one lane (slot-4).",
       "goalId": "g-audit"
     },
     {
       "id": "fu-51",
-      "waveId": "w10",
+      "waveId": "w11",
       "title": "RWD-5 remainder: equip toast, slot flash, skill-point count",
       "owns": [
         "src/app/components/player-stats/**",
@@ -1419,9 +1422,9 @@
         "src/app/components/inventory/inventory.component.html",
         "src/app/components/inventory/inventory.component.css"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "From fu-46: RWD-5 and inventory item-tooltip wiring need player-stats and inventory files.",
+      "notes": "From fu-46: RWD-5 and inventory item-tooltip wiring need player-stats and inventory files. Approved by Jarvis dec_17ff6937; w11 (player-stats/inventory overlap w8-w10).",
       "goalId": "g-audit"
     }
   ]
