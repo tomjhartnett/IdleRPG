@@ -37,7 +37,7 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
   constructor(
     private playerService: PlayerManagementService,
     private combatService: CombatManagerService,
-    private runHistory: RunHistoryService
+    public runHistory: RunHistoryService
   ) {}
 
   ngOnInit(): void {
@@ -107,6 +107,11 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
   dismissRecovery(): void {
     this.lastReforge = null;
     this.runHistory.dismissRecoveryComparison();
+  }
+
+  // True only when this run has really reached the old peak (JRN-5): never claim a record the screen contradicts.
+  get recordReached(): boolean {
+    return !!this.recovery && this.runHistory.currentPeak >= this.recovery.previousPeak;
   }
 
   get dpsDelta(): number {

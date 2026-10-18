@@ -4,6 +4,7 @@ import { BehaviorSubject } from 'rxjs';
 describe('RebirthPreviewComponent', () => {
   let combat: any;
   let comp: RebirthPreviewComponent;
+  let history: any;
 
   beforeEach(() => {
     combat = { isPaused: false, performRebirth: jasmine.createSpy('rebirth') };
@@ -11,7 +12,7 @@ describe('RebirthPreviewComponent', () => {
       canUpgradeWeapon: true,
       buildRebirthPreview: () => ({ unlocked: true, nextWeaponTier: 'Epic', projectedStartingLevel: 12 })
     };
-    const history: any = {
+    history = {
       previousRun: null,
       currentPeak: 5,
       getRecoveryComparison: () => new BehaviorSubject(null)
@@ -32,6 +33,16 @@ describe('RebirthPreviewComponent', () => {
     comp.open();
     comp.cancel();
     expect(combat.isPaused).toBeTrue();
+  });
+
+  it('gates the record chip on a real new record', () => {
+    comp.recovery = { previousPeak: 229, previousTimeToPeak: 1045, currentTimeToPeak: 1, percentFaster: 99 };
+    history.currentPeak = 100;
+    expect(comp.recordReached).toBeFalse();
+    history.currentPeak = 229;
+    expect(comp.recordReached).toBeTrue();
+    comp.recovery = null;
+    expect(comp.recordReached).toBeFalse();
   });
 
   it('confirm resumes combat, records a summary and rebirths', () => {

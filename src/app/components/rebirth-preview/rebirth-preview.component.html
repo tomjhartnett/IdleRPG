@@ -7,7 +7,8 @@
 <!-- Result banner: shown after any rebirth, including automatic ones in Auto mode -->
 <div *ngIf="recovery" class="recovery-banner" [class.slower]="recovery.percentFaster < 0">
   <div class="recovery-detail" *ngIf="lastReforge">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
-  <div class="recovery-headline">
+  <div class="recovery-headline" *ngIf="!recordReached" data-test="record-pending">Previous record: level <strong>{{ recovery.previousPeak }}</strong> in {{ duration(recovery.previousTimeToPeak) }}. Now at level {{ runHistory.currentPeak }}.</div>
+  <div class="recovery-headline" *ngIf="recordReached" data-test="record-reached">
     <ng-container *ngIf="recovery.percentFaster > 0">
       Reached your previous record <strong>{{ recovery.percentFaster }}% faster</strong>.
     </ng-container>
@@ -18,7 +19,7 @@
       Took <strong>{{ -recovery.percentFaster }}% longer</strong> to reach your previous record.
     </ng-container>
   </div>
-  <div class="recovery-detail">
+  <div class="recovery-detail" *ngIf="recordReached">
     Level {{ recovery.previousPeak }} —
     {{ duration(recovery.previousTimeToPeak) }} last run
     → {{ duration(recovery.currentTimeToPeak) }} this run
