@@ -4,7 +4,8 @@ import { PlayerManagementService } from './player-management.service';
 import { PrestigeService } from './prestige.service';
 import { RelicManagerService } from './relic-manager.service';
 import { gatedXp, xpToNextLevelFor } from '../engine/rewards';
-import { bossZoneForMilestone } from '../engine/zones';
+import { bossZoneForMilestone, zoneForLevel } from '../engine/zones';
+import { GameEventsService } from './game-events.service';
 
 /** Per game-second rates, measured after all multipliers. */
 export interface OfflineRates {
@@ -36,6 +37,8 @@ export interface WelcomeBackSummary {
  * D13 offline progress. While the game runs it samples the kill, gold, XP and credit
  * rates every 30s (normalised by combat speed, smoothed by an EMA). When the player
  * returns after more than a minute away it pays rate x away x 0.5, capped at 8 hours.
+ * A hidden tab is not claimed: the live loop catches up (max 60 s per tick) and pays it (Q-8).
+ * Offline kills are replayed as an aggregate of kill events. No items drop offline.
  */
 @Injectable({ providedIn: 'root' })
 export class OfflineProgressService implements OnDestroy {
@@ -44,8 +47,8 @@ export class OfflineProgressService implements OnDestroy {
   static readonly MIN_AWAY_SEC = 60;
   static readonly EFFICIENCY = 0.5;
   static readonly EMA_ALPHA = 0.2;
-  /** A tab hidden for longer than this is settled by this service, not the live loop. */
-  static readonly HIDDEN_CLAIM_MS = 120_000;
+  // Most kill events replayed for one claim (bounties, achievements, records).
+  static readonly MAX_REPLAY_KILLS = 500;
   /** Rested pool gained per away hour, as a fraction of the XP to the next level. */
   static readonly REST_PER_HOUR = 0.25;
 
@@ -58,8 +61,6 @@ export class OfflineProgressService implements OnDestroy {
 
   private last: { kills: number; gold: number; xp: number; credits: number; t: number; speed: number } | null = null;
   private timer?: any;
-  private hiddenAt: number | null = null;
-  private readonly onVisibility = () => this.handleVisibility();
   /** Called with a summary when a claim happens while playing (tab returned). */
   onWelcomeBack?: (s: WelcomeBackSummary) => void;
 
@@ -67,7 +68,8 @@ export class OfflineProgressService implements OnDestroy {
     private combat: CombatManagerService,
     private player: PlayerManagementService,
     private prestige: PrestigeService,
-    private relics: RelicManagerService
+    private relics: RelicManagerService,
+    private events: GameEventsService = new GameEventsService()
   ) {}
 
   /** Begin sampling. Call when a game is loaded. */
@@ -76,17 +78,10 @@ export class OfflineProgressService implements OnDestroy {
     this.baseline();
     this.lastSeen = Date.now();
     this.timer = setInterval(() => this.sample(), OfflineProgressService.SAMPLE_MS);
-    if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', this.onVisibility);
-    }
   }
 
   stop(): void {
     if (this.timer) { clearInterval(this.timer); this.timer = undefined; }
-    if (typeof document !== 'undefined') {
-      document.removeEventListener('visibilitychange', this.onVisibility);
-    }
-    this.hiddenAt = null;
   }
 
   ngOnDestroy(): void { this.stop(); }
@@ -125,6 +120,7 @@ export class OfflineProgressService implements OnDestroy {
     this.last = cur;
     this.lastSeen = now;
     if (!prev || prev.speed !== speed) return; // speed changed mid-interval: skip
+    if (cur.xp < prev.xp) return; // level dropped (rebirth): the delta is meaningless
     const realSec = (now - prev.t) / 1000;
     if (realSec <= 0) return;
     const gameSec = realSec * speed;
@@ -213,6 +209,7 @@ export class OfflineProgressService implements OnDestroy {
     if (credits > 0) this.player.awardResearchCredits(credits);
     if (fights > 0) this.prestige.addXp(fights);
     if (xp > 0) this.relics.addExp(xp);
+    this.replayKills(fights, p.level);
 
     const gated = this.combat.isBossGated;
     const bossLevel = this.combat.currentBossLevel ?? p.level;
@@ -222,21 +219,13 @@ export class OfflineProgressService implements OnDestroy {
     };
   }
 
-  private handleVisibility(): void {
-    if (typeof document === 'undefined') return;
-    const now = Date.now();
-    if (document.visibilityState === 'hidden') {
-      this.hiddenAt = now;
-      return;
+  // Replays offline kills as plain kill events so bounties, achievements and records count them.
+  private replayKills(fights: number, level: number): void {
+    const n = Math.min(fights, OfflineProgressService.MAX_REPLAY_KILLS);
+    if (n <= 0) return;
+    const zoneId = zoneForLevel(level).zone.id;
+    for (let i = 0; i < n; i++) {
+      this.events.emit({ type: 'kill', monsterLevel: level, rarity: 'Common', tier: null, affixes: [], zoneId, isBoss: false });
     }
-    const hiddenAt = this.hiddenAt;
-    this.hiddenAt = null;
-    if (hiddenAt === null || now - hiddenAt <= OfflineProgressService.HIDDEN_CLAIM_MS) return;
-    // The loop catches up at most 60s per tick; settle the hidden period here.
-    const restedGained = this.accrueRested(hiddenAt, now);
-    const summary = this.rates ? this.award(hiddenAt, now, restedGained) : null;
-    this.lastSeen = now;
-    this.baseline();
-    if (summary && this.onWelcomeBack) this.onWelcomeBack(summary);
   }
 }

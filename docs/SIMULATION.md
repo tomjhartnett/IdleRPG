@@ -3,6 +3,14 @@
 A headless, deterministic simulation of the game loop. It exists to answer balance
 questions in milliseconds instead of by playing for an hour.
 
+> **Which table is current (as of 2026-10-18).** The sections after "What it found" are dated history, newest last. The
+> **Skill economy retune (2026-10-14)** is the most recent recorded table. A later audit run (2026-10, seeds 1-5, Balanced)
+> gave rank 0 to 5 walls of about 50 / 50 / 75 / 75 / 125 / 125. The 2026-10-14 numbers in "Reforge loop and balance levers"
+> and "Balance pass 2" (walls 75 to 250) predate the skill retune and are no longer what the code produces. Balance retunes are in
+> flight (rogue tuning, risk policy, research curve, prestige XP), so re-run the sim before quoting any number. The unlock ladder
+> is Smithing 50, Research 150, Prestige 200 (`feature-unlock.service.ts`): a 60-level run never reaches Smithing or Research, so
+> use the late-game run in `tools/sim/README.md` for those. The sim does not model prestige, mastery, awakening or Paragon.
+
 ## Running it
 
 ```bash
@@ -118,7 +126,7 @@ Both of these were introduced during the rework and found by the sim, not by pla
 - **DPS reported as Infinity**: `attackSpeed` is `_attackSpeed / powerMultiplier` rounded
   to 2dp, so a high reforge rank rounded it to `0.00` and DPS divided by zero.
 
-## Earlier findings (pre-rework)
+## Earlier findings (pre-rework, history)
 
 Run at target level 60, seeds 1-5 and 42.
 
@@ -206,7 +214,7 @@ The balance assertions in `sim-engine.spec.ts` are deliberately written to hold 
 than pinning today's exact numbers, so they catch regressions without needing to be
 re-tuned on every balance tweak.
 
-## Reforge loop and balance levers (W3-A balance pass, 2026-10-14)
+## Reforge loop and balance levers (W3-A balance pass, 2026-10-14; history, superseded)
 
 Run the sim specs alone (about 25 s): `npx ng test --watch=false --include='src/app/simulation/**/*.spec.ts' 2>&1 | grep "\[BALANCE\]"`.
 The REFORGE LOOP section uses `reforgeLoop(seeds, ranks)` (sim-engine.ts): one run per seed that reforges after
@@ -234,7 +242,7 @@ Levers (all shared with the live game):
 - `lootLevel`: loot never outlevels the player (a higher weapon blocked the next reforge); Weak tier still drops lower.
 - Not changed: XP curve, `baseGold`, ability TUNING, encounter tiers.
 
-## Balance pass 2 (W4-A balance2, 2026-10-14)
+## Balance pass 2 (W4-A balance2, 2026-10-14; history, superseded by the skill retune below)
 
 - Determinism: the sim resets `ItemFilterService` weights and settings after construction (the constructor reads
   `localStorage`, which earlier specs left skewed; that made seeded results depend on suite order).
@@ -266,7 +274,7 @@ Class fights are dominated by boss-attempt luck (one seed's warrior: 106 to 908 
 spread swings 1.1x to 3x as other levers move. The fights-to-45 parity spec stays `xit` until it uses a measure
 that is free of boss luck.
 
-## Skill economy retune (B3 skill-balance, 2026-10-14)
+## Skill economy retune (B3 skill-balance, 2026-10-14; latest recorded table)
 
 After a6214b2 (skill points only above the lifetime peak level, rank r costs r points) skills sit at low ranks, so
 Fireball's rank-1 value carried less of the mage, and the warrior's first wall moved to 150. Levers changed:
