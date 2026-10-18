@@ -344,7 +344,7 @@ export const CLASS_INFO: Record<ClassId, { name: string; playstyle: string; spre
     name: 'Rogue',
     playstyle: 'Fast and evasive. Guaranteed-crit Backstab, poison over time, bursts of dodge.',
     spread: 'Per level: Agi +6, Sta +5, Str +4, Spi +4, Int +2',
-    passive: '+2% crit chance, +2% dodge'
+    passive: '+5% crit chance, +16% dodge'
   },
   mage: {
     name: 'Mage',
