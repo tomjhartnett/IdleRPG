@@ -1453,9 +1453,9 @@
         "src/app/components/rebirth-preview/rebirth-preview.component.html",
         "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-23. Approved by Jarvis dec_a17d2bba into w8. Lane in slot-5.",
+      "notes": "From fu-23. Approved by Jarvis dec_a17d2bba into w8. Lane in slot-5. Merged a5df3ae (spec 4/4).",
       "after": [
         "fu-23"
       ],
@@ -1476,7 +1476,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "From fu-34. Approved by Jarvis on arrival (dec_7836111d). Must restore initial budget to 1 MB error and component-style limits (or trim main-menu.component.css under 6 kB). w10: earliest after fu-49 with no overlap (w9 fu-42 owns app.component.html).",
+      "notes": "From fu-34. Approved by Jarvis on arrival (dec_7836111d). Must restore initial budget to 1 MB error and component-style limits (or trim main-menu.component.css under 6 kB). w10: earliest after fu-49 with no overlap (w9 fu-42 owns app.component.html). Jarvis dec_a5e4bea7: initial budget back to 1 MB error; restore component-style limit only once main-menu.component.css < 6 kB (outside owns: propose the trim separately if needed).",
       "after": [
         "fu-49",
         "fu-34"
