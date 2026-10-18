@@ -1324,7 +1324,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "id": "fu-48c",
       "waveId": "w8",
@@ -1347,7 +1347,7 @@
         "fu-14",
         "fu-44"
       ],
-      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Pulled into w8 (all after done). Lane in slot-7."
+      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Pulled into w8 (all after done). Lane in slot-7. Merged cf2389a (7 specs, 124/124 on seeds 11 and 222)."
     },
     {
       "goalId": "g-audit",
