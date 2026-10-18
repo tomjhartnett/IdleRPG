@@ -77,11 +77,18 @@
 .advanced { margin-top: var(--spacing-sm); width: 100%; color: var(--text-secondary); font-size: 13px; }
 .advanced summary { cursor: pointer; }
 
-/* Compact layout: sits in a fixed-height region under the combat card */
-.container { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px var(--spacing-xs); padding: 6px var(--spacing-sm); box-sizing: border-box; min-height: 100%; align-content: flex-start; }
-.title { flex: 0 0 100%; font-size: 14px; margin-bottom: 0; }
-.checkbox { margin-top: 0; padding: 2px 6px; font-size: 12px; }
-.presets { flex: 0 0 100%; justify-content: center; margin-top: 2px; font-size: 12px; }
-.preset-button { padding: 2px 8px; font-size: 12px; }
-.advanced { flex: 0 0 100%; margin-top: 2px; font-size: 12px; }
-.advanced .row { margin-left: auto; margin-right: auto; }
+/* Compact layout (Q-6 a: stays on the combat screen). It sits in a fixed-height region under the combat card
+   (the region scrolls inside), so it is two tight rows: title + toggles, then presets + the weights disclosure.
+   Opening "Advanced" lays the weights out as a wrapped grid and the region scrolls to reach them. */
+.container { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 3px var(--spacing-xs); padding: 4px var(--spacing-sm); box-sizing: border-box; min-height: 100%; align-content: flex-start; text-align: left; }
+.title { flex: 0 0 auto; font-size: 13px; margin: 0 var(--spacing-xs) 0 0; white-space: nowrap; }
+.checkbox { margin-top: 0; padding: 1px 6px; font-size: 12px; }
+.presets { flex: 0 0 auto; justify-content: flex-start; margin-top: 0; font-size: 12px; gap: 4px; }
+.preset-button { padding: 1px 8px; font-size: 12px; }
+.advanced { flex: 0 1 auto; width: auto; margin-top: 0; font-size: 12px; }
+.advanced[open] { flex: 0 0 100%; }
+.advanced summary { padding: 1px 6px; }
+.advanced[open] summary { margin-bottom: 2px; }
+.advanced .weights { display: flex; flex-wrap: wrap; gap: 2px var(--spacing-sm); }
+.advanced .row { margin: 0; width: auto; max-width: none; font-size: 12px; }
+.advanced .row input[type="number"] { width: 56px; padding: 1px 4px; }

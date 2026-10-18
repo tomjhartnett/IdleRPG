@@ -75,6 +75,17 @@ describe('CombatPageComponent', () => {
     expect(component.vsBest).toBeNull();
   });
 
+  it("maps live engine statuses to status icon ids with a stable array while unchanged", () => {
+    const svc = mockCombatService as any;
+    Object.defineProperty(svc, 'phase', { value: 'fighting', configurable: true });
+    Object.defineProperty(svc, 'engine', { value: { statuses: { shield: {}, slow: {}, dodge: {} } }, configurable: true });
+    expect(component.playerStatuses).toEqual(['shielded']);
+    expect(component.monsterStatuses).toEqual(['frozen']);
+    expect(component.playerStatuses).toBe(component.playerStatuses);
+    Object.defineProperty(svc, 'phase', { value: 'won', configurable: true });
+    expect(component.playerStatuses).toEqual([]);
+  });
+
   it("exposes the selected title", () => {
     expect(component.selectedTitle).toBeNull();
   });

@@ -86,6 +86,23 @@ export class CombatPageComponent implements OnInit {
   get monsterMaxHP(): number {
     return this.combatManagerService._currentMonster.maxHp;
   }
+  // Status icon ids for combat-display (sts_* art). Engine kinds without art (dodge) or not exposed (poison DoT) are omitted.
+  private static readonly STATUS_ICON: Record<string, string> = { shield: 'shielded', haste: 'hasted', slow: 'frozen' };
+  private statusCache = new Map<string, string[]>();
+  private statusIds(side: 'player' | 'monster'): string[] {
+    const engine = this.combatManagerService.engine;
+    const kinds = side === 'player' ? ['shield', 'haste'] : ['slow'];
+    const ids = this.combatManagerService.phase === 'fighting' && engine
+      ? kinds.filter(k => (engine.statuses as Record<string, unknown>)[k]).map(k => CombatPageComponent.STATUS_ICON[k])
+      : [];
+    const key = side + ':' + ids.join(',');
+    let arr = this.statusCache.get(key);
+    if (!arr) { arr = ids; this.statusCache.set(key, arr); }   // stable identity while unchanged
+    return arr;
+  }
+  get playerStatuses(): string[] { return this.statusIds('player'); }
+  get monsterStatuses(): string[] { return this.statusIds('monster'); }
+
   get recentAttacks(): { damage: number, source: 'player' | 'monster', timestamp: number, wasCrit: boolean }[] {
     return this.combatManagerService.recentAttacks;
   }
