@@ -101,6 +101,8 @@ export interface RiskPolicyDef {
   description: string;
   /** Per-tier weight multipliers applied on top of baseWeight. */
   tierBias: Record<EncounterTier, number>;
+  /** Loot multiplier applied on top of the tier and affix multiplier (Q-14). */
+  lootMultiplier: number;
   /** Encounters estimated at or above this danger are rerolled. */
   avoidAtOrAbove: Danger | null;
 }
@@ -110,24 +112,28 @@ export const RISK_POLICIES: Record<RiskPolicy, RiskPolicyDef> = {
     policy: 'Safe',
     description: 'Avoid encounters that look dangerous.',
     tierBias: { Weak: 2.0, Standard: 1.5, Strong: 0.4, Elite: 0.1, Nemesis: 0 },
+    lootMultiplier: 1.0,
     avoidAtOrAbove: 'Dangerous'
   },
   Balanced: {
     policy: 'Balanced',
     description: 'Fight most encounters.',
     tierBias: { Weak: 1, Standard: 1, Strong: 1, Elite: 1, Nemesis: 1 },
+    lootMultiplier: 1.0,
     avoidAtOrAbove: null
   },
   Aggressive: {
     policy: 'Aggressive',
     description: 'Accept high-risk encounters for better loot.',
     tierBias: { Weak: 0.4, Standard: 0.8, Strong: 1.8, Elite: 2.2, Nemesis: 1.5 },
+    lootMultiplier: 1.2,
     avoidAtOrAbove: null
   },
   Reckless: {
     policy: 'Reckless',
     description: 'Seek out the hardest encounters available.',
     tierBias: { Weak: 0.1, Standard: 0.3, Strong: 1.5, Elite: 3.0, Nemesis: 4.0 },
+    lootMultiplier: 1.2,
     avoidAtOrAbove: null
   }
 };
@@ -312,7 +318,7 @@ function rollPlan(
   const def = ENCOUNTER_TIERS[tier];
   const affixes = rollAffixes(def.affixCount, random);
 
-  return buildPlan(tier, affixes, stats);
+  return buildPlan(tier, affixes, stats, policy);
 }
 
 /**
@@ -322,7 +328,8 @@ function rollPlan(
 export function buildPlan(
   tier: EncounterTier,
   affixes: AffixId[],
-  stats: { playerDps: number; playerEhp: number; baseMonsterHp: number; baseMonsterDps: number }
+  stats: { playerDps: number; playerEhp: number; baseMonsterHp: number; baseMonsterDps: number },
+  policy: RiskPolicy = 'Balanced'
 ): EncounterPlan {
   const def = ENCOUNTER_TIERS[tier];
   const estimatedWinChance = estimateWinChance(
@@ -339,7 +346,7 @@ export function buildPlan(
     powerMultiplier: def.hpMultiplier,
     hpMultiplier: def.hpMultiplier,
     damageMultiplier: def.damageMultiplier,
-    lootMultiplier: def.lootMultiplier + affixLootBonus(affixes),
+    lootMultiplier: (def.lootMultiplier + affixLootBonus(affixes)) * RISK_POLICIES[policy].lootMultiplier,
     danger: dangerFromWinChance(estimatedWinChance),
     estimatedWinChance
   };
