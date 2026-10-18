@@ -29,7 +29,11 @@ export const MONSTER_TUNING = {
   earlyLevels: 30
 };
 
+/** Level cap for the curves so exp() never overflows to Infinity (reachable only at absurd depth). */
+const MAX_CURVE_LEVEL = 10000;
+
 export function monsterPowerCurve(level: number): number {
+  level = Math.min(level, MAX_CURVE_LEVEL);
   const early = MONSTER_TUNING.earlyLevels > 0 ? 0.5 + 0.5 * Math.min(1, Math.max(0, level) / MONSTER_TUNING.earlyLevels) : 1;
   return early * Math.exp(Math.pow(Math.max(0, level) / MONSTER_TUNING.curveScale, MONSTER_TUNING.curveExponent));
 }
@@ -37,7 +41,7 @@ export function monsterPowerCurve(level: number): number {
 /** Boss-only multiplier on top of monsterPowerCurve: [hp, damage]. */
 export function bossPowerMultipliers(level: number): [number, number] {
   const t = MONSTER_TUNING;
-  const growth = t.bossCurveScale > 0 ? Math.exp(Math.max(0, level - 25) / t.bossCurveScale) : 1;
+  const growth = t.bossCurveScale > 0 ? Math.exp(Math.max(0, Math.min(level, MAX_CURVE_LEVEL) - 25) / t.bossCurveScale) : 1;
   return [t.bossHp * growth, t.bossDamage * growth];
 }
 
