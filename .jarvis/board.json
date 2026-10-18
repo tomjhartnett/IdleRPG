@@ -1501,15 +1501,15 @@
     },
     {
       "id": "fu-56",
-      "waveId": "w9",
+      "waveId": "w8",
       "title": "fu-27 remainder: rogue passive text and stale parity comment",
       "owns": [
         "src/app/models/class.model.ts",
         "src/app/simulation/sim-engine.spec.ts"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers.",
+      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers. Approved by Jarvis dec_e5061a4a (placed w9; pulled into w8: fu-35 merged). Lane in slot-2.",
       "after": [
         "fu-27"
       ],
@@ -1525,7 +1525,7 @@
       ],
       "status": "proposed",
       "proposedBy": "pm",
-      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293.",
+      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text).",
       "after": [
         "fu-27"
       ],
@@ -1543,7 +1543,7 @@
       ],
       "status": "proposed",
       "proposedBy": "pm",
-      "notes": "From fu-27: needs sim-engine spawnMonster + combat-manager generateMonster + rewards helper. Overlaps fu-40 (w10).",
+      "notes": "From fu-27: needs sim-engine spawnMonster + combat-manager generateMonster + rewards helper. Overlaps fu-40 (w10). Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text).",
       "after": [
         "fu-27"
       ],
