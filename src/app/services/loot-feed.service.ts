@@ -40,6 +40,16 @@ export class LootFeedService implements OnDestroy {
     return !!item.setId || JACKPOT_RARITIES.includes(item.rarity);
   }
 
+  // RWD-4: after a manual Equip/Discard, settle the newest pending row for this item.
+  settlePending(name: string, level: number | undefined, outcome: LootOutcome): void {
+    const list = this.entries.value;
+    const i = list.findIndex(e => e.outcome === 'pending' && e.item.name === name && e.item.level === level);
+    if (i < 0) return;
+    const next = list.slice();
+    next[i] = { ...list[i], outcome };
+    this.entries.next(next);
+  }
+
   get snapshot(): LootFeedEntry[] { return this.entries.value; }
   clear(): void { this.entries.next([]); }
   ngOnDestroy(): void { this.sub.unsubscribe(); }

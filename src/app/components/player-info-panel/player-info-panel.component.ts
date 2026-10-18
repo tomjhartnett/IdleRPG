@@ -61,11 +61,18 @@ export class PlayerInfoPanelComponent {
   }
 
   equip(): void {
+    this.settleRow('equipped');
     this.equipClicked.emit();
   }
 
   discardForSkill(): void {
+    this.settleRow('discarded');
     this.discardClicked.emit();
+  }
+
+  private settleRow(outcome: 'equipped' | 'discarded'): void {
+    const r = this.rewardItem;
+    if (r) this.lootFeed.settlePending(r.name, r.level, outcome);
   }
 
   retry(): void {
