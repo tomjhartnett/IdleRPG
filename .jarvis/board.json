@@ -1033,7 +1033,7 @@
       "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15). Parked: lane done (lane/fu-34: budget raise + wildcard; no lazy-load, no fonts); 2 questions to Jarvis (Q-25 a lazy-load scope, self-hosted fonts). Merged a426e67 as is per Jarvis dec_7836111d (interim budget raise + wildcard). Lazy-load -> fu-54. Fonts wait on owner (Inbox inb_a675c5f6); Google Fonts links unchanged.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15). Parked: lane done (lane/fu-34: budget raise + wildcard; no lazy-load, no fonts); 2 questions to Jarvis (Q-25 a lazy-load scope, self-hosted fonts). Merged a426e67 as is per Jarvis dec_7836111d (interim budget raise + wildcard). Lazy-load -> fu-54. Fonts wait on owner (Inbox inb_a675c5f6); Google Fonts links unchanged. Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "after": [
         "fu-35"
       ]
@@ -1347,7 +1347,7 @@
         "fu-14",
         "fu-44"
       ],
-      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Pulled into w8 (all after done). Lane in slot-7. Merged cf2389a (7 specs, 124/124 on seeds 11 and 222)."
+      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Pulled into w8 (all after done). Lane in slot-7. Merged cf2389a (7 specs, 124/124 on seeds 11 and 222). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a)."
     },
     {
       "goalId": "g-audit",
@@ -1394,7 +1394,7 @@
       ],
       "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule. Approved by Jarvis dec_17ff6937 (placed w9; pulled into w8: fu-35 merged). Merged c1c7a08 (game-save 31, save-* 74, app 8; ng build ok bar main-menu css budget). Stub fields kept in save-load migrations so old saves load.",
+      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule. Approved by Jarvis dec_17ff6937 (placed w9; pulled into w8: fu-35 merged). Merged c1c7a08 (game-save 31, save-* 74, app 8; ng build ok bar main-menu css budget). Stub fields kept in save-load migrations so old saves load. Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "goalId": "g-audit",
       "after": [
         "fu-35"
@@ -1438,7 +1438,7 @@
       ],
       "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3. Q-15: already done on wave/w8 (504571f, B17). Q-14 answered (Jarvis dec_c83b93a6): per-policy loot multiplier in encounter.model.ts, sim-tuned; tierBias unchanged; numbers + sim before/after go in ready-to-merge. Merged becaeea. RISK_POLICIES lootMultiplier Safe 1.0, Balanced 1.0, Aggressive 1.2, Reckless 1.2. Loot rate (balance-report sim, L60, seeds 1-5) before/after: Safe 0.1485/0.1485, Balanced 0.1707/0.1707, Aggressive 0.1490/0.1836, Reckless 0.1601/0.1948. Restricted-tier path -> fu-59.",
+      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3. Q-15: already done on wave/w8 (504571f, B17). Q-14 answered (Jarvis dec_c83b93a6): per-policy loot multiplier in encounter.model.ts, sim-tuned; tierBias unchanged; numbers + sim before/after go in ready-to-merge. Merged becaeea. RISK_POLICIES lootMultiplier Safe 1.0, Balanced 1.0, Aggressive 1.2, Reckless 1.2. Loot rate (balance-report sim, L60, seeds 1-5) before/after: Safe 0.1485/0.1485, Balanced 0.1707/0.1707, Aggressive 0.1490/0.1836, Reckless 0.1601/0.1948. Restricted-tier path -> fu-59. Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "after": [
         "fu-28"
       ],
@@ -1493,7 +1493,7 @@
       ],
       "status": "done",
       "proposedBy": "pm",
-      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34. Approved by Jarvis dec_8c185f02 (placed w10 after fu-34; pulled into w8: fu-34 merged, no running owner of index.html). Keep licence files. Lane in slot-4. Merged 9391624 (Roboto variable latin 43 KB + OFL, Material Icons 128 KB + Apache 2.0).",
+      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34. Approved by Jarvis dec_8c185f02 (placed w10 after fu-34; pulled into w8: fu-34 merged, no running owner of index.html). Keep licence files. Lane in slot-4. Merged 9391624 (Roboto variable latin 43 KB + OFL, Material Icons 128 KB + Apache 2.0). Placed in w10 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "after": [
         "fu-34"
       ],
@@ -1509,7 +1509,7 @@
       ],
       "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers. Approved by Jarvis dec_e5061a4a (placed w9; pulled into w8: fu-35 merged). Lane in slot-2. Merged 1af1ee6 (class specs 52/52; PM aligned unused passives array dodge 5 -> 16).",
+      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers. Approved by Jarvis dec_e5061a4a (placed w9; pulled into w8: fu-35 merged). Lane in slot-2. Merged 1af1ee6 (class specs 52/52; PM aligned unused passives array dodge 5 -> 16). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "after": [
         "fu-27"
       ],
@@ -1560,7 +1560,7 @@
       ],
       "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-52: encounter.service.ts ~98 and sim-engine.ts ~335 call buildPlan without the policy. Approved by Jarvis dec_d507a2ba (placed w9; pulled into w8: fu-29 merged). If fu-58 is approved it must not share a wave with fu-59 (sim-engine.ts). Lane in slot-3. Merged 2dc1db2 (simulation 54, engine pass). SIMULATION.md uses fu-52 numbers (sim not re-run).",
+      "notes": "From fu-52: encounter.service.ts ~98 and sim-engine.ts ~335 call buildPlan without the policy. Approved by Jarvis dec_d507a2ba (placed w9; pulled into w8: fu-29 merged). If fu-58 is approved it must not share a wave with fu-59 (sim-engine.ts). Lane in slot-3. Merged 2dc1db2 (simulation 54, engine pass). SIMULATION.md uses fu-52 numbers (sim not re-run). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "after": [
         "fu-52"
       ],
