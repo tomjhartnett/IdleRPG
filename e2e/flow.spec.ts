@@ -4,7 +4,7 @@ import { startCombat, waitForPhase, unlockAllFeatures, skipTutorials, disableTut
 // Flow specs (TEST-8): behaviour, not layout.
 const PAGES: [string, string][] = [
   ['Journal', 'app-journal'], ['Skills', 'app-skills'], ['Bestiary', 'app-player-bestiary'],
-  ['Item Sets', 'app-set-conversion'], ['Research Bank', 'app-research-bank'],
+  ['Item Sets and Set Item Vault', 'app-set-conversion'], ['Research Bank', 'app-research-bank'],
   ['Smithing', 'app-smithing'], ['Relics', 'app-relic-page'], ['Prestige', 'app-prestige-page'],
 ];
 
