@@ -160,6 +160,7 @@ describe('PlayerManagementService - progression (D6, D8-D12)', () => {
     });
 
     it('respec refunds 75% of the XP spent', () => {
+      unlocks.unlockAll(); // Q-16 (b): prestige XP accrues only after the unlock
       prestige.addXp(300);
       prestige.spendXpOnPath('stalker'); // 100
       prestige.spendXpOnPath('stalker'); // 200
