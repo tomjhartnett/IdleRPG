@@ -1523,9 +1523,9 @@
         "src/app/engine/abilities.ts",
         "src/app/engine/abilities*.spec.ts"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "pm",
-      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3.",
+      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis.",
       "after": [
         "fu-27"
       ],
