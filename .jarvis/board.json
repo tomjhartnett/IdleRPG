@@ -1324,10 +1324,10 @@
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "id": "fu-48c",
-      "waveId": "w9",
+      "waveId": "w8",
       "title": "B33 remainder (c): spec-only fixes, w9 set (TEST-5, TEST-6, TEST-7)",
       "owns": [
         "src/app/components/skill-bar/skill-bar.component.spec.ts",
@@ -1347,7 +1347,7 @@
         "fu-14",
         "fu-44"
       ],
-      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Pulled into w8 (all after done). Lane in slot-7."
     },
     {
       "goalId": "g-audit",
