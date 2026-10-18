@@ -5,7 +5,7 @@
 const jasmineSeed = process.env.JASMINE_SEED || String(Math.floor(Math.random() * 100000));
 console.log('Jasmine random seed: ' + jasmineSeed + ' (replay with JASMINE_SEED=' + jasmineSeed + ')');
 
-module.exports =function (config) {
+module.exports = function (config) {
   config.set({
     basePath: '',
     frameworks: ['jasmine', '@angular-devkit/build-angular'],
