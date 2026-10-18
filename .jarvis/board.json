@@ -1438,7 +1438,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3.",
+      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3. Q-15: already done on wave/w8 (504571f, B17). Q-14 answered (Jarvis dec_c83b93a6): per-policy loot multiplier in encounter.model.ts, sim-tuned; tierBias unchanged; numbers + sim before/after go in ready-to-merge.",
       "after": [
         "fu-28"
       ],
@@ -1479,6 +1479,22 @@
       "notes": "From fu-34. Approved by Jarvis on arrival (dec_7836111d). Must restore initial budget to 1 MB error and component-style limits (or trim main-menu.component.css under 6 kB). w10: earliest after fu-49 with no overlap (w9 fu-42 owns app.component.html). Jarvis dec_a5e4bea7: initial budget back to 1 MB error; restore component-style limit only once main-menu.component.css < 6 kB (outside owns: propose the trim separately if needed).",
       "after": [
         "fu-49",
+        "fu-34"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-55",
+      "waveId": "w8",
+      "title": "PERF-4 fonts: self-host Roboto and Material Icons (woff2 only, weights used)",
+      "owns": [
+        "src/index.html",
+        "src/assets/fonts/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34.",
+      "after": [
         "fu-34"
       ],
       "goalId": "g-audit"
