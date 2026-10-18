@@ -106,8 +106,11 @@ app-floating-text { flex: none; margin-top: 4px; }
   border: 1px solid var(--border-color);
   box-sizing: border-box;
 }
-.red-bar { background: var(--danger); height: 100%; transition: width 0.15s linear; }
-.blue-bar { background: var(--primary-light); height: 100%; transition: width 0.15s linear; }
+.red-bar, .blue-bar { height: 100%; width: 100%; transform-origin: left center; transition: transform 0.15s linear; will-change: transform; }
+.red-bar { background: var(--danger); }
+.blue-bar { background: var(--primary-light); }
+.status-row { height: 16px; display: flex; gap: 2px; overflow: hidden; margin-top: 2px; flex: none; }
+.status-icon { width: 16px; height: 16px; flex: none; object-fit: contain; }
 .bar-text {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000;
