@@ -41,6 +41,9 @@ export interface RecoveryComparison {
   percentFaster: number;
 }
 
+/** Run records kept in memory and in the save (oldest dropped first). */
+const MAX_RUN_HISTORY = 100;
+
 @Injectable({
   providedIn: 'root'
 })
@@ -155,7 +158,7 @@ export class RunHistoryService {
       kills: this.currentRunKills
     };
 
-    this.historySubject.next([...this.historySubject.value, record]);
+    this.historySubject.next([...this.historySubject.value, record].slice(-MAX_RUN_HISTORY));
 
     // Only publish a comparison when there is a like-for-like measurement: this run
     // reached the previous run's peak, and the previous run recorded how long that took.

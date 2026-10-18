@@ -24,6 +24,11 @@ describe('CompactNumberPipe', () => {
     expect(pipe.transform(-25000)).toBe('-25.0K');
     expect(pipe.transform(12.345)).toBe('12.3');
   });
+  it('groups exact integers when asked', () => {
+    expect(pipe.transform(1125, 1, true)).toBe('1,125');
+    expect(pipe.transform(999, 1, true)).toBe('999');
+    expect(pipe.transform(12345, 1, true)).toBe('12.3K');
+  });
   it('returns a dash for invalid input', () => {
     expect(pipe.transform(NaN)).toBe('—');
     expect(pipe.transform(Infinity)).toBe('—');

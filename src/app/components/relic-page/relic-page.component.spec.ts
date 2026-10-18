@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { RelicPageComponent } from './relic-page.component';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { BehaviorSubject, Subject } from 'rxjs';
@@ -27,7 +28,7 @@ describe('RelicPageComponent', () => {
     mockRelicService.getEquipped.and.returnValue(equippedSubject.asObservable());
 
     await TestBed.configureTestingModule({
-      declarations: [ RelicPageComponent ],
+      declarations: [ RelicPageComponent, CompactNumberPipe ],
       providers: [
         { provide: RelicManagerService, useValue: mockRelicService },
         { provide: PlayerManagementService, useValue: { player: { level: 300, peakLevel: 380 } } }

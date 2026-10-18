@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { SmithingComponent } from './smithing.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
@@ -22,7 +23,7 @@ describe('SmithingComponent', () => {
     );
 
     await TestBed.configureTestingModule({
-      declarations: [ SmithingComponent ],
+      declarations: [ SmithingComponent, CompactNumberPipe ],
       providers: [
         { provide: PlayerManagementService, useValue: mockPlayerService }
       ],

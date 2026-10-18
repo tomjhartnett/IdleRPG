@@ -241,6 +241,12 @@ tutorial/combat cycle in §6).
 
 ## 3. Balance
 
+> **Status (2026-10-18).** 3.1 to 3.4 describe the pre-overhaul game. Gold now scales with monster level (`baseGold`), smithing
+> cost is linear in reinforcement level (`ceil(itemLevel x 20 x (n+1) x prestige multiplier)`, `engine/economy.ts`), reinforcement
+> carries over on auto-equip replacement, and Smithing unlocks at level 50 (Research 150, Prestige 200; `feature-unlock.service.ts`).
+> Whether smithing and research pay for themselves (3.3) is still unmeasured: use the late-game sim run described under 3.3.
+> The unlock ladder and costs are under review, so check the code before quoting numbers.
+
 Measured via the simulation harness — see [SIMULATION.md](./SIMULATION.md) for full tables
 and how to reproduce.
 
@@ -248,7 +254,7 @@ and how to reproduce.
 
 Flat **1 gold per kill** (`registerMonsterKill`), plus lumpy boss awards.
 
-- Smithing unlocks at level 5. At that point the player had **9 gold**; the cheapest
+- (Historical: at the time Smithing unlocked at level 5; it now unlocks at 50.) At that point the player had **9 gold**; the cheapest
   reinforcement was far out of reach. The feature is introduced ~20 levels before it is usable.
 - By level 25 after ~9 real-time minutes: **85 gold**.
 - Under Fast Mode: **286 → 24,534 gold in 30 seconds**.
@@ -261,6 +267,8 @@ with 304 — the difference being whether a milestone boss was reached. Two play
 identical playtime can differ 20×.
 
 ### 3.2 🟡 Smithing: linear benefit, exponential cost
+
+*Update: the cost curve is now linear in reinforcement level, not exponential; carry-over on replacement is implemented.*
 
 Reinforcement adds a flat +10% of base stats per level while cost doubles: 156g → 312g →
 624g… Measured gains stayed constant (+22 Sta / +23 Str / +55 Armor per level) as cost

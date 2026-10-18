@@ -40,7 +40,7 @@ export abstract class Item {
    * rank 15 the next one was worth +5%, which is a poor trade for resetting the run.
    */
   get reforgeMultiplier(): number {
-    return Math.pow(1.25, this.reforgeRank || 0);
+    return Math.pow(1.25, Math.min(this.reforgeRank || 0, 3000));
   }
 
   get ancientMultiplier(): number {
