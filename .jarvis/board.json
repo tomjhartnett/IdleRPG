@@ -95,7 +95,7 @@
       "id": "w9",
       "goalId": "g-audit",
       "index": 9,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w10",
@@ -848,7 +848,7 @@
         "src/app/components/relic-page/**",
         "src/styles.css"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-43: clipped next-goal nav pill at narrow widths.",
@@ -1165,7 +1165,7 @@
         "src/app/components/item-filter/**",
         "src/app/app.component.html"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-5, Q-19 a): CSS rarity tint on inventory-slot icons.",
@@ -1523,9 +1523,9 @@
         "src/app/engine/abilities.ts",
         "src/app/engine/abilities*.spec.ts"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis. Un-parked per Jarvis dec_d99956e6: w9 lane (Sonnet high), branched from fc17c50, merges into wave/w9. Parked: pool full (PM e2e run); lane/fu-57 at fc17c50, no commits; method sim-engine.ts classParity ~785; scratch spec at %TEMP%/fu57-scratch.spec.ts. Relaunch when the pool frees. Stop (redeploy): still parked; relaunch as a w9 lane after wave/w9 is cut.",
+      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis. Un-parked per Jarvis dec_d99956e6: w9 lane (Sonnet high), branched from fc17c50, merges into wave/w9. Parked: pool full (PM e2e run); lane/fu-57 at fc17c50, no commits; method sim-engine.ts classParity ~785; scratch spec at %TEMP%/fu57-scratch.spec.ts. Relaunch when the pool frees. Stop (redeploy): still parked; relaunch as a w9 lane after wave/w9 is cut. Relaunched w9 lane in slot-3 (ff to 65d376c) after redeploy 8b6f444.",
       "after": [
         "fu-27"
       ],
