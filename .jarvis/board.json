@@ -1165,10 +1165,10 @@
         "src/app/components/item-filter/**",
         "src/app/app.component.html"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-5, Q-19 a): CSS rarity tint on inventory-slot icons.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-5, Q-19 a): CSS rarity tint on inventory-slot icons. Merged into wave/w9 (34e966e). Live region placed in journal/achievement-toast (app.component.ts not owned); HP/mana progressbar roles split to fu-60.",
       "after": [
         "fu-8",
         "fu-25",
@@ -1563,6 +1563,39 @@
       "notes": "From fu-52: encounter.service.ts ~98 and sim-engine.ts ~335 call buildPlan without the policy. Approved by Jarvis dec_d507a2ba (placed w9; pulled into w8: fu-29 merged). If fu-58 is approved it must not share a wave with fu-59 (sim-engine.ts). Lane in slot-3. Merged 2dc1db2 (simulation 54, engine pass). SIMULATION.md uses fu-52 numbers (sim not re-run). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "after": [
         "fu-52"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-60",
+      "waveId": "w11",
+      "title": "A11Y-2 remainder: progressbar roles on combat HP/mana bars",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.html",
+        "src/app/components/combat-display/combat-display.component.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-42: bars live in combat-display, outside its owns.",
+      "after": [
+        "fu-42"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-61",
+      "waveId": "w11",
+      "title": "fu-25 remainder: combat-display filter row (112/150px) and boss-gate banner layout",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.html",
+        "src/app/components/combat-display/combat-display.component.css"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-25 (w8). Same file as fu-60: runs after it.",
+      "after": [
+        "fu-25",
+        "fu-60"
       ],
       "goalId": "g-audit"
     }
