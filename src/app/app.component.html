@@ -1,6 +1,6 @@
 <app-main-menu *ngIf="!inGame && !showDevPage"></app-main-menu>
 
-<app-dev-page *ngIf="showDevPage && showDevTools"></app-dev-page>
+<ng-container *ngIf="showDevPage && showDevTools" appLazyPage="dev"></ng-container>
 
 <!-- Tutorial Overlay (shows on top of everything) -->
 <app-tutorial-overlay *ngIf="inGame"></app-tutorial-overlay>
@@ -42,22 +42,22 @@
       <app-set-conversion *ngIf="currentPage==='sets'"></app-set-conversion>
 
       <!-- Research Bank Page -->
-      <app-research-bank *ngIf="currentPage==='research'"></app-research-bank>
+      <ng-container *ngIf="currentPage==='research'" [appLazyPage]="currentPage"></ng-container>
 
       <!-- Loadout Manager Page -->
       <app-loadout-manager *ngIf="currentPage==='loadouts'"></app-loadout-manager>
 
       <!-- Smithing Page -->
-      <app-smithing *ngIf="currentPage==='smithing'"></app-smithing>
+      <ng-container *ngIf="currentPage==='smithing'" [appLazyPage]="currentPage"></ng-container>
 
       <!-- Relics Page -->
-      <app-relic-page *ngIf="currentPage==='relics'"></app-relic-page>
+      <ng-container *ngIf="currentPage==='relics'" [appLazyPage]="currentPage"></ng-container>
 
       <!-- Journal Page -->
-      <app-journal *ngIf="currentPage==='journal'"></app-journal>
+      <ng-container *ngIf="currentPage==='journal'" [appLazyPage]="currentPage"></ng-container>
 
       <!-- Prestige Page -->
-      <app-prestige-page *ngIf="currentPage==='prestige'"></app-prestige-page>
+      <ng-container *ngIf="currentPage==='prestige'" [appLazyPage]="currentPage"></ng-container>
     </main>
   </div>
 </div>
