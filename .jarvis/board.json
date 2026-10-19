@@ -848,10 +848,10 @@
         "src/app/components/relic-page/**",
         "src/styles.css"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-43: clipped next-goal nav pill at narrow widths.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-43: clipped next-goal nav pill at narrow widths. Merged into wave/w9: Q-1 (b) notice under 900px, next-goal pill hidden <=1000px. 640px/200%-zoom point filed as an idea.",
       "after": [
         "fu-16",
         "fu-20",
@@ -1568,17 +1568,19 @@
     },
     {
       "id": "fu-60",
-      "waveId": "w11",
-      "title": "A11Y-2 remainder: progressbar roles on combat HP/mana bars",
+      "waveId": "w9",
+      "title": "A11Y-2 remainder + fu-25 remainder: combat-display progressbar roles, filter row (112/150px), boss-gate banner",
       "owns": [
         "src/app/components/combat-display/combat-display.component.html",
-        "src/app/components/combat-display/combat-display.component.ts"
+        "src/app/components/combat-display/combat-display.component.ts",
+        "src/app/components/combat-display/combat-display.component.css"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-42: bars live in combat-display, outside its owns.",
+      "notes": "From fu-42: bars live in combat-display, outside its owns. Approved with fu-61 folded in (Jarvis dec_adcb7b3b), w9.",
       "after": [
-        "fu-42"
+        "fu-42",
+        "fu-25"
       ],
       "goalId": "g-audit"
     },
@@ -1590,9 +1592,9 @@
         "src/app/components/combat-display/combat-display.component.html",
         "src/app/components/combat-display/combat-display.component.css"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "notes": "From fu-25 (w8). Same file as fu-60: runs after it.",
+      "notes": "From fu-25 (w8). Same file as fu-60: runs after it. Folded into fu-60 (Jarvis dec_adcb7b3b).",
       "after": [
         "fu-25",
         "fu-60"
