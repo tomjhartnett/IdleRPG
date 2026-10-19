@@ -23,6 +23,7 @@
   font-size: 12px; font-weight: 600;
   pointer-events: none;
 }
+.gate-banner span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gate-banner img { width: 24px; height: 24px; flex: none; object-fit: contain; }
 
 .combat-container {
