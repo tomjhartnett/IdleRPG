@@ -1710,9 +1710,9 @@
         "src/app/services/combat-manager.service.ts",
         "src/app/services/audio.service.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-33 handoff: PERF-3 runOutsideAngular needs service files. Approved by Jarvis dec_a16610cd, w11 after fu-40. Checks must show fu-47 audio cues still fire with the poll outside the zone. Parked by redeploy stop: committed on w11/fu-68 (17de31f, a8fcb50 with wave/w11), karma 74/74; e2e not settled (lane saw flow:19, layout:104, layout:177 fail; wave/w11 8c908dd fails flow:19 and layout:104 at 1280 WITHOUT fu-68). Unparked: e2e recheck on wave/w11 36d9e85 (slot-2).",
+      "notes": "From fu-33 handoff: PERF-3 runOutsideAngular needs service files. Approved by Jarvis dec_a16610cd, w11 after fu-40. Checks must show fu-47 audio cues still fire with the poll outside the zone. Parked by redeploy stop: committed on w11/fu-68 (17de31f, a8fcb50 with wave/w11), karma 74/74; e2e not settled (lane saw flow:19, layout:104, layout:177 fail; wave/w11 8c908dd fails flow:19 and layout:104 at 1280 WITHOUT fu-68). Unparked: e2e recheck on wave/w11 36d9e85 (slot-2). Recheck 66/66 flow+layout at ee8ae47; merged into wave/w11 at ee8ae47.",
       "after": [
         "fu-40",
         "fu-47"
