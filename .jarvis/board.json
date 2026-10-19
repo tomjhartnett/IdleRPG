@@ -1615,6 +1615,21 @@
         "fu-60"
       ],
       "goalId": "g-audit"
+    },
+    {
+      "id": "fu-63",
+      "waveId": "w9",
+      "title": "Owner bug og_eb7d74d2: item tooltip stuck after the hovered reward item disappears",
+      "owns": [
+        "src/app/components/player-info-panel/player-info-panel.component.ts",
+        "src/app/components/player-info-panel/player-info-panel.component.html",
+        "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
+        "e2e/hover-tooltip.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Root cause: player-info-panel hoveredItem cleared only on mouseleave/focusout; the comparison box is removed by *ngIf (fight starts, reward equipped/dropped) under the pointer, no mouseleave fires, and app-tooltip (html:85, outside the ngIf) stays until the combat page is destroyed. Fix: clear in ngOnChanges and gate the tooltip on shouldShowComparison; failing unit spec plus e2e proof. Placed in w9 pending Jarvis (w10 fu-33 owns components/**; w11 is the alternative).",
+      "goalId": "g-audit"
     }
   ]
 }
