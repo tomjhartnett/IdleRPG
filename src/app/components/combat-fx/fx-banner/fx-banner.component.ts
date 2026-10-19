@@ -1,8 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 /** A short animated banner: level up, zone change, boss clear. Shown while `text` is non-empty. */
 @Component({
   selector: 'app-fx-banner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="banner" *ngIf="text" [ngClass]="'banner-' + kind" role="status">
       <img *ngIf="icon" [src]="icon" alt="" width="32" height="32">

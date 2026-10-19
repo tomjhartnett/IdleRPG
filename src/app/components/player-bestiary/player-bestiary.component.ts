@@ -83,8 +83,10 @@ export class PlayerBestiaryComponent {
   private _dataCache: { suffix: string; count: number; bonus: (typeof MONSTER_AFFIX_BONUSES)[string] }[] = [];
 
   // Cheap key over everything zoneViews reads: levels, kill counts, boss clears.
-  private zoneStateKey(): string {
+  private zoneStateKey(): string | null {
     const pms = this.playerManagementService;
+    // No kill table to key on (a stubbed service): no key, so the views are rebuilt every time.
+    if (!pms.creatureKills) return null;
     let kills = 0;
     for (const k in pms.creatureKills) kills += pms.creatureKills[k];
     return [
@@ -95,8 +97,8 @@ export class PlayerBestiaryComponent {
 
   get zoneViews(): ZoneView[] {
     const key = this.zoneStateKey();
-    if (key !== this._zoneKey) {
-      this._zoneKey = key;
+    if (key === null || key !== this._zoneKey) {
+      this._zoneKey = key ?? '';
       this._zoneCache = this.buildZoneViews();
     }
     return this._zoneCache;

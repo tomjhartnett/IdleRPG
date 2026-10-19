@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component, EventEmitter, OnDestroy, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, OnDestroy, Output, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdviceOption, WallAdvice, WallAdvisorService } from '../../services/wall-advisor.service';
 import { EncounterService } from '../../services/encounter.service';
@@ -10,6 +10,7 @@ import { RebirthPreviewComponent } from '../rebirth-preview/rebirth-preview.comp
 /** Card shown after repeated deaths on one boss gate: what beat you and ranked ways forward. */
 @Component({
   selector: 'app-wall-advisor',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './wall-advisor.component.html',
   styleUrls: ['./wall-advisor.component.css']
 })
@@ -21,8 +22,8 @@ export class WallAdvisorComponent implements OnDestroy {
   advice: WallAdvice | null = null;
   private sub: Subscription;
 
-  constructor(private advisor: WallAdvisorService, private encounters: EncounterService) {
-    this.sub = advisor.advice$.subscribe(a => { this.advice = a; });
+  constructor(private advisor: WallAdvisorService, private encounters: EncounterService, private cdr: ChangeDetectorRef) {
+    this.sub = advisor.advice$.subscribe(a => { this.advice = a; this.cdr.markForCheck(); });
   }
 
   // Gate boss for this level (advice.bossName can be the current regular monster).

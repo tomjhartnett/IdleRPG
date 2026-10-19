@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -47,6 +47,7 @@ export function pickNextGoal(c: GoalContext, rotation = 0): NextGoal | null {
 
 @Component({
   selector: 'app-next-goal',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button *ngIf="goal" class="next-goal" (click)="navigate.emit(goal.page)" [title]="goal.text">
       <mat-icon>{{ goal.icon }}</mat-icon>
@@ -69,7 +70,7 @@ export class NextGoalComponent implements OnInit, OnDestroy {
   private rotation = 0;
   private tick = 0;
 
-  constructor(private bounty: BountyService, private player: PlayerManagementService, private features: FeatureUnlockService) {}
+  constructor(private bounty: BountyService, private player: PlayerManagementService, private features: FeatureUnlockService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.subs.add(this.features.getUnlocks().subscribe(u => { this.unlocks = u; this.refresh(); }));
@@ -113,5 +114,5 @@ export class NextGoalComponent implements OnInit, OnDestroy {
     try { return this.player.canUpgradeWeapon; } catch { return false; }
   }
 
-  refresh(): void { this.goal = pickNextGoal(this.context(), this.rotation); }
+  refresh(): void { this.goal = pickNextGoal(this.context(), this.rotation); this.cdr.markForCheck(); }
 }

@@ -1,13 +1,14 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, DoCheck, Input, OnInit} from '@angular/core';
 import {Item} from "../../models/item.model";
 import {assetUrl} from "../../data/art";
 
 @Component({
   selector: 'app-inventory-slot',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './inventory-slot.component.html',
   styleUrls: ['./inventory-slot.component.css']
 })
-export class InventorySlotComponent implements OnInit {
+export class InventorySlotComponent implements OnInit, DoCheck {
 
   @Input() item: Item | undefined;
   /** Name of the equipment slot (e.g. Head); shown as a ghost label when empty. */
@@ -49,7 +50,21 @@ export class InventorySlotComponent implements OnInit {
     return this.item.name + ', ' + (this.item.setId ? 'Set' : this.item.rarity);
   }
 
-  constructor() { }
+  constructor(private cdr: ChangeDetectorRef) { }
+
+  // Everything the template reads from the item. Items change in place (reinforce, reforge rank, ancient), which an
+  // OnPush view cannot see, so compare this signature on every check and mark the view dirty when it moves.
+  private lastSig = '';
+  private lastItem: Item | undefined;
+  ngDoCheck(): void {
+    const i = this.item;
+    const sig = i ? [i.name, i.imagePath, i.color, i.rarity, i.setId, i.ancient, i.reforgeRank, i.reinforceLevel].join('|') : '';
+    if (sig !== this.lastSig || i !== this.lastItem) {
+      this.lastSig = sig;
+      this.lastItem = i;
+      this.cdr.markForCheck();
+    }
+  }
 
   ngOnInit(): void {
   }

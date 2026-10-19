@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { LootFeedEntry, LootFeedService } from '../../services/loot-feed.service';
 import { assetUrl } from '../../data/art';
@@ -15,6 +15,7 @@ export const OUTCOME_LABELS: Record<LootOutcome, string> = {
 /** Compact list of recent drops plus a short banner for jackpot drops. */
 @Component({
   selector: 'app-loot-feed',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './loot-feed.component.html',
   styleUrls: ['./loot-feed.component.css']
 })
@@ -26,15 +27,16 @@ export class LootFeedComponent implements OnDestroy {
   private bannerTimer: any = null;
   private subs = new Subscription();
 
-  constructor(feed: LootFeedService) {
-    this.subs.add(feed.entries$.subscribe(e => { this.entries = e.slice(0, LootFeedComponent.SHOWN); }));
+  constructor(feed: LootFeedService, private cdr: ChangeDetectorRef) {
+    this.subs.add(feed.entries$.subscribe(e => { this.entries = e.slice(0, LootFeedComponent.SHOWN); this.cdr.markForCheck(); }));
     this.subs.add(feed.jackpot$.subscribe(e => this.showBanner(e)));
   }
 
   private showBanner(e: LootFeedEntry): void {
     this.banner = e;
+    this.cdr.markForCheck();
     clearTimeout(this.bannerTimer);
-    this.bannerTimer = setTimeout(() => { this.banner = null; }, LootFeedComponent.BANNER_MS);
+    this.bannerTimer = setTimeout(() => { this.banner = null; this.cdr.markForCheck(); }, LootFeedComponent.BANNER_MS);
   }
 
   icon(e: LootFeedEntry): string { return assetUrl(e.item.iconPath!); }
