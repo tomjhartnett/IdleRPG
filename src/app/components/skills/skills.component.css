@@ -42,6 +42,7 @@
 .skill-name { font-weight: bold; }
 .skill-meta { font-size: 0.8rem; opacity: 0.75; }
 .skill-row.locked { opacity: 0.5; }
+/* !important: overrides fixed icon-button width from header/global rules */
 .respec-btn { width: auto !important; padding: 0 10px; }
 
 .cur-icon {
@@ -74,4 +75,5 @@
 
 .skills-title { margin: 0 0 4px; }
 .skills-help { margin: 0 0 8px; font-size: 0.85rem; color: var(--text-secondary); }
+/* !important: overrides fixed icon-button width */
 .add-point { width: auto !important; padding: 0 10px; white-space: nowrap; }

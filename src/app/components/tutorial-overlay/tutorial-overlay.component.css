@@ -116,7 +116,7 @@
 .tooltip-title {
   margin: 0;
   /* var(--primary) is a mid blue that fails contrast on the dark tooltip background */
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
   font-size: 18px;
   font-weight: 600;
 }

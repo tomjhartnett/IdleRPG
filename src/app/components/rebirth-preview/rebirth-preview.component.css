@@ -21,7 +21,7 @@
 }
 
 .recovery-headline {
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
   font-size: 15px;
   margin-bottom: 4px;
 }
@@ -35,7 +35,7 @@
 }
 
 .recovery-detail {
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, var(--slate-400));
   font-size: 12px;
   font-family: monospace;
 }
@@ -46,13 +46,13 @@
   right: 8px;
   background: transparent;
   border: none;
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted, var(--slate-500));
   cursor: pointer;
   font-size: 11px;
 }
 
 .recovery-dismiss:hover {
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
 }
 
 /* Confirmation panel -------------------------------------------------------- */
@@ -74,7 +74,7 @@
   max-height: 88vh;
   overflow-y: auto;
   background: var(--bg-secondary, #1e293b);
-  border: 1px solid var(--border-color, #334155);
+  border: 1px solid var(--border-color, var(--slate-700));
   border-radius: var(--border-radius, 8px);
   padding: 24px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
@@ -82,13 +82,13 @@
 
 .rebirth-title {
   margin: 0 0 4px;
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
   font-size: 22px;
 }
 
 .rebirth-subtitle {
   margin: 0 0 20px;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, var(--slate-400));
   font-size: 13px;
 }
 
@@ -107,14 +107,14 @@
 }
 
 .headline-label {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted, var(--slate-500));
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .headline-value {
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
   font-size: 18px;
   font-weight: 600;
 }
@@ -124,7 +124,7 @@
 }
 
 .headline-arrow {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted, var(--slate-500));
   font-size: 20px;
 }
 
@@ -139,7 +139,7 @@
 .rebirth-recovery {
   margin: 18px 0;
   padding: 12px 16px;
-  border: 1px solid var(--border-color, #334155);
+  border: 1px solid var(--border-color, var(--slate-700));
   border-radius: var(--border-radius, 6px);
 }
 
@@ -148,11 +148,11 @@
   justify-content: space-between;
   padding: 5px 0;
   font-size: 13px;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, var(--slate-400));
 }
 
 .recovery-row strong {
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
 }
 
 .recovery-row.highlight strong {
@@ -160,7 +160,7 @@
 }
 
 .hint {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted, var(--slate-500));
   font-weight: 400;
   font-size: 11px;
 }
@@ -193,7 +193,7 @@
 .rebirth-column ul {
   margin: 0;
   padding-left: 16px;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, var(--slate-400));
   font-size: 12px;
   line-height: 1.7;
 }
@@ -206,7 +206,7 @@
   margin: 0 -24px -24px;
   padding: 12px 24px;
   background: var(--bg-secondary, #1e293b);
-  border-top: 1px solid var(--border-color, #334155);
+  border-top: 1px solid var(--border-color, var(--slate-700));
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -217,17 +217,17 @@
   border-radius: var(--border-radius, 6px);
   font-size: 14px;
   cursor: pointer;
-  border: 1px solid var(--border-color, #334155);
+  border: 1px solid var(--border-color, var(--slate-700));
 }
 
 .btn-cancel {
   background: transparent;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, var(--slate-400));
 }
 
 .btn-cancel:hover {
   background: rgba(255, 255, 255, 0.06);
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
 }
 
 .btn-confirm {
@@ -265,22 +265,22 @@
 .rebirth-locked p {
   margin: 0 0 6px;
   font-size: 13px;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, var(--slate-400));
 }
 
 .rebirth-locked strong {
-  color: var(--text-primary, #f1f5f9);
+  color: var(--text-primary, var(--slate-100));
 }
 
 .locked-why {
   font-size: 12px;
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted, var(--slate-500));
 }
 
 .btn-confirm:disabled {
   background: transparent;
-  border-color: var(--border-color, #334155);
-  color: var(--text-muted, #64748b);
+  border-color: var(--border-color, var(--slate-700));
+  color: var(--text-muted, var(--slate-500));
   cursor: not-allowed;
   font-weight: 400;
 }

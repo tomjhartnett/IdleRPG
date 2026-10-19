@@ -2,6 +2,12 @@
 
 /* CSS Variables for Theme */
 :root {
+  /* Slate neutrals */
+  --slate-100: #f1f5f9;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-700: #334155;
+
   /* Z-index scale */
   --z-raised: 5;
   --z-header: 1000;
