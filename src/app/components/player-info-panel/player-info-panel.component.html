@@ -54,7 +54,7 @@
         </div>
 
         <!-- Individual stat comparisons -->
-        <div *ngFor="let stat of getStatComparisons()" class="stat-line">
+        <div *ngFor="let stat of getStatComparisons(); trackBy: trackByName" class="stat-line">
           <span class="stat-name">{{ stat.name }}:</span>
           <span class="stat-change" [ngClass]="getChangeClass(stat.diff)">
             {{ stat.current }} → {{ stat.new }} ({{ formatDiff(stat.diff) }})

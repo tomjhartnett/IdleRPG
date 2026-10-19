@@ -9,14 +9,14 @@
     <p>It deals about <strong>{{ a.cause.monsterDps | compactNumber }}</strong> damage per second against your
       <strong>{{ a.cause.playerEhp | compactNumber }}</strong> effective HP.</p>
     <ul class="counters" *ngIf="a.cause.counterAffixes.length">
-      <li *ngFor="let c of a.cause.counterAffixes">
+      <li *ngFor="let c of a.cause.counterAffixes; trackBy: trackByIndex">
         <img *ngIf="affixIcon(c) as src" [src]="src" alt="" width="20" height="20">
         <span>Punishes: {{ c }}</span>
       </li>
     </ul>
   </div>
   <ol class="options" *ngIf="a.options.length">
-    <li *ngFor="let o of a.options" class="option">
+    <li *ngFor="let o of a.options; trackBy: trackByIndex" class="option">
       <button type="button" class="opt-btn" [ngClass]="'k-' + o.kind" (click)="act(o)">{{ o.label }}</button>
       <span class="opt-detail">{{ o.detail }}</span>
     </li>

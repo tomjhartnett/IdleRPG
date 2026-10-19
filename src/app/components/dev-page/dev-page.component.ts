@@ -1,3 +1,4 @@
+import { trackByIndex, trackByKey } from '../track-by';
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
@@ -57,6 +58,8 @@ export interface ClassTestResult {
   styleUrls: ['./dev-page.component.css']
 })
 export class DevPageComponent implements OnInit {
+  readonly trackByIndex = trackByIndex;
+  readonly trackByKey = trackByKey;
   config: TestConfig = {
     targetLevel: 200,
     testWarrior: true,

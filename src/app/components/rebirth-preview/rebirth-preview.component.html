@@ -116,13 +116,13 @@
     <div class="rebirth-column keep">
       <h3>You keep</h3>
       <ul>
-        <li *ngFor="let item of preview.retained">{{ item }}</li>
+        <li *ngFor="let item of preview.retained; trackBy: trackByIndex">{{ item }}</li>
       </ul>
     </div>
     <div class="rebirth-column lose">
       <h3>You lose</h3>
       <ul>
-        <li *ngFor="let item of preview.lost">{{ item }}</li>
+        <li *ngFor="let item of preview.lost; trackBy: trackByIndex">{{ item }}</li>
       </ul>
     </div>
   </div>

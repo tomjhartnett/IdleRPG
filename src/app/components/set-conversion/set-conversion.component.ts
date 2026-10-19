@@ -1,3 +1,4 @@
+import { trackById, trackByValue, trackByIndex, stableList } from '../track-by';
 import { Component, OnInit } from '@angular/core';
 import { assetUrl } from '../../data/art';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -13,6 +14,9 @@ import { getSetItem, addOrUpgradeSetItem, swapSetItem, SET_ROLL_COST, listUnowne
   styleUrls: ['./set-conversion.component.css']
 })
 export class SetConversionComponent implements OnInit {
+  readonly trackById = trackById;
+  readonly trackByValue = trackByValue;
+  readonly trackByIndex = trackByIndex;
   availableSets: ItemSet[] = ITEM_SETS;
   slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Off Hand'];
 
@@ -223,6 +227,15 @@ export class SetConversionComponent implements OnInit {
    * Get set bonus info with active status
    */
   getSetBonusInfo(setId: string): Array<{description: string, isActive: boolean, pieces: number}> {
+    const next = this.computeSetBonusInfo(setId);
+    const stable = stableList(this.bonusInfoCache.get(setId), next);
+    this.bonusInfoCache.set(setId, stable);
+    return stable;
+  }
+
+  private bonusInfoCache = new Map<string, Array<{description: string, isActive: boolean, pieces: number}>>();
+
+  private computeSetBonusInfo(setId: string): Array<{description: string, isActive: boolean, pieces: number}> {
     const set = this.availableSets.find(s => s.id === setId);
     if (!set) return [];
 

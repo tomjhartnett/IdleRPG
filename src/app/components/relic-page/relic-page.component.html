@@ -28,7 +28,7 @@
 
   <div class="relic-list">
     <div
-      *ngFor="let relic of relics"
+      *ngFor="let relic of relics; trackBy: trackByIndex"
       class="relic-card"
       [class.equipped]="isEquipped(relic)"
       [class.idle]="!isEquipped(relic) && !relic.ascended"

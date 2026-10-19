@@ -1,3 +1,4 @@
+import { trackByIndex } from '../track-by';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
@@ -11,6 +12,7 @@ import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.compon
   styleUrls: ['./player-stats.component.css']
 })
 export class PlayerStatsComponent implements OnInit {
+  readonly trackByIndex = trackByIndex;
   @ViewChild('rebirthPreview') rebirthPreview?: RebirthPreviewComponent;
 
   /** Tier the weapon would become, shown on the button so the reward is visible up front. */

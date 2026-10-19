@@ -1,3 +1,4 @@
+import { trackByIndex } from '../track-by';
 import { Component } from '@angular/core';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { EncounterService } from '../../services/encounter.service';
@@ -24,6 +25,7 @@ import { MONSTER_AFFIXES, AffixId } from '../../models/monster-affix.model';
   styleUrls: ['./encounter-panel.component.css']
 })
 export class EncounterPanelComponent {
+  readonly trackByIndex = trackByIndex;
   readonly policies = Object.values(RISK_POLICIES);
 
   constructor(

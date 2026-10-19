@@ -34,7 +34,7 @@
         <button type="button" class="skip-btn" (click)="retry()">Skip</button>
       </div>
       <ol class="combat-log" aria-label="Combat log">
-        <li *ngFor="let line of visibleLogNewestFirst; let i = index" [class.old]="i >= 4">{{ line }}</li>
+        <li *ngFor="let line of visibleLogNewestFirst; let i = index; trackBy: trackByIndex" [class.old]="i >= 4">{{ line }}</li>
         <li *ngIf="!visibleLog.length" class="empty">Waiting for the first blow…</li>
       </ol>
     </div>

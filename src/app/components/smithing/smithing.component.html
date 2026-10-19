@@ -37,7 +37,7 @@
       (Cost: {{ getUpgradeCost(selectedItem) | compactNumber:1:true }} Gold)
     </div>
 
-    <div class="stat-preview" *ngFor="let stat of getBoostedStats(selectedItem)">
+    <div class="stat-preview" *ngFor="let stat of getBoostedStats(selectedItem); trackBy: trackByName">
       +{{ stat.amount | compactNumber:1:true }} {{ stat.name }}
     </div>
     <div *ngIf="getDpsIncrease(selectedItem) > 0">+{{ getDpsIncrease(selectedItem) | compactNumber:1:true }} DPS</div>

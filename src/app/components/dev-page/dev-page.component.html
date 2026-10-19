@@ -123,7 +123,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let result of results">
+          <tr *ngFor="let result of results; trackBy: trackByIndex">
             <td><strong>{{ result.className | titlecase }}</strong></td>
             <td>{{ result.timeElapsed.toFixed(2) }}</td>
             <td>{{ result.finalLevel }}</td>
@@ -137,7 +137,7 @@
 
       <!-- Detailed Results -->
       <div class="detailed-results">
-        <div class="class-result" *ngFor="let result of results">
+        <div class="class-result" *ngFor="let result of results; trackBy: trackByIndex">
           <h3>{{ result.className | titlecase }} Details</h3>
 
           <div class="result-section">
@@ -169,7 +169,7 @@
           <div class="result-section">
             <h4>Gear Distribution</h4>
             <div class="gear-distribution">
-              <div class="gear-item" *ngFor="let entry of result.gearDistribution | keyvalue">
+              <div class="gear-item" *ngFor="let entry of result.gearDistribution | keyvalue; trackBy: trackByKey">
                 <span class="gear-rarity" [class]="entry.key.toLowerCase()">{{ entry.key }}:</span>
                 <span class="gear-count">{{ entry.value }}</span>
               </div>

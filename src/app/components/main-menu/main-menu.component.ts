@@ -1,3 +1,4 @@
+import { trackByValue, trackByIndex, trackById } from '../track-by';
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { SaveSlotManagerService, SaveSlot } from '../../services/save-slot-manager.service';
@@ -13,6 +14,9 @@ import { environment } from '../../../environments/environment';
   styleUrls: ['./main-menu.component.css']
 })
 export class MainMenuComponent implements OnInit, OnDestroy {
+  readonly trackByValue = trackByValue;
+  readonly trackByIndex = trackByIndex;
+  readonly trackById = trackById;
   saveSlots: SaveSlot[] = [];
   showClassSelection = false;
   selectedSlot: number | null = null;
@@ -180,8 +184,14 @@ export class MainMenuComponent implements OnInit, OnDestroy {
   }
 
   /** The class's five skills, in unlock order. */
+  private classSkillCache = new Map<string, AbilityDef[]>();
   classSkills(classId: string): AbilityDef[] {
-    return CLASS_ABILITY_IDS[isClassId(classId) ? classId : 'warrior'].map(id => getAbility(id)!);
+    let list = this.classSkillCache.get(classId);
+    if (!list) {
+      list = CLASS_ABILITY_IDS[isClassId(classId) ? classId : 'warrior'].map(id => getAbility(id)!);
+      this.classSkillCache.set(classId, list);
+    }
+    return list;
   }
 
   onClassSelected(classId: string): void {

@@ -1,3 +1,4 @@
+import { trackByIndex, trackByValue } from '../track-by';
 import {AfterViewChecked, Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 import {Item} from "../../models/item.model";
 import {rarityColor, rarityLabel} from "../../pipes/rarity";
@@ -30,6 +31,8 @@ export function computeTooltipPosition(mouseX: number, mouseY: number, width: nu
   styleUrls: ['./tooltip.component.css']
 })
 export class TooltipComponent implements OnInit, AfterViewChecked {
+  readonly trackByIndex = trackByIndex;
+  readonly trackByValue = trackByValue;
 
   @ViewChild('box') box?: ElementRef<HTMLElement>;
   /** Compare against the equipped piece (off for tooltips that already show the equipped item). */

@@ -1,3 +1,4 @@
+import { trackByIndex } from '../track-by';
 import { Component, DoCheck, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { creatureImageUrl, heroImageUrl } from '../../data/creature-art';
@@ -19,6 +20,7 @@ const RARITY_VAR: Record<string, string> = {
   styleUrls: ['./combat-display.component.css']
 })
 export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
+  readonly trackByIndex = trackByIndex;
   @Input() playerName: string = '';
   /** Selected achievement title, shown under the name. */
   @Input() title: string | null = null;

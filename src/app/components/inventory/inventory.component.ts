@@ -1,3 +1,4 @@
+import { trackByValue } from '../track-by';
 import {ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {BehaviorSubject, Subscription} from "rxjs";
@@ -9,6 +10,7 @@ import {Item} from "../../models/item.model";
   styleUrls: ['./inventory.component.css']
 })
 export class InventoryComponent implements OnInit, OnDestroy {
+  readonly trackByValue = trackByValue;
 
   inventoryObservable: BehaviorSubject<boolean>;
   private subscription: Subscription;

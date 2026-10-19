@@ -5,7 +5,7 @@
     <div class="risk-label">Risk policy</div>
     <div class="risk-options" role="group" aria-label="Risk policy">
       <button
-        *ngFor="let option of policies"
+        *ngFor="let option of policies; trackBy: trackByIndex"
         class="risk-option"
         [class.active]="policy === option.policy" [attr.aria-pressed]="policy === option.policy"
         [title]="option.description"
@@ -14,7 +14,7 @@
       </button>
     </div>
     <div class="risk-hint">
-      <ng-container *ngFor="let option of policies">
+      <ng-container *ngFor="let option of policies; trackBy: trackByIndex">
         <span *ngIf="option.policy === policy">{{ option.description }}</span>
       </ng-container>
     </div>
@@ -45,7 +45,7 @@
 
   <!-- Why it is hard -->
   <div class="affix-list" *ngIf="affixes.length">
-    <div class="affix" *ngFor="let affix of affixes" [title]="'Counters: ' + affix.counters">
+    <div class="affix" *ngFor="let affix of affixes; trackBy: trackByIndex" [title]="'Counters: ' + affix.counters">
       <img class="affix-icon" [src]="affix.icon" alt="" width="28" height="28" (error)="$any($event.target).style.display='none'">
       <span class="affix-name">{{ affix.name }}</span>
       <span class="affix-desc">{{ affix.description }}</span>

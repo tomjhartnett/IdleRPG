@@ -1,3 +1,4 @@
+import { trackByIndex } from '../track-by';
 import { Component, EventEmitter, OnDestroy, Output, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdviceOption, WallAdvice, WallAdvisorService } from '../../services/wall-advisor.service';
@@ -13,6 +14,7 @@ import { RebirthPreviewComponent } from '../rebirth-preview/rebirth-preview.comp
   styleUrls: ['./wall-advisor.component.css']
 })
 export class WallAdvisorComponent implements OnDestroy {
+  readonly trackByIndex = trackByIndex;
   /** Page id to open (research, smithing). */
   @Output() navigate = new EventEmitter<string>();
   @ViewChild('rebirthPreview') rebirthPreview?: RebirthPreviewComponent;

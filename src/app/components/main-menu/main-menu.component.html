@@ -2,7 +2,7 @@
   <div class="menu-container">
     <button type="button" *ngIf="showDevTools" class="btn-dev" (click)="goToDevTools()">Dev Tools</button>
     <div class="hero-row" aria-hidden="true">
-      <img *ngFor="let h of heroIds" class="hero-backdrop" [src]="heroUrl(h)" alt="" (error)="hideBroken($event)">
+      <img *ngFor="let h of heroIds; trackBy: trackByValue" class="hero-backdrop" [src]="heroUrl(h)" alt="" (error)="hideBroken($event)">
     </div>
     <h1 class="game-title">Idle RPG</h1>
     <p class="tagline">Push. Fall. Reforge. Return stronger.</p>
@@ -12,7 +12,7 @@
       <p class="slots-help">Export downloads a .json file; Import loads one into a slot.</p>
 
       <div class="slot-list">
-        <div *ngFor="let slot of visibleSlots" class="save-slot"
+        <div *ngFor="let slot of visibleSlots; trackBy: trackByIndex" class="save-slot"
              [class.empty]="!slot.exists"
              [class.damaged]="slot.corrupt">
 
@@ -83,7 +83,7 @@
     <h1>Choose Your Class</h1>
 
     <div class="class-list" role="radiogroup" aria-label="Class">
-      <article *ngFor="let classDefine of availableClasses" class="class-card"
+      <article *ngFor="let classDefine of availableClasses; trackBy: trackById" class="class-card"
                [attr.data-class]="classDefine.id">
         <img class="class-portrait" [src]="heroUrl(classDefine.id)" [alt]="classDefine.name + ' portrait'" (error)="hideBroken($event)">
         <h2 class="class-name">{{ classDefine.name }}</h2>
@@ -99,7 +99,7 @@
         <div class="class-skills">
           <h3>Skills</h3>
           <ul class="class-skill-list">
-            <li *ngFor="let skill of classSkills(classDefine.id)" class="class-skill" [title]="skill.description">
+            <li *ngFor="let skill of classSkills(classDefine.id); trackBy: trackById" class="class-skill" [title]="skill.description">
               <img class="class-skill-icon" [src]="skill.icon" alt="" width="28" height="28" (error)="hideBroken($event)">
               <span class="class-skill-name">{{ skill.name }}</span>
               <span class="class-skill-unlock">L{{ skill.unlockLevel }}</span>

@@ -16,10 +16,10 @@
       ({{ setEquippedCount }}/6 equipped)
     </div>
     <div class="set-bonuses">
-      <div *ngFor="let bonus of setInfo.bonuses" class="tooltip-row"
+      <div *ngFor="let bonus of setInfo.bonuses; trackBy: trackByIndex" class="tooltip-row"
            [ngClass]="{'set-bonus-active': setEquippedCount >= bonus.pieces, 'set-bonus-inactive': setEquippedCount < bonus.pieces}">
         <span class="bonus-pieces">({{ bonus.pieces }})</span>
-        <span *ngFor="let mod of bonus.modifiers; let last = last">
+        <span *ngFor="let mod of bonus.modifiers; let last = last; trackBy: trackByIndex">
           {{ mod.description }}<span *ngIf="!last">, </span>
         </span>
       </div>
@@ -27,20 +27,20 @@
   </div>
 
   <div *ngIf="!showPercents">
-    <div *ngFor="let line of item.tooltipLines">
+    <div *ngFor="let line of item.tooltipLines; trackBy: trackByIndex">
       <div class="aside-text-container">
-        <div class="tooltip-row" *ngFor="let str of line">{{str}}</div>
+        <div class="tooltip-row" *ngFor="let str of line; trackBy: trackByIndex">{{str}}</div>
       </div>
     </div>
   </div>
   <div *ngIf="showPercents">
-    <div *ngFor="let line of item.altTooltipLines">
+    <div *ngFor="let line of item.altTooltipLines; trackBy: trackByIndex">
       <div class="aside-text-container">
-        <div class="tooltip-row" *ngFor="let str of line">{{str}}</div>
+        <div class="tooltip-row" *ngFor="let str of line; trackBy: trackByIndex">{{str}}</div>
       </div>
     </div>
   </div>
-  <div *ngFor="let stat of ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit']">
+  <div *ngFor="let stat of ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit']; trackBy: trackByValue">
     <div *ngIf="item.getStatValue(stat) > 0" class="tooltip-row">
       +{{ item.getStatValue(stat) | compactNumber }} {{ stat }}
       <span *ngIf="showPercents" class="stat-roll">({{ item.getStatPercent(stat) }}%)</span>
@@ -49,7 +49,7 @@
 
   <div class="compare-block" *ngIf="comparison.length">
     <div class="tooltip-row compare-head">vs equipped</div>
-    <div class="tooltip-row" *ngFor="let d of comparison" [class.delta-up]="d.delta > 0" [class.delta-down]="d.delta < 0">
+    <div class="tooltip-row" *ngFor="let d of comparison; trackBy: trackByIndex" [class.delta-up]="d.delta > 0" [class.delta-down]="d.delta < 0">
       {{ d.delta > 0 ? '+' : '-' }}{{ (d.delta > 0 ? d.delta : -d.delta) | compactNumber }} {{ d.stat }}
     </div>
   </div>

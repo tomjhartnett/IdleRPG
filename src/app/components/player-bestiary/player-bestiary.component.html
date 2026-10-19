@@ -6,7 +6,7 @@
            [value]="search" (input)="search = $any($event.target).value" data-test="bestiary-search">
     <select class="bestiary-jump" aria-label="Jump to zone" [value]="zoneFilter" (change)="zoneFilter = $any($event.target).value" data-test="bestiary-zone">
       <option value="all">All zones</option>
-      <option *ngFor="let o of zoneOptions" [value]="o.id">{{ o.name }}</option>
+      <option *ngFor="let o of zoneOptions; trackBy: trackOptionId" [value]="o.id">{{ o.name }}</option>
     </select>
   </div>
 
@@ -17,7 +17,7 @@
       Affix kills so far: {{ fmt(bestiaryLevel) }}.</p>
     <table class="bestiary-table" *ngIf="bestiaryData.length">
       <tr><th>Affix</th><th>Stat</th><th>#</th><th>Bonus</th></tr>
-      <tr *ngFor="let entry of bestiaryData">
+      <tr *ngFor="let entry of bestiaryData; trackBy: trackSuffix">
         <td>{{ entry.suffix }}</td>
         <td>{{ entry.bonus.stat }}</td>
         <td>{{ fmt(entry.count) }}</td>
@@ -56,7 +56,7 @@
     </header>
 
     <div class="card-grid">
-      <div *ngFor="let c of z.creatures" class="card creature" role="button" tabindex="0" (click)="open(creatureDetail(z, c))" (keydown.enter)="open(creatureDetail(z, c))" [class.undiscovered]="!c.discovered || z.locked"
+      <div *ngFor="let c of z.creatures; trackBy: trackCreature" class="card creature" role="button" tabindex="0" (click)="open(creatureDetail(z, c))" (keydown.enter)="open(creatureDetail(z, c))" [class.undiscovered]="!c.discovered || z.locked"
            [attr.data-creature]="c.name">
         <img class="portrait" [class.silhouette]="!c.discovered || z.locked" [src]="c.image" [alt]="(c.discovered && !z.locked) ? c.name : 'Undiscovered creature'">
         <div class="card-name">{{ (c.discovered && !z.locked) ? c.name : '???' }}</div>

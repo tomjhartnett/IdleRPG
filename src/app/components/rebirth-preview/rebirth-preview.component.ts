@@ -1,3 +1,4 @@
+import { trackByIndex } from '../track-by';
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -26,6 +27,7 @@ import { RebirthPreview, formatDuration } from '../../models/rebirth-preview.mod
   styleUrls: ['./rebirth-preview.component.css']
 })
 export class RebirthPreviewComponent implements OnInit, OnDestroy {
+  readonly trackByIndex = trackByIndex;
   private destroy$ = new Subject<void>();
 
   preview: RebirthPreview | null = null;

@@ -1,3 +1,4 @@
+import { trackById, trackByIndex } from '../track-by';
 import {Component} from '@angular/core';
 import {PARAGON_STATS, ParagonStat, PrestigeOption, PrestigePath, PrestigeService} from "../../services/prestige.service";
 
@@ -7,6 +8,8 @@ import {PARAGON_STATS, ParagonStat, PrestigeOption, PrestigePath, PrestigeServic
   styleUrls: ['./prestige-page.component.css']
 })
 export class PrestigePageComponent {
+  readonly trackById = trackById;
+  readonly trackByIndex = trackByIndex;
   readonly BASE_PRESTIGE_XP = 100;
 
   get paths(): PrestigePath[] {

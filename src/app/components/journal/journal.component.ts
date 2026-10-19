@@ -1,3 +1,4 @@
+import { trackByValue, trackByIndex } from '../track-by';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription, interval } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
@@ -13,6 +14,8 @@ import { Bounty, MAX_TIERS, nextTierGoal, readyTiers, rewardFor, tierProgress } 
   styleUrls: ['./journal.component.css']
 })
 export class JournalComponent implements OnInit, OnDestroy {
+  readonly trackByValue = trackByValue;
+  readonly trackByIndex = trackByIndex;
   tab: 'bounties' | 'achievements' | 'records' = 'bounties';
   countdown = '';
   readonly maxTiers = MAX_TIERS;

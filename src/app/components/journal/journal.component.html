@@ -40,7 +40,7 @@
   <div *ngIf="tab === 'achievements'" class="title-picker" data-test="title-picker">
     <span class="tp-label">Title</span>
     <button type="button" class="tp-btn" [class.active]="!achievements.selectedTitle" [attr.aria-pressed]="!achievements.selectedTitle" (click)="pickTitle(null)">None</button>
-    <button type="button" class="tp-btn" *ngFor="let t of titles" [class.active]="achievements.selectedTitle === t" [attr.aria-pressed]="achievements.selectedTitle === t" (click)="pickTitle(t)">{{ t }}</button>
+    <button type="button" class="tp-btn" *ngFor="let t of titles; trackBy: trackByValue" [class.active]="achievements.selectedTitle === t" [attr.aria-pressed]="achievements.selectedTitle === t" (click)="pickTitle(t)">{{ t }}</button>
     <span class="tp-empty" *ngIf="!titles.length">Unlock an achievement to earn a title.</span>
   </div>
 
@@ -72,7 +72,7 @@
     <h3 class="rec-title">Fastest boss clears</h3>
     <p class="rec-empty" *ngIf="!bossTimes.length">No boss defeated yet.</p>
     <ul class="boss-times" *ngIf="bossTimes.length">
-      <li *ngFor="let b of bossTimes"><span>Level {{ b.level }} boss</span><strong>{{ fmtTime(b.seconds) }}</strong></li>
+      <li *ngFor="let b of bossTimes; trackBy: trackByIndex"><span>Level {{ b.level }} boss</span><strong>{{ fmtTime(b.seconds) }}</strong></li>
     </ul>
   </div>
 </div>

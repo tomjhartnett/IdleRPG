@@ -69,7 +69,40 @@ export class PlayerBestiaryComponent {
     return Math.max(pms.player?.level ?? 1, pms.highestMonsterLevelKilled ?? 0, 1);
   }
 
+  // Cached derived views (CODEUI-4 / META-15): rebuilt only when the cheap state key changes, not on every change detection.
+  private _zoneKey = '';
+  private _zoneCache: ZoneView[] = [];
+  private _optionsFor: ZoneView[] | null = null;
+  private _optionsCache: { id: string; name: string }[] = [];
+  private _totalFor: ZoneView[] | null = null;
+  private _totalCache = 0;
+  private _visibleKey: { views: ZoneView[]; q: string; filter: string } | null = null;
+  private _visibleCache: ZoneView[] = [];
+  private _dataKey = '';
+  private _dataFor: object | null = null;
+  private _dataCache: { suffix: string; count: number; bonus: (typeof MONSTER_AFFIX_BONUSES)[string] }[] = [];
+
+  // Cheap key over everything zoneViews reads: levels, kill counts, boss clears.
+  private zoneStateKey(): string {
+    const pms = this.playerManagementService;
+    let kills = 0;
+    for (const k in pms.creatureKills) kills += pms.creatureKills[k];
+    return [
+      this.bestLevel, pms.player?.level ?? 1, kills, Object.keys(pms.creatureKills).length,
+      this.combatManager.bossFirstClears?.length ?? 0, this.combatManager.bossesClearedThisRun?.length ?? 0
+    ].join('|');
+  }
+
   get zoneViews(): ZoneView[] {
+    const key = this.zoneStateKey();
+    if (key !== this._zoneKey) {
+      this._zoneKey = key;
+      this._zoneCache = this.buildZoneViews();
+    }
+    return this._zoneCache;
+  }
+
+  private buildZoneViews(): ZoneView[] {
     const best = this.bestLevel;
     const currentId = zoneForLevel(this.playerManagementService.player?.level ?? 1).zone.id;
     const clears = this.combatManager.bossFirstClears ?? [];
@@ -100,7 +133,12 @@ export class PlayerBestiaryComponent {
   }
 
   get totalDiscovered(): number {
-    return this.zoneViews.reduce((s, z) => s + z.discoveredCount + (z.bossDefeated ? 1 : 0), 0);
+    const views = this.zoneViews;
+    if (this._totalFor !== views) {
+      this._totalFor = views;
+      this._totalCache = views.reduce((s, z) => s + z.discoveredCount + (z.bossDefeated ? 1 : 0), 0);
+    }
+    return this._totalCache;
   }
 
   get totalCount(): number {
@@ -112,13 +150,27 @@ export class PlayerBestiaryComponent {
   }
 
   get zoneOptions(): { id: string; name: string }[] {
-    return this.zoneViews.map(z => ({ id: z.zone.id, name: z.zone.name }));
+    const views = this.zoneViews;
+    if (this._optionsFor !== views) {
+      this._optionsFor = views;
+      this._optionsCache = views.map(z => ({ id: z.zone.id, name: z.zone.name }));
+    }
+    return this._optionsCache;
   }
 
   // Zones and creatures that match the search text and zone filter.
   get visibleZones(): ZoneView[] {
     const q = this.search.trim().toLowerCase();
-    return this.zoneViews
+    const views = this.zoneViews;
+    const k = this._visibleKey;
+    if (k && k.views === views && k.q === q && k.filter === this.zoneFilter) return this._visibleCache;
+    this._visibleKey = { views, q, filter: this.zoneFilter };
+    this._visibleCache = this.buildVisibleZones(views, q);
+    return this._visibleCache;
+  }
+
+  private buildVisibleZones(views: ZoneView[], q: string): ZoneView[] {
+    return views
       .filter(z => this.zoneFilter === 'all' || z.zone.id === this.zoneFilter)
       .map(z => {
         if (!q) return z;
@@ -151,7 +203,24 @@ export class PlayerBestiaryComponent {
 
   trackZone(_: number, z: ZoneView): string { return z.zone.id; }
 
+  trackSuffix(_: number, e: { suffix: string }): string { return e.suffix; }
+  trackOptionId(_: number, o: { id: string }): string { return o.id; }
+  trackCreature(_: number, c: CreatureCard): string { return c.name; }
+
   get bestiaryData() {
+    const src = this.playerManagementService.bestiary;
+    let total = 0;
+    for (const k in src) total += src[k];
+    const key = Object.keys(src).length + '|' + total;
+    if (this._dataFor !== src || this._dataKey !== key) {
+      this._dataFor = src;
+      this._dataKey = key;
+      this._dataCache = this.buildBestiaryData();
+    }
+    return this._dataCache;
+  }
+
+  private buildBestiaryData() {
     return Object.entries(this.playerManagementService.bestiary)
       .map(([suffix, count]) => ({
         suffix,

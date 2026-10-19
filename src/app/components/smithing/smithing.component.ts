@@ -1,3 +1,4 @@
+import { trackByName, stableList } from '../track-by';
 import { Component, OnInit } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
@@ -10,6 +11,7 @@ import {reinforceCost} from "../../engine/economy";
   styleUrls: ['./smithing.component.css']
 })
 export class SmithingComponent implements OnInit {
+  readonly trackByName = trackByName;
   /**
    * The selected SLOT, not the item object: set pieces are re-made on level-up and auto-equip
    * swaps gear, so a remembered object goes stale and upgrades spent gold on an unequipped copy.
@@ -102,7 +104,14 @@ export class SmithingComponent implements OnInit {
     return n;
   }
 
+  private boostCache: { name: string; amount: number }[] = [];
+
   getBoostedStats(item: Item): { name: string; amount: number }[] {
+    this.boostCache = stableList(this.boostCache, this.computeBoostedStats(item));
+    return this.boostCache;
+  }
+
+  private computeBoostedStats(item: Item): { name: string; amount: number }[] {
     const currentMult = item.reinforceMultiplier;
     const nextMult = 1 + 0.1 * ((item.reinforceLevel || 0) + 1);
     const boostFactor = 0.1; // 10% boost per upgrade

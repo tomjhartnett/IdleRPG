@@ -1,3 +1,4 @@
+import { trackByIndex } from '../track-by';
 import {Component, OnDestroy, OnInit, Optional} from '@angular/core';
 import {Relic, RelicManagerService, SECOND_SLOT_REFORGE_RANK, AWAKEN_BONUS_PER_LEVEL} from "../../services/relic-manager.service";
 import {PlayerManagementService} from "../../services/player-management.service";
@@ -10,6 +11,7 @@ import {relicIconPath, assetUrl} from "../../data/art";
   styleUrls: ['./relic-page.component.css']
 })
 export class RelicPageComponent implements OnInit, OnDestroy {
+  readonly trackByIndex = trackByIndex;
   relics: Relic[] = [];
   equippedId: string | null = null;
   equippedId2: string | null = null;

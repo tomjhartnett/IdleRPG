@@ -19,11 +19,11 @@
     <div *ngIf="getActiveSetBonuses().length > 0" class="mb-lg">
       <h4 class="mb-md">⚡ Active Set Bonuses</h4>
       <div class="grid grid-cols-2 gap-md">
-        <div *ngFor="let setBonus of getActiveSetBonuses()" class="card active-set-card">
+        <div *ngFor="let setBonus of getActiveSetBonuses(); trackBy: trackByIndex" class="card active-set-card">
           <h5 class="text-primary">{{ setBonus.setName }}</h5>
           <p class="text-sm text-secondary mb-sm">{{ setBonus.piecesEquipped }}/{{ setBonus.totalPieces }} pieces equipped</p>
           <ul class="text-sm bonus-list">
-            <li *ngFor="let bonus of setBonus.bonuses" class="text-success">✓ {{ bonus }}</li>
+            <li *ngFor="let bonus of setBonus.bonuses; trackBy: trackByIndex" class="text-success">✓ {{ bonus }}</li>
           </ul>
         </div>
       </div>
@@ -35,7 +35,7 @@
     </div>
     <!-- Vault Grid - Side by Side -->
     <div class="vault-grid">
-      <div *ngFor="let slot of slots" class="vault-row mb-md">
+      <div *ngFor="let slot of slots; trackBy: trackByValue" class="vault-row mb-md">
         <div class="card">
           <h5 class="mb-md">{{ slot }}</h5>
 
@@ -70,7 +70,7 @@
             <div class="vaulted-section">
               <div class="text-sm text-secondary mb-sm"><strong>Vaulted Sets:</strong></div>
               <div *ngIf="getVaultedItemsForSlot(slot).length > 0">
-                <div *ngFor="let vaulted of getVaultedItemsForSlot(slot)" class="mb-sm">
+                <div *ngFor="let vaulted of getVaultedItemsForSlot(slot); trackBy: trackBySetId" class="mb-sm">
                   <div class="flex justify-between items-center">
                     <div class="flex-1">
                       <div [style.color]="vaulted.item.color" class="item-name">

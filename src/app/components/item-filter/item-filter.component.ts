@@ -1,3 +1,4 @@
+import { trackByValue, trackByIndex } from '../track-by';
 import {Component, OnInit} from '@angular/core';
 import {ItemFilterService, Stat} from "../../services/item-filter.service";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
@@ -17,6 +18,8 @@ export const FILTER_PRESETS: Record<FilterPreset, Partial<Record<string, number>
   styleUrls: ['./item-filter.component.css']
 })
 export class ItemFilterComponent implements OnInit {
+  readonly trackByValue = trackByValue;
+  readonly trackByIndex = trackByIndex;
   title = 'Item Filter Settings';
   readonly presetNames: FilterPreset[] = ['DPS', 'Tank', 'Balanced'];
   weights: { stat: Stat, weight: number}[] = [];

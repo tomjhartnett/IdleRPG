@@ -1,3 +1,4 @@
+import { trackByIndex, trackByValue, stableList } from '../track-by';
 import { Component, OnInit } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
@@ -11,6 +12,8 @@ import { ITEM_SETS, ItemSet, getActiveSetBonuses } from '../../models/item-set.m
   styleUrls: ['./loadout-manager.component.css']
 })
 export class LoadoutManagerComponent implements OnInit {
+  readonly trackByIndex = trackByIndex;
+  readonly trackByValue = trackByValue;
   slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Off Hand'];
   availableSets: ItemSet[] = ITEM_SETS;
   Math = Math; // Expose Math for template
@@ -47,6 +50,17 @@ export class LoadoutManagerComponent implements OnInit {
    * Get all vaulted set items for a specific slot
    */
   getVaultedItemsForSlot(slot: string): { setId: string; item: Item }[] {
+    const stable = stableList(this.vaultedCache.get(slot), this.computeVaultedItemsForSlot(slot),
+      (a, b) => a.setId === b.setId && a.item === b.item);
+    this.vaultedCache.set(slot, stable);
+    return stable;
+  }
+
+  private vaultedCache = new Map<string, { setId: string; item: Item }[]>();
+  private activeBonusesCache: { setName: string; piecesEquipped: number; totalPieces: number; bonuses: string[] }[] = [];
+  trackBySetId(_: number, v: { setId: string }): string { return v.setId; }
+
+  private computeVaultedItemsForSlot(slot: string): { setId: string; item: Item }[] {
     const items: { setId: string; item: Item }[] = [];
 
     Object.keys(this.vault.sets).forEach(setId => {
@@ -96,6 +110,11 @@ export class LoadoutManagerComponent implements OnInit {
    * Get active set bonuses for display
    */
   getActiveSetBonuses(): { setName: string; piecesEquipped: number; totalPieces: number; bonuses: string[] }[] {
+    this.activeBonusesCache = stableList(this.activeBonusesCache, this.computeActiveSetBonuses());
+    return this.activeBonusesCache;
+  }
+
+  private computeActiveSetBonuses(): { setName: string; piecesEquipped: number; totalPieces: number; bonuses: string[] }[] {
     const activeBonuses = getActiveSetBonuses(this.playerService.player.inventorySet.slots, ITEM_SETS);
 
     // Group by set

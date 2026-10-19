@@ -1,3 +1,4 @@
+import { trackByName, stableList } from '../track-by';
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
@@ -9,6 +10,7 @@ import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
   styleUrls: ['./player-info-panel.component.css']
 })
 export class PlayerInfoPanelComponent implements OnChanges {
+  readonly trackByName = trackByName;
   @Input() rewardItem: Item | null | undefined = null;
   @Input() rewardEquivalent: Item | null | undefined = null;
   @Input() combatActive: boolean = true;
@@ -126,7 +128,14 @@ export class PlayerInfoPanelComponent implements OnChanges {
     return `${min}-${max}`;
   }
 
+  private comparisonCache: { name: string, current: number, new: number, diff: number }[] = [];
+
   getStatComparisons(): { name: string, current: number, new: number, diff: number }[] {
+    this.comparisonCache = stableList(this.comparisonCache, this.computeStatComparisons());
+    return this.comparisonCache;
+  }
+
+  private computeStatComparisons(): { name: string, current: number, new: number, diff: number }[] {
     if (!this.rewardItem || !this.rewardEquivalent) return [];
     const stats = ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit'];
     const comparisons: { name: string, current: number, new: number, diff: number }[] = [];

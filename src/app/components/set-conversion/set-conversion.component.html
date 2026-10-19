@@ -60,7 +60,7 @@
 
     <!-- Sets Grid -->
     <div class="sets-container">
-      <div *ngFor="let set of getSets()" class="set-section mb-xl" [id]="'set-' + set.id">
+      <div *ngFor="let set of getSets(); trackBy: trackById" class="set-section mb-xl" [id]="'set-' + set.id">
         <!-- Set Header -->
         <div class="set-header mb-md set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" role="button" [attr.aria-expanded]="isExpanded(set.id)">
           <div class="flex justify-between items-center">
@@ -89,7 +89,7 @@
 
         <!-- Set Pieces Grid -->
         <div class="pieces-grid mb-md">
-          <div *ngFor="let slot of set.slots" class="piece-slot">
+          <div *ngFor="let slot of set.slots; trackBy: trackByValue" class="piece-slot">
             <div class="item-container" [class.owned]="hasSetPiece(set.id, slot)" [class.not-owned]="!hasSetPiece(set.id, slot)">
               <!-- If owned, show the item -->
               <div *ngIf="hasSetPiece(set.id, slot)" class="item-display">
@@ -135,7 +135,7 @@
         <div class="set-bonuses">
           <h4 class="text-warning mb-sm">Set Bonuses:</h4>
           <div class="bonus-list">
-            <div *ngFor="let bonusInfo of getSetBonusInfo(set.id)"
+            <div *ngFor="let bonusInfo of getSetBonusInfo(set.id); trackBy: trackByIndex"
                  class="bonus-item"
                  [class.active-bonus]="bonusInfo.isActive">
               <span *ngIf="bonusInfo.isActive">✓ </span>{{bonusInfo.description}}
