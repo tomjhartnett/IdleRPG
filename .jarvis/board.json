@@ -1631,9 +1631,9 @@
       "owns": [
         "src/app/components/item-filter/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-60. Approved by Jarvis dec_3f9d3d91, w11 (fu-42 owns item-filter in w9; fu-33 owns all components in w10).",
+      "notes": "From fu-60. Approved by Jarvis dec_3f9d3d91, w11 (fu-42 owns item-filter in w9; fu-33 owns all components in w10). 112/150px are filter-row heights (combat-display), not widths; fixed by compacting item-filter. .filter-area scroll/client: before 113/112 at 1366 and 1280, after 112/112; 1920 150/150. Merged 9c906b1.",
       "after": [
         "fu-60"
       ],
