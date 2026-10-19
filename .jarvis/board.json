@@ -1678,7 +1678,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-40 handoff (latent bug kept as is). Fix: fresh relic block after noteReforgeRank. Approved by Jarvis dec_bb1e1a6e, w11 after fu-40.",
+      "notes": "From fu-40 handoff (latent bug kept as is). Fix: fresh relic block after noteReforgeRank. Approved by Jarvis dec_bb1e1a6e, w11 after fu-40. Lane in slot-11 (slot-7 switch refused by hook: wave/w9 checked out).",
       "after": [
         "fu-40"
       ],
@@ -1726,10 +1726,10 @@
         "src/assets/gen/**",
         "tools/icons/**"
       ],
-      "status": "proposed",
+      "status": "parked",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "Owner bug og_f6b71d2e; owner answered inb_bc62e772 (re-process in place, contact sheets). No new dependency: Playwright Chromium canvas."
+      "notes": "Owner bug og_f6b71d2e; owner answered inb_bc62e772 (re-process in place, contact sheets). No new dependency: Playwright Chromium canvas. Approved dec_c8c6824e. Parked: lossless re-encode +177% bytes (3.5->9.8 MB); question to Jarvis. Script on w11/fu-69 (slot-1), assets not written."
     }
   ]
 }
