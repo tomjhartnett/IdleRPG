@@ -1,4 +1,4 @@
-import {Injectable, OnDestroy, isDevMode} from '@angular/core';
+import {Injectable, NgZone, OnDestroy, isDevMode} from '@angular/core';
 import {PlayerManagementService} from "./player-management.service";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Monster} from "../models/entity.model";
@@ -220,7 +220,8 @@ export class CombatManagerService implements OnDestroy {
     private encounterService: EncounterService,
     private gameEvents: GameEventsService,
     private lootRouter: LootRouterService,
-    private monsterSpawner: MonsterSpawnerService
+    private monsterSpawner: MonsterSpawnerService,
+    private ngZone: NgZone
   ) {
     this.tutorialSubscription = this.tutorialService.getCurrentTutorial().subscribe(tutorial => {
       this.tutorialActive = !!tutorial;
@@ -254,7 +255,28 @@ export class CombatManagerService implements OnDestroy {
     if (this.loopHandle !== undefined || this.destroyed) return;
     this.lastTickAt = Date.now();
     this.backlogSeconds = 0;
-    this.loopHandle = setInterval(() => this.tick(), LOOP_INTERVAL_MS);
+    // PERF-3: the timer runs outside the Angular zone so it does not trigger change detection by
+    // itself; renderSoon() re-enters the zone at most once per animation frame.
+    this.ngZone.runOutsideAngular(() => {
+      this.loopHandle = setInterval(() => {
+        this.tick();
+        this.renderSoon();
+      }, LOOP_INTERVAL_MS);
+    });
+  }
+
+  private renderPending = false;
+
+  /** Re-enter the zone (one change-detection pass) at most once per frame after a tick. */
+  private renderSoon(): void {
+    if (this.renderPending || this.destroyed) return;
+    this.renderPending = true;
+    const done = () => {
+      this.renderPending = false;
+      if (!this.destroyed) this.ngZone.run(() => undefined);
+    };
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(done);
+    else setTimeout(done, 16);
   }
 
   stopLoop(): void {
@@ -273,7 +295,7 @@ export class CombatManagerService implements OnDestroy {
   private later(fn: () => void, ms: number): void {
     const handle = setTimeout(() => {
       this.timers = this.timers.filter(t => t !== handle);
-      if (!this.destroyed) fn();
+      if (!this.destroyed) this.ngZone.run(fn);
     }, ms);
     this.timers.push(handle);
   }

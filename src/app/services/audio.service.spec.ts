@@ -1,3 +1,4 @@
+import { NgZone } from '@angular/core';
 import { Subject } from 'rxjs';
 import { AudioService, SoundKind } from './audio.service';
 import { GameEventsService } from './game-events.service';
@@ -23,7 +24,7 @@ describe('AudioService', () => {
     unlocked = new Subject();
     combat = { speed: 1, recentAttacks: [], recentAbilityEvents: [] };
     clock = 0;
-    svc = new TestAudio(events, { unlockedNow$: unlocked } as any, combat);
+    svc = new TestAudio(events, { unlockedNow$: unlocked } as any, combat, new NgZone({}));
     svc.now = () => clock;
   });
   afterEach(() => svc.ngOnDestroy());
@@ -33,7 +34,7 @@ describe('AudioService', () => {
     expect(svc.volume).toBe(0.4);
     svc.setEnabled(false); svc.setVolume(0.7);
     expect(JSON.parse(localStorage.getItem('idleRpg_audio')!)).toEqual({ enabled: false, volume: 0.7 });
-    const other = new TestAudio(events, { unlockedNow$: unlocked } as any, combat);
+    const other = new TestAudio(events, { unlockedNow$: unlocked } as any, combat, new NgZone({}));
     expect(other.enabled).toBeFalse();
     expect(other.volume).toBe(0.7);
     other.ngOnDestroy();

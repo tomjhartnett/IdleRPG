@@ -1,4 +1,4 @@
-import { Injectable, OnDestroy } from '@angular/core';
+import { Injectable, NgZone, OnDestroy } from '@angular/core';
 import { BehaviorSubject, Subscription } from 'rxjs';
 import { GameEventsService } from './game-events.service';
 import { AchievementService } from './achievement.service';
@@ -37,7 +37,8 @@ export class AudioService implements OnDestroy {
   constructor(
     events: GameEventsService,
     achievements: AchievementService,
-    private combat: CombatManagerService
+    private combat: CombatManagerService,
+    ngZone: NgZone
   ) {
     this.load();
     this.subs.add(events.events$.subscribe(e => this.onGameEvent(e)));
@@ -45,7 +46,8 @@ export class AudioService implements OnDestroy {
     if (typeof window !== 'undefined') {
       window.addEventListener('pointerdown', this.gestureHandler, true);
       window.addEventListener('keydown', this.gestureHandler, true);
-      this.timer = setInterval(() => this.poll(), POLL_MS);
+      // PERF-3: poll outside the zone; it only plays sounds and never needs change detection.
+      ngZone.runOutsideAngular(() => { this.timer = setInterval(() => this.poll(), POLL_MS); });
     }
   }
 
