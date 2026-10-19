@@ -60,6 +60,13 @@ describe('InventoryComponent', () => {
     expect(slots.length).toBe(14);
   });
 
+  it('announces an equip with a toast and slot flash', () => {
+    mockPlayerService.playerSet.slots.set('Head', { name: 'Iron Helm' } as Item);
+    mockPlayerService.playerSet.updateObservable.next(true);
+    expect(component.toast).toBe('Equipped Iron Helm (Head)');
+    expect(component.flashSlot).toBe('Head');
+  });
+
   it('reads equipped items from the player set by slot name', () => {
     const helm = { name: 'Test Helm' } as Item;
     mockPlayerService.playerSet.slots.set('Head', helm);

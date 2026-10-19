@@ -1,5 +1,6 @@
 import { trackByValue, trackByIndex } from '../track-by';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Optional } from '@angular/core';
+import { AudioService } from '../../services/audio.service';
 import { Subscription, interval } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
 import { AchievementService } from '../../services/achievement.service';
@@ -26,7 +27,7 @@ export class JournalComponent implements OnInit, OnDestroy {
   private feedbackTimer: ReturnType<typeof setTimeout> | null = null;
   private subs = new Subscription();
 
-  constructor(public bounties: BountyService, public achievements: AchievementService, public records: RecordsService) {}
+  constructor(public bounties: BountyService, public achievements: AchievementService, public records: RecordsService, @Optional() private audio?: AudioService) {}
 
   /** Fastest boss clears, by level ascending. */
   get bossTimes(): { level: number; seconds: number }[] {
@@ -69,7 +70,9 @@ export class JournalComponent implements OnInit, OnDestroy {
   claim(b: Bounty): void {
     const tiers = readyTiers(b);
     const r = rewardFor(b, Math.max(1, tiers));
-    if (this.bounties.claim(b.id)) this.say('Claimed ' + tiers + (tiers > 1 ? ' tiers' : ' tier') + ': ' + this.rewardText(r));
+    if (!this.bounties.claim(b.id)) return;
+    this.audio?.cue('bounty');
+    this.say('Claimed ' + tiers + (tiers > 1 ? ' tiers' : ' tier') + ': ' + this.rewardText(r));
   }
   // Claim every ready bounty at once.
   claimAll(): void {
@@ -78,6 +81,7 @@ export class JournalComponent implements OnInit, OnDestroy {
       const r = rewardFor(b, readyTiers(b));
       if (this.bounties.claim(b.id)) { n++; gold += r.gold ?? 0; credits += r.credits ?? 0; relicExp += r.relicExp ?? 0; setTokens += r.setTokens ?? 0; }
     }
+    if (n) this.audio?.cue('bounty');
     if (n) this.say('Claimed ' + n + ' bount' + (n > 1 ? 'ies' : 'y') + ': ' + this.rewardText({ gold, credits, relicExp, setTokens }));
   }
   reroll(b: Bounty): void {
