@@ -1727,10 +1727,10 @@
         "src/assets/gen/**",
         "tools/icons/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "Owner bug og_f6b71d2e; owner answered inb_bc62e772 (re-process in place, contact sheets). No new dependency: Playwright Chromium canvas. Approved dec_c8c6824e. Parked: lossless re-encode +177% bytes (3.5->9.8 MB); question to Jarvis. Script on w11/fu-69 (slot-1), assets not written. Unparked: lossless accepted (Jarvis dec_741431df)."
+      "notes": "Owner bug og_f6b71d2e; owner answered inb_bc62e772 (re-process in place, contact sheets). No new dependency: Playwright Chromium canvas. Approved dec_c8c6824e. Parked: lossless re-encode +177% bytes (3.5->9.8 MB); question to Jarvis. Script on w11/fu-69 (slot-1), assets not written. Unparked: lossless accepted (Jarvis dec_741431df). Merged 61c9969: medians after 0.2-0.4%, ng build OK; sheets .claude/worktrees/fu-69-sheets/ (before/after) and post-write/."
     },
     {
       "id": "fu-70",
