@@ -1444,7 +1444,7 @@
         "src/app/components/inventory/inventory.component.html",
         "src/app/components/inventory/inventory.component.css"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "notes": "From fu-46: RWD-5 and inventory item-tooltip wiring need player-stats and inventory files. Approved by Jarvis dec_17ff6937; w11 (player-stats/inventory overlap w8-w10).",
       "goalId": "g-audit"
