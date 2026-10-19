@@ -1677,7 +1677,7 @@
         "src/app/services/player-management.service.ts",
         "src/app/services/player-management-relic-bonus.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "notes": "From fu-40 handoff (latent bug kept as is). Fix: fresh relic block after noteReforgeRank. Approved by Jarvis dec_bb1e1a6e, w11 after fu-40. Lane in slot-11 (slot-7 switch refused by hook: wave/w9 checked out).",
       "after": [
