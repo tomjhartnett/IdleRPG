@@ -1693,7 +1693,7 @@
         "src/app/services/loot-router.service.spec.ts",
         "src/app/services/monster-spawner.service.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "notes": "From fu-40 handoff; cases listed there. Approved by Jarvis (with dec_bb1e1a6e): w10 after fu-40, test-only.",
       "after": [
