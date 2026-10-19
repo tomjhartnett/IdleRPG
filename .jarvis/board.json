@@ -119,7 +119,7 @@
       "id": "w12",
       "goalId": "g-audit",
       "index": 13,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -1372,7 +1372,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "id": "fu-48d",
       "waveId": "w12",
