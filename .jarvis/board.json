@@ -1032,7 +1032,7 @@
       "owns": [
         "src/app/components/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B29. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -1151,7 +1151,7 @@
         "src/app/services/monster-spawner.service.ts",
         "src/app/services/bonus-aggregator.service.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B36. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -1693,7 +1693,7 @@
         "src/app/services/loot-router.service.spec.ts",
         "src/app/services/monster-spawner.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From fu-40 handoff; cases listed there. Approved by Jarvis (with dec_bb1e1a6e): w10 after fu-40, test-only.",
       "after": [
