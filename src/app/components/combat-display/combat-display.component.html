@@ -16,9 +16,9 @@
         <img class="portrait" [src]="heroImage" alt="player">
       </app-floating-text>
       <div class="bar-wrap">
-        <div class="health-bar"><div class="red-bar" [style.transform]="barScale(playerHpPct)"></div>
+        <div class="health-bar" role="progressbar" aria-label="Player HP" aria-valuemin="0" [attr.aria-valuemax]="playerMaxHP" [attr.aria-valuenow]="playerCurrentHP"><div class="red-bar" [style.transform]="barScale(playerHpPct)"></div>
           <span class="bar-text">{{ playerCurrentHP | compactNumber }} / {{ playerMaxHP | compactNumber }}</span></div>
-        <div class="mana-bar"><div class="blue-bar" [style.transform]="barScale(playerManaPct)"></div>
+        <div class="mana-bar" role="progressbar" aria-label="Player mana" aria-valuemin="0" [attr.aria-valuemax]="playerMaxMana" [attr.aria-valuenow]="playerCurrentMana"><div class="blue-bar" [style.transform]="barScale(playerManaPct)"></div>
           <span class="bar-text">{{ playerCurrentMana | compactNumber }} / {{ playerMaxMana | compactNumber }}</span></div>
         <div class="status-row" aria-label="Status effects"><img *ngFor="let s of playerStatuses; trackBy: trackStatus" class="status-icon" [src]="statusIcon(s)" [title]="s" [alt]="s" width="16" height="16"></div>
       </div>
@@ -48,7 +48,7 @@
         <img class="portrait" [src]="monsterPortrait" [style.border-color]="frameColor" [alt]="monsterName">
       </app-floating-text>
       <div class="bar-wrap">
-        <div class="health-bar"><div class="red-bar" [style.transform]="barScale(monsterHpPct)"></div>
+        <div class="health-bar" role="progressbar" aria-label="Monster HP" aria-valuemin="0" [attr.aria-valuemax]="monsterMaxHP" [attr.aria-valuenow]="monsterCurrentHP"><div class="red-bar" [style.transform]="barScale(monsterHpPct)"></div>
           <span class="bar-text">{{ monsterCurrentHP | compactNumber }} / {{ monsterMaxHP | compactNumber }}</span></div>
         <div class="level-text">Level {{ monsterLevel }}</div>
         <div class="status-row" aria-label="Status effects"><img *ngFor="let s of monsterStatuses; trackBy: trackStatus" class="status-icon" [src]="statusIcon(s)" [title]="s" [alt]="s" width="16" height="16"></div>

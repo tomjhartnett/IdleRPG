@@ -168,7 +168,8 @@ app-floating-text { flex: none; margin-top: 4px; }
 }
 
 /* Item filter: fixed-height region under the card, scrolls inside */
-.filter-area { min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.filter-area { min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; }
+.filter-area app-item-filter { display: block; min-width: 0; max-width: 100%; }
 
 /* Tall screens (1080p): a taller card and log, like master's 1920 layout; portraits stay 100x100 */
 @media (min-height: 900px) {
