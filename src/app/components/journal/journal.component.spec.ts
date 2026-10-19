@@ -1,3 +1,4 @@
+import { AudioService } from '../../services/audio.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
@@ -27,7 +28,8 @@ describe('JournalComponent records and titles', () => {
       providers: [
         { provide: BountyService, useValue: bounties },
         { provide: AchievementService, useValue: achievements },
-        { provide: RecordsService, useValue: records }
+        { provide: RecordsService, useValue: records },
+        { provide: AudioService, useValue: jasmine.createSpyObj('AudioService', ['cue']) }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
@@ -88,7 +90,7 @@ describe('JournalComponent records and titles', () => {
   });
 
   it('claim fires the bounty cue', () => {
-    const audio = jasmine.createSpyObj('AudioService', ['cue']);
+    const audio = TestBed.inject(AudioService) as jasmine.SpyObj<AudioService>;
     (c as any).audio = audio;
     const b: any = { id: 'x', kind: 'kill', description: 'Slay', target: 5, progress: 10, daily: false, reward: { gold: 50, credits: 0, setTokens: 0, relicExp: 0 } };
     (c.bounties as any).claim = jasmine.createSpy('claim').and.returnValue(true);
