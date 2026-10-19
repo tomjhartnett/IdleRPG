@@ -1577,7 +1577,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-42: bars live in combat-display, outside its owns. Approved with fu-61 folded in (Jarvis dec_adcb7b3b), w9.",
+      "notes": "From fu-42: bars live in combat-display, outside its owns. Approved with fu-61 folded in (Jarvis dec_adcb7b3b), w9. First commit 1bc5b69 merged into wave/w9; banner rule missing, lane sent back.",
       "after": [
         "fu-42",
         "fu-25"
@@ -1597,6 +1597,21 @@
       "notes": "From fu-25 (w8). Same file as fu-60: runs after it. Folded into fu-60 (Jarvis dec_adcb7b3b).",
       "after": [
         "fu-25",
+        "fu-60"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-62",
+      "waveId": "w11",
+      "title": "fu-25 remainder (b): item-filter fixed 112/150px widths crowd the combat filter row",
+      "owns": [
+        "src/app/components/item-filter/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "From fu-60. Approved by Jarvis dec_3f9d3d91, w11 (fu-42 owns item-filter in w9; fu-33 owns all components in w10).",
+      "after": [
         "fu-60"
       ],
       "goalId": "g-audit"
