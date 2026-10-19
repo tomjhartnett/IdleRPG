@@ -82,5 +82,5 @@
 </div>
 
 <!-- Hover tooltip area (external, shows when hovering items) -->
-<app-tooltip *ngIf="hoveredItem" [item]="hoveredItem" [showPercents]="showPercents" [mouseX]="tooltipX" [mouseY]="tooltipY"></app-tooltip>
+<app-tooltip *ngIf="hoveredItem && shouldShowComparison" [item]="hoveredItem" [showPercents]="showPercents" [mouseX]="tooltipX" [mouseY]="tooltipY"></app-tooltip>
 

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
@@ -8,7 +8,7 @@ import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
   templateUrl: './player-info-panel.component.html',
   styleUrls: ['./player-info-panel.component.css']
 })
-export class PlayerInfoPanelComponent {
+export class PlayerInfoPanelComponent implements OnChanges {
   @Input() rewardItem: Item | null | undefined = null;
   @Input() rewardEquivalent: Item | null | undefined = null;
   @Input() combatActive: boolean = true;
@@ -24,6 +24,11 @@ export class PlayerInfoPanelComponent {
   hoveredItem: Item | null | undefined = null;
 
   constructor(private lootFeed: LootFeedService) {}
+
+  // The hovered box can leave the DOM under a still pointer (no mouseleave fires), so drop the hover when its inputs move.
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['rewardItem'] || changes['rewardEquivalent'] || changes['combatActive']) this.hoveredItem = null;
+  }
 
   /** Outcome text when the newest feed entry for this prize was already settled automatically (RWD-2), else ''. */
   get autoHandled(): string {

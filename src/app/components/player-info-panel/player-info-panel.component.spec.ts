@@ -1,0 +1,72 @@
+import { Component, Input, NO_ERRORS_SCHEMA, SimpleChange } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { PlayerInfoPanelComponent } from './player-info-panel.component';
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
+import { RarityColorPipe, RarityLabelPipe } from '../../pipes/rarity.pipes';
+import { ItemGeneratorService } from '../../services/item-generator.service';
+import { Item } from '../../models/item.model';
+
+@Component({ selector: 'app-tooltip', template: '' })
+class StubTooltipComponent { @Input() item: any; @Input() showPercents: any; @Input() mouseX: any; @Input() mouseY: any; }
+
+describe('PlayerInfoPanelComponent hover tooltip', () => {
+  let fixture: ComponentFixture<PlayerInfoPanelComponent>;
+  let c: PlayerInfoPanelComponent;
+  let a: Item;
+  let b: Item;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [PlayerInfoPanelComponent, StubTooltipComponent, CompactNumberPipe, RarityColorPipe, RarityLabelPipe],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+    const gen = TestBed.inject(ItemGeneratorService);
+    a = gen.generateItem(5, 'Common', 'Head');
+    b = gen.generateItem(6, 'Common', 'Head');
+    fixture = TestBed.createComponent(PlayerInfoPanelComponent);
+    c = fixture.componentInstance;
+    c.rewardItem = a;
+    c.rewardEquivalent = null;
+    c.combatActive = false;
+    c.playerCurrentHP = 10;
+    fixture.detectChanges();
+  });
+
+  const tooltip = () => fixture.debugElement.query(By.css('app-tooltip'));
+  const hover = () => {
+    fixture.debugElement.query(By.css('.item-box')).triggerEventHandler('mouseenter', {});
+    fixture.detectChanges();
+  };
+  // Mimics the parent changing an input binding.
+  const change = (prop: 'rewardItem' | 'rewardEquivalent' | 'combatActive', value: any) => {
+    const previousValue = (c as any)[prop];
+    (c as any)[prop] = value;
+    c.ngOnChanges({ [prop]: new SimpleChange(previousValue, value, false) });
+    fixture.detectChanges();
+  };
+
+  it('shows the tooltip while hovering the reward', () => {
+    hover();
+    expect(tooltip()).toBeTruthy();
+  });
+
+  it('drops the tooltip when combat restarts under the pointer', () => {
+    hover();
+    change('combatActive', true);
+    expect(tooltip()).toBeNull();
+  });
+
+  it('drops the tooltip when the reward changes under the pointer', () => {
+    hover();
+    change('rewardItem', b);
+    expect(tooltip()).toBeNull();
+  });
+
+  it('hides the tooltip whenever the comparison is hidden, even without an input change event', () => {
+    hover();
+    c.combatActive = true;
+    fixture.detectChanges();
+    expect(tooltip()).toBeNull();
+  });
+});
