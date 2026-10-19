@@ -1575,9 +1575,9 @@
         "src/app/components/combat-display/combat-display.component.ts",
         "src/app/components/combat-display/combat-display.component.css"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-42: bars live in combat-display, outside its owns. Approved with fu-61 folded in (Jarvis dec_adcb7b3b), w9. First commit 1bc5b69 merged into wave/w9; banner rule missing, lane sent back.",
+      "notes": "From fu-42: bars live in combat-display, outside its owns. Approved with fu-61 folded in (Jarvis dec_adcb7b3b), w9. First commit 1bc5b69 merged into wave/w9; banner rule missing, lane sent back. Banner fix 9cf8a04 merged into wave/w9.",
       "after": [
         "fu-42",
         "fu-25"
