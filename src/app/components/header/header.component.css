@@ -199,3 +199,10 @@
 /* fu-24 (B20): the next-goal pill never overflows the header; it is dropped when the row is tight. */
 .header-container .right-section app-next-goal { overflow: hidden; max-width: 100%; }
 @media (max-width: 1000px) { .header-container .right-section app-next-goal { display: none; } }
+
+/* fu-71: the mute button (fu-47) widened the right section; tighten the nav at laptop widths so nothing overlaps. */
+@media (max-width: 1399px) {
+  .header-container .left-section { gap: 4px; }
+  .header-container .left-section .icon-buttons { padding: 0 4px; gap: 2px; }
+  .header-container .right-section { gap: 8px; }
+}
