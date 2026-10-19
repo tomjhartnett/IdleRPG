@@ -195,3 +195,7 @@
 .header-container .left-section .icon-buttons .lock-level {
   position: absolute; right: 2px; bottom: 1px; margin: 0; font-size: 9px; line-height: 1; pointer-events: none;
 }
+
+/* fu-24 (B20): the next-goal pill never overflows the header; it is dropped when the row is tight. */
+.header-container .right-section app-next-goal { overflow: hidden; max-width: 100%; }
+@media (max-width: 1000px) { .header-container .right-section app-next-goal { display: none; } }
