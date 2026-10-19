@@ -5,16 +5,18 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w8 ON MASTER, w9 running (2026-10-18). START HERE
+## w9 READY-TO-MERGE, w9b gating (2026-10-18). START HERE
 
-- **Main: master = 65d376c (w8)**, ff from 4d2bf7f (`git fetch . wave/w8:master`, Jarvis "merge approved for w8"), gate EXIT 0 at 65d376c (1362 SUCCESS, 47 skipped; e2e 75/75), no re-gate.
-- **wave/w8 = 65d376c: gate EXIT 0** (1362 SUCCESS, 47 skipped; slot-7), **e2e 75/75** (slot-1, log
-  .claude/worktrees/e2e-w8-65d376c.log). On master. Lane branches lane/fu-24, -42, -60 renamed w9/fu-*.
-- **wave/w9** cut from 65d376c (slot-7 has it checked out). Merged: fu-42 (34e966e), fu-24 (1a0369a via 569d2ac; Q-1 b
-  notice under 900px; the 640px/200%-zoom point was filed as an idea), fu-60 (1bc5b69 + 9cf8a04; fu-61 folded in per
-  dec_adcb7b3b). Running: fu-57 (slot-3, lane/fu-57, Sonnet high, sim candidates). w9 gate not yet run.
-- Follow-ups: fu-62 (item-filter 112/150px widths) approved in w11 (dec_3f9d3d91).
-- Pool note: while a gate runs the hook refuses all new heavy work (lanes too); e2e does not block lanes.
-- Next: fu-57 hands back -> review, merge, gate wave/w9 once, then e2e, then report ready-to-merge (against master). Then w10 (fu-33, fu-40, fu-54) cut from wave/w9.
-- Slots: slot-1 detached 65d376c, slot-2 lane/fu-24, slot-3 lane/fu-57, slot-4 lane/fu-42, slot-5 lane/fu-60, slot-7
-  wave/w9, slot-9 wave/w8, others as before. Leftovers: none new. scratch-menu.log stays in root (dec_38650474).
+- **Main: master = 65d376c (w8)**, gate EXIT 0 at 65d376c (1362 SUCCESS; e2e 75/75).
+- **wave/w9 = f359851: gate EXIT 0** (1366 SUCCESS; slot-7), **e2e 78/78** (slot-1, log .claude/worktrees/e2e-w9-f359851.log).
+  ready-to-merge reported against master, push off. Tasks: fu-42, fu-24 (Q-1 b notice under 900px), fu-60 (fu-61 folded),
+  fu-57 (Frost Nova; mage median 665 -> 431, warrior 293), fu-63 (owner bug og_eb7d74d2: stuck reward tooltip).
+  On "merge approved for w9": `git fetch . wave/w9:master`, no re-gate, board w9 done, report wave-done.
+- **wave/w9b** (new wave, Jarvis dec_38b134f2, before w10) = 381af3a: fu-64 (inventory tooltip follows hovered slot,
+  owner bug part b) + wave/w9 merged in. Gate running in slot-9 (log .claude/worktrees/gate-w9b-381af3a.log), then e2e in
+  slot-1; report ready-to-merge at once after w9 is on master (owner fast-lane).
+- Then w10 (fu-33, fu-40, fu-54) cut from wave/w9b. w11: fu-47, fu-51, fu-62; w12: fu-48d.
+- Ideas filed: 640px/200%-zoom threshold; mage gap is boss-gate luck (needs survivability lever).
+- Known flake: layout.spec "no page scroll, combat screen, in combat" at 1920 (scrollWidth ~1962), seen in w7 and w9 runs.
+- Slots: slot-1 detached f359851, slot-2 w9/fu-24, slot-3 w9/fu-57, slot-4 w9b/fu-64, slot-5 w9/fu-63, slot-7 wave/w9,
+  slot-9 wave/w9b, others as before. Leftovers: none new. scratch-menu.log stays in root (dec_38650474). Push off.
