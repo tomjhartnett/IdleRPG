@@ -1743,6 +1743,23 @@
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "Owner bug og_c01032ef. Bisect: first bad a8e86b6 (B16). Shots and revert option in .claude/worktrees/regress-1k/REPORT.md (Bisect). Approved as the fix (Jarvis dec_a6013f46). Lane in slot-6. tsc OK, spec 9/9, after-shots regress-1k/shots/fu-70/<viewport>/ (before: shots/5934791/)."
+    },
+    {
+      "id": "fu-71",
+      "waveId": "w11",
+      "goalId": "g-audit",
+      "title": "Fix w11 e2e regression: header overflows at 1280x720 (fu-47 mute button), flow:19 + layout:104",
+      "owns": [
+        "src/app/components/header/header.component.css",
+        "src/app/components/header/header.component.html",
+        "e2e/test-results/**"
+      ],
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "fu-47"
+      ],
+      "notes": "Approved in the Jarvis w11 resume job (fix the wave/w11 e2e regression via a lane). Lane in slot-11."
     }
   ]
 }
