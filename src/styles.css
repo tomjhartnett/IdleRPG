@@ -2,6 +2,23 @@
 
 /* CSS Variables for Theme */
 :root {
+  /* Z-index scale */
+  --z-raised: 5;
+  --z-header: 1000;
+  --z-popover: 1100;
+  --z-panel: 900;
+  --z-modal: 1000;
+  --z-modal-top: 1001;
+  --z-tooltip-fixed: 10000;
+  --z-notification: 10001;
+  --z-banner: 11000;
+  --z-modal-backdrop: 12000;
+  --z-tooltip: 99999;
+  --z-tutorial: 100000;
+  --z-tutorial-spotlight: 100001;
+  --z-tutorial-popup: 100002;
+  --z-tutorial-top: 100003;
+
   /* Primary Colors */
   --primary: #1e3a8a;
   --primary-light: #3b82f6;

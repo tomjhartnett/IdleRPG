@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 100000;
+  z-index: var(--z-tutorial);
   pointer-events: none;
 }
 
@@ -22,7 +22,7 @@
   position: fixed;
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
   border-radius: 8px;
-  z-index: 100001;
+  z-index: var(--z-tutorial-spotlight);
   pointer-events: none;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -42,7 +42,7 @@
   box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.5) !important;
   border: 2px solid rgba(59, 130, 246, 0.9) !important;
   position: relative !important;
-  z-index: 100000 !important;
+  z-index: var(--z-tutorial) !important; /* must beat the targeted element's own styles */
 }
 
 @keyframes tutorial-pulse {
@@ -58,7 +58,7 @@
   position: fixed;
   font-size: 32px;
   color: var(--primary);
-  z-index: 100002;
+  z-index: var(--z-tutorial-popup);
   animation: bounce 1s ease-in-out infinite;
   pointer-events: none;
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
@@ -90,7 +90,7 @@
   min-width: min(300px, calc(100vw - 16px));
   max-height: calc(100vh - 16px);
   overflow-y: auto;
-  z-index: 100003;
+  z-index: var(--z-tutorial-top);
   pointer-events: auto;
   animation: fadeInScale 0.3s ease-out;
 }

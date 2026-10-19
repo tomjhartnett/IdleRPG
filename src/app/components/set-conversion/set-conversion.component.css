@@ -26,11 +26,11 @@
 }
 
 .set-header.complete {
-  border-bottom-color: #22c55e;
+  border-bottom-color: var(--uncommon);
 }
 
 .complete-badge {
-  background: #22c55e;
+  background: var(--uncommon);
   color: white;
   padding: 6px 12px;
   border-radius: 16px;
@@ -65,7 +65,7 @@
 }
 
 .item-container.owned {
-  border: 3px solid #22c55e;
+  border: 3px solid var(--uncommon);
   background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, var(--bg-secondary) 100%);
 }
 
@@ -92,7 +92,7 @@
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 1000;
+  z-index: var(--z-modal);
   margin-top: 8px;
 }
 
@@ -170,9 +170,9 @@
 }
 
 .bonus-item.active-bonus {
-  color: #22c55e;
+  color: var(--uncommon);
   font-weight: bold;
-  border-left-color: #22c55e;
+  border-left-color: var(--uncommon);
   background: rgba(34, 197, 94, 0.1);
   padding: 4px;
   padding-left: var(--spacing-sm);
@@ -225,7 +225,7 @@
 .mastery-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .mastery-bar { flex: 0 0 160px; height: 8px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
 .mastery-fill { height: 100%; background: #a78bfa; }
-.ancient-text { color: #facc15; }
+.ancient-text { color: var(--legendary); }
 
 .sets-tabs { display: flex; gap: 8px; }
 .set-toggle { cursor: pointer; }

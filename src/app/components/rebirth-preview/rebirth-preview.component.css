@@ -5,10 +5,10 @@
   top: 64px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 900;
+  z-index: var(--z-panel);
   background: var(--bg-secondary, #1e293b);
-  border: 1px solid #22c55e;
-  border-left: 4px solid #22c55e;
+  border: 1px solid var(--uncommon);
+  border-left: 4px solid var(--uncommon);
   border-radius: var(--border-radius, 6px);
   padding: 12px 16px;
   min-width: 340px;
@@ -16,8 +16,8 @@
 }
 
 .recovery-banner.slower {
-  border-color: #f59e0b;
-  border-left-color: #f59e0b;
+  border-color: var(--accent);
+  border-left-color: var(--accent);
 }
 
 .recovery-headline {
@@ -27,11 +27,11 @@
 }
 
 .recovery-headline strong {
-  color: #22c55e;
+  color: var(--uncommon);
 }
 
 .recovery-banner.slower .recovery-headline strong {
-  color: #f59e0b;
+  color: var(--accent);
 }
 
 .recovery-detail {
@@ -61,7 +61,7 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
-  z-index: 1000;
+  z-index: var(--z-modal);
 }
 
 .rebirth-panel {
@@ -69,7 +69,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 1001;
+  z-index: var(--z-modal-top);
   width: min(560px, 92vw);
   max-height: 88vh;
   overflow-y: auto;
@@ -120,7 +120,7 @@
 }
 
 .headline-col.gain .headline-value {
-  color: #22c55e;
+  color: var(--uncommon);
 }
 
 .headline-arrow {
@@ -131,7 +131,7 @@
 .delta {
   font-size: 13px;
   margin-left: 6px;
-  color: #22c55e;
+  color: var(--uncommon);
 }
 
 /* Recovery expectation */
@@ -187,7 +187,7 @@
   letter-spacing: 0.04em;
 }
 
-.rebirth-column.keep h3 { color: #22c55e; }
+.rebirth-column.keep h3 { color: var(--uncommon); }
 .rebirth-column.lose h3 { color: #f87171; }
 
 .rebirth-column ul {
@@ -247,14 +247,14 @@
 .rebirth-locked {
   margin-bottom: 18px;
   padding: 12px 16px;
-  border: 1px solid #f59e0b;
-  border-left: 4px solid #f59e0b;
+  border: 1px solid var(--accent);
+  border-left: 4px solid var(--accent);
   border-radius: var(--border-radius, 6px);
   background: rgba(245, 158, 11, 0.08);
 }
 
 .locked-title {
-  color: #f59e0b;
+  color: var(--accent);
   font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;

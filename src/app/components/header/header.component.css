@@ -7,7 +7,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: var(--z-header);
   min-height: 56px;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .settings-wrap { position: relative; }
-.settings-popover { position: absolute; right: 0; top: 48px; z-index: 1100; background: var(--bg-secondary); border: 1px solid var(--primary); border-radius: var(--border-radius-sm); padding: 10px 14px; box-shadow: var(--shadow-md); white-space: nowrap; font-size: 13px; color: var(--text-secondary); }
+.settings-popover { position: absolute; right: 0; top: 48px; z-index: var(--z-popover); background: var(--bg-secondary); border: 1px solid var(--primary); border-radius: var(--border-radius-sm); padding: 10px 14px; box-shadow: var(--shadow-md); white-space: nowrap; font-size: 13px; color: var(--text-secondary); }
 .settings-popover label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .settings-popover input { accent-color: var(--primary); }
 @media (max-width: 768px) {
