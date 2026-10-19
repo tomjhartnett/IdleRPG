@@ -89,7 +89,10 @@ export class InventoryComponent implements OnInit, OnDestroy {
   ) {
     this.inventoryObservable = this.playerManagementService.playerSet.updateObservable;
     // Store the subscription, not the observable
-    this.subscription = this.inventoryObservable.subscribe(() => this._changeDetectorRef.markForCheck());
+    this.subscription = this.inventoryObservable.subscribe(() => {
+      this.refreshHover();
+      this._changeDetectorRef.markForCheck();
+    });
   }
 
   ngOnInit(): void {
@@ -100,7 +103,11 @@ export class InventoryComponent implements OnInit, OnDestroy {
     this.subscription.unsubscribe();
   }
 
-  setHoverItem(item: Item | undefined) {
+  /** Slot under the pointer or focus; the tooltip follows this slot when its item changes. */
+  private hoverSlot: string | null = null;
+
+  setHoverItem(item: Item | undefined, slotName?: string) {
+    if (slotName !== undefined) this.hoverSlot = slotName;
     if (item) {
       this.playerManagementService._hoverItem = item;
       this.playerManagementService.showTooltip = true;
@@ -108,6 +115,18 @@ export class InventoryComponent implements OnInit, OnDestroy {
   }
 
   removeHoverItem() {
+    this.hoverSlot = null;
     this.playerManagementService.showTooltip = false;
+  }
+
+  private refreshHover(): void {
+    if (this.hoverSlot === null) return;
+    const item = this.slots.get(this.hoverSlot);
+    if (item) {
+      this.playerManagementService._hoverItem = item;
+      this.playerManagementService.showTooltip = true;
+    } else {
+      this.playerManagementService.showTooltip = false;
+    }
   }
 }

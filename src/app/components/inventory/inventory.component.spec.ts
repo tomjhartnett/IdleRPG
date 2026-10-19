@@ -84,4 +84,36 @@ describe('InventoryComponent', () => {
     mockPlayerService.playerSet.updateObservable.next(true);
     expect(cdr.markForCheck).toHaveBeenCalled();
   });
+
+  it('refreshes the tooltip when the hovered slot item changes under the pointer', () => {
+    const a = { name: 'Old' } as Item;
+    const b = { name: 'New' } as Item;
+    mockPlayerService.playerSet.slots.set('Head', a);
+    component.setHoverItem(a, 'Head');
+    mockPlayerService.playerSet.slots.set('Head', b);
+    mockPlayerService.playerSet.updateObservable.next(true);
+    expect(mockPlayerService._hoverItem).toBe(b);
+    expect(mockPlayerService.showTooltip).toBeTrue();
+  });
+
+  it('shows the tooltip when an empty hovered slot receives an item, and hides it when emptied', () => {
+    const b = { name: 'New' } as Item;
+    component.setHoverItem(undefined, 'Neck');
+    mockPlayerService.playerSet.slots.set('Neck', b);
+    mockPlayerService.playerSet.updateObservable.next(true);
+    expect(mockPlayerService._hoverItem).toBe(b);
+    expect(mockPlayerService.showTooltip).toBeTrue();
+    mockPlayerService.playerSet.slots.delete('Neck');
+    mockPlayerService.playerSet.updateObservable.next(true);
+    expect(mockPlayerService.showTooltip).toBeFalse();
+  });
+
+  it('does not touch the tooltip after the pointer left the slot', () => {
+    const a = { name: 'Old' } as Item;
+    component.setHoverItem(a, 'Head');
+    component.removeHoverItem();
+    mockPlayerService.playerSet.slots.set('Head', { name: 'New' } as Item);
+    mockPlayerService.playerSet.updateObservable.next(true);
+    expect(mockPlayerService.showTooltip).toBeFalse();
+  });
 });
