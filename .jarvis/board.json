@@ -1700,6 +1700,22 @@
         "fu-40"
       ],
       "goalId": "g-audit"
+    },
+    {
+      "id": "fu-68",
+      "waveId": "w11",
+      "title": "B29 remainder (PERF-3): combat loop and audio poll outside Angular zone (fu-33 split-off)",
+      "owns": [
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/audio.service.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From fu-33 handoff: PERF-3 runOutsideAngular needs service files.",
+      "after": [
+        "fu-40"
+      ],
+      "goalId": "g-audit"
     }
   ]
 }
