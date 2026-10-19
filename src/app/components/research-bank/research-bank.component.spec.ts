@@ -65,6 +65,17 @@ describe('ResearchBankComponent', () => {
     expect(component.getNextBonus('treasureHunter')).toBe(10);
   });
 
+  it('purchase cue fires only on success', () => {
+    const audio = jasmine.createSpyObj('AudioService', ['cue']);
+    (component as any).audio = audio;
+    playerService.purchaseResearchUpgrade.and.returnValue(false);
+    component.purchaseUpgrade('combatMastery');
+    expect(audio.cue).not.toHaveBeenCalled();
+    playerService.purchaseResearchUpgrade.and.returnValue(true);
+    component.purchaseUpgrade('combatMastery');
+    expect(audio.cue).toHaveBeenCalledWith('purchase');
+  });
+
   it('gives feedback on purchase success and failure', () => {
     playerService.purchaseResearchUpgrade.and.returnValue(true);
     component.purchaseUpgrade('combatMastery');

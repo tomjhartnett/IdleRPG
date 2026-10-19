@@ -1,4 +1,5 @@
 import { trackByIndex } from '../track-by';
+import { AudioService } from '../../services/audio.service';
 import {Component, OnDestroy, OnInit, Optional} from '@angular/core';
 import {Relic, RelicManagerService, SECOND_SLOT_REFORGE_RANK, AWAKEN_BONUS_PER_LEVEL} from "../../services/relic-manager.service";
 import {PlayerManagementService} from "../../services/player-management.service";
@@ -19,7 +20,7 @@ export class RelicPageComponent implements OnInit, OnDestroy {
   readonly awakenPct = AWAKEN_BONUS_PER_LEVEL * 100;
   private subs = new Subscription();
 
-  constructor(private relicService: RelicManagerService, @Optional() private playerService?: PlayerManagementService) {}
+  constructor(private relicService: RelicManagerService, @Optional() private playerService?: PlayerManagementService, @Optional() private audio?: AudioService) {}
 
   get allAscended(): boolean { return this.relics.length > 0 && this.relics.every(r => r.ascended); }
   get peakLevel(): number {
@@ -83,6 +84,7 @@ export class RelicPageComponent implements OnInit, OnDestroy {
       this.notice = r.name + ' unequipped. It keeps its XP but gains none while idle.';
     } else {
       this.relicService.equipRelic(r.id);
+      this.audio?.cue('relicEquip');
       this.notice = r.name + ' equipped. Only equipped relics gain XP.';
     }
   }
@@ -92,6 +94,7 @@ export class RelicPageComponent implements OnInit, OnDestroy {
     this.confirmingId = null;
     if (!r.ascended && this.secondSlotUnlocked) {
       this.relicService.equipRelic(r.id, 2);
+      this.audio?.cue('relicEquip');
       this.notice = r.name + ' equipped in slot 2. Only equipped relics gain XP.';
     }
   }

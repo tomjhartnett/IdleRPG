@@ -97,3 +97,5 @@
 .undo-equip:disabled { cursor: default; }
 /* Scroll affordance: the stat list scrolls inside its box (ITEM-5). */
 .stat-container { scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
+
+.skill-note { color: gold; margin-left: 4px; }

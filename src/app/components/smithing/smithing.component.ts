@@ -1,7 +1,8 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Optional } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
+import { AudioService } from '../../services/audio.service';
 import {PrestigeService} from "../../services/prestige.service";
 import {reinforceCost} from "../../engine/economy";
 
@@ -33,7 +34,7 @@ export class SmithingComponent implements OnInit {
     return [allItems.slice(0, 7), allItems.slice(7, 14)];
   }
 
-  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService) {}
+  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService, @Optional() private audio?: AudioService) {}
 
   ngOnInit(): void {
   }
@@ -223,6 +224,7 @@ export class SmithingComponent implements OnInit {
     if (!item) return;
     const n = this.upgradeSelectedItemBy(count);
     if (n > 0) {
+      this.audio?.cue('purchase');
       this.feedback = `${item.name} upgraded to +${item.reinforceLevel} (${n} ${n === 1 ? 'level' : 'levels'}).`;
     } else {
       this.feedback = `Not enough gold to upgrade ${item.name}.`;

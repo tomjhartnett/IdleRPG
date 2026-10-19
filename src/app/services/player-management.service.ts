@@ -707,13 +707,12 @@ export class PlayerManagementService {
   /** Rebuild the relic block from scratch: the equipped relic plus every ascended one, at current levels. */
   private updatePlayerRelicBonuses() {
     const player = this.player;
-    player.relicBonuses = {};
-
     // Main-hand reforge rank gates the second relic slot (the highest ever is remembered).
     const mainHand = player.inventorySet.slots.get('Main Hand');
     this.relicService.noteReforgeRank(mainHand?.reforgeRank ?? 0);
-    // Read the block after noteReforgeRank: its change event can rebuild every block first.
-    this.bonusAggregator.relicBonuses(this.relicService.getActiveRelics(), player.relicBonuses);
+    // Build a fresh block after noteReforgeRank: its change event re-runs updateAllBonuses,
+    // which fills player.relicBonuses; adding to that block would count relics twice.
+    player.relicBonuses = this.bonusAggregator.relicBonuses(this.relicService.getActiveRelics());
   }
 
   undoEquip() {

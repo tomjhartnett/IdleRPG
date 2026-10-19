@@ -109,6 +109,9 @@
       <input type="checkbox" data-test="fast-toggle" role="switch" [checked]="fastModeOn" [attr.aria-pressed]="fastModeOn" (change)="toggleFast()" />
       Fast (dev)
     </label>
+    <button class="icon-buttons mute-button" type="button" data-test="mute-toggle" (click)="audio.toggleMute()" [attr.aria-pressed]="(audio.enabled$ | async) === false" [attr.aria-label]="(audio.enabled$ | async) ? 'Mute sound' : 'Unmute sound'" [title]="(audio.enabled$ | async) ? 'Mute sound' : 'Unmute sound'">
+      <mat-icon>{{ (audio.enabled$ | async) ? 'volume_up' : 'volume_off' }}</mat-icon>
+    </button>
     <div class="settings-wrap">
       <button class="icon-buttons settings-button" type="button" (click)="toggleSettings()" aria-label="Settings" title="Settings" aria-haspopup="true" [attr.aria-expanded]="settingsOpen">
         <mat-icon>settings</mat-icon>

@@ -84,4 +84,15 @@ describe('PlayerStatsComponent', () => {
     expect(component.restedPercent).toBeLessThanOrEqual(100 - 19);
     rested = 0;
   });
+
+  it('shows unspent skill points and a note when they increase', () => {
+    mockPlayer.skillPoints = 0;
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.skill-points')).toBeNull();
+    mockPlayer.skillPoints = 1;
+    fixture.detectChanges();
+    const row = (fixture.nativeElement as HTMLElement).querySelector('.skill-points');
+    expect(row?.textContent).toContain('Skill points: 1');
+    expect(component.skillNote).toBe('+1 skill point');
+  });
 });

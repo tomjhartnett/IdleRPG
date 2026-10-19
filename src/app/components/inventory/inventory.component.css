@@ -34,3 +34,38 @@
   .columns { flex-direction: row; flex-wrap: wrap; gap: 4px; flex: 1 1 200px; min-width: 0; height: auto; overflow: visible; }
   :host, .block, .main { height: auto; }
 }
+
+.block { position: relative; }
+
+.equip-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  z-index: 5;
+  max-width: 100%;
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--border-radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+}
+.equip-toast:not(:empty) { animation: toast-in 2.2s ease-out forwards; }
+
+:host ::ng-deep app-inventory-slot.flash .slot { animation: slot-flash 0.9s ease-out; }
+
+@keyframes toast-in { 0% { opacity: 0; } 10%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes slot-flash {
+  0% { box-shadow: 0 0 0 3px gold, 0 0 12px gold; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .equip-toast:not(:empty) { animation: none; opacity: 1; }
+  :host ::ng-deep app-inventory-slot.flash .slot { animation: none; box-shadow: 0 0 0 2px gold; }
+}

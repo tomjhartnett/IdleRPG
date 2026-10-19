@@ -9,6 +9,8 @@
       </div>
       <div class="stat-row xp-text">XP {{fmtXp(currentXP)}} / {{fmtXp(xpToNextLevel)}} ({{xpPercent}}%)
         <span class="rested-tag" *ngIf="restedXp > 0" title="Rested XP gives bonus XP on kills until used up">Rested +{{restedXp | compactNumber}}</span></div>
+      <div class="stat-row skill-points" *ngIf="skillPoints > 0 || skillNote">Skill points: {{skillPoints | compactNumber}}
+        <span class="skill-note" role="status">{{skillNote}}</span></div>
       <div class="stat-row">Gold: {{goldValue | compactNumber}}</div>
     </section>
 

@@ -90,8 +90,10 @@ export class InventoryComponent implements OnInit, OnDestroy {
     private _changeDetectorRef: ChangeDetectorRef
   ) {
     this.inventoryObservable = this.playerManagementService.playerSet.updateObservable;
+    this.snapshotSlots();
     // Store the subscription, not the observable
     this.subscription = this.inventoryObservable.subscribe(() => {
+      this.detectEquip();
       this.refreshHover();
       this._changeDetectorRef.markForCheck();
     });
@@ -100,9 +102,44 @@ export class InventoryComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
   }
 
+  // Slot that just changed (brief flash) and the short "Equipped ..." note; both are cosmetic.
+  flashSlot: string | null = null;
+  toast = '';
+  private lastItems = new Map<string, Item | undefined>();
+  private toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+  private snapshotSlots(): void {
+    this.lastItems = new Map();
+    for (const n of [...this.leftSlots, ...this.rightSlots]) this.lastItems.set(n, this.slots.get(n));
+  }
+
+  // Compare slots with the last snapshot; a slot that now holds a different item was just equipped.
+  private detectEquip(): void {
+    let changed: string | null = null;
+    for (const n of [...this.leftSlots, ...this.rightSlots]) {
+      const now = this.slots.get(n);
+      if (now && now !== this.lastItems.get(n)) changed = n;
+    }
+    if (changed) this.announceEquip(changed, this.slots.get(changed)!);
+    this.snapshotSlots();
+  }
+
+  announceEquip(slot: string, item: Item): void {
+    this.flashSlot = slot;
+    this.toast = 'Equipped ' + item.name + ' (' + slot + ')';
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      this.toast = '';
+      this.flashSlot = null;
+      this._changeDetectorRef.markForCheck();
+    }, 2200);
+  }
+
   ngOnDestroy() {
     // Unsubscribe from the subscription, NOT the BehaviorSubject
     this.subscription.unsubscribe();
+    clearTimeout(this.toastTimer);
+    clearTimeout(this.toastTimer);
   }
 
   /** Slot under the pointer or focus; the tooltip follows this slot when its item changes. */
