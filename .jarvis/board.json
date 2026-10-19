@@ -1350,6 +1350,24 @@
       "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Pulled into w8 (all after done). Lane in slot-7. Merged cf2389a (7 specs, 124/124 on seeds 11 and 222). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a)."
     },
     {
+      "id": "fu-64",
+      "waveId": "w12",
+      "title": "Owner bug og_eb7d74d2 (b): inventory tooltip shows the old item when a slot item changes under the pointer",
+      "owns": [
+        "src/app/components/inventory/inventory.component.ts",
+        "src/app/components/inventory/inventory.component.html",
+        "src/app/components/inventory/inventory.component.spec.ts",
+        "e2e/inventory-tooltip.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "owner",
+      "notes": "Requested by Jarvis dec_8c073e7f. setHoverItem copies the item only on mouseenter/focusin; equip/drop under the pointer leaves the stale item. Fix: track hovered slot, refresh in slots subscription. Failing unit spec plus e2e proof. w12: w9 fu-42, w10 fu-33, w11 fu-51 own inventory files. Approved by Jarvis dec_cb155a87: w12, first in that wave.",
+      "after": [
+        "fu-51"
+      ],
+      "goalId": "g-audit"
+    },
+    {
       "goalId": "g-audit",
       "status": "approved",
       "proposedBy": "pm",
@@ -1629,24 +1647,6 @@
       "status": "running",
       "proposedBy": "owner",
       "notes": "Root cause: player-info-panel hoveredItem cleared only on mouseleave/focusout; the comparison box is removed by *ngIf (fight starts, reward equipped/dropped) under the pointer, no mouseleave fires, and app-tooltip (html:85, outside the ngIf) stays until the combat page is destroyed. Fix: clear in ngOnChanges and gate the tooltip on shouldShowComparison; failing unit spec plus e2e proof. Approved in w9 by Jarvis dec_8c073e7f; lane in slot-5 (w9/fu-63).",
-      "goalId": "g-audit"
-    },
-    {
-      "id": "fu-64",
-      "waveId": "w12",
-      "title": "Owner bug og_eb7d74d2 (b): inventory tooltip shows the old item when a slot item changes under the pointer",
-      "owns": [
-        "src/app/components/inventory/inventory.component.ts",
-        "src/app/components/inventory/inventory.component.html",
-        "src/app/components/inventory/inventory.component.spec.ts",
-        "e2e/inventory-tooltip.spec.ts"
-      ],
-      "status": "proposed",
-      "proposedBy": "owner",
-      "notes": "Requested by Jarvis dec_8c073e7f. setHoverItem copies the item only on mouseenter/focusin; equip/drop under the pointer leaves the stale item. Fix: track hovered slot, refresh in slots subscription. Failing unit spec plus e2e proof. w12: w9 fu-42, w10 fu-33, w11 fu-51 own inventory files.",
-      "after": [
-        "fu-51"
-      ],
       "goalId": "g-audit"
     }
   ]
