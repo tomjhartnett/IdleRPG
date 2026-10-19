@@ -1498,7 +1498,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "From fu-34. Approved by Jarvis on arrival (dec_7836111d). Must restore initial budget to 1 MB error and component-style limits (or trim main-menu.component.css under 6 kB). w10: earliest after fu-49 with no overlap (w9 fu-42 owns app.component.html). Jarvis dec_a5e4bea7: initial budget back to 1 MB error; restore component-style limit only once main-menu.component.css < 6 kB (outside owns: propose the trim separately if needed). w10: owns + src/app/lazy/** (new lazy/shared NgModules, overlaps no task); component-style budget stays (main-menu css 7.7 kB).",
+      "notes": "From fu-34. Approved by Jarvis on arrival (dec_7836111d). Must restore initial budget to 1 MB error and component-style limits (or trim main-menu.component.css under 6 kB). w10: earliest after fu-49 with no overlap (w9 fu-42 owns app.component.html). Jarvis dec_a5e4bea7: initial budget back to 1 MB error; restore component-style limit only once main-menu.component.css < 6 kB (outside owns: propose the trim separately if needed). w10: owns + src/app/lazy/** (new lazy/shared NgModules, overlaps no task; approved by Jarvis after the fact, dec_63914570); component-style budget stays (main-menu css 7.7 kB).",
       "after": [
         "fu-49",
         "fu-34"
