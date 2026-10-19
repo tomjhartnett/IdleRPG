@@ -93,3 +93,12 @@
 .advanced .weights { display: flex; flex-wrap: wrap; gap: 2px var(--spacing-sm); }
 .advanced .row { margin: 0; width: auto; max-width: none; font-size: 12px; }
 .advanced .row input[type="number"] { width: clamp(44px, 4vw, 56px); min-width: 0; padding: 1px 4px; }
+
+/* fu-62: tighter rows so the closed state fits the fixed 112px/150px filter region (no inner scroll) */
+.container { gap: 2px 6px; padding: 2px var(--spacing-sm); line-height: 1.2; box-shadow: none; }
+.checkbox { padding: 0 6px; flex: 0 1 auto; min-width: 0; }
+.checkbox label { display: inline-flex; align-items: center; word-break: normal; }
+.checkbox input[type="checkbox"] { margin: 0 4px 0 0; }
+.presets-label, .custom-label { white-space: nowrap; }
+.preset-button { padding: 0 8px; line-height: 1.4; }
+.advanced summary { padding: 0 6px; }
