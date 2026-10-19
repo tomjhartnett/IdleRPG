@@ -1626,9 +1626,27 @@
         "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
         "e2e/hover-tooltip.spec.ts"
       ],
+      "status": "running",
+      "proposedBy": "owner",
+      "notes": "Root cause: player-info-panel hoveredItem cleared only on mouseleave/focusout; the comparison box is removed by *ngIf (fight starts, reward equipped/dropped) under the pointer, no mouseleave fires, and app-tooltip (html:85, outside the ngIf) stays until the combat page is destroyed. Fix: clear in ngOnChanges and gate the tooltip on shouldShowComparison; failing unit spec plus e2e proof. Approved in w9 by Jarvis dec_8c073e7f; lane in slot-5 (w9/fu-63).",
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-64",
+      "waveId": "w12",
+      "title": "Owner bug og_eb7d74d2 (b): inventory tooltip shows the old item when a slot item changes under the pointer",
+      "owns": [
+        "src/app/components/inventory/inventory.component.ts",
+        "src/app/components/inventory/inventory.component.html",
+        "src/app/components/inventory/inventory.component.spec.ts",
+        "e2e/inventory-tooltip.spec.ts"
+      ],
       "status": "proposed",
       "proposedBy": "owner",
-      "notes": "Root cause: player-info-panel hoveredItem cleared only on mouseleave/focusout; the comparison box is removed by *ngIf (fight starts, reward equipped/dropped) under the pointer, no mouseleave fires, and app-tooltip (html:85, outside the ngIf) stays until the combat page is destroyed. Fix: clear in ngOnChanges and gate the tooltip on shouldShowComparison; failing unit spec plus e2e proof. Placed in w9 pending Jarvis (w10 fu-33 owns components/**; w11 is the alternative).",
+      "notes": "Requested by Jarvis dec_8c073e7f. setHoverItem copies the item only on mouseenter/focusin; equip/drop under the pointer leaves the stale item. Fix: track hovered slot, refresh in slots subscription. Failing unit spec plus e2e proof. w12: w9 fu-42, w10 fu-33, w11 fu-51 own inventory files.",
+      "after": [
+        "fu-51"
+      ],
       "goalId": "g-audit"
     }
   ]
