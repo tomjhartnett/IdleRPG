@@ -3,9 +3,9 @@
 Read this first. Project: IdleRPG (Angular 14). Main branch: `master`. Work branch: `claude/overhaul`.
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only in a slot worktree. It writes no log
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
-`.jarvis/gate-history.log` (both git-ignored).## w10 READY-TO-MERGE (ccc0e37, EXIT 0, e2e 81/81); w11 running (2026-10-18). START HERE
+`.jarvis/gate-history.log` (both git-ignored).## w10 on master (ccc0e37, EXIT 0, e2e 81/81); w11 running (2026-10-18). START HERE
 
-- **Main: master = 5934791 (w9b)**, gate EXIT 0 at 5934791 (1369 SUCCESS; e2e 80 + 1 flaky).
+- **Main: master = ccc0e37 (w10, fast-forward, approved)**, gate EXIT 0 at ccc0e37 (1409 SUCCESS, 47 skipped; e2e 81/81).
 - **wave/w10 = ccc0e37** (docs-only resume on 3cd3306; slot-4): gate EXIT 0 (1409 SUCCESS, 47 skipped). e2e 81 passed (slot-4, log
   .claude/worktrees/e2e-w10-ccc0e37.log). ready-to-merge reported against master, push off. On approval: ff master to ccc0e37.
 - **wave/w11** cut from wave/w10 at ccc0e37. Lanes: fu-69 slot-1 (owner bug og_f6b71d2e icon re-centre, approved
