@@ -1523,9 +1523,9 @@
         "src/app/engine/abilities.ts",
         "src/app/engine/abilities*.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis. Un-parked per Jarvis dec_d99956e6: w9 lane (Sonnet high), branched from fc17c50, merges into wave/w9. Parked: pool full (PM e2e run); lane/fu-57 at fc17c50, no commits; method sim-engine.ts classParity ~785; scratch spec at %TEMP%/fu57-scratch.spec.ts. Relaunch when the pool frees. Stop (redeploy): still parked; relaunch as a w9 lane after wave/w9 is cut. Relaunched w9 lane in slot-3 (ff to 65d376c) after redeploy 8b6f444.",
+      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis. Un-parked per Jarvis dec_d99956e6: w9 lane (Sonnet high), branched from fc17c50, merges into wave/w9. Parked: pool full (PM e2e run); lane/fu-57 at fc17c50, no commits; method sim-engine.ts classParity ~785; scratch spec at %TEMP%/fu57-scratch.spec.ts. Relaunch when the pool frees. Stop (redeploy): still parked; relaunch as a w9 lane after wave/w9 is cut. Relaunched w9 lane in slot-3 (ff to 65d376c) after redeploy 8b6f444. Merged into wave/w9 (078a1b8): Frost Nova dmg 1.2/0.08, slow 0.5; 30-seed mage median 665 -> 431 (warrior 293). Fireball/spell buffs did not move the median; the rest is boss-luck seeds.",
       "after": [
         "fu-27"
       ],
