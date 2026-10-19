@@ -406,3 +406,18 @@ html, body { max-width: 100%; }
 /* Screen-reader only text (page h1) */
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+
+/* fu-24 (B20, Q-1 option b): under 640 px the single-screen layout cannot fit, so show a notice
+   instead of a broken page. 640 keeps 200% zoom on a 1366 screen (683 px) fully usable. */
+@media (max-width: 639px) {
+  app-root { display: none !important; }
+  body::before {
+    content: "This game needs a wider window. Please widen the window or use a larger screen (at least 640 px).";
+    display: block;
+    padding: 32px 20px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text-primary, #fff);
+  }
+}
