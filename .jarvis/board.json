@@ -1739,10 +1739,10 @@
       "owns": [
         "src/app/components/set-conversion/**"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "Owner bug og_c01032ef. Bisect: first bad a8e86b6 (B16). Shots and revert option in .claude/worktrees/regress-1k/REPORT.md (Bisect)."
+      "notes": "Owner bug og_c01032ef. Bisect: first bad a8e86b6 (B16). Shots and revert option in .claude/worktrees/regress-1k/REPORT.md (Bisect). Approved as the fix (Jarvis dec_a6013f46). Lane in slot-6."
     }
   ]
 }
