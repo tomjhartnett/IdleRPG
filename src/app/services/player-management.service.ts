@@ -6,17 +6,18 @@ import {InventorySet} from "../models/inventory-set.model";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Skill} from "../models/skill.model";
 import {Subject} from "rxjs";
-import {Relic, RelicManagerService, awakenMultiplier} from "./relic-manager.service";
+import {RelicManagerService} from "./relic-manager.service";
 import {createEmptyVault, SetVault} from "../models/set-vault.model";
 import {TutorialService} from "./tutorial.service";
 import {RebirthPreview, estimateRecoverySeconds} from "../models/rebirth-preview.model";
 import {PrestigeService} from "./prestige.service";
 import {FeatureUnlockService, FeatureUnlocks} from "./feature-unlock.service";
-import {SetEffects, calculateSetEffects, calculateSetStatBonuses, getActiveSetBonuses, ITEM_SETS} from "../models/item-set.model";
+import {SetEffects} from "../models/item-set.model";
 import {ZONES} from "../engine/zones";
 import {GameEventsService} from "./game-events.service";
 import {ClassId, abilitiesForClass, abilityRank, buildAbilitySpecs, getAbility, isClassId, manaRegenPerSecond} from "../engine/abilities";
 import {AbilitySpec} from "../engine/fight-engine";
+import {BonusAggregatorService} from "./bonus-aggregator.service";
 
 /** Saved class state (D7). */
 export interface ClassState {
@@ -245,7 +246,9 @@ export class PlayerManagementService {
     private tutorialService: TutorialService,
     private prestigeService: PrestigeService = new PrestigeService(),
     private featureUnlock: FeatureUnlockService = new FeatureUnlockService(),
-    private gameEvents: GameEventsService = new GameEventsService()
+    private gameEvents: GameEventsService = new GameEventsService(),
+    // Stateless (pure functions), so the fallback for `new PlayerManagementService(...)` (the sim) is safe.
+    private bonusAggregator: BonusAggregatorService = new BonusAggregatorService()
   ) {
     let items: Item[] = [];
     items.push(itemGeneratorService.generateItem(3, "Epic", "Main Hand"));
@@ -274,11 +277,6 @@ export class PlayerManagementService {
     this.player.applyBonuses(this.getAllBestiaryBonuses());
   }
 
-  private static readonly SET_STAT_CHANNELS: Record<string, string> = {
-    strength: 'Strength', agility: 'Agility', intellect: 'Intellect', spirit: 'Spirit',
-    stamina: 'Stamina', armor: 'Armor', crit: 'Crit', dodge: 'Dodge'
-  };
-
   /** Skill ranks with the set "+N skill levels" bonus added to every unlocked skill (capped at its max). */
   private effectiveSkillLevels(p: Player): Record<string, number> {
     const bonus = Math.floor(this.setEffects.skillLevels);
@@ -295,25 +293,9 @@ export class PlayerManagementService {
    * Calculate and apply set bonuses from currently equipped items
    */
   private updateSetBonuses(): void {
-    // Get active set bonuses
-    const activeBonuses = getActiveSetBonuses(this.player.inventorySet.slots, ITEM_SETS);
-
-    // Calculate stat bonuses
-    const statBonuses = calculateSetStatBonuses(activeBonuses);
-
-    // Convert to the player's bonus channels. Set data uses lowercase names and whole-number
-    // percents; the channels use capitalised names and fractions.
-    const setBonuses: Partial<Record<string, {flat: number, percent: number}>> = {};
-    statBonuses.forEach((value: {flat: number, percent: number}, stat: string) => {
-      const channel = PlayerManagementService.SET_STAT_CHANNELS[stat.toLowerCase()];
-      if (!channel) return;
-      const cur = setBonuses[channel] ?? {flat: 0, percent: 0};
-      cur.flat += value.flat;
-      cur.percent += value.percent / 100;
-      setBonuses[channel] = cur;
-    });
-    this.setEffects = calculateSetEffects(activeBonuses);
-    this.player.setBonuses = setBonuses;
+    const { bonuses, effects } = this.bonusAggregator.setBonuses(this.player.inventorySet.slots);
+    this.setEffects = effects;
+    this.player.setBonuses = bonuses;
   }
 
   /**
@@ -705,29 +687,21 @@ export class PlayerManagementService {
   }
 
   getBonusForStat(stat: MonsterBonus["stat"]): { flat: number; percent: number } {
-    let flat = 0;
-    let percent = 0;
-
-    for (const suffix in this.bestiary) {
-      const count = this.bestiary[suffix];
-      const bonus = MONSTER_AFFIX_BONUSES[suffix];
-      if (bonus?.stat === stat) {
-        flat += bonus.flat * count;
-        percent += bonus.percent * count;
-      }
-    }
-
-    return { flat, percent };
+    return this.bonusAggregator.bestiaryBonusForStat(this.bestiary, stat);
   }
 
   getAllBestiaryBonuses(): Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> {
-    const bonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
+    return this.bonusAggregator.bestiaryBonuses(this.bestiary);
+  }
 
-    for (const stat of ["Strength", "Stamina", "Agility", "Intellect", "Spirit", "Armor", "Crit", "Dodge"] as const) {
-      bonuses[stat] = this.getBonusForStat(stat);
-    }
-
-    return bonuses;
+  /** Helper to accumulate into a bonuses map (kept for specs; the logic lives in BonusAggregatorService). */
+  private accumulate(
+    map: Partial<Record<string, {flat:number,percent:number}>>,
+    key: string,
+    flat: number,
+    percent: number
+  ) {
+    this.bonusAggregator.accumulate(map, key, flat, percent);
   }
 
   /** Rebuild the relic block from scratch: the equipped relic plus every ascended one, at current levels. */
@@ -738,69 +712,8 @@ export class PlayerManagementService {
     // Main-hand reforge rank gates the second relic slot (the highest ever is remembered).
     const mainHand = player.inventorySet.slots.get('Main Hand');
     this.relicService.noteReforgeRank(mainHand?.reforgeRank ?? 0);
-    this.relicService.getActiveRelics()
-      .forEach(r => this.applyRelicBonus(player, r));
-  }
-
-  /** Map each relic → stat or other bonus */
-  private applyRelicBonus(player: Player, r: Relic) {
-    // Awakening adds +20% of the relic's bonus per level.
-    const lvl = r.level * awakenMultiplier(r);
-
-    switch (r.id) {
-      case 'r1': // Totem of Precision: +0.10% Crit Chance per level
-        this.accumulate(player.relicBonuses, 'Crit',  0, 0.001 * lvl);
-        break;
-
-      case 'r2': // Idol of Fortitude: +0.10% Armor per level
-        this.accumulate(player.relicBonuses, 'Armor', 0, 0.001 * lvl);
-        break;
-
-      case 'r3': // Sunstone Relic: +0.5 Strength per level
-        this.accumulate(player.relicBonuses, 'Strength', 0.5 * lvl, 0);
-        break;
-
-      case 'r4': // Moonlace Charm: +0.10% Dodge per level
-        this.accumulate(player.relicBonuses, 'Dodge', 0, 0.001 * lvl);
-        break;
-
-      case 'r12': // Vial of Vitality: +0.50% Max HP per level → translates to Stamina bonus
-        this.accumulate(player.relicBonuses, 'Stamina', 0, 0.005 * lvl);
-        break;
-
-      case 'r13': // Shard of Shielding: +0.10% DR per level → treat as Armor bonus
-        this.accumulate(player.relicBonuses, 'Armor', 0, 0.001 * lvl);
-        break;
-
-      case 'r14': // Seal of Essence: +0.5 Spirit per level
-        this.accumulate(player.relicBonuses, 'Spirit', 0.5 * lvl, 0);
-        break;
-
-      case 'r15': // Banner of Titans: +0.10% Stamina per level
-        this.accumulate(player.relicBonuses, 'Stamina', 0, 0.001 * lvl);
-        break;
-
-      case 'r20': // Keystone of Mastery: +0.10% DPS per level → treat as Strength percent
-        this.accumulate(player.relicBonuses, 'Strength', 0, 0.001 * lvl);
-        break;
-
-      // Non‐stat relics (r5, r8, r9, r10, r11, r16) you can handle elsewhere,
-      // e.g. store goldBonus, expBonus, startLevelBonus, critDmgBonus, atkSpeedBonus, dropRateBonus...
-    }
-  }
-
-    /** Helper to accumulate into a bonuses map */
-  private accumulate(
-    map: Partial<Record<string, {flat:number,percent:number}>>,
-    key: string,
-    flat: number,
-    percent: number
-  ) {
-    const prev = map[key] || {flat:0,percent:0};
-    map[key] = {
-      flat:    prev.flat    + flat,
-      percent: prev.percent + percent
-    };
+    // Read the block after noteReforgeRank: its change event can rebuild every block first.
+    this.bonusAggregator.relicBonuses(this.relicService.getActiveRelics(), player.relicBonuses);
   }
 
   undoEquip() {
@@ -872,26 +785,7 @@ export class PlayerManagementService {
    * Apply all research bonuses to player
    */
   private applyResearchBonuses(): void {
-    const bonuses: Partial<Record<string, {flat: number, percent: number}>> = {};
-
-    // Combat Mastery: +5% Strength and +5% Intellect per level
-    const combatLevel = this.researchUpgrades['combatMastery'] || 0;
-    if (combatLevel > 0) {
-      this.accumulate(bonuses, 'Strength', 0, combatLevel * 0.05);
-      this.accumulate(bonuses, 'Intellect', 0, combatLevel * 0.05);
-    }
-
-    // Defensive Training: +5% defense per level (armor and HP)
-    const defenseLevel = this.researchUpgrades['defensiveTraining'] || 0;
-    if (defenseLevel > 0) {
-      this.accumulate(bonuses, 'Armor', 0, defenseLevel * 0.05);
-      this.accumulate(bonuses, 'Stamina', 0, defenseLevel * 0.05);
-    }
-
-    // Treasure Hunter: +10% gold per level (applied in addGold)
-    // Quick Learner: +10% exp per level (handled in combat rewards, not stat bonuses)
-
-    this.player.researchBonuses = bonuses;
+    this.player.researchBonuses = this.bonusAggregator.researchBonuses(this.researchUpgrades);
   }
 
   /**
