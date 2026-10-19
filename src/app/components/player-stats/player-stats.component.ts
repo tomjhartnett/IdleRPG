@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {compactNumber} from "../../pipes/compact-number.pipe";
@@ -11,7 +11,7 @@ import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.compon
   templateUrl: './player-stats.component.html',
   styleUrls: ['./player-stats.component.css']
 })
-export class PlayerStatsComponent implements OnInit {
+export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;
   @ViewChild('rebirthPreview') rebirthPreview?: RebirthPreviewComponent;
 
@@ -73,6 +73,30 @@ export class PlayerStatsComponent implements OnInit {
   get attacks(): { minDmg: number, maxDmg: number, attSpd: number }[] {
     return this.playerManagementService.attacks;
   }
+  get skillPoints(): number {
+    return this.playerManagementService.player.skillPoints ?? 0;
+  }
+
+  // Brief "+N skill point" note when points go up (e.g. after a Discard).
+  skillNote = '';
+  private lastSkillPoints: number | null = null;
+  private noteTimer: ReturnType<typeof setTimeout> | undefined;
+
+  ngDoCheck(): void {
+    const sp = this.skillPoints;
+    if (this.lastSkillPoints !== null && sp > this.lastSkillPoints) {
+      const d = sp - this.lastSkillPoints;
+      this.skillNote = '+' + d + ' skill point' + (d === 1 ? '' : 's');
+      clearTimeout(this.noteTimer);
+      this.noteTimer = setTimeout(() => { this.skillNote = ''; }, 2500);
+    }
+    this.lastSkillPoints = sp;
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.noteTimer);
+  }
+
   get level(): number {
     return this.playerManagementService.player.level;
   }
