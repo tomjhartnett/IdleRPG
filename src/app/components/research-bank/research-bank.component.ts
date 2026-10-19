@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { AudioService } from '../../services/audio.service';
+import { Component, OnInit, Optional } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 
 @Component({
@@ -8,7 +9,7 @@ import { PlayerManagementService } from '../../services/player-management.servic
 })
 export class ResearchBankComponent implements OnInit {
 
-  constructor(public playerService: PlayerManagementService) { }
+  constructor(public playerService: PlayerManagementService, @Optional() private audio?: AudioService) { }
 
   ngOnInit(): void {
   }
@@ -44,6 +45,7 @@ export class ResearchBankComponent implements OnInit {
   purchaseUpgrade(upgradeKey: string): void {
     const name = this.upgradeNames[upgradeKey] || upgradeKey;
     if (this.playerService.purchaseResearchUpgrade(upgradeKey)) {
+      this.audio?.cue('purchase');
       this.setFeedback(`${name} is now level ${this.getUpgradeLevel(upgradeKey)} (+${this.getUpgradeBonus(upgradeKey)}%).`, true);
     } else {
       this.setFeedback(`Not enough research credits for ${name}.`, false);

@@ -92,6 +92,13 @@ describe('RelicPageComponent', () => {
     const q = (id: string) => fixture.nativeElement.querySelector('[data-testid="' + id + '"]');
     const relic = (o: any = {}) => ({id: "r1", name: "R", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended: false, ...o} as any);
 
+    it("fires the relicEquip cue on equip", () => {
+      const audio = jasmine.createSpyObj('AudioService', ['cue']);
+      (component as any).audio = audio;
+      component.onEquip(relic());
+      expect(audio.cue).toHaveBeenCalledWith('relicEquip');
+    });
+
     it("equips an idle relic and says only equipped gain XP", () => {
       component.onEquip(relic());
       expect(mockRelicService.equipRelic).toHaveBeenCalledWith("r1");

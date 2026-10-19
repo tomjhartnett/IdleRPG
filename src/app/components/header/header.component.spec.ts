@@ -58,7 +58,7 @@ describe('HeaderComponent', () => {
         { provide: CombatManagerService, useValue: combatSpy },
         { provide: RelicManagerService, useValue: relicSpy },
         { provide: ItemFilterService, useValue: filterSpy },
-        { provide: AudioService, useValue: { enabled$: of(true), volume$: of(0.4), setEnabled: () => {}, setVolume: () => {} } }
+        { provide: AudioService, useValue: { enabled$: of(true), volume$: of(0.4), setEnabled: () => {}, toggleMute: jasmine.createSpy('toggleMute'), setVolume: () => {} } }
       ]
     })
     .compileComponents();
@@ -73,6 +73,14 @@ describe('HeaderComponent', () => {
     fixture = TestBed.createComponent(HeaderComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  it('mute button reflects state and calls toggleMute', () => {
+    const btn: HTMLButtonElement = fixture.nativeElement.querySelector('[data-test="mute-toggle"]');
+    expect(btn.getAttribute('aria-label')).toBe('Mute sound');
+    expect(btn.getAttribute('aria-pressed')).toBe('false');
+    btn.click();
+    expect((component.audio as any).toggleMute).toHaveBeenCalled();
   });
 
   it('should create', () => {
