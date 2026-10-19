@@ -54,7 +54,8 @@ export const TUNING = {
   keen_eye: { crit: [1, 0.5], critDmg: [0.15, 0.03] },
   shadowstep: { dmg: [1.0, 0.08], haste: 0.15, duration: 5 },
   fireball: { dmg: [2.2, 0.12] },
-  frost_nova: { dmg: [0.4, 0.04], slow: [0.2, 0.015], duration: 5 },
+  /** fu-57: dmg 0.4/0.04 -> 1.2/0.08, slow 0.2 -> 0.5 (30 seeds fights-to-60 median mage 665 -> 431, warrior 293). */
+  frost_nova: { dmg: [1.2, 0.08], slow: [0.5, 0.015], duration: 5 },
   mana_surge: { mana: [0.25, 0.025] },
   arcane_intellect: { intPct: [0.02, 0.02], manaPct: [0.05, 0.02] },
   ice_barrier: { shield: [0.1, 0.01], duration: 8 },
@@ -102,7 +103,7 @@ export const ABILITIES: AbilityDef[] = [
   def('fireball', 'Fireball', 'mage', 'active', 'damage', 0.08, 5, 1,
     'Hurl a ball of fire that scales with Intellect.', '+20% spell damage per rank'),
   def('frost_nova', 'Frost Nova', 'mage', 'active', 'damage', 0.1, 18, 5,
-    'Blast of frost: damages and slows the enemy\'s attacks for 6s.', '+2% slow and +8% spell damage per rank'),
+    'Blast of frost: damages and slows the enemy\'s attacks for 6s.', '+1.5% slow and +8% spell damage per rank'),
   def('mana_surge', 'Mana Surge', 'mage', 'active', 'mana', 0, 30, 10,
     'Restore a share of your max mana. Cast when mana runs low.', '+3% max mana per rank'),
   def('arcane_intellect', 'Arcane Intellect', 'mage', 'passive', 'passive', 0, 0, 20,
