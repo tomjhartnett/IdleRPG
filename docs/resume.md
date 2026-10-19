@@ -16,8 +16,8 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
   w9b done, report wave-done.
 - Paused lanes: none. Every lane branch is merged: w9/fu-24, w9/fu-42, w9/fu-60, w9/fu-57, w9/fu-63, w9b/fu-64.
 - Next: w10 (fu-33 OnPush/trackBy over components/**, fu-40 combat-manager split, fu-54 lazy-load), cut from wave/w9b
-  after it is on master (or after its gate, pipelined). Then w11 (fu-47, fu-51, fu-62), w12 (fu-48d). Proposed, not yet
-  approved: fu-65 (w10, e2e/hover-tooltip.spec.ts only).
+  after it is on master (or after its gate, pipelined). Then w11 (fu-47, fu-51, fu-62), w12 (fu-48d). Also in w10: fu-65
+  (approved, Jarvis dec_93ff57c5; test-only, e2e/hover-tooltip.spec.ts).
 - Gate method: run `npm test -- --watch=false` in a slot with output to `.claude/worktrees/gate-<wave>-<sha>.log`, then
   write `.jarvis/gate.log` (tail + `EXIT <code>`) and a line in `.jarvis/gate-history.log`. While a gate runs the
   pool refuses all new heavy work. The Jarvis checklist wants docs/resume.md ON the wave branch to name the wave: commit

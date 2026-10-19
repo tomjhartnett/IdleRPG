@@ -1659,9 +1659,9 @@
       "owns": [
         "e2e/hover-tooltip.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "From the w9b e2e at 5934791: locator.hover timeout on the first try, passed on retry. Likely the prize box vanishes when the next fight auto-starts.",
+      "notes": "From the w9b e2e at 5934791: locator.hover timeout on the first try, passed on retry. Likely the prize box vanishes when the next fight auto-starts. Approved by Jarvis dec_93ff57c5, test-only, w10.",
       "after": [
         "fu-63"
       ],
