@@ -694,6 +694,16 @@ export class PlayerManagementService {
     return this.bonusAggregator.bestiaryBonuses(this.bestiary);
   }
 
+  /** Helper to accumulate into a bonuses map (kept for specs; the logic lives in BonusAggregatorService). */
+  private accumulate(
+    map: Partial<Record<string, {flat:number,percent:number}>>,
+    key: string,
+    flat: number,
+    percent: number
+  ) {
+    this.bonusAggregator.accumulate(map, key, flat, percent);
+  }
+
   /** Rebuild the relic block from scratch: the equipped relic plus every ascended one, at current levels. */
   private updatePlayerRelicBonuses() {
     const player = this.player;
