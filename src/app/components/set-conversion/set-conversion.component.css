@@ -232,5 +232,10 @@
 .help-box { background: rgba(59, 130, 246, 0.1); border-radius: var(--border-radius); border: 1px solid var(--primary); }
 .help-box summary { cursor: pointer; font-weight: bold; }
 .help-box ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-secondary); }
-.roll-box { position: sticky; top: 0; z-index: 5; background: var(--bg-card, #1f2937); }
+.roll-box { background: var(--bg-card, #1f2937); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.roll-box .roll-result { flex: 1 1 100%; margin-top: 0; }
+.set-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.set-body-gap { margin-top: var(--spacing-md, 12px); }
+.set-section .set-header { margin-bottom: 0; }
+.item-placeholder { min-height: 0; }
 .item-placeholder { border: 2px dashed var(--border-color, #555); }

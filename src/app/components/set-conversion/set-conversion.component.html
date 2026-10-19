@@ -28,9 +28,9 @@
       <button class="btn btn-warning" [disabled]="!canRoll()" (click)="rollPiece()">
         🎲 Roll a set piece ({{rollCost}} tokens)
       </button>
-      <span class="ml-md text-secondary">{{piecesLeft}} pieces left to find</span>
-      <span *ngIf="rollShortfall > 0" class="ml-md text-danger" data-testid="roll-shortfall">Need {{rollCost}} tokens, have {{setTokens}} ({{rollShortfall}} more)</span>
-      <span *ngIf="rollShortfall === 0 && piecesLeft === 0 && !canRoll()" class="ml-md text-secondary">Nothing left to roll.</span>
+      <span class="text-secondary">{{piecesLeft}} pieces left to find</span>
+      <span *ngIf="rollShortfall > 0" class="text-danger" data-testid="roll-shortfall">Need {{rollCost}} tokens, have {{setTokens}} ({{rollShortfall}} more)</span>
+      <span *ngIf="rollShortfall === 0 && piecesLeft === 0 && !canRoll()" class="text-secondary">Nothing left to roll.</span>
       <div *ngIf="lastRoll" class="roll-result mt-sm" data-testid="roll-result">
         <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
         <span><strong *ngIf="lastRoll.ancient" class="ancient-text">Ancient!</strong> Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})</span>
@@ -59,17 +59,18 @@
     </details>
 
     <!-- Sets Grid -->
+    <p class="text-secondary text-sm mb-sm" data-testid="drop-hint">{{dropHint}}</p>
     <div class="sets-container">
       <div *ngFor="let set of getSets(); trackBy: trackById" class="set-section mb-xl" [id]="'set-' + set.id">
         <!-- Set Header -->
-        <div class="set-header mb-md set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" role="button" [attr.aria-expanded]="isExpanded(set.id)">
+        <div class="set-header set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" role="button" [attr.aria-expanded]="isExpanded(set.id)">
           <div class="flex justify-between items-center">
             <div>
               <h3 class="mb-xs">{{set.name}}</h3>
               <p class="text-secondary text-sm mb-xs">{{set.description}}</p>
-              <p class="text-sm">
+              <p class="text-sm set-meta">
                 <span class="text-primary">Collected: {{getCollectedPiecesCount(set.id)}} / {{set.slots.length}}</span>
-                <span class="ml-md text-success">Equipped: {{getEquippedPiecesCount(set.id)}} / {{set.slots.length}}</span>
+                <span class="text-success">Equipped: {{getEquippedPiecesCount(set.id)}} / {{set.slots.length}}</span>
               </p>
             </div>
             <div *ngIf="isSetComplete(set.id)" class="complete-badge">
@@ -88,7 +89,7 @@
         </div>
 
         <!-- Set Pieces Grid -->
-        <div class="pieces-grid mb-md">
+        <div class="pieces-grid mb-md set-body-gap">
           <div *ngFor="let slot of set.slots; trackBy: trackByValue" class="piece-slot">
             <div class="item-container" [class.owned]="hasSetPiece(set.id, slot)" [class.not-owned]="!hasSetPiece(set.id, slot)">
               <!-- If owned, show the item -->
@@ -105,11 +106,10 @@
               </div>
 
               <!-- If not owned, show placeholder -->
-              <div *ngIf="!hasSetPiece(set.id, slot)" class="item-placeholder">
+              <div *ngIf="!hasSetPiece(set.id, slot)" class="item-placeholder" [attr.title]="dropHint">
                 <div class="placeholder-icon">?</div>
                 <div class="item-name">{{slot}}</div>
                 <div class="text-sm text-muted">Not Collected</div>
-                <div class="text-sm text-muted" data-testid="drop-hint">{{dropHint}}</div>
               </div>
             </div>
 
