@@ -113,7 +113,7 @@
       "id": "w11",
       "goalId": "g-audit",
       "index": 12,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w12",
@@ -1280,7 +1280,7 @@
         "src/app/components/relic-page/relic-page.component.ts",
         "src/app/services/loot-router.service.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-30",
@@ -1443,7 +1443,7 @@
         "src/app/components/inventory/inventory.component.html",
         "src/app/components/inventory/inventory.component.css"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From fu-46: RWD-5 and inventory item-tooltip wiring need player-stats and inventory files. Approved by Jarvis dec_17ff6937; w11 (player-stats/inventory overlap w8-w10).",
       "goalId": "g-audit"
@@ -1630,7 +1630,7 @@
       "owns": [
         "src/app/components/item-filter/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From fu-60. Approved by Jarvis dec_3f9d3d91, w11 (fu-42 owns item-filter in w9; fu-33 owns all components in w10).",
       "after": [
@@ -1676,7 +1676,7 @@
         "src/app/services/player-management.service.ts",
         "src/app/services/player-management-relic-bonus.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From fu-40 handoff (latent bug kept as is). Fix: fresh relic block after noteReforgeRank. Approved by Jarvis dec_bb1e1a6e, w11 after fu-40.",
       "after": [
@@ -1717,6 +1717,19 @@
         "fu-47"
       ],
       "goalId": "g-audit"
+    },
+    {
+      "id": "fu-69",
+      "waveId": "w11",
+      "title": "og_f6b71d2e: re-centre icon art in place (trim transparent margin, re-centre at same cell size) with before/after contact sheets",
+      "owns": [
+        "src/assets/gen/**",
+        "tools/icons/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "Owner bug og_f6b71d2e; owner answered inb_bc62e772 (re-process in place, contact sheets). No new dependency: Playwright Chromium canvas."
     }
   ]
 }
