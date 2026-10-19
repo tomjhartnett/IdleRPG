@@ -1676,9 +1676,9 @@
         "src/app/services/player-management.service.ts",
         "src/app/services/player-management-relic-bonus.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "From fu-40 handoff (latent bug kept as is). Fix: fresh relic block after noteReforgeRank.",
+      "notes": "From fu-40 handoff (latent bug kept as is). Fix: fresh relic block after noteReforgeRank. Approved by Jarvis dec_bb1e1a6e, w11 after fu-40.",
       "after": [
         "fu-40"
       ],
@@ -1686,16 +1686,16 @@
     },
     {
       "id": "fu-67",
-      "waveId": "w11",
+      "waveId": "w10",
       "title": "Unit specs for the services split out of combat-manager (bonus-aggregator, loot-router, monster-spawner)",
       "owns": [
         "src/app/services/bonus-aggregator.service.spec.ts",
         "src/app/services/loot-router.service.spec.ts",
         "src/app/services/monster-spawner.service.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "From fu-40 handoff; cases listed there.",
+      "notes": "From fu-40 handoff; cases listed there. Approved by Jarvis (with dec_bb1e1a6e): w10 after fu-40, test-only.",
       "after": [
         "fu-40"
       ],
