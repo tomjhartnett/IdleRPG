@@ -1280,7 +1280,7 @@
         "src/app/components/relic-page/relic-page.component.ts",
         "src/app/services/loot-router.service.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-30",
@@ -1710,7 +1710,7 @@
         "src/app/services/combat-manager.service.ts",
         "src/app/services/audio.service.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From fu-33 handoff: PERF-3 runOutsideAngular needs service files. Approved by Jarvis dec_a16610cd, w11 after fu-40. Checks must show fu-47 audio cues still fire with the poll outside the zone.",
       "after": [
