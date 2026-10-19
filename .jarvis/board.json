@@ -1020,9 +1020,9 @@
         "src/app/components/inventory/inventory.component.spec.ts",
         "e2e/inventory-tooltip.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Requested by Jarvis dec_8c073e7f. setHoverItem copies the item only on mouseenter/focusin; equip/drop under the pointer leaves the stale item. Fix: track hovered slot, refresh in slots subscription. Failing unit spec plus e2e proof. w12: w9 fu-42, w10 fu-33, w11 fu-51 own inventory files. Approved by Jarvis dec_cb155a87: w12, first in that wave. Moved to new wave w9b (cut from wave/w9, before w10), after: fu-51 dropped (Jarvis dec_38b134f2). Lane in slot-4 (w9b/fu-64).",
+      "notes": "Requested by Jarvis dec_8c073e7f. setHoverItem copies the item only on mouseenter/focusin; equip/drop under the pointer leaves the stale item. Fix: track hovered slot, refresh in slots subscription. Failing unit spec plus e2e proof. w12: w9 fu-42, w10 fu-33, w11 fu-51 own inventory files. Approved by Jarvis dec_cb155a87: w12, first in that wave. Moved to new wave w9b (cut from wave/w9, before w10), after: fu-51 dropped (Jarvis dec_38b134f2). Lane in slot-4 (w9b/fu-64). Merged into wave/w9b (1dba487); wave/w9 merged in (381af3a). Unit 2 fail without fix, 8/8 with; e2e inventory-tooltip fails without fix.",
       "goalId": "g-audit"
     },
     {
