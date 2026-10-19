@@ -2,28 +2,25 @@ import {Injectable, OnDestroy, isDevMode} from '@angular/core';
 import {PlayerManagementService} from "./player-management.service";
 import {ItemGeneratorService} from "./item-generator.service";
 import {Monster} from "../models/entity.model";
-import {Item, Weapon, weaponBeats} from "../models/item.model";
+import {Item, Weapon} from "../models/item.model";
 import {ItemFilterService} from "./item-filter.service";
 import {RelicManagerService} from "./relic-manager.service";
 import {PrestigeService} from "./prestige.service";
-import {getMilestoneBoss} from "../models/milestone-boss.model";
-import {canDropSetItem, getSetForDrop, getSlotForSetDrop} from "../models/set-drop.model";
-import {addOrUpgradeSetItem} from "../models/set-vault.model";
-import {ITEM_SETS} from "../models/item-set.model";
 import {TutorialService} from "./tutorial.service";
 import {FeatureUnlockService} from "./feature-unlock.service";
 import {BehaviorSubject, Subscription} from "rxjs";
-import {rollAttack, withSeededRandom } from "../utils/combat-math";
+import {rollAttack} from "../utils/combat-math";
 import {RunHistoryService} from "./run-history.service";
 import {EncounterService} from "./encounter.service";
 import {EncounterPlan} from "../models/encounter.model";
-import {FightEngine, FightEvent, FightOutcome, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile} from "../engine/fight-engine";
-import {GameEventsService, LootOutcome} from "./game-events.service";
-import {GOBLIN_ESCAPE_SECONDS, GOBLIN_GOLD_MULTIPLIER, MIMIC_LOOT_LEVEL_BONUS, RARE_SPAWN_NAMES, RareSpawnKind, addCorruptionAffixes, corruptionLootMultiplier, rollRareSpawn, zoneForLevel} from "../engine/zones";
-import {ALL_AFFIX_IDS} from "../models/monster-affix.model";
+import {FightEngine, FightEvent, FightOutcome, MAX_FIGHT_SECONDS, monsterAttackProfile} from "../engine/fight-engine";
+import {GameEventsService} from "./game-events.service";
+import {GOBLIN_ESCAPE_SECONDS, GOBLIN_GOLD_MULTIPLIER, RareSpawnKind, rollRareSpawn, zoneForLevel} from "../engine/zones";
 import {
-  xpToNextLevelFor, BossPayout, WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, lootLevel, victoryXp
+  xpToNextLevelFor, BossPayout, WIN_PAUSE_SECONDS, baseGold, bossPayout, gatedXp, isBossAttempt, isGatedLevel, victoryXp
 } from "../engine/rewards";
+import {LootRouterService} from "./loot-router.service";
+import {MonsterRarity, MonsterSpawnerService} from "./monster-spawner.service";
 
 export type CombatSpeed = 1 | 2 | 5 | 1000;
 export type CombatPhase = 'idle' | 'fighting' | 'won' | 'recovering' | 'awaitingLoot';
@@ -51,6 +48,10 @@ const RECENT_ATTACKS_KEPT = 30;
  * the loss, waits the recovery delay and starts the next fight. Combat keeps running on
  * every page; it halts only for an active tutorial, a pending manual loot decision, or
  * an explicit `isPaused`.
+ *
+ * CORE-7: loot rolling and routing live in LootRouterService and monster building in
+ * MonsterSpawnerService; this service keeps the loop, fight settlement, rewards, run state and
+ * its whole public API, delegating to them.
  */
 @Injectable({
   providedIn: 'root'
@@ -217,7 +218,9 @@ export class CombatManagerService implements OnDestroy {
     private featureUnlockService: FeatureUnlockService,
     private runHistory: RunHistoryService,
     private encounterService: EncounterService,
-    private gameEvents: GameEventsService = new GameEventsService()
+    private gameEvents: GameEventsService,
+    private lootRouter: LootRouterService,
+    private monsterSpawner: MonsterSpawnerService
   ) {
     this.tutorialSubscription = this.tutorialService.getCurrentTutorial().subscribe(tutorial => {
       this.tutorialActive = !!tutorial;
@@ -533,25 +536,13 @@ export class CombatManagerService implements OnDestroy {
   }
 
   private rollAndRouteLoot(bossLevel: number | null): boolean {
-    const pms = this.playerManagementService;
-    const player = pms.player;
-    const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon | undefined;
-    // Guaranteed weapon drop once the player reaches twice the weapon's item level.
-    const slot = mainHand && player.level >= mainHand.level * 2 ? 'Main Hand' : undefined;
-    const avoidWeapon = !!mainHand && mainHand.level >= player.level;
-    const mimic = this.rareSpawn === 'mimic';
-    const baseMin = this.itemGeneratorService.getMinDropRarity(this._currentMonster.rarity);
-    const minDropRarity = mimic && ["Common", "Uncommon"].includes(baseMin) ? "Rare" : baseMin;
-
-    // Set pieces drop from milestone bosses, at the boss's level.
-    const setItem = bossLevel !== null ? this.rollSetDrop(bossLevel) : undefined;
-    this._rewardItem = setItem ?? this.itemGeneratorService.generateItem(
-      lootLevel(this._currentMonster.level, player.level, this.currentEncounter?.lootMultiplier ?? 1) + (mimic ? MIMIC_LOOT_LEVEL_BONUS : 0),
-      "Random",
-      slot,
-      avoidWeapon,
-      minDropRarity
-    );
+    const player = this.playerManagementService.player;
+    this._rewardItem = this.lootRouter.rollReward({
+      monster: this._currentMonster,
+      bossLevel,
+      lootMultiplier: this.currentEncounter?.lootMultiplier ?? 1,
+      mimic: this.rareSpawn === 'mimic'
+    });
 
     if (this.totalKills === 1 && player.level <= 2 && this._rewardItem) {
       // Let the player actually see the item choice the tutorial explains.
@@ -573,157 +564,7 @@ export class CombatManagerService implements OnDestroy {
 
   /** Sends a dropped item through the loot filter. Returns true when it needs a manual decision. */
   private routeLoot(reward: Item): boolean {
-    const pms = this.playerManagementService;
-    const player = pms.player;
-    const mainHand = player.inventorySet.slots.get('Main Hand') as Weapon | undefined;
-    if (!this.itemFilterService.isFiltering) { this.emitLoot(reward, 'pending'); return true; }
-
-    // Set items are never discarded.
-    if (reward.setId) {
-      addOrUpgradeSetItem(pms.setVault, reward);
-      pms.updateAllBonuses();
-      this.emitLoot(reward, 'vaulted');
-      return false;
-    }
-
-    if (this.itemFilterService.autoUpgradeSetItems && this.absorbIntoVault(reward)) {
-      this.emitLoot(reward, 'absorbed');
-      return false;
-    }
-
-    if (this.itemFilterService.autoUpgradeSetItems) {
-      const target = this.itemFilterService.canUpgradeSetItem(reward, player.inventorySet.slots);
-      if (target) {
-        this.itemFilterService.upgradeSetItem(target, reward);
-        this.emitLoot(reward, 'absorbed');
-        return false;
-      }
-    }
-
-    if (!this.itemFilterService.isAutoEquiping) { this.emitLoot(reward, 'pending'); return true; }
-
-    const oldItem = player.inventorySet.slots.get(reward.slot);
-    // Score the drop at the current item's smithing level so the comparison is like for like;
-    // equip() then carries that +N to the drop.
-    const ownReinforce = reward.reinforceLevel;
-    if (oldItem) reward.reinforceLevel = oldItem.reinforceLevel || 0;
-    this.itemFilterService.scoreItem(reward);
-    reward.reinforceLevel = ownReinforce;
-    if (oldItem) this.itemFilterService.scoreItem(oldItem);
-
-    // An equipped set piece is never auto-replaced by an ordinary drop: its score ignores the
-    // set bonus, so a slightly better roll would silently break the set. Higher-level drops
-    // already upgrade the piece through the vault above; swapping sets is the player's call.
-    if (oldItem?.setId) {
-      this.emitLoot(reward, 'discarded');
-      return false;
-    }
-
-    if (reward.slot === 'Main Hand' && reward instanceof Weapon && mainHand) {
-      // Main hand uses a DPS ratio rule rather than the weight score.
-      const order = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"];
-      const ratio = order.indexOf(reward.rarity) < order.indexOf(mainHand.rarity) ? 1 : 1.5;
-      const newDps = parseFloat(reward.DPS);
-      const oldDps = parseFloat(mainHand.DPS);
-      // Judged on base strength (at the current weapon's stars and smithing).
-      if (weaponBeats(reward, mainHand as Weapon, ratio)) {
-        this.equip(reward);
-        this.emitLoot(reward, 'equipped', newDps - oldDps);
-      } else if (newDps > oldDps) {
-        // RWD-3 / Q-7 (a): a real but sub-threshold main-hand upgrade is the player's call, not "Discarded: worse".
-        this.emitLoot(reward, 'pending', newDps - oldDps);
-        return true;
-      } else {
-        this.emitLoot(reward, 'discarded', newDps - oldDps);
-      }
-      return false;
-    }
-
-    const delta = oldItem ? reward.lastUpdatedWeight - oldItem.lastUpdatedWeight : undefined;
-    if (!oldItem || oldItem.lastUpdatedWeight <= reward.lastUpdatedWeight) {
-      this.equip(reward);
-      this.emitLoot(reward, 'equipped', delta);
-    } else {
-      this.emitLoot(reward, 'discarded', delta);
-    }
-    return false;
-  }
-
-  private emitLoot(item: Item, outcome: LootOutcome, upgradeDelta?: number): void {
-    const e: any = {
-      type: 'loot',
-      item: { name: item.name, rarity: item.rarity, level: item.level, slot: item.slot, setId: item.setId, iconPath: item.imagePath },
-      outcome
-    };
-    if (upgradeDelta !== undefined && isFinite(upgradeDelta)) e.upgradeDelta = upgradeDelta;
-    this.gameEvents.emit(e);
-  }
-
-  private equip(item: Item): void {
-    // Auto-equip carries the replaced piece's smithing (+N) to the new one (owner Q-23 (a)).
-    const previous = this.playerManagementService.player.inventorySet.slots.get(item.slot);
-    if (previous) item.reinforceLevel = previous.reinforceLevel || 0;
-    this.autoEquipRewardName = item.name;
-    this.playerManagementService.player.inventorySet.addItem(item);
-    this.playerManagementService.updateAllBonuses();
-  }
-
-  private rollSetDrop(bossLevel: number): Item | undefined {
-    const vault = this.playerManagementService.setVault;
-    const vaultedSetIds = Object.keys(vault.sets);
-    const allSetsComplete = vaultedSetIds.length >= ITEM_SETS.length &&
-      vaultedSetIds.every(setId => {
-        const set = ITEM_SETS.find(s => s.id === setId);
-        return set && set.slots.every(s => vault.sets[setId] && vault.sets[setId][s]);
-      });
-
-    if (allSetsComplete) {
-      const set = ITEM_SETS[Math.floor(Math.random() * ITEM_SETS.length)];
-      const slot = set.slots[Math.floor(Math.random() * set.slots.length)];
-      return this.itemGeneratorService.generateSetItem(bossLevel + 10, set.id, set.name, slot, set.tier);
-    }
-
-    if (!canDropSetItem(bossLevel, vaultedSetIds.length).canDrop) return undefined;
-    const set = getSetForDrop(bossLevel, undefined, vaultedSetIds);
-    if (!set) return undefined;
-    const owned = vault.sets[set.id] ? Object.keys(vault.sets[set.id]) : [];
-    const item = this.itemGeneratorService.generateSetItem(bossLevel, set.id, set.name, getSlotForSetDrop(set, owned), set.tier);
-    this.tutorialService.checkAndTriggerTutorial(bossLevel, 'firstSetItem');
-    return item;
-  }
-
-  /** A higher-level drop regenerates a vaulted set piece for that slot. */
-  private absorbIntoVault(reward: Item): boolean {
-    const pms = this.playerManagementService;
-    const vault = pms.setVault;
-    // Prefer the set that is equipped in this slot, so the piece you wear is the one upgraded.
-    const equippedSetId = pms.player.inventorySet.slots.get(reward.slot)?.setId;
-    const setIds = Object.keys(vault.sets).sort((a, b) => (b === equippedSetId ? 1 : 0) - (a === equippedSetId ? 1 : 0));
-    for (const setId of setIds) {
-      const vaultItem = vault.sets[setId][reward.slot];
-      if (!vaultItem || !vaultItem.setId || !vaultItem.setName || reward.level <= vaultItem.level) continue;
-
-      const newLevel = Math.floor(reward.level);
-      // The piece moves up in level but stays the same piece: its smithing, Ancient frame and name stay.
-      const rescaled = this.itemGeneratorService.generateSetItem(
-        newLevel, vaultItem.setId, vaultItem.setName, vaultItem.slot, 'Mythic');
-      rescaled.reinforceLevel = vaultItem.reinforceLevel ?? 0;
-      rescaled.ancient = !!vaultItem.ancient;
-      rescaled.name = vaultItem.name;
-      vault.sets[setId][reward.slot] = rescaled;
-
-      const equipped = pms.player.inventorySet.slots.get(reward.slot);
-      if (equipped && equipped.setId === setId && equipped.slot === vaultItem.slot && equipped.setName) {
-        const upgraded = this.itemGeneratorService.generateSetItem(newLevel, setId, equipped.setName, reward.slot, 'Mythic');
-        upgraded.reinforceLevel = equipped.reinforceLevel ?? 0;
-        upgraded.ancient = !!equipped.ancient;
-        upgraded.name = equipped.name;
-        pms.player.inventorySet.slots.set(reward.slot, upgraded);
-        pms.player.inventorySet.updateObservable.next(true);
-      }
-      return true;
-    }
-    return false;
+    return this.lootRouter.routeLoot(reward, item => { this.autoEquipRewardName = item.name; });
   }
 
 /**
@@ -757,15 +598,6 @@ export class CombatManagerService implements OnDestroy {
     this.waitSeconds = WIN_PAUSE_SECONDS;
   }
 
-  /** Seed for a gate boss: fixed for this run (completed-run count) and this gate level. */
-  private bossSeed(gateLevel: number): number {
-    const run = this.runHistory.getHistoryValue().length;
-    const key = `${run}|${gateLevel}|${this.playerManagementService.player.classId}`;
-    let h = 2166136261;
-    for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-
   resetCombatState(): void {
     this.recentAttacks = [];
     this._rewardItem = undefined;
@@ -787,7 +619,7 @@ export class CombatManagerService implements OnDestroy {
    * Build the next monster and start its fight. On a milestone level whose boss is not
    * yet beaten this run, every 4th fight (starting with the first) is the boss.
    */
-  generateMonster(level: number = this.playerManagementService.player.level, rarity?: "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss"): void {
+  generateMonster(level: number = this.playerManagementService.player.level, rarity?: MonsterRarity): void {
     const pms = this.playerManagementService;
     const player = pms.player;
 
@@ -810,45 +642,11 @@ export class CombatManagerService implements OnDestroy {
     this.goblinEscaped = false;
     if (bossLevel === null && !rarity && this.rareSpawnsEnabled) this.rareSpawn = rollRareSpawn(this.rareRandom);
 
-    if (bossLevel !== null) {
-      // A gate boss is the same fight on every attempt this run (same name, stats and weapon),
-      // so the player and the wall advisor face one known opponent rather than a fresh roll.
-      const gate = bossLevel;
-      withSeededRandom(this.bossSeed(gate), () => {
-        this._currentMonster = new Monster(gate, "Boss");
-        this._currentMonster.name = getMilestoneBoss(gate)?.name ?? this._currentMonster.name;
-        this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
-          gate, undefined, "Main Hand", false, "Mythic"
-        ) as Weapon;
-      });
-    } else {
-      this._currentMonster = new Monster(level * this.generateOffset(), rarity ?? this.getRarity());
-    }
+    const spawn = this.monsterSpawner.spawn({ level, rarity, bossLevel, rareSpawn: this.rareSpawn });
+    this._currentMonster = spawn.monster;
+    this._currentMonsterWeapon = spawn.weapon;
+    this.currentEncounter = spawn.encounter;
     const monster = this._currentMonster;
-
-    // Generate the weapon first so the danger estimate uses this monster's weapon.
-    if (bossLevel === null) {
-      this._currentMonsterWeapon = this.itemGeneratorService.generateItem(
-        monster.level, undefined, "Main Hand", false, monster.rarity === "Boss" ? "Mythic" : monster.rarity
-      ) as Weapon;
-    }
-
-    if (monster.rarity !== "Boss") {
-      this.currentEncounter = this.encounterService.planNext({
-        playerDps: pms.currentDps,
-        playerEhp: player.EHP,
-        baseMonsterHp: monster.maxHp,
-        baseMonsterDps: attacksDps(this.monsterAttacks)
-      });
-      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * this.currentEncounter.hpMultiplier));
-      monster.currentHp = monster.maxHp;
-      monster.damageScale *= this.currentEncounter.damageMultiplier;
-      monster.affixes = this.currentEncounter.affixes;
-      this.applyCorruption(monster.level);
-      this.applyRareSpawn(monster);
-    } else {
-      this.currentEncounter = null;
-    }
 
     player.heal();
     player.healMana();
@@ -874,54 +672,13 @@ export class CombatManagerService implements OnDestroy {
     }
   }
 
-  /** Corrupted zones (Patch E): extra guaranteed affixes and a loot multiplier step per Corruption tier. */
-  private applyCorruption(level: number): void {
-    const plan = this.currentEncounter;
-    if (!plan) return;
-    const tier = zoneForLevel(level).cycle;
-    if (tier <= 0) return;
-    plan.affixes = addCorruptionAffixes(plan.affixes, tier, ALL_AFFIX_IDS);
-    plan.lootMultiplier *= corruptionLootMultiplier(tier);
-    this._currentMonster.affixes = plan.affixes;
-  }
-
-  /** Turn the current monster into the rolled rare spawn (Patch C). */
-  private applyRareSpawn(monster: Monster): void {
-    const plan = this.currentEncounter;
-    if (!this.rareSpawn || !plan) return;
-    monster.name = RARE_SPAWN_NAMES[this.rareSpawn];
-    if (this.rareSpawn === 'goblin') {
-      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * 0.15));
-      monster.currentHp = monster.maxHp;
-      monster.damageScale *= 0.25;
-      monster.affixes = plan.affixes = [];
-    } else {
-      monster.maxHpOverride = Math.max(1, Math.round(monster.maxHp * 1.6));
-      monster.currentHp = monster.maxHp;
-      monster.damageScale *= 1.3;
-    }
-  }
-
   // Random level multiplier from 0.81 to 1.20 (-19% to +20%).
   generateOffset(): number {
-    return (1 + ((Math.floor(Math.random() * 40) - 19)/100));
+    return this.monsterSpawner.generateOffset();
   }
 
-  getRarity(): "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss" {
-    const rand = Math.floor(Math.random() * 100) + 1;
-    if(rand > 99) {
-      return "Boss";
-    } else if(rand > 97) {
-      return "Legendary";
-    } else if(rand > 90) {
-      return "Epic";
-    } else if(rand > 75) {
-      return "Rare";
-    } else if(rand > 50) {
-      return "Uncommon"
-    } else {
-      return "Common"
-    }
+  getRarity(): MonsterRarity {
+    return this.monsterSpawner.getRarity();
   }
 
   /** Clear per-run state (the boss gate). Called by performRebirth. */
