@@ -1651,6 +1651,21 @@
       "proposedBy": "owner",
       "notes": "Root cause: player-info-panel hoveredItem cleared only on mouseleave/focusout; the comparison box is removed by *ngIf (fight starts, reward equipped/dropped) under the pointer, no mouseleave fires, and app-tooltip (html:85, outside the ngIf) stays until the combat page is destroyed. Fix: clear in ngOnChanges and gate the tooltip on shouldShowComparison; failing unit spec plus e2e proof. Approved in w9 by Jarvis dec_8c073e7f; lane in slot-5 (w9/fu-63). Merged into wave/w9 (f359851); unit spec 3/4 fail without fix, e2e hover-tooltip fails without fix.",
       "goalId": "g-audit"
+    },
+    {
+      "id": "fu-65",
+      "waveId": "w10",
+      "title": "Flaky e2e: hover-tooltip spec (fu-63) hover times out at 1280x720 on first try",
+      "owns": [
+        "e2e/hover-tooltip.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From the w9b e2e at 5934791: locator.hover timeout on the first try, passed on retry. Likely the prize box vanishes when the next fight auto-starts.",
+      "after": [
+        "fu-63"
+      ],
+      "goalId": "g-audit"
     }
   ]
 }
