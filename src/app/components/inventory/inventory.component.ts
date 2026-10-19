@@ -16,6 +16,24 @@ export class InventoryComponent implements OnInit, OnDestroy {
   readonly leftSlots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Main Hand'];
   readonly rightSlots = ['Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Off Hand'];
 
+  // Roving tabindex: one tab stop for the grid, arrow keys move between slots (Q-27 g).
+  activeSlot = 'Head';
+
+  onKey(ev: KeyboardEvent): void {
+    const all = [...this.leftSlots, ...this.rightSlots];
+    const i = all.indexOf(this.activeSlot);
+    let n = i;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') n = Math.min(all.length - 1, i + 1);
+    else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') n = Math.max(0, i - 1);
+    else if (ev.key === 'Home') n = 0;
+    else if (ev.key === 'End') n = all.length - 1;
+    else return;
+    ev.preventDefault();
+    this.activeSlot = all[n];
+    const root = (ev.currentTarget as HTMLElement).closest('.main');
+    setTimeout(() => root?.querySelectorAll<HTMLElement>('.slot')[n]?.focus());
+  }
+
   get slots() {
     return this.playerManagementService.playerSet.slots;
   }

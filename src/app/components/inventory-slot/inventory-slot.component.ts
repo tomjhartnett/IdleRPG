@@ -13,6 +13,23 @@ export class InventorySlotComponent implements OnInit {
   /** Name of the equipment slot (e.g. Head); shown as a ghost label when empty. */
   @Input() slotName = '';
 
+  // Roving tabindex: the grid parent sets 0 on one slot and -1 on the rest.
+  @Input() tabIndex = 0;
+
+  // Shape glyph per rarity so rarity is not colour-only (Q-27 d).
+  get rarityGlyph(): string {
+    if (!this.item) return '';
+    if (this.item.setId) return '\u2726';
+    switch (this.item.rarity) {
+      case 'Common': return '\u25CB';
+      case 'Uncommon': return '\u25CF';
+      case 'Rare': return '\u25C6';
+      case 'Epic': return '\u25B2';
+      case 'Legendary': return '\u2605';
+      default: return '\u2756';
+    }
+  }
+
   get imageSource() {
     return this.item ? assetUrl(this.item.imagePath) : '';
   }

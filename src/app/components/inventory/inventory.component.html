@@ -1,14 +1,14 @@
 <div class="block">
   <div class="main">
-    <div class="columns">
-      <app-inventory-slot *ngFor="let name of leftSlots" [item]="slots.get(name)" [slotName]="name"
+    <div class="columns" role="group" aria-label="Equipment" (keydown)="onKey($event)">
+      <app-inventory-slot *ngFor="let name of leftSlots" [item]="slots.get(name)" [slotName]="name" [tabIndex]="name === activeSlot ? 0 : -1"
         (mouseenter)="setHoverItem(slots.get(name))" (mouseleave)="removeHoverItem()"
-        (focusin)="setHoverItem(slots.get(name))" (focusout)="removeHoverItem()"></app-inventory-slot>
+        (focusin)="activeSlot = name; setHoverItem(slots.get(name))" (focusout)="removeHoverItem()"></app-inventory-slot>
     </div>
-    <div class="columns">
-      <app-inventory-slot *ngFor="let name of rightSlots" [item]="slots.get(name)" [slotName]="name"
+    <div class="columns" role="group" aria-label="Equipment" (keydown)="onKey($event)">
+      <app-inventory-slot *ngFor="let name of rightSlots" [item]="slots.get(name)" [slotName]="name" [tabIndex]="name === activeSlot ? 0 : -1"
         (mouseenter)="setHoverItem(slots.get(name))" (mouseleave)="removeHoverItem()"
-        (focusin)="setHoverItem(slots.get(name))" (focusout)="removeHoverItem()"></app-inventory-slot>
+        (focusin)="activeSlot = name; setHoverItem(slots.get(name))" (focusout)="removeHoverItem()"></app-inventory-slot>
     </div>
   </div>
 </div>

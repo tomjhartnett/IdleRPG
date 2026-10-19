@@ -3,11 +3,11 @@
   <!-- Risk policy: first, so it stays put while the monster info below changes size -->
   <div class="risk-section">
     <div class="risk-label">Risk policy</div>
-    <div class="risk-options">
+    <div class="risk-options" role="group" aria-label="Risk policy">
       <button
         *ngFor="let option of policies"
         class="risk-option"
-        [class.active]="policy === option.policy"
+        [class.active]="policy === option.policy" [attr.aria-pressed]="policy === option.policy"
         [title]="option.description"
         (click)="setPolicy(option.policy)">
         {{ option.policy }}

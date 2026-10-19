@@ -1,10 +1,10 @@
 <div class="journal">
   <div class="tabs">
-    <button [class.active]="tab === 'bounties'" (click)="tab = 'bounties'">Bounties
+    <button [class.active]="tab === 'bounties'" [attr.aria-pressed]="tab === 'bounties'" (click)="tab = 'bounties'">Bounties
       <span class="badge" *ngIf="bounties.claimableCount">{{ bounties.claimableCount }}</span></button>
-    <button [class.active]="tab === 'achievements'" (click)="tab = 'achievements'">Achievements
+    <button [class.active]="tab === 'achievements'" [attr.aria-pressed]="tab === 'achievements'" (click)="tab = 'achievements'">Achievements
       ({{ achievements.unlockedCount }}/{{ achievements.achievements.length }})</button>
-    <button [class.active]="tab === 'records'" (click)="tab = 'records'" data-test="records-tab">Records</button>
+    <button [class.active]="tab === 'records'" [attr.aria-pressed]="tab === 'records'" (click)="tab = 'records'" data-test="records-tab">Records</button>
   </div>
 
   <div class="feedback" role="status" aria-live="polite" data-test="feedback" *ngIf="feedback">{{ feedback }}</div>
@@ -39,16 +39,16 @@
 
   <div *ngIf="tab === 'achievements'" class="title-picker" data-test="title-picker">
     <span class="tp-label">Title</span>
-    <button type="button" class="tp-btn" [class.active]="!achievements.selectedTitle" (click)="pickTitle(null)">None</button>
-    <button type="button" class="tp-btn" *ngFor="let t of titles" [class.active]="achievements.selectedTitle === t" (click)="pickTitle(t)">{{ t }}</button>
+    <button type="button" class="tp-btn" [class.active]="!achievements.selectedTitle" [attr.aria-pressed]="!achievements.selectedTitle" (click)="pickTitle(null)">None</button>
+    <button type="button" class="tp-btn" *ngFor="let t of titles" [class.active]="achievements.selectedTitle === t" [attr.aria-pressed]="achievements.selectedTitle === t" (click)="pickTitle(t)">{{ t }}</button>
     <span class="tp-empty" *ngIf="!titles.length">Unlock an achievement to earn a title.</span>
   </div>
 
   <div *ngIf="tab === 'achievements'" class="ach-filter" data-test="ach-filter">
     <span class="tp-label">Show</span>
-    <button type="button" class="flt-btn" [class.active]="achFilter === 'all'" (click)="achFilter = 'all'">All</button>
-    <button type="button" class="flt-btn" [class.active]="achFilter === 'locked'" (click)="achFilter = 'locked'">Locked</button>
-    <button type="button" class="flt-btn" [class.active]="achFilter === 'unlocked'" (click)="achFilter = 'unlocked'">Unlocked</button>
+    <button type="button" class="flt-btn" [class.active]="achFilter === 'all'" [attr.aria-pressed]="achFilter === 'all'" (click)="achFilter = 'all'">All</button>
+    <button type="button" class="flt-btn" [class.active]="achFilter === 'locked'" [attr.aria-pressed]="achFilter === 'locked'" (click)="achFilter = 'locked'">Locked</button>
+    <button type="button" class="flt-btn" [class.active]="achFilter === 'unlocked'" [attr.aria-pressed]="achFilter === 'unlocked'" (click)="achFilter = 'unlocked'">Unlocked</button>
   </div>
 
   <div *ngIf="tab === 'achievements'" class="ach-grid">
