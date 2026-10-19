@@ -54,4 +54,16 @@ describe('SmithingComponent', () => {
   it('labels empty slots and items for assistive tech', () => {
     expect(component.slotLabel('Head')).toBe('Head: empty');
   });
+
+  it('purchase cue fires when levels are bought', () => {
+    const audio = jasmine.createSpyObj('AudioService', ['cue']);
+    (component as any).audio = audio;
+    spyOnProperty(component, 'selectedItem').and.returnValue({ name: 'Sword', reinforceLevel: 1 } as any);
+    const up = spyOn(component, 'upgradeSelectedItemBy').and.returnValue(0);
+    component.buy(1);
+    expect(audio.cue).not.toHaveBeenCalled();
+    up.and.returnValue(1);
+    component.buy(1);
+    expect(audio.cue).toHaveBeenCalledWith('purchase');
+  });
 });

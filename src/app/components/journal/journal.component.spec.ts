@@ -87,6 +87,15 @@ describe('JournalComponent records and titles', () => {
     expect(c.filteredAchievements[0].id).toBe('a');
   });
 
+  it('claim fires the bounty cue', () => {
+    const audio = jasmine.createSpyObj('AudioService', ['cue']);
+    (c as any).audio = audio;
+    const b: any = { id: 'x', kind: 'kill', description: 'Slay', target: 5, progress: 10, daily: false, reward: { gold: 50, credits: 0, setTokens: 0, relicExp: 0 } };
+    (c.bounties as any).claim = jasmine.createSpy('claim').and.returnValue(true);
+    c.claim(b);
+    expect(audio.cue).toHaveBeenCalledWith('bounty');
+  });
+
   it('claim gives visible feedback', () => {
     const b: any = { id: 'x', kind: 'kill', description: 'Slay', target: 5, progress: 10, daily: false, reward: { gold: 50, credits: 0, setTokens: 0, relicExp: 0 } };
     (c.bounties as any).claim = jasmine.createSpy('claim').and.returnValue(true);
