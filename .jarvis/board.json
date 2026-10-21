@@ -1961,14 +1961,18 @@
         "src/app/components/set-conversion/**",
         "src/app/components/tutorial-overlay/**",
         "src/app/components/rebirth-preview/**",
-        "src/app/app.component.html"
+        "src/app/app.component.html",
+        "src/styles.css",
+        "src/app/components/header/header.component.css",
+        "src/app/components/player-bestiary/player-bestiary.component.css",
+        "src/app/components/skills/skills.component.css"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "after": [
         "fu-48d"
       ],
-      "notes": "From fu-48d handoff. CSS !important owns to be added per file when briefed, avoiding fu-72 owns."
+      "notes": "From fu-48d handoff. CSS !important owns to be added per file when briefed, avoiding fu-72 owns. Approved by Jarvis dec_2ac2221f; owns confirmed dec_0c2c1bf9 (w14 with fu-72, gated together). Before/after shots: combat page (incl 900px stack), header, skills, bestiary, set conversion, tutorial, rebirth preview; each opened by eye."
     }
   ]
 }
