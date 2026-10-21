@@ -40,7 +40,7 @@
     </div>
 
     <!-- All Sets Collected Message -->
-    <div *ngIf="hasAllSets()" class="mb-lg p-md" style="background: rgba(34, 197, 94, 0.2); border-radius: var(--border-radius); border: 2px solid #22c55e;">
+    <div *ngIf="hasAllSets()" class="mb-lg p-md all-sets-box">
       <h3 class="text-success">✅ You have collected all the sets!</h3>
       <p class="text-secondary mb-0">Congratulations! You've completed your set collection. All {{getSets().length}} sets at your command.</p>
     </div>
@@ -48,7 +48,7 @@
     <!-- Help Text -->
     <details class="mb-lg p-md help-box" data-testid="sets-help">
       <summary class="text-primary">ℹ️ How Set Collection Works</summary>
-      <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+      <ul class="help-list">
         <li><strong>Get sets from bosses</strong> - Every 25 levels (25, 50, 75, etc.), you fight a boss that drops a set item</li>
         <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot). Once you own every piece, a roll makes a random piece Ancient (+25% stats)</li>
         <li><strong>Owned pieces</strong> - Shown with their item rarity frame; the Equip button wears them</li>

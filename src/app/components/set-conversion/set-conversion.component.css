@@ -239,3 +239,6 @@
 .set-section .set-header { margin-bottom: 0; }
 .item-placeholder { min-height: 0; }
 .item-placeholder { border: 2px dashed var(--border-color, #555); }
+
+.all-sets-box { background: rgba(34, 197, 94, 0.2); border-radius: var(--border-radius); border: 2px solid #22c55e; }
+.help-list { margin: 0; padding-left: 20px; color: var(--text-secondary); }

@@ -27,7 +27,7 @@
 
 .small-text {
   font-size: 0.8rem;
-  margin-top: var(--spacing-xs) !important;
+  margin-top: var(--spacing-xs);
   color: var(--text-muted);
 }
 
