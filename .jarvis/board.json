@@ -1889,12 +1889,12 @@
       "owns": [
         "src/app/components/encounter-panel/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "od-1"
       ],
-      "notes": "Layout per the owner answer inb_30e5bf7d, word for word: \"Always on its own row under the enemy line, in the same place every fight\". css + html only, plus a unit spec where it helps; the unused encounter-panel.component.scss stays untouched unless asked. No other component. Approved by Jarvis (after owner layout answer). RUNNING: slot-12, branch w12/od-2 from 0248bff."
+      "notes": "Layout per the owner answer inb_30e5bf7d, word for word: \"Always on its own row under the enemy line, in the same place every fight\". css + html only, plus a unit spec where it helps; the unused encounter-panel.component.scss stays untouched unless asked. No other component. Approved by Jarvis (after owner layout answer). RUNNING: slot-12, branch w12/od-2 from 0248bff. DONE: merged into wave/w12 at cf14d99 (ff). Header is a column: rating always its own row; enemy line one row, name ellipsis + title; rating offset 32px fixed at 1280/1366/1920. PM real-Chrome check at 1280/1366: meta fully visible (the clipped look was a jpeg element-shot artifact)."
     },
     {
       "id": "od-3",
@@ -1904,12 +1904,12 @@
       "owns": [
         "docs/qa/odds-wrap/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "od-2"
       ],
-      "notes": "Rerun tools/audit/odds-wrap at the wave head with the same sizes and fight count; docs/qa/odds-wrap/README.md with before vs after counts per size and paired shots (a few per size). These are the before/after shots on the merge item. Approved by Jarvis (dec_fbd9e86f)."
+      "notes": "Rerun tools/audit/odds-wrap at the wave head with the same sizes and fight count; docs/qa/odds-wrap/README.md with before vs after counts per size and paired shots (a few per size). These are the before/after shots on the merge item. Approved by Jarvis (dec_fbd9e86f). RUNNING: PM runs the after survey (--fights 20) in slot-12 at cf14d99; a lane then writes docs/qa/odds-wrap."
     }
   ]
 }
