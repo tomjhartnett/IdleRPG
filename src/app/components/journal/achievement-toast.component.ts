@@ -16,9 +16,10 @@ import { Achievement } from '../../models/achievement.model';
       </button>
     </div>`,
   styles: [`
-    .toast-stack { position: fixed; bottom: 12px; right: 12px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; }
+    .toast-stack { position: fixed; bottom: 12px; left: 530px; width: 300px; max-width: calc(100vw - 24px); z-index: 10000; display: flex; flex-direction: column; gap: 4px; }
+    @media (max-width: 1100px) { .toast-stack { left: auto; right: 12px; width: 260px; } }
     .toast { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border: 2px solid var(--legendary);
-      border-radius: var(--border-radius); padding: var(--spacing-sm) var(--spacing-md); min-width: 240px; cursor: pointer; text-align: left; font: inherit; color: var(--text-primary); }
+      border-radius: var(--border-radius); padding: 4px var(--spacing-md); width: 100%; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--text-primary); }
     .t-head { color: var(--legendary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .t-name { font-weight: 700; } .t-sub { font-size: 12px; color: var(--text-secondary); }`]
 })

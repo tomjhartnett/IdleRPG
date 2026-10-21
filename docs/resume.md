@@ -1,22 +1,17 @@
 # Resume (PM handoff)
 
-Read this first. Project: IdleRPG (Angular 14). Main branch: `master`. Work branch: `claude/overhaul`.
+Read this first. Project: IdleRPG (Angular 14). Main branch: `master`; the main checkout stays on it (owner, 21 Oct; claude/overhaul was merged in as 7b26636 and is retired).
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only in a slot worktree. It writes no log
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## wave/w11 ready-to-merge (2026-10-19). START HERE
+## w13 ON MAIN; handoff to fresh w14 PM (2026-10-21). START HERE
 
-- **Main: master = ccc0e37 (w10)**, gate EXIT 0 at ccc0e37.
-- **wave/w11** (slot-4), cut from ccc0e37, code head ee8ae47: fu-51, fu-66, fu-47, fu-69, fu-62, fu-70, fu-71, fu-68.
-  Gate at ee8ae47: `EXIT 0` (1417 SUCCESS, 47 skipped); full e2e 81/81 at retries 0. This resume commit (docs only)
-  sits on top and is re-gated before the ready-to-merge report.
-- e2e regression found at the redeploy stop (flow:19, layout:104 at 1280x720) was fu-47's header mute button
-  overflowing the nav; fu-71 tightens the nav at <=1399px. fu-68 (combat loop and audio poll outside the zone)
-  re-checked 66/66 flow+layout, then merged.
-- Evidence (before/after shots): .claude/worktrees/fu-69-sheets, regress-1k/shots, fu-62-shots, fu-71-shots.
-  Kept until w11 merges, then listed for the owner to delete (with icon-probe, fu-48d-shots).
-- **w12**: wave/w12 cut from ee8ae47. fu-48d (slot-11, branch w12/fu-48d 4e77950): z-index and colour tokens,
-  tooltip inline style to css; no !important removed (none provable safe), template refactors skipped. Checks
-  (shots, specs, e2e) running in a check lane. After w11 is on main: merge wave/w11 into wave/w12.
-- Push off.
+- **Main: master = ad45c92 (w13)**, fast-forwarded (station tool) from 46b1733. Gate EXIT 0 at ad45c928c58684b0009e25c00d4c7845c9af188d (run 02f9494a), the wave/w13 gate (no second gate). w13 = fu-48d (CSS tokens) + fu-73 (achievement toast at the bottom of the centre column; bottom-right at <=1100px).
+- **wave/w14** = ad45c92 (cut from wave/w13, = master now). Nothing merged into it yet. Not pushed: the permission check denied git push of wave/w13, so no PR.
+- **Paused lane: fu-72**, slot-3, branch w14/fu-72, head d5903f3 (from b75d7ff; slot clean). Both causes fixed in app.component.css and combat-page.component.css. Still to run (RAM ran out): shots at 1024x768 and 1920x1080, a full-height 900 shot (fullPage cuts off at the inner scroll container; scroll it), npx playwright test e2e/layout.spec.ts --workers=1, player-info-panel Karma. Handoff .claude/worktrees/handoff-fu-72.md, shots Temp/fu72. Merge wave/w14 into the branch first.
+- **fu-74**: approved, not started (owns per dec_0c2c1bf9; no overlap with fu-72). **fu-75**: approved (dec_cd8a0130), not started; its owns path is wrong (the banner is src/app/components/combat-fx/fx-banner/, not components/fx-banner/): ask Jarvis to correct it before briefing. Shots 1280/1920/2560 with the banner showing.
+- Gate fu-72 + fu-74 + fu-75 together on wave/w14; before/after shots per the board notes, each opened.
+- Memory: free RAM hovers 2-16% (fleet machine). Check it (>10%) before every lane or heavy run.
+- Next: relaunch fu-72 in slot-3 from d5903f3 for the remaining checks; brief fu-74; fu-75 after its owns fix.
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). slot-1 detached at 0248bff. ~70 loose old logs/handoffs in .claude/worktrees/. No locks, no broken entries (station view).

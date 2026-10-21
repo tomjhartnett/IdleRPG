@@ -1,0 +1,602 @@
+# Resume archive (older PM handoffs, newest first)
+
+## w13 GATING, 2026-10-21. START HERE
+
+- **wave/w13**: fu-48d (b75d7ff) + fu-73 rework (781ea60) + master; gate running in slot-12. Then ready-to-merge -> fast_forward (main checkout clean; scratch-menu.log deleted by owner).
+- **Main: master** (board/resume commits on top of 3288720 w12, gate EXIT 0 at 328872045b5d).
+- **w14 (fresh Sonnet PM per Jarvis)**: fu-72 lane running in slot-3 on w14/fu-72 (from b75d7ff; WIP 09d04f5 resumed). fu-74 approved, not started. fu-75 approved (dec_cd8a0130), not started; its owns path is wrong (banner is combat-fx/fx-banner/), so ask Jarvis before briefing. wave/w14 is cut from wave/w13 after the w13 gate.
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). slot-1 detached at 0248bff. Push on (wave branches only).
+
+## STOPPED (graceful redeploy stop 22f6e73, timed out), 2026-10-21. START HERE
+
+1. **FIRST: [[IdleRPG:fu-73]] failed its shot check.** w13/fu-73 = 093b7e3 (slot-2, clean, not merged) moves the
+   achievement toast to the bottom-left above 1100px. At 1280x720 and 1920x1080 it then covers the Reforge button and
+   the bottom of the stats column. It is clear of the odds row at every size. Rework the placement (e.g. top-right under
+   the header bar, or bottom-right kept above the encounter rating row), reshoot (script and shots in Temp/fu73, the
+   lane's handoff .claude/worktrees/handoff-fu-73.md) and open every shot. Then merge into wave/w13 and run the w13 gate.
+- **Main: master = 3288720 (w12)**, gate EXIT 0 at 328872045b5d (run e1d85713); e2e 85 passed. wave-done reported.
+- **wave/w13 = b75d7ff** (slot-12 has it checked out): fu-48d merged (Karma 1426/1473 OK, layout.spec 57/57). Not gated.
+  fu-73 is still to merge (see 1).
+- **Paused lane: fu-72 (w14)**, slot-3, branch w14/fu-72 (from wave/w13 b75d7ff); WIP commit 09d04f5 (PM-made; the lane got the stop order
+  mid-run). Handoff .claude/worktrees/handoff-fu-72.md, shots Temp/fu72.
+  Relaunch it in slot-3 from its WIP. It merges only into wave/w14, which is cut from wave/w13 after the w13 gate (Jarvis).
+- **fu-74 (w14)**: approved, owns per dec_0c2c1bf9, not started. Gate fu-72 + fu-74 together; before/after shots of the
+  combat page (incl 900px), header, skills, bestiary, set conversion, tutorial and rebirth preview, each opened by eye.
+- Up to 6 lanes per PM (inb_32553cdd). Free memory fell to 3% this session: check it (>10%) before heavy runs.
+- fast_forward: the main checkout is on master since 21 Oct, so the station tool works again (the old 409 was the
+  overhaul checkout). Board and resume commits now go on master.
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan; the owner puts it in the station disk sweep; do not touch). slot-1
+  detached at 0248bff. ~70 loose old logs/handoffs in .claude/worktrees/. Not mine: scratch-menu.log. Push off.
+
+## w12 ON MAIN, w13 running (2026-10-21). START HERE
+
+- **Main: master = 3288720 (w12)**, fast-forwarded from e29d9c5 with `git fetch . wave/w12:master` (fast_forward tool 409:
+  main checkout is on claude/overhaul; Jarvis dec_4f5c239f chose this). Gate EXIT 0 at 328872045b5d (run e1d85713,
+  Karma). Full e2e at 3288720: 85 passed, 8 skipped, EXIT 0. Goals [[IdleRPG:g-stuck-tooltip]] and [[IdleRPG:g-odds-wrap]] done.
+- **wave/w13** (cut from 3288720) = b75d7ff, checked out in slot-12. Merged: fu-48d (tokens only; Karma 1426/1473 OK, layout.spec 57/57).
+  Running: fu-73 (slot-2, w13/fu-73, achievement toast; owns journal/achievement-toast.component.ts; shots in Temp/fu73).
+  w13 gate after fu-73 merges.
+- **w14** (cut from wave/w13 after its gate): fu-72 running early in slot-3 on w14/fu-72 (from wave/w13 b75d7ff; merge
+  wave/w14 in before merging), shots in Temp/fu72. fu-74 approved (owns per dec_0c2c1bf9), not started. Gate fu-72+fu-74
+  together; shots of combat page (incl 900px), header, skills, bestiary, set conversion, tutorial, rebirth preview.
+- Owner limit lifted: up to 6 lanes per PM (inb_32553cdd). Check free memory (>10%) before heavy runs.
+- Survey tool: tools/audit/odds-wrap/survey.mjs (per-fight timeout, watchdog). Known gap: does not claim prize panels (stalls).
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan; owner deleting via station, inb_5b8aeeb3; delete lane was denied by the
+  permission classifier; leave it). slot-1 detached at 0248bff. Not mine: scratch-menu.log. Push off.
+
+## STOPPED (graceful redeploy stop 1d466c4), 2026-10-21: w12 tt-1..tt-6 merged on wave/w12; od-1 lane was running. START HERE
+
+- **READY-TO-MERGE (2026-10-21): wave/w12 = 3288720, gate EXIT 0 at 3288720** (run e1d85713; slot-4). Full e2e at 3288720: 85 passed, 8 skipped, EXIT 0 (log $TEMP/w12-e2e.log). tt-1..tt-6, od-1..od-3 merged. Waiting on merge approval, then fast_forward. wave/w13 cut at 3288720: fu-73 (slot-2), fu-48d (slot-11, w13/fu-48d) running; fu-72 approved for w14.
+- **Main: master = e29d9c5 (w11)**, gate EXIT 0 at e29d9c5. Unchanged.
+- **Wave branch: wave/w12 = 0b2c00f** (slot-4, clean). Not gated yet. Gate runs after od-1..od-3 (and fu-48d if fixed).
+- **[[IdleRPG:g-stuck-tooltip]]: tt-1..tt-6 DONE, merged.** tt-1 d22505a (repro e2e/stuck-tooltip.spec.ts; real
+  blur/refocus via CDP focus emulation). tt-2..tt-4 6f6d0fd (focusin opens only on :focus-visible; window blur clears;
+  reward hover clears when HP <= 0; app clears on blur/hidden/mouseout-to-null). tt-5 cc337e8 (skill-bar same).
+  tt-6 0b2c00f: docs/qa/stuck-tooltip.md + 4 PNGs. Spec on e29d9c5: 3 failed (a,b,d) 1 passed (c); at cc337e8: 4 passed.
+- **Full e2e at cc337e8: EXIT 0** (count lost: Playwright clears e2e/test-results, which held the log). Rerun at the
+  final w12 head with the log in $TEMP, not under e2e/test-results.
+- **After-shot check (owner rule, Jarvis 2026-10-21; see memory inspect-after-shots):** PM opened tt-6 shots. Nothing
+  from w12. Pre-existing, in before and after alike: LEVEL N! banner overlaps the "Player" label/enemy name top; clipped
+  "Equipped ... t..." notice above slots; seeded portrait vs combat-log monster mismatch; First Blood toast.
+- **[[IdleRPG:g-odds-wrap]]: od-1 PARKED as WIP**: slot-12 clean, branch w12/od-1 = aae747a (survey.mjs only; wave/w12
+  not merged in). The before survey hung at 00:45 (1366x768, fight 23/30). At the owner's word the PM stopped it and its
+  ng serve by PID, plus 3 endless "until grep 2560x1440 /tmp/od1.log" wait loops the lane left. No child process left.
+  The lane deleted the 70 partial before shots (no results.json), so "keep the 70 before shots" (dec_5bf9c3a1) cannot
+  be met: the before run must be redone. Partial numbers: under 900px the game blocks play ("needs a wider window"),
+  900x700 0/30 wrapped, 1280x720 16/16 wrapped. Handoff .claude/worktrees/handoff-od-1.md (rerun command).
+  **Next (Jarvis dec_5bf9c3a1):** a small lane adds to survey.mjs a per-fight timeout (~45 s: record "stalled" + shot,
+  reload, go on) and a whole-run watchdog (stops only its own PIDs, exits non-zero); the PM runs the survey in the
+  background to a file (log outside e2e/test-results); a fresh small lane writes findings.md from results.json (stalled
+  fights are a finding). Then od-2 (owner layout inb_30e5bf7d: "Always on its own row under the enemy line, in the same
+  place every fight"), then od-3 (after shots; open every one).
+- **Owner limit: about 1 lane at a time per PM** (Jarvis 2026-10-21). Free clean slots: slot-2 (w12/tt-6, merged),
+  slot-1 (detached e29d9c5), slot-3, slot-5.
+- **Parked: fu-48d** (slot-11, w12/fu-48d = 4e77950; e2e 79/81 at 1280x720). Runs after the owner tasks; moves to w13
+  if not fixed by w12 gate time. Rename the branch to w13/fu-48d at gate time (check_wave_done).
+- Before ready-to-merge: commit a resume line naming wave/w12 before the gate; report the orphan
+  .claude/worktrees/fu-48d-shots at wave end. Ready-to-merge: none. Push off.
+- Leftovers: fu-48d-shots (orphan folder), C:/Users/tomjh/scratch-fu48d, ~70 loose old logs/handoffs in
+  .claude/worktrees/. 12 slots registered, no broken entries or locks. Not mine: scratch-menu.log.
+
+## STOPPED (graceful redeploy stop 7de6347), 2026-10-20: two owner goals broken down; no lane started. 
+
+- **Main: master = e29d9c5 (w11)**, gate EXIT 0 at e29d9c5 (1417 SUCCESS, 47 skipped). Unchanged this session.
+- **Wave branch: wave/w12 = e29d9c5** (slot-4, clean), = master. Nothing merged, not gated.
+- **Owner goal [[IdleRPG:g-stuck-tooltip]] (og_26f34ee4, stuck item tooltip): tt-1..tt-6 APPROVED** (Jarvis
+  dec_98b973bc), in w12 ahead of fu-48d. Order: tt-1 (repro e2e, must FAIL on e29d9c5), then tt-2+tt-3+tt-4 in one
+  lane (one commit each), then tt-5, then tt-6 (before/after proof, docs/qa/stuck-tooltip.md; these are the merge
+  item's before/after evidence), then the gate. One lane at a time. Root cause and why fu-46/fu-63/fu-64 missed it: in
+  the tt-1 board notes (focusin re-fires on window refocus after a click; no window blur handler).
+- **Owner goal [[IdleRPG:g-odds-wrap]] (og_c864af27, "Your odds" wraps): od-1..od-3 PROPOSED**, breakdown reported
+  as its own "breakdown ready"; wait for approval and the layout choice (recommended: Your odds always on its own row).
+- **Next (fresh PM): launch tt-1 first** (no lane was started; nothing to resume). Free clean slots with node_modules:
+  slot-2 (w11/fu-68, merged), slot-12 (detached ee8ae47). Branch w12/tt-1 from wave/w12. Commit a resume line naming
+  wave/w12 before ready-to-merge.
+- **Parked: fu-48d** (slot-11, w12/fu-48d = 4e77950; e2e 79/81, layout.spec.ts:40 and :177 fail at 1280x720). Runs
+  after the owner tasks; moves to w13 if not fixed by w12 gate time. Details in docs/resume-archive.md (2026-10-19).
+- Ready-to-merge: none. Nothing running (no lane, no background job). Push off.
+- Leftovers: fu-48d-shots (orphan folder in .claude/worktrees, kept as w12 evidence), C:/Users/tomjh/scratch-fu48d,
+  ~70 loose old logs/handoffs in .claude/worktrees/. 12 slots registered, no broken entries or locks. Not mine:
+  scratch-menu.log. Slot notes: slot-7 refuses git switch by hook.
+
+## STOPPED (owner pause point), 2026-10-19: w11 on main; w12 fu-48d paused. START HERE
+
+- **Main: master = e29d9c5 (w11)**, gate EXIT 0 at e29d9c5 (1417 SUCCESS, 47 skipped); e2e 81/81 at ee8ae47 (code
+  head; e29d9c5 adds docs only). w11 wave-done reported and checked by Jarvis.
+- **wave/w12 = e29d9c5** (slot-4, clean), = master. No lane merged yet. Not gated (nothing to gate).
+- **Paused lane: fu-48d** (board: parked; resumable) slot-11 clean, branch w12/fu-48d = 4e77950 (5d0fa27 z-index +
+  colour tokens and tooltip inline style to css; 4e77950 slate colour tokens + comments on kept !important). Based on
+  ee8ae47 (wave/w12 then; e29d9c5 differs by docs only). Not done: !important removal (lane: none provable safe),
+  template refactors (skipped). Checks at 4e77950: specs 60/60; 16 before/after shots in .claude/worktrees/fu-48d-shots/
+  (no visible diff); **e2e 79/81, FAIL at 1280x720: layout.spec.ts:40 (page scrollWidth 1322 vs innerWidth 1280) and
+  layout.spec.ts:177**, not rerun alone. w11 passed both, so likely fu-48d's header.component.css edits undo fu-71's
+  <=1399px nav tightening (specificity/order). Next: lane in slot-11 to diff header css vs wave/w12, fix, rerun e2e
+  (commands in fu-48d-shots/HANDOFF.md), then merge into wave/w12, gate, ready-to-merge with the shots. Remaining
+  !important/template work: propose as a follow-up.
+- Ready-to-merge: none pending. Nothing running (no node/chrome from IdleRPG, ports 4614-4618 free).
+- Leftovers: kept fu-48d-shots (.claude/worktrees) and C:/Users/tomjh/scratch-fu48d (w12 evidence). Approved w11
+  deletes done (fu-62-shots, fu-69-sheets, fu-71-shots, icon-probe, regress-1k, scratch-fu62, scratch-fu71,
+  scratch-w11-e2e.log). ~70 loose old logs/handoffs in .claude/worktrees/ (e2e-*.log, smoke*.log, handoff-fu-*.md,
+  ...) untouched. 12 slots registered, no broken entries or locks. Not mine: scratch-menu.log. Push off.
+- Slots: slot-4 wave/w12, slot-11 w12/fu-48d, slot-2 w11/fu-68, slot-12 detached ee8ae47; others as before (slot-7
+  refuses git switch by hook). Gate: `npm test -- --watch=false` via Bash with a Windows path (`cd C:/Users/...`);
+  run_gate/fast_forward station tools return 409 (not implemented).
+
+## w11 on main; w12 running (2026-10-19).
+
+- **Main: master = e29d9c5 (w11)**, fast-forwarded from ccc0e37 after Jarvis "merge approved for w11". Gate EXIT 0 at
+  e29d9c5 (1417 SUCCESS, 47 skipped; same commit gated on wave/w11). Full e2e 81/81 at ee8ae47 (code head; e29d9c5
+  adds docs/resume.md only).
+- w11 tasks: fu-51, fu-66, fu-47, fu-69, fu-62, fu-70, fu-71 (fu-47 mute button overflowed the header at 1280; nav
+  tightened at <=1399px), fu-68 (combat loop and audio poll outside the zone).
+- **wave/w12 = e29d9c5** (slot-4), cut from ee8ae47, master merged in (ff). Running: fu-48d, branch w12/fu-48d 4e77950
+  in slot-11 (z-index + colour tokens, tooltip inline style to css; no !important removed, none provable safe;
+  template refactors skipped). A Sonnet check lane is taking before/after shots (.claude/worktrees/fu-48d-shots/,
+  script C:/Users/tomjh/scratch-fu48d/shoot.mjs), specs and full e2e. Then: merge into wave/w12, gate, ready-to-merge.
+- Leftovers: shot folders fu-48d-shots, fu-62-shots, fu-69-sheets, fu-71-shots, icon-probe, regress-1k (Jarvis lists
+  them for owner delete now that w11 merged); outside repo C:/Users/tomjh/scratch-fu62, scratch-fu71, scratch-fu48d,
+  scratch-w11-e2e.log. Not mine: scratch-menu.log. Push off.
+- Slots: slot-4 wave/w12, slot-11 w12/fu-48d, slot-2 w11/fu-68, slot-12 detached ee8ae47; others as before (slot-7
+  refuses git switch by hook).
+
+## STOPPED (redeploy ccd84624, graceful), 2026-10-18: w11 six of seven merged, not gated.
+
+- **Main: master = ccc0e37 (w10)**, gate EXIT 0 at ccc0e37 (1409 SUCCESS, 47 skipped; e2e 81/81). w10 wave-done reported.
+- **wave/w11 = 8c908dd** (slot-4), cut from ccc0e37. Merged: fu-51 (3992c89), fu-66 (032a6fa), fu-47 (39c0431), fu-69
+  (61c9969, owner bug og_f6b71d2e icons), fu-62 (9c906b1), fu-70 (8c908dd, owner bug og_c01032ef sets page). **Not gated.**
+- **e2e regression on wave/w11 (found at stop):** at 8c908dd, `flow.spec.ts:19` (every header page opens, 1280x720) and
+  `layout.spec.ts:104` (no layout shift, all features unlocked, 1280x720) FAIL (retries 0); layout:177 passed; w10
+  (ccc0e37) passed all 81. Suspects: fu-51 (inventory toast/slot flash: absolute toast, DoCheck note in player-stats),
+  fu-70 (sets page), fu-62 (item-filter). Next: read e2e/test-results/*1280x720*/ in slot-4 (error-context), bisect
+  the w11 merges (first-parent of wave/w11) with `E2E_PORT=4614 npx playwright test -c e2e/playwright.config.ts
+  flow.spec.ts:19 layout.spec.ts:104 --project=1280x720 --retries=0`, fix on wave/w11 via a lane, then gate + full e2e.
+- **Paused lane: fu-68** (parked) slot-2, branch w11/fu-68 = a8fcb50 (17de31f fu-68 + wave/w11 merged). Karma 74/74.
+  Lane e2e failed flow:19, layout:104 (same as baseline) and layout:177 (1920, not in baseline: check after the fix).
+  Review note: tick runs outside the zone; timers set by components during a tick also run outside the zone (CD may
+  not follow). Re-run the three tests on it once wave/w11 is fixed, then merge or send back. Resumable without re-approval.
+- Ready-to-merge: none pending. w12: fu-48d (after fu-70, done now).
+- Owner-bug evidence for ready-to-merge: fu-69 sheets .claude/worktrees/fu-69-sheets/{items,ui,abilities,creatures,
+  relics}-{before,after}.png (+ post-write/ from the written files; medians 4-7% -> 0.2-0.4%; +6.2 MB lossless,
+  dec_741431df). fu-70 shots: before .claude/worktrees/regress-1k/shots/5934791/<1920x1080|1366x768|1024x768>/,
+  after .../shots/fu-70/<viewport>/ (10-sets, 11-13 sets views). fu-62 filter fit: .filter-area 113/112 -> 112/112 at
+  1366/1280 (shots .claude/worktrees/fu-62-shots/, after-1366 hidden by the tutorial overlay).
+- Slots (all clean): slot-1 w11/fu-69, slot-2 w11/fu-68, slot-3 w11/fu-51, slot-4 wave/w11, slot-5 w11/fu-62, slot-6
+  w11/fu-70, slot-7 wave/w9, slot-8 wave/w7, slot-9 wave/w9b, slot-10 lane/fu-29 (no node_modules), slot-11 w11/fu-66,
+  slot-12 detached a8e86b6. slot-7 refuses `git switch` by hook (wave branch checked out); use other slots.
+- Leftovers: 12 slots registered, no broken entries or locks. Orphan (non-worktree) folders in .claude/worktrees/:
+  fu-62-shots, fu-69-sheets, icon-probe, regress-1k (keep as evidence per Jarvis; list for owner delete after w11
+  merges); outside repo C:/Users/tomjh/scratch-fu62 (PM scratch). No jobs of mine running (port 4614 freed by PID).
+  Not mine: scratch-menu.log. Push off.
+- Gate: run `npm test -- --watch=false` in slot-4; it now runs via the station's gate-wait (signed record); copy to
+  .jarvis/gate.log + gate-history.log as before.
+
+## w10 on master (ccc0e37, EXIT 0, e2e 81/81); w11 running (2026-10-18). START HERE
+
+- **Main: master = ccc0e37 (w10, fast-forward, approved)**, gate EXIT 0 at ccc0e37 (1409 SUCCESS, 47 skipped; e2e 81/81).
+- **wave/w10 = ccc0e37** (docs-only resume on 3cd3306; slot-4): gate EXIT 0 (1409 SUCCESS, 47 skipped). e2e 81 passed (slot-4, log
+  .claude/worktrees/e2e-w10-ccc0e37.log). ready-to-merge reported against master, push off. On approval: ff master to ccc0e37.
+- **wave/w11** cut from wave/w10 at ccc0e37. Lanes: fu-69 slot-1 (owner bug og_f6b71d2e icon re-centre, approved
+  dec_c8c6824e; owner said re-process in place, inb_bc62e772; ready-to-merge must list contact sheet paths in
+  .claude/worktrees/fu-69-sheets/), fu-47 slot-2, fu-51 slot-3, fu-62 slot-5, fu-66 slot-11, fu-70 slot-6 (og_c01032ef sets fix, dec_a6013f46;
+  after-shots regress-1k/shots/fu-70/). fu-69 assets written (b3ffb22, lossless, dec_741431df). All lanes committed but
+  checks not run (pool full): run each lane's check list (handoff-<id>.md) before merging. fu-68 waits on fu-47. w12 fu-48d.
+- **og_c01032ef** (1k UI / set accordions): bisect lane in slot-6/slot-12 (scratch .claude/worktrees/regress-1k, REPORT.md
+  "Bisect" section). Then propose the fix with before/after shots plus a revert option.
+- sharp is not a dependency; fu-69 uses Playwright Chromium (no new library).
+- Slots: slot-1 w11/fu-69, slot-2 w11/fu-47, slot-3 w11/fu-51, slot-4 wave/w10, slot-5 w11/fu-62, slot-6/12 bisect
+  (detached), slot-7 w11/fu-66, slot-8 wave/w7, slot-9 wave/w9b, slot-10 lane/fu-29 (no node_modules), slot-11 lane/fu-44.
+- Leftovers: orphan folders (not worktrees) .claude/worktrees/icon-probe and regress-1k (PM scratch). Not mine, left alone:
+  scratch-menu.log.
+
+## w9b ON MASTER, w10 running (2026-10-18). START HERE
+
+- **Main: master = 5934791 (w9b)**, ff from 898667d (run by the owner, Inbox inb_364eb123, after "[jarvis] merge
+  approved for w9b"; the PM's own `git fetch . wave/w9b:master` was denied by the permission check). Gate EXIT 0 at
+  5934791 (1369 SUCCESS; e2e 80 passed + 1 flaky, fu-65 fixes it), no re-gate. w9 and w9b are on master.
+- **wave/w10** cut from wave/w9b = 5934791. Lanes running (lane branches from wave/w10):
+  fu-33 slot-2 `w10/fu-33` (OnPush/trackBy/getters, components/**), fu-40 slot-3 `w10/fu-40` (combat-manager split,
+  Opus), fu-54 slot-4 `w10/fu-54` (lazy-load pages; owns + src/app/lazy/**), fu-65 slot-5 `w10/fu-65` (hover-tooltip
+  e2e flake). Handoffs to .claude/worktrees/handoff-<id>.md.
+- Next: review + merge lanes into wave/w10, commit this resume on wave/w10, gate in a free slot, e2e, ready-to-merge
+  against master. Then w11 (fu-47, fu-51, fu-62; all overlap w10 owns, so none could start now), w12 (fu-48d).
+- Gate method: run `npm test -- --watch=false` in a slot with output to `.claude/worktrees/gate-<wave>-<sha>.log`, then
+  write `.jarvis/gate.log` (tail + `EXIT <code>`) and a line in `.jarvis/gate-history.log`. The Jarvis checklist wants
+  docs/resume.md ON the wave branch to name the wave: commit it there before gating.
+- Known flake: layout.spec "no page scroll, combat screen, in combat" at 1920 (scrollWidth ~1962), seen in w7 and w9.
+- Slots: slot-1 detached f359851, slot-6 lane/fu-34, slot-7 wave/w9, slot-8 wave/w7, slot-9 wave/w9b, slot-10
+  lane/fu-29 (no node_modules), slot-11 lane/fu-44, slot-12 lane/fu-46; slot-2..5 as above.
+- Leftovers: only slot-1..12 registered and on disk; no orphan folders, broken entries or locks. Not mine, left running:
+  ng serve --port 4210 and ng test from the main checkout. Untracked scratch-menu.log in root stays. Push off.
+
+## STOPPED (context cap), 2026-10-18: w9 on master; wave/w9b ready-to-merge. START HERE
+
+- **Main: master = 898667d (w9)**, gate EXIT 0 at 898667d (1366 SUCCESS; e2e 78/78 at f359851, docs-only diff), ff, no
+  re-gate. w8 (65d376c) and w9 are both on master.
+- **wave/w9b = 5934791** (slot-9): fu-64 (owner bug og_eb7d74d2 part b, inventory tooltip follows hovered slot) + wave/w9.
+  **Gate EXIT 0 at 5934791** (1369 SUCCESS), **e2e 80 passed + 1 flaky** (fu-63's hover-tooltip spec, hover timeout at
+  1280x720, passed on retry; follow-up fu-65 proposed). **ready-to-merge reported against master**, push off.
+  On "[jarvis] merge approved for w9b": `git fetch . wave/w9b:master` (ff), no re-gate, record EXIT 0 at 5934791, board
+  w9b done, report wave-done.
+- Paused lanes: none. Every lane branch is merged: w9/fu-24, w9/fu-42, w9/fu-60, w9/fu-57, w9/fu-63, w9b/fu-64.
+- Next: w10 (fu-33 OnPush/trackBy over components/**, fu-40 combat-manager split, fu-54 lazy-load), cut from wave/w9b
+  after it is on master (or after its gate, pipelined). Then w11 (fu-47, fu-51, fu-62), w12 (fu-48d). Also in w10: fu-65
+  (approved, Jarvis dec_93ff57c5; test-only, e2e/hover-tooltip.spec.ts).
+- Gate method: run `npm test -- --watch=false` in a slot with output to `.claude/worktrees/gate-<wave>-<sha>.log`, then
+  write `.jarvis/gate.log` (tail + `EXIT <code>`) and a line in `.jarvis/gate-history.log`. While a gate runs the
+  pool refuses all new heavy work. The Jarvis checklist wants docs/resume.md ON the wave branch to name the wave: commit
+  it there before gating, not after.
+- Ideas filed: 640px/200%-zoom notice threshold; mage gap is boss-gate luck (needs a survivability lever).
+- Known flake: layout.spec "no page scroll, combat screen, in combat" at 1920 (scrollWidth ~1962), seen in w7 and w9.
+- Slots, all clean: slot-1 detached f359851, slot-2 w9/fu-24, slot-3 w9/fu-57, slot-4 w9b/fu-64, slot-5 w9/fu-63,
+  slot-6 lane/fu-34, slot-7 wave/w9, slot-8 wave/w7, slot-9 wave/w9b, slot-10 lane/fu-29 (no node_modules), slot-11
+  lane/fu-44, slot-12 lane/fu-46.
+- Leftovers: only slot-1..12 registered and on disk; no orphan folders, broken entries or locks. Loose *.log and
+  handoff-*.md files in .claude/worktrees/. Not mine, left running: ng serve --port 4210 (node 6416) and ng test (node
+  29588), both from the main checkout. Untracked scratch-menu.log in root stays (dec_38650474). Push off.
+
+## w9 ON MASTER, wave/w9b gating (2026-10-18)
+
+- **Main: master = 898667d (w9)**, ff from 65d376c (`git fetch . wave/w9:master`, Jarvis "merge approved for w9"), gate EXIT 0 at 898667d (1366 SUCCESS; e2e 78/78 at f359851, docs-only diff), no re-gate.
+- **wave/w9**: code at f359851, gate EXIT 0 (1366 SUCCESS; slot-7); head = the docs-only commit adding this resume on
+  top of f359851 (Jarvis checklist), re-gated on that head (EXIT line in .jarvis/gate-history.log), **e2e 78/78** (slot-1, log .claude/worktrees/e2e-w9-f359851.log).
+  On master. Tasks: fu-42, fu-24 (Q-1 b notice under 900px), fu-60 (fu-61 folded),
+  fu-57 (Frost Nova; mage median 665 -> 431, warrior 293), fu-63 (owner bug og_eb7d74d2: stuck reward tooltip).
+- **wave/w9b** (new wave, Jarvis dec_38b134f2, before w10): fu-64 (inventory tooltip follows hovered slot, owner bug
+  part b) + wave/w9 (898667d) merged in. Gate EXIT 0 at 381af3a (1369 SUCCESS). head = the docs-only commit adding this
+  resume on top of 1efb3df, gated in slot-9 on that head, then e2e in slot-1; ready-to-merge against
+  master (Jarvis: report as soon as gate and e2e pass).
+- Then w10 (fu-33, fu-40, fu-54) cut from wave/w9b. w11: fu-47, fu-51, fu-62; w12: fu-48d.
+- Ideas filed: 640px/200%-zoom threshold; mage gap is boss-gate luck (needs survivability lever).
+- Known flake: layout.spec "no page scroll, combat screen, in combat" at 1920 (scrollWidth ~1962), seen in w7 and w9 runs.
+- Slots: slot-1 detached f359851, slot-2 w9/fu-24, slot-3 w9/fu-57, slot-4 w9b/fu-64, slot-5 w9/fu-63, slot-7 wave/w9,
+  slot-9 wave/w9b, others as before. Leftovers: none new. scratch-menu.log stays in root (dec_38650474). Push off.
+
+## w8 ON MASTER, w9 running (2026-10-18)
+
+- **Main: master = 65d376c (w8)**, ff from 4d2bf7f (`git fetch . wave/w8:master`, Jarvis "merge approved for w8"), gate EXIT 0 at 65d376c (1362 SUCCESS, 47 skipped; e2e 75/75), no re-gate.
+- **wave/w8 = 65d376c: gate EXIT 0** (1362 SUCCESS, 47 skipped; slot-7), **e2e 75/75** (slot-1, log
+  .claude/worktrees/e2e-w8-65d376c.log). On master. Lane branches lane/fu-24, -42, -60 renamed w9/fu-*.
+- **wave/w9** cut from 65d376c (slot-7 has it checked out). Merged: fu-42 (34e966e), fu-24 (1a0369a via 569d2ac; Q-1 b
+  notice under 900px; the 640px/200%-zoom point was filed as an idea), fu-60 (1bc5b69 + 9cf8a04; fu-61 folded in per
+  dec_adcb7b3b). Running: fu-57 (slot-3, lane/fu-57, Sonnet high, sim candidates). w9 gate not yet run.
+- Follow-ups: fu-62 (item-filter 112/150px widths) approved in w11 (dec_3f9d3d91).
+- Pool note: while a gate runs the hook refuses all new heavy work (lanes too); e2e does not block lanes.
+- Next: fu-57 hands back -> review, merge, gate wave/w9 once, then e2e, then report ready-to-merge (against master). Then w10 (fu-33, fu-40, fu-54) cut from wave/w9.
+- Slots: slot-1 detached 65d376c, slot-2 lane/fu-24, slot-3 lane/fu-57, slot-4 lane/fu-42, slot-5 lane/fu-60, slot-7
+  wave/w9, slot-9 wave/w8, others as before. Leftovers: none new. scratch-menu.log stays in root (dec_38650474).
+
+## STOPPED (station redeploy e1d667b, graceful), 2026-10-18: w7 on master; wave/w8 complete, gate NOT yet green
+
+- **Main: master = 4d2bf7f (w7)**, gate `EXIT 0` at 4d2bf7f (1464 SUCCESS, 47 skipped; e2e 75/75), ff, no re-gate.
+  master was merged into claude/overhaul (51c3add) only because the w6 handoff did the same (7288007); nothing in the
+  brief or the project rules asked for it. Jarvis: do not touch claude/overhaul again without asking.
+- **wave/w8 head 65d376c** (slot-9, merge worktree). Every w8 task is merged (fu-48a, -29, -14, -35, -48b, -23, -46,
+  -44, -34, -53, -28, -49, -50, -48c, -55, -27, -56, -52, -32, -59, -25), plus wave/w7 (f44c9a3). PM merge fixes:
+  be7b2a5, 3d3e4d7, fc17c50, 65d376c (the last three: specs adding prestige XP before the Prestige unlock, fu-28 Q-16 b;
+  fc17c50 also bounds a loop that hung Karma).
+- Gates on wave/w8: 2dc1db2 EXIT 1 (hang + save-isolation), fcdd96b EXIT 1 (1 FAILED / 1361: respec spec, seed 11488,
+  fixed in 65d376c). **Gate at 65d376c was started and stopped by the redeploy: not run.** .jarvis/gate.log holds
+  the fcdd96b EXIT 1.
+- **Next:** gate wave/w8 at 65d376c in a detached slot (`npm test -- --watch=false`, background); if a spec fails on
+  prestige XP, same fix (unlock first). Then full e2e (`npx playwright test -c e2e/playwright.config.ts
+  --reporter=line --workers=1`; fu-25 and fu-32 changed combat layout; fu-32's 18px status rows). Then report
+  ready-to-merge for w8 against master (`git log --oneline master..wave/w8`), push off.
+- Then cut wave/w9 from wave/w8 (after its gate passes). w9: fu-57 (mage retune, owner inb_8b9d8a69; parked on
+  pool; lane/fu-57 at fc17c50 in slot-3, no commits; same brief: Sonnet high, no retry loop, merges into wave/w9;
+  scratch sim spec at %TEMP%/fu57-scratch.spec.ts), fu-24, fu-42 (ready: after-tasks merged). w10: fu-33, -40, -54;
+  w11: fu-47, -51; w12: fu-48d.
+- Rules from Jarvis: no task moves between waves without asking; a cross-wave pull never takes overlapping owns
+  (dec_126fe43a, dec_d99956e6). Not filed yet: fu-25 remainder (combat-display 112/150px filter row,
+  combat-display.html:6 boss-gate banner).
+- Paused lanes: none. Slots at stop, all clean: slot-1 detached 4d2bf7f, slot-2 lane/fu-25, slot-3 lane/fu-57,
+  slot-4 lane/fu-55, slot-5 lane/fu-32, slot-6 lane/fu-34, slot-7 detached 65d376c, slot-8 wave/w7, slot-9 wave/w8,
+  slot-10 lane/fu-29 (no node_modules), slot-11 lane/fu-44, slot-12 lane/fu-46. No IdleRPG node/chrome process left.
+- Leftovers: only slot-1..12 registered and on disk; no orphan folders, broken entries or locks. Loose *.log files in
+  .claude/worktrees/; untracked scratch-menu.log in root (leave it, Jarvis dec_38650474). Push off.
+
+## w7 ON MASTER, w8 gating (2026-10-18). START HERE
+
+- **master = 4d2bf7f (w7)**, ff from 8045f6f (`git fetch . wave/w7:master`, Jarvis "merge approved for w7").
+  Gate for master: `EXIT 0` at 4d2bf7f (1464 SUCCESS, 47 skipped; e2e 75/75), no re-gate (ff). master merged into
+  claude/overhaul (51c3add; board.json kept ours). w7 fix lane/w7-e2efix: inventory empty-slot frame CSS, header lock
+  badge, flow.spec Sets label, next-goal title.
+- **wave/w8** (slot-9, merge worktree) head fcdd96b: cut from wave/w7 668d463, wave/w7 merged in (f44c9a3). Merged:
+  fu-48a, -29, -14, -35, -48b, -23 (+ITEM-9), -46, -44, -34 (interim budgets, wildcard), -53, -28, -49+-50, -48c,
+  -55 (fonts), -27 (rogue retune), -56, -52 (Q-14 policy loot x1.2), -32, -59, -25. PM merge fixes: be7b2a5 karma
+  spacing, 3d3e4d7 save-isolation spec + fc17c50 progression spec (fu-28 Q-16 b gate: the progression spec looped
+  forever and hung Karma).
+- Gate at 2dc1db2 was EXIT 1 (the two spec slips above). **Gate at fcdd96b running (slot-7)**, then full e2e.
+- w9: fu-57 (mage retune, owner inb_8b9d8a69) parked on pool; lane/fu-57 at fc17c50 (slot-3), no commits; resume
+  with the same brief (Sonnet high, no retry loop). fu-24, fu-42 (w9) after fu-25 (merged in w8): startable once
+  wave/w9 is cut. fu-58 dropped (owner). Rules from Jarvis: no wave moves without asking (dec_126fe43a, dec_d99956e6).
+- Follow-ups approved: fu-51 (w11), fu-54 (w10, lazy-load + budget back to 1 MB). fu-25 remainder (combat-display
+  112/150px filter row, boss-gate banner) not yet filed.
+- Slots: slot-1 detached 4d2bf7f, slot-2 lane/fu-25, slot-3 lane/fu-57, slot-4 lane/fu-55, slot-5 lane/fu-32,
+  slot-6 lane/fu-34, slot-7 detached (gate), slot-8 wave/w7, slot-9 wave/w8, slot-10 lane/fu-29 (no node_modules),
+  slot-11 lane/fu-44, slot-12 lane/fu-46. Untracked scratch-menu.log in root: leave it (Jarvis dec_38650474). Push off.
+
+## STOPPED (owner wind-down + station stop), 2026-10-16: w7 merged into wave/w7, unit gate EXIT 0, e2e FAILS. START HERE
+
+- master = 8045f6f (w6), unchanged. **`wave/w7` head 8dad337** (slot-8, merge worktree): 49 commits, 98 files,
+  +1493/-298 vs master. NOT reported ready-to-merge: e2e fails (below).
+- Merged into wave/w7: fu-17, -38, -20, -45 (+ PM fix 8ff0667 resetToNewGame returns ApplyResult), -18, -26
+  (owns extended by Jarvis dec_9926be51: Smithing unlock 100 -> 50 everywhere), -10, -16, -19, -12, -37, -43, -21, -22,
+  -31 (free art only: dashed CSS empty slot, 9 unreferenced jpg/jfif deleted per Q-19 a), -30, and lane/w7-specfix
+  (fb7da22: 5 spec slips; relic-page awaken two-click confirm was missing and is now built).
+- **fu-27 REVERTED** (58034d3): its BOSS_ATTEMPT_EVERY 4 -> 2 broke 5 sim/combat invariants. Moved to w8 with a
+  re-plan note on the board (investigate Q-11 b first). PM merge fixes 8dad337: tutorial boss text back to "every 4th
+  fight"; sim-engine reforge-loop rank-0 wall bound 110 -> 130 (median ~125 with Smithing at 50).
+- **Unit gate at 8dad337 (slot-1, detached): 1464 SUCCESS, 47 skipped, `EXIT 0`.** .jarvis/gate.log written.
+  The first gate at 0604474 was 11 FAILED (fixed by the specfix lane, the fu-27 revert and 8dad337).
+- **e2e FAILS** (run at 0604474, i.e. with fu-27 and before the specfix; stopped at the 30-min background limit after
+  78 of 75+retries; log `.claude/worktrees/w7-e2e.log`). Failures, all viewports: flow.spec.ts:19 "every header page
+  opens and renders its component" (fu-38's new spec vs fu-16's locked nav buttons? check), layout.spec.ts:104 "no layout
+  shift between fighting, won, recovering and idle" (phases seen lack recovering/idle; fu-10 overlay/Skip?),
+  layout.spec.ts:224 "combat log has a fixed height" ("a region moved while the log grew"), layout.spec.ts:40 "no page
+  scroll, combat in combat" at 1920x1080 ("page scrollWidth 1962 vs innerWidth 1920": likely fu-43's next-goal pill
+  min(560px)). Its ng serve/playwright were stopped by PID; nothing listens on 4500.
+- **Next:** re-run e2e at 8dad337 in a slot (`npx playwright test -c e2e/playwright.config.ts --reporter=line --workers=1`,
+  background, timeout >= 45 min); brief one fix lane for what still fails (owns: the components named above; don't
+  weaken the e2e tests); merge, re-gate, then report ready-to-merge for w7 (against master). Then the late-game sim
+  for fu-26 seeds 3 and 4 (Jarvis asked; not run, pool full then wind-down): `BALANCE_REPORT=1 npx ng test
+  --watch=false --browsers=ChromeHeadless --include='src/app/simulation/late-game*.spec.ts'` (tools/sim/README.md).
+- Not started (approved): w8 fu-14, -23, -25, -27 (re-plan), -28, -29, -32, -35, -44, -46, -48a, -48b; w9 fu-24, -34,
+  -42, -48c; w10 fu-33, -40; w11 fu-47 (Jarvis dec_182628f6); w12 fu-48d. fu-48 was split per Jarvis dec_b0064544
+  (a/b/c/d; report the split ids to Jarvis: not yet sent). wave/w8 is NOT cut.
+- Remainder notes from w7 lanes are on the board (fu-23, -24, -25, -28, -29, -32, -35, -42, -43, -45, -46).
+- Slots at stop, all clean: slot-1 detached 8dad337, slot-2 detached 0604474, slot-3 lane/w7-specfix, slot-4
+  lane/fu-22, slot-5 lane/fu-43, slot-6 lane/fu-30, slot-7 lane/fu-37, slot-8 wave/w7. All slots have Material 14.2
+  node_modules (npm ci done today). Local scratch branch `scratch/w7-no-fu27` (fu-27 revert experiment, not merged;
+  kept). Leftovers: only slot-1..8 plus loose *.log files; no orphan folders, prunable entries or locks. Push off.
+
+## (history) STOPPED for the night (Jarvis), 2026-10-16: w6 merged into master
+
+- **master = 8045f6f (w6)**, fast-forwarded from f9d197d (`git fetch . wave/w6:master`, owner approved, Inbox
+  inb_b9944323). Gate for master: `EXIT 0` at 8045f6f (1422 SUCCESS, 47 skipped; e2e 66/66), no re-gate (ff).
+  Board: w6 `done`.
+- master merged into `claude/overhaul` (merge commit 7288007, then this handoff commit).
+- **`wave/w7` = 8045f6f** (fast-forwarded to master, checked out in slot-8, the merge worktree). The
+  "merge wave/w6 into wave/w7" step below is done. No w7 lane has started; wave w7 `planned`, its tasks `approved`.
+- Next: the w7 plan below. Lane branches in slot-2..5 are still at 5179751: `git merge --ff-only wave/w7` in each,
+  `npm ci` (one slot at a time), then launch. Report w7 against master (`git log --oneline master..wave/w7`).
+- Slots at stop, all clean: slot-1 detached 8045f6f, slot-2..5 lane/fu-17/-20/-26/-27 at 5179751, slot-6 lane/fu-13,
+  slot-7 detached 5009a1a, slot-8 wave/w7. Leftovers: only slot-1..8 plus loose *.log files; no orphan folders, no
+  prunable entries, no locks. No IdleRPG node/chrome process. Push off.
+
+## (history) STOPPED for the night (Jarvis), 2026-10-16: w6 gated, ready-to-merge sent
+
+- master = f9d197d (w5). **`wave/w6` head 8045f6f** (slot-8, merge worktree). w6-layout-fix merged (6232e48 +
+  3398807: `.encounter-region app-encounter-panel` back to `height: 100%`; fu-9's 91d752a had made it min-height).
+- **Gate at 8045f6f** (slot-1, detached): 1422 SUCCESS, 47 skipped (40 are fu-39's opt-in late-game sim specs),
+  `EXIT 0`; .jarvis/gate.log updated. **e2e at 8045f6f: 66 passed (6.1m)**, the 5 layout failures are gone.
+- `ready-to-merge` for w6 sent (push off, no PR). The merge waits on the owner's Inbox. On
+  `[jarvis] merge approved for w6`: `git fetch . wave/w6:master` (ff), EXIT 0 at 8045f6f stands for master (no re-gate),
+  merge master into claude/overhaul, set w6 `done` on the board, report `wave-done` for w6.
+- **`wave/w7` is cut** from wave/w6 at 5179751 (before the layout-fix merge): first run `git merge wave/w6` on wave/w7
+  (merge, never rebase) to pick up 8045f6f. No w7 lane has started; every w7 task is `approved`, wave w7 `planned`.
+- Empty lane branches made for w7 (no commits, at 5179751; switched but no lane ran): slot-2 `lane/fu-17`, slot-3
+  `lane/fu-20`, slot-4 `lane/fu-26`, slot-5 `lane/fu-27`. Reuse them: `git merge --ff-only wave/w7` after the step
+  above, then launch. Their node_modules are still Material 13: run `npm ci` first, one slot at a time (the hook
+  serializes installs machine-wide: "another install is running" means retry later). slot-1 has Material 14.2.
+- w7 plan: P1s first (fu-17 B13, fu-20 B16, fu-26 B22, fu-27 B23, fu-38 B34), then fu-10, -12, -16, -18, -19, -21,
+  -22, -30, -31 (no paid art), -37, -43, -45. Notes for briefs: B16 mentions a header vault entry, but header is fu-16's:
+  fu-20 must not edit header (run fu-16 first or split). B22 mentions tutorial levels outside fu-26's owns: report if
+  needed. fu-10 owns encounter-panel; keep the panel's fixed-height box (layout.spec).
+- Slots at stop, all clean: slot-1 detached 8045f6f, slot-2..5 as above, slot-6 lane/fu-13, slot-7 detached 5009a1a,
+  slot-8 wave/w6. Leftovers check: only slot-1..8 plus loose *.log files; no orphan folders, no prunable entries, no
+  locks. No IdleRPG node/chrome process running, nothing listening on 4500. Push off.
+
+## (history) STOPPED for station redeploy (urgent), 2026-10-16, end of w6
+
+- master = f9d197d (w5). `wave/w6` head **5179751** (slot-8, merge worktree, no node_modules). Every w6 task is merged
+  and `done` on the board: fu-36, fu-9, fu-5, fu-13, fu-7, fu-11 (113/113), fu-8 (PM fixed a decorator slip, 25/25),
+  fu-39 (+ fix c9c5418), fu-15 (PM fixed a /dev regex slip, 23/23), fu-6 (part; remainder CMB-5/RWD-7/ITEM-3 noted on
+  fu-25), fu-41 (Material/CDK 13.0.0 -> 14.2.7, ng build EXIT 0; the PM ran npm install, the lane had no lease).
+- Gate at fff7415 (all of w6 except the fu-39 fix and the sim results): 1422 SUCCESS, 8 skipped, `EXIT 0` (slot-1).
+  **Not yet gated at 5179751**; .jarvis/gate.log was not updated (still an old EXIT 0).
+- e2e at fff7415: 61 passed, **5 failed**, all e2e/layout.spec.ts: "no layout shift between fighting, won, recovering
+  and idle" (1366x768, 1280x720, all-unlocked 1280x720: `encounter.h varies`) and "combat log has a fixed height"
+  (1280x720 x2: only `encounter` height changes). Encounter panel height now depends on phase/content; cause is in w6
+  (combat-page/skill-bar from fu-9, item-filter fu-6, or shell fu-15). Log: `.claude/worktrees/w6-e2e.log`.
+- **Paused lane (relaunch first, same slot, resume-from-WIP brief):** `w6-layout-fix`, slot-1, branch
+  `lane/w6-layout-fix` from cc9d8d7, **WIP commit 6232e48** (the PM committed it; the lane did not answer in time;
+  its playwright run and ng serve on 4500 were stopped by PID). WIP = one line in combat-page.component.css:
+  `.encounter-region app-encounter-panel` `min-height: 100%` -> `height: 100%`. Lane's root cause: fu-9 commit 91d752a
+  changed that rule from `height` to `min-height` (and added `overflow-y: auto` on the region, kept); the e2e
+  "encounter" region is app-encounter-panel itself, so its height followed content. Not verified: the lane's one
+  layout run got ERR_CONNECTION_REFUSED on 4500 (likely the PM stopping its server). Unit specs not run. Brief: find the cause, fix within combat-page/**,
+  skill-bar/**, item-filter/**, combat-display/**, app.component.css, styles.css (report if the fix belongs in
+  encounter-panel); don't edit the e2e tests; run `npx playwright test -c e2e/playwright.config.ts layout.spec.ts
+  --reporter=line --workers=1` then the unit specs of touched dirs. slot-1 node_modules has Material 14.2.
+- Then: merge lane/w6-layout-fix into wave/w6 (slot-8), gate wave/w6 in slot-1 (detached) + full e2e, report
+  ready-to-merge (against main: `git log --oneline master..wave/w6`), cut wave/w7 from wave/w6, pull ready w7 tasks.
+  Slots 2-6 have Material 13 node_modules: a lane there on w7 needs `npm ci` first (stagger installs).
+- B35 sim: full run done (40/40, 7m17s), results committed in `tools/sim/late-game-2026-10-16.md`; noted on fu-26/27/28.
+  Seed 3 walls at L75 in all variants (68M gold unspent), seed 4 at L100 without smithing. fu-39 note: spec reuses
+  --balance-report; a dedicated LATE_GAME_SIM flag needs one karma.conf.js line (no task owns it; not filed).
+- List in the w6 report: split-offs fu-43..fu-46 (from the earlier w6 session) and fu-6's remainder to fu-25.
+- Pool: the hook reported "6 leases held" while only one heavy job of ours ran; looked like stale leases. Retry later.
+- Leftovers check: `.claude/worktrees/` holds slot-1..8 plus loose *.log files (fu-*-spec.log, w6-e2e.log,
+  late-game-full.log, fu-41-build.log, ours, left); no orphan folders, no prunable entries, no locks. Push off.
+
+## (history) STOPPED for station redeploy (graceful), 2026-10-15, mid-w6
+
+- master = f9d197d (w5). Last recorded gate: 1381/1381 `EXIT 0` at 9a7fe9a (w5). **wave/w6 is NOT gated yet.**
+- `wave/w6` head **aef7563** (cut from wave/w5 f9d197d; checked out in slot-8, the merge worktree). Merged and
+  lane-tested: fu-36 B32 (karma timeouts, coverage completes; balance report opt-in BALANCE_REPORT=1; Karma random
+  order ON, so watch the gate for order-dependent specs), fu-9 B5 (PM ran specs 21/21), fu-5 B1 (lane 10/10),
+  fu-13 B9 (PM ran combat-manager specs 39/39), fu-7 B3 (lane 20/20).
+- Parked, code committed, specs NOT run (pool was full). Resume: run each command in its slot; if green, merge the
+  lane branch into wave/w6 in slot-8 and set the task done:
+  - fu-11 B7 part 1, slot-3, lane/fu-11 ec210cf: `npx ng test --watch=false --browsers=ChromeHeadless
+    --include='src/app/services/save-load*.spec.ts' --include='src/app/services/game-save*.spec.ts'
+    --include='src/app/utils/item-serialization*.spec.ts' --include=src/app/services/save-isolation.spec.ts
+    --include=src/app/services/save-migration.spec.ts`
+  - fu-15 B11, slot-5, lane/fu-15 0c050a5: `npx ng test --watch=false --browsers=ChromeHeadless
+    --include=src/app/app.component.spec.ts --include=src/app/components/header`
+  - fu-8 B4, slot-4, lane/fu-8 9c5a71b: `npx ng test --watch=false --browsers=ChromeHeadless
+    --include=src/app/components/tooltip --include=src/app/components/inventory --include=src/app/components/skill-tooltip`
+- w6 tasks not started (approved): fu-6 B2 (item filter), fu-39 B35 (sim tooling), fu-41 (Material 14.2 bump only;
+  run it LAST in w6, it changes the lockfile). Then: gate wave/w6 in a free slot (+ `npm run e2e -- --reporter=line`,
+  the combat layout and header changed), ready-to-merge, cut wave/w7 from wave/w6.
+- Split-offs added this session (approved; list them in the next wave report): fu-43 (w7, RWD-10 + JRN-10;
+  wall-advisor, next-goal), fu-44 (w8, ONB-11/Q-30; feature-unlock-notification + service), fu-45 (w7, B7 part 2
+  typing), fu-46 (w8, tooltip owner, hide-on-leave, RWD-4/RWD-5; app.component.ts, player-info-panel, skill-bar,
+  loot-feed.service). Remainder notes also added to fu-10, fu-16, fu-17, fu-28, fu-29, fu-34, fu-37 (see board notes).
+- Jarvis rules from this session: split-offs inside the audit set whose owns overlap nothing in their wave need no
+  separate report (board + next wave report). A batch that grows past its owns, or changes economy, art spend or
+  game feel beyond its Q answer, goes to Jarvis. Propose the Angular upgrade + CODEUI-2 + lint follow-up to Jarvis
+  after the page batches. Paid art needs a separate owner OK.
+- The machine pool was very busy (other PMs): lanes often could not run Karma. Briefs tell lanes to finish code,
+  then hand back the exact test command; the PM runs it.
+- Slots at stop (all clean, all branches kept): slot-1 lane/fu-7, slot-2 lane/fu-5, slot-3 lane/fu-11, slot-4
+  lane/fu-8, slot-5 lane/fu-15, slot-6 lane/fu-13 (node_modules may predate the lockfile; npm ci was refused),
+  slot-7 detached 5009a1a (needs npm ci), slot-8 wave/w6 (no node_modules).
+- Leftovers check at this stop: `.claude/worktrees/` holds only slot-1..8 plus loose *.log files; no orphan
+  folders, no prunable entries, no locks. No IdleRPG node/chrome process running. Push off: nothing pushed.
+- Lane mishap: fu-13's lane first edited the main checkout by mistake and reverted it; the main checkout was
+  verified clean (only the owner's untracked scratch-menu.log).
+
+## Slots
+
+Permanent slot worktrees (installed, never delete): `.claude/worktrees/slot-1` .. `slot-8`
+(slot-8 has no node_modules yet). slot-1 sits on `wave/w3` (merged into master, clean; untracked e2e/test-results and e2e/report only). The 21 orphan folders
+`p1-shots..p4-shots`, `polish-shots..polish-shots17` (screenshots and headless-browser profiles, ~1.2 GB) were
+deleted on 2026-10-15 with the owner's approval (Inbox inb_b5a0cc82, inb_53f4a7a7): task `t-orphan-cleanup`, wave
+w1, done. `.claude/worktrees/` now holds only slot-1..8 and loose *.log files (left alone).
+`scratch-menu.log` in the main checkout is the owner's: leave it.
+
+## State (2026-10-15): overhaul merged into master
+
+- Wave `w0`, task `t-merge-overhaul`: done. Owner approved; master fast-forwarded `fdbf450..6cf5952`
+  (`6cf5952` = `wave/w0`, merge commit of claude/overhaul at `63bc07a`; 32 commits). Gate at `6cf5952` in slot-1:
+  1377 of 1377 SUCCESS, `EXIT 0` (fast-forward, so no re-gate).
+- After that: this board/resume update committed on master; master merged back into `claude/overhaul`, so both
+  branches agree. Main checkout is on `claude/overhaul`.
+- Push off; nothing pushed (local master is ahead of origin/master). No jobs running. No open work on the board.
+
+## Goal g-fast-mode: DONE (2026-10-15). Stop point, no approved work left
+
+- Wave `w2`: master fast-forwarded `5e38301..79df1a3` (owner, inb_e1a15af1). Gate `EXIT 0` (1379/1379) at ee281a5;
+  79df1a3 adds only board and resume.
+- Wave `w3`: master fast-forwarded `79df1a3..834a61f` (owner, inb_287723ac) with `git fetch . wave/w3:master`.
+  Gate at 9386aa9: 1379/1379, `EXIT 0`. e2e 57/57, `EXIT 0`. Smoke `EXIT 0`. 834a61f adds only board and resume.
+- Master merged back into claude/overhaul (2aa086c); the main checkout stays on claude/overhaul. Push off; nothing
+  pushed, so local master is ahead of origin/master.
+- What shipped: the header "Fast (dev)" toggle (all builds; 5x on, 1x off; settings key `fastModeOn`, old `fastMode`
+  deleted on load). The combat-page 1x/2x/5x row and tutorial step risk-speed-2 are gone. e2e defaults to 5x, disables
+  tutorials, and unlocks features only in the page-navigation tests. Smoke turns fast mode on with the toggle. The
+  combat card reserves the skill-bar slot (card row 242px, filter row 112px). e2e REGIONS portraits use `.portrait`.
+  The two combat-layout tests run with features both locked and unlocked.
+- How to move master without switching the main checkout: `git fetch . wave/<id>:master` (it refuses a non-fast-forward).
+  Then merge master into claude/overhaul. Keep the handoff (board + resume) committed on the wave branch too.
+- Test commands (the PM runs them in a slot): `npm run e2e -- --reporter=line` (~4-6 min; starts its own ng serve on 4500),
+  `npm run smoke`. Don't pipe them through tail, which buffers the output.
+- Leftovers check at this stop: no orphan folders, broken entries or locks. Loose *.log files in .claude/worktrees
+  were left alone, as before. Other slots hold old lane branches (slot-3 lane/awaken-350, slot-4 lane/unlock-sim,
+  slot-5 merge/skills, slot-8 lane/docs2; slot-2/6/7 detached), all clean.
+- Board: goals g-merge-overhaul, g-orphan-cleanup and g-fast-mode are done. No open tasks.
+
+## Goal g-audit: breakdown ready (2026-10-15), awaiting approval. No task started
+
+- Goal: full audit, code plus full UI/UX. Findings first, fixes later as follow-ups. Board: waves w4 (17 audit tasks)
+  and w5 (`a-triage`), all `proposed`.
+- Base: `master` at 834a61f. claude/overhaul differs from it only in board and resume, so `wave/w4` is cut from master
+  when approved.
+- Findings go in `docs/audit/2026-10/<area>.md`; cited screenshots in `docs/audit/2026-10/shots/<area>/`. `a-harness`
+  (tools/audit, headless, static-served build, preset game states) goes first; every UI task waits for it. `a-perf`
+  runs last in w4, alone. `a-triage` writes RANKED.md and QUESTIONS.md; the PM then files fixes as follow-ups and
+  sends design questions to Jarvis together.
+
+## g-audit: w5 ON MASTER; w6 audit-fix wave running (2026-10-15). Resume here
+
+- w5 merge approved by Jarvis: master fast-forwarded bd1e189..f9d197d (`git fetch . wave/w5:master`). Gate for master:
+  1381/1381 `EXIT 0` at 9a7fe9a (f9d197d adds docs/resume.md only). Master merged into claude/overhaul.
+- Owner accepted all 31 Q recommendations (inb_0cb6570c): every fix task follows docs/audit/2026-10/QUESTIONS.md.
+  fu-41 is now only the Material 14.2 bump (w6); propose a new follow-up for the Angular upgrade + CODEUI-2 + lint
+  after the page batches (Jarvis wants it sent to him). Balance tasks (fu-26/27/28) wait for the fu-39 sim run.
+  Paid art (fu-31) needs a separate owner OK. Wave layout w6-w10 accepted by Jarvis.
+- w6 lanes running (each on lane/<id> from wave/w6): fu-7 slot-1, fu-36 slot-2, fu-11 slot-3, fu-9 slot-4,
+  fu-15 slot-5, fu-13 slot-6. Queued for w6: fu-5, fu-6, fu-8, fu-39, then fu-41 last (lockfile change).
+  Merge worktree: slot-8 (doc merges only, no node_modules); lane merges with code go there too, gate in a free slot.
+
+- w5: `a-triage` merged into wave/w5 (92c86d4), then wave/w4 merged in (9a7fe9a). Gate in slot-2 (detached at
+  9a7fe9a): 1381/1381 SUCCESS, `EXIT 0`. Docs only: docs/audit/2026-10/RANKED.md, QUESTIONS.md. Reported ready-to-merge.
+  On approval: `git fetch . wave/w5:master`, merge master into claude/overhaul, report wave-done for w5.
+- Triage: 185 raw findings, 141 ranked (16 P1). 38 fix batches B1-B38 proposed as fu-5..fu-42. 31 owner questions
+  sent as ONE batched question (owner Inbox inb_0cb6570c). Parts of tasks that wait on a Q stay parked until Jarvis
+  relays the answer.
+- Jarvis approved all fix batches as a set (dec_eb44283f) except fu-41 (B37 dependency upgrade, Q-24) and the
+  backend-sync removal inside fu-35 (B31, Q-29 delete): those wait on the owner. A batch that grows past its owns, or
+  changes economy, art spend or game feel beyond its Q answer, goes back to Jarvis.
+- Wave layout (no overlapping owns within a wave; after-orders kept): w6 fu-5 B1, fu-6 B2, fu-7 B3, fu-8 B4, fu-9
+  B5, fu-11 B7, fu-13 B9, fu-15 B11, fu-36 B32, fu-39 B35. w7 fu-10, -12, -16, -17, -18, -19, -20, -21, -22, -26,
+  -27, -30, -31, -37, -38. w8 fu-14, -23, -25, -28, -29, -32, -35. w9 fu-24, -34, -42. w10 fu-33 (B29, all
+  components), fu-40 (B36). w11 fu-41 (B37). Batch text and IDs: docs/audit/2026-10/RANKED.md "Proposed fix batches".
+- wave/w6 is cut from wave/w5 (gate passed), pipelined.
+
+## (history) g-audit w4 ON MASTER; w5 a-triage running (2026-10-15, after redeploy). Resume here
+
+- w4 merge approved by Jarvis: master fast-forwarded 834a61f..bd1e189 (`git fetch . wave/w4:master`). Gate for master:
+  1381/1381 `EXIT 0` at f556513 (bd1e189 adds docs/resume.md only). Master merged into claude/overhaul (475a8d4).
+  Wave w4 done on the board.
+
+- `wave/w4` head **f556513**: all 17 w4 audits + fu-3 (angular.json `cli.cache.enabled=false`) + fu-4 merged.
+  Gate in slot-2 (detached at f556513): 1381/1381 SUCCESS, `EXIT 0`. e2e 66/66 passed (6.5 min). Reported
+  `ready-to-merge`; push off. On `[jarvis] merge approved for w4`: `git fetch . wave/w4:master` (ff), record EXIT 0 at
+  f556513 for master, merge master into claude/overhaul, report `wave-done` for w4 (not a stop point while w5 runs).
+- fu-4 (owner bug "froze on character select on a new save"): cause html/body `overflow:hidden` (src/styles.css:403)
+  with a 1087px class-select screen, so Choose sat below the fold at 1366x768 and could not be scrolled to. Fixed in
+  main-menu.component.css; 2 unit specs + e2e/new-save.spec.ts. Only reproduced under real `ng serve`, not on the
+  static build (first attempt).
+- `wave/w5` cut from wave/w4 f556513. `a-triage` lane in slot-3 on `lane/a-triage` (writes RANKED.md, QUESTIONS.md).
+  After it merges: gate wave/w5 (docs only, but gate anyway), ready-to-merge, then file fix batches from RANKED.md as
+  `propose_followup` and send the owner questions to Jarvis as one batched `question` (settled: game-feel and gameplay
+  questions go in one batched report).
+- Slots: slot-1 lane/a-perf, slot-2 detached f556513 (gate), slot-3 lane/a-triage, slot-4 lane/a-ui-sets-relics,
+  slot-5 lane/a-ui-meta, slot-6 lane/fu-4 (node_modules older than lockfile; `npm ci` was refused "another install is
+  running"), slot-7 detached, slot-8 wave/w4 (merge worktree, no node_modules). All merged lane branches are kept.
+- `claude/overhaul` (main checkout's branch): 48 ahead / 0 behind master, and the 48 commits touch only
+  `.jarvis/board.json` and `docs/resume.md` (the PM handoff). It is not the owner's work and holds no code. Kept, not
+  merged into a wave. Recorded in the board's top-level `branches` list. After each wave reaches master, master is
+  merged into it. The untracked `scratch-menu.log` (730 KB, 2026-10-14) is the owner's: never committed, not ignored,
+  leave it alone.
+- This resume is also committed on wave/w4 (docs/resume.md only, after the gate at f556513).
+- Found during w4: slot-3's `.angular/` is gone (deleted outside this session); other `.angular/` folders not checked.
+  A headless Chrome seen at the end belonged to runescape-simulated (its playwright worker), not to us: left alone.
+
+## (history) g-audit wave w4: STOPPED by owner pause (2026-10-15)
+
+- Approved by Jarvis (dec_a2fa790f): all 18 tasks. `wave/w4` cut from master 834a61f. Merge worktree: **slot-8** is
+  checked out on `wave/w4` (no node_modules; used only for doc merges). wave/w4 head 3206698.
+- Merged into wave/w4: `a-code-core` (48b1c90, 18 findings), `a-tests` (11 findings; coverage run disconnected at
+  spec 50/1379, TEST-1), `a-gameplay` (13 findings, 7 owner questions; PLAY-10 late-game sim not run, left for triage).
+- Paused lanes (relaunch each in its same slot, on its branch, resume-from-WIP, before any new task):
+  - `a-harness`: slot-1, `lane/a-harness`, WIP cfde856. Tools built (serve.mjs, lib.mjs, make-states.mjs,
+    verify.mjs, 4 states, .gitignore). Left: run `node tools/audit/verify.mjs`, look at the shots, fix; write the README
+    method doc and finding format (brief: board task notes + the format used in code-core.md).
+  - `a-code-ui`: slot-4, `lane/a-code-ui`, WIP bd3f8e4. 9 findings; finish its "Not covered" list, then merge.
+- Then: the 11 UI tasks (wait for a-harness), `a-perf` last and alone, then w5 `a-triage`.
+- Brief rule to add for every lane: kill only processes you started, by PID, never by name (`a-tests` ran
+  `pkill -f chrome`, which can kill other lanes' browsers and the owner's Chrome).
+- Leftovers check at this stop: no orphan folders, no broken entries, no locks. No headless Chrome or IdleRPG node
+  process left (checked by command line). Slots 1-5 and 8 clean; slot-6/7 detached and clean (their lockfile differs
+  from master: a lane there needs `npm ci` first). Push off.
+
+## Disk cleanup job (2026-10-15, owner, during the w4 pause). Nothing deleted
+
+- Inventory: `.claude/worktrees/` holds only slot-1..8 (30 GB by du; npm, not pnpm, so du is close to true) plus
+  loose *.log files (~0.9 MB). No `agent-*` worktrees, so the wt-done rule deleted nothing (0 freed). No orphan
+  folders, no prunable entries, no locks. All slots clean.
+- The disk is almost all Angular build cache: `.angular/` = 8.9 GB in the main checkout plus slot-1 7.0, slot-2 7.4,
+  slot-3 4.9, slot-4 3.2, slot-5 0.95, slot-6 2.7, slot-7 0.4 GB (~35.5 GB of ~39 GB). It is regenerable; deleting it
+  only makes the next build slower. node_modules is ~0.38 GB per checkout; dist/ under 20 MB each.
+- Sent to the owner for approval by name: delete `.angular/` in each checkout. Suggested follow-up: cap or disable
+  the cache (`cli.cache` in angular.json) so it cannot grow back. Lanes stay paused (a-harness slot-1, a-code-ui slot-4).
+- Follow-up `fu-3` (angular.json: disable the CLI build cache) proposed and on the board as `proposed` (a50c4e7).
+  Jarvis approved it into w4 (dec_1a687a2f) to run on resume. Setting it `approved` on the board was blocked by the
+  permission check: a fresh PM sets it `approved` with that dec id once allowed.
+- Owner approved deleting the 8 `.angular/` folders (inb_2f6a8ac7). The first delete lane (`rm -r` on the main
+  checkout's `.angular`, no force) was blocked by the permission check ("Irreversible Local Destruction"). Nothing
+  deleted, 0 GB freed; the other 7 were not attempted. Reported as a blocker; needs a permission rule or the owner's
+  own hand.
