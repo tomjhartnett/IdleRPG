@@ -56,10 +56,10 @@ app-combat-display { display: block; min-width: 0; }
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {
   :host { height: auto; }
-  .combat-page-layout { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .combat-page-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; }
   .left-panel { order: 2; height: auto; min-height: min-content; }
-  .left-panel app-player-info-panel { flex: none; }
-  .left-panel app-loot-feed { flex: none; }
+  .left-panel app-player-info-panel { flex: none; height: auto; }
+  .left-panel app-loot-feed { flex: none; height: auto; }
   .right-panel { order: 1; grid-template-rows: auto auto auto; height: auto; }
   .encounter-region { min-height: 200px; }
   .advisor-overlay { position: static; width: auto; }
