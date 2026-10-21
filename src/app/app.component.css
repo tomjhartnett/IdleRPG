@@ -57,9 +57,9 @@
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {
   .game-container { height: auto; min-height: 100vh; overflow: visible; }
-  .columns { flex-direction: column; overflow: visible; }
-  .rest { order: -1; width: 100%; height: auto; overflow: visible; }
-  .inventory { order: 1; width: 100%; height: auto; flex-wrap: wrap; box-sizing: border-box; }
+  .columns { flex: 0 0 auto; flex-direction: column; overflow: visible; }
+  .rest { order: -1; flex: 0 0 auto; width: 100%; height: auto; overflow: visible; }
+  .inventory { order: 1; flex: 0 0 auto; width: 100%; height: auto; flex-wrap: wrap; box-sizing: border-box; }
   app-player-stats { flex: 1 1 280px; min-width: 0; }
 }
 .wb-rested { color: var(--info); }
