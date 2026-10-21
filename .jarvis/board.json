@@ -1779,9 +1779,9 @@
       "owns": [
         "e2e/stuck-tooltip.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Done check, part 1 (before). One case per path: reward item-box and inventory slot each clicked, pointer moved off, window blur then refocus (real focus change: second page bringToFront or CDP; synthetic events only if no real way, and say so), then pointer over empty space and over another item. Assert no item tooltip when nothing is hovered and only the hovered one otherwise. Also pointer leaving the window mid-hover and the box removed under a still pointer (playerCurrentHP path). Must FAIL on master e29d9c5 for the real paths; output recorded in the handoff. Which cases fail decides tt-2..tt-5. Why the earlier fixes missed it: fu-46 (w8) clears on scroll, popover toggle and document mouseleave; fu-63 (w9) clears the reward-box hover when its inputs change; fu-64 (w9b) refreshes the slot tooltip when the slot item changes. All three cover a pointer leaving or a DOM change. None covers focus: the reward item-box (tabindex -1) and inventory slots show the tooltip on focusin, and a mouse click leaves DOM focus on them. On window blur and refocus (alt-tab, clicking back into the browser) the browser re-fires focusin on that element, so the tooltip reopens with no hover and follows the mouse (app mousemove feeds mouseX/Y); nothing closes it except leaving that same element. The reward-box tooltip is local to player-info-panel, so hovering inventory items does not replace it (matches \"even after hovering other items\"). No window blur or visibilitychange handler exists anywhere. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
+      "notes": "Done check, part 1 (before). One case per path: reward item-box and inventory slot each clicked, pointer moved off, window blur then refocus (real focus change: second page bringToFront or CDP; synthetic events only if no real way, and say so), then pointer over empty space and over another item. Assert no item tooltip when nothing is hovered and only the hovered one otherwise. Also pointer leaving the window mid-hover and the box removed under a still pointer (playerCurrentHP path). Must FAIL on master e29d9c5 for the real paths; output recorded in the handoff. Which cases fail decides tt-2..tt-5. Why the earlier fixes missed it: fu-46 (w8) clears on scroll, popover toggle and document mouseleave; fu-63 (w9) clears the reward-box hover when its inputs change; fu-64 (w9b) refreshes the slot tooltip when the slot item changes. All three cover a pointer leaving or a DOM change. None covers focus: the reward item-box (tabindex -1) and inventory slots show the tooltip on focusin, and a mouse click leaves DOM focus on them. On window blur and refocus (alt-tab, clicking back into the browser) the browser re-fires focusin on that element, so the tooltip reopens with no hover and follows the mouse (app mousemove feeds mouseX/Y); nothing closes it except leaving that same element. The reward-box tooltip is local to player-info-panel, so hovering inventory items does not replace it (matches \"even after hovering other items\"). No window blur or visibilitychange handler exists anywhere. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged d22505a. On e29d9c5: (a) reward box, (b) inventory slot, (d) box removed under still pointer FAIL; (c) pointer leaving window PASSES (guard). Real blur/refocus via CDP focus emulation toggle. Handoff .claude/worktrees/handoff-tt-1.md."
     },
     {
       "id": "tt-2",
@@ -1793,7 +1793,7 @@
         "src/app/components/player-info-panel/player-info-panel.component.html",
         "src/app/components/player-info-panel/player-info-panel.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "tt-1"
@@ -1810,7 +1810,7 @@
         "src/app/components/inventory/inventory.component.html",
         "src/app/components/inventory/inventory.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "tt-1"
@@ -1826,7 +1826,7 @@
         "src/app/app.component.ts",
         "src/app/app.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "tt-1"
