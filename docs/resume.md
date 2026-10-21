@@ -7,6 +7,7 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 
 ## STOPPED (graceful redeploy stop 1d466c4), 2026-10-21: w12 tt-1..tt-6 merged on wave/w12; od-1 lane was running. START HERE
 
+- **GATE PENDING (2026-10-21): wave/w12 = 3288720** (tt-1..tt-6, od-1..od-3 merged; slot-4 clean). Gate runs via run_gate in slot-4 at 3288720. fu-48d moved to w13 (branch w13/fu-48d, slot-11); fu-73 w13 parked on owns question; fu-72 approved for w14.
 - **Main: master = e29d9c5 (w11)**, gate EXIT 0 at e29d9c5. Unchanged.
 - **Wave branch: wave/w12 = 0b2c00f** (slot-4, clean). Not gated yet. Gate runs after od-1..od-3 (and fu-48d if fixed).
 - **[[IdleRPG:g-stuck-tooltip]]: tt-1..tt-6 DONE, merged.** tt-1 d22505a (repro e2e/stuck-tooltip.spec.ts; real

@@ -130,6 +130,18 @@
       "goalId": "g-audit",
       "index": 13,
       "status": "running"
+    },
+    {
+      "id": "w13",
+      "goalId": "g-audit",
+      "index": 14,
+      "status": "planned"
+    },
+    {
+      "id": "w14",
+      "goalId": "g-audit",
+      "index": 15,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -1385,7 +1397,7 @@
       "status": "parked",
       "proposedBy": "pm",
       "id": "fu-48d",
-      "waveId": "w12",
+      "waveId": "w13",
       "title": "B33 remainder (d): CSS z-index/colour tokens, !important cleanup, template refactors (CODEUI-7, CODEUI-8, CODEUI-12)",
       "owns": [
         "src/styles.css",
@@ -1411,7 +1423,7 @@
         "fu-47",
         "fu-70"
       ],
-      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. PAUSED (owner pause point 2026-10-19): w12/fu-48d 4e77950 (slot-11), tokens only; no !important removed, template refactors skipped. Checks: specs 60/60, shots 16 no visible diff, e2e 79/81: layout.spec.ts:40 and :177 fail at 1280x720 (scrollWidth 1322 vs 1280), not rerun. Next: fix/rerun, then merge + gate."
+      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. PAUSED (owner pause point 2026-10-19): w12/fu-48d 4e77950 (slot-11), tokens only; no !important removed, template refactors skipped. Checks: specs 60/60, shots 16 no visible diff, e2e 79/81: layout.spec.ts:40 and :177 fail at 1280x720 (scrollWidth 1322 vs 1280), not rerun. Next: fix/rerun, then merge + gate. MOVED to w13 at w12 gate time; branch renamed w13/fu-48d (slot-11)."
     },
     {
       "id": "fu-49",
@@ -1904,12 +1916,41 @@
       "owns": [
         "docs/qa/odds-wrap/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "od-2"
       ],
-      "notes": "Rerun tools/audit/odds-wrap at the wave head with the same sizes and fight count; docs/qa/odds-wrap/README.md with before vs after counts per size and paired shots (a few per size). These are the before/after shots on the merge item. Approved by Jarvis (dec_fbd9e86f). RUNNING: PM runs the after survey (--fights 20) in slot-12 at cf14d99; a lane then writes docs/qa/odds-wrap."
+      "notes": "Rerun tools/audit/odds-wrap at the wave head with the same sizes and fight count; docs/qa/odds-wrap/README.md with before vs after counts per size and paired shots (a few per size). These are the before/after shots on the merge item. Approved by Jarvis (dec_fbd9e86f). RUNNING: PM runs the after survey (--fights 20) in slot-12 at cf14d99; a lane then writes docs/qa/odds-wrap. DONE: merged into wave/w12 at 3288720. After run at cf14d99 --fights 20 EXIT 0: 20/20 own row, offset 32px at every size (900..2560). docs/qa/odds-wrap/README.md. PM opened every after shot; pre-existing only (toast over rating row at 1280, 900px stats overlap confirmed on 0248bff)."
+    },
+    {
+      "id": "fu-72",
+      "waveId": "w14",
+      "goalId": "g-audit",
+      "title": "Stacked layout at 900-1100px: stats column shows through behind Item Filter Settings and spills below the risk policy panel",
+      "owns": [
+        "src/app/app.component.css",
+        "src/app/components/combat-page/combat-page.component.css",
+        "src/app/components/player-info-panel/player-info-panel.component.css"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "after": [
+        "fu-48d"
+      ],
+      "notes": "Seen in od-3 900x700 after shot; pre-existing on 0248bff (PM real-Chrome check). Overlaps fu-48d owns. Approved by Jarvis dec_50382d09; w14 (after fu-48d in w13). Before/after shots, each opened by eye."
+    },
+    {
+      "id": "fu-73",
+      "waveId": "w13",
+      "goalId": "g-audit",
+      "title": "Achievement / feature-unlock toast covers the encounter rating row at 1280-1366px",
+      "owns": [
+        "src/app/components/feature-unlock-notification/**"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes."
     }
   ]
 }
