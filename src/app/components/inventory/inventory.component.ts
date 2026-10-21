@@ -153,6 +153,13 @@ export class InventoryComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Focus shows the tooltip only for keyboard focus; refocusing the window after a click must not open it. */
+  onSlotFocus(item: Item | undefined, slotName: string, event: Event) {
+    let visible = true;
+    try { visible = (event.target as Element).matches(':focus-visible'); } catch { visible = true; }
+    if (visible) this.setHoverItem(item, slotName);
+  }
+
   removeHoverItem() {
     this.hoverSlot = null;
     this.playerManagementService.showTooltip = false;
