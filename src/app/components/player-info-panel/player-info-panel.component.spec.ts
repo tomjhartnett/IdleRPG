@@ -69,4 +69,30 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
     fixture.detectChanges();
     expect(tooltip()).toBeNull();
   });
+
+  const focusEvt = (visible: boolean) => ({ target: { matches: (q: string) => q === ':focus-visible' && visible } });
+
+  it('opens the tooltip on keyboard focus (focus-visible) but not on refocus after a click', () => {
+    const box = fixture.debugElement.query(By.css('.item-box'));
+    box.triggerEventHandler('focusin', focusEvt(false));
+    fixture.detectChanges();
+    expect(tooltip()).toBeNull();
+    box.triggerEventHandler('focusin', focusEvt(true));
+    fixture.detectChanges();
+    expect(tooltip()).toBeTruthy();
+  });
+
+  it('clears the hover on window blur', () => {
+    hover();
+    c.onWindowBlur();
+    fixture.detectChanges();
+    expect(tooltip()).toBeNull();
+  });
+
+  it('clears the hover when the player HP drops to 0 so it does not return on restore', () => {
+    hover();
+    change('playerCurrentHP' as any, 0);
+    change('playerCurrentHP' as any, 10);
+    expect(tooltip()).toBeNull();
+  });
 });

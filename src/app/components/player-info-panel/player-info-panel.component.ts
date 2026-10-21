@@ -1,5 +1,5 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
@@ -29,8 +29,18 @@ export class PlayerInfoPanelComponent implements OnChanges {
 
   // The hovered box can leave the DOM under a still pointer (no mouseleave fires), so drop the hover when its inputs move.
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['rewardItem'] || changes['rewardEquivalent'] || changes['combatActive']) this.hoveredItem = null;
+    if (changes['rewardItem'] || changes['rewardEquivalent'] || changes['combatActive'] || changes['playerCurrentHP']) this.hoveredItem = null;
   }
+
+  /** Focus opens the tooltip only for keyboard focus; a click leaves focus behind and Chromium re-fires focusin on window refocus. */
+  onBoxFocus(item: Item | null | undefined, event: Event): void {
+    let visible = true;
+    try { visible = (event.target as Element).matches(':focus-visible'); } catch { visible = true; }
+    if (visible) this.hoveredItem = item;
+  }
+
+  @HostListener('window:blur')
+  onWindowBlur(): void { this.hoveredItem = null; }
 
   /** Outcome text when the newest feed entry for this prize was already settled automatically (RWD-2), else ''. */
   get autoHandled(): string {
