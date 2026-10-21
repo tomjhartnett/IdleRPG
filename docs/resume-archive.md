@@ -1,5 +1,21 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w12 ON MAIN, w13 running (2026-10-21). START HERE
+
+- **Main: master = 3288720 (w12)**, fast-forwarded from e29d9c5 with `git fetch . wave/w12:master` (fast_forward tool 409:
+  main checkout is on claude/overhaul; Jarvis dec_4f5c239f chose this). Gate EXIT 0 at 328872045b5d (run e1d85713,
+  Karma). Full e2e at 3288720: 85 passed, 8 skipped, EXIT 0. Goals [[IdleRPG:g-stuck-tooltip]] and [[IdleRPG:g-odds-wrap]] done.
+- **wave/w13** (cut from 3288720) = b75d7ff, checked out in slot-12. Merged: fu-48d (tokens only; Karma 1426/1473 OK, layout.spec 57/57).
+  Running: fu-73 (slot-2, w13/fu-73, achievement toast; owns journal/achievement-toast.component.ts; shots in Temp/fu73).
+  w13 gate after fu-73 merges.
+- **w14** (cut from wave/w13 after its gate): fu-72 running early in slot-3 on w14/fu-72 (from wave/w13 b75d7ff; merge
+  wave/w14 in before merging), shots in Temp/fu72. fu-74 approved (owns per dec_0c2c1bf9), not started. Gate fu-72+fu-74
+  together; shots of combat page (incl 900px), header, skills, bestiary, set conversion, tutorial, rebirth preview.
+- Owner limit lifted: up to 6 lanes per PM (inb_32553cdd). Check free memory (>10%) before heavy runs.
+- Survey tool: tools/audit/odds-wrap/survey.mjs (per-fight timeout, watchdog). Known gap: does not claim prize panels (stalls).
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan; owner deleting via station, inb_5b8aeeb3; delete lane was denied by the
+  permission classifier; leave it). slot-1 detached at 0248bff. Not mine: scratch-menu.log. Push off.
+
 ## STOPPED (graceful redeploy stop 1d466c4), 2026-10-21: w12 tt-1..tt-6 merged on wave/w12; od-1 lane was running. START HERE
 
 - **READY-TO-MERGE (2026-10-21): wave/w12 = 3288720, gate EXIT 0 at 3288720** (run e1d85713; slot-4). Full e2e at 3288720: 85 passed, 8 skipped, EXIT 0 (log $TEMP/w12-e2e.log). tt-1..tt-6, od-1..od-3 merged. Waiting on merge approval, then fast_forward. wave/w13 cut at 3288720: fu-73 (slot-2), fu-48d (slot-11, w13/fu-48d) running; fu-72 approved for w14.

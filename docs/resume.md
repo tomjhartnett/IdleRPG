@@ -5,18 +5,23 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w12 ON MAIN, w13 running (2026-10-21). START HERE
+## STOPPED (graceful redeploy stop 22f6e73, timed out), 2026-10-21. START HERE
 
-- **Main: master = 3288720 (w12)**, fast-forwarded from e29d9c5 with `git fetch . wave/w12:master` (fast_forward tool 409:
-  main checkout is on claude/overhaul; Jarvis dec_4f5c239f chose this). Gate EXIT 0 at 328872045b5d (run e1d85713,
-  Karma). Full e2e at 3288720: 85 passed, 8 skipped, EXIT 0. Goals [[IdleRPG:g-stuck-tooltip]] and [[IdleRPG:g-odds-wrap]] done.
-- **wave/w13** (cut from 3288720) = b75d7ff, checked out in slot-12. Merged: fu-48d (tokens only; Karma 1426/1473 OK, layout.spec 57/57).
-  Running: fu-73 (slot-2, w13/fu-73, achievement toast; owns journal/achievement-toast.component.ts; shots in Temp/fu73).
-  w13 gate after fu-73 merges.
-- **w14** (cut from wave/w13 after its gate): fu-72 running early in slot-3 on w14/fu-72 (from wave/w13 b75d7ff; merge
-  wave/w14 in before merging), shots in Temp/fu72. fu-74 approved (owns per dec_0c2c1bf9), not started. Gate fu-72+fu-74
-  together; shots of combat page (incl 900px), header, skills, bestiary, set conversion, tutorial, rebirth preview.
-- Owner limit lifted: up to 6 lanes per PM (inb_32553cdd). Check free memory (>10%) before heavy runs.
-- Survey tool: tools/audit/odds-wrap/survey.mjs (per-fight timeout, watchdog). Known gap: does not claim prize panels (stalls).
-- Leftovers: .claude/worktrees/fu-48d-shots (orphan; owner deleting via station, inb_5b8aeeb3; delete lane was denied by the
-  permission classifier; leave it). slot-1 detached at 0248bff. Not mine: scratch-menu.log. Push off.
+1. **FIRST: [[IdleRPG:fu-73]] failed its shot check.** w13/fu-73 = 093b7e3 (slot-2, clean, not merged) moves the
+   achievement toast to the bottom-left above 1100px. At 1280x720 and 1920x1080 it then covers the Reforge button and
+   the bottom of the stats column. It is clear of the odds row at every size. Rework the placement (e.g. top-right under
+   the header bar, or bottom-right kept above the encounter rating row), reshoot (script and shots in Temp/fu73, the
+   lane's handoff .claude/worktrees/handoff-fu-73.md) and open every shot. Then merge into wave/w13 and run the w13 gate.
+- **Main: master = 3288720 (w12)**, gate EXIT 0 at 328872045b5d (run e1d85713); e2e 85 passed. wave-done reported.
+- **wave/w13 = b75d7ff** (slot-12 has it checked out): fu-48d merged (Karma 1426/1473 OK, layout.spec 57/57). Not gated.
+  fu-73 is still to merge (see 1).
+- **Paused lane: fu-72 (w14)**, slot-3, branch w14/fu-72 (from wave/w13 b75d7ff); the lane was told to commit its WIP
+  (check the head; if the slot is dirty, commit it as WIP). Handoff .claude/worktrees/handoff-fu-72.md, shots Temp/fu72.
+  Relaunch it in slot-3 from its WIP. It merges only into wave/w14, which is cut from wave/w13 after the w13 gate (Jarvis).
+- **fu-74 (w14)**: approved, owns per dec_0c2c1bf9, not started. Gate fu-72 + fu-74 together; before/after shots of the
+  combat page (incl 900px), header, skills, bestiary, set conversion, tutorial and rebirth preview, each opened by eye.
+- Up to 6 lanes per PM (inb_32553cdd). Free memory fell to 3% this session: check it (>10%) before heavy runs.
+- fast_forward returns 409 while the main checkout is on claude/overhaul; w12 went in with `git fetch . wave/w12:master`
+  (Jarvis dec_4f5c239f). Ask Jarvis again before using it.
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan; the owner puts it in the station disk sweep; do not touch). slot-1
+  detached at 0248bff. ~70 loose old logs/handoffs in .claude/worktrees/. Not mine: scratch-menu.log. Push off.
