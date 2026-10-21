@@ -18,11 +18,17 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 - **After-shot check (owner rule, Jarvis 2026-10-21; see memory inspect-after-shots):** PM opened tt-6 shots. Nothing
   from w12. Pre-existing, in before and after alike: LEVEL N! banner overlaps the "Player" label/enemy name top; clipped
   "Equipped ... t..." notice above slots; seeded portrait vs combat-log monster mismatch; First Blood toast.
-- **[[IdleRPG:g-odds-wrap]]: od-1 RUNNING at stop** (slot-12, branch w12/od-1 from wave/w12 cc337e8; tools/audit/odds-wrap/
-  untracked, no commit yet when this was written; its lane was told to commit and hand back to
-  .claude/worktrees/handoff-od-1.md). Next PM: check `git log wave/w12..w12/od-1` and the handoff; if uncommitted WIP is
-  left, relaunch od-1 in slot-12 on its branch with a resume-from-WIP brief. Then od-2 (layout per owner inb_30e5bf7d:
-  "Always on its own row under the enemy line, in the same place every fight"), then od-3 (after shots; open every one).
+- **[[IdleRPG:g-odds-wrap]]: od-1 PARKED as WIP**: slot-12 clean, branch w12/od-1 = aae747a (survey.mjs only; wave/w12
+  not merged in). The before survey hung at 00:45 (1366x768, fight 23/30). At the owner's word the PM stopped it and its
+  ng serve by PID, plus 3 endless "until grep 2560x1440 /tmp/od1.log" wait loops the lane left. No child process left.
+  The lane deleted the 70 partial before shots (no results.json), so "keep the 70 before shots" (dec_5bf9c3a1) cannot
+  be met: the before run must be redone. Partial numbers: under 900px the game blocks play ("needs a wider window"),
+  900x700 0/30 wrapped, 1280x720 16/16 wrapped. Handoff .claude/worktrees/handoff-od-1.md (rerun command).
+  **Next (Jarvis dec_5bf9c3a1):** a small lane adds to survey.mjs a per-fight timeout (~45 s: record "stalled" + shot,
+  reload, go on) and a whole-run watchdog (stops only its own PIDs, exits non-zero); the PM runs the survey in the
+  background to a file (log outside e2e/test-results); a fresh small lane writes findings.md from results.json (stalled
+  fights are a finding). Then od-2 (owner layout inb_30e5bf7d: "Always on its own row under the enemy line, in the same
+  place every fight"), then od-3 (after shots; open every one).
 - **Owner limit: about 1 lane at a time per PM** (Jarvis 2026-10-21). Free clean slots: slot-2 (w12/tt-6, merged),
   slot-1 (detached e29d9c5), slot-3, slot-5.
 - **Parked: fu-48d** (slot-11, w12/fu-48d = 4e77950; e2e 79/81 at 1280x720). Runs after the owner tasks; moves to w13
