@@ -1954,9 +1954,9 @@
       "owns": [
         "src/app/components/journal/achievement-toast.component.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes. UNPARKED: owns = journal/achievement-toast.component.ts only (Jarvis dec_c93b62e4). Starts when wave/w13 is cut (after the w12 gate). RUNNING: slot-2, branch w13/fu-73 from wave/w13 (= wave/w12 3288720, gate EXIT 0). PARKED (graceful redeploy stop 22f6e73): lane done, w13/fu-73 = 093b7e3 (slot-2, clean; toast bottom-left above 1100px, bottom-right at <=1100). NOT merged: PM shot check found that at 1280x720 and 1920x1080 the bottom-left stack covers the Reforge button and the bottom of the stats column (a key control). Clear of the odds row at all sizes. Next: rework placement (e.g. top-right under the header bar or bottom-right above the rating row height), reshoot Temp/fu73, open every shot. RESUMED 21 Oct (fresh fleet start): rework lane in slot-2 on w13/fu-73 (placement clear of Reforge/stats column, odds row, header; reshoot all 5 sizes)."
+      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes. UNPARKED: owns = journal/achievement-toast.component.ts only (Jarvis dec_c93b62e4). Starts when wave/w13 is cut (after the w12 gate). RUNNING: slot-2, branch w13/fu-73 from wave/w13 (= wave/w12 3288720, gate EXIT 0). PARKED (graceful redeploy stop 22f6e73): lane done, w13/fu-73 = 093b7e3 (slot-2, clean; toast bottom-left above 1100px, bottom-right at <=1100). NOT merged: PM shot check found that at 1280x720 and 1920x1080 the bottom-left stack covers the Reforge button and the bottom of the stats column (a key control). Clear of the odds row at all sizes. Next: rework placement (e.g. top-right under the header bar or bottom-right above the rating row height), reshoot Temp/fu73, open every shot. RESUMED 21 Oct (fresh fleet start): rework lane in slot-2 on w13/fu-73 (placement clear of Reforge/stats column, odds row, header; reshoot all 5 sizes). DONE: rework 781ea60 (stack at the bottom of the centre column, left 530px, 300px wide; bottom-right at <=1100px). PM opened all 5 after shots: clear of Reforge, stats, odds row, header and enemy line; covers only Recent drops. Merged into wave/w13 (767030c with master)."
     },
     {
       "id": "fu-74",
@@ -1979,6 +1979,19 @@
         "fu-48d"
       ],
       "notes": "From fu-48d handoff. CSS !important owns to be added per file when briefed, avoiding fu-72 owns. Approved by Jarvis dec_2ac2221f; owns confirmed dec_0c2c1bf9 (w14 with fu-72, gated together). Before/after shots: combat page (incl 900px stack), header, skills, bestiary, set conversion, tutorial, rebirth preview; each opened by eye."
+    },
+    {
+      "id": "fu-75",
+      "waveId": "w14",
+      "goalId": "g-audit",
+      "title": "Level-up FX banner covers the Player and enemy names on the combat card (1280-2560px)",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.css",
+        "src/app/components/fx-banner/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "Seen in fu-73 after shots (Temp/fu73/after 1280, 1366, 1920). Pre-existing. Proposed via propose_followup. APPROVED by Jarvis dec_cd8a0130 (w14 alongside fu-74). Shots before/after at 1280, 1920, 2560 with the banner showing; names readable; each after shot opened. OWNS PATH WRONG: the banner lives in src/app/components/combat-fx/fx-banner/ (not components/fx-banner/); ask Jarvis to correct owns before the lane starts."
     }
   ]
 }
