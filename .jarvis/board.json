@@ -1859,7 +1859,7 @@
         "docs/qa/stuck-tooltip.md",
         "docs/qa/stuck-tooltip/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "tt-2",
@@ -1867,7 +1867,7 @@
         "tt-4",
         "tt-5"
       ],
-      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). PARKED: question to Jarvis on owning docs/qa/stuck-tooltip/** for shots (no ui.json, review_shots refused). UNPARKED: owns docs/qa/stuck-tooltip/** added for the before/after PNGs (Jarvis dec_4b0437b2). Runs after od-1 (one lane at a time)."
+      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). PARKED: question to Jarvis on owning docs/qa/stuck-tooltip/** for shots (no ui.json, review_shots refused). UNPARKED: owns docs/qa/stuck-tooltip/** added for the before/after PNGs (Jarvis dec_4b0437b2). Runs after od-1 (one lane at a time). DONE: merged 0b2c00f. Spec 3 failed/1 passed on e29d9c5, 4 passed at cc337e8. Shots docs/qa/stuck-tooltip/*.png checked by PM: nothing from w12; level-up banner overlap, clipped equip notice, seeded portrait/log mismatch are pre-existing."
     },
     {
       "id": "od-1",
