@@ -1973,12 +1973,12 @@
         "src/app/components/player-bestiary/player-bestiary.component.css",
         "src/app/components/skills/skills.component.css"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-48d"
       ],
-      "notes": "From fu-48d handoff. CSS !important owns to be added per file when briefed, avoiding fu-72 owns. Approved by Jarvis dec_2ac2221f; owns confirmed dec_0c2c1bf9 (w14 with fu-72, gated together). Before/after shots: combat page (incl 900px stack), header, skills, bestiary, set conversion, tutorial, rebirth preview; each opened by eye."
+      "notes": "From fu-48d handoff. CSS !important owns to be added per file when briefed, avoiding fu-72 owns. Approved by Jarvis dec_2ac2221f; owns confirmed dec_0c2c1bf9 (w14 with fu-72, gated together). Before/after shots: combat page (incl 900px stack), header, skills, bestiary, set conversion, tutorial, rebirth preview; each opened by eye. Lane launched 21 Oct by w14 PM (slot-11, w14/fu-74)."
     },
     {
       "id": "fu-75",
@@ -1989,9 +1989,9 @@
         "src/app/components/combat-display/combat-display.component.css",
         "src/app/components/combat-fx/fx-banner/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Seen in fu-73 after shots (Temp/fu73/after 1280, 1366, 1920). Pre-existing. Proposed via propose_followup. APPROVED by Jarvis dec_cd8a0130 (w14 alongside fu-74). Shots before/after at 1280, 1920, 2560 with the banner showing; names readable; each after shot opened. OWNS path corrected to src/app/components/combat-fx/fx-banner/** per brief (Jarvis, 21 Oct)."
+      "notes": "Seen in fu-73 after shots (Temp/fu73/after 1280, 1366, 1920). Pre-existing. Proposed via propose_followup. APPROVED by Jarvis dec_cd8a0130 (w14 alongside fu-74). Shots before/after at 1280, 1920, 2560 with the banner showing; names readable; each after shot opened. OWNS path corrected to src/app/components/combat-fx/fx-banner/** per brief (Jarvis, 21 Oct). Lane launched 21 Oct by w14 PM (slot-2, w14/fu-75)."
     }
   ]
 }
