@@ -35,6 +35,35 @@ describe('SkillBarComponent', () => {
     expect(bar.sweepStyle({ sweep: 0 } as SkillSlot)).toBe('none');
     expect(bar.sweepStyle({ sweep: 0.5 } as SkillSlot)).toContain('180deg');
   });
+
+  describe('tip focus', () => {
+    const slot = { id: 'fireball', name: 'Fireball', manaCost: 8, cooldown: 6, affordable: true } as SkillSlot;
+    const evFor = (focusVisible: boolean): any => ({
+      target: { matches: () => focusVisible },
+      currentTarget: { getBoundingClientRect: () => ({ left: 200, width: 40, top: 300 }) }
+    });
+    const bar = () => new SkillBarComponent(combat, { ...players, showTooltip: false } as any);
+
+    it('does not show the tip on focus without :focus-visible', () => {
+      const b = bar();
+      b.onSlotFocus(slot, evFor(false));
+      expect(b.tip).toBeNull();
+    });
+
+    it('shows the tip on keyboard focus', () => {
+      const b = bar();
+      b.onSlotFocus(slot, evFor(true));
+      expect(b.tip).not.toBeNull();
+    });
+
+    it('hides the tip on window blur', () => {
+      const b = bar();
+      b.showTip(slot, evFor(true));
+      expect(b.tip).not.toBeNull();
+      b.onWindowBlur();
+      expect(b.tip).toBeNull();
+    });
+  });
 });
 
 describe('SkillBarComponent gate', () => {
