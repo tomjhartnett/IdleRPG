@@ -1,6 +1,6 @@
 # Resume (PM handoff)
 
-Read this first. Project: IdleRPG (Angular 14). Main branch: `master`. Work branch: `claude/overhaul`.
+Read this first. Project: IdleRPG (Angular 14). Main branch: `master`; the main checkout stays on it (owner, 21 Oct; claude/overhaul was merged in as 7b26636 and is retired).
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only in a slot worktree. It writes no log
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
@@ -21,7 +21,7 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 - **fu-74 (w14)**: approved, owns per dec_0c2c1bf9, not started. Gate fu-72 + fu-74 together; before/after shots of the
   combat page (incl 900px), header, skills, bestiary, set conversion, tutorial and rebirth preview, each opened by eye.
 - Up to 6 lanes per PM (inb_32553cdd). Free memory fell to 3% this session: check it (>10%) before heavy runs.
-- fast_forward returns 409 while the main checkout is on claude/overhaul; w12 went in with `git fetch . wave/w12:master`
-  (Jarvis dec_4f5c239f). Ask Jarvis again before using it.
+- fast_forward: the main checkout is on master since 21 Oct, so the station tool works again (the old 409 was the
+  overhaul checkout). Board and resume commits now go on master.
 - Leftovers: .claude/worktrees/fu-48d-shots (orphan; the owner puts it in the station disk sweep; do not touch). slot-1
   detached at 0248bff. ~70 loose old logs/handoffs in .claude/worktrees/. Not mine: scratch-menu.log. Push off.
