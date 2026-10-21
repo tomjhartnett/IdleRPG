@@ -9,7 +9,8 @@
   min-width: 0;
 }
 
-.fx-banner { position: absolute; top: 8px; left: 0; right: 0; z-index: 10; pointer-events: none; }
+/* Sits over the filter row (below the 242px card row) so it never covers the name heads */
+.fx-banner { position: absolute; top: calc(242px + var(--spacing-sm) + 8px); left: 0; right: 0; z-index: 10; pointer-events: none; }
 
 .gate-banner {
   position: absolute; top: 4px; left: 50%; transform: translateX(-50%); z-index: 9;
