@@ -7,7 +7,7 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 
 ## w14 READY TO MERGE (2026-10-21). START HERE
 
-- **Main: master = 2cd616a** (board commits only; code = ad45c92, w13). **wave/w14** holds fu-72, fu-74, fu-75 merged (25d8a72, 506ca21, bc4bbc2) plus master merged. Gate EXIT 0 at b5a92b343b4f30d6431c1332673c347d2851cc0e (run 29c11223); e2e layout.spec on the same commit: 57 passed (slot-3, detached). One docs-only commit (board + this file) follows on wave/w14; the gate is re-run on it before ready-to-merge (result in the last line of this block).
+- **Main: master = 2cd616a** (board commits only; code = ad45c92, w13). **wave/w14** holds fu-72, fu-74, fu-75 merged (25d8a72, 506ca21, bc4bbc2) plus master merged. Gate EXIT 0 at b5a92b343b4f30d6431c1332673c347d2851cc0e (run 29c11223); e2e layout.spec on the same commit: 57 passed (slot-3, detached). Docs-only tip 482406b (board + this file) gate EXIT 0 (run 05927396). The one commit after it only records that line (docs-only, no regate).
 - Not pushed: the permission check denies wave-branch pushes (do not retry), so no PR.
 - fu-72: stacked layout at 900-1100px (grid rows auto, hosts height auto, and .game-container scrolls inside itself at 900-1100px because html/body are overflow:hidden there). Shots Temp/fu72/after2 and after3 opened: no overlap, "(45.35 DPS)" visible, bottom reachable.
 - fu-74: removed !important in header (9), bestiary (1), skills (4) and the styles.css app-root rule; 2 inline styles in set-conversion moved to classes. 3 !important kept in the <900px layout block plus the reduced-motion rule, commented. Skills and bestiary panels are locked in the demo save, so verified by specificity only.
