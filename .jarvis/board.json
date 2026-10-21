@@ -1939,12 +1939,12 @@
         "src/app/components/combat-page/combat-page.component.css",
         "src/app/components/player-info-panel/player-info-panel.component.css"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-48d"
       ],
-      "notes": "Seen in od-3 900x700 after shot; pre-existing on 0248bff (PM real-Chrome check). Overlaps fu-48d owns. Approved by Jarvis dec_50382d09; w14 (after fu-48d in w13). Before/after shots, each opened by eye. PARKED (redeploy stop 22f6e73): lane stopped mid-work in slot-3 on w14/fu-72 (from wave/w13 b75d7ff); WIP commit on that branch, handoff .claude/worktrees/handoff-fu-72.md; before/after shots in Temp/fu72. Merges only into wave/w14, cut after the w13 gate. RESUMED 21 Oct: relaunched in slot-3 from WIP 09d04f5 (cause 2: grid row clamp at 900px). PARKED 21 Oct (handoff to fresh w14 PM): d5903f3 on w14/fu-72 (slot-3 clean): cause 2 fixed (combat-page grid rows auto auto, host height auto). NOT DONE: RAM fell under 10%; still to run: shots 1024x768 + 1920x1080, full-height 900 shot (fullPage cut at the inner scroll container), npx playwright test e2e/layout.spec.ts --workers=1, player-info-panel Karma. Handoff .claude/worktrees/handoff-fu-72.md. Merge wave/w14 into it before merging."
+      "notes": "Seen in od-3 900x700 after shot; pre-existing on 0248bff (PM real-Chrome check). Overlaps fu-48d owns. Approved by Jarvis dec_50382d09; w14 (after fu-48d in w13). Before/after shots, each opened by eye. PARKED (redeploy stop 22f6e73): lane stopped mid-work in slot-3 on w14/fu-72 (from wave/w13 b75d7ff); WIP commit on that branch, handoff .claude/worktrees/handoff-fu-72.md; before/after shots in Temp/fu72. Merges only into wave/w14, cut after the w13 gate. RESUMED 21 Oct: relaunched in slot-3 from WIP 09d04f5 (cause 2: grid row clamp at 900px). PARKED 21 Oct (handoff to fresh w14 PM): d5903f3 on w14/fu-72 (slot-3 clean): cause 2 fixed (combat-page grid rows auto auto, host height auto). NOT DONE: RAM fell under 10%; still to run: shots 1024x768 + 1920x1080, full-height 900 shot (fullPage cut at the inner scroll container), npx playwright test e2e/layout.spec.ts --workers=1, player-info-panel Karma. Handoff .claude/worktrees/handoff-fu-72.md. Merge wave/w14 into it before merging. RELAUNCHED 21 Oct by w14 PM (Sonnet trial) in slot-3 from d5903f3."
     },
     {
       "id": "fu-73",
@@ -1987,11 +1987,11 @@
       "title": "Level-up FX banner covers the Player and enemy names on the combat card (1280-2560px)",
       "owns": [
         "src/app/components/combat-display/combat-display.component.css",
-        "src/app/components/fx-banner/**"
+        "src/app/components/combat-fx/fx-banner/**"
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "Seen in fu-73 after shots (Temp/fu73/after 1280, 1366, 1920). Pre-existing. Proposed via propose_followup. APPROVED by Jarvis dec_cd8a0130 (w14 alongside fu-74). Shots before/after at 1280, 1920, 2560 with the banner showing; names readable; each after shot opened. OWNS PATH WRONG: the banner lives in src/app/components/combat-fx/fx-banner/ (not components/fx-banner/); ask Jarvis to correct owns before the lane starts."
+      "notes": "Seen in fu-73 after shots (Temp/fu73/after 1280, 1366, 1920). Pre-existing. Proposed via propose_followup. APPROVED by Jarvis dec_cd8a0130 (w14 alongside fu-74). Shots before/after at 1280, 1920, 2560 with the banner showing; names readable; each after shot opened. OWNS path corrected to src/app/components/combat-fx/fx-banner/** per brief (Jarvis, 21 Oct)."
     }
   ]
 }
