@@ -1843,12 +1843,12 @@
         "src/app/components/skill-bar/skill-bar.component.html",
         "src/app/components/skill-bar/skill-bar.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "Same root cause on the skill buttons ((focus)=showTip after a click, re-fired on window refocus). Not an item tooltip and it does not follow the mouse, so droppable if the owner wants item tooltips only. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
+      "notes": "Same root cause on the skill buttons ((focus)=showTip after a click, re-fired on window refocus). Not an item tooltip and it does not follow the mouse, so droppable if the owner wants item tooltips only. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at cc337e8 (skill-bar specs 7/7, stuck-tooltip e2e 4/4)."
     },
     {
       "id": "tt-6",
@@ -1858,7 +1858,7 @@
       "owns": [
         "docs/qa/stuck-tooltip.md"
       ],
-      "status": "approved",
+      "status": "parked",
       "proposedBy": "owner",
       "after": [
         "tt-2",
@@ -1866,7 +1866,7 @@
         "tt-4",
         "tt-5"
       ],
-      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
+      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). PARKED: question to Jarvis on owning docs/qa/stuck-tooltip/** for shots (no ui.json, review_shots refused)."
     },
     {
       "id": "od-1",
@@ -1876,7 +1876,7 @@
       "owns": [
         "tools/audit/odds-wrap/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "notes": "Headless Playwright script (no window; dev server and browser started and stopped by PID): many random encounters (fast mode), at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440; per fight save a cropped shot of the encounter panel and record whether .encounter-rating sits on the identity row, plus the parts present (name length, rare tag, goblin timer, loot chip, danger icon). findings.md: wrap rate per size and the parts that cause it. Shots kept under ~5 MB. Done check part 1 (before). Likely cause (from code, to be confirmed by od-1): encounter-panel.component.css .encounter-header is display:flex, justify-content:space-between, flex-wrap:wrap; its first child .encounter-identity (Enemy level label, tier badge, RARE SPAWN tag with goblin escape timer, monster name, \"Lv N · rarity\") changes width every fight, so .encounter-rating (Your odds + danger chip + Item quality chip) drops to a second row whenever the two do not fit, and sits beside it otherwise. Approved by Jarvis (dec_fbd9e86f)."
     },
