@@ -10,7 +10,7 @@
            tabindex="-1"
            (mouseenter)="hoveredItem = rewardItem"
            (mouseleave)="hoveredItem = null"
-           (focusin)="hoveredItem = rewardItem"
+           (focusin)="onBoxFocus(rewardItem, $event)"
            (focusout)="hoveredItem = null">
         <div class="item-label">New Item</div>
         <app-inventory-slot [item]="rewardItem!" [slotName]="rewardItem!.slot"></app-inventory-slot>
@@ -23,7 +23,7 @@
            tabindex="-1"
            (mouseenter)="hoveredItem = rewardEquivalent"
            (mouseleave)="hoveredItem = null"
-           (focusin)="hoveredItem = rewardEquivalent"
+           (focusin)="onBoxFocus(rewardEquivalent, $event)"
            (focusout)="hoveredItem = null">
         <div class="item-label">Current Item</div>
         <app-inventory-slot [item]="rewardEquivalent!" [slotName]="rewardEquivalent!.slot"></app-inventory-slot>

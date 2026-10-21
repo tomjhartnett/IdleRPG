@@ -1,0 +1,3070 @@
+{
+ "label": "before",
+ "fights": 20,
+ "date": "2026-10-21T06:15:59.191Z",
+ "partial": false,
+ "results": [
+  {
+   "size": "390x844",
+   "unsupported": "game blocks widths under 900px",
+   "encounters": 0
+  },
+  {
+   "size": "900x700",
+   "encounters": 20,
+   "wrapped": 0,
+   "stalled": 0,
+   "wrapRate": 0,
+   "recs": [
+    {
+     "n": 1,
+     "shot": "shots/900x700-01.jpg",
+     "sig": "Feral Wild Boar of Stone|Weak|Lv 1 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 24,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 397,
+      "rating": 237,
+      "name": 151,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 541,
+      "rating": 542
+     }
+    },
+    {
+     "n": 2,
+     "shot": "shots/900x700-02.jpg",
+     "sig": "Rotting Dire Bear of the Fang|Weak|Lv 2 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 389,
+      "rating": 237,
+      "name": 181,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 3,
+     "shot": "shots/900x700-03.jpg",
+     "sig": "Treasure Goblin|Standard|Lv 5 · Common|true",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 15,
+      "tier": "Standard",
+      "rare": true,
+      "goblinTimer": true,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 550,
+      "rating": 138,
+      "name": 99,
+      "rareTag": 181,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 4,
+     "shot": "shots/900x700-04.jpg",
+     "sig": "Venomous Forest Spider the Unyielding|Standard|Lv 4 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 37,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 509,
+      "rating": 138,
+      "name": 248,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 5,
+     "shot": "shots/900x700-05.jpg",
+     "sig": "Venomous Highway Bandit of Insight|Weak|Lv 4 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 464,
+      "rating": 237,
+      "name": 232,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 6,
+     "shot": "shots/900x700-06.jpg",
+     "sig": "Stonebound Timber Wolf of the Mind|Strong|Lv 6 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 778,
+      "identity": 478,
+      "rating": 241,
+      "name": 231,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 7,
+     "shot": "shots/900x700-07.jpg",
+     "sig": "Cursed Wild Boar the Unyielding|Standard|Lv 5 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 438,
+      "rating": 138,
+      "name": 201,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 8,
+     "shot": "shots/900x700-08.jpg",
+     "sig": "Dark Wild Boar of the Seer|Standard|Lv 6 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 26,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 426,
+      "rating": 138,
+      "name": 165,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 9,
+     "shot": "shots/900x700-09.jpg",
+     "sig": "Mad Kobold Miner the Unyielding|Elite|Lv 7 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Elite",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 2
+     },
+     "widths": {
+      "header": 778,
+      "identity": 452,
+      "rating": 284,
+      "name": 208,
+      "rareTag": 0,
+      "lootChip": 101,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 10,
+     "shot": "shots/900x700-10.jpg",
+     "sig": "Rotting Timber Wolf of Endurance|Strong|Lv 8 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 778,
+      "identity": 434,
+      "rating": 223,
+      "name": 212,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 11,
+     "shot": "shots/900x700-11.jpg",
+     "sig": "Stonebound Highway Bandit the Brutal|Standard|Lv 8 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 36,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 503,
+      "rating": 138,
+      "name": 242,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 12,
+     "shot": "shots/900x700-12.jpg",
+     "sig": "Venomous Forest Spider of the Mind|Weak|Lv 6 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 475,
+      "rating": 237,
+      "name": 229,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 13,
+     "shot": "shots/900x700-13.jpg",
+     "sig": "Frostbitten Wild Boar of the Seer|Weak|Lv 6 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 33,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 437,
+      "rating": 237,
+      "name": 204,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 14,
+     "shot": "shots/900x700-14.jpg",
+     "sig": "Cursed Kobold Miner of Light|Weak|Lv 9 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 416,
+      "rating": 237,
+      "name": 183,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 15,
+     "shot": "shots/900x700-15.jpg",
+     "sig": "Ancient Kobold Miner the Cruel|Weak|Lv 6 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 30,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 428,
+      "rating": 237,
+      "name": 195,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 16,
+     "shot": "shots/900x700-16.jpg",
+     "sig": "Mad Timber Wolf of the Nimble|Elite|Lv 10 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Elite",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 2
+     },
+     "widths": {
+      "header": 778,
+      "identity": 434,
+      "rating": 284,
+      "name": 196,
+      "rareTag": 0,
+      "lootChip": 101,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 17,
+     "shot": "shots/900x700-17.jpg",
+     "sig": "Savage Wild Boar of Insight|Strong|Lv 9 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 778,
+      "identity": 420,
+      "rating": 278,
+      "name": 173,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 18,
+     "shot": "shots/900x700-18.jpg",
+     "sig": "Burning Wild Boar the Titan|Strong|Lv 9 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 778,
+      "identity": 432,
+      "rating": 223,
+      "name": 172,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 19,
+     "shot": "shots/900x700-19.jpg",
+     "sig": "Cursed Highway Bandit of the Nimble|Weak|Lv 8 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 35,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 467,
+      "rating": 237,
+      "name": 234,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    },
+    {
+     "n": 20,
+     "shot": "shots/900x700-20.jpg",
+     "sig": "Ancient Dire Bear of Shadows|Weak|Lv 9 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 778,
+      "identity": 432,
+      "rating": 237,
+      "name": 186,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 578,
+      "rating": 579
+     }
+    }
+   ],
+   "stalledRecs": []
+  },
+  {
+   "size": "1280x720",
+   "encounters": 20,
+   "wrapped": 20,
+   "stalled": 0,
+   "wrapRate": 1,
+   "recs": [
+    {
+     "n": 1,
+     "shot": "shots/1280x720-01.jpg",
+     "sig": "Venomous Dire Bear of Light|Weak|Lv 1 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 237,
+      "name": 180,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 2,
+     "shot": "shots/1280x720-02.jpg",
+     "sig": "Vile Kobold Miner the Titan|Strong|Lv 2 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 241,
+      "name": 170,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 3,
+     "shot": "shots/1280x720-03.jpg",
+     "sig": "Ancient Dire Bear the Brutal|Standard|Lv 2 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 138,
+      "name": 174,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 4,
+     "shot": "shots/1280x720-04.jpg",
+     "sig": "Vile Dire Bear of Stone|Strong|Lv 3 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 23,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 241,
+      "name": 141,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 5,
+     "shot": "shots/1280x720-05.jpg",
+     "sig": "Burning Wild Boar the Unyielding|Weak|Lv 4 · Epic|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 237,
+      "name": 206,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 6,
+     "shot": "shots/1280x720-06.jpg",
+     "sig": "Stonebound Forest Spider of the Swiftblade|Weak|Lv 7 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 42,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 237,
+      "name": 273,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 7,
+     "shot": "shots/1280x720-07.jpg",
+     "sig": "Frostbitten Wild Boar of Endurance|Strong|Lv 5 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 241,
+      "name": 218,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 8,
+     "shot": "shots/1280x720-08.jpg",
+     "sig": "Ancient Timber Wolf of Insight|Standard|Lv 6 · Rare|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 30,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 138,
+      "name": 191,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 9,
+     "shot": "shots/1280x720-09.jpg",
+     "sig": "Treasure Goblin|Strong|Lv 9 · Rare|true",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 15,
+      "tier": "Strong",
+      "rare": true,
+      "goblinTimer": true,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 223,
+      "name": 99,
+      "rareTag": 193,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 10,
+     "shot": "shots/1280x720-10.jpg",
+     "sig": "Dark Kobold Miner of Shadows|Weak|Lv 10 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 237,
+      "name": 193,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 11,
+     "shot": "shots/1280x720-11.jpg",
+     "sig": "Shadow Wild Boar the Cruel|Weak|Lv 10 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 26,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 237,
+      "name": 174,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 12,
+     "shot": "shots/1280x720-12.jpg",
+     "sig": "Burning Forest Spider of the Fang|Standard|Lv 9 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 33,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 138,
+      "name": 210,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 13,
+     "shot": "shots/1280x720-13.jpg",
+     "sig": "Mad Highway Bandit of Shadows|Weak|Lv 12 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 237,
+      "name": 206,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 14,
+     "shot": "shots/1280x720-14.jpg",
+     "sig": "Venomous Timber Wolf of Evasion|Weak|Lv 10 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 237,
+      "name": 216,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 15,
+     "shot": "shots/1280x720-15.jpg",
+     "sig": "Elder Dire Bear of the Mind|Strong|Lv 12 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 223,
+      "name": 168,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 16,
+     "shot": "shots/1280x720-16.jpg",
+     "sig": "Burning Forest Spider of the Seer|Standard|Lv 12 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 33,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 138,
+      "name": 208,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 17,
+     "shot": "shots/1280x720-17.jpg",
+     "sig": "Vile Timber Wolf the Brutal|Strong|Lv 14 · Rare|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 278,
+      "name": 169,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 100,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 18,
+     "shot": "shots/1280x720-18.jpg",
+     "sig": "Mad Dire Bear of Endurance|Standard|Lv 15 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 26,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 121,
+      "name": 175,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 46,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 19,
+     "shot": "shots/1280x720-19.jpg",
+     "sig": "Venomous Wild Boar the Cruel|Standard|Lv 11 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 138,
+      "name": 191,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 20,
+     "shot": "shots/1280x720-20.jpg",
+     "sig": "Feral Kobold Miner of Fortitude|Strong|Lv 15 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 382,
+      "identity": 382,
+      "rating": 223,
+      "name": 195,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    }
+   ],
+   "stalledRecs": []
+  },
+  {
+   "size": "1366x768",
+   "encounters": 20,
+   "wrapped": 20,
+   "stalled": 0,
+   "wrapRate": 1,
+   "recs": [
+    {
+     "n": 1,
+     "shot": "shots/1366x768-01.jpg",
+     "sig": "Feral Timber Wolf the Titan|Strong|Lv 1 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 468,
+      "identity": 430,
+      "rating": 241,
+      "name": 170,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 2,
+     "shot": "shots/1366x768-02.jpg",
+     "sig": "Treasure Goblin|Standard|Lv 2 · Epic|true",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 15,
+      "tier": "Standard",
+      "rare": true,
+      "goblinTimer": true,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 468,
+      "rating": 138,
+      "name": 99,
+      "rareTag": 193,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 3,
+     "shot": "shots/1366x768-03.jpg",
+     "sig": "Venomous Kobold Miner of Insight|Weak|Lv 5 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 463,
+      "rating": 237,
+      "name": 217,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 4,
+     "shot": "shots/1366x768-04.jpg",
+     "sig": "Mad Dire Bear of Light|Weak|Lv 6 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 22,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 373,
+      "rating": 237,
+      "name": 140,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 5,
+     "shot": "shots/1366x768-05.jpg",
+     "sig": "Savage Highway Bandit the Unyielding|Weak|Lv 5 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 36,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 468,
+      "rating": 237,
+      "name": 240,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 6,
+     "shot": "shots/1366x768-06.jpg",
+     "sig": "Dark Wild Boar of the Swiftblade|Standard|Lv 6 · Epic|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 438,
+      "rating": 138,
+      "name": 203,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 7,
+     "shot": "shots/1366x768-07.jpg",
+     "sig": "Savage Kobold Miner the Unyielding|Strong|Lv 10 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 468,
+      "identity": 468,
+      "rating": 241,
+      "name": 226,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 8,
+     "shot": "shots/1366x768-08.jpg",
+     "sig": "Venomous Wild Boar of Shadows|Weak|Lv 8 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 441,
+      "rating": 237,
+      "name": 208,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 9,
+     "shot": "shots/1366x768-09.jpg",
+     "sig": "Vile Dire Bear of Endurance|Strong|Lv 11 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 468,
+      "identity": 425,
+      "rating": 241,
+      "name": 171,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 10,
+     "shot": "shots/1366x768-10.jpg",
+     "sig": "Twisted Dire Bear of Insight|Weak|Lv 9 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 407,
+      "rating": 237,
+      "name": 174,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 11,
+     "shot": "shots/1366x768-11.jpg",
+     "sig": "Savage Forest Spider of the Fang|Weak|Lv 10 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 447,
+      "rating": 237,
+      "name": 207,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 12,
+     "shot": "shots/1366x768-12.jpg",
+     "sig": "Twisted Timber Wolf of Shadows|Strong|Lv 11 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 30,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 468,
+      "identity": 468,
+      "rating": 241,
+      "name": 207,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 13,
+     "shot": "shots/1366x768-13.jpg",
+     "sig": "Burning Highway Bandit of Endurance|Standard|Lv 9 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 35,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 468,
+      "rating": 138,
+      "name": 237,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 14,
+     "shot": "shots/1366x768-14.jpg",
+     "sig": "Frostbitten Timber Wolf of Light|Weak|Lv 11 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 440,
+      "rating": 237,
+      "name": 200,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 15,
+     "shot": "shots/1366x768-15.jpg",
+     "sig": "Ancient Highway Bandit of Stone|Weak|Lv 10 · Uncommon|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 458,
+      "rating": 237,
+      "name": 206,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 16,
+     "shot": "shots/1366x768-16.jpg",
+     "sig": "Elder Timber Wolf of Fortitude|Weak|Lv 12 · Rare|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 30,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 404,
+      "rating": 237,
+      "name": 189,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 17,
+     "shot": "shots/1366x768-17.jpg",
+     "sig": "Treasure Goblin|Strong|Lv 14 · Epic|true",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 15,
+      "tier": "Strong",
+      "rare": true,
+      "goblinTimer": true,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 468,
+      "rating": 223,
+      "name": 99,
+      "rareTag": 193,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 3
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 670
+     }
+    },
+    {
+     "n": 18,
+     "shot": "shots/1366x768-18.jpg",
+     "sig": "Rotting Highway Bandit of the Seer|Weak|Lv 13 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 459,
+      "rating": 237,
+      "name": 219,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 19,
+     "shot": "shots/1366x768-19.jpg",
+     "sig": "Feral Dire Bear of the Fang|Standard|Lv 14 · Common|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 468,
+      "identity": 434,
+      "rating": 138,
+      "name": 166,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    },
+    {
+     "n": 20,
+     "shot": "shots/1366x768-20.jpg",
+     "sig": "Ancient Wild Boar of Light|Nemesis|Lv 16 · Rare|false",
+     "wrapped": true,
+     "parts": {
+      "nameLength": 26,
+      "tier": "Nemesis",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 3
+     },
+     "widths": {
+      "header": 468,
+      "identity": 396,
+      "rating": 284,
+      "name": 163,
+      "rareTag": 0,
+      "lootChip": 101,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 604,
+      "rating": 642
+     }
+    }
+   ],
+   "stalledRecs": []
+  },
+  {
+   "size": "1920x1080",
+   "encounters": 20,
+   "wrapped": 0,
+   "stalled": 0,
+   "wrapRate": 0,
+   "recs": [
+    {
+     "n": 1,
+     "shot": "shots/1920x1080-01.jpg",
+     "sig": "Savage Dire Bear the Unyielding|Strong|Lv 4 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 422,
+      "rating": 241,
+      "name": 200,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 2,
+     "shot": "shots/1920x1080-02.jpg",
+     "sig": "Twisted Timber Wolf of the Swiftblade|Weak|Lv 4 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 37,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 485,
+      "rating": 237,
+      "name": 240,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 3,
+     "shot": "shots/1920x1080-03.jpg",
+     "sig": "Dark Wild Boar of Endurance|Strong|Lv 6 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 426,
+      "rating": 241,
+      "name": 179,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 4,
+     "shot": "shots/1920x1080-04.jpg",
+     "sig": "Mad Dire Bear of the Nimble|Standard|Lv 5 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 413,
+      "rating": 138,
+      "name": 177,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 5,
+     "shot": "shots/1920x1080-05.jpg",
+     "sig": "Ancient Highway Bandit the Brutal|Strong|Lv 7 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 33,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 461,
+      "rating": 223,
+      "name": 214,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 6,
+     "shot": "shots/1920x1080-06.jpg",
+     "sig": "Stonebound Timber Wolf of Stone|Standard|Lv 8 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 473,
+      "rating": 121,
+      "name": 212,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 7,
+     "shot": "shots/1920x1080-07.jpg",
+     "sig": "Frostbitten Timber Wolf of Insight|Weak|Lv 7 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 419,
+      "rating": 237,
+      "name": 212,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 8,
+     "shot": "shots/1920x1080-08.jpg",
+     "sig": "Ancient Kobold Miner of the Nimble|Standard|Lv 7 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 484,
+      "rating": 138,
+      "name": 223,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 9,
+     "shot": "shots/1920x1080-09.jpg",
+     "sig": "Dark Wild Boar of Evasion|Strong|Lv 8 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 25,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 421,
+      "rating": 223,
+      "name": 161,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 10,
+     "shot": "shots/1920x1080-10.jpg",
+     "sig": "Elder Highway Bandit of Stone|Weak|Lv 9 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 422,
+      "rating": 237,
+      "name": 190,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 11,
+     "shot": "shots/1920x1080-11.jpg",
+     "sig": "Feral Kobold Miner of Shadows|Weak|Lv 7 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 428,
+      "rating": 237,
+      "name": 195,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 12,
+     "shot": "shots/1920x1080-12.jpg",
+     "sig": "Mad Highway Bandit the Brutal|Weak|Lv 10 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 446,
+      "rating": 237,
+      "name": 194,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 13,
+     "shot": "shots/1920x1080-13.jpg",
+     "sig": "Rotting Kobold Miner of the Swiftblade|Elite|Lv 12 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 38,
+      "tier": "Elite",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 2
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 456,
+      "rating": 284,
+      "name": 243,
+      "rareTag": 0,
+      "lootChip": 101,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 14,
+     "shot": "shots/1920x1080-14.jpg",
+     "sig": "Dark Wild Boar of Fortitude|Strong|Lv 9 · Legendary|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 423,
+      "rating": 278,
+      "name": 170,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 15,
+     "shot": "shots/1920x1080-15.jpg",
+     "sig": "Dark Dire Bear of Fortitude|Standard|Lv 9 · Legendary|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 435,
+      "rating": 121,
+      "name": 167,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 16,
+     "shot": "shots/1920x1080-16.jpg",
+     "sig": "Vile Wild Boar of the Swiftblade|Weak|Lv 11 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 437,
+      "rating": 237,
+      "name": 198,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 17,
+     "shot": "shots/1920x1080-17.jpg",
+     "sig": "Twisted Forest Spider the Titan|Standard|Lv 12 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 31,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 477,
+      "rating": 138,
+      "name": 196,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 18,
+     "shot": "shots/1920x1080-18.jpg",
+     "sig": "Burning Dire Bear of Fortitude|Weak|Lv 12 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 30,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 427,
+      "rating": 237,
+      "name": 187,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 19,
+     "shot": "shots/1920x1080-19.jpg",
+     "sig": "Shadow Wild Boar of Endurance|Standard|Lv 16 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 468,
+      "rating": 138,
+      "name": 200,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 20,
+     "shot": "shots/1920x1080-20.jpg",
+     "sig": "Cursed Dire Bear of Light|Weak|Lv 13 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 25,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1022,
+      "identity": 410,
+      "rating": 237,
+      "name": 157,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    }
+   ],
+   "stalledRecs": []
+  },
+  {
+   "size": "2560x1440",
+   "encounters": 20,
+   "wrapped": 0,
+   "stalled": 1,
+   "wrapRate": 0,
+   "recs": [
+    {
+     "n": 1,
+     "shot": "shots/2560x1440-01.jpg",
+     "sig": "Dark Highway Bandit of Light|Weak|Lv 1 · Legendary|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 421,
+      "rating": 237,
+      "name": 182,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 2,
+     "shot": "shots/2560x1440-02.jpg",
+     "sig": "Shadow Kobold Miner the Titan|Weak|Lv 5 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 429,
+      "rating": 237,
+      "name": 196,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 3,
+     "shot": "shots/2560x1440-03.jpg",
+     "sig": "Frostbitten Kobold Miner of the Mind|Weak|Lv 7 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 36,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 463,
+      "rating": 237,
+      "name": 231,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 4,
+     "shot": "shots/2560x1440-04.jpg",
+     "sig": "Shadow Dire Bear of the Swiftblade|Standard|Lv 1 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 482,
+      "rating": 138,
+      "name": 221,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 5,
+     "shot": "shots/2560x1440-05.jpg",
+     "sig": "Twisted Dire Bear of the Swiftblade|Standard|Lv 2 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 35,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 495,
+      "rating": 138,
+      "name": 221,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 6,
+     "shot": "shots/2560x1440-06.jpg",
+     "sig": "Mad Dire Bear of Fortitude|Standard|Lv 3 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 26,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 427,
+      "rating": 138,
+      "name": 166,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 7,
+     "shot": "shots/2560x1440-07.jpg",
+     "sig": "Venomous Timber Wolf of Endurance|Standard|Lv 3 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 33,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 495,
+      "rating": 138,
+      "name": 234,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 8,
+     "shot": "shots/2560x1440-08.jpg",
+     "sig": "Twisted Timber Wolf the Cruel|Standard|Lv 3 · Epic|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 425,
+      "rating": 138,
+      "name": 190,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 9,
+     "shot": "shots/2560x1440-09.jpg",
+     "sig": "Mad Highway Bandit the Cruel|Weak|Lv 6 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 28,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 435,
+      "rating": 237,
+      "name": 189,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 10,
+     "shot": "shots/2560x1440-10.jpg",
+     "sig": "Mad Dire Bear of the Seer|Weak|Lv 5 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 25,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 394,
+      "rating": 237,
+      "name": 161,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 11,
+     "shot": "shots/2560x1440-11.jpg",
+     "sig": "Cursed Timber Wolf the Unyielding|Strong|Lv 7 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 33,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 465,
+      "rating": 223,
+      "name": 218,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 12,
+     "shot": "shots/2560x1440-12.jpg",
+     "sig": "Vile Timber Wolf of Shadows|Weak|Lv 7 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 414,
+      "rating": 237,
+      "name": 181,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 13,
+     "shot": "shots/2560x1440-13.jpg",
+     "sig": "Frostbitten Kobold Miner of Shadows|Standard|Lv 6 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 35,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 507,
+      "rating": 121,
+      "name": 233,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 14,
+     "shot": "shots/2560x1440-14.jpg",
+     "sig": "Stonebound Kobold Miner of Light|Nemesis|Lv 6 · Uncommon|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 32,
+      "tier": "Nemesis",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 3
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 478,
+      "rating": 284,
+      "name": 214,
+      "rareTag": 0,
+      "lootChip": 101,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 15,
+     "shot": "shots/2560x1440-15.jpg",
+     "sig": "Dark Dire Bear of Endurance|Strong|Lv 8 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 27,
+      "tier": "Strong",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 1
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 423,
+      "rating": 278,
+      "name": 176,
+      "rareTag": 0,
+      "lootChip": 95,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 16,
+     "shot": "shots/2560x1440-16.jpg",
+     "sig": "Mimic|Weak|Lv 7 · Common|true",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 5,
+      "tier": "Weak",
+      "rare": true,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 365,
+      "rating": 237,
+      "name": 39,
+      "rareTag": 85,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 17,
+     "shot": "shots/2560x1440-17.jpg",
+     "sig": "Frostbitten Timber Wolf the Brutal|Elite|Lv 7 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 34,
+      "tier": "Elite",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Dangerous",
+      "dangerIcon": true,
+      "affixes": 2
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 444,
+      "rating": 284,
+      "name": 213,
+      "rareTag": 0,
+      "lootChip": 101,
+      "dangerChip": 100,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 18,
+     "shot": "shots/2560x1440-18.jpg",
+     "sig": "Savage Dire Bear of Fortitude|Weak|Lv 8 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 29,
+      "tier": "Weak",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": true,
+      "dangerChip": "Favored",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 417,
+      "rating": 237,
+      "name": 184,
+      "rareTag": 0,
+      "lootChip": 91,
+      "dangerChip": 63,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 19,
+     "shot": "shots/2560x1440-19.jpg",
+     "sig": "Shadow Kobold Miner of Insight|Standard|Lv 9 · Common|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 30,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 461,
+      "rating": 121,
+      "name": 200,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    },
+    {
+     "n": 20,
+     "shot": "shots/2560x1440-20.jpg",
+     "sig": "Rotting Timber Wolf of Insight|Standard|Lv 8 · Rare|false",
+     "wrapped": false,
+     "parts": {
+      "nameLength": 30,
+      "tier": "Standard",
+      "rare": false,
+      "goblinTimer": false,
+      "lootChip": false,
+      "dangerChip": "Even",
+      "dangerIcon": false,
+      "affixes": 0
+     },
+     "widths": {
+      "header": 1662,
+      "identity": 425,
+      "rating": 121,
+      "name": 189,
+      "rareTag": 0,
+      "lootChip": 0,
+      "dangerChip": 46,
+      "identityRowCount": 2
+     },
+     "tops": {
+      "identity": 680,
+      "rating": 681
+     }
+    }
+   ],
+   "stalledRecs": [
+    {
+     "stalled": true,
+     "n": 4,
+     "shot": "shots/2560x1440-stalled-01.jpg",
+     "overlayText": ""
+    }
+   ]
+  }
+ ]
+}

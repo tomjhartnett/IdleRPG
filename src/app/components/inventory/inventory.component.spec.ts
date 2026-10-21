@@ -123,4 +123,13 @@ describe('InventoryComponent', () => {
     mockPlayerService.playerSet.updateObservable.next(true);
     expect(mockPlayerService.showTooltip).toBeFalse();
   });
+
+  it('opens the tooltip on keyboard focus only, not on refocus after a click', () => {
+    const helm = { name: 'Test Helm' } as Item;
+    const evt = (v: boolean) => ({ target: { matches: () => v } }) as unknown as Event;
+    component.onSlotFocus(helm, 'Head', evt(false));
+    expect(mockPlayerService.showTooltip).toBeFalsy();
+    component.onSlotFocus(helm, 'Head', evt(true));
+    expect(mockPlayerService.showTooltip).toBeTrue();
+  });
 });

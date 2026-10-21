@@ -10,20 +10,30 @@
 
 .encounter-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .encounter-identity {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-width: 0;
 }
 
-.monster-name {
+.encounter-identity > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.encounter-identity > .monster-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text-primary, #f1f5f9);
   font-weight: 600;
 }

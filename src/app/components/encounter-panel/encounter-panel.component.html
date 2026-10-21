@@ -26,7 +26,7 @@
       <span class="field-label">Enemy level</span>
       <span class="tier-badge" [class]="'tier-' + tier.toLowerCase()" [title]="tierDescription">{{ tier }}</span>
       <span class="rare-tag" *ngIf="rareSpawn">RARE SPAWN<ng-container *ngIf="goblinSecondsLeft !== null"> · escapes in {{ goblinSecondsLeft | number:'1.0-1' }}s</ng-container></span>
-      <span class="monster-name">{{ monsterName }}</span>
+      <span class="monster-name" [title]="monsterName">{{ monsterName }}</span>
       <span class="monster-meta">Lv {{ monsterLevel }} · {{ monsterRarity }}</span>
     </div>
     <div class="encounter-rating">

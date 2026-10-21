@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { AbilitySpec } from '../../engine/fight-engine';
@@ -115,6 +115,16 @@ export class SkillBarComponent implements OnInit, OnDestroy {
       top: r.top - 6
     };
   }
+
+  /** Focus shows the tip only for keyboard focus; refocusing the window after a click must not open it. */
+  onSlotFocus(s: SkillSlot, ev: Event): void {
+    let visible = true;
+    try { visible = (ev.target as Element).matches(':focus-visible'); } catch { visible = true; }
+    if (visible) this.showTip(s, ev);
+  }
+
+  @HostListener('window:blur')
+  onWindowBlur(): void { this.tip = null; }
 
   hideTip(): void { this.tip = null; }
 
