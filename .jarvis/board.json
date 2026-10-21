@@ -38,6 +38,11 @@
       "id": "g-stuck-tooltip",
       "title": "Owner bug og_26f34ee4: item tooltip stays stuck, following the mouse, after focus loss (still happens after fu-46/fu-63/fu-64)",
       "status": "open"
+    },
+    {
+      "id": "g-odds-wrap",
+      "title": "Owner goal og_c864af27: \"Your odds\" line wraps to the next line on many fights; standardize the encounter header",
+      "status": "open"
     }
   ],
   "waves": [
@@ -1774,9 +1779,9 @@
       "owns": [
         "e2e/stuck-tooltip.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Done check, part 1 (before). One case per path: reward item-box and inventory slot each clicked, pointer moved off, window blur then refocus (real focus change: second page bringToFront or CDP; synthetic events only if no real way, and say so), then pointer over empty space and over another item. Assert no item tooltip when nothing is hovered and only the hovered one otherwise. Also pointer leaving the window mid-hover and the box removed under a still pointer (playerCurrentHP path). Must FAIL on master e29d9c5 for the real paths; output recorded in the handoff. Which cases fail decides tt-2..tt-5. Why the earlier fixes missed it: fu-46 (w8) clears on scroll, popover toggle and document mouseleave; fu-63 (w9) clears the reward-box hover when its inputs change; fu-64 (w9b) refreshes the slot tooltip when the slot item changes. All three cover a pointer leaving or a DOM change. None covers focus: the reward item-box (tabindex -1) and inventory slots show the tooltip on focusin, and a mouse click leaves DOM focus on them. On window blur and refocus (alt-tab, clicking back into the browser) the browser re-fires focusin on that element, so the tooltip reopens with no hover and follows the mouse (app mousemove feeds mouseX/Y); nothing closes it except leaving that same element. The reward-box tooltip is local to player-info-panel, so hovering inventory items does not replace it (matches \"even after hovering other items\"). No window blur or visibilitychange handler exists anywhere."
+      "notes": "Done check, part 1 (before). One case per path: reward item-box and inventory slot each clicked, pointer moved off, window blur then refocus (real focus change: second page bringToFront or CDP; synthetic events only if no real way, and say so), then pointer over empty space and over another item. Assert no item tooltip when nothing is hovered and only the hovered one otherwise. Also pointer leaving the window mid-hover and the box removed under a still pointer (playerCurrentHP path). Must FAIL on master e29d9c5 for the real paths; output recorded in the handoff. Which cases fail decides tt-2..tt-5. Why the earlier fixes missed it: fu-46 (w8) clears on scroll, popover toggle and document mouseleave; fu-63 (w9) clears the reward-box hover when its inputs change; fu-64 (w9b) refreshes the slot tooltip when the slot item changes. All three cover a pointer leaving or a DOM change. None covers focus: the reward item-box (tabindex -1) and inventory slots show the tooltip on focusin, and a mouse click leaves DOM focus on them. On window blur and refocus (alt-tab, clicking back into the browser) the browser re-fires focusin on that element, so the tooltip reopens with no hover and follows the mouse (app mousemove feeds mouseX/Y); nothing closes it except leaving that same element. The reward-box tooltip is local to player-info-panel, so hovering inventory items does not replace it (matches \"even after hovering other items\"). No window blur or visibilitychange handler exists anywhere. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
     },
     {
       "id": "tt-2",
@@ -1788,12 +1793,12 @@
         "src/app/components/player-info-panel/player-info-panel.component.html",
         "src/app/components/player-info-panel/player-info-panel.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "Most likely the owner case (local tooltip, survives hovering other items). focusin shows the tooltip only when the box is :focus-visible (keyboard), not on window refocus after a click; clear hoveredItem on window blur; clear it whenever shouldShowComparison goes false (playerCurrentHP is not in the ngOnChanges list today). Failing unit spec first. Not the .css (fu-48d owns it)."
+      "notes": "Most likely the owner case (local tooltip, survives hovering other items). focusin shows the tooltip only when the box is :focus-visible (keyboard), not on window refocus after a click; clear hoveredItem on window blur; clear it whenever shouldShowComparison goes false (playerCurrentHP is not in the ngOnChanges list today). Failing unit spec first. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
     },
     {
       "id": "tt-3",
@@ -1805,12 +1810,12 @@
         "src/app/components/inventory/inventory.component.html",
         "src/app/components/inventory/inventory.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "Same focusin path as tt-2 for the global tooltip (setHoverItem on focusin). Gate it on :focus-visible; keep keyboard roving focus working (fu-51/fu-64 behaviour and specs). Failing unit spec first."
+      "notes": "Same focusin path as tt-2 for the global tooltip (setHoverItem on focusin). Gate it on :focus-visible; keep keyboard roving focus working (fu-51/fu-64 behaviour and specs). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
     },
     {
       "id": "tt-4",
@@ -1821,12 +1826,12 @@
         "src/app/app.component.ts",
         "src/app/app.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "window:blur and visibilitychange (hidden) call clearTooltips; check document:mouseleave really fires in Chromium and, if not, use mouseout with relatedTarget null. Covers the shared PlayerManagementService flags only (inventory item tooltip, skills page tooltip). Not app.component.html/.css (fu-48d owns them). Failing unit spec first."
+      "notes": "window:blur and visibilitychange (hidden) call clearTooltips; check document:mouseleave really fires in Chromium and, if not, use mouseout with relatedTarget null. Covers the shared PlayerManagementService flags only (inventory item tooltip, skills page tooltip). Not app.component.html/.css (fu-48d owns them). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
     },
     {
       "id": "tt-5",
@@ -1838,12 +1843,12 @@
         "src/app/components/skill-bar/skill-bar.component.html",
         "src/app/components/skill-bar/skill-bar.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "Same root cause on the skill buttons ((focus)=showTip after a click, re-fired on window refocus). Not an item tooltip and it does not follow the mouse, so droppable if the owner wants item tooltips only. Not the .css (fu-48d owns it)."
+      "notes": "Same root cause on the skill buttons ((focus)=showTip after a click, re-fired on window refocus). Not an item tooltip and it does not follow the mouse, so droppable if the owner wants item tooltips only. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
     },
     {
       "id": "tt-6",
@@ -1853,7 +1858,7 @@
       "owns": [
         "docs/qa/stuck-tooltip.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "tt-2",
@@ -1861,7 +1866,49 @@
         "tt-4",
         "tt-5"
       ],
-      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate."
+      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
+    },
+    {
+      "id": "od-1",
+      "waveId": "w12",
+      "goalId": "g-odds-wrap",
+      "title": "Survey: capture a batch of random fight screens across sizes and find what makes the \"Your odds\" line wrap",
+      "owns": [
+        "tools/audit/odds-wrap/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Headless Playwright script (no window; dev server and browser started and stopped by PID): many random encounters (fast mode), at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440; per fight save a cropped shot of the encounter panel and record whether .encounter-rating sits on the identity row, plus the parts present (name length, rare tag, goblin timer, loot chip, danger icon). findings.md: wrap rate per size and the parts that cause it. Shots kept under ~5 MB. Done check part 1 (before). Likely cause (from code, to be confirmed by od-1): encounter-panel.component.css .encounter-header is display:flex, justify-content:space-between, flex-wrap:wrap; its first child .encounter-identity (Enemy level label, tier badge, RARE SPAWN tag with goblin escape timer, monster name, \"Lv N · rarity\") changes width every fight, so .encounter-rating (Your odds + danger chip + Item quality chip) drops to a second row whenever the two do not fit, and sits beside it otherwise."
+    },
+    {
+      "id": "od-2",
+      "waveId": "w12",
+      "goalId": "g-odds-wrap",
+      "title": "Fix: standardize the encounter header so \"Your odds\" sits in the same place on every fight",
+      "owns": [
+        "src/app/components/encounter-panel/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "od-1"
+      ],
+      "notes": "Layout per the owner choice in the breakdown (recommended: identity on row 1, Your odds always on its own row 2, never conditional on width). css + html only, plus a unit spec where it helps; the unused encounter-panel.component.scss stays untouched unless asked. No other component."
+    },
+    {
+      "id": "od-3",
+      "waveId": "w12",
+      "goalId": "g-odds-wrap",
+      "title": "Done check: after shots from the same survey script, before/after side by side, wrap rate back to one fixed layout",
+      "owns": [
+        "docs/qa/odds-wrap/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "od-2"
+      ],
+      "notes": "Rerun tools/audit/odds-wrap at the wave head with the same sizes and fight count; docs/qa/odds-wrap/README.md with before vs after counts per size and paired shots (a few per size). These are the before/after shots on the merge item."
     }
   ]
 }
