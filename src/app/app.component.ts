@@ -66,6 +66,16 @@ export class AppComponent implements OnInit, OnDestroy {
   @HostListener('document:mouseleave')
   onDocumentLeave(): void { this.clearTooltips(); }
 
+  /** Pointer leaving the viewport: mouseleave on document is unreliable, so also catch mouseout with no relatedTarget. */
+  @HostListener('document:mouseout', ['$event'])
+  onDocumentOut(event: MouseEvent): void { if (!event.relatedTarget) this.clearTooltips(); }
+
+  @HostListener('window:blur')
+  onWindowBlur(): void { this.clearTooltips(); }
+
+  @HostListener('document:visibilitychange')
+  onVisibilityChange(): void { if (document.visibilityState === 'hidden') this.clearTooltips(); }
+
   /** Keyboard focus places the tooltip beside the focused element, not at the last mouse position. */
   @HostListener('document:focusin', ['$event'])
   onFocusIn(event: FocusEvent): void {

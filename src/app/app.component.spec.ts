@@ -126,4 +126,18 @@ describe('AppComponent banners and saves', () => {
     expect(nav).toHaveBeenCalledWith(['/menu']);
     expect(comp.inGame).toBeFalse();
   });
+
+  it('clears tooltips on window blur, hidden tab and the pointer leaving the viewport', () => {
+    const pm = TestBed.inject(PlayerManagementService) as any;
+    const arm = () => { pm.showTooltip = true; pm.showSkillTooltip = true; };
+    const clear = () => expect(pm.showTooltip || pm.showSkillTooltip).toBeFalse();
+    arm(); window.dispatchEvent(new Event('blur')); clear();
+    arm(); comp.onVisibilityChange(); arm(); // visible in test: no clear
+    expect(pm.showTooltip).toBeTrue();
+    spyOnProperty(document, 'visibilityState').and.returnValue('hidden');
+    comp.onVisibilityChange(); clear();
+    arm(); document.body.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: null })); clear();
+    arm(); document.body.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.documentElement }));
+    expect(pm.showTooltip).toBeTrue();
+  });
 });
