@@ -135,7 +135,7 @@
       "id": "w13",
       "goalId": "g-audit",
       "index": 14,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w14",
@@ -1948,9 +1948,9 @@
       "owns": [
         "src/app/components/journal/achievement-toast.component.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes. UNPARKED: owns = journal/achievement-toast.component.ts only (Jarvis dec_c93b62e4). Starts when wave/w13 is cut (after the w12 gate)."
+      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes. UNPARKED: owns = journal/achievement-toast.component.ts only (Jarvis dec_c93b62e4). Starts when wave/w13 is cut (after the w12 gate). RUNNING: slot-2, branch w13/fu-73 from wave/w13 (= wave/w12 3288720, gate EXIT 0)."
     }
   ]
 }
