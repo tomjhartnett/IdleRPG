@@ -18,7 +18,7 @@
 .encounter-identity {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: nowrap;
   width: 100%;
   min-width: 0;
@@ -29,8 +29,8 @@
   white-space: nowrap;
 }
 
-.monster-name {
-  flex: 0 1 auto !important;
+.encounter-identity > .monster-name {
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
