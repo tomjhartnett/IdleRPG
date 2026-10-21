@@ -1946,11 +1946,11 @@
       "goalId": "g-audit",
       "title": "Achievement / feature-unlock toast covers the encounter rating row at 1280-1366px",
       "owns": [
-        "src/app/components/feature-unlock-notification/**"
+        "src/app/components/journal/achievement-toast.component.ts"
       ],
-      "status": "parked",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes."
+      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes. UNPARKED: owns = journal/achievement-toast.component.ts only (Jarvis dec_c93b62e4). Starts when wave/w13 is cut (after the w12 gate)."
     }
   ]
 }
