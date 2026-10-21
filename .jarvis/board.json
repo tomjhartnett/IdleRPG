@@ -1793,12 +1793,12 @@
         "src/app/components/player-info-panel/player-info-panel.component.html",
         "src/app/components/player-info-panel/player-info-panel.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "Most likely the owner case (local tooltip, survives hovering other items). focusin shows the tooltip only when the box is :focus-visible (keyboard), not on window refocus after a click; clear hoveredItem on window blur; clear it whenever shouldShowComparison goes false (playerCurrentHP is not in the ngOnChanges list today). Failing unit spec first. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
+      "notes": "Most likely the owner case (local tooltip, survives hovering other items). focusin shows the tooltip only when the box is :focus-visible (keyboard), not on window refocus after a click; clear hoveredItem on window blur; clear it whenever shouldShowComparison goes false (playerCurrentHP is not in the ngOnChanges list today). Failing unit spec first. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at 6f6d0fd (Karma 27/27 on the three specs, stuck-tooltip e2e 4/4)."
     },
     {
       "id": "tt-3",
@@ -1810,12 +1810,12 @@
         "src/app/components/inventory/inventory.component.html",
         "src/app/components/inventory/inventory.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "Same focusin path as tt-2 for the global tooltip (setHoverItem on focusin). Gate it on :focus-visible; keep keyboard roving focus working (fu-51/fu-64 behaviour and specs). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
+      "notes": "Same focusin path as tt-2 for the global tooltip (setHoverItem on focusin). Gate it on :focus-visible; keep keyboard roving focus working (fu-51/fu-64 behaviour and specs). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at 6f6d0fd (Karma 27/27 on the three specs, stuck-tooltip e2e 4/4)."
     },
     {
       "id": "tt-4",
@@ -1826,12 +1826,12 @@
         "src/app/app.component.ts",
         "src/app/app.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "tt-1"
       ],
-      "notes": "window:blur and visibilitychange (hidden) call clearTooltips; check document:mouseleave really fires in Chromium and, if not, use mouseout with relatedTarget null. Covers the shared PlayerManagementService flags only (inventory item tooltip, skills page tooltip). Not app.component.html/.css (fu-48d owns them). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate)."
+      "notes": "window:blur and visibilitychange (hidden) call clearTooltips; check document:mouseleave really fires in Chromium and, if not, use mouseout with relatedTarget null. Covers the shared PlayerManagementService flags only (inventory item tooltip, skills page tooltip). Not app.component.html/.css (fu-48d owns them). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at 6f6d0fd (Karma 27/27 on the three specs, stuck-tooltip e2e 4/4)."
     },
     {
       "id": "tt-5",
@@ -1843,7 +1843,7 @@
         "src/app/components/skill-bar/skill-bar.component.html",
         "src/app/components/skill-bar/skill-bar.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "tt-1"
