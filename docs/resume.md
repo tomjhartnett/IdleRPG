@@ -15,8 +15,8 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 - **Main: master = 3288720 (w12)**, gate EXIT 0 at 328872045b5d (run e1d85713); e2e 85 passed. wave-done reported.
 - **wave/w13 = b75d7ff** (slot-12 has it checked out): fu-48d merged (Karma 1426/1473 OK, layout.spec 57/57). Not gated.
   fu-73 is still to merge (see 1).
-- **Paused lane: fu-72 (w14)**, slot-3, branch w14/fu-72 (from wave/w13 b75d7ff); the lane was told to commit its WIP
-  (check the head; if the slot is dirty, commit it as WIP). Handoff .claude/worktrees/handoff-fu-72.md, shots Temp/fu72.
+- **Paused lane: fu-72 (w14)**, slot-3, branch w14/fu-72 (from wave/w13 b75d7ff); WIP commit 09d04f5 (PM-made; the lane got the stop order
+  mid-run). Handoff .claude/worktrees/handoff-fu-72.md, shots Temp/fu72.
   Relaunch it in slot-3 from its WIP. It merges only into wave/w14, which is cut from wave/w13 after the w13 gate (Jarvis).
 - **fu-74 (w14)**: approved, owns per dec_0c2c1bf9, not started. Gate fu-72 + fu-74 together; before/after shots of the
   combat page (incl 900px), header, skills, bestiary, set conversion, tutorial and rebirth preview, each opened by eye.
