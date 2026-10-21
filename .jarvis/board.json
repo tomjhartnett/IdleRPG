@@ -33,6 +33,22 @@
       "id": "g-audit",
       "title": "Full audit of IdleRPG: code plus a full UI/UX audit (findings first, fixes as follow-ups)",
       "status": "open"
+    },
+    {
+      "id": "g-stuck-tooltip",
+      "title": "Owner bug og_26f34ee4: item tooltip stays stuck, following the mouse, after focus loss (still happens after fu-46/fu-63/fu-64)",
+      "status": "done",
+      "doneCommit": "328872045b5d690c297ad00a0b9685ff45a88577",
+      "changed": "Item and skill tooltips no longer reopen and follow the mouse after you click an item, switch away from the window and come back; they only open on hover or keyboard focus.",
+      "tryIt": "Click an inventory item or the reward item box, alt-tab away and back, move the mouse over empty space: no tooltip should be showing."
+    },
+    {
+      "id": "g-odds-wrap",
+      "title": "Owner goal og_c864af27: \"Your odds\" line wraps to the next line on many fights; standardize the encounter header",
+      "status": "done",
+      "doneCommit": "328872045b5d690c297ad00a0b9685ff45a88577",
+      "changed": "\"Your odds\" now always sits on its own row under the enemy line, in the same place every fight and at every window size; long monster names shorten with \"...\" (full name on hover).",
+      "tryIt": "Combat page at 1280 or 1366 wide: watch several fights; the Your odds row stays put. Before/after in docs/qa/odds-wrap/README.md."
     }
   ],
   "waves": [
@@ -82,37 +98,55 @@
       "id": "w7",
       "goalId": "g-audit",
       "index": 7,
-      "status": "running",
+      "status": "done",
       "notes": "Stopped 2026-10-16: wave/w7 8dad337 unit gate EXIT 0; e2e fails (layout/flow), not ready-to-merge. See docs/resume.md."
     },
     {
       "id": "w8",
       "goalId": "g-audit",
       "index": 8,
-      "status": "planned"
+      "status": "done"
     },
     {
       "id": "w9",
       "goalId": "g-audit",
       "index": 9,
-      "status": "planned"
+      "status": "done"
+    },
+    {
+      "id": "w9b",
+      "goalId": "g-audit",
+      "index": 10,
+      "status": "done"
     },
     {
       "id": "w10",
       "goalId": "g-audit",
-      "index": 10,
-      "status": "planned"
+      "index": 11,
+      "status": "done"
     },
     {
       "id": "w11",
       "goalId": "g-audit",
-      "index": 11,
-      "status": "planned"
+      "index": 12,
+      "status": "done"
     },
     {
       "id": "w12",
       "goalId": "g-audit",
-      "index": 12,
+      "index": 13,
+      "status": "done"
+    },
+    {
+      "id": "w13",
+      "goalId": "g-audit",
+      "index": 14,
+      "status": "running"
+    },
+    {
+      "id": "w14",
+      "goalId": "g-audit",
+      "index": 15,
       "status": "planned"
     }
   ],
@@ -687,7 +721,7 @@
         "src/app/services/offline-progress*.spec.ts",
         "src/app/app.component.html"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B10. Owner questions (Q-8): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -824,10 +858,10 @@
         "src/app/components/journal/**",
         "src/app/components/player-stats/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats. From fu-17: JRN-13 reforge button states and JRN-5 record-chip gating are in player-stats.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B19. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-17 (JRN-7): player-stats.component.html:55 label Reforge and Rebirth -> Reforge. From fu-16: A11Y-8 focusable XP div is in components/player-stats. From fu-17: JRN-13 reforge button states and JRN-5 record-chip gating are in player-stats. Merged 7703038 (incl. ITEM-9). A11Y-8: no tabindex on XP bar, nothing to do. JRN-5 -> fu-53.",
       "after": [
         "fu-5",
         "fu-18",
@@ -848,10 +882,10 @@
         "src/app/components/relic-page/**",
         "src/styles.css"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-43: clipped next-goal nav pill at narrow widths.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B20. Owner questions (Q-1): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-43: clipped next-goal nav pill at narrow widths. Merged into wave/w9: Q-1 (b) notice under 900px, next-goal pill hidden <=1000px. 640px/200%-zoom point filed as an idea.",
       "after": [
         "fu-16",
         "fu-20",
@@ -868,10 +902,10 @@
         "src/app/components/item-filter/**",
         "src/app/components/encounter-panel/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B21. Owner questions (Q-6): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Remainder from fu-6: CMB-5/RWD-7/ITEM-3 (Q-6a) filter panel clipping; cause is combat-page .filter-area fixed 112px height + overflow (e2e combat-layout test checks 112px; update it with the layout). From fu-43 (RWD-10): boss-gate banner placement (combat-display.component.html:6, combat-page.component.html:72). Held until the w7 e2e result (w7 layout fix will touch combat-page/encounter-panel). From fu-32: combat-display now has [playerStatuses]/[monsterStatuses] inputs (status icon ids); bind them from combat-page if status data exists, else hand back. w7 e2e at 8dad337: 13 failed (flow header pages x3, layout shift x5, combat log height x5). lane/w7-e2efix (slot-1) owns combat-page/encounter-panel/combat-display/header; fu-25 starts after it merges. Started (slot-2): the w7-e2efix lane touched header/inventory-slot/styles/flow.spec only, no fu-25 paths. Lane done 73fb9c6 (item-filter compact, advisor docks right, status getters bound); checks not run (pool). Remainder: 112/150px filter row in combat-display.component.css:7,171 and boss-gate banner combat-display.html:6. Merged fcdd96b (unit 16/16; e2e with the w8 gate). Remainder: combat-display 112/150px filter row and boss-gate banner.",
       "after": [
         "fu-6",
         "fu-9",
@@ -912,10 +946,10 @@
         "src/app/engine/abilities*.spec.ts",
         "src/app/engine/rewards*.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: did Q-11 (b) only (BOSS_ATTEMPT_EVERY 4 -> 2). (a) rogue retune waits on a class-parity sim run (sim-engine.spec Class parity); if spread > ~2x, retune rogue TUNING abilities.ts:46-50. w7: REVERTED from wave/w7 (58034d3). The lane read Q-11 (b) as BOSS_ATTEMPT_EVERY 4 -> 2; that broke 5 gate invariants (wins > losses seed 1, class parity bands, wall floor 25 < 40, combat-manager boss-gate specs). Attempts are already deterministic every 4th gate fight, so (b) smoothing must mean something else (e.g. pity on boss win odds or attempt after a loss streak): investigate first with the sim (sim-engine Class parity, Balance invariants), keep every invariant green, then (a) rogue retune if spread > ~2x. Moved to w8. Branch lane/fu-27 kept.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B23. Owner questions (Q-11; needs the B35 sim run): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Data from fu-36 parity test (seeds 1-3): rogue fights-to-60 ~5871 vs mage ~267. B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). w7: did Q-11 (b) only (BOSS_ATTEMPT_EVERY 4 -> 2). (a) rogue retune waits on a class-parity sim run (sim-engine.spec Class parity); if spread > ~2x, retune rogue TUNING abilities.ts:46-50. w7: REVERTED from wave/w7 (58034d3). The lane read Q-11 (b) as BOSS_ATTEMPT_EVERY 4 -> 2; that broke 5 gate invariants (wins > losses seed 1, class parity bands, wall floor 25 < 40, combat-manager boss-gate specs). Attempts are already deterministic every 4th gate fight, so (b) smoothing must mean something else (e.g. pity on boss win odds or attempt after a loss streak): investigate first with the sim (sim-engine Class parity, Balance invariants), keep every invariant green, then (a) rogue retune if spread > ~2x. Moved to w8. Branch lane/fu-27 kept. Merged 6d980c2 (lane/fu-27-r2): rogueDodge 4->16, keen_eye critDmg 0.15; 30-seed fights-to-60 median W 293 / R 340->271 / M 763. (b) skipped -> fu-58. Text -> fu-56, mage -> fu-57.",
       "after": [
         "fu-39"
       ]
@@ -931,10 +965,10 @@
         "src/app/services/prestige*.spec.ts",
         "src/app/services/combat-manager.service.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). From fu-18 (META-2): Total XP Earned drops on respec: needs prestige.service.ts.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B24. Owner questions (Q-14, Q-15, Q-16): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Balance changes run only after the B35 sim run (fu-39). Paid art or economy beyond the Q answer goes back to Jarvis. Also from fu-5: RWD-3 Q-7(a) prompt on main-hand upgrades in combat-manager routeLoot (~594-606). B35 sim run done: read tools/sim/late-game-2026-10-16.md (on wave/w6). From fu-18 (META-2): Total XP Earned drops on respec: needs prestige.service.ts. Lane done d0b115a (Q-16 b, META-2, RWD-3); checks pending (pool full). Q-14/Q-15 remainder -> fu-52. Merged 4723527 (checks: prestige 13, combat-manager 39, engine 54, simulation 41).",
       "after": [
         "fu-13",
         "fu-26"
@@ -949,7 +983,7 @@
         "docs/SIMULATION.md",
         "docs/DEV_REVIEW.md"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B25. Owner questions (Q-31 for PLAY-7): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also from fu-13: state the catch-up policy in GAME_OVERVIEW section 14 (max 60 real s simulated per tick, backlog carried, cap 300 s, cleared on loop start/halt). From fu-27 (Q-11 b): boss attempt every 2nd gate fight (was 4th): docs/GAME_OVERVIEW.md:83, docs/overhaul/handoffs/engine.md:5. From fu-22: GAME_OVERVIEW.md still says 29 achievements.",
@@ -995,14 +1029,29 @@
         "src/app/components/combat-display/**",
         "src/app/components/combat-fx/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-1, Q-19 a): wire the 7 unused status-effect icons under HP bars in combat-display.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B28. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-1, Q-19 a): wire the 7 unused status-effect icons under HP bars in combat-display. Lane in slot-5 (started before the w7 e2e result; stays in combat-display/combat-fx). Merged 1c6e2df (specs 9 + 5). Status-icon rows (18px) hidden until combat-page binds [playerStatuses]/[monsterStatuses]; no engine status model yet. Check layout e2e.",
       "after": [
         "fu-9",
         "fu-10"
       ]
+    },
+    {
+      "id": "fu-64",
+      "waveId": "w9b",
+      "title": "Owner bug og_eb7d74d2 (b): inventory tooltip shows the old item when a slot item changes under the pointer",
+      "owns": [
+        "src/app/components/inventory/inventory.component.ts",
+        "src/app/components/inventory/inventory.component.html",
+        "src/app/components/inventory/inventory.component.spec.ts",
+        "e2e/inventory-tooltip.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Requested by Jarvis dec_8c073e7f. setHoverItem copies the item only on mouseenter/focusin; equip/drop under the pointer leaves the stale item. Fix: track hovered slot, refresh in slots subscription. Failing unit spec plus e2e proof. w12: w9 fu-42, w10 fu-33, w11 fu-51 own inventory files. Approved by Jarvis dec_cb155a87: w12, first in that wave. Moved to new wave w9b (cut from wave/w9, before w10), after: fu-51 dropped (Jarvis dec_38b134f2). Lane in slot-4 (w9b/fu-64). Merged into wave/w9b (1dba487); wave/w9 merged in (381af3a). Unit 2 fail without fix, 8/8 with; e2e inventory-tooltip fails without fix.",
+      "goalId": "g-audit"
     },
     {
       "id": "fu-33",
@@ -1011,7 +1060,7 @@
       "owns": [
         "src/app/components/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B29. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -1022,7 +1071,7 @@
     },
     {
       "id": "fu-34",
-      "waveId": "w9",
+      "waveId": "w8",
       "title": "B30 Audit fix: bundle budget, lazy-load, fonts",
       "owns": [
         "angular.json",
@@ -1030,10 +1079,10 @@
         "src/index.html",
         "src/assets/fonts/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15).",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B30. Owner questions (Q-25): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Also SHELL-12 remainder: wildcard redirect in app-routing.module.ts (split from fu-15). Parked: lane done (lane/fu-34: budget raise + wildcard; no lazy-load, no fonts); 2 questions to Jarvis (Q-25 a lazy-load scope, self-hosted fonts). Merged a426e67 as is per Jarvis dec_7836111d (interim budget raise + wildcard). Lazy-load -> fu-54. Fonts wait on owner (Inbox inb_a675c5f6); Google Fonts links unchanged. Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
       "after": [
         "fu-35"
       ]
@@ -1049,7 +1098,7 @@
         "src/app/services/run-history.service.ts",
         "tsconfig.app.json"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B31. Owner questions (Q-2 (loadout model); backend-sync removal waits on the owner (Q-29 delete)): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). Backend-sync removal approved by the owner (Q-29). From fu-20 (ITEM-2): named loadouts need loadout.model + game-save.service (fu-20 only added a vault sort toggle); Q-2 (a).",
@@ -1130,7 +1179,7 @@
         "src/app/services/monster-spawner.service.ts",
         "src/app/services/bonus-aggregator.service.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "notes": "From docs/audit/2026-10/RANKED.md batch B36. Owner questions (none): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f).",
@@ -1165,10 +1214,10 @@
         "src/app/components/item-filter/**",
         "src/app/app.component.html"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
-      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-5, Q-19 a): CSS rarity tint on inventory-slot icons.",
+      "notes": "From docs/audit/2026-10/RANKED.md batch B38. Owner questions (Q-27): owner accepted every recommendation in docs/audit/2026-10/QUESTIONS.md (inb_0cb6570c); follow them. Approved by Jarvis as a set (dec_eb44283f). From fu-31 (ART-5, Q-19 a): CSS rarity tint on inventory-slot icons. Merged into wave/w9 (34e966e). Live region placed in journal/achievement-toast (app.component.ts not owned); HP/mana progressbar roles split to fu-60.",
       "after": [
         "fu-8",
         "fu-25",
@@ -1198,13 +1247,13 @@
         "src/app/services/feature-unlock.service.ts",
         "src/app/services/feature-unlock*.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "after": [
         "fu-26"
       ],
-      "notes": "Split from fu-15 (B11): files outside its owns. Follows Q-30 (a)+(d). w8 because fu-26 (w7) owns feature-unlock.service.ts. Split-off inside the audit set (Jarvis rule: board + next wave report)."
+      "notes": "Split from fu-15 (B11): files outside its owns. Follows Q-30 (a)+(d). w8 because fu-26 (w7) owns feature-unlock.service.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Merged fb0e664."
     },
     {
       "id": "fu-45",
@@ -1237,14 +1286,14 @@
         "src/app/services/loot-feed.service.ts",
         "src/app/services/loot-feed*.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit",
       "after": [
         "fu-8",
         "fu-17"
       ],
-      "notes": "Split from fu-8: files outside its owns. w8 because fu-17 (w7) owns app.component.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Also from fu-5: RWD-4 (update the feed row after Equip/Discard: loot-feed.service.ts, app.component.ts) and RWD-5 (toast, slot flash, skill-point count; if its files are outside these owns, hand back). From fu-10 (Q-9 c): the Try Again button in player-info-panel.component.html should go or become the overlay Skip (fu-10 added Skip in encounter-panel)."
+      "notes": "Split from fu-8: files outside its owns. w8 because fu-17 (w7) owns app.component.ts. Split-off inside the audit set (Jarvis rule: board + next wave report). Also from fu-5: RWD-4 (update the feed row after Equip/Discard: loot-feed.service.ts, app.component.ts) and RWD-5 (toast, slot flash, skill-point count; if its files are outside these owns, hand back). From fu-10 (Q-9 c): the Try Again button in player-info-panel.component.html should go or become the overlay Skip (fu-10 added Skip in encounter-panel). Merged bbd94b2 (checks: app 4/4, skill-bar 8/8). RWD-5 -> fu-51."
     },
     {
       "id": "fu-47",
@@ -1259,7 +1308,7 @@
         "src/app/components/relic-page/relic-page.component.ts",
         "src/app/services/loot-router.service.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-30",
@@ -1290,7 +1339,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "id": "fu-48a",
       "waveId": "w8",
@@ -1306,7 +1355,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "id": "fu-48b",
       "waveId": "w8",
@@ -1320,14 +1369,14 @@
       "after": [
         "fu-48a"
       ],
-      "notes": "inventory spec: real assertions (TEST-5). main-menu, game-save, save-migration specs: Date.now via fixedClock (TEST-6), use the fu-48a builders and drop as-any casts (TEST-7). Spec files only. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+      "notes": "inventory spec: real assertions (TEST-5). main-menu, game-save, save-migration specs: Date.now via fixedClock (TEST-6), use the fu-48a builders and drop as-any casts (TEST-7). Spec files only. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Merged a2b49d1. TEST-7 partial: specs use real services, no builder fit."
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "id": "fu-48c",
-      "waveId": "w9",
+      "waveId": "w8",
       "title": "B33 remainder (c): spec-only fixes, w9 set (TEST-5, TEST-6, TEST-7)",
       "owns": [
         "src/app/components/skill-bar/skill-bar.component.spec.ts",
@@ -1347,14 +1396,14 @@
         "fu-14",
         "fu-44"
       ],
-      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+      "notes": "skill-bar, loadout.model, set-vault.model specs: fixedClock (TEST-6). prestige-page, prestige, offline-progress, feature-unlock specs: real assertions (TEST-5). Use builders, drop as-any (TEST-7). Placed in w9 because w8 tasks own these specs or their files. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. Pulled into w8 (all after done). Lane in slot-7. Merged cf2389a (7 specs, 124/124 on seeds 11 and 222). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a)."
     },
     {
       "goalId": "g-audit",
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "id": "fu-48d",
-      "waveId": "w12",
+      "waveId": "w13",
       "title": "B33 remainder (d): CSS z-index/colour tokens, !important cleanup, template refactors (CODEUI-7, CODEUI-8, CODEUI-12)",
       "owns": [
         "src/styles.css",
@@ -1377,9 +1426,559 @@
       ],
       "after": [
         "fu-33",
+        "fu-47",
+        "fu-70"
+      ],
+      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. PAUSED (owner pause point 2026-10-19): w12/fu-48d 4e77950 (slot-11), tokens only; no !important removed, template refactors skipped. Checks: specs 60/60, shots 16 no visible diff, e2e 79/81: layout.spec.ts:40 and :177 fail at 1280x720 (scrollWidth 1322 vs 1280), not rerun. Next: fix/rerun, then merge + gate. MOVED to w13 at w12 gate time; branch renamed w13/fu-48d (slot-11). RESUMED in w13 (owner tasks done, per brief): slot-11 on w13/fu-48d; fix layout.spec 1280 overflow, merge wave/w13. DONE: merged into wave/w13 at b75d7ff (tokens only). Checks: layout.spec 57/57 at 3 viewports (1280 overflow no longer reproduces after merging wave/w13; cause not found), Karma 1426/1473 SUCCESS (47 skipped). !important removals and template refactors left to fu-74."
+    },
+    {
+      "id": "fu-49",
+      "waveId": "w8",
+      "title": "B31 remainder: backend-sync removal (Q-29), save stub fields and HttpClientModule",
+      "owns": [
+        "src/app/services/game-save.service.ts",
+        "src/app/services/backend-api.service.ts",
+        "src/app/services/save-load.service.ts",
+        "src/environments/**",
+        "src/app/app.module.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-35: backend removal (Q-29, owner-approved), loadouts/modifier stub fields + save-load migrations, TODOs, HttpClientModule. Approved by Jarvis dec_17ff6937 (placed w9; pulled into w8: fu-35 merged). Merged c1c7a08 (game-save 31, save-* 74, app 8; ng build ok bar main-menu css budget). Stub fields kept in save-load migrations so old saves load. Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
+      "goalId": "g-audit",
+      "after": [
+        "fu-35"
+      ]
+    },
+    {
+      "id": "fu-50",
+      "waveId": "w8",
+      "title": "B31 remainder: delete the unused skill-tooltip component",
+      "owns": [
+        "src/app/components/skill-tooltip/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-35: SkillTooltipComponent dropped from app.module; folder and spec unused. Approved by Jarvis dec_17ff6937. Bundled with fu-49 in one lane (slot-4). Merged with fu-49 (c1c7a08).",
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-51",
+      "waveId": "w11",
+      "title": "RWD-5 remainder: equip toast, slot flash, skill-point count",
+      "owns": [
+        "src/app/components/player-stats/**",
+        "src/app/components/inventory/inventory.component.ts",
+        "src/app/components/inventory/inventory.component.html",
+        "src/app/components/inventory/inventory.component.css"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-46: RWD-5 and inventory item-tooltip wiring need player-stats and inventory files. Approved by Jarvis dec_17ff6937; w11 (player-stats/inventory overlap w8-w10).",
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-52",
+      "waveId": "w8",
+      "title": "B24 remainder: risk-policy multipliers (Q-14) and research copy fix (Q-15)",
+      "owns": [
+        "src/app/models/encounter.model.ts",
+        "src/app/models/encounter*.spec.ts",
+        "src/app/components/research-bank/research-bank.component.html"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-28: Q-14 multipliers at models/encounter.model.ts:45-85; Q-15 copy at research-bank.component.html:122. Approved by Jarvis dec_1548121e: exactly per Q-14/Q-15; anything unsettled goes back as a question. Pulled into w8 (fu-28 merged, fu-35 done). Lane in slot-3. Q-15: already done on wave/w8 (504571f, B17). Q-14 answered (Jarvis dec_c83b93a6): per-policy loot multiplier in encounter.model.ts, sim-tuned; tierBias unchanged; numbers + sim before/after go in ready-to-merge. Merged becaeea. RISK_POLICIES lootMultiplier Safe 1.0, Balanced 1.0, Aggressive 1.2, Reckless 1.2. Loot rate (balance-report sim, L60, seeds 1-5) before/after: Safe 0.1485/0.1485, Balanced 0.1707/0.1707, Aggressive 0.1490/0.1836, Reckless 0.1601/0.1948. Restricted-tier path -> fu-59. Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
+      "after": [
+        "fu-28"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-53",
+      "waveId": "w8",
+      "title": "JRN-5 remainder: record chip gating and new-run summary after reforge (rebirth-preview)",
+      "owns": [
+        "src/app/components/rebirth-preview/rebirth-preview.component.ts",
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-23. Approved by Jarvis dec_a17d2bba into w8. Lane in slot-5. Merged a5df3ae (spec 4/4).",
+      "after": [
+        "fu-23"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-54",
+      "waveId": "w10",
+      "title": "Q-25 (a): lazy-load dev-page, prestige, relics, smithing, journal, research; restore budgets",
+      "owns": [
+        "src/app/app.component.ts",
+        "src/app/app.component.html",
+        "src/app/app.component.css",
+        "src/app/app.component.spec.ts",
+        "src/app/app.module.ts",
+        "src/app/app-routing.module.ts",
+        "angular.json",
+        "src/app/lazy/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-34. Approved by Jarvis on arrival (dec_7836111d). Must restore initial budget to 1 MB error and component-style limits (or trim main-menu.component.css under 6 kB). w10: earliest after fu-49 with no overlap (w9 fu-42 owns app.component.html). Jarvis dec_a5e4bea7: initial budget back to 1 MB error; restore component-style limit only once main-menu.component.css < 6 kB (outside owns: propose the trim separately if needed). w10: owns + src/app/lazy/** (new lazy/shared NgModules, overlaps no task; approved by Jarvis after the fact, dec_63914570); component-style budget stays (main-menu css 7.7 kB).",
+      "after": [
+        "fu-49",
+        "fu-34"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-55",
+      "waveId": "w8",
+      "title": "PERF-4 fonts: self-host Roboto and Material Icons (woff2 only, weights used)",
+      "owns": [
+        "src/index.html",
+        "src/assets/fonts/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "Owner answered inb_a675c5f6: \"Self-host both: woff2 only, just the weights used, in a small follow-up lane\". From fu-34. Approved by Jarvis dec_8c185f02 (placed w10 after fu-34; pulled into w8: fu-34 merged, no running owner of index.html). Keep licence files. Lane in slot-4. Merged 9391624 (Roboto variable latin 43 KB + OFL, Material Icons 128 KB + Apache 2.0). Placed in w10 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
+      "after": [
+        "fu-34"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-56",
+      "waveId": "w8",
+      "title": "fu-27 remainder: rogue passive text and stale parity comment",
+      "owns": [
+        "src/app/models/class.model.ts",
+        "src/app/simulation/sim-engine.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-27: CLASS_INFO rogue text +5% crit, +16% dodge; sim-engine.spec comment numbers. Approved by Jarvis dec_e5061a4a (placed w9; pulled into w8: fu-35 merged). Lane in slot-2. Merged 1af1ee6 (class specs 52/52; PM aligned unused passives array dodge 5 -> 16). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
+      "after": [
+        "fu-27"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-57",
+      "waveId": "w9",
+      "title": "Class parity: mage retune (2.6x warrior fights-to-60 over 30 seeds)",
+      "owns": [
+        "src/app/engine/abilities.ts",
+        "src/app/engine/abilities*.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-27 30-seed run: mage median 763 vs warrior 293. Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Owner (inb_8b9d8a69): \"Retune mage abilities toward the warrior band (fu-57), same method: 30-seed sim, every Balance invariant green\". Jarvis dec_858a60a2 placed w9; pulled into w8 (fu-27 merged). Lane in slot-3. Parked: lane launch denied by the permission check (auto-mode classifier, Auto-Mode Bypass); blocker sent to Jarvis. Un-parked per Jarvis dec_d99956e6: w9 lane (Sonnet high), branched from fc17c50, merges into wave/w9. Parked: pool full (PM e2e run); lane/fu-57 at fc17c50, no commits; method sim-engine.ts classParity ~785; scratch spec at %TEMP%/fu57-scratch.spec.ts. Relaunch when the pool frees. Stop (redeploy): still parked; relaunch as a w9 lane after wave/w9 is cut. Relaunched w9 lane in slot-3 (ff to 65d376c) after redeploy 8b6f444. Merged into wave/w9 (078a1b8): Frost Nova dmg 1.2/0.08, slow 0.5; 30-seed mage median 665 -> 431 (warrior 293). Fireball/spell buffs did not move the median; the rest is boss-luck seeds.",
+      "after": [
+        "fu-27"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-58",
+      "waveId": "w9",
+      "title": "Q-11 (b): boss pity after failed attempts",
+      "owns": [
+        "src/app/engine/rewards.ts",
+        "src/app/engine/rewards*.spec.ts",
+        "src/app/simulation/sim-engine.ts",
+        "src/app/services/combat-manager.service.ts"
+      ],
+      "status": "dropped",
+      "proposedBy": "pm",
+      "notes": "From fu-27: needs sim-engine spawnMonster + combat-manager generateMonster + rewards helper. Overlaps fu-40 (w10). Held by Jarvis pending the Q-11 source (sent: owner accepted the Recommend line via inb_0cb6570c; no per-question text). Dropped by the owner (inb_8b9d8a69): drop the boss pity idea.",
+      "after": [
+        "fu-27"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-59",
+      "waveId": "w8",
+      "title": "fu-52 remainder: pass risk policy on the restricted-tier path; SIMULATION.md risk-policy update (PLAY-3)",
+      "owns": [
+        "src/app/services/encounter.service.ts",
+        "src/app/simulation/sim-engine.ts",
+        "docs/SIMULATION.md"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-52: encounter.service.ts ~98 and sim-engine.ts ~335 call buildPlan without the policy. Approved by Jarvis dec_d507a2ba (placed w9; pulled into w8: fu-29 merged). If fu-58 is approved it must not share a wave with fu-59 (sim-engine.ts). Lane in slot-3. Merged 2dc1db2 (simulation 54, engine pass). SIMULATION.md uses fu-52 numbers (sim not re-run). Placed in w9 by Jarvis; merged in w8 after the overlapping task (kept in w8 per Jarvis dec_126fe43a).",
+      "after": [
+        "fu-52"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-60",
+      "waveId": "w9",
+      "title": "A11Y-2 remainder + fu-25 remainder: combat-display progressbar roles, filter row (112/150px), boss-gate banner",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.html",
+        "src/app/components/combat-display/combat-display.component.ts",
+        "src/app/components/combat-display/combat-display.component.css"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-42: bars live in combat-display, outside its owns. Approved with fu-61 folded in (Jarvis dec_adcb7b3b), w9. First commit 1bc5b69 merged into wave/w9; banner rule missing, lane sent back. Banner fix 9cf8a04 merged into wave/w9.",
+      "after": [
+        "fu-42",
+        "fu-25"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-61",
+      "waveId": "w11",
+      "title": "fu-25 remainder: combat-display filter row (112/150px) and boss-gate banner layout",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.html",
+        "src/app/components/combat-display/combat-display.component.css"
+      ],
+      "status": "dropped",
+      "proposedBy": "pm",
+      "notes": "From fu-25 (w8). Same file as fu-60: runs after it. Folded into fu-60 (Jarvis dec_adcb7b3b).",
+      "after": [
+        "fu-25",
+        "fu-60"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-62",
+      "waveId": "w11",
+      "title": "fu-25 remainder (b): item-filter fixed 112/150px widths crowd the combat filter row",
+      "owns": [
+        "src/app/components/item-filter/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-60. Approved by Jarvis dec_3f9d3d91, w11 (fu-42 owns item-filter in w9; fu-33 owns all components in w10). 112/150px are filter-row heights (combat-display), not widths; fixed by compacting item-filter. .filter-area scroll/client: before 113/112 at 1366 and 1280, after 112/112; 1920 150/150. Merged 9c906b1.",
+      "after": [
+        "fu-60"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-63",
+      "waveId": "w9",
+      "title": "Owner bug og_eb7d74d2: item tooltip stuck after the hovered reward item disappears",
+      "owns": [
+        "src/app/components/player-info-panel/player-info-panel.component.ts",
+        "src/app/components/player-info-panel/player-info-panel.component.html",
+        "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
+        "e2e/hover-tooltip.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Root cause: player-info-panel hoveredItem cleared only on mouseleave/focusout; the comparison box is removed by *ngIf (fight starts, reward equipped/dropped) under the pointer, no mouseleave fires, and app-tooltip (html:85, outside the ngIf) stays until the combat page is destroyed. Fix: clear in ngOnChanges and gate the tooltip on shouldShowComparison; failing unit spec plus e2e proof. Approved in w9 by Jarvis dec_8c073e7f; lane in slot-5 (w9/fu-63). Merged into wave/w9 (f359851); unit spec 3/4 fail without fix, e2e hover-tooltip fails without fix.",
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-65",
+      "waveId": "w10",
+      "title": "Flaky e2e: hover-tooltip spec (fu-63) hover times out at 1280x720 on first try",
+      "owns": [
+        "e2e/hover-tooltip.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From the w9b e2e at 5934791: locator.hover timeout on the first try, passed on retry. Likely the prize box vanishes when the next fight auto-starts. Approved by Jarvis dec_93ff57c5, test-only, w10. Merged into wave/w10 at 3cd3306 (repeat 15/15).",
+      "after": [
+        "fu-63"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-66",
+      "waveId": "w11",
+      "title": "Fix relic bonuses counted twice on a new highest reforge rank (found in fu-40)",
+      "owns": [
+        "src/app/services/player-management.service.ts",
+        "src/app/services/player-management-relic-bonus.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-40 handoff (latent bug kept as is). Fix: fresh relic block after noteReforgeRank. Approved by Jarvis dec_bb1e1a6e, w11 after fu-40. Lane in slot-11 (slot-7 switch refused by hook: wave/w9 checked out).",
+      "after": [
+        "fu-40"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-67",
+      "waveId": "w10",
+      "title": "Unit specs for the services split out of combat-manager (bonus-aggregator, loot-router, monster-spawner)",
+      "owns": [
+        "src/app/services/bonus-aggregator.service.spec.ts",
+        "src/app/services/loot-router.service.spec.ts",
+        "src/app/services/monster-spawner.service.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-40 handoff; cases listed there. Approved by Jarvis (with dec_bb1e1a6e): w10 after fu-40, test-only.",
+      "after": [
+        "fu-40"
+      ],
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-68",
+      "waveId": "w11",
+      "title": "B29 remainder (PERF-3): combat loop and audio poll outside Angular zone (fu-33 split-off)",
+      "owns": [
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/audio.service.ts"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "notes": "From fu-33 handoff: PERF-3 runOutsideAngular needs service files. Approved by Jarvis dec_a16610cd, w11 after fu-40. Checks must show fu-47 audio cues still fire with the poll outside the zone. Parked by redeploy stop: committed on w11/fu-68 (17de31f, a8fcb50 with wave/w11), karma 74/74; e2e not settled (lane saw flow:19, layout:104, layout:177 fail; wave/w11 8c908dd fails flow:19 and layout:104 at 1280 WITHOUT fu-68). Unparked: e2e recheck on wave/w11 36d9e85 (slot-2). Recheck 66/66 flow+layout at ee8ae47; merged into wave/w11 at ee8ae47.",
+      "after": [
+        "fu-40",
         "fu-47"
       ],
-      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33."
+      "goalId": "g-audit"
+    },
+    {
+      "id": "fu-69",
+      "waveId": "w11",
+      "title": "og_f6b71d2e: re-centre icon art in place (trim transparent margin, re-centre at same cell size) with before/after contact sheets",
+      "owns": [
+        "src/assets/gen/**",
+        "tools/icons/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "Owner bug og_f6b71d2e; owner answered inb_bc62e772 (re-process in place, contact sheets). No new dependency: Playwright Chromium canvas. Approved dec_c8c6824e. Parked: lossless re-encode +177% bytes (3.5->9.8 MB); question to Jarvis. Script on w11/fu-69 (slot-1), assets not written. Unparked: lossless accepted (Jarvis dec_741431df). Merged 61c9969: medians after 0.2-0.4%, ng build OK; sheets .claude/worktrees/fu-69-sheets/ (before/after) and post-write/."
+    },
+    {
+      "id": "fu-70",
+      "waveId": "w11",
+      "title": "og_c01032ef: fix Sets page accordion layout (B16 regression): sticky roll bar clips first set, per-card drop hint makes tall cards, run-together text",
+      "owns": [
+        "src/app/components/set-conversion/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "goalId": "g-audit",
+      "notes": "Owner bug og_c01032ef. Bisect: first bad a8e86b6 (B16). Shots and revert option in .claude/worktrees/regress-1k/REPORT.md (Bisect). Approved as the fix (Jarvis dec_a6013f46). Lane in slot-6. tsc OK, spec 9/9, after-shots regress-1k/shots/fu-70/<viewport>/ (before: shots/5934791/)."
+    },
+    {
+      "id": "fu-71",
+      "waveId": "w11",
+      "goalId": "g-audit",
+      "title": "Fix w11 e2e regression: header overflows at 1280x720 (fu-47 mute button), flow:19 + layout:104",
+      "owns": [
+        "src/app/components/header/header.component.css",
+        "src/app/components/header/header.component.html",
+        "e2e/test-results/**"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "after": [
+        "fu-47"
+      ],
+      "notes": "Approved in the Jarvis w11 resume job (fix the wave/w11 e2e regression via a lane). Lane in slot-11. Merged into wave/w11 at 36d9e85 (ff). flow:19 + layout:104 pass at all viewports; layout:177@1366 flaked once (docSW 1395), passed alone."
+    },
+    {
+      "id": "tt-1",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Repro first: e2e spec that reproduces the stuck item tooltip on master (focus loss / window blur+refocus, pointer leaving mid-hover, element removed under the pointer)",
+      "owns": [
+        "e2e/stuck-tooltip.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Done check, part 1 (before). One case per path: reward item-box and inventory slot each clicked, pointer moved off, window blur then refocus (real focus change: second page bringToFront or CDP; synthetic events only if no real way, and say so), then pointer over empty space and over another item. Assert no item tooltip when nothing is hovered and only the hovered one otherwise. Also pointer leaving the window mid-hover and the box removed under a still pointer (playerCurrentHP path). Must FAIL on master e29d9c5 for the real paths; output recorded in the handoff. Which cases fail decides tt-2..tt-5. Why the earlier fixes missed it: fu-46 (w8) clears on scroll, popover toggle and document mouseleave; fu-63 (w9) clears the reward-box hover when its inputs change; fu-64 (w9b) refreshes the slot tooltip when the slot item changes. All three cover a pointer leaving or a DOM change. None covers focus: the reward item-box (tabindex -1) and inventory slots show the tooltip on focusin, and a mouse click leaves DOM focus on them. On window blur and refocus (alt-tab, clicking back into the browser) the browser re-fires focusin on that element, so the tooltip reopens with no hover and follows the mouse (app mousemove feeds mouseX/Y); nothing closes it except leaving that same element. The reward-box tooltip is local to player-info-panel, so hovering inventory items does not replace it (matches \"even after hovering other items\"). No window blur or visibilitychange handler exists anywhere. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged d22505a. On e29d9c5: (a) reward box, (b) inventory slot, (d) box removed under still pointer FAIL; (c) pointer leaving window PASSES (guard). Real blur/refocus via CDP focus emulation toggle. Handoff .claude/worktrees/handoff-tt-1.md."
+    },
+    {
+      "id": "tt-2",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: reward-box tooltip (player-info-panel) opens only on hover or keyboard focus and closes on window blur / when the box is gone",
+      "owns": [
+        "src/app/components/player-info-panel/player-info-panel.component.ts",
+        "src/app/components/player-info-panel/player-info-panel.component.html",
+        "src/app/components/player-info-panel/player-info-panel.component.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "Most likely the owner case (local tooltip, survives hovering other items). focusin shows the tooltip only when the box is :focus-visible (keyboard), not on window refocus after a click; clear hoveredItem on window blur; clear it whenever shouldShowComparison goes false (playerCurrentHP is not in the ngOnChanges list today). Failing unit spec first. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at 6f6d0fd (Karma 27/27 on the three specs, stuck-tooltip e2e 4/4)."
+    },
+    {
+      "id": "tt-3",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: inventory slot tooltip opens only on hover or keyboard focus (not on window refocus after a click)",
+      "owns": [
+        "src/app/components/inventory/inventory.component.ts",
+        "src/app/components/inventory/inventory.component.html",
+        "src/app/components/inventory/inventory.component.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "Same focusin path as tt-2 for the global tooltip (setHoverItem on focusin). Gate it on :focus-visible; keep keyboard roving focus working (fu-51/fu-64 behaviour and specs). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at 6f6d0fd (Karma 27/27 on the three specs, stuck-tooltip e2e 4/4)."
+    },
+    {
+      "id": "tt-4",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: global guard in app.component closes item and skill tooltips on window blur, tab hidden and pointer leaving the window",
+      "owns": [
+        "src/app/app.component.ts",
+        "src/app/app.component.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "window:blur and visibilitychange (hidden) call clearTooltips; check document:mouseleave really fires in Chromium and, if not, use mouseout with relatedTarget null. Covers the shared PlayerManagementService flags only (inventory item tooltip, skills page tooltip). Not app.component.html/.css (fu-48d owns them). Failing unit spec first. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at 6f6d0fd (Karma 27/27 on the three specs, stuck-tooltip e2e 4/4)."
+    },
+    {
+      "id": "tt-5",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: combat skill-bar tip opens only on hover or keyboard focus (same focus-refocus path)",
+      "owns": [
+        "src/app/components/skill-bar/skill-bar.component.ts",
+        "src/app/components/skill-bar/skill-bar.component.html",
+        "src/app/components/skill-bar/skill-bar.component.spec.ts"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "Same root cause on the skill buttons ((focus)=showTip after a click, re-fired on window refocus). Not an item tooltip and it does not follow the mouse, so droppable if the owner wants item tooltips only. Not the .css (fu-48d owns it). Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). DONE: merged into wave/w12 at cc337e8 (skill-bar specs 7/7, stuck-tooltip e2e 4/4)."
+    },
+    {
+      "id": "tt-6",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Done check: stuck-tooltip spec fails at base and passes at the wave head; full e2e has no new failures",
+      "owns": [
+        "docs/qa/stuck-tooltip.md",
+        "docs/qa/stuck-tooltip/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "after": [
+        "tt-2",
+        "tt-3",
+        "tt-4",
+        "tt-5"
+      ],
+      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate. Approved by Jarvis dec_98b973bc (order tt-1; tt-2+tt-3+tt-4 one lane; tt-5; tt-6; gate). PARKED: question to Jarvis on owning docs/qa/stuck-tooltip/** for shots (no ui.json, review_shots refused). UNPARKED: owns docs/qa/stuck-tooltip/** added for the before/after PNGs (Jarvis dec_4b0437b2). Runs after od-1 (one lane at a time). DONE: merged 0b2c00f. Spec 3 failed/1 passed on e29d9c5, 4 passed at cc337e8. Shots docs/qa/stuck-tooltip/*.png checked by PM: nothing from w12; level-up banner overlap, clipped equip notice, seeded portrait/log mismatch are pre-existing."
+    },
+    {
+      "id": "od-1",
+      "waveId": "w12",
+      "goalId": "g-odds-wrap",
+      "title": "Survey: capture a batch of random fight screens across sizes and find what makes the \"Your odds\" line wrap",
+      "owns": [
+        "tools/audit/odds-wrap/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "notes": "Headless Playwright script (no window; dev server and browser started and stopped by PID): many random encounters (fast mode), at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440; per fight save a cropped shot of the encounter panel and record whether .encounter-rating sits on the identity row, plus the parts present (name length, rare tag, goblin timer, loot chip, danger icon). findings.md: wrap rate per size and the parts that cause it. Shots kept under ~5 MB. Done check part 1 (before). Likely cause (from code, to be confirmed by od-1): encounter-panel.component.css .encounter-header is display:flex, justify-content:space-between, flex-wrap:wrap; its first child .encounter-identity (Enemy level label, tier badge, RARE SPAWN tag with goblin escape timer, monster name, \"Lv N · rarity\") changes width every fight, so .encounter-rating (Your odds + danger chip + Item quality chip) drops to a second row whenever the two do not fit, and sits beside it otherwise. Approved by Jarvis (dec_fbd9e86f). At redeploy stop 2026-10-21: lane running in slot-12 on w12/od-1, uncommitted; see resume. PARKED (redeploy stop): WIP aae747a on w12/od-1 (survey.mjs only; before run hung and was stopped; partial shots deleted by the lane). Next per Jarvis dec_5bf9c3a1: per-fight 45 s timeout + run watchdog, PM runs the survey in background, fresh lane writes findings.md. RESUMED 2026-10-21 (after 1d466c4 redeploy): lane adds per-fight 45 s timeout + run watchdog in slot-12 on w12/od-1. DONE: merged into wave/w12 at 0248bff (ff). Before run --fights 20 EXIT 0: 900 0/20, 1280 20/20, 1366 20/20, 1920 0/20, 2560 0/20 (1 stall = unclaimed prize panel), 390 unsupported. Cause: flex-wrap header in a 380-470px combat column at 1101-~1500px. tools/audit/odds-wrap/findings.md."
+    },
+    {
+      "id": "od-2",
+      "waveId": "w12",
+      "goalId": "g-odds-wrap",
+      "title": "Fix: standardize the encounter header so \"Your odds\" sits in the same place on every fight",
+      "owns": [
+        "src/app/components/encounter-panel/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "after": [
+        "od-1"
+      ],
+      "notes": "Layout per the owner answer inb_30e5bf7d, word for word: \"Always on its own row under the enemy line, in the same place every fight\". css + html only, plus a unit spec where it helps; the unused encounter-panel.component.scss stays untouched unless asked. No other component. Approved by Jarvis (after owner layout answer). RUNNING: slot-12, branch w12/od-2 from 0248bff. DONE: merged into wave/w12 at cf14d99 (ff). Header is a column: rating always its own row; enemy line one row, name ellipsis + title; rating offset 32px fixed at 1280/1366/1920. PM real-Chrome check at 1280/1366: meta fully visible (the clipped look was a jpeg element-shot artifact)."
+    },
+    {
+      "id": "od-3",
+      "waveId": "w12",
+      "goalId": "g-odds-wrap",
+      "title": "Done check: after shots from the same survey script, before/after side by side, wrap rate back to one fixed layout",
+      "owns": [
+        "docs/qa/odds-wrap/**"
+      ],
+      "status": "done",
+      "proposedBy": "owner",
+      "after": [
+        "od-2"
+      ],
+      "notes": "Rerun tools/audit/odds-wrap at the wave head with the same sizes and fight count; docs/qa/odds-wrap/README.md with before vs after counts per size and paired shots (a few per size). These are the before/after shots on the merge item. Approved by Jarvis (dec_fbd9e86f). RUNNING: PM runs the after survey (--fights 20) in slot-12 at cf14d99; a lane then writes docs/qa/odds-wrap. DONE: merged into wave/w12 at 3288720. After run at cf14d99 --fights 20 EXIT 0: 20/20 own row, offset 32px at every size (900..2560). docs/qa/odds-wrap/README.md. PM opened every after shot; pre-existing only (toast over rating row at 1280, 900px stats overlap confirmed on 0248bff)."
+    },
+    {
+      "id": "fu-72",
+      "waveId": "w14",
+      "goalId": "g-audit",
+      "title": "Stacked layout at 900-1100px: stats column shows through behind Item Filter Settings and spills below the risk policy panel",
+      "owns": [
+        "src/app/app.component.css",
+        "src/app/components/combat-page/combat-page.component.css",
+        "src/app/components/player-info-panel/player-info-panel.component.css"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "after": [
+        "fu-48d"
+      ],
+      "notes": "Seen in od-3 900x700 after shot; pre-existing on 0248bff (PM real-Chrome check). Overlaps fu-48d owns. Approved by Jarvis dec_50382d09; w14 (after fu-48d in w13). Before/after shots, each opened by eye. PARKED (redeploy stop 22f6e73): lane stopped mid-work in slot-3 on w14/fu-72 (from wave/w13 b75d7ff); WIP commit on that branch, handoff .claude/worktrees/handoff-fu-72.md; before/after shots in Temp/fu72. Merges only into wave/w14, cut after the w13 gate."
+    },
+    {
+      "id": "fu-73",
+      "waveId": "w13",
+      "goalId": "g-audit",
+      "title": "Achievement / feature-unlock toast covers the encounter rating row at 1280-1366px",
+      "owns": [
+        "src/app/components/journal/achievement-toast.component.ts"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes. UNPARKED: owns = journal/achievement-toast.component.ts only (Jarvis dec_c93b62e4). Starts when wave/w13 is cut (after the w12 gate). RUNNING: slot-2, branch w13/fu-73 from wave/w13 (= wave/w12 3288720, gate EXIT 0). PARKED (graceful redeploy stop 22f6e73): lane done, w13/fu-73 = 093b7e3 (slot-2, clean; toast bottom-left above 1100px, bottom-right at <=1100). NOT merged: PM shot check found that at 1280x720 and 1920x1080 the bottom-left stack covers the Reforge button and the bottom of the stats column (a key control). Clear of the odds row at all sizes. Next: rework placement (e.g. top-right under the header bar or bottom-right above the rating row height), reshoot Temp/fu73, open every shot."
+    },
+    {
+      "id": "fu-74",
+      "waveId": "w14",
+      "goalId": "g-audit",
+      "title": "B33 remainder (e): remove kept !important in fu-48d css files; skipped template refactors (set-conversion, tutorial-overlay, rebirth-preview, app.component.html inline style)",
+      "owns": [
+        "src/app/components/set-conversion/**",
+        "src/app/components/tutorial-overlay/**",
+        "src/app/components/rebirth-preview/**",
+        "src/app/app.component.html",
+        "src/styles.css",
+        "src/app/components/header/header.component.css",
+        "src/app/components/player-bestiary/player-bestiary.component.css",
+        "src/app/components/skills/skills.component.css"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "after": [
+        "fu-48d"
+      ],
+      "notes": "From fu-48d handoff. CSS !important owns to be added per file when briefed, avoiding fu-72 owns. Approved by Jarvis dec_2ac2221f; owns confirmed dec_0c2c1bf9 (w14 with fu-72, gated together). Before/after shots: combat page (incl 900px stack), header, skills, bestiary, set conversion, tutorial, rebirth preview; each opened by eye."
     }
   ]
 }
