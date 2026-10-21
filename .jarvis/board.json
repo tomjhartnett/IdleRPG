@@ -37,12 +37,18 @@
     {
       "id": "g-stuck-tooltip",
       "title": "Owner bug og_26f34ee4: item tooltip stays stuck, following the mouse, after focus loss (still happens after fu-46/fu-63/fu-64)",
-      "status": "open"
+      "status": "done",
+      "doneCommit": "328872045b5d690c297ad00a0b9685ff45a88577",
+      "changed": "Item and skill tooltips no longer reopen and follow the mouse after you click an item, switch away from the window and come back; they only open on hover or keyboard focus.",
+      "tryIt": "Click an inventory item or the reward item box, alt-tab away and back, move the mouse over empty space: no tooltip should be showing."
     },
     {
       "id": "g-odds-wrap",
       "title": "Owner goal og_c864af27: \"Your odds\" line wraps to the next line on many fights; standardize the encounter header",
-      "status": "open"
+      "status": "done",
+      "doneCommit": "328872045b5d690c297ad00a0b9685ff45a88577",
+      "changed": "\"Your odds\" now always sits on its own row under the enemy line, in the same place every fight and at every window size; long monster names shorten with \"...\" (full name on hover).",
+      "tryIt": "Combat page at 1280 or 1366 wide: watch several fights; the Your odds row stays put. Before/after in docs/qa/odds-wrap/README.md."
     }
   ],
   "waves": [
@@ -129,7 +135,7 @@
       "id": "w12",
       "goalId": "g-audit",
       "index": 13,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w13",
