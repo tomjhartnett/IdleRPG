@@ -5,13 +5,14 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w13 ON MAIN; handoff to fresh w14 PM (2026-10-21). START HERE
+## w14 READY TO MERGE (2026-10-21). START HERE
 
-- **Main: master = ad45c92 (w13)**, fast-forwarded (station tool) from 46b1733. Gate EXIT 0 at ad45c928c58684b0009e25c00d4c7845c9af188d (run 02f9494a), the wave/w13 gate (no second gate). w13 = fu-48d (CSS tokens) + fu-73 (achievement toast at the bottom of the centre column; bottom-right at <=1100px).
-- **wave/w14** = ad45c92 (cut from wave/w13, = master now). Nothing merged into it yet. Not pushed: the permission check denied git push of wave/w13, so no PR.
-- **Paused lane: fu-72**, slot-3, branch w14/fu-72, head d5903f3 (from b75d7ff; slot clean). Both causes fixed in app.component.css and combat-page.component.css. Still to run (RAM ran out): shots at 1024x768 and 1920x1080, a full-height 900 shot (fullPage cuts off at the inner scroll container; scroll it), npx playwright test e2e/layout.spec.ts --workers=1, player-info-panel Karma. Handoff .claude/worktrees/handoff-fu-72.md, shots Temp/fu72. Merge wave/w14 into the branch first.
-- **fu-74**: approved, not started (owns per dec_0c2c1bf9; no overlap with fu-72). **fu-75**: approved (dec_cd8a0130), not started; its owns path is wrong (the banner is src/app/components/combat-fx/fx-banner/, not components/fx-banner/): ask Jarvis to correct it before briefing. Shots 1280/1920/2560 with the banner showing.
-- Gate fu-72 + fu-74 + fu-75 together on wave/w14; before/after shots per the board notes, each opened.
-- Memory: free RAM hovers 2-16% (fleet machine). Check it (>10%) before every lane or heavy run.
-- Next: relaunch fu-72 in slot-3 from d5903f3 for the remaining checks; brief fu-74; fu-75 after its owns fix.
-- Leftovers: .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). slot-1 detached at 0248bff. ~70 loose old logs/handoffs in .claude/worktrees/. No locks, no broken entries (station view).
+- **Main: master = 2cd616a** (board commits only; code = ad45c92, w13). **wave/w14** holds fu-72, fu-74, fu-75 merged (25d8a72, 506ca21, bc4bbc2) plus master merged. Gate EXIT 0 at b5a92b343b4f30d6431c1332673c347d2851cc0e (run 29c11223); e2e layout.spec on the same commit: 57 passed (slot-3, detached). One docs-only commit (board + this file) follows on wave/w14; the gate is re-run on it before ready-to-merge (result in the last line of this block).
+- Not pushed: the permission check denies wave-branch pushes (do not retry), so no PR.
+- fu-72: stacked layout at 900-1100px (grid rows auto, hosts height auto, and .game-container scrolls inside itself at 900-1100px because html/body are overflow:hidden there). Shots Temp/fu72/after2 and after3 opened: no overlap, "(45.35 DPS)" visible, bottom reachable.
+- fu-74: removed !important in header (9), bestiary (1), skills (4) and the styles.css app-root rule; 2 inline styles in set-conversion moved to classes. 3 !important kept in the <900px layout block plus the reduced-motion rule, commented. Skills and bestiary panels are locked in the demo save, so verified by specificity only.
+- fu-75: FX banner anchored `bottom: 8px` in combat-display.component.css. Names and combat log are never covered. Known trade-off: at 1280x720 and in the 900 stack it briefly covers the filter panel's Prioritise row; at 1920, 2560 and 1280x1000 it sits in empty space.
+- Goal g-audit is left open on the board (Jarvis decides after the merge).
+- Slots: slot-2 (w14/fu-75), slot-3 (detached b5a92b3), slot-11 (w14/fu-74), slot-12 (wave/w14); all clean, no background jobs.
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). About 70 loose old logs and handoffs in .claude/worktrees/. No locks, no broken entries.
+- Next: after "merge approved for w14": fast_forward, set wave w14 done on master, report wave-done (record the gate EXIT line and commit).
