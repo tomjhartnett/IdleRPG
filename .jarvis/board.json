@@ -1394,7 +1394,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "id": "fu-48d",
       "waveId": "w13",
@@ -1423,7 +1423,7 @@
         "fu-47",
         "fu-70"
       ],
-      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. PAUSED (owner pause point 2026-10-19): w12/fu-48d 4e77950 (slot-11), tokens only; no !important removed, template refactors skipped. Checks: specs 60/60, shots 16 no visible diff, e2e 79/81: layout.spec.ts:40 and :177 fail at 1280x720 (scrollWidth 1322 vs 1280), not rerun. Next: fix/rerun, then merge + gate. MOVED to w13 at w12 gate time; branch renamed w13/fu-48d (slot-11). RESUMED in w13 (owner tasks done, per brief): slot-11 on w13/fu-48d; fix layout.spec 1280 overflow, merge wave/w13."
+      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. PAUSED (owner pause point 2026-10-19): w12/fu-48d 4e77950 (slot-11), tokens only; no !important removed, template refactors skipped. Checks: specs 60/60, shots 16 no visible diff, e2e 79/81: layout.spec.ts:40 and :177 fail at 1280x720 (scrollWidth 1322 vs 1280), not rerun. Next: fix/rerun, then merge + gate. MOVED to w13 at w12 gate time; branch renamed w13/fu-48d (slot-11). RESUMED in w13 (owner tasks done, per brief): slot-11 on w13/fu-48d; fix layout.spec 1280 overflow, merge wave/w13. DONE: merged into wave/w13 at b75d7ff (tokens only). Checks: layout.spec 57/57 at 3 viewports (1280 overflow no longer reproduces after merging wave/w13; cause not found), Karma 1426/1473 SUCCESS (47 skipped). !important removals and template refactors left to fu-74."
     },
     {
       "id": "fu-49",
@@ -1951,6 +1951,24 @@
       "status": "running",
       "proposedBy": "pm",
       "notes": "Seen in od-3 before and after shots; pre-existing. Check where the achievement toast lives before briefing. Approved by Jarvis dec_50382d09 (w13; before/after shots). PARKED: the achievement toast is src/app/components/journal/achievement-toast.component.ts (inline styles, position fixed bottom-right, z 10000), not feature-unlock-notification; corrected owns asked of Jarvis before it writes. UNPARKED: owns = journal/achievement-toast.component.ts only (Jarvis dec_c93b62e4). Starts when wave/w13 is cut (after the w12 gate). RUNNING: slot-2, branch w13/fu-73 from wave/w13 (= wave/w12 3288720, gate EXIT 0)."
+    },
+    {
+      "id": "fu-74",
+      "waveId": "w14",
+      "goalId": "g-audit",
+      "title": "B33 remainder (e): remove kept !important in fu-48d css files; skipped template refactors (set-conversion, tutorial-overlay, rebirth-preview, app.component.html inline style)",
+      "owns": [
+        "src/app/components/set-conversion/**",
+        "src/app/components/tutorial-overlay/**",
+        "src/app/components/rebirth-preview/**",
+        "src/app/app.component.html"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-48d"
+      ],
+      "notes": "From fu-48d handoff. CSS !important owns to be added per file when briefed, avoiding fu-72 owns."
     }
   ]
 }
