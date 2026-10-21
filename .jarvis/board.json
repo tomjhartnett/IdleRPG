@@ -1394,7 +1394,7 @@
     },
     {
       "goalId": "g-audit",
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
       "id": "fu-48d",
       "waveId": "w13",
@@ -1423,7 +1423,7 @@
         "fu-47",
         "fu-70"
       ],
-      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. PAUSED (owner pause point 2026-10-19): w12/fu-48d 4e77950 (slot-11), tokens only; no !important removed, template refactors skipped. Checks: specs 60/60, shots 16 no visible diff, e2e 79/81: layout.spec.ts:40 and :177 fail at 1280x720 (scrollWidth 1322 vs 1280), not rerun. Next: fix/rerun, then merge + gate. MOVED to w13 at w12 gate time; branch renamed w13/fu-48d (slot-11)."
+      "notes": "The css files are those holding !important or z-index today. Template parts: set-conversion, tutorial-overlay, rebirth-preview templates, app.component.html:21 inline style. w12 because fu-47 (w11) owns header/**. Approved as a split of fu-48 (Jarvis dec_b0064544). Source: fu-37 report, docs/audit/2026-10/RANKED.md B33. PAUSED (owner pause point 2026-10-19): w12/fu-48d 4e77950 (slot-11), tokens only; no !important removed, template refactors skipped. Checks: specs 60/60, shots 16 no visible diff, e2e 79/81: layout.spec.ts:40 and :177 fail at 1280x720 (scrollWidth 1322 vs 1280), not rerun. Next: fix/rerun, then merge + gate. MOVED to w13 at w12 gate time; branch renamed w13/fu-48d (slot-11). RESUMED in w13 (owner tasks done, per brief): slot-11 on w13/fu-48d; fix layout.spec 1280 overflow, merge wave/w13."
     },
     {
       "id": "fu-49",
