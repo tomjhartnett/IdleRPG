@@ -1877,9 +1877,9 @@
       "owns": [
         "tools/audit/odds-wrap/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Headless Playwright script (no window; dev server and browser started and stopped by PID): many random encounters (fast mode), at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440; per fight save a cropped shot of the encounter panel and record whether .encounter-rating sits on the identity row, plus the parts present (name length, rare tag, goblin timer, loot chip, danger icon). findings.md: wrap rate per size and the parts that cause it. Shots kept under ~5 MB. Done check part 1 (before). Likely cause (from code, to be confirmed by od-1): encounter-panel.component.css .encounter-header is display:flex, justify-content:space-between, flex-wrap:wrap; its first child .encounter-identity (Enemy level label, tier badge, RARE SPAWN tag with goblin escape timer, monster name, \"Lv N · rarity\") changes width every fight, so .encounter-rating (Your odds + danger chip + Item quality chip) drops to a second row whenever the two do not fit, and sits beside it otherwise. Approved by Jarvis (dec_fbd9e86f). At redeploy stop 2026-10-21: lane running in slot-12 on w12/od-1, uncommitted; see resume. PARKED (redeploy stop): WIP aae747a on w12/od-1 (survey.mjs only; before run hung and was stopped; partial shots deleted by the lane). Next per Jarvis dec_5bf9c3a1: per-fight 45 s timeout + run watchdog, PM runs the survey in background, fresh lane writes findings.md. RESUMED 2026-10-21 (after 1d466c4 redeploy): lane adds per-fight 45 s timeout + run watchdog in slot-12 on w12/od-1."
+      "notes": "Headless Playwright script (no window; dev server and browser started and stopped by PID): many random encounters (fast mode), at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440; per fight save a cropped shot of the encounter panel and record whether .encounter-rating sits on the identity row, plus the parts present (name length, rare tag, goblin timer, loot chip, danger icon). findings.md: wrap rate per size and the parts that cause it. Shots kept under ~5 MB. Done check part 1 (before). Likely cause (from code, to be confirmed by od-1): encounter-panel.component.css .encounter-header is display:flex, justify-content:space-between, flex-wrap:wrap; its first child .encounter-identity (Enemy level label, tier badge, RARE SPAWN tag with goblin escape timer, monster name, \"Lv N · rarity\") changes width every fight, so .encounter-rating (Your odds + danger chip + Item quality chip) drops to a second row whenever the two do not fit, and sits beside it otherwise. Approved by Jarvis (dec_fbd9e86f). At redeploy stop 2026-10-21: lane running in slot-12 on w12/od-1, uncommitted; see resume. PARKED (redeploy stop): WIP aae747a on w12/od-1 (survey.mjs only; before run hung and was stopped; partial shots deleted by the lane). Next per Jarvis dec_5bf9c3a1: per-fight 45 s timeout + run watchdog, PM runs the survey in background, fresh lane writes findings.md. RESUMED 2026-10-21 (after 1d466c4 redeploy): lane adds per-fight 45 s timeout + run watchdog in slot-12 on w12/od-1. DONE: merged into wave/w12 at 0248bff (ff). Before run --fights 20 EXIT 0: 900 0/20, 1280 20/20, 1366 20/20, 1920 0/20, 2560 0/20 (1 stall = unclaimed prize panel), 390 unsupported. Cause: flex-wrap header in a 380-470px combat column at 1101-~1500px. tools/audit/odds-wrap/findings.md."
     },
     {
       "id": "od-2",
@@ -1889,12 +1889,12 @@
       "owns": [
         "src/app/components/encounter-panel/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "od-1"
       ],
-      "notes": "Layout per the owner answer inb_30e5bf7d, word for word: \"Always on its own row under the enemy line, in the same place every fight\". css + html only, plus a unit spec where it helps; the unused encounter-panel.component.scss stays untouched unless asked. No other component. Approved by Jarvis (after owner layout answer)."
+      "notes": "Layout per the owner answer inb_30e5bf7d, word for word: \"Always on its own row under the enemy line, in the same place every fight\". css + html only, plus a unit spec where it helps; the unused encounter-panel.component.scss stays untouched unless asked. No other component. Approved by Jarvis (after owner layout answer). RUNNING: slot-12, branch w12/od-2 from 0248bff."
     },
     {
       "id": "od-3",
