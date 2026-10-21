@@ -29,7 +29,9 @@ export class PlayerInfoPanelComponent implements OnChanges {
 
   // The hovered box can leave the DOM under a still pointer (no mouseleave fires), so drop the hover when its inputs move.
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['rewardItem'] || changes['rewardEquivalent'] || changes['combatActive'] || changes['playerCurrentHP']) this.hoveredItem = null;
+    if (changes['rewardItem'] || changes['rewardEquivalent'] || changes['combatActive']) this.hoveredItem = null;
+    // The box leaves the DOM when HP hits 0; an HP tick above 0 must keep the hover.
+    if (changes['playerCurrentHP'] && changes['playerCurrentHP'].currentValue <= 0) this.hoveredItem = null;
   }
 
   /** Focus opens the tooltip only for keyboard focus; a click leaves focus behind and Chromium re-fires focusin on window refocus. */

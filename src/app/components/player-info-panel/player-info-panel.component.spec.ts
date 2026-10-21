@@ -95,4 +95,10 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
     change('playerCurrentHP' as any, 10);
     expect(tooltip()).toBeNull();
   });
+
+  it('keeps the hover when HP changes but stays above 0', () => {
+    hover();
+    change('playerCurrentHP' as any, 7);
+    expect(tooltip()).toBeTruthy();
+  });
 });
