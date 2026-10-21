@@ -33,6 +33,11 @@
       "id": "g-audit",
       "title": "Full audit of IdleRPG: code plus a full UI/UX audit (findings first, fixes as follow-ups)",
       "status": "open"
+    },
+    {
+      "id": "g-stuck-tooltip",
+      "title": "Owner bug og_26f34ee4: item tooltip stays stuck, following the mouse, after focus loss (still happens after fu-46/fu-63/fu-64)",
+      "status": "open"
     }
   ],
   "waves": [
@@ -1760,6 +1765,103 @@
         "fu-47"
       ],
       "notes": "Approved in the Jarvis w11 resume job (fix the wave/w11 e2e regression via a lane). Lane in slot-11. Merged into wave/w11 at 36d9e85 (ff). flow:19 + layout:104 pass at all viewports; layout:177@1366 flaked once (docSW 1395), passed alone."
+    },
+    {
+      "id": "tt-1",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Repro first: e2e spec that reproduces the stuck item tooltip on master (focus loss / window blur+refocus, pointer leaving mid-hover, element removed under the pointer)",
+      "owns": [
+        "e2e/stuck-tooltip.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Done check, part 1 (before). One case per path: reward item-box and inventory slot each clicked, pointer moved off, window blur then refocus (real focus change: second page bringToFront or CDP; synthetic events only if no real way, and say so), then pointer over empty space and over another item. Assert no item tooltip when nothing is hovered and only the hovered one otherwise. Also pointer leaving the window mid-hover and the box removed under a still pointer (playerCurrentHP path). Must FAIL on master e29d9c5 for the real paths; output recorded in the handoff. Which cases fail decides tt-2..tt-5. Why the earlier fixes missed it: fu-46 (w8) clears on scroll, popover toggle and document mouseleave; fu-63 (w9) clears the reward-box hover when its inputs change; fu-64 (w9b) refreshes the slot tooltip when the slot item changes. All three cover a pointer leaving or a DOM change. None covers focus: the reward item-box (tabindex -1) and inventory slots show the tooltip on focusin, and a mouse click leaves DOM focus on them. On window blur and refocus (alt-tab, clicking back into the browser) the browser re-fires focusin on that element, so the tooltip reopens with no hover and follows the mouse (app mousemove feeds mouseX/Y); nothing closes it except leaving that same element. The reward-box tooltip is local to player-info-panel, so hovering inventory items does not replace it (matches \"even after hovering other items\"). No window blur or visibilitychange handler exists anywhere."
+    },
+    {
+      "id": "tt-2",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: reward-box tooltip (player-info-panel) opens only on hover or keyboard focus and closes on window blur / when the box is gone",
+      "owns": [
+        "src/app/components/player-info-panel/player-info-panel.component.ts",
+        "src/app/components/player-info-panel/player-info-panel.component.html",
+        "src/app/components/player-info-panel/player-info-panel.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "Most likely the owner case (local tooltip, survives hovering other items). focusin shows the tooltip only when the box is :focus-visible (keyboard), not on window refocus after a click; clear hoveredItem on window blur; clear it whenever shouldShowComparison goes false (playerCurrentHP is not in the ngOnChanges list today). Failing unit spec first. Not the .css (fu-48d owns it)."
+    },
+    {
+      "id": "tt-3",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: inventory slot tooltip opens only on hover or keyboard focus (not on window refocus after a click)",
+      "owns": [
+        "src/app/components/inventory/inventory.component.ts",
+        "src/app/components/inventory/inventory.component.html",
+        "src/app/components/inventory/inventory.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "Same focusin path as tt-2 for the global tooltip (setHoverItem on focusin). Gate it on :focus-visible; keep keyboard roving focus working (fu-51/fu-64 behaviour and specs). Failing unit spec first."
+    },
+    {
+      "id": "tt-4",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: global guard in app.component closes item and skill tooltips on window blur, tab hidden and pointer leaving the window",
+      "owns": [
+        "src/app/app.component.ts",
+        "src/app/app.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "window:blur and visibilitychange (hidden) call clearTooltips; check document:mouseleave really fires in Chromium and, if not, use mouseout with relatedTarget null. Covers the shared PlayerManagementService flags only (inventory item tooltip, skills page tooltip). Not app.component.html/.css (fu-48d owns them). Failing unit spec first."
+    },
+    {
+      "id": "tt-5",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Fix: combat skill-bar tip opens only on hover or keyboard focus (same focus-refocus path)",
+      "owns": [
+        "src/app/components/skill-bar/skill-bar.component.ts",
+        "src/app/components/skill-bar/skill-bar.component.html",
+        "src/app/components/skill-bar/skill-bar.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "tt-1"
+      ],
+      "notes": "Same root cause on the skill buttons ((focus)=showTip after a click, re-fired on window refocus). Not an item tooltip and it does not follow the mouse, so droppable if the owner wants item tooltips only. Not the .css (fu-48d owns it)."
+    },
+    {
+      "id": "tt-6",
+      "waveId": "w12",
+      "goalId": "g-stuck-tooltip",
+      "title": "Done check: stuck-tooltip spec fails at base and passes at the wave head; full e2e has no new failures",
+      "owns": [
+        "docs/qa/stuck-tooltip.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "tt-2",
+        "tt-3",
+        "tt-4",
+        "tt-5"
+      ],
+      "notes": "Done check, part 2 (after). Run e2e/stuck-tooltip.spec.ts in a detached slot at master e29d9c5 (expected FAIL) and at wave/w12 head (expected PASS), paste both result lines with commits into docs/qa/stuck-tooltip.md. The full e2e run (long) is started by the PM in the background and its line added. Then the gate."
     }
   ]
 }
