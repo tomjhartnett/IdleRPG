@@ -5,13 +5,13 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w15 (g-reforge-cap) stopped for redeploy 7a98d6e (2026-10-21). START HERE
+## w15 (g-reforge-cap) ready to merge: wave/w15 (2026-10-21). START HERE
 
-- **Main: master = 0b902c9 code** (board/resume commits after it). Last gate EXIT 0 at b5a92b3 (w14). Nothing of w15 on master.
-- **wave/w15** = 28ddfa0 (rc-1 merged: maxReforgeRank(level) = floor(level/10) + Item.reforgeCap, item.model.ts). Not gated, not pushed. Checked out in slot-12. Merge master into it before the gate (board commits on master).
-- **Owner answers (binding):** inb_70e19d09 "Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)". inb_c07f9729 "Grandfather: keep existing stars, only block new ones" (so rc-5 dropped; over-cap weapons, rank > cap, are blocked too).
-- **Next, in order (each needs free RAM above ~10%, per Jarvis; it was 5.8% at stop):** rc-2 (approved, not launched) in slot-2 (detached at wave/w15, clean): branch w15/rc-2 from wave/w15, owns per board. rc-7 (approved, not launched) before shots in slot-3. Then rc-3 + rc-4 (one lane) and rc-6 after rc-2 merges; rc-8 after rc-3, rc-4, rc-7.
-- **Paused lanes:** none. No background jobs. rc-1 lane done (slot-2 branch w15/rc-1 merged; handoff .claude/worktrees/handoff-rc-1.md).
-- **Slots:** slot-2 detached wave/w15, slot-3 detached b5a92b3, slot-11 w14/fu-74, slot-12 wave/w15; all clean. Old slots 4-10 hold old branches (not mine).
+- **Main: master = code 0b902c9** (board/resume commits after it). Last gate on main EXIT 0 at b5a92b3 (w14). Nothing of w15 on master yet.
+- **wave/w15** = merged rc-1..rc-8 (rc-5 dropped, grandfather). Head 2159643 before the master merge; checked out in slot-12. Gate for wave/w15: see the line below (filled when it ends). Push on: push wave/w15 after the gate, never master.
+- **Owner answers (binding):** inb_70e19d09 block reforge and rebirth at the cap until a higher-level weapon is equipped; inb_c07f9729 grandfather (existing stars kept, only new ones blocked).
+- **Shots:** docs/qa/reforge-cap/before and after (12 each, README.md pairs them). PM opened all 8 non-390 after shots: no errors, overlaps or duplicate text. 390x844 shots show only the app's "needs a wider window" message (app refuses < 900px). tools/audit/reforge-cap/shoot.mjs <outDir> reruns them.
+- **Gate:** (pending)
+- **Next:** gate, push, report ready-to-merge; on "merge approved for w15" call fast_forward, then record main gate = wave gate, set goal g-reforge-cap done (doneCommit, changed, tryIt), wave done.
+- **Paused lanes:** none. No background jobs. Slots 2, 3 on branches w15/rc-6, w15/rc-8c (merged); slot-11 w14/fu-74; slot-12 wave/w15; all clean. Old slots 1, 4-10 hold old branches (not mine).
 - **Leftovers:** .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). No locks, no broken entries. An `ng serve --port 4210` (pid 4376) runs from the main checkout; not started by this PM.
-
