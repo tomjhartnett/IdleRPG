@@ -1,4 +1,4 @@
-import { nextRarity, RARITY_ORDER, Weapon } from './item.model';
+import { maxReforgeRank, nextRarity, RARITY_ORDER, Weapon } from './item.model';
 
 /**
  * Reforge Rank keeps the rebirth loop endless.
@@ -97,5 +97,25 @@ describe('Reforge Rank', () => {
     expect(makeWeapon('Legendary', 0).tierLabel).toBe('Legendary');
     expect(makeWeapon('Mythic', 0).tierLabel).toBe('Mythic');
     expect(makeWeapon('Mythic', 3).tierLabel).toBe('Mythic ★3');
+  });
+});
+
+describe('maxReforgeRank', () => {
+  it('is floor(level / 10)', () => {
+    const cases: [number, number][] = [[0, 0], [3, 0], [9, 0], [10, 1], [19, 1], [20, 2], [25, 2], [200, 20]];
+    for (const [level, cap] of cases) expect(maxReforgeRank(level)).toBe(cap);
+  });
+
+  it('is 0 for NaN, negative and non-finite levels', () => {
+    expect(maxReforgeRank(NaN)).toBe(0);
+    expect(maxReforgeRank(-5)).toBe(0);
+    expect(maxReforgeRank(Infinity)).toBe(0);
+  });
+
+  it('is exposed as Item.reforgeCap', () => {
+    const weapon = makeWeapon('Mythic');
+    expect(weapon.reforgeCap).toBe(0);
+    weapon.level = 25;
+    expect(weapon.reforgeCap).toBe(2);
   });
 });

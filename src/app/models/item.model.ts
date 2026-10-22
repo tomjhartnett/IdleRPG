@@ -1,6 +1,15 @@
 /** Stat multiplier of an Ancient set piece. */
 export const ANCIENT_MULTIPLIER = 1.25;
 
+/**
+ * Owner rule (og_d3193e7b): the max Mythic reforge stars (Item.reforgeRank) an item can
+ * hold is floor(item level / 10). Level 3 caps at 0 stars, level 25 at 2.
+ */
+export function maxReforgeRank(itemLevel: number): number {
+  if (!Number.isFinite(itemLevel) || itemLevel < 0) return 0;
+  return Math.floor(itemLevel / 10);
+}
+
 export abstract class Item {
   name: string;
   slot: string;
@@ -53,6 +62,11 @@ export abstract class Item {
    */
   get powerMultiplier(): number {
     return this.reinforceMultiplier * this.reforgeMultiplier * this.ancientMultiplier;
+  }
+
+  /** Max reforge stars for this item: floor(level / 10) (owner rule og_d3193e7b). */
+  get reforgeCap(): number {
+    return maxReforgeRank(this.level);
   }
 
   /** Display label for the item's tier, e.g. "Mythic" or "Mythic ★3" (★ = reforge rank; "+N" is smithing). */
