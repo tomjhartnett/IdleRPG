@@ -95,4 +95,44 @@ describe('PlayerStatsComponent', () => {
     expect(row?.textContent).toContain('Skill points: 1');
     expect(component.skillNote).toBe('+1 skill point');
   });
+
+  describe('reforge star cap', () => {
+    function equip(level: number, rank: number, rarity = 'Mythic') {
+      mockPlayer.level = 200;
+      mockPlayer.inventorySet.slots.set('Main Hand', { level, reforgeRank: rank, rarity } as any);
+    }
+    function setCap(capped: boolean, cap: number) {
+      Object.defineProperty(mockPlayerService, 'reforgeCapped', { get: () => capped, configurable: true });
+      Object.defineProperty(mockPlayerService, 'reforgeRankCap', { get: () => cap, configurable: true });
+      Object.defineProperty(mockPlayerService, 'canUpgradeWeapon', { get: () => !capped, configurable: true });
+      Object.defineProperty(mockPlayerService, 'nextWeaponTier', { get: () => capped ? null : { label: 'Mythic ★3' }, configurable: true });
+    }
+
+    it('shows a locked cap label and title when capped', () => {
+      equip(35, 3);
+      setCap(true, 3);
+      fixture.detectChanges();
+      const btn = fixture.nativeElement.querySelector('.reforge-button') as HTMLElement;
+      expect(btn.textContent).toContain('Star cap reached (Mythic 3 stars)');
+      expect(btn.classList).toContain('locked');
+      expect(btn.title).toBe('Item level 35 allows at most 3 stars; equip a level 40+ weapon to reforge further');
+    });
+
+    it('uses the actual stars for a grandfathered over-cap weapon', () => {
+      equip(35, 5);
+      setCap(true, 3);
+      fixture.detectChanges();
+      const btn = fixture.nativeElement.querySelector('.reforge-button') as HTMLElement;
+      expect(btn.textContent).toContain('Mythic 5 stars');
+      expect(btn.title).toContain('at most 3 stars');
+    });
+
+    it('shows the max in the next-tier hint when Mythic and not capped', () => {
+      equip(45, 2);
+      setCap(false, 4);
+      fixture.detectChanges();
+      const hint = fixture.nativeElement.querySelector('.next-tier') as HTMLElement;
+      expect(hint.textContent).toContain('max 4');
+    });
+  });
 });

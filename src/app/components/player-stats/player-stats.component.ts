@@ -20,6 +20,43 @@ export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
     return this.playerManagementService.nextWeaponTier?.label ?? null;
   }
 
+  /** True when the main-hand Mythic weapon is at (or over) its star cap. */
+  get reforgeCapped(): boolean {
+    return !!this.playerManagementService.reforgeCapped;
+  }
+
+  /** Max Mythic stars the main-hand weapon can hold. */
+  get reforgeRankCap(): number {
+    return this.playerManagementService.reforgeRankCap ?? 0;
+  }
+
+  private get mainHand() {
+    return this.playerManagementService.player.inventorySet.slots.get('Main Hand');
+  }
+
+  /** Stars the weapon actually has (can exceed the cap for grandfathered weapons). */
+  get weaponStars(): number {
+    return this.mainHand?.reforgeRank ?? 0;
+  }
+
+  get weaponLevel(): number {
+    return Math.floor(this.mainHand?.level ?? 0);
+  }
+
+  get isMythicWeapon(): boolean {
+    return this.mainHand?.rarity === 'Mythic';
+  }
+
+  /** Label for the locked button at the star cap. */
+  get cappedLabel(): string {
+    return `Star cap reached (Mythic ${Math.max(this.weaponStars, this.reforgeRankCap)} stars)`;
+  }
+
+  get cappedTitle(): string {
+    const n = this.reforgeRankCap;
+    return `Item level ${this.weaponLevel} allows at most ${n} stars; equip a level ${(n + 1) * 10}+ weapon to reforge further`;
+  }
+
   /** Player level needed before a reforge is allowed. */
   get reforgeRequiredLevel(): number {
     return this.playerManagementService.reforgeRequiredLevel;

@@ -51,12 +51,13 @@
       class="reforge-button"
       [class.red]="canUpgradeWeapon"
       [class.locked]="!canUpgradeWeapon"
-      [title]="canUpgradeWeapon
+      [class.capped]="reforgeCapped"
+      [title]="reforgeCapped ? cappedTitle : canUpgradeWeapon
         ? ('Reforge your weapon to ' + (nextWeaponTier || 'the next tier') + ' and restart the run')
         : ('Reach level ' + reforgeRequiredLevel + ' to reforge (' + levelsUntilReforge + ' to go)')"
       (click)="openRebirthPreview()">
-      {{ canUpgradeWeapon ? 'Reforge' : 'Reforge at level ' + reforgeRequiredLevel }}
-      <span class="next-tier" *ngIf="canUpgradeWeapon && nextWeaponTier">→ {{ nextWeaponTier }}</span>
+      {{ reforgeCapped ? cappedLabel : (canUpgradeWeapon ? 'Reforge' : 'Reforge at level ' + reforgeRequiredLevel) }}
+      <span class="next-tier" *ngIf="canUpgradeWeapon && nextWeaponTier">→ {{ nextWeaponTier }}<ng-container *ngIf="isMythicWeapon"> (max {{ reforgeRankCap }})</ng-container></span>
     </button>
   </div>
 </div>
