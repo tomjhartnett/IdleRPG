@@ -2026,12 +2026,12 @@
         "src/app/services/player-management.service.ts",
         "src/app/services/player-management*.spec.ts"
       ],
-      "status": "parked",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "rc-1"
       ],
-      "notes": "canUpgradeWeapon is false when the main hand is Mythic and reforgeRank >= maxReforgeRank(level) (rarity promotions below Mythic unaffected). New getters: reforgeRankCap (main hand cap) and reforgeCapped (true when blocked by the cap, not by level). nextWeaponTier returns null when capped; buildRebirthPreview still returns a preview with unlocked false so the modal can say why. upgradeWeapon never raises the rank past the cap even if called directly (combat-manager performRebirth, sim). Next-goal \"Reforge available\" and the wall advisor follow canUpgradeWeapon / preview.unlocked, so they need no change. Specs: cap reached, blocked, preview locked, non-Mythic still promotes, upgradeWeapon guard. Other specs that break (records, achievement, wall-advisor, combat-manager) are not owned: hand back naming them. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap)."
+      "notes": "canUpgradeWeapon is false when the main hand is Mythic and reforgeRank >= maxReforgeRank(level) (rarity promotions below Mythic unaffected). New getters: reforgeRankCap (main hand cap) and reforgeCapped (true when blocked by the cap, not by level). nextWeaponTier returns null when capped; buildRebirthPreview still returns a preview with unlocked false so the modal can say why. upgradeWeapon never raises the rank past the cap even if called directly (combat-manager performRebirth, sim). Next-goal \"Reforge available\" and the wall advisor follow canUpgradeWeapon / preview.unlocked, so they need no change. Specs: cap reached, blocked, preview locked, non-Mythic still promotes, upgradeWeapon guard. Other specs that break (records, achievement, wall-advisor, combat-manager) are not owned: hand back naming them. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\"."
     },
     {
       "id": "rc-3",
@@ -2041,12 +2041,12 @@
       "owns": [
         "src/app/components/player-stats/**"
       ],
-      "status": "parked",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "rc-2"
       ],
-      "notes": "When reforgeCapped: button stays visible but locked, text like \"Star cap reached (Mythic N stars)\" and title \"Item level L allows at most N stars; equip a level (N+1)*10+ weapon to reforge further\". When not capped and Mythic: the \"-> Mythic N stars\" hint also shows \"max N\" for the weapon. No layout shift (the space is reserved today). Component spec for both states. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap)."
+      "notes": "When reforgeCapped: button stays visible but locked, text like \"Star cap reached (Mythic N stars)\" and title \"Item level L allows at most N stars; equip a level (N+1)*10+ weapon to reforge further\". When not capped and Mythic: the \"-> Mythic N stars\" hint also shows \"max N\" for the weapon. No layout shift (the space is reserved today). Component spec for both states. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\"."
     },
     {
       "id": "rc-4",
@@ -2056,12 +2056,12 @@
       "owns": [
         "src/app/components/rebirth-preview/**"
       ],
-      "status": "parked",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "rc-2"
       ],
-      "notes": "Show \"Star cap for this weapon: N (item level L / 10)\" in the modal; when capped, the locked button and an explanation line say a higher-level weapon is needed (not more levels). Uses PlayerManagementService.reforgeRankCap / reforgeCapped (rc-2); rebirth-preview.model.ts is not touched. Component spec. Sonnet medium; same lane as rc-3. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap)."
+      "notes": "Show \"Star cap for this weapon: N (item level L / 10)\" in the modal; when capped, the locked button and an explanation line say a higher-level weapon is needed (not more levels). Uses PlayerManagementService.reforgeRankCap / reforgeCapped (rc-2); rebirth-preview.model.ts is not touched. Component spec. Sonnet medium; same lane as rc-3. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\"."
     },
     {
       "id": "rc-5",
