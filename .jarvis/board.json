@@ -2041,12 +2041,12 @@
       "owns": [
         "src/app/components/player-stats/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "rc-2"
       ],
-      "notes": "When reforgeCapped: button stays visible but locked, text like \"Star cap reached (Mythic N stars)\" and title \"Item level L allows at most N stars; equip a level (N+1)*10+ weapon to reforge further\". When not capped and Mythic: the \"-> Mythic N stars\" hint also shows \"max N\" for the weapon. No layout shift (the space is reserved today). Component spec for both states. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\"."
+      "notes": "When reforgeCapped: button stays visible but locked, text like \"Star cap reached (Mythic N stars)\" and title \"Item level L allows at most N stars; equip a level (N+1)*10+ weapon to reforge further\". When not capped and Mythic: the \"-> Mythic N stars\" hint also shows \"max N\" for the weapon. No layout shift (the space is reserved today). Component spec for both states. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\". Lane launched 21 Oct (slot-2, w15/rc-3, one lane for rc-3+rc-4)."
     },
     {
       "id": "rc-4",
@@ -2056,12 +2056,12 @@
       "owns": [
         "src/app/components/rebirth-preview/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "rc-2"
       ],
-      "notes": "Show \"Star cap for this weapon: N (item level L / 10)\" in the modal; when capped, the locked button and an explanation line say a higher-level weapon is needed (not more levels). Uses PlayerManagementService.reforgeRankCap / reforgeCapped (rc-2); rebirth-preview.model.ts is not touched. Component spec. Sonnet medium; same lane as rc-3. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\"."
+      "notes": "Show \"Star cap for this weapon: N (item level L / 10)\" in the modal; when capped, the locked button and an explanation line say a higher-level weapon is needed (not more levels). Uses PlayerManagementService.reforgeRankCap / reforgeCapped (rc-2); rebirth-preview.model.ts is not touched. Component spec. Sonnet medium; same lane as rc-3. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\". Lane launched 21 Oct (slot-2, w15/rc-3, one lane for rc-3+rc-4)."
     },
     {
       "id": "rc-5",
@@ -2092,7 +2092,7 @@
       "after": [
         "rc-2"
       ],
-      "notes": "createPlayer builds a level-3 starter with startReforgeRank stars, which is now over the cap: make the starter level max(3, rank*10) (or clamp, lane decides and says why). The sim rebirths through PlayerManagementService, so a capped weapon now blocks rebirth: check reforgeLoop (balance-report REFORGE LOOP, ranks 6) and sim-engine.spec still mean something, adjust their setup or expectations, and say in the handoff how the loop numbers moved. Sonnet medium (high if the loop report needs rework). Owner fast-track, approved. Jarvis dec_1a7119e1."
+      "notes": "createPlayer builds a level-3 starter with startReforgeRank stars, which is now over the cap: make the starter level max(3, rank*10) (or clamp, lane decides and says why). The sim rebirths through PlayerManagementService, so a capped weapon now blocks rebirth: check reforgeLoop (balance-report REFORGE LOOP, ranks 6) and sim-engine.spec still mean something, adjust their setup or expectations, and say in the handoff how the loop numbers moved. Sonnet medium (high if the loop report needs rework). Owner fast-track, approved. Jarvis dec_1a7119e1. Not launched yet: RAM 8.5% (under 10%)."
     },
     {
       "id": "rc-7",
@@ -2103,9 +2103,9 @@
         "tools/audit/reforge-cap/**",
         "docs/qa/reforge-cap/before/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "No .jarvis/ui.json, so review_shots is not available: headless Playwright script (no window; dev server and browser started and stopped by PID) that injects a save with a level-3 Mythic 20-star weapon and one legal Mythic weapon, then shoots the Reforge button and the open Reforge modal at 390x844, 1280x720, 1920x1080. Run in a detached slot at master 7adf6b6. Can start at once, no code dependency. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. Lane launched 21 Oct (slot-3, w15/rc-7). Relaunched 21 Oct after redeploy stop (RAM 16.8%)."
+      "notes": "No .jarvis/ui.json, so review_shots is not available: headless Playwright script (no window; dev server and browser started and stopped by PID) that injects a save with a level-3 Mythic 20-star weapon and one legal Mythic weapon, then shoots the Reforge button and the open Reforge modal at 390x844, 1280x720, 1920x1080. Run in a detached slot at master 7adf6b6. Can start at once, no code dependency. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. Lane launched 21 Oct (slot-3, w15/rc-7). Relaunched 21 Oct after redeploy stop (RAM 16.8%). DONE 21 Oct: merged into wave/w15 at 933d223 (w15/rc-7); shoot.mjs <outDir> reruns for rc-8; app refuses widths under 900px so the 390x844 shots show only the wider-window message."
     },
     {
       "id": "rc-8",
