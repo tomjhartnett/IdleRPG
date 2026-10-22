@@ -5,18 +5,13 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## Breakdown g-reforge-cap (og_d3193e7b) committed, awaiting approval (2026-10-21). START HERE
+## w15 (g-reforge-cap) ready to merge: wave/w15 (2026-10-21). START HERE
 
-- Goal g-reforge-cap: max Mythic stars = floor(item level / 10) (owner rule). Wave w15 (planned): rc-1..rc-8, all `proposed`; nothing started.
-- Lanes planned: rc-1+rc-2 (item model + player-management), rc-3+rc-4 (player-stats + rebirth-preview UI), rc-5 (save clamp in deserializeItem, waits on the owner answer), rc-6 (simulation), rc-7 before shots (can start at once), rc-8 after shots.
-- Open question to Jarvis: clamp over-cap stars in existing saves (takes power) vs grandfather.
-- Master unchanged at 0b902c9 code (gate EXIT 0 at b5a92b3); w14 block below still holds for slots and leftovers.
-
-## w14 DONE, on master (2026-10-21)
-
-- **Main: master = 0b902c9** (fast-forwarded from wave/w14; pushed by the station). Code commit gated: EXIT 0 at b5a92b343b4f30d6431c1332673c347d2851cc0e (run 29c11223); docs-only tip 482406b EXIT 0 (run 05927396); e2e layout.spec 57 passed. Code on master = w14 (fu-72, fu-74, fu-75).
-- Board: w14 done; fu-72, fu-74, fu-75 done. Goal g-audit left open (Jarvis decides). No other approved work.
-- Known trade-off (fu-75): the FX banner briefly covers the filter panel's Prioritise row at 1280x720 and in the 900 stack.
-- Slots: slot-2 (w14/fu-75), slot-3 (detached b5a92b3), slot-11 (w14/fu-74), slot-12 (wave/w14); all clean, no background jobs. Old slots 4-10 still hold old branches (not mine to remove).
-- Leftovers: .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). About 70 loose old logs and handoffs in .claude/worktrees/. No locks, no broken entries.
-- Next: nothing queued; wait for the next job.
+- **Main: master = code 0b902c9** (board/resume commits after it). Last gate on main EXIT 0 at b5a92b3 (w14). Nothing of w15 on master yet.
+- **wave/w15** = merged rc-1..rc-8 (rc-5 dropped, grandfather). Head 2159643 before the master merge; checked out in slot-12. Gate for wave/w15: see the line below (filled when it ends). Push on: push wave/w15 after the gate, never master.
+- **Owner answers (binding):** inb_70e19d09 block reforge and rebirth at the cap until a higher-level weapon is equipped; inb_c07f9729 grandfather (existing stars kept, only new ones blocked).
+- **Shots:** docs/qa/reforge-cap/before and after (12 each, README.md pairs them). PM opened all 8 non-390 after shots: no errors, overlaps or duplicate text. 390x844 shots show only the app's "needs a wider window" message (app refuses < 900px). tools/audit/reforge-cap/shoot.mjs <outDir> reruns them.
+- **Gate:** (pending)
+- **Next:** gate, push, report ready-to-merge; on "merge approved for w15" call fast_forward, then record main gate = wave gate, set goal g-reforge-cap done (doneCommit, changed, tryIt), wave done.
+- **Paused lanes:** none. No background jobs. Slots 2, 3 on branches w15/rc-6, w15/rc-8c (merged); slot-11 w14/fu-74; slot-12 wave/w15; all clean. Old slots 1, 4-10 hold old branches (not mine).
+- **Leftovers:** .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). No locks, no broken entries. An `ng serve --port 4210` (pid 4376) runs from the main checkout; not started by this PM.
