@@ -5,7 +5,14 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w14 DONE, on master (2026-10-21). START HERE
+## Breakdown g-reforge-cap (og_d3193e7b) committed, awaiting approval (2026-10-21). START HERE
+
+- Goal g-reforge-cap: max Mythic stars = floor(item level / 10) (owner rule). Wave w15 (planned): rc-1..rc-8, all `proposed`; nothing started.
+- Lanes planned: rc-1+rc-2 (item model + player-management), rc-3+rc-4 (player-stats + rebirth-preview UI), rc-5 (save clamp in deserializeItem, waits on the owner answer), rc-6 (simulation), rc-7 before shots (can start at once), rc-8 after shots.
+- Open question to Jarvis: clamp over-cap stars in existing saves (takes power) vs grandfather.
+- Master unchanged at 0b902c9 code (gate EXIT 0 at b5a92b3); w14 block below still holds for slots and leftovers.
+
+## w14 DONE, on master (2026-10-21)
 
 - **Main: master = 0b902c9** (fast-forwarded from wave/w14; pushed by the station). Code commit gated: EXIT 0 at b5a92b343b4f30d6431c1332673c347d2851cc0e (run 29c11223); docs-only tip 482406b EXIT 0 (run 05927396); e2e layout.spec 57 passed. Code on master = w14 (fu-72, fu-74, fu-75).
 - Board: w14 done; fu-72, fu-74, fu-75 done. Goal g-audit left open (Jarvis decides). No other approved work.

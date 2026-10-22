@@ -49,6 +49,11 @@
       "doneCommit": "328872045b5d690c297ad00a0b9685ff45a88577",
       "changed": "\"Your odds\" now always sits on its own row under the enemy line, in the same place every fight and at every window size; long monster names shorten with \"...\" (full name on hover).",
       "tryIt": "Combat page at 1280 or 1366 wide: watch several fights; the Your odds row stays put. Before/after in docs/qa/odds-wrap/README.md."
+    },
+    {
+      "id": "g-reforge-cap",
+      "title": "Owner goal og_d3193e7b: Mythic star reforge cap by item level (max stars = floor(item level / 10))",
+      "status": "open"
     }
   ],
   "waves": [
@@ -148,6 +153,12 @@
       "goalId": "g-audit",
       "index": 15,
       "status": "done"
+    },
+    {
+      "id": "w15",
+      "goalId": "g-reforge-cap",
+      "index": 16,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -1992,6 +2003,128 @@
       "status": "done",
       "proposedBy": "pm",
       "notes": "Seen in fu-73 after shots (Temp/fu73/after 1280, 1366, 1920). Pre-existing. Proposed via propose_followup. APPROVED by Jarvis dec_cd8a0130 (w14 alongside fu-74). Shots before/after at 1280, 1920, 2560 with the banner showing; names readable; each after shot opened. OWNS path corrected to src/app/components/combat-fx/fx-banner/** per brief (Jarvis, 21 Oct). Lane launched 21 Oct by w14 PM (slot-2, w14/fu-75). DONE 21 Oct: merged into wave/w14; gate EXIT 0 at b5a92b3."
+    },
+    {
+      "id": "rc-1",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "Cap rule: maxReforgeRank(itemLevel) = floor(level / 10), exported from the item model, plus an Item getter for it",
+      "owns": [
+        "src/app/models/item.model.ts",
+        "src/app/models/reforge.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Owner rule, decided: max Mythic stars = floor(item level / 10) (a level 3 weapon caps at plain Mythic, level 25 at Mythic 2 stars). One pure helper (floor of a non-negative level, 0 for bad input) + Item.reforgeCap getter; reforgeMultiplier and tierLabel unchanged (stored data stays the truth; the clamp lives in rc-2 and rc-5). Unit tests in reforge.spec.ts: levels 0, 3, 9, 10, 19, 20, 200. Sonnet medium; same lane as rc-2."
+    },
+    {
+      "id": "rc-2",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "Reforge logic: block reforging a Mythic weapon at its star cap; expose the cap to the UI",
+      "owns": [
+        "src/app/services/player-management.service.ts",
+        "src/app/services/player-management*.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "rc-1"
+      ],
+      "notes": "canUpgradeWeapon is false when the main hand is Mythic and reforgeRank >= maxReforgeRank(level) (rarity promotions below Mythic unaffected). New getters: reforgeRankCap (main hand cap) and reforgeCapped (true when blocked by the cap, not by level). nextWeaponTier returns null when capped; buildRebirthPreview still returns a preview with unlocked false so the modal can say why. upgradeWeapon never raises the rank past the cap even if called directly (combat-manager performRebirth, sim). Next-goal \"Reforge available\" and the wall advisor follow canUpgradeWeapon / preview.unlocked, so they need no change. Specs: cap reached, blocked, preview locked, non-Mythic still promotes, upgradeWeapon guard. Other specs that break (records, achievement, wall-advisor, combat-manager) are not owned: hand back naming them. Sonnet medium."
+    },
+    {
+      "id": "rc-3",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "Reforge button (player stats): show the star cap and the blocked state with its reason",
+      "owns": [
+        "src/app/components/player-stats/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "rc-2"
+      ],
+      "notes": "When reforgeCapped: button stays visible but locked, text like \"Star cap reached (Mythic N stars)\" and title \"Item level L allows at most N stars; equip a level (N+1)*10+ weapon to reforge further\". When not capped and Mythic: the \"-> Mythic N stars\" hint also shows \"max N\" for the weapon. No layout shift (the space is reserved today). Component spec for both states. Sonnet medium."
+    },
+    {
+      "id": "rc-4",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "Reforge modal (rebirth preview): show the cap and explain the capped lock",
+      "owns": [
+        "src/app/components/rebirth-preview/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "rc-2"
+      ],
+      "notes": "Show \"Star cap for this weapon: N (item level L / 10)\" in the modal; when capped, the locked button and an explanation line say a higher-level weapon is needed (not more levels). Uses PlayerManagementService.reforgeRankCap / reforgeCapped (rc-2); rebirth-preview.model.ts is not touched. Component spec. Sonnet medium; same lane as rc-3."
+    },
+    {
+      "id": "rc-5",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "Existing saves: apply the cap to items already past it on load",
+      "owns": [
+        "src/app/utils/item-serialization.ts",
+        "src/app/utils/item-serialization.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "rc-1"
+      ],
+      "notes": "WAITS ON THE OWNER ANSWER (question sent with the breakdown; it takes power from the player). Proposed: clamp reforgeRank to maxReforgeRank(level) in deserializeItem, the one path every saved item loads through (equipped set via game-save.service, set vault via set-vault.model); idempotent, no save version bump; next autosave writes the clamped value. Records (highest reforge rank), achievements and the relic second-slot unlock stay as earned. If the owner picks grandfather, this task is dropped. Specs: over-cap item clamps, legal item unchanged, absent rank stays 0. Sonnet medium."
+    },
+    {
+      "id": "rc-6",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "Simulation: legal starter weapon for startReforgeRank and reforge-loop report under the cap",
+      "owns": [
+        "src/app/simulation/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "rc-2"
+      ],
+      "notes": "createPlayer builds a level-3 starter with startReforgeRank stars, which is now over the cap: make the starter level max(3, rank*10) (or clamp, lane decides and says why). The sim rebirths through PlayerManagementService, so a capped weapon now blocks rebirth: check reforgeLoop (balance-report REFORGE LOOP, ranks 6) and sim-engine.spec still mean something, adjust their setup or expectations, and say in the handoff how the loop numbers moved. Sonnet medium (high if the loop report needs rework)."
+    },
+    {
+      "id": "rc-7",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "Before shots of the reforge UI (button and modal, a Mythic weapon past the cap) at master",
+      "owns": [
+        "tools/audit/reforge-cap/**",
+        "docs/qa/reforge-cap/before/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "No .jarvis/ui.json, so review_shots is not available: headless Playwright script (no window; dev server and browser started and stopped by PID) that injects a save with a level-3 Mythic 20-star weapon and one legal Mythic weapon, then shoots the Reforge button and the open Reforge modal at 390x844, 1280x720, 1920x1080. Run in a detached slot at master 7adf6b6. Can start at once, no code dependency. Sonnet medium."
+    },
+    {
+      "id": "rc-8",
+      "waveId": "w15",
+      "goalId": "g-reforge-cap",
+      "title": "After shots of the reforge UI at the wave head, paired with the before shots",
+      "owns": [
+        "docs/qa/reforge-cap/after/**",
+        "docs/qa/reforge-cap/README.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "rc-3",
+        "rc-4",
+        "rc-5",
+        "rc-7"
+      ],
+      "notes": "Rerun tools/audit/reforge-cap at the wave/w15 head (same saves and sizes); README with before/after pairs and what changed (cap shown, capped lock, the over-cap save clamped if rc-5 lands). PM opens every after shot before ready-to-merge. Sonnet medium."
     }
   ]
 }
