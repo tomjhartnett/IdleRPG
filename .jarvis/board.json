@@ -2013,9 +2013,9 @@
         "src/app/models/item.model.ts",
         "src/app/models/reforge.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Owner rule, decided: max Mythic stars = floor(item level / 10) (a level 3 weapon caps at plain Mythic, level 25 at Mythic 2 stars). One pure helper (floor of a non-negative level, 0 for bad input) + Item.reforgeCap getter; reforgeMultiplier and tierLabel unchanged (stored data stays the truth; the clamp lives in rc-2 and rc-5). Unit tests in reforge.spec.ts: levels 0, 3, 9, 10, 19, 20, 200. Sonnet medium; same lane as rc-2. Owner fast-track, approved. Jarvis dec_1a7119e1."
+      "notes": "Owner rule, decided: max Mythic stars = floor(item level / 10) (a level 3 weapon caps at plain Mythic, level 25 at Mythic 2 stars). One pure helper (floor of a non-negative level, 0 for bad input) + Item.reforgeCap getter; reforgeMultiplier and tierLabel unchanged (stored data stays the truth; the clamp lives in rc-2 and rc-5). Unit tests in reforge.spec.ts: levels 0, 3, 9, 10, 19, 20, 200. Sonnet medium; same lane as rc-2. Owner fast-track, approved. Jarvis dec_1a7119e1. DONE 21 Oct: merged into wave/w15 at 28ddfa0 (slot-2, w15/rc-1)."
     },
     {
       "id": "rc-2",
@@ -2026,12 +2026,12 @@
         "src/app/services/player-management.service.ts",
         "src/app/services/player-management*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "rc-1"
       ],
-      "notes": "canUpgradeWeapon is false when the main hand is Mythic and reforgeRank >= maxReforgeRank(level) (rarity promotions below Mythic unaffected). New getters: reforgeRankCap (main hand cap) and reforgeCapped (true when blocked by the cap, not by level). nextWeaponTier returns null when capped; buildRebirthPreview still returns a preview with unlocked false so the modal can say why. upgradeWeapon never raises the rank past the cap even if called directly (combat-manager performRebirth, sim). Next-goal \"Reforge available\" and the wall advisor follow canUpgradeWeapon / preview.unlocked, so they need no change. Specs: cap reached, blocked, preview locked, non-Mythic still promotes, upgradeWeapon guard. Other specs that break (records, achievement, wall-advisor, combat-manager) are not owned: hand back naming them. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\"."
+      "notes": "canUpgradeWeapon is false when the main hand is Mythic and reforgeRank >= maxReforgeRank(level) (rarity promotions below Mythic unaffected). New getters: reforgeRankCap (main hand cap) and reforgeCapped (true when blocked by the cap, not by level). nextWeaponTier returns null when capped; buildRebirthPreview still returns a preview with unlocked false so the modal can say why. upgradeWeapon never raises the rank past the cap even if called directly (combat-manager performRebirth, sim). Next-goal \"Reforge available\" and the wall advisor follow canUpgradeWeapon / preview.unlocked, so they need no change. Specs: cap reached, blocked, preview locked, non-Mythic still promotes, upgradeWeapon guard. Other specs that break (records, achievement, wall-advisor, combat-manager) are not owned: hand back naming them. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\". Grandfathered over-cap weapons (rank > cap) are blocked too (rank >= cap). Lane launched 21 Oct (slot-2, w15/rc-2)."
     },
     {
       "id": "rc-3",
@@ -2072,12 +2072,12 @@
         "src/app/utils/item-serialization.ts",
         "src/app/utils/item-serialization.spec.ts"
       ],
-      "status": "parked",
+      "status": "dropped",
       "proposedBy": "owner",
       "after": [
         "rc-1"
       ],
-      "notes": "WAITS ON THE OWNER ANSWER (question sent with the breakdown; it takes power from the player). Proposed: clamp reforgeRank to maxReforgeRank(level) in deserializeItem, the one path every saved item loads through (equipped set via game-save.service, set vault via set-vault.model); idempotent, no save version bump; next autosave writes the clamped value. Records (highest reforge rank), achievements and the relic second-slot unlock stay as earned. If the owner picks grandfather, this task is dropped. Specs: over-cap item clamps, legal item unchanged, absent rank stays 0. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_c07f9729 (save clamp)."
+      "notes": "WAITS ON THE OWNER ANSWER (question sent with the breakdown; it takes power from the player). Proposed: clamp reforgeRank to maxReforgeRank(level) in deserializeItem, the one path every saved item loads through (equipped set via game-save.service, set vault via set-vault.model); idempotent, no save version bump; next autosave writes the clamped value. Records (highest reforge rank), achievements and the relic second-slot unlock stay as earned. If the owner picks grandfather, this task is dropped. Specs: over-cap item clamps, legal item unchanged, absent rank stays 0. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_c07f9729 (save clamp). DROPPED: owner answer inb_c07f9729, word for word: \"Grandfather: keep existing stars, only block new ones\". As planned, grandfather drops this task."
     },
     {
       "id": "rc-6",
@@ -2105,7 +2105,7 @@
       ],
       "status": "running",
       "proposedBy": "owner",
-      "notes": "No .jarvis/ui.json, so review_shots is not available: headless Playwright script (no window; dev server and browser started and stopped by PID) that injects a save with a level-3 Mythic 20-star weapon and one legal Mythic weapon, then shoots the Reforge button and the open Reforge modal at 390x844, 1280x720, 1920x1080. Run in a detached slot at master 7adf6b6. Can start at once, no code dependency. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1."
+      "notes": "No .jarvis/ui.json, so review_shots is not available: headless Playwright script (no window; dev server and browser started and stopped by PID) that injects a save with a level-3 Mythic 20-star weapon and one legal Mythic weapon, then shoots the Reforge button and the open Reforge modal at 390x844, 1280x720, 1920x1080. Run in a detached slot at master 7adf6b6. Can start at once, no code dependency. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. Lane launched 21 Oct (slot-3, w15/rc-7)."
     },
     {
       "id": "rc-8",
@@ -2121,10 +2121,9 @@
       "after": [
         "rc-3",
         "rc-4",
-        "rc-5",
         "rc-7"
       ],
-      "notes": "Rerun tools/audit/reforge-cap at the wave/w15 head (same saves and sizes); README with before/after pairs and what changed (cap shown, capped lock, the over-cap save clamped if rc-5 lands). PM opens every after shot before ready-to-merge. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1."
+      "notes": "Rerun tools/audit/reforge-cap at the wave/w15 head (same saves and sizes); README with before/after pairs and what changed (cap shown, capped lock, the over-cap save clamped if rc-5 lands). PM opens every after shot before ready-to-merge. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. rc-5 dropped (grandfather): after shots show an over-cap save keeps its stars and is blocked."
     }
   ]
 }
