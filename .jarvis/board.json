@@ -2026,12 +2026,12 @@
         "src/app/services/player-management.service.ts",
         "src/app/services/player-management*.spec.ts"
       ],
-      "status": "running",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "rc-1"
       ],
-      "notes": "canUpgradeWeapon is false when the main hand is Mythic and reforgeRank >= maxReforgeRank(level) (rarity promotions below Mythic unaffected). New getters: reforgeRankCap (main hand cap) and reforgeCapped (true when blocked by the cap, not by level). nextWeaponTier returns null when capped; buildRebirthPreview still returns a preview with unlocked false so the modal can say why. upgradeWeapon never raises the rank past the cap even if called directly (combat-manager performRebirth, sim). Next-goal \"Reforge available\" and the wall advisor follow canUpgradeWeapon / preview.unlocked, so they need no change. Specs: cap reached, blocked, preview locked, non-Mythic still promotes, upgradeWeapon guard. Other specs that break (records, achievement, wall-advisor, combat-manager) are not owned: hand back naming them. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\". Grandfathered over-cap weapons (rank > cap) are blocked too (rank >= cap). Lane launched 21 Oct (slot-2, w15/rc-2)."
+      "notes": "canUpgradeWeapon is false when the main hand is Mythic and reforgeRank >= maxReforgeRank(level) (rarity promotions below Mythic unaffected). New getters: reforgeRankCap (main hand cap) and reforgeCapped (true when blocked by the cap, not by level). nextWeaponTier returns null when capped; buildRebirthPreview still returns a preview with unlocked false so the modal can say why. upgradeWeapon never raises the rank past the cap even if called directly (combat-manager performRebirth, sim). Next-goal \"Reforge available\" and the wall advisor follow canUpgradeWeapon / preview.unlocked, so they need no change. Specs: cap reached, blocked, preview locked, non-Mythic still promotes, upgradeWeapon guard. Other specs that break (records, achievement, wall-advisor, combat-manager) are not owned: hand back naming them. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. PARKED: waits on the owner decision inb_70e19d09 (reforge/rebirth at the cap). UNPARKED: owner answer inb_70e19d09, word for word: \"Block reforge and rebirth at the cap until you equip a higher-level weapon (new drops start at 0 stars, as today)\". Grandfathered over-cap weapons (rank > cap) are blocked too (rank >= cap). Lane launched 21 Oct (slot-2, w15/rc-2). Not launched (RAM under 10%); redeploy stop 21 Oct, relaunch from handoff."
     },
     {
       "id": "rc-3",
@@ -2103,9 +2103,9 @@
         "tools/audit/reforge-cap/**",
         "docs/qa/reforge-cap/before/**"
       ],
-      "status": "running",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "No .jarvis/ui.json, so review_shots is not available: headless Playwright script (no window; dev server and browser started and stopped by PID) that injects a save with a level-3 Mythic 20-star weapon and one legal Mythic weapon, then shoots the Reforge button and the open Reforge modal at 390x844, 1280x720, 1920x1080. Run in a detached slot at master 7adf6b6. Can start at once, no code dependency. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. Lane launched 21 Oct (slot-3, w15/rc-7)."
+      "notes": "No .jarvis/ui.json, so review_shots is not available: headless Playwright script (no window; dev server and browser started and stopped by PID) that injects a save with a level-3 Mythic 20-star weapon and one legal Mythic weapon, then shoots the Reforge button and the open Reforge modal at 390x844, 1280x720, 1920x1080. Run in a detached slot at master 7adf6b6. Can start at once, no code dependency. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. Lane launched 21 Oct (slot-3, w15/rc-7). Not launched (RAM under 10%); redeploy stop 21 Oct, relaunch from handoff."
     },
     {
       "id": "rc-8",

@@ -1,5 +1,21 @@
 # Resume archive (older PM handoffs, newest first)
 
+## Breakdown g-reforge-cap (og_d3193e7b) committed, awaiting approval (2026-10-21).
+
+- Goal g-reforge-cap: max Mythic stars = floor(item level / 10) (owner rule). Wave w15 (planned): rc-1..rc-8, all `proposed`; nothing started.
+- Lanes planned: rc-1+rc-2 (item model + player-management), rc-3+rc-4 (player-stats + rebirth-preview UI), rc-5 (save clamp in deserializeItem, waits on the owner answer), rc-6 (simulation), rc-7 before shots (can start at once), rc-8 after shots.
+- Open question to Jarvis: clamp over-cap stars in existing saves (takes power) vs grandfather.
+- Master unchanged at 0b902c9 code (gate EXIT 0 at b5a92b3); w14 block below still holds for slots and leftovers.
+
+## w14 DONE, on master (2026-10-21)
+
+- **Main: master = 0b902c9** (fast-forwarded from wave/w14; pushed by the station). Code commit gated: EXIT 0 at b5a92b343b4f30d6431c1332673c347d2851cc0e (run 29c11223); docs-only tip 482406b EXIT 0 (run 05927396); e2e layout.spec 57 passed. Code on master = w14 (fu-72, fu-74, fu-75).
+- Board: w14 done; fu-72, fu-74, fu-75 done. Goal g-audit left open (Jarvis decides). No other approved work.
+- Known trade-off (fu-75): the FX banner briefly covers the filter panel's Prioritise row at 1280x720 and in the 900 stack.
+- Slots: slot-2 (w14/fu-75), slot-3 (detached b5a92b3), slot-11 (w14/fu-74), slot-12 (wave/w14); all clean, no background jobs. Old slots 4-10 still hold old branches (not mine to remove).
+- Leftovers: .claude/worktrees/fu-48d-shots (orphan, station disk sweep; do not touch). About 70 loose old logs and handoffs in .claude/worktrees/. No locks, no broken entries.
+- Next: nothing queued; wait for the next job.
+
 ## w13 ON MAIN; handoff to fresh w14 PM (2026-10-21). START HERE
 
 - **Main: master = ad45c92 (w13)**, fast-forwarded (station tool) from 46b1733. Gate EXIT 0 at ad45c928c58684b0009e25c00d4c7845c9af188d (run 02f9494a), the wave/w13 gate (no second gate). w13 = fu-48d (CSS tokens) + fu-73 (achievement toast at the bottom of the centre column; bottom-right at <=1100px).
