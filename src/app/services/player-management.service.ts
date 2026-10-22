@@ -1,6 +1,6 @@
 import { researchCost } from '../engine/economy';
 import { Injectable } from '@angular/core';
-import {Item, Weapon, nextRarity} from "../models/item.model";
+import {Item, Weapon, nextRarity, maxReforgeRank} from "../models/item.model";
 import {MONSTER_AFFIX_BONUSES, MonsterBonus, Player} from "../models/entity.model";
 import {InventorySet} from "../models/inventory-set.model";
 import {ItemGeneratorService} from "./item-generator.service";
@@ -134,7 +134,22 @@ export class PlayerManagementService {
    */
   get canUpgradeWeapon(): boolean {
     const weapon = this.player.inventorySet.slots.get('Main Hand');
-    return !!weapon && this.player.level >= weapon.level;
+    return !!weapon && this.player.level >= weapon.level && !this.reforgeCapped;
+  }
+
+  /** Max Mythic stars the main-hand weapon can hold (floor(level / 10)); 0 with no weapon. */
+  get reforgeRankCap(): number {
+    const weapon = this.player.inventorySet.slots.get('Main Hand');
+    return weapon ? maxReforgeRank(weapon.level) : 0;
+  }
+
+  /**
+   * True when the main-hand weapon is Mythic and at (or over, grandfathered) its star cap,
+   * so reforging is blocked until a higher-level weapon is equipped.
+   */
+  get reforgeCapped(): boolean {
+    const weapon = this.player.inventorySet.slots.get('Main Hand');
+    return !!weapon && !nextRarity(weapon.rarity) && weapon.reforgeRank >= maxReforgeRank(weapon.level);
   }
 
   /** Player level required before the next Reforge and Rebirth unlocks. */
@@ -151,7 +166,7 @@ export class PlayerManagementService {
   /** What the next Reforge and Rebirth would promote the weapon to. */
   get nextWeaponTier(): { rarity: Item['rarity'], reforgeRank: number, label: string } | null {
     const weapon = this.player.inventorySet.slots.get('Main Hand');
-    if (!weapon) return null;
+    if (!weapon || this.reforgeCapped) return null;
 
     const next = nextRarity(weapon.rarity);
     if (next) {
@@ -183,8 +198,9 @@ export class PlayerManagementService {
     previousRunSeconds: number | null
   ): RebirthPreview | null {
     const weapon = this.playerSet.slots.get('Main Hand') as Weapon | undefined;
-    const nextTier = this.nextWeaponTier;
-    if (!weapon || !nextTier) return null;
+    if (!weapon) return null;
+    // At the star cap there is no next tier: show the current one so the modal can say why it is locked.
+    const nextTier = this.nextWeaponTier ?? { rarity: weapon.rarity, reforgeRank: weapon.reforgeRank, label: `Mythic ★${weapon.reforgeRank}` };
 
     const bonusStartingLevels = this.rebirthBonusLevels(Math.max(previousPeakLevel, this.player.level));
     const projectedStartingLevel = 1 + bonusStartingLevels;
@@ -454,7 +470,8 @@ export class PlayerManagementService {
 
   upgradeWeapon() {
     const oldWeapon = this.playerSet.slots.get('Main Hand');
-    if(oldWeapon) {
+    // Never raise the rank past the cap, even when called directly (combat-manager, sim).
+    if(oldWeapon && !this.reforgeCapped) {
       const oldRarity = oldWeapon.rarity;
 
       // Climb the rarity ladder while there is ladder left; once the weapon is Mythic,

@@ -598,6 +598,63 @@ describe('PlayerManagementService', () => {
       service.player.inventorySet.addItem(weapon);
       expect(service.canUpgradeWeapon).toBe(true);
     });
+
+    describe('reforge star cap', () => {
+      const mythicAt = (level: number, rank: number) => {
+        const w = itemGenerator.generateItem(level, 'Mythic', 'Main Hand');
+        w.reforgeRank = rank;
+        service.player.inventorySet.addItem(w);
+        return w;
+      };
+
+      it('allows reforge below the cap and exposes the cap', () => {
+        service.player.level = 100;
+        mythicAt(50, 4);
+        expect(service.reforgeRankCap).toBe(5);
+        expect(service.reforgeCapped).toBe(false);
+        expect(service.canUpgradeWeapon).toBe(true);
+      });
+
+      it('blocks reforge at the cap', () => {
+        service.player.level = 100;
+        mythicAt(50, 5);
+        expect(service.reforgeCapped).toBe(true);
+        expect(service.canUpgradeWeapon).toBe(false);
+        expect(service.nextWeaponTier).toBeNull();
+      });
+
+      it('blocks an over-cap grandfathered weapon and keeps its stars', () => {
+        service.player.level = 100;
+        mythicAt(50, 9);
+        expect(service.canUpgradeWeapon).toBe(false);
+        service.upgradeWeapon();
+        expect(service.playerSet.slots.get('Main Hand')!.reforgeRank).toBe(9);
+      });
+
+      it('still builds a locked preview at the cap', () => {
+        service.player.level = 100;
+        mythicAt(50, 5);
+        const preview = service.buildRebirthPreview(10, 60);
+        expect(preview).toBeTruthy();
+        expect(preview!.unlocked).toBe(false);
+      });
+
+      it('upgradeWeapon never raises the rank past the cap', () => {
+        service.player.level = 100;
+        mythicAt(50, 5);
+        service.upgradeWeapon();
+        expect(service.playerSet.slots.get('Main Hand')!.reforgeRank).toBe(5);
+      });
+
+      it('non-Mythic weapons still promote regardless of cap', () => {
+        service.player.level = 100;
+        const w = itemGenerator.generateItem(5, 'Legendary', 'Main Hand');
+        service.player.inventorySet.addItem(w);
+        expect(service.reforgeCapped).toBe(false);
+        expect(service.canUpgradeWeapon).toBe(true);
+        expect(service.nextWeaponTier?.label).toBe('Mythic');
+      });
+    });
   });
 
   describe('Player properties', () => {
