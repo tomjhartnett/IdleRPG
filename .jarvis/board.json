@@ -2087,12 +2087,12 @@
       "owns": [
         "src/app/simulation/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "rc-2"
       ],
-      "notes": "createPlayer builds a level-3 starter with startReforgeRank stars, which is now over the cap: make the starter level max(3, rank*10) (or clamp, lane decides and says why). The sim rebirths through PlayerManagementService, so a capped weapon now blocks rebirth: check reforgeLoop (balance-report REFORGE LOOP, ranks 6) and sim-engine.spec still mean something, adjust their setup or expectations, and say in the handoff how the loop numbers moved. Sonnet medium (high if the loop report needs rework). Owner fast-track, approved. Jarvis dec_1a7119e1. Lane launched 21 Oct (slot-2, w15/rc-6)."
+      "notes": "createPlayer builds a level-3 starter with startReforgeRank stars, which is now over the cap: make the starter level max(3, rank*10) (or clamp, lane decides and says why). The sim rebirths through PlayerManagementService, so a capped weapon now blocks rebirth: check reforgeLoop (balance-report REFORGE LOOP, ranks 6) and sim-engine.spec still mean something, adjust their setup or expectations, and say in the handoff how the loop numbers moved. Sonnet medium (high if the loop report needs rework). Owner fast-track, approved. Jarvis dec_1a7119e1. Lane launched 21 Oct (slot-2, w15/rc-6). DONE 21 Oct: merged into wave/w15 at 578b9ce (w15/rc-6): starter level (rank+1)*10; ramp spec expects one reforge; reforge-loop wall medians 100/100/175/175/175/200, seed 2 dead-ends at rank 3."
     },
     {
       "id": "rc-7",
@@ -2123,7 +2123,7 @@
         "rc-4",
         "rc-7"
       ],
-      "notes": "Rerun tools/audit/reforge-cap at the wave/w15 head (same saves and sizes); README with before/after pairs and what changed (cap shown, capped lock, the over-cap save clamped if rc-5 lands). PM opens every after shot before ready-to-merge. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. rc-5 dropped (grandfather): after shots show an over-cap save keeps its stars and is blocked. Lane launched 21 Oct (slot-3, w15/rc-8)."
+      "notes": "Rerun tools/audit/reforge-cap at the wave/w15 head (same saves and sizes); README with before/after pairs and what changed (cap shown, capped lock, the over-cap save clamped if rc-5 lands). PM opens every after shot before ready-to-merge. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. rc-5 dropped (grandfather): after shots show an over-cap save keeps its stars and is blocked. Lane launched 21 Oct (slot-3, w15/rc-8). First shots merged 81e9ae3; PM found two modal wording problems (locked-why shown at the cap, \"item level 30 / 10\"); fix + reshoot lane w15/rc-4b launched in slot-3."
     }
   ]
 }
