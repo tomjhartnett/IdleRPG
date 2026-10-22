@@ -5,7 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { openGame, root, ROOT } from "../lib.mjs";
+import { openGame, root, ROOT, CM } from "../lib.mjs";
 
 const args = process.argv.slice(2);
 const outDir = resolve(
@@ -29,6 +29,14 @@ for (const [name, w] of Object.entries(SAVES)) {
   for (const size of SIZES) {
     const g = await openGame({ state: "late", viewport: "1280x720", outDir });
     try {
+      // Root cause of the old flake: combat keeps running in the live game and the 'late' state auto-equips upgrades,
+      // so a drop (a level-400 Epic) replaced the injected level-3 Mythic weapon before the shot. Halt combat and turn
+      // auto-equip off before touching the weapon, then verify the weapon is still the injected one before every shot.
+      await g.ev(`(() => {
+        const cm = ${CM};
+        cm.isPaused = true;
+        cm.itemFilterService.setAutoEquip(false);
+      })()`);
       const info = await g.ev(`(() => {
         const pm = ${ROOT}.playerManagerService;
         const slot = pm.player.inventorySet.slots.get('Main Hand');
@@ -37,6 +45,23 @@ for (const [name, w] of Object.entries(SAVES)) {
         return JSON.stringify({ name: it.name, rarity: it.rarity, level: it.level, stars: it.reforgeRank, canUpgrade: pm.canUpgradeWeapon, req: pm.reforgeRequiredLevel, playerLevel: pm.player.level });
       })()`);
       console.log(name, size, info);
+      const verify = async (when) => {
+        const cur = JSON.parse(
+          await g.ev(`(() => {
+            const it = ${ROOT}.playerManagerService.player.inventorySet.slots.get('Main Hand');
+            return JSON.stringify({ rarity: it.rarity, level: it.level, stars: it.reforgeRank });
+          })()`),
+        );
+        if (
+          cur.rarity !== "Mythic" ||
+          cur.level !== w.level ||
+          cur.stars !== w.stars
+        )
+          throw new Error(
+            `${name} ${size} ${when}: main hand is ${JSON.stringify(cur)}, expected Mythic level ${w.level} ${w.stars} stars; not shooting a wrong state`,
+          );
+      };
+      await verify("after injection");
       await g.sleep(800); // let change detection refresh the stats panel
       await g.resize(size);
       await g.sleep(500);
@@ -45,6 +70,7 @@ for (const [name, w] of Object.entries(SAVES)) {
       if (narrow) console.log("  Reforge button not visible at", size);
       else await btn.scrollIntoViewIfNeeded();
       await g.sleep(300);
+      await verify("before button shot");
       await g.shot(
         `${name}-button-${size}`,
         narrow ? {} : { selector: "app-player-stats" },
@@ -56,6 +82,7 @@ for (const [name, w] of Object.entries(SAVES)) {
       await btn.click();
       await g.page.waitForSelector("#rebirth-title", { timeout: 8000 });
       await g.sleep(500);
+      await verify("before modal shot");
       await g.shot(`${name}-modal-${size}`);
       const errs = g.consoleErrors();
       if (errs.length) console.log("  console errors:", errs.slice(0, 3));

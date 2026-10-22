@@ -30,10 +30,10 @@ Player level 420 ("late" audit state).
 - The 390x844 shots show only the app's "This game needs a wider window ... at least 900 px" message, because the app refuses widths under 900 px. They carry no reforge UI, before or after.
 - The button shots are crops of the stats panel (300 px wide), not full viewport.
 
-## Observations (re-shot after the modal wording fix; all 8 non-390 after PNGs opened)
+## Observations (re-shot with the deterministic script; all 8 non-390 after PNGs opened; script run twice, 1280x720 identical in content)
 
-- Fixes visible in the capped modals: at-cap-modal-1280x720, at-cap-modal-1920x1080 and over-cap-modal-1920x1080 show the "NOT AVAILABLE YET" notice with only the star-cap sentence (the "Without that, you could reforge over and over..." paragraph is gone), and the cap note reads "Star cap for this weapon: 3 (item level 30, one star per 10 levels)" (over-cap: "0 (item level 3, one star per 10 levels)"). No overlap or duplicate text.
-- Body scrolls under the footer at 1280x720 (Previous best / Estimated recovery rows are cut at the footer edge), as before.
-- Button shots: at-cap-button-1280x720 and at-cap-button-1920x1080 show the disabled "Star cap reached (Mythic 3 stars)"; over-cap-button-1920x1080 shows "Star cap reached (Mythic 20 stars)". The 1280x720 crops cut the panel text at the crop edge (HP row clipped), as before.
-- STALE: over-cap-modal-1280x720 and over-cap-button-1280x720 are kept from the previous shoot (old wording, pre-fix). Three re-runs of the script produced a different save at that size (the game auto-equipped a drop: an uncapped Epic weapon, Reforge enabled), so those shots did not show the over-cap state. The script is unchanged; re-run it until the over-cap 1280 pair shows "Star cap reached (Mythic 20 stars)" to refresh them.
+- Over-cap (level 3, 20 stars): both 1280x720 shots show the injected Mythic weapon. Button area reads "Star cap reached (Mythic 20 stars)"; the modal shows the "NOT AVAILABLE YET" notice with only the star-cap sentence (no "Without that, you could reforge over and over..." paragraph), "Mythic ★20 -> Mythic ★20", "Star cap for this weapon: 0 (item level 3, one star per 10 levels)" and the locked "Locked: star cap reached" button. The 1920x1080 shots match.
+- At-cap (level 30, 3 stars): "Star cap reached (Mythic 3 stars)", modal cap note "3 (item level 30, one star per 10 levels)", same notice and locked button, at 1280x720 and 1920x1080.
+- Body scrolls under the footer at 1280x720 (Previous best / Estimated recovery rows are cut at the footer edge). The 1280x720 button crops cut the panel text at the crop edge (HP row clipped).
+- Script fix: the old flake was a drop auto-equipped by the running combat replacing the injected weapon. The script now pauses combat and turns auto-equip off before injecting, and throws if the main hand is not the injected Mythic weapon before any shot.
 - All four 390x844 shots: only the "needs a wider window" message; no error, nothing else on screen. The script prints "Reforge button not visible at 390x844" for the two button shots (expected).
