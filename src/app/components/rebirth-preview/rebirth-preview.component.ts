@@ -58,6 +58,15 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
     return this.preview !== null;
   }
 
+  /** True when the main-hand weapon is at its star cap (a higher-level weapon is needed). */
+  get reforgeCapped(): boolean {
+    return !!this.playerService.reforgeCapped;
+  }
+
+  get reforgeRankCap(): number {
+    return this.playerService.reforgeRankCap ?? 0;
+  }
+
   get canRebirth(): boolean {
     return this.playerService.canUpgradeWeapon;
   }

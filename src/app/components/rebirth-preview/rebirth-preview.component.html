@@ -39,7 +39,11 @@
   <!-- Locked: explain the gate rather than showing a dead button -->
   <div class="rebirth-locked" *ngIf="!preview.unlocked">
     <div class="locked-title">Not available yet</div>
-    <p>
+    <p class="star-cap-locked" data-test="star-cap-locked" *ngIf="reforgeCapped">
+      This weapon is at its star cap. Equip a higher-level weapon to reforge it further;
+      gaining more levels will not help.
+    </p>
+    <p *ngIf="!reforgeCapped">
       You have to catch up to your weapon before it can be reforged again. Your weapon is
       item level <strong>{{ preview.requiredLevel }}</strong>, so this run needs to reach
       <strong>level {{ preview.requiredLevel }}</strong> first —
@@ -64,6 +68,10 @@
       <div class="headline-value">{{ preview.nextWeaponTier }}</div>
     </div>
   </div>
+
+  <p class="star-cap-note" data-test="star-cap-note" *ngIf="preview.currentWeaponLevel !== undefined">
+    Star cap for this weapon: <strong>{{ reforgeRankCap }}</strong> (item level {{ preview.currentWeaponLevel }} / 10)
+  </p>
 
   <p class="weapon-level-note" *ngIf="preview.nextWeaponLevel !== undefined">
     The weapon keeps item level <strong>{{ preview.currentWeaponLevel }}</strong>. Reach level
@@ -134,9 +142,9 @@
     <button
       class="btn-confirm"
       [disabled]="!preview.unlocked"
-      [title]="preview.unlocked ? '' : ('Reach level ' + preview.requiredLevel + ' first')"
+      [title]="preview.unlocked ? '' : (reforgeCapped ? 'Equip a higher-level weapon to reforge further' : 'Reach level ' + preview.requiredLevel + ' first')"
       (click)="confirm()">
-      {{ preview.unlocked ? 'Reforge' : 'Locked until level ' + preview.requiredLevel }}
+      {{ preview.unlocked ? 'Reforge' : (reforgeCapped ? 'Locked: star cap reached' : 'Locked until level ' + preview.requiredLevel) }}
     </button>
   </div>
 </div>
