@@ -63,7 +63,8 @@ describe('RebirthPreviewComponent', () => {
     fx.componentInstance.open();
     fx.detectChanges();
     const el = fx.nativeElement as HTMLElement;
-    expect(el.querySelector('[data-test="star-cap-note"]')?.textContent).toContain('Star cap for this weapon: 3 (item level 35 / 10)');
+    expect(el.querySelector('[data-test="star-cap-note"]')?.textContent).toContain('Star cap for this weapon: 3 (item level 35, one star per 10 levels)');
+    expect(el.querySelector('[data-test="locked-why"]')).toBeNull();
     expect(el.querySelector('[data-test="star-cap-locked"]')?.textContent).toContain('higher-level weapon');
     const btn = el.querySelector('.btn-confirm') as HTMLButtonElement;
     expect(btn.disabled).toBeTrue();
