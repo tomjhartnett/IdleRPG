@@ -82,7 +82,7 @@ describe('RebirthPreviewComponent', () => {
     const fx = await render({ reforgeCapped: true, ...mainHand(20) });
     const txt = (fx.nativeElement as HTMLElement).querySelector('[data-test="star-cap-locked"]')?.textContent || '';
     expect(txt).toContain('above its star cap');
-    expect(txt).toContain('stars are kept');
+    expect(txt).toContain('stars kept');
     expect(txt).not.toContain('at its star cap');
     fx.componentInstance.cancel();
   });

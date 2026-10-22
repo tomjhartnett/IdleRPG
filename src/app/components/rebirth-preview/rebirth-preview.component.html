@@ -40,8 +40,9 @@
   <div class="rebirth-locked" *ngIf="!preview.unlocked">
     <div class="locked-title">Not available yet</div>
     <p class="star-cap-locked" data-test="star-cap-locked" *ngIf="reforgeCapped">
-      This weapon is at its star cap. Equip a higher-level weapon to reforge it further;
-      gaining more levels will not help.
+      <ng-container *ngIf="weaponAboveCap">This weapon is above its star cap (stars kept), equip a higher-level weapon to reforge it further.</ng-container>
+      <ng-container *ngIf="!weaponAboveCap">This weapon is at its star cap. Equip a higher-level weapon to reforge it further;
+      gaining more levels will not help.</ng-container>
     </p>
     <p *ngIf="!reforgeCapped">
       You have to catch up to your weapon before it can be reforged again. Your weapon is
@@ -57,7 +58,15 @@
   </div>
 
   <!-- The headline trade -->
-  <div class="rebirth-headline">
+  <div class="rebirth-headline" *ngIf="reforgeCapped" data-test="weapon-single">
+    <div class="headline-col">
+      <div class="headline-label">Weapon</div>
+      <div class="headline-value">{{ preview.currentWeaponTier }}</div>
+      <div class="hint" data-test="no-change">No change: star cap reached</div>
+    </div>
+  </div>
+
+  <div class="rebirth-headline" *ngIf="!reforgeCapped">
     <div class="headline-col">
       <div class="headline-label">Weapon</div>
       <div class="headline-value">{{ preview.currentWeaponTier }}</div>
@@ -79,7 +88,7 @@
     <span *ngIf="preview.weaponReinforce">Smithing +{{ preview.weaponReinforce }} is kept.</span>
   </p>
 
-  <div class="rebirth-headline">
+  <div class="rebirth-headline" *ngIf="!reforgeCapped" data-test="projected-dps">
     <div class="headline-col">
       <div class="headline-label">Starting DPS</div>
       <div class="headline-value">{{ preview.currentStartingDps | compactNumber }}</div>
