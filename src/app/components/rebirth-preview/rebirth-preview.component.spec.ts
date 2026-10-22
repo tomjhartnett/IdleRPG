@@ -38,6 +38,68 @@ describe('RebirthPreviewComponent', () => {
     expect(c.reforgeRankCap).toBe(3);
   });
 
+  async function render(extra: any, unlocked = false) {
+    const { TestBed } = await import('@angular/core/testing');
+    const { NO_ERRORS_SCHEMA } = await import('@angular/core');
+    const { PlayerManagementService } = await import('../../services/player-management.service');
+    const { CombatManagerService } = await import('../../services/combat-manager.service');
+    const { RunHistoryService } = await import('../../services/run-history.service');
+    const { CompactNumberPipe } = await import('../../pipes/compact-number.pipe');
+    const player: any = {
+      canUpgradeWeapon: unlocked, reforgeRankCap: 3,
+      buildRebirthPreview: () => ({ unlocked, currentWeaponTier: 'Mythic ★3', nextWeaponTier: 'Mythic ★4', currentWeaponLevel: 35, requiredLevel: 35, levelsRemaining: unlocked ? 0 : 2, retained: [], lost: [], currentStartingDps: 1, projectedStartingDps: 2, projectedStartingLevel: 1, bonusStartingLevels: 0, previousPeakLevel: 0, previousRunSeconds: null, estimatedRecoverySeconds: null }),
+      ...extra
+    };
+    TestBed.configureTestingModule({
+      declarations: [RebirthPreviewComponent, CompactNumberPipe],
+      providers: [
+        { provide: PlayerManagementService, useValue: player },
+        { provide: CombatManagerService, useValue: combat },
+        { provide: RunHistoryService, useValue: history }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    const fx = TestBed.createComponent(RebirthPreviewComponent);
+    fx.detectChanges();
+    fx.componentInstance.open();
+    fx.detectChanges();
+    return fx;
+  }
+  const mainHand = (rank: number) => ({ inventorySet: { slots: new Map([['Main Hand', { reforgeRank: rank }]]) } });
+
+  it('capped modal shows the weapon once, no change, no projected block', async () => {
+    const fx = await render({ reforgeCapped: true, ...mainHand(3) });
+    const el = fx.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('[data-test="weapon-single"]').length).toBe(1);
+    expect(el.textContent).not.toContain('Becomes');
+    expect(el.querySelector('[data-test="no-change"]')?.textContent).toContain('No change: star cap reached');
+    expect(el.querySelector('[data-test="projected-dps"]')).toBeNull();
+    expect(el.textContent).toContain('This weapon is at its star cap');
+    fx.componentInstance.cancel();
+  });
+
+  it('over-cap weapon gets the above-cap notice', async () => {
+    const fx = await render({ reforgeCapped: true, ...mainHand(20) });
+    const txt = (fx.nativeElement as HTMLElement).querySelector('[data-test="star-cap-locked"]')?.textContent || '';
+    expect(txt).toContain('above its star cap');
+    expect(txt).toContain('stars are kept');
+    expect(txt).not.toContain('at its star cap');
+    fx.componentInstance.cancel();
+  });
+
+  it('level-locked and unlocked modals keep the weapon trade and projection', async () => {
+    for (const unlocked of [false, true]) {
+      const { TestBed } = await import('@angular/core/testing');
+      TestBed.resetTestingModule();
+      const fx = await render({ reforgeCapped: false }, unlocked);
+      const el = fx.nativeElement as HTMLElement;
+      expect(el.textContent).toContain('Becomes');
+      expect(el.querySelector('[data-test="projected-dps"]')).not.toBeNull();
+      expect(el.querySelector('[data-test="no-change"]')).toBeNull();
+      fx.componentInstance.cancel();
+    }
+  });
+
   it('renders cap note, locked button and explanation', async () => {
     const { TestBed } = await import('@angular/core/testing');
     const { NO_ERRORS_SCHEMA } = await import('@angular/core');

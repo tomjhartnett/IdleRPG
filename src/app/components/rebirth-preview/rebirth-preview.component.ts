@@ -63,6 +63,13 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
     return !!this.playerService.reforgeCapped;
   }
 
+  /** True when the weapon's stars exceed the cap for its level (stars are kept). */
+  get weaponAboveCap(): boolean {
+    const svc: any = this.playerService;
+    const w: any = (svc.playerSet ?? svc.inventorySet)?.slots?.get('Main Hand');
+    return !!w && (w.reforgeRank ?? 0) > this.reforgeRankCap;
+  }
+
   get reforgeRankCap(): number {
     return this.playerService.reforgeRankCap ?? 0;
   }
