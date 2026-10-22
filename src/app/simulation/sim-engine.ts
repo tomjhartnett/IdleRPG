@@ -202,7 +202,8 @@ export class SimulationEngine {
   /** Build a starting player. The class is applied by selectClass in setup (D7). */
   private createPlayer(playerClass: SimClass): Player {
     const rank = this.config.startReforgeRank;
-    const starter = this.itemGenerator.generateItem(3, rank > 0 ? 'Mythic' : 'Epic', 'Main Hand');
+    // Level (rank+1)*10: the starter is not over the reforge cap (floor(level/10)) and has room for one more star.
+    const starter = this.itemGenerator.generateItem(rank > 0 ? (rank + 1) * 10 : 3, rank > 0 ? 'Mythic' : 'Epic', 'Main Hand');
     starter.reforgeRank = rank;
     const player = new Player(new InventorySet([starter]), 1);
     player.heal();
