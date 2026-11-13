@@ -31,7 +31,7 @@
     },
     {
       "id": "g-audit",
-      "title": "Full audit of IdleRPG: code plus a full UI/UX audit (findings first, fixes as follow-ups)",
+      "title": "Owner goal og_e76207a7: Full audit of IdleRPG: code plus a full UI/UX audit (findings first, fixes as follow-ups)",
       "status": "open"
     },
     {
@@ -57,6 +57,24 @@
       "doneCommit": "9a1e8644fd8ae36672289bb6f11a14ec98d75b3b",
       "changed": "A Mythic weapon can only be reforged up to floor(item level / 10) stars; at or above the cap the Reforge button and modal show the cap and say why it is locked (stars above the cap are kept).",
       "tryIt": "Equip a Mythic weapon at its star cap (e.g. level 30 with 3 stars), look at the Reforge button in the stats panel, then open Reforge to see the cap note and locked button."
+    },
+    {
+      "id": "g-hover-focus",
+      "title": "Owner bug og_4d645320: hovering an item sometimes still loses focus and the item tooltip sticks, following the mouse, even after hovering other items (reported 28 Oct, after the w12 g-stuck-tooltip fix)",
+      "status": "open",
+      "review": true
+    },
+    {
+      "id": "g-hover-swap",
+      "title": "Owner bug og_eb7d74d2: item tooltip stays hovered forever when the slot item changes under the pointer (item drop, equip) until you swap screens; fixed in w9/w9b by fu-63/fu-64, re-verify with the hover fixes",
+      "status": "open",
+      "review": true
+    },
+    {
+      "id": "g-charselect-freeze",
+      "title": "Owner bug og_dd223ae6: game froze on the character select screen on a new save; fixed in w4 by fu-4 (Choose button unreachable, page could not scroll), re-verify on current master",
+      "status": "open",
+      "review": true
     }
   ],
   "waves": [
@@ -162,6 +180,18 @@
       "goalId": "g-reforge-cap",
       "index": 16,
       "status": "done"
+    },
+    {
+      "id": "w16",
+      "goalId": "g-hover-focus",
+      "index": 17,
+      "status": "planned"
+    },
+    {
+      "id": "w17",
+      "goalId": "g-audit",
+      "index": 18,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -2127,6 +2157,195 @@
         "rc-7"
       ],
       "notes": "Rerun tools/audit/reforge-cap at the wave/w15 head (same saves and sizes); README with before/after pairs and what changed (cap shown, capped lock, the over-cap save clamped if rc-5 lands). PM opens every after shot before ready-to-merge. Sonnet medium. Owner fast-track, approved. Jarvis dec_1a7119e1. rc-5 dropped (grandfather): after shots show an over-cap save keeps its stars and is blocked. Lane launched 21 Oct (slot-3, w15/rc-8). First shots merged 81e9ae3; PM found two modal wording problems (locked-why shown at the cap, \"item level 30 / 10\"); fix + reshoot lane w15/rc-4b launched in slot-3. DONE 21 Oct: merged into wave/w15 at 2159643 (w15/rc-8, rc-4b, rc-8c). Modal wording fixed (level-gate paragraph hidden at the cap; cap note \"item level N, one star per 10 levels\"); shoot.mjs now pauses combat and turns auto-equip off and verifies the weapon (the 1280x720 over-cap flake was a drop auto-equipped over the injected weapon). PM opened all 8 non-390 after shots: no errors, overlaps or duplicate text; 390x844 shots show only the wider-window message. Jarvis dec_4b110bd0 reopens the modal (rc-4c: weapon once with No change at the cap, above-cap wording) and the after reshoot: lane paused at WIP 76328d8 on w15/rc-4c (slot-3) at the station spin-down 21 Oct; status stays done for the merged part."
+    },
+    {
+      "id": "hv-1",
+      "waveId": "w16",
+      "goalId": "g-hover-focus",
+      "title": "Repro first: hover sweep e2e that makes the stuck item tooltip happen on master, with the root cause of each failing case",
+      "owns": [
+        "e2e/hover-sweep.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Opus high (root-cause debugging: two earlier fix rounds, fu-46/fu-63/fu-64 and tt-1..tt-6, did not end it). Every tooltip owner: global item tooltip (app.component + inventory setHoverItem/removeHoverItem), reward-box local tooltip (player-info-panel), set-conversion, skills page, skill-bar. Every path: click then window blur/refocus (real focus change: second page bringToFront or CDP); pointer still on the item across alt-tab; pointer onto the tooltip itself; fast moves across several items; slot item replaced or removed under the pointer (auto-equip, drop, fight start); host component destroyed under the pointer (combat view switch, death/recovery, layout breakpoint, route change; inventory ngOnDestroy does not clear showTooltip today); Fast 5x with OnPush (fu-33) and the loop outside the zone (fu-68). Assert: no item tooltip when nothing is hovered, only the hovered item otherwise. Must FAIL on master for the cases that reproduce; the handoff lists each failing case with its cause at file:line. Those decide hv-2/hv-3; a cause in a file they do not own goes to Jarvis as an owns question before any fix lane starts. Allotment 1."
+    },
+    {
+      "id": "hv-2",
+      "waveId": "w16",
+      "goalId": "g-hover-focus",
+      "title": "Fix: inventory never leaves the global item tooltip open (clear on destroy and when the hovered slot element is gone)",
+      "owns": [
+        "src/app/components/inventory/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "hv-1"
+      ],
+      "notes": "Base master 5c80a8c. Sonnet medium. Scope set by the hv-1 failing cases in the inventory path; failing unit spec first; keep keyboard roving focus and the fu-64 slot refresh working. If hv-1 finds nothing in inventory, drop this task."
+    },
+    {
+      "id": "hv-3",
+      "waveId": "w16",
+      "goalId": "g-hover-focus",
+      "title": "Fix: shell catch-all in app.component closes item tooltips on route change and when the pointer is over no tooltip anchor",
+      "owns": [
+        "src/app/app.component.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "hv-1"
+      ],
+      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay."
+    },
+    {
+      "id": "hv-4",
+      "waveId": "w16",
+      "goalId": "g-hover-focus",
+      "title": "Done check: hover sweep fails on master and passes at the wave head, before/after shots, full e2e has no new failures",
+      "owns": [
+        "docs/qa/hover-focus/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "hv-2",
+        "hv-3"
+      ],
+      "notes": "Base master 5c80a8c. Sonnet medium. Run e2e/hover-sweep.spec.ts in a detached slot at master 5c80a8c (expected FAIL) and at the wave/w16 head (expected PASS); README with both result lines and commits, before/after shots of the stuck case, each opened. PM runs the full e2e in the background and adds its line. The done-card tryIt is written from this."
+    },
+    {
+      "id": "hs-1",
+      "waveId": "w16",
+      "goalId": "g-hover-swap",
+      "title": "Done check: item swapped or dropped under the pointer (og_eb7d74d2) clears the tooltip at the wave head",
+      "owns": [
+        "docs/qa/hover-swap/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "hv-2",
+        "hv-3"
+      ],
+      "notes": "Base master 5c80a8c. Sonnet medium; may bundle with hv-4 in one lane. Run e2e/hover-tooltip.spec.ts, e2e/inventory-tooltip.spec.ts and the hover-sweep swap/drop/fight-start cases at master and at the wave/w16 head; README with the result lines and a before/after shot pair. If a swap case fails at the head, hand back: it is a fix, not a doc."
+    },
+    {
+      "id": "cs-1",
+      "waveId": "w16",
+      "goalId": "g-charselect-freeze",
+      "title": "Done check: a new save reaches combat from class select on current master, no freeze, at every size",
+      "owns": [
+        "docs/qa/char-select/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Sonnet medium. fu-4 (w4) found the cause: the page could not scroll, Choose off-screen at 1366x650/768. Re-run under ng serve (as the station demo) at 390x844, 1280x720, 1366x650, 1366x768, 1920x1080, 2560x1440: new save, pick each class, Choose reachable and clickable, combat starts; no console errors; no long task over 1 s (PerformanceObserver) so a real freeze would show; run e2e/new-save.spec.ts. README with results and shots, each opened. If anything reproduces, stop and hand back with the cause; the fix becomes a follow-up. Allotment 1."
+    },
+    {
+      "id": "a2-1",
+      "waveId": "w17",
+      "goalId": "g-audit",
+      "title": "Audit round 2: onboarding and shell",
+      "owns": [
+        "docs/audit/2026-11/a2-1/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: main menu, save slots (new, load, export, import, delete), class select, tutorials, feature-unlock notifications, welcome-back, header and nav, settings, banners and toasts. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build."
+    },
+    {
+      "id": "a2-2",
+      "waveId": "w17",
+      "goalId": "g-audit",
+      "title": "Audit round 2: combat and rewards",
+      "owns": [
+        "docs/audit/2026-11/a2-2/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: combat screen, encounter panel (odds line), skill bar, FX and banners, death and recovery, prize panel, loot feed, next goal, wall advisor, reforge and rebirth modal (star cap). Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build."
+    },
+    {
+      "id": "a2-3",
+      "waveId": "w17",
+      "goalId": "g-audit",
+      "title": "Audit round 2: items, sets and relics",
+      "owns": [
+        "docs/audit/2026-11/a2-3/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: player stats, inventory and slots, item tooltip and comparison, item filter, loadout manager and set vault, Sets page accordions (og_c01032ef area), Relics page. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build."
+    },
+    {
+      "id": "a2-4",
+      "waveId": "w17",
+      "goalId": "g-audit",
+      "title": "Audit round 2: crafting and meta pages",
+      "owns": [
+        "docs/audit/2026-11/a2-4/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: Skills, Research Bank, Smithing, Prestige, Journal, Bestiary, Records. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build."
+    },
+    {
+      "id": "a2-5",
+      "waveId": "w17",
+      "goalId": "g-audit",
+      "title": "Audit round 2: journeys, accessibility and art",
+      "owns": [
+        "docs/audit/2026-11/a2-5/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: first 15 minutes, core fight-loot-equip-reforge loop, first prestige, clicks per action, term and button consistency; keyboard-only play, focus, ARIA, contrast, 200% zoom, reduced motion; generated art centering (og_f6b71d2e area), crispness, fallbacks, sound cues. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build."
+    },
+    {
+      "id": "a2-6",
+      "waveId": "w17",
+      "goalId": "g-audit",
+      "title": "Audit round 2: code, tests and performance delta since 2026-10",
+      "owns": [
+        "docs/audit/2026-11/a2-6/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: read-only code health of what w6-w15 changed (combat-manager split, lazy modules, OnPush), test gaps and gate run time, npm audit (read-only), build warnings and bundle budget, load time and CPU per tick at 1x/5x. Timing runs only when nothing else heavy runs: the PM starts it last. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build."
+    },
+    {
+      "id": "a2-7",
+      "waveId": "w17",
+      "goalId": "g-audit",
+      "title": "Audit round 2 triage: one ranked list of open, regressed and new findings with fix batches and owner questions",
+      "owns": [
+        "docs/audit/2026-11/RANKED.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "after": [
+        "a2-1",
+        "a2-2",
+        "a2-3",
+        "a2-4",
+        "a2-5",
+        "a2-6"
+      ],
+      "notes": "Base master 5c80a8c. Sonnet high (bounded planning). Merge a2-1..a2-6 into one de-duplicated ranked table (severity, impact, size, files) plus the 2026-10 carry-over status, fix batches and a short owner-question list. The PM then files fixes as propose_followup items and questions as question reports; g-audit goes done when that is filed (findings first, fixes as follow-ups)."
+    },
+    {
+      "id": "fu-76",
+      "waveId": "w16",
+      "title": "Add .jarvis/demo.json so IdleRPG can be demoed from the Projects page",
+      "owns": [
+        ".jarvis/demo.json"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "Base master 5c80a8c. Proposed via propose_followup; approved by Jarvis dec_6b62a4de (first wave; starts once the breakdown is approved). Context dec_e05a1516. mech-lane, Haiku low: version 1, one hidden cmd service npx ng serve --host 127.0.0.1 --port 4210, ready URL, readyTimeoutMs 180000, open that URL; tests: unit suite (npm test -- --watch=false), production build (npx ng build). Shape of afkcity/.jarvis/demo.json. Check: JSON parses."
     }
   ]
 }
