@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "name": "dev server",
+      "description": "Angular dev server for IdleRPG on port 4210, hidden; fresh game state in a new browser profile.",
+      "services": [
+        {
+          "kind": "cmd",
+          "name": "dev server",
+          "command": "npx ng serve --host 127.0.0.1 --port 4210",
+          "cwd": ".",
+          "env": { "CI": "1", "NG_CLI_ANALYTICS": "false" },
+          "ready": { "url": "http://127.0.0.1:4210/" },
+          "readyTimeoutMs": 180000,
+          "url": "http://127.0.0.1:4210"
+        }
+      ],
+      "open": ["http://127.0.0.1:4210"]
+    }
+  ],
+  "tests": [
+    { "name": "unit suite (the gate)", "command": "npm test -- --watch=false" },
+    { "name": "production build", "command": "npx ng build" }
+  ]
+}
