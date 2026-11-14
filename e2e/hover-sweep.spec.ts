@@ -32,9 +32,28 @@ async function visibleTips(page: Page): Promise<string[]> {
   );
 }
 
-async function expectNoTips(page: Page, why: string): Promise<void> {
+async function expectNoTips(page: Page, why: string, soft = false): Promise<void> {
   await page.waitForTimeout(250); // let the frame-paced change detection (fu-68 renderSoon) land
-  await expect.poll(() => visibleTips(page), { message: why, timeout: 1_500 }).toEqual([]);
+  const e = soft ? expect.configure({ soft: true }) : expect;
+  await e.poll(() => visibleTips(page), { message: why, timeout: 1_500 }).toEqual([]);
+}
+
+/** Where DOM focus sits and whether it matches :focus-visible (put in failure messages to show the cause). */
+async function focusInfo(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    const a = document.activeElement as HTMLElement | null;
+    return `activeElement=${a ? a.tagName.toLowerCase() + '.' + a.className : 'none'} focusVisible=${!!a && a.matches(':focus-visible')}`;
+  });
+}
+
+/** Hover until the slot's tooltip shows: game events left over from setup (level-up / achievement popovers fire a
+ *  document 'toggle', which app.component clears tooltips on) can drop the first hover; that is not the stuck bug. */
+async function hoverUntilTip(page: Page, name: string): Promise<void> {
+  await expect(async () => {
+    await page.mouse.move(EMPTY.x, EMPTY.y);
+    await slotEl(page, name).hover();
+    await expectOnlyTip(page, 'Sweep ' + name.replace(' ', ''), 'hovered');
+  }).toPass({ timeout: 15_000 });
 }
 
 async function expectOnlyTip(page: Page, name: string, why: string): Promise<void> {
@@ -132,7 +151,9 @@ test('02 inventory: click, a key press (game hotkey), pointer away, window blur 
   await expectNoTips(page, 'pointer left');
   await blurAndRefocus(page);
   await page.mouse.move(EMPTY.x - 3, EMPTY.y - 3);
-  await expectNoTips(page, 'no item tooltip after refocus with nothing hovered');
+  await expectNoTips(page, 'no item tooltip after refocus with nothing hovered; ' + (await focusInfo(page)), true);
+  await page.mouse.move(EMPTY.x - 400, EMPTY.y - 300, { steps: 5 });
+  await expectNoTips(page, 'and it does not follow the mouse');
 });
 
 test('03 inventory: click, alt-tab keystroke (Alt down), window blur and refocus', async ({ page }) => {
@@ -159,9 +180,10 @@ test('04 reward box: click, a key press, pointer away, blur and refocus; then ho
   await expectNoTips(page, 'pointer left');
   await blurAndRefocus(page);
   await page.mouse.move(EMPTY.x - 3, EMPTY.y - 3);
-  await expectNoTips(page, 'no reward tooltip after refocus with nothing hovered');
+  await expectNoTips(page, 'no reward tooltip after refocus with nothing hovered; ' + (await focusInfo(page)), true);
   await slotEl(page, 'Chest').hover();
-  await expectOnlyTip(page, 'Sweep Chest', 'only the hovered inventory item shows a tooltip');
+  await page.waitForTimeout(300);
+  expect.soft(await visibleTips(page), 'only the hovered inventory item shows a tooltip').toEqual(['global:Sweep Chest Zq']);
   await page.mouse.move(EMPTY.x, EMPTY.y);
   await expectNoTips(page, 'still none after hovering another item and leaving it');
 });
@@ -231,8 +253,7 @@ test('09 inventory: hovered slot emptied, then refilled after the pointer left (
   await startCombat(page);
   await pauseLoop(page);
   await seedItems(page, ['Chest']);
-  await slotEl(page, 'Chest').hover();
-  await expectOnlyTip(page, 'Sweep Chest', 'hovered');
+  await hoverUntilTip(page, 'Chest');
   await page.evaluate(`(() => { const p = ${PMS}; p.playerSet.slots.delete('Chest'); p.playerSet.updateObservable.next(true); })()`);
   await expectNoTips(page, 'emptied slot under the pointer: no tooltip');
   await page.mouse.move(EMPTY.x, EMPTY.y);
