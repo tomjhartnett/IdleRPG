@@ -8,7 +8,7 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 ## Stopped after w21 + w23 part 1 gated; owner holds w18, fu-95, fu-97 part 2 (2026-11-14). START HERE
 
 - **Main: master = 088c6e3** (w18 fast-forward, 2026-11-14, owner inb_0080003f; gate 004e85d1 EXIT 0 at 8ddae51, board/resume-only since). Not on GitHub (station push 403 again). Board and resume edits go on the newest wave branch (now wave/w23), NOT master.
-- **w19 on master afe2fa9** (2026-11-14, gate c491033d EXIT 0 at 1825c51). **Merge order to master:** w21, then w23; each needs its own "merge approved for <w>" before fast_forward.
+- **w21 on master 0241981** (2026-11-14, gate f9896ff6 EXIT 0 at e10ad6a; w19 afe2fa9 gate c491033d before it). **Next to master:** w23; each needs its own "merge approved for <w>" before fast_forward.
   - **wave/w18**: on master (088c6e3). Done.
 - **Session 2026-11-14 (later):** owner widened fu-97 owns (inb_fd15c1bc: + src/**, karma.conf.js); fu-95 closes with no code change, sizes recorded, fu-97 raises the style warning to 8 kB (inb_f0009cf6). fu-97 part 2 lane in slot-4.
   - **wave/w19** (from w18): fu-85, fu-92, fu-98. Gate c491033d EXIT 0 at 1825c51. Ready-to-merge reported; card after w18 is on master.
