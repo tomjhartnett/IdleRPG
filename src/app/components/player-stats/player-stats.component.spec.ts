@@ -96,6 +96,29 @@ describe('PlayerStatsComponent', () => {
     expect(component.skillNote).toBe('+1 skill point');
   });
 
+  describe('reforge bar visibility', () => {
+    it('is hidden at a low level with no stars, even when the weapon could be upgraded', () => {
+      mockPlayer.level = 3;
+      mockPlayer.inventorySet.slots.set('Main Hand', { level: 3, reforgeRank: 0, rarity: 'Epic' } as any);
+      Object.defineProperty(mockPlayerService, 'canUpgradeWeapon', { get: () => true, configurable: true });
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.reforge-button')).toBeNull();
+    });
+
+    it('appears at level 25, is not red, and stays once seen', () => {
+      mockPlayer.level = 25;
+      mockPlayer.inventorySet.slots.set('Main Hand', { level: 20, reforgeRank: 0, rarity: 'Epic' } as any);
+      Object.defineProperty(mockPlayerService, 'canUpgradeWeapon', { get: () => true, configurable: true });
+      fixture.detectChanges();
+      const btn = fixture.nativeElement.querySelector('.reforge-button') as HTMLElement;
+      expect(btn).not.toBeNull();
+      expect(btn.classList).not.toContain('red');
+      mockPlayer.level = 1;
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.reforge-button')).not.toBeNull();
+    });
+  });
+
   describe('reforge star cap', () => {
     function equip(level: number, rank: number, rarity = 'Mythic') {
       mockPlayer.level = 200;

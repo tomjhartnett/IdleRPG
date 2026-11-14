@@ -28,6 +28,35 @@ describe('RebirthPreviewComponent', () => {
     expect(combat.isPaused).toBeFalse();
   });
 
+  it('focuses "Not yet", traps Tab inside, and returns focus to the opener on close', async () => {
+    const opener = document.createElement('button');
+    document.body.appendChild(opener);
+    opener.focus();
+    const panel = document.createElement('div');
+    panel.className = 'rebirth-panel';
+    panel.innerHTML = '<button class="btn-cancel">Not yet</button><button class="btn-confirm">Reforge</button>';
+    document.body.appendChild(panel);
+    comp.open();
+    await new Promise(r => setTimeout(r));
+    const [cancel, confirm] = Array.from(panel.querySelectorAll('button'));
+    expect(document.activeElement).toBe(cancel);
+
+    confirm.focus();
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true });
+    comp.onKeydown(tab);
+    expect(tab.defaultPrevented).toBeTrue();
+    expect(document.activeElement).toBe(cancel);
+
+    const back = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, cancelable: true });
+    comp.onKeydown(back);
+    expect(document.activeElement).toBe(confirm);
+
+    comp.cancel();
+    expect(document.activeElement).toBe(opener);
+    panel.remove();
+    opener.remove();
+  });
+
   it('shows the star cap and the capped lock explanation', () => {
     const player: any = {
       canUpgradeWeapon: false, reforgeCapped: true, reforgeRankCap: 3,

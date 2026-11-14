@@ -310,7 +310,7 @@ export class TutorialService implements OnDestroy {
         {
           id: 'reforge-1',
           title: 'Reforge and Rebirth',
-          description: 'Stuck at a gate? Reforge your weapon to a higher tier and restart the run, stronger. You keep your class, skills and prestige.',
+          description: 'Stuck at a gate? Reforge your weapon to a higher tier and restart the run, stronger. You keep your class, skills and prestige; everything else starts over. The Reforge button first appears at level 25.',
           targetElement: '.reforge-button',
           position: 'top'
         }

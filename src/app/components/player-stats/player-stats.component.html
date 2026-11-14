@@ -1,7 +1,7 @@
 <div>
-  <div class="stat-container">
+  <div class="stat-container" tabindex="-1">
     <section class="stat-group" aria-label="Progress">
-      <h3 class="group-title">Progress</h3>
+      <h2 class="group-title">Progress</h2>
       <div class="stat-row">Level: {{level | compactNumber}}</div>
       <div class="xp-bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="xpPercent">
         <div class="xp-fill" [style.width.%]="xpPercent"></div>
@@ -15,7 +15,7 @@
     </section>
 
     <section class="stat-group" aria-label="Offense">
-      <h3 class="group-title">Offense</h3>
+      <h2 class="group-title">Offense</h2>
       <div class="stat-row">Strength: {{strength | compactNumber}}</div>
       <div class="stat-row">Agility: {{agility | compactNumber}}</div>
       <div class="stat-row">Intellect: {{intellect | compactNumber}}</div>
@@ -32,7 +32,7 @@
     </section>
 
     <section class="stat-group" aria-label="Defense">
-      <h3 class="group-title">Defense</h3>
+      <h2 class="group-title">Defense</h2>
       <div class="stat-row">HP: {{currentHp | compactNumber}} / {{maxHp | compactNumber}}</div>
       <div class="stat-row">Mana: {{currentMana | compactNumber}} / {{maxMana | compactNumber}}</div>
       <div class="stat-row">Stamina: {{stamina | compactNumber}}</div>
@@ -45,11 +45,11 @@
   <div class="rows">
     <!-- Space is always reserved so the Reforge button never moves when this appears. -->
     <button class="undo-equip" [style.visibility]="canUndoEquip ? 'visible' : 'hidden'" [disabled]="!canUndoEquip" [attr.aria-hidden]="canUndoEquip ? null : true" [attr.tabindex]="canUndoEquip ? null : -1" (click)="undoEquip()">{{ undoLabel }}</button>
-    <!-- Always shown. Dulled while locked, but still opens the panel so the player
-         can see why it is not available yet. -->
+    <!-- Hidden until the first real Reforge milestone (see showReforge); dulled while locked. -->
     <button
+      *ngIf="showReforge"
       class="reforge-button"
-      [class.red]="canUpgradeWeapon"
+      [class.ready]="canUpgradeWeapon"
       [class.locked]="!canUpgradeWeapon"
       [class.capped]="reforgeCapped"
       [title]="reforgeCapped ? cappedTitle : canUpgradeWeapon
