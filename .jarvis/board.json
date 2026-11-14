@@ -2441,7 +2441,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Running slot-3, w18/fu-79: committed 5b3dd77 (owns-clean), checks not run (pool full during the w17 gate); check lane before merge. Check lane (Haiku) running in slot-3."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Running slot-3, w18/fu-79: committed 5b3dd77 (owns-clean), checks not run (pool full during the w17 gate); check lane before merge. Check lane (Haiku) running in slot-3. Checks still not run (lag hold)."
     },
     {
       "id": "fu-82",
@@ -2458,7 +2458,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Launch refused by lag hold (CPU 100%); next on lag hold cleared, slot-2. Running slot-2, w18/fu-82."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Launch refused by lag hold (CPU 100%); next on lag hold cleared, slot-2. Running slot-2, w18/fu-82. Committed 2be5b6d (+merge f13d6f3) on w18/fu-82, owns-clean; build and Karma not run (lag hold); needs before/after shots (UI)."
     },
     {
       "id": "fu-86",
@@ -2467,10 +2467,10 @@
       "owns": [
         "src/app/components/relic-page/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Bundled fu-86+fu-88 for slot-4 (w18/fu-86-88); launch refused by lag hold, next on clear."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Bundled fu-86+fu-88 for slot-4 (w18/fu-86-88); launch refused by lag hold, next on clear. Running then committed e2b5f76 on w18/fu-86-88, owns-clean; checks not run (lag hold)."
     },
     {
       "id": "fu-88",
@@ -2480,10 +2480,10 @@
         "src/app/components/player-bestiary/**",
         "src/app/components/prestige-page/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Bundled fu-86+fu-88 for slot-4 (w18/fu-86-88); launch refused by lag hold, next on clear."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Bundled fu-86+fu-88 for slot-4 (w18/fu-86-88); launch refused by lag hold, next on clear. Committed 5d9d3be on w18/fu-86-88, owns-clean; checks not run (lag hold); confirm prestige options above the fold in shots."
     },
     {
       "id": "fu-89",
