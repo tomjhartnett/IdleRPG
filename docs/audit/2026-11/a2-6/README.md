@@ -31,15 +31,15 @@
 | #135 TEST-7 tests coupled, `as any` | regressed | 113 `as any` in specs (was 62), AUD-K5 |
 | #58, #59, #79, #81-#83, #93-#95, #99, #133, #134 | not verified | not re-read this round |
 
-## Timing and build (TODO for the PM, nothing else heavy running)
+## Timing and build (run 2026-11-14, dev build, 1366x768 headless, `late` preset; machine CPU 71% before and 100% after, so not a quiet machine: numbers are upper bounds; no regression vs 2026-10)
 | Measure | Baseline 2026-10 | Now |
 |---|---|---|
-| Main thread per 100 ms tick, 1x | 24 ms (242 ms/s) | TODO |
-| Main thread per 100 ms tick, 5x | 40 ms (400 ms/s) | TODO |
-| DOM nodes after 30 s, 5x | 2766 | TODO |
+| Main thread per 100 ms tick, 1x | 24 ms (242 ms/s) | 17.7 ms (177 ms/s; script 44, layout 10, style 16 ms/s) |
+| Main thread per 100 ms tick, 5x | 40 ms (400 ms/s) | 29.9 ms (299 ms/s; script 73, layout 22, style 36 ms/s) |
+| DOM nodes after 30 s, 5x | 2766 | 378 (370 at 1x); not comparable with 2766: the driver sits on the default `late` view, the 2026-10 count was a busier screen |
 | Prod initial bundle (main/total) | 894.5 kB / 985 kB | 886.82 kB main (204 kB transferred) / 1003.64 kB initial total (225.82 kB transferred); no initial budget warning (1mb = 1048.6 kB, about 45 kB headroom) |
 | Lazy chunk sizes, build warnings | none / 19 CSS warnings | lazy: smithing 13.04 kB, relic page 11.35 kB, research bank 9.68 kB, two shared chunks 22.8 and 21.4 kB, 5 module stubs about 345 B. 10 component CSS warnings over 4 kB (main-menu 6.63, header 6.05, combat-display 5.93, prestige 5.72, journal 5.17, set-conversion 4.57, rebirth-preview 4.52, dev-page 4.50, bestiary 4.22, tutorial 4.16), 0 errors; 2 NG8107 (inventory-slot.html:2 `item?.`); unused-in-compilation files set-power.ts and loadout.model.ts |
-| Load (slot screen, header after Enter) | 302 ms / 663 ms | TODO |
+| Load (slot screen, header after Enter) | 302 ms / 663 ms | not measured (2026-10 load.mjs is gone, no load driver in owns) |
 | Gate run time | unmeasured | not logged (AUD-K6) |
 
 ## Part 2: Findings
