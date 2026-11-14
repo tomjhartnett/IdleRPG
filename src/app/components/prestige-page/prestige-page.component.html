@@ -16,11 +16,12 @@
     </div>
   </div>
 
+  <details class="intro-wrap"><summary>How prestige works</summary>
   <p class="intro" data-testid="intro">
     Prestige is a spend-only shop: you earn 1 Prestige XP per monster kill and spend it on path tiers.
     There is no commit step and nothing resets (that is Reforge, on the Smithing page).
     Unlock tiers in any of the five paths, then pick one option per tier.
-  </p>
+  </p></details>
 
   <div class="active-bonuses">
     <strong>Your prestige bonuses:</strong>
@@ -85,13 +86,15 @@
             [class.locked]="current.tierIndex <= i"
             [class.selected]="current.selectedOptions[i] === o.id"
             [class.needs-choice]="current.tierIndex > i && !current.selectedOptions[i]"
+            [attr.aria-pressed]="current.selectedOptions[i] === o.id"
+            [class.not-chosen]="current.selectedOptions[i] && current.selectedOptions[i] !== o.id"
             (click)="choose(current.id, i, o)"
           >
             <strong>{{ o.name }}</strong>
             <p>{{ o.description }}</p>
             <p class="option-state" *ngIf="current.tierIndex > i">
               <span class="active-badge" *ngIf="current.selectedOptions[i] === o.id">&#10003; Active</span>
-              <ng-container *ngIf="current.selectedOptions[i] !== o.id">{{ current.selectedOptions[i] ? 'Click to switch to this option' : 'Click to choose this option' }}</ng-container>
+              <ng-container *ngIf="current.selectedOptions[i] !== o.id">{{ current.selectedOptions[i] ? 'Not active. Click to switch to this option' : 'Not chosen yet. Click to choose this option' }}</ng-container>
             </p>
             <p class="option-state" *ngIf="current.tierIndex <= i">Unlocks with Tier {{ i + 1 }} ({{ tierCost(i) | compactNumber:1:true }} XP)</p>
           </div>

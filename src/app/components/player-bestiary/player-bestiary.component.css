@@ -131,6 +131,7 @@
 
 .bestiary-help-title { margin: 0 0 4px; font-size: 14px; color: var(--text-primary); cursor: pointer; }
 .bestiary-help { max-height: 40%; overflow-y: auto; }
+.no-match { text-align: center; padding: 16px; }
 .bestiary-tools { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin-bottom: var(--spacing-sm); flex: 0 0 auto; }
 .bestiary-search { flex: 1 1 160px; min-width: 0; }
 .card { cursor: pointer; }
