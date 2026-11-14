@@ -2688,12 +2688,16 @@
       "owns": [
         "src/app/components/loadout-manager/**",
         "src/app/models/loadout.model.ts",
-        "src/app/services/game-save.service.ts"
+        "src/app/services/game-save.service.ts",
+        "src/app/models/loadout.model.spec.ts",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/save-load.service.spec.ts",
+        "src/app/services/save-isolation.spec.ts"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-8 (inb_b7c01ee3): tidy the vault (collapse empty slots into a summary or a two-column grid, match the other pages' tabs and sort) and delete the unused loadout model, its save field and the TODO. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w19/fu-85 (from wave/w18 8ddae51; wave/w19 cut after the w18 gate). Vault tidy committed 25d3c21 on w19/fu-85 (build OK, 8/8, shots slot-2 tools/audit/out/shots/fu-85). Parked: model/save-field delete needs owns extension (loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts); question to Jarvis.",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-8 (inb_b7c01ee3): tidy the vault (collapse empty slots into a summary or a two-column grid, match the other pages' tabs and sort) and delete the unused loadout model, its save field and the TODO. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w19/fu-85 (from wave/w18 8ddae51; wave/w19 cut after the w18 gate). Vault tidy committed 25d3c21 on w19/fu-85 (build OK, 8/8, shots slot-2 tools/audit/out/shots/fu-85). Parked: model/save-field delete needs owns extension (loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts); question to Jarvis. Owns extended by Jarvis (approved in reply to the question): + loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts; unparked, delete lane in slot-2.",
       "after": [
         "fu-84"
       ]
