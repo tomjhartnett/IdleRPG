@@ -61,20 +61,29 @@
     {
       "id": "g-hover-focus",
       "title": "Owner bug og_4d645320: hovering an item sometimes still loses focus and the item tooltip sticks, following the mouse, even after hovering other items (reported 28 Oct, after the w12 g-stuck-tooltip fix)",
-      "status": "open",
-      "review": true
+      "status": "done",
+      "review": true,
+      "doneCommit": "88bbcd6871e57c854ee9e3d67442c012a20ba371",
+      "changed": "Item tooltips no longer stick to the mouse: clicking an item, pressing a key and alt-tabbing back, returning to the menu, or the reward box tooltip all close properly now.",
+      "tryIt": "In the demo, Combat page: click an inventory item, press a key, move the mouse away, alt-tab out and back: no tooltip appears or follows the mouse; same with the reward box."
     },
     {
       "id": "g-hover-swap",
       "title": "Owner bug og_eb7d74d2: item tooltip stays hovered forever when the slot item changes under the pointer (item drop, equip) until you swap screens; fixed in w9/w9b by fu-63/fu-64, re-verify with the hover fixes",
-      "status": "open",
-      "review": true
+      "status": "done",
+      "review": true,
+      "doneCommit": "88bbcd6871e57c854ee9e3d67442c012a20ba371",
+      "changed": "Re-verified: when an item is swapped, dropped or a fight starts under the pointer, its tooltip clears (now guarded by the hover sweep e2e).",
+      "tryIt": "In the demo, Combat page: hover an inventory item while auto-equip swaps it or the next fight starts: the old tooltip does not stay."
     },
     {
       "id": "g-charselect-freeze",
       "title": "Owner bug og_dd223ae6: game froze on the character select screen on a new save; fixed in w4 by fu-4 (Choose button unreachable, page could not scroll), re-verify on current master",
-      "status": "open",
-      "review": true
+      "status": "done",
+      "review": true,
+      "doneCommit": "88bbcd6871e57c854ee9e3d67442c012a20ba371",
+      "changed": "Re-verified: a new save reaches combat from class select at every window size, no freeze (no fix needed; fu-4 holds).",
+      "tryIt": "In the demo, start a new save, pick any class and press Choose: combat starts."
     }
   ],
   "waves": [
@@ -185,7 +194,7 @@
       "id": "w16",
       "goalId": "g-hover-focus",
       "index": 17,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w17",
@@ -2199,7 +2208,7 @@
       "after": [
         "hv-1"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e. Owns + app.component.spec.ts (Jarvis dec_2fd1db13). Running slot-4, w16/hv-3. Done: 3ca72a4 on wave/w16 (anchor fix-up included). Combined check w16/fix-check 31b368d: unit 46 SUCCESS; hover-sweep 1920x1080 14 passed, 0 failed."
+      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e. Owns + app.component.spec.ts (Jarvis dec_2fd1db13). Running slot-4, w16/hv-3. Done: 3ca72a4 on wave/w16 (anchor fix-up included). Combined check w16/fix-check 31b368d: unit 46 SUCCESS; hover-sweep 1920x1080 14 passed, 0 failed. Branch check/w16-fix-check (31b368d) parked, kept, not merged: scratch check merge of w16/hv-3+fu-77+fu-78 used for the combined unit+sweep check; its src/e2e content equals wave/w16 (git diff empty), it holds only its own merge commits, no needed work."
     },
     {
       "id": "hv-4",
@@ -2216,7 +2225,7 @@
         "hv-3",
         "fu-77"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. Run e2e/hover-sweep.spec.ts in a detached slot at master 5c80a8c (expected FAIL) and at the wave/w16 head (expected PASS); README with both result lines and commits, before/after shots of the stuck case, each opened. PM runs the full e2e in the background and adds its line. The done-card tryIt is written from this. Approved by Jarvis dec_7626583e. Running with hs-1 in slot-3, branch w16/hv-4. Gate adb8606d EXIT 0 at 4f7ec1f. Done: 4b0af90 (merged 14f8cf5). Sweep before 96191cf: 3 failed (02,04,11), 11 passed; after 4f7ec1f: 13 passed + 07 flaky once (rerun 3/3 pass); combined check 31b368d 14/14."
+      "notes": "Base master 5c80a8c. Sonnet medium. Run e2e/hover-sweep.spec.ts in a detached slot at master 5c80a8c (expected FAIL) and at the wave/w16 head (expected PASS); README with both result lines and commits, before/after shots of the stuck case, each opened. PM runs the full e2e in the background and adds its line. The done-card tryIt is written from this. Approved by Jarvis dec_7626583e. Running with hs-1 in slot-3, branch w16/hv-4. Gate adb8606d EXIT 0 at 4f7ec1f. Done: 4b0af90 (merged 14f8cf5). Sweep before 96191cf: 3 failed (02,04,11), 11 passed; after 4f7ec1f: 13 passed + 07 flaky once (rerun 3/3 pass); combined check 31b368d 14/14. Full e2e at 4f7ec1f: 1920x1080 43 passed (2 flaky on retry: hover-sweep 06, 11), 1366x768 27 passed 18 skipped, 1280x720 27 passed 18 skipped; no failures."
     },
     {
       "id": "hs-1",
