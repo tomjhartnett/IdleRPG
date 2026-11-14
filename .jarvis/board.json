@@ -238,7 +238,7 @@
       "id": "w22",
       "goalId": "g-audit-fixes",
       "index": 23,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w23",
@@ -2606,10 +2606,10 @@
       "owns": [
         "src/app/components/**"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: solo; timing checks only on a quiet machine. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w22/fu-95 from wave/w21 (9967f2a); no timing runs in the lane (quiet machine only). Lane: no safe OnPush candidate; commit 1b9e57a (comment/whitespace strip) NOT merged: prod build minifies, so it changes no budget number. Prod build at wave/w21: 11 component CSS over 4 kB warning (max prestige-page 7.30 kB), none over 8 kB error. Parked: scope question to Jarvis (close + raise warning to 8 kB in fu-97, or real CSS cleanup). Owner (inb_f0009cf6): close with no code change and record the 11 sizes; fu-97 raises the warning to 8 kB. Sizes come from the fu-97 lane baseline prod build; branch w22/fu-95 (1b9e57a) not merged.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo; timing checks only on a quiet machine. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w22/fu-95 from wave/w21 (9967f2a); no timing runs in the lane (quiet machine only). Lane: no safe OnPush candidate; commit 1b9e57a (comment/whitespace strip) NOT merged: prod build minifies, so it changes no budget number. Prod build at wave/w21: 11 component CSS over 4 kB warning (max prestige-page 7.30 kB), none over 8 kB error. Parked: scope question to Jarvis (close + raise warning to 8 kB in fu-97, or real CSS cleanup). Owner (inb_f0009cf6): close with no code change and record the 11 sizes; fu-97 raises the warning to 8 kB. Sizes come from the fu-97 lane baseline prod build; branch w22/fu-95 (1b9e57a) not merged. Closed with no code change (owner inb_f0009cf6). Prod build sizes at wave/w23 (Angular 14, fu-97 baseline), component CSS over 4 kB: prestige-page 7.30, main-menu 6.76, header 6.25, combat-display 5.93, set-conversion 5.92, journal 5.17, player-info-panel 4.65, rebirth-preview 4.52, dev-page 4.50, player-bestiary 4.26, tutorial-overlay 4.16 (kB). Warning raised to 8 kB in fu-97 b68729b. Branch w22/fu-95 (1b9e57a) not merged; kept.",
       "after": [
         "fu-80",
         "fu-81",
@@ -2754,7 +2754,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-9. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-9 (inb_38e91fcd): one solo lane after the UI batches, upgrading step by step (14 to 15, and so on) with the gate green at each step; the advisories are recorded as accepted until then. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14 (dec_ad445387): after fu-95 dropped; started without it. anyComponentStyle budget in angular.json stays unchanged until the owner answers inb_f0009cf6. Part 1 (ESLint setup, within owns) running in slot-4 on w23/fu-97 from wave/w21; part 2 (Angular 14 to 22 step by step) waits on the owns question to Jarvis (needs src/** and karma.conf.js). Part 1 merged on wave/w23 as d5a5f18 (angular-eslint 14.4.0, eslint 8, lint script and target; dev build OK; ng lint: 16 errors, 10 no-empty-lifecycle-method and 6 no-conflicting-lifecycle, all in src, not fixed because src is not owned). Gate 62c45bae at d5a5f18 running. Part 2 (ng update 14 to 22) holds for the owner (inb_fd15c1bc). w18 on master 088c6e3 (2026-11-14). Owner widened owns to src/** and karma.conf.js (inb_fd15c1bc); part 2 = 16 lint errors, anyComponentStyle warning 4 kB to 8 kB (inb_f0009cf6), then ng update one major per commit, each commit gated.",
+      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-9. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-9 (inb_38e91fcd): one solo lane after the UI batches, upgrading step by step (14 to 15, and so on) with the gate green at each step; the advisories are recorded as accepted until then. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14 (dec_ad445387): after fu-95 dropped; started without it. anyComponentStyle budget in angular.json stays unchanged until the owner answers inb_f0009cf6. Part 1 (ESLint setup, within owns) running in slot-4 on w23/fu-97 from wave/w21; part 2 (Angular 14 to 22 step by step) waits on the owns question to Jarvis (needs src/** and karma.conf.js). Part 1 merged on wave/w23 as d5a5f18 (angular-eslint 14.4.0, eslint 8, lint script and target; dev build OK; ng lint: 16 errors, 10 no-empty-lifecycle-method and 6 no-conflicting-lifecycle, all in src, not fixed because src is not owned). Gate 62c45bae at d5a5f18 running. Part 2 (ng update 14 to 22) holds for the owner (inb_fd15c1bc). w18 on master 088c6e3 (2026-11-14). Owner widened owns to src/** and karma.conf.js (inb_fd15c1bc); part 2 = 16 lint errors, anyComponentStyle warning 4 kB to 8 kB (inb_f0009cf6), then ng update one major per commit, each commit gated. Part 2 on w23/fu-97: b68729b (16 lint fixes; style warning 8 kB; combat-display keeps 4 narrow eslint-disable lines, both hooks carry logic), 1f05734 (Angular 15; initial budget 1mb to 1.05mb, decimal bytes), c166d10 (Angular 16, legacy Material kept, TS 4.9.5), merge 5f5309a; lint 0, prod build quiet, Karma 1458 pass. Gating each step in slot-3. Part 3 (MDC button, 17, 18) running in slot-4.",
       "after": []
     },
     {
