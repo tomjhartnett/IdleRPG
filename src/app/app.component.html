@@ -8,6 +8,9 @@
 <!-- Feature Unlock Notification (shows on top of game) -->
 <app-feature-unlock-notification *ngIf="inGame"></app-feature-unlock-notification>
 
+<!-- fu-83: below 900 px the game is hidden (styles.css); this gives a way back to the menu. -->
+<div *ngIf="inGame" class="narrow-menu" data-test="narrow-menu"><button type="button" (click)="returnToMenu()">Main menu</button></div>
+
 <div *ngIf="inGame" class="game-container">
   <app-header (pageChange)="changePage($event)" (returnToMenu)="returnToMenu()"></app-header>
   <ng-container *ngTemplateOutlet="bannerTpl"></ng-container>
