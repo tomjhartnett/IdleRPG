@@ -2209,14 +2209,14 @@
       "owns": [
         "docs/qa/hover-focus/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "hv-2",
         "hv-3",
         "fu-77"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. Run e2e/hover-sweep.spec.ts in a detached slot at master 5c80a8c (expected FAIL) and at the wave/w16 head (expected PASS); README with both result lines and commits, before/after shots of the stuck case, each opened. PM runs the full e2e in the background and adds its line. The done-card tryIt is written from this. Approved by Jarvis dec_7626583e. Running with hs-1 in slot-3, branch w16/hv-4. Gate adb8606d EXIT 0 at 4f7ec1f."
+      "notes": "Base master 5c80a8c. Sonnet medium. Run e2e/hover-sweep.spec.ts in a detached slot at master 5c80a8c (expected FAIL) and at the wave/w16 head (expected PASS); README with both result lines and commits, before/after shots of the stuck case, each opened. PM runs the full e2e in the background and adds its line. The done-card tryIt is written from this. Approved by Jarvis dec_7626583e. Running with hs-1 in slot-3, branch w16/hv-4. Gate adb8606d EXIT 0 at 4f7ec1f. Done: 4b0af90 (merged 14f8cf5). Sweep before 96191cf: 3 failed (02,04,11), 11 passed; after 4f7ec1f: 13 passed + 07 flaky once (rerun 3/3 pass); combined check 31b368d 14/14."
     },
     {
       "id": "hs-1",
@@ -2226,14 +2226,14 @@
       "owns": [
         "docs/qa/hover-swap/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "hv-2",
         "hv-3",
         "fu-77"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium; may bundle with hv-4 in one lane. Run e2e/hover-tooltip.spec.ts, e2e/inventory-tooltip.spec.ts and the hover-sweep swap/drop/fight-start cases at master and at the wave/w16 head; README with the result lines and a before/after shot pair. If a swap case fails at the head, hand back: it is a fix, not a doc. Approved by Jarvis dec_7626583e."
+      "notes": "Base master 5c80a8c. Sonnet medium; may bundle with hv-4 in one lane. Run e2e/hover-tooltip.spec.ts, e2e/inventory-tooltip.spec.ts and the hover-sweep swap/drop/fight-start cases at master and at the wave/w16 head; README with the result lines and a before/after shot pair. If a swap case fails at the head, hand back: it is a fix, not a doc. Approved by Jarvis dec_7626583e. Done: 99eeddf (merged 14f8cf5). hover-tooltip + inventory-tooltip 2 passed and sweep 09/10/14 3 passed, at both 96191cf and 4f7ec1f (regression guard)."
     },
     {
       "id": "cs-1",
@@ -2249,15 +2249,15 @@
     },
     {
       "id": "a2-1",
-      "waveId": "w16",
+      "waveId": "w17",
       "goalId": "g-audit",
       "title": "Audit round 2: onboarding and shell",
       "owns": [
         "docs/audit/2026-11/a2-1/**"
       ],
-      "status": "running",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: main menu, save slots (new, load, export, import, delete), class select, tutorials, feature-unlock notifications, welcome-back, header and nav, settings, banners and toasts. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16. Running in w16, slot-4, branch w16/a2-1. Two starts refused by lag hold; stub only on w16/a2-1 (not merged). Waits for heavy capacity behind hover lanes. Relaunched in slot-4 after the w16 gate."
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: main menu, save slots (new, load, export, import, delete), class select, tutorials, feature-unlock notifications, welcome-back, header and nav, settings, banners and toasts. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16. Running in w16, slot-4, branch w16/a2-1. Two starts refused by lag hold; stub only on w16/a2-1 (not merged). Waits for heavy capacity behind hover lanes. Relaunched in slot-4 after the w16 gate. Partial 23904f3 on w17/a2-1 (renamed from w16/a2-1): menu/import/delete/export/class select done, 2 P3 findings; header, tutorials, settings, welcome-back and 390x844 recheck left (HANDOFF.md). Carried to w17."
     },
     {
       "id": "a2-2",

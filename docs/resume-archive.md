@@ -1,5 +1,14 @@
 # Resume archive (older PM handoffs, newest first)
 
+
+## w15 (g-reforge-cap) merged to master (2026-10-22). (older)
+
+- **Main: master = 23c68ae** (fast-forward of wave/w15; board/resume commit after it). Main gate: run 244dafcb EXIT 0 at 9a1e864 (23c68ae is docs-only on top). Push: master/wave pushed by the station on fast_forward ("pushed").
+- **Board:** w15 done; g-reforge-cap done (doneCommit 9a1e864); rc-5 dropped. Open goal: g-audit. No running waves, no approved tasks.
+- **Slots:** slot-12 wave/w15 (merged, clean), slot-3 w15/rc-4c and slot-2 w15/rc-6 (merged, clean), slot-11 w14/fu-74; old slots 1, 4-10 hold old branches (not mine). No background jobs of mine.
+- **Leftovers:** .claude/worktrees/fu-48d-shots (orphan, known, station disk sweep); .claude/worktrees/handoff-rc-4c.md (lane handoff file). No locks, no broken entries.
+- **Next (2026-11-13 breakdown, committed, awaiting approval):** w16 = hover bugs g-hover-focus (og_4d645320: hv-1 repro sweep, hv-2/hv-3 fixes, hv-4 done check), g-hover-swap (og_eb7d74d2: hs-1 done check), g-charselect-freeze (og_dd223ae6: cs-1 done check), fu-76 demo.json (approved dec_6b62a4de, starts once the breakdown is approved). w17 = g-audit (og_e76207a7) audit round 2: a2-1..a2-6 areas, a2-7 triage. Start nothing until approved.
+
 ## w15 (g-reforge-cap) ready to merge: wave/w15 (2026-10-21). (older)
 
 - **Main: master = code 0b902c9** (board/resume commits after it). Last gate on main EXIT 0 at b5a92b3 (w14). Nothing of w15 on master yet.

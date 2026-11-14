@@ -5,10 +5,13 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w15 (g-reforge-cap) merged to master (2026-10-22). START HERE
+## w16 (hover bugs + char select + demo.json) ready to merge: wave/w16 (2026-11-13). START HERE
 
-- **Main: master = 23c68ae** (fast-forward of wave/w15; board/resume commit after it). Main gate: run 244dafcb EXIT 0 at 9a1e864 (23c68ae is docs-only on top). Push: master/wave pushed by the station on fast_forward ("pushed").
-- **Board:** w15 done; g-reforge-cap done (doneCommit 9a1e864); rc-5 dropped. Open goal: g-audit. No running waves, no approved tasks.
-- **Slots:** slot-12 wave/w15 (merged, clean), slot-3 w15/rc-4c and slot-2 w15/rc-6 (merged, clean), slot-11 w14/fu-74; old slots 1, 4-10 hold old branches (not mine). No background jobs of mine.
-- **Leftovers:** .claude/worktrees/fu-48d-shots (orphan, known, station disk sweep); .claude/worktrees/handoff-rc-4c.md (lane handoff file). No locks, no broken entries.
-- **Next (2026-11-13 breakdown, committed, awaiting approval):** w16 = hover bugs g-hover-focus (og_4d645320: hv-1 repro sweep, hv-2/hv-3 fixes, hv-4 done check), g-hover-swap (og_eb7d74d2: hs-1 done check), g-charselect-freeze (og_dd223ae6: cs-1 done check), fu-76 demo.json (approved dec_6b62a4de, starts once the breakdown is approved). w17 = g-audit (og_e76207a7) audit round 2: a2-1..a2-6 areas, a2-7 triage. Start nothing until approved.
+- **Main: master = 62df56a-era board commits, code 9072b5c** (merged into wave/w16 at 4f7ec1f). Nothing of w16 on master yet.
+- **wave/w16** head = this resume commit on top of 14f8cf5 (checked out in slot-1). Gate: run adb8606d EXIT 0 at 4f7ec1f (code tip); everything after 4f7ec1f is docs/board/resume only (hv-4/hs-1 QA docs, board, resume).
+- **Merged in w16:** fu-76 (c863040 .jarvis/demo.json), hv-1 (b66ce40 e2e/hover-sweep.spec.ts, 14 cases), cs-1 (8d7cc39 char select re-verify, 15/15 + e2e new-save 9 passed), hv-2 (d8a7e8e inventory), hv-3 (3ca72a4 app.component catch-all + anchor fix), fu-77 (bdf90be reward box), fu-78 (08768e9 skill-bar), hv-4 + hs-1 (14f8cf5 docs/qa/hover-focus, docs/qa/hover-swap).
+- **Checks:** combined branch check/w16-fix-check 31b368d: unit 46 SUCCESS, hover-sweep 14/14. Done check: sweep at master code 96191cf 3 failed (02, 04, 11); at 4f7ec1f 13 passed + 07 failed once, rerun 3/3 pass (flaky, noted in README). Shots opened by PM: before shows the stuck tooltip, after none.
+- **Goals to close at fast-forward:** g-hover-focus, g-hover-swap, g-charselect-freeze (set doneCommit = the ff commit, changed, tryIt from docs/qa/hover-focus/README.md "Try it").
+- **Carry to w17:** a2-1 partial on w17/a2-1 (23904f3, slot-4; HANDOFF.md in docs/audit/2026-11/a2-1/); a2-2, a2-4, a2-5 may start any time (Jarvis 2026-11-13, one at a time); a2-3, a2-6 after w16 is on master; a2-7 after all six.
+- **Slots:** slot-1 wave/w16; slot-2 detached 4f7ec1f (gate slot); slot-3 w16/hv-4 (merged); slot-4 w17/a2-1; slot-5, slot-6 detached, no node_modules. No background jobs. Lane dev servers start via hidden-launch.mjs (Jarvis).
+- **Leftovers:** branch check/w16-fix-check (scratch check merge, unmerged merge commits; ask before delete); orphan commit 360a0ad (lane redo, content restored). handoff-hv-1.md under .claude/worktrees/. No orphan folders, broken entries or locks (my_project).
