@@ -2509,10 +2509,10 @@
         "src/app/utils/combat-math.spec.ts",
         "src/app/components/tutorial-overlay/*.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Done: f1635d7 on wave/w18 (5 new specs, 35 tests; in-lane checks 26/26 and 15/15 SUCCESS)."
     },
     {
       "id": "fu-93",
