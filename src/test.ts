@@ -1,15 +1,25 @@
 // This file is required by karma.conf.js and loads recursively all the .spec and framework files
 
 import 'zone.js/testing';
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
 import { getTestBed } from '@angular/core/testing';
 import {
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting
 } from '@angular/platform-browser-dynamic/testing';
 
+/**
+ * Angular 21 made zoneless change detection the default, for TestBed as well. The app still
+ * bootstraps with zone change detection (main.ts: provideZoneChangeDetection()), so the specs
+ * must run the same way: zoneless fixtures refresh only views marked dirty, while the specs
+ * (written for zone CD) set component state directly and then call fixture.detectChanges().
+ */
+@NgModule({ providers: [provideZoneChangeDetection()] })
+class ZoneChangeDetectionTestingModule {}
+
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
-  BrowserDynamicTestingModule,
+  [BrowserDynamicTestingModule, ZoneChangeDetectionTestingModule],
   platformBrowserDynamicTesting(),
 );
 
