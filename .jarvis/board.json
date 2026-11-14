@@ -2178,12 +2178,12 @@
       "owns": [
         "src/app/components/inventory/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "hv-1"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. Scope set by the hv-1 failing cases in the inventory path; failing unit spec first; keep keyboard roving focus and the fu-64 slot refresh working. If hv-1 finds nothing in inventory, drop this task. Approved by Jarvis dec_7626583e. Running slot-2, w16/hv-2: cases 02 and 11."
+      "notes": "Base master 5c80a8c. Sonnet medium. Scope set by the hv-1 failing cases in the inventory path; failing unit spec first; keep keyboard roving focus and the fu-64 slot refresh working. If hv-1 finds nothing in inventory, drop this task. Approved by Jarvis dec_7626583e. Running slot-2, w16/hv-2: cases 02 and 11. Done: d8a7e8e on wave/w16; inventory specs 12 SUCCESS; sweep 13/14 (04 left for fu-77)."
     },
     {
       "id": "hv-3",
@@ -2194,7 +2194,7 @@
         "src/app/app.component.ts",
         "src/app/app.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "hv-1"
@@ -2357,9 +2357,9 @@
       "owns": [
         "src/app/components/player-info-panel/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Sonnet medium. Must make hover-sweep case 04 pass. Cause player-info-panel.component.ts:40-41 (hv-1). Approved by Jarvis dec_2fd1db13. Slot-3 (branch w16/fu-77).",
+      "notes": "Sonnet medium. Must make hover-sweep case 04 pass. Cause player-info-panel.component.ts:40-41 (hv-1). Approved by Jarvis dec_2fd1db13. Running slot-3, w16/fu-77.",
       "goalId": "g-hover-focus",
       "after": [
         "hv-1"
@@ -2372,9 +2372,9 @@
       "owns": [
         "src/app/components/skill-bar/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Sonnet medium. Spec first; fix only if the spec fails. skill-bar.component.ts:121 (hv-1). Approved by Jarvis dec_2fd1db13. Slot-6 (branch w16/fu-78, needs install).",
+      "notes": "Sonnet medium. Spec first; fix only if the spec fails. skill-bar.component.ts:121 (hv-1). Approved by Jarvis dec_2fd1db13. Running slot-2, w16/fu-78.",
       "goalId": "g-hover-focus",
       "after": [
         "hv-1"
