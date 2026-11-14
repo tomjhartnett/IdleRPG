@@ -2648,10 +2648,10 @@
         "src/app/services/tutorial.service.ts",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-4 (inb_742391aa) hide the Reforge bar until the first real Reforge milestone (or the tutorial step that explains it), neutral or gold, not red, and keep the \"Everything else starts over\" wording; Q-5 (inb_43dda7ab) \"Not yet\" gets focus, Tab is trapped, focus returns to the Reforge button on close. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-6, w18/fu-81 (npm ci first)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-4 (inb_742391aa) hide the Reforge bar until the first real Reforge milestone (or the tutorial step that explains it), neutral or gold, not red, and keep the \"Everything else starts over\" wording; Q-5 (inb_43dda7ab) \"Not yet\" gets focus, Tab is trapped, focus returns to the Reforge button on close. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-6, w18/fu-81 (npm ci first). Build EXIT 0, Karma 33/33; after shots slot-6 tools/audit/out/shots/fu-81 (focus on Not yet at all sizes, bar hidden early, gold late; stats panel and dialog body scroll by design). Done: merged 9ebdbf2 on wave/w18."
     },
     {
       "id": "fu-83",
