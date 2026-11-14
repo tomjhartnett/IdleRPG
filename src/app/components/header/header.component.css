@@ -181,6 +181,13 @@
 }
 @media (max-width: 1399px) { .header-container .player-summary .summary-item:first-child { display: none; } }
 
+/* fu-82 (AUD-C1): below 1600 px the counters give up their word labels (icons stay) so the goal pill keeps room. */
+@media (max-width: 1599px) {
+  .header-container .player-summary .cur-word { display: none; }
+  .header-container .player-summary { gap: 8px; }
+  .header-container .right-section app-next-goal { flex: 1 1 220px; min-width: 120px; }
+}
+
 .fast-toggle { display: inline-flex; align-items: center; gap: 4px; flex: none; cursor: pointer; font-size: 12px; color: var(--text-secondary); }
 
 .header-container .icon-buttons.locked { opacity: 0.5; cursor: not-allowed; }

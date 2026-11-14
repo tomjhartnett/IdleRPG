@@ -38,6 +38,13 @@
   font-weight: 600;
 }
 
+/* fu-82 (AUD-C3): a long monster name wraps to two lines instead of cutting (title holds the full name). */
+.encounter-identity > .monster-name {
+  white-space: normal;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
 .monster-meta {
   color: var(--text-muted, #64748b);
   font-size: 12px;
