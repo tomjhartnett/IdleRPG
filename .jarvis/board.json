@@ -2194,12 +2194,12 @@
         "src/app/app.component.ts",
         "src/app/app.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "hv-1"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e. Owns + app.component.spec.ts (Jarvis dec_2fd1db13). Running slot-4, w16/hv-3."
+      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e. Owns + app.component.spec.ts (Jarvis dec_2fd1db13). Running slot-4, w16/hv-3. Done: 3ca72a4 on wave/w16 (anchor fix-up included). Combined check w16/fix-check 31b368d: unit 46 SUCCESS; hover-sweep 1920x1080 14 passed, 0 failed."
     },
     {
       "id": "hv-4",
@@ -2357,9 +2357,9 @@
       "owns": [
         "src/app/components/player-info-panel/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Sonnet medium. Must make hover-sweep case 04 pass. Cause player-info-panel.component.ts:40-41 (hv-1). Approved by Jarvis dec_2fd1db13. Running slot-3, w16/fu-77.",
+      "notes": "Sonnet medium. Must make hover-sweep case 04 pass. Cause player-info-panel.component.ts:40-41 (hv-1). Approved by Jarvis dec_2fd1db13. Running slot-3, w16/fu-77. Done: bdf90be on wave/w16.",
       "goalId": "g-hover-focus",
       "after": [
         "hv-1"
@@ -2372,9 +2372,9 @@
       "owns": [
         "src/app/components/skill-bar/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Sonnet medium. Spec first; fix only if the spec fails. skill-bar.component.ts:121 (hv-1). Approved by Jarvis dec_2fd1db13. Running slot-2, w16/fu-78.",
+      "notes": "Sonnet medium. Spec first; fix only if the spec fails. skill-bar.component.ts:121 (hv-1). Approved by Jarvis dec_2fd1db13. Running slot-2, w16/fu-78. Done: 08768e9 on wave/w16.",
       "goalId": "g-hover-focus",
       "after": [
         "hv-1"
