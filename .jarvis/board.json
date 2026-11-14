@@ -2633,10 +2633,10 @@
         "src/app/components/player-info-panel/**",
         "src/app/components/loot-feed/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-2 (inb_28563545) current and new item side by side, a compact stat-change list under them, buttons pinned below, all fitting at 1280x720; Q-7 (inb_0643670f) collapse the empty comparisons box to one line and give the height to Recent drops. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-2 (inb_28563545) current and new item side by side, a compact stat-change list under them, buttons pinned below, all fitting at 1280x720; Q-7 (inb_0643670f) collapse the empty comparisons box to one line and give the height to Recent drops. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-3, w18/fu-80."
     },
     {
       "id": "fu-81",
@@ -2648,10 +2648,10 @@
         "src/app/services/tutorial.service.ts",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-4 (inb_742391aa) hide the Reforge bar until the first real Reforge milestone (or the tutorial step that explains it), neutral or gold, not red, and keep the \"Everything else starts over\" wording; Q-5 (inb_43dda7ab) \"Not yet\" gets focus, Tab is trapped, focus returns to the Reforge button on close. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-4 (inb_742391aa) hide the Reforge bar until the first real Reforge milestone (or the tutorial step that explains it), neutral or gold, not red, and keep the \"Everything else starts over\" wording; Q-5 (inb_43dda7ab) \"Not yet\" gets focus, Tab is trapped, focus returns to the Reforge button on close. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-6, w18/fu-81 (npm ci first)."
     },
     {
       "id": "fu-83",
