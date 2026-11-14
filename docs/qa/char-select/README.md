@@ -21,4 +21,10 @@ E2E `new-save`: NOT RUN (station lag hold, "pool full" on the heavy lease). Run:
 `E2E_PORT=4513 npx playwright test -c e2e/playwright.config.ts new-save --retries=0`
 (4512 is held by a leftover ng serve, see handoff.)
 
+## e2e new-save
+
+Command: `E2E_PORT=4513 npx playwright test -c e2e/playwright.config.ts new-save --retries=0 --reporter=line`
+
+Result: `9 passed (2.7m)`. No failing tests.
+
 Shots (shots/): select-<size>.png (Choose visible after scroll; 390x844 shows the width message), combat-<size>.png (combat started; the tutorial popup is expected on a new save).
