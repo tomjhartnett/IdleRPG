@@ -2783,9 +2783,9 @@
         "src/app/components/dev-page/dev-page.component.ts",
         "src/app/simulation/sim-engine.ts"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Follow-up of fu-92 (AUD-K3): ~18 Math.random hits outside fu-92 owns. Proposed 2026-11-14.",
+      "notes": "Follow-up of fu-92 (AUD-K3): ~18 Math.random hits outside fu-92 owns. Proposed 2026-11-14. Approved by Jarvis dec_8ace8a1e (w20, after fu-92). Running in slot-4, w20/fu-98 from w20/fu-92 (9c95357).",
       "after": [
         "fu-92"
       ],
