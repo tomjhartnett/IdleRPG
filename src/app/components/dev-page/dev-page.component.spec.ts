@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
 import { fixedClock } from '../../testing/fixed-clock';
+import { createCombatManagerServiceMock } from '../../testing/mock-services';
 import { DevPageComponent } from './dev-page.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ describe('DevPageComponent', () => {
 
   beforeEach(async () => {
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
-    mockCombat = jasmine.createSpyObj('CombatManagerService', ['setSpeed']);
+    mockCombat = createCombatManagerServiceMock(['setSpeed']);
 
     await TestBed.configureTestingModule({
       declarations: [ DevPageComponent ],

@@ -1,4 +1,5 @@
 import { AudioService } from '../../services/audio.service';
+import { createAudioServiceMock } from '../../testing/mock-services';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
@@ -29,7 +30,7 @@ describe('JournalComponent records and titles', () => {
         { provide: BountyService, useValue: bounties },
         { provide: AchievementService, useValue: achievements },
         { provide: RecordsService, useValue: records },
-        { provide: AudioService, useValue: jasmine.createSpyObj('AudioService', ['cue']) }
+        { provide: AudioService, useValue: createAudioServiceMock() }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();

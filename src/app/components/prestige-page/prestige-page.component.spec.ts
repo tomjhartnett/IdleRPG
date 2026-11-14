@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PrestigePageComponent } from './prestige-page.component';
+import { createCombatManagerServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 import { buildPrestigeStub, PrestigeStub } from '../../testing/builders';
 import { PrestigeService } from '../../services/prestige.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
@@ -30,9 +31,9 @@ describe('PrestigePageComponent', () => {
     (mockPrestigeService as any).paragonPointsSpent = () => 0;
     (mockPrestigeService as any).getParagonStat = () => 0;
 
-    mockCombatService = jasmine.createSpyObj('CombatManagerService', ['rebirth']);
+    mockCombatService = createCombatManagerServiceMock(['rebirth']);
 
-    mockPlayerService = jasmine.createSpyObj('PlayerManagementService', ['applyPrestigeBonuses']);
+    mockPlayerService = createPlayerManagementServiceMock(['applyPrestigeBonuses']);
 
     await TestBed.configureTestingModule({
       declarations: [ PrestigePageComponent, CompactNumberPipe ],
