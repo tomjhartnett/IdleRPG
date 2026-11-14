@@ -9,7 +9,7 @@
 ## What none of the six covered
 
 - **390x844 (any phone width): not audited by anyone.** The 900 px gate (AUD-S1, styles.css:437) replaces the whole app, menu included, so `openGame` in tools/audit/lib.mjs times out waiting for `.save-slot`. Every lane skipped it and pointed at AUD-S1. Nothing below 900 px has been seen except the gate message (TOOL-3 is the harness fix; the layout itself waits on Q-1).
-- **a2-6 timing: pending.** The station was at "pool full", CPU 97%, so the dev build and timing run were refused. Filled so far: prod bundle and warnings (table below). Rows marked pending are for the PM to fill in later (commands in a2-6/HANDOFF.md).
+- **a2-6 timing: measured on a busy machine** (CPU 71% before, 100% after the run), so the tick numbers below are upper bounds. Load time was not measured (the round-1 load driver is gone); the gate run time is not logged (AUD-K6). Filled by the PM from a2-6 (46abef0).
 - Not reached by any lane: welcome-back modal (a2-1, source read only), feature-unlock toast, death and recovery screen, wall advisor, boss banner, skill bar in use, FX and floating text, damaged-save flow, banner stack, set-items tutorial step 3, "You Got an Item" tutorial, post-reforge toast.
 - Never clicked (state changing): relic equip, unequip and Awaken, Vault Swap, set roll, Smithing Upgrade, research purchase (none affordable), prestige respec and option choice, bounty Reroll, auto-discard prize case. Prestige and respec confirmation text is therefore unverified.
 - Presets: `fresh`, `early` and `unlocked` were looked at only for the menu, header and combat; pages of a2-3 and a2-4 only in `late`. No lane reported a class other than the preset's, and nothing was played in real time (real-save checks of slot metadata, rested XP and "Level 1" late artifacts remain open from round 1).
@@ -20,10 +20,10 @@
 
 | Measure | Baseline 2026-10 | Now |
 |---|---|---|
-| Main thread per 100 ms tick, 1x | 24 ms (242 ms/s) | pending |
-| Main thread per 100 ms tick, 5x | 40 ms (400 ms/s) | pending |
-| DOM nodes after 30 s, 5x | 2766 | pending |
-| Load (slot screen / header after Enter) | 302 ms / 663 ms | pending |
+| Main thread per 100 ms tick, 1x | 24 ms (242 ms/s) | 17.7 ms (upper bound, busy machine) |
+| Main thread per 100 ms tick, 5x | 40 ms (400 ms/s) | 29.9 ms (upper bound, busy machine) |
+| DOM nodes after 30 s, 5x | 2766 | 378 at 5x, 370 at 1x (combat screen; baseline was likely a busier screen, not comparable) |
+| Load (slot screen / header after Enter) | 302 ms / 663 ms | not measured (load driver gone) |
 | Gate run time | unmeasured | pending (AUD-K6: not logged) |
 | Prod initial bundle | 894.5 kB main / 985 kB total | 886.82 kB main, 1003.64 kB initial total (about 45 kB under the 1 MB budget) |
 | Lazy chunks / warnings | none / 19 CSS warnings | smithing 13.04 kB, relics 11.35 kB, research 9.68 kB, 2 shared chunks; 10 component CSS warnings, 0 errors, 2 NG8107 |
@@ -129,7 +129,7 @@ Status as of round 2, from the lane reports. "not checked" covers rows no lane l
 | 36 | CODEUI-3, PERF-3 | No OnPush anywhere; full-tree change detection on a 100 ms... | partly | a2-6 |
 | 37 | CODEUI-4, CODEUI-5, META-15 | Function calls in bindings/ngFor, no trackBy on 48 loops,... | partly | a2-6 |
 | 38 | CODEUI-6, PERF-1 | Initial bundle 985 kB (budget 500 kB, 15 kB from error), 19... | partly | a2-6 |
-| 39 | PERF-2 | Main thread busy 24% (1x) to 40% (5x) while script is 3-4%:... | not checked (timing pending) | a2-6 |
+| 39 | PERF-2 | Main thread busy 24% (1x) to 40% (5x) while script is 3-4%:... | partly (tick time down, 17.7/29.9 ms, busy machine) | a2-6 |
 | 40 | TEST-9 | e2e uses fixed waits (17, one 6 s) and zero retries | partly (AUD-K2) | a2-6 |
 | 41 | CMB-2 | Skill bar tiny (28 px) and clipped in the player card; no... | not checked | - |
 | 42 | CMB-5, RWD-7, ITEM-3 | Item filter panel clipped under the combat card... | fixed (banner overlap AUD-S2) | a2-2, a2-3 |
