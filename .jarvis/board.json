@@ -2557,10 +2557,10 @@
       "owns": [
         "e2e/**"
       ],
-      "status": "running",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w21/fu-91 from wave/w19.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w21/fu-91 from wave/w19. Launch refused by lag hold (CPU 97%); next on lag hold cleared, slot-4.",
       "after": [
         "fu-80",
         "fu-81",
@@ -2585,7 +2585,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w21/fu-94 from wave/w19.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w21/fu-94 from wave/w19. Partial a8e788e on w21/fu-94 (slot-2): src/app/testing/mock-services.ts (6 factories), 3 specs converted; ~13 specs left; build and tests NOT run (pool full, lag). Continue lane after lag hold clears.",
       "after": [
         "fu-80",
         "fu-81",
