@@ -101,4 +101,38 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
     change('playerCurrentHP' as any, 7);
     expect(tooltip()).toBeTruthy();
   });
+
+  describe('focus and pointer (fu-77)', () => {
+    const focusBox = () => {
+      fixture.debugElement.query(By.css('.item-box')).triggerEventHandler('focusin', { target: { matches: () => true } });
+      fixture.detectChanges();
+    };
+    const moveMouse = () => {
+      c.mouseX = 50;
+      c.ngOnChanges({ mouseX: new SimpleChange(0, 50, false) });
+      fixture.detectChanges();
+    };
+    it('ignores a focusin that follows a window blur', () => {
+      c.onWindowBlur();
+      focusBox();
+      expect(tooltip()).toBeNull();
+    });
+    it('shows on focusin again after a key press', () => {
+      c.onWindowBlur();
+      c.onUserInput();
+      focusBox();
+      expect(tooltip()).not.toBeNull();
+    });
+    it('closes when the pointer moves while not over the box', () => {
+      focusBox();
+      expect(tooltip()).not.toBeNull();
+      moveMouse();
+      expect(tooltip()).toBeNull();
+    });
+    it('stays open on pointer move while over the box', () => {
+      hover();
+      moveMouse();
+      expect(tooltip()).not.toBeNull();
+    });
+  });
 });
