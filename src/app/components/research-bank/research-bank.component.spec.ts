@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ResearchBankComponent } from './research-bank.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PlayerManagementService } from '../../services/player-management.service';
+import { createAudioServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 
 describe('ResearchBankComponent', () => {
   let component: ResearchBankComponent;
@@ -9,7 +10,7 @@ describe('ResearchBankComponent', () => {
   let playerService: jasmine.SpyObj<PlayerManagementService>;
 
   beforeEach(async () => {
-    const playerSpy = jasmine.createSpyObj('PlayerManagementService', [
+    const playerSpy = createPlayerManagementServiceMock([
       'awardResearchCredits',
       'purchaseResearchUpgrade',
       'getResearchUpgradeCost',
@@ -67,7 +68,7 @@ describe('ResearchBankComponent', () => {
   });
 
   it('purchase cue fires only on success', () => {
-    const audio = jasmine.createSpyObj('AudioService', ['cue']);
+    const audio = createAudioServiceMock(['cue']);
     (component as any).audio = audio;
     playerService.purchaseResearchUpgrade.and.returnValue(false);
     component.purchaseUpgrade('combatMastery');

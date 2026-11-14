@@ -10,6 +10,7 @@ import { Player } from '../../models/entity.model';
 import { InventorySet } from '../../models/inventory-set.model';
 import { OfflineProgressService } from '../../services/offline-progress.service';
 import { createTutorialServiceMock } from '../../testing/tutorial-service.mock';
+import { createCombatManagerServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 
 describe('PlayerStatsComponent', () => {
   let component: PlayerStatsComponent;
@@ -22,7 +23,7 @@ describe('PlayerStatsComponent', () => {
   beforeEach(async () => {
     mockPlayer = new Player(new InventorySet(), 1);
 
-    mockPlayerService = jasmine.createSpyObj('PlayerManagementService',
+    mockPlayerService = createPlayerManagementServiceMock(
       [],
       {
         player: mockPlayer,
@@ -30,7 +31,7 @@ describe('PlayerStatsComponent', () => {
       }
     );
 
-    mockCombatService = jasmine.createSpyObj('CombatManagerService',
+    mockCombatService = createCombatManagerServiceMock(
       [],
       {
         showPercents: false

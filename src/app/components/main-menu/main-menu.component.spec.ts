@@ -3,6 +3,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { MainMenuComponent } from './main-menu.component';
 import { SaveSlotManagerService } from '../../services/save-slot-manager.service';
 import { fixedClock } from '../../testing/fixed-clock';
+import { createSaveSlotManagerServiceMock } from '../../testing/mock-services';
 
 describe('MainMenuComponent', () => {
   let component: MainMenuComponent;
@@ -11,7 +12,7 @@ describe('MainMenuComponent', () => {
 
   beforeEach(async () => {
     fixedClock.install();
-    const saveSpy = jasmine.createSpyObj('SaveSlotManagerService', [
+    const saveSpy = createSaveSlotManagerServiceMock([
       'getAllSlots',
       'deleteSlot',
       'loadSlot',

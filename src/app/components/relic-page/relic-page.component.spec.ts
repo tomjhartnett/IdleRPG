@@ -5,6 +5,7 @@ import { RelicPageComponent } from './relic-page.component';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { PlayerManagementService } from '../../services/player-management.service';
+import { createAudioServiceMock, createRelicManagerServiceMock } from '../../testing/mock-services';
 
 describe('RelicPageComponent', () => {
   let component: RelicPageComponent;
@@ -16,7 +17,7 @@ describe('RelicPageComponent', () => {
     const equippedSubject = new BehaviorSubject<string | null>(null);
     const ascendedSubject = new Subject<any>();
 
-    mockRelicService = jasmine.createSpyObj('RelicManagerService',
+    mockRelicService = createRelicManagerServiceMock(
       ['equipRelic', 'unequipRelic', 'getRelics', 'getEquipped'],
       {
         relics$: relicsSubject.asObservable(),
@@ -93,7 +94,7 @@ describe('RelicPageComponent', () => {
     const relic = (o: any = {}) => ({id: "r1", name: "R", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended: false, ...o} as any);
 
     it("fires the relicEquip cue on equip", () => {
-      const audio = jasmine.createSpyObj('AudioService', ['cue']);
+      const audio = createAudioServiceMock(['cue']);
       (component as any).audio = audio;
       component.onEquip(relic());
       expect(audio.cue).toHaveBeenCalledWith('relicEquip');
