@@ -6,6 +6,9 @@ import {compactNumber} from "../../pipes/compact-number.pipe";
 import {OfflineProgressService} from "../../services/offline-progress.service";
 import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.component";
 
+/** Player level at which the Reforge bar first appears; matches the Reforge tutorial trigger. */
+export const REFORGE_BAR_LEVEL = 25;
+
 @Component({
   selector: 'app-player-stats',
   templateUrl: './player-stats.component.html',
@@ -14,6 +17,20 @@ import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.compon
 export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;
   @ViewChild('rebirthPreview') rebirthPreview?: RebirthPreviewComponent;
+
+  private reforgeSeen = false;
+
+  /**
+   * The Reforge bar stays hidden until the first real milestone: player level 25 (where the
+   * Reforge tutorial step explains it), a capped weapon, or a weapon that already has stars.
+   * Once shown it stays, so it does not vanish when a reforge restarts the run at level 1.
+   */
+  get showReforge(): boolean {
+    if (!this.reforgeSeen && (this.level >= REFORGE_BAR_LEVEL || this.reforgeCapped || this.weaponStars > 0)) {
+      this.reforgeSeen = true;
+    }
+    return this.reforgeSeen;
+  }
 
   /** Tier the weapon would become, shown on the button so the reward is visible up front. */
   get nextWeaponTier(): string | null {

@@ -108,7 +108,7 @@ export class RelicPageComponent implements OnInit, OnDestroy {
     const v = r.level * r.perLevel * (1 + 0.2 * (r.awakening || 0));
     if (!isFinite(v)) return "—";
     const abs = Math.abs(v);
-    const d = abs >= 100 ? 0 : abs >= 1 ? 2 : abs >= 0.01 ? 3 : 4;
+    const d = abs >= 100 ? 0 : abs >= 0.01 ? 2 : 4;
     return String(Number(v.toFixed(d)));
   }
 

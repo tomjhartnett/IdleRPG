@@ -160,6 +160,9 @@ export class PlayerBestiaryComponent {
     return this._optionsCache;
   }
 
+  get noMatch(): boolean { return this.visibleZones.length === 0; }
+  clearSearch(): void { this.search = ''; this.zoneFilter = 'all'; }
+
   // Zones and creatures that match the search text and zone filter.
   get visibleZones(): ZoneView[] {
     const q = this.search.trim().toLowerCase();

@@ -22,11 +22,21 @@
   margin-top: var(--spacing-sm);
 }
 
-.red {
-  background-color: var(--danger);
-  color: white;
-  padding: 2px 6px;
+.reforge-button.ready {
+  background-color: var(--bg-tertiary);
+  color: var(--gold, #fbbf24);
+  border: 1px solid var(--gold, #fbbf24);
   border-radius: var(--border-radius-sm);
+}
+
+/* AUD-I1: tighter rows on short screens so the panel scrolls less; thin scrollbar as the cue when it still does. */
+:host { display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
+.stat-container { overflow-y: auto; min-height: 0; flex: 0 1 auto; scrollbar-width: thin; }
+@media (max-height: 800px) {
+  .stat-container { padding: var(--spacing-sm); }
+  .stat-row { margin-bottom: 1px; font-size: 13px; }
+  .stat-group { margin-bottom: var(--spacing-xs); }
+  .attacks { padding: var(--spacing-xs); margin-top: var(--spacing-xs); }
 }
 
 .rows {

@@ -94,6 +94,32 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
     // Pause combat while open so the quoted start state cannot change (Q-10).
     if (!this.wasPaused) this.wasPaused = this.combatService.isPaused;
     this.combatService.isPaused = true;
+    // Focus: remember the opener, put focus on the safe "Not yet" button once rendered (AUD-J1).
+    this.opener = typeof document !== 'undefined' ? document.activeElement as HTMLElement | null : null;
+    setTimeout(() => (document.querySelector('.rebirth-panel .btn-cancel') as HTMLElement | null)?.focus());
+  }
+
+  private opener: HTMLElement | null = null;
+
+  private restoreFocus(): void {
+    const el = this.opener;
+    this.opener = null;
+    if (el && el.isConnected) el.focus();
+  }
+
+  /** Keep Tab and Shift+Tab inside the open dialog. */
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(e: KeyboardEvent): void {
+    if (e.key !== 'Tab' || !this.preview) return;
+    const panel = document.querySelector('.rebirth-panel');
+    if (!panel) return;
+    const items = Array.from(panel.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, select, [tabindex]:not([tabindex="-1"])'));
+    if (!items.length) { e.preventDefault(); return; }
+    const first = items[0], last = items[items.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    if (!active || !panel.contains(active)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
   }
 
   private resumeCombat(): void {
@@ -109,6 +135,7 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
   cancel(): void {
     if (this.preview) this.resumeCombat();
     this.preview = null;
+    this.restoreFocus();
   }
 
   confirm(): void {
@@ -119,6 +146,7 @@ export class RebirthPreviewComponent implements OnInit, OnDestroy {
     this.resumeCombat();
     this.lastReforge = { tier: this.preview.nextWeaponTier, startingLevel: this.preview.projectedStartingLevel };
     this.preview = null;
+    this.restoreFocus();
     this.combatService.performRebirth();
   }
 
