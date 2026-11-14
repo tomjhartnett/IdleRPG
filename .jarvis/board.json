@@ -2377,7 +2377,7 @@
       "owns": [
         "docs/audit/2026-11/RANKED.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "a2-1",
@@ -2387,7 +2387,7 @@
         "a2-5",
         "a2-6"
       ],
-      "notes": "Base master 5c80a8c. Sonnet high (bounded planning). Merge a2-1..a2-6 into one de-duplicated ranked table (severity, impact, size, files) plus the 2026-10 carry-over status, fix batches and a short owner-question list. The PM then files fixes as propose_followup items and questions as question reports; g-audit goes done when that is filed (findings first, fixes as follow-ups). Approved by Jarvis dec_7626583e. Launch refused by lag hold (CPU 98%) 2026-11-14; starts on lag hold cleared, slot-4, w17/a2-7, Allotment 0. Running slot-4, w17/a2-7 (launched in the sudoku-app quiet window, Allotment 0; dec_d5aae1e4)."
+      "notes": "Base master 5c80a8c. Sonnet high (bounded planning). Merge a2-1..a2-6 into one de-duplicated ranked table (severity, impact, size, files) plus the 2026-10 carry-over status, fix batches and a short owner-question list. The PM then files fixes as propose_followup items and questions as question reports; g-audit goes done when that is filed (findings first, fixes as follow-ups). Approved by Jarvis dec_7626583e. Launch refused by lag hold (CPU 98%) 2026-11-14; starts on lag hold cleared, slot-4, w17/a2-7, Allotment 0. Running slot-4, w17/a2-7 (launched in the sudoku-app quiet window, Allotment 0; dec_d5aae1e4). Done: 76fb924 + 8c389e9 (PM filled timing rows), merge 742ddf9 on wave/w17. 41 rows (P1 1, P2 20, P3 20), 19 batches filed as fu-79..fu-97, 9 owner questions Q-1..Q-9 sent. w17 gate 4ec85b3d EXIT 0 at 742ddf9."
     },
     {
       "id": "fu-76",
