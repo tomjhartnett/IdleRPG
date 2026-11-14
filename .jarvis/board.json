@@ -2710,10 +2710,10 @@
         "src/app/pipes/compact-number.pipe.ts",
         "src/app/pipes/compact-number.pipe.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-3 (inb_bda58806): the Smithing upgrade preview goes in a right-hand column beside the slot grid at 1280 px and wider. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w18/fu-87."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-3 (inb_bda58806): the Smithing upgrade preview goes in a right-hand column beside the slot grid at 1280 px and wider. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w18/fu-87. Build EXIT 0, Karma 38/38; shots slot-4 tools/audit/out/shots/fu-87 (smithing preview beside grid at 1280+; PM opened smithing 1366, research 1280, journal 1366). Done: merged e48aaef on wave/w18."
     },
     {
       "id": "fu-96",
