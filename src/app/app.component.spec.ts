@@ -200,6 +200,18 @@ describe('AppComponent tooltip safety net', () => {
     anchor.remove(); other.remove();
   });
 
+  it('clears a hover-opened tooltip with no mouseleave when the pointer moves onto a non-anchor element', () => {
+    const slot = document.createElement('app-inventory-slot');
+    const other = document.createElement('div');
+    document.body.append(slot, other);
+    slot.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    pm.showTooltip = true;
+    other.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    other.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+    expect(pm.showTooltip).toBeFalse();
+    slot.remove(); other.remove();
+  });
+
   it('keeps a keyboard-opened tooltip open without mouse movement', () => {
     const anchor = document.createElement('button');
     document.body.append(anchor);

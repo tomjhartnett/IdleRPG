@@ -57,8 +57,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.mouseY = event.clientY;
     // A missed mouseleave must never leave the item tooltip following the mouse.
     const t = event.target as Node | null;
-    if (this.playerManagerService.showTooltip && this.tooltipAnchor && !(t && this.tooltipAnchor.contains(t))) {
-      this.tooltipAnchor = null;
+    // No anchor while the tooltip is shown counts as outside (keyboard-opened ones always have one).
+    if (this.playerManagerService.showTooltip && !(this.tooltipAnchor && t && this.tooltipAnchor.contains(t))) {
       this.clearTooltips();
     }
   }
@@ -69,11 +69,14 @@ export class AppComponent implements OnInit, OnDestroy {
   @HostListener('document:mouseover', ['$event'])
   onMouseOver(event: MouseEvent): void {
     const t = event.target as Element | null;
-    this.tooltipAnchor = t && typeof t.closest === 'function' ? t.closest('app-inventory-slot, [tabindex]') : null;
+    // Only a slot can open the tooltip, so only entering one changes the anchor (never reset on other elements).
+    const slot = t && typeof t.closest === 'function' ? t.closest('app-inventory-slot, [tabindex]') : null;
+    if (slot) this.tooltipAnchor = slot;
   }
 
   // One tooltip owner: clear item and skill tooltips on scroll, popover open and pointer leaving the page.
   clearTooltips = (): void => {
+    this.tooltipAnchor = null;
     this.playerManagerService.showTooltip = false;
     this.playerManagerService.showSkillTooltip = false;
   };
