@@ -84,6 +84,11 @@
       "doneCommit": "88bbcd6871e57c854ee9e3d67442c012a20ba371",
       "changed": "Re-verified: a new save reaches combat from class select at every window size, no freeze (no fix needed; fu-4 holds).",
       "tryIt": "In the demo, start a new save, pick any class and press Choose: combat starts."
+    },
+    {
+      "id": "g-audit-fixes",
+      "title": "Owner goal og_e76207a7 follow-ups: audit round 2 fix batches B1-B19 (docs/audit/2026-11/RANKED.md)",
+      "status": "open"
     }
   ],
   "waves": [
@@ -201,6 +206,42 @@
       "goalId": "g-audit",
       "index": 18,
       "status": "running"
+    },
+    {
+      "id": "w18",
+      "goalId": "g-audit-fixes",
+      "index": 19,
+      "status": "planned"
+    },
+    {
+      "id": "w19",
+      "goalId": "g-audit-fixes",
+      "index": 20,
+      "status": "planned"
+    },
+    {
+      "id": "w20",
+      "goalId": "g-audit-fixes",
+      "index": 21,
+      "status": "planned"
+    },
+    {
+      "id": "w21",
+      "goalId": "g-audit-fixes",
+      "index": 22,
+      "status": "planned"
+    },
+    {
+      "id": "w22",
+      "goalId": "g-audit-fixes",
+      "index": 23,
+      "status": "planned"
+    },
+    {
+      "id": "w23",
+      "goalId": "g-audit-fixes",
+      "index": 24,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -2388,6 +2429,320 @@
       "after": [
         "hv-1"
       ]
+    },
+    {
+      "id": "fu-79",
+      "waveId": "w18",
+      "title": "Audit fix B1: audit harness and tooling (TOOL-1..3)",
+      "owns": [
+        "tools/audit/lib.mjs",
+        "docs/audit/2026-11/a2-5/drivers/d.mjs"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-82",
+      "waveId": "w18",
+      "title": "Audit fix B4: header chip, banners and combat card text (AUD-C1+J4, S2, C3)",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/components/next-goal/**",
+        "src/app/components/combat-fx/**",
+        "src/app/components/combat-display/**",
+        "src/app/components/encounter-panel/**",
+        "src/app/components/item-filter/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-86",
+      "waveId": "w18",
+      "title": "Audit fix B8: Relics page (AUD-I8, R1 #125, relic part of AUD-M2)",
+      "owns": [
+        "src/app/components/relic-page/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-88",
+      "waveId": "w18",
+      "title": "Audit fix B10: Bestiary and Prestige pages (AUD-M3, M4, R1 #48, #74, #7)",
+      "owns": [
+        "src/app/components/player-bestiary/**",
+        "src/app/components/prestige-page/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-89",
+      "waveId": "w18",
+      "title": "Audit fix B11: item tooltip comparison (R1 #45)",
+      "owns": [
+        "src/app/components/tooltip/**",
+        "src/app/components/inventory/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-90",
+      "waveId": "w18",
+      "title": "Audit fix B12: missing unit specs (AUD-K1)",
+      "owns": [
+        "src/app/services/encounter.service.spec.ts",
+        "src/app/services/game-events.service.spec.ts",
+        "src/app/services/loot-feed.service.spec.ts",
+        "src/app/utils/combat-math.spec.ts",
+        "src/app/components/tutorial-overlay/*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-93",
+      "waveId": "w18",
+      "title": "Audit fix B15: lazy loader, build noise and docs (AUD-K4, R1 #38 part, #55, #92 part)",
+      "owns": [
+        "src/app/lazy/lazy-pages.ts",
+        "src/app/components/inventory-slot/**",
+        "docs/GAME_OVERVIEW.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-92",
+      "waveId": "w19",
+      "title": "Audit fix B14: one random-number source (AUD-K3, R1 #132)",
+      "owns": [
+        "src/app/services/**",
+        "src/app/engine/**",
+        "src/app/utils/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md.",
+      "after": [
+        "fu-81",
+        "fu-83",
+        "fu-90"
+      ]
+    },
+    {
+      "id": "fu-91",
+      "waveId": "w20",
+      "title": "Audit fix B13: e2e waits (AUD-K2)",
+      "owns": [
+        "e2e/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md.",
+      "after": [
+        "fu-80",
+        "fu-81",
+        "fu-82",
+        "fu-83",
+        "fu-84",
+        "fu-85",
+        "fu-86",
+        "fu-87",
+        "fu-88",
+        "fu-89"
+      ]
+    },
+    {
+      "id": "fu-94",
+      "waveId": "w20",
+      "title": "Audit fix B16: shared test mock factories (AUD-K5, R1 #135)",
+      "owns": [
+        "src/app/testing/**",
+        "src/app/**/*.spec.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md.",
+      "after": [
+        "fu-80",
+        "fu-81",
+        "fu-82",
+        "fu-83",
+        "fu-84",
+        "fu-85",
+        "fu-86",
+        "fu-87",
+        "fu-88",
+        "fu-89"
+      ]
+    },
+    {
+      "id": "fu-95",
+      "waveId": "w21",
+      "title": "Audit fix B17: OnPush and CSS budget sweep (R1 #36, #38 part)",
+      "owns": [
+        "src/app/components/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo; timing checks only on a quiet machine. Source: docs/audit/2026-11/RANKED.md.",
+      "after": [
+        "fu-80",
+        "fu-81",
+        "fu-82",
+        "fu-83",
+        "fu-84",
+        "fu-85",
+        "fu-86",
+        "fu-87",
+        "fu-88",
+        "fu-89",
+        "fu-91",
+        "fu-94"
+      ]
+    },
+    {
+      "id": "fu-80",
+      "waveId": "w22",
+      "title": "Audit fix B2: prize panel and loot feed (AUD-C2, AUD-I2, AUD-J6)",
+      "owns": [
+        "src/app/components/player-info-panel/**",
+        "src/app/components/loot-feed/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-81",
+      "waveId": "w22",
+      "title": "Audit fix B3: stats panel, Reforge button and Reforge dialog (AUD-I1+C4, J1, J2, J5)",
+      "owns": [
+        "src/app/components/player-stats/**",
+        "src/app/components/rebirth-preview/**",
+        "src/app/services/tutorial.service.ts",
+        "src/app/services/tutorial.service.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-83",
+      "waveId": "w22",
+      "title": "Audit fix B5: app shell, main menu and save-slot data (AUD-S1 small option, S3, S4, R1 #10, J3, J5)",
+      "owns": [
+        "src/app/components/main-menu/**",
+        "src/app/app.component.*",
+        "src/styles.css",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/save-load.service.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-84",
+      "waveId": "w22",
+      "title": "Audit fix B6: Sets page layout (AUD-I3..I6; R1 #123, #138; remove unused set-power.ts)",
+      "owns": [
+        "src/app/components/set-conversion/**"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-6 (I3, I5 need no answer). Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-85",
+      "waveId": "w22",
+      "title": "Audit fix B7: set vault and named loadouts (AUD-I7, R1 #90)",
+      "owns": [
+        "src/app/components/loadout-manager/**",
+        "src/app/models/loadout.model.ts",
+        "src/app/services/game-save.service.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-87",
+      "waveId": "w22",
+      "title": "Audit fix B9: Skills, Research, Smithing and Journal (AUD-N1, M1, M2)",
+      "owns": [
+        "src/app/components/skills/**",
+        "src/app/components/research-bank/**",
+        "src/app/components/smithing/**",
+        "src/app/components/journal/**",
+        "src/app/pipes/compact-number.pipe.ts",
+        "src/app/pipes/compact-number.pipe.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-96",
+      "waveId": "w23",
+      "title": "Audit fix B18: narrow-width layout (AUD-S1 large option; only if owner Q-1 picks it)",
+      "owns": [
+        "src/app/components/header/**",
+        "src/app/components/combat-page/**",
+        "src/app/components/player-stats/**",
+        "src/app/components/set-conversion/**",
+        "src/app/components/relic-page/**",
+        "src/styles.css"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-1. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "fu-97",
+      "waveId": "w23",
+      "title": "Audit fix B19: dependency upgrade and lint (R1 #16, #100)",
+      "owns": [
+        "package.json",
+        "package-lock.json",
+        "angular.json",
+        "tsconfig.json",
+        "tsconfig.app.json",
+        "tsconfig.spec.json",
+        ".eslintrc.json"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "goalId": "g-audit-fixes",
+      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-9. Source: docs/audit/2026-11/RANKED.md."
     }
   ]
 }
