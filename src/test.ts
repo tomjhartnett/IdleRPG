@@ -7,13 +7,6 @@ import {
   platformBrowserDynamicTesting
 } from '@angular/platform-browser-dynamic/testing';
 
-declare const require: {
-  context(path: string, deep?: boolean, filter?: RegExp): {
-    <T>(id: string): T;
-    keys(): string[];
-  };
-};
-
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
@@ -64,24 +57,3 @@ beforeEach(function (this: unknown) {
 afterEach(() => {
   Math.random = originalRandom;
 });
-
-/**
- * Timer leaks are handled at the source rather than here.
- *
- * CombatManagerService is providedIn:'root' and calls combatStart() from its
- * constructor, which chains setTimeout indefinitely - every doAttack schedules the
- * next one. Any spec that injects it (directly, or transitively through
- * GameSaveService or a component) used to leave that chain running after the spec
- * ended, so Karma reported every spec green and then hung until
- * "Disconnected, because no message in 30000 ms" - a green suite that still fails CI.
- *
- * CombatManagerService and TutorialService now implement ngOnDestroy, which Angular
- * calls when the TestBed injector is torn down between specs. Patching the global
- * timer functions here would have worked too, but it breaks jasmine.clock().install(),
- * which refuses to install over non-native timers.
- */
-
-// Then we find all the tests.
-const context = require.context('./', true, /\.spec\.ts$/);
-// And load the modules.
-context.keys().forEach(context);

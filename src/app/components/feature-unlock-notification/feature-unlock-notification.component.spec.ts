@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick, flush } from '@angular/core
 import { FeatureUnlockNotificationComponent } from './feature-unlock-notification.component';
 import { FeatureUnlockService, FeatureUnlockLevel } from '../../services/feature-unlock.service';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
+import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button';
 import { Subject } from 'rxjs';
 
 describe('FeatureUnlockNotificationComponent', () => {
