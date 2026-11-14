@@ -2288,9 +2288,9 @@
       "owns": [
         "docs/audit/2026-11/a2-3/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: player stats, inventory and slots, item tooltip and comparison, item filter, loadout manager and set vault, Sets page accordions (og_c01032ef area), Relics page. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: waits until w16 fixes are on master."
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: player stats, inventory and slots, item tooltip and comparison, item filter, loadout manager and set vault, Sets page accordions (og_c01032ef area), Relics page. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: waits until w16 fixes are on master. Running slot-4, w17/a2-3 (fresh PM 2026-11-13)."
     },
     {
       "id": "a2-4",
@@ -2324,9 +2324,9 @@
       "owns": [
         "docs/audit/2026-11/a2-6/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: read-only code health of what w6-w15 changed (combat-manager split, lazy modules, OnPush), test gaps and gate run time, npm audit (read-only), build warnings and bundle budget, load time and CPU per tick at 1x/5x. Timing runs only when nothing else heavy runs: the PM starts it last. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: waits until w16 fixes are on master."
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: read-only code health of what w6-w15 changed (combat-manager split, lazy modules, OnPush), test gaps and gate run time, npm audit (read-only), build warnings and bundle budget, load time and CPU per tick at 1x/5x. Timing runs only when nothing else heavy runs: the PM starts it last. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: waits until w16 fixes are on master. Running slot-3, w17/a2-6; timing driver written but run deferred to the PM after a2-3 ends (nothing else heavy)."
     },
     {
       "id": "a2-7",
