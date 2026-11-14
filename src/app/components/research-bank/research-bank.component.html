@@ -5,7 +5,7 @@
   <div class="card-body">
     <div class="flex justify-between items-center mb-md">
       <div>
-        <h3><img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research credits" width="20" height="20"> Research credits: <span class="text-success font-mono">{{ researchCredits }}</span></h3>
+        <h3><img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research credits" width="20" height="20"> Research credits: <span class="text-success font-mono">{{ researchCredits | compactNumber:1:true }}</span></h3>
       </div>
     </div>
 
@@ -37,7 +37,7 @@
           <div class="progress-bar progress-bar-danger" [style.width.%]="getUpgradeLevel('combatMastery') * 10"></div>
         </div>
         <div class="flex justify-between items-center">
-          <span class="font-mono">Cost: {{ getCost('combatMastery') }} research credits</span>
+          <span class="font-mono">Cost: {{ getCost('combatMastery') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-danger btn-sm"
                   class="research-btn" [disabled]="!canAfford('combatMastery') || getUpgradeLevel('combatMastery') >= 10" [title]="disabledReason('combatMastery')"
                   (click)="purchaseUpgrade('combatMastery')">{{ getUpgradeLevel('combatMastery') >= 10 ? 'MAX' : 'Upgrade' }}</button>
@@ -56,7 +56,7 @@
           <div class="progress-bar" [style.width.%]="getUpgradeLevel('defensiveTraining') * 10"></div>
         </div>
         <div class="flex justify-between items-center">
-          <span class="font-mono">Cost: {{ getCost('defensiveTraining') }} research credits</span>
+          <span class="font-mono">Cost: {{ getCost('defensiveTraining') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-primary btn-sm"
                   class="research-btn" [disabled]="!canAfford('defensiveTraining') || getUpgradeLevel('defensiveTraining') >= 10" [title]="disabledReason('defensiveTraining')"
                   (click)="purchaseUpgrade('defensiveTraining')">{{ getUpgradeLevel('defensiveTraining') >= 10 ? 'MAX' : 'Upgrade' }}</button>
@@ -75,7 +75,7 @@
           <div class="progress-bar progress-bar-warning" [style.width.%]="getUpgradeLevel('treasureHunter') * 10"></div>
         </div>
         <div class="flex justify-between items-center">
-          <span class="font-mono">Cost: {{ getCost('treasureHunter') }} research credits</span>
+          <span class="font-mono">Cost: {{ getCost('treasureHunter') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-warning btn-sm"
                   class="research-btn" [disabled]="!canAfford('treasureHunter') || getUpgradeLevel('treasureHunter') >= 10" [title]="disabledReason('treasureHunter')"
                   (click)="purchaseUpgrade('treasureHunter')">{{ getUpgradeLevel('treasureHunter') >= 10 ? 'MAX' : 'Upgrade' }}</button>
@@ -94,7 +94,7 @@
           <div class="progress-bar progress-bar-success" [style.width.%]="getUpgradeLevel('quickLearner') * 10"></div>
         </div>
         <div class="flex justify-between items-center">
-          <span class="font-mono">Cost: {{ getCost('quickLearner') }} research credits</span>
+          <span class="font-mono">Cost: {{ getCost('quickLearner') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-success btn-sm"
                   class="research-btn" [disabled]="!canAfford('quickLearner') || getUpgradeLevel('quickLearner') >= 10" [title]="disabledReason('quickLearner')"
                   (click)="purchaseUpgrade('quickLearner')">{{ getUpgradeLevel('quickLearner') >= 10 ? 'MAX' : 'Upgrade' }}</button>

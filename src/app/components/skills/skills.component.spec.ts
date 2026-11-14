@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SkillsComponent } from './skills.component';
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PlayerManagementService } from '../../services/player-management.service';
 
 describe('SkillsComponent', () => {
@@ -10,7 +11,7 @@ describe('SkillsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SkillsComponent],
+      declarations: [SkillsComponent, CompactNumberPipe],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
     pms = TestBed.inject(PlayerManagementService);

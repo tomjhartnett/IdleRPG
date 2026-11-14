@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ResearchBankComponent } from './research-bank.component';
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PlayerManagementService } from '../../services/player-management.service';
 
 describe('ResearchBankComponent', () => {
@@ -25,7 +26,7 @@ describe('ResearchBankComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      declarations: [ ResearchBankComponent ],
+      declarations: [ ResearchBankComponent, CompactNumberPipe ],
       providers: [
         { provide: PlayerManagementService, useValue: playerSpy }
       ]

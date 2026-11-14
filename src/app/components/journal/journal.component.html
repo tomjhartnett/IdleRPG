@@ -24,7 +24,7 @@
         <span class="bar-text">Next tier: {{ cur(b) | compactNumber }} / {{ goal(b) | compactNumber }}</span></div>
       <span class="ready-chip" *ngIf="ready(b) >= 1" [title]="'Tiers you have completed and not yet claimed' + (ready(b) >= maxTiers ? ' (maximum ' + maxTiers + ')' : '')">{{ ready(b) }} {{ ready(b) === 1 ? 'tier' : 'tiers' }} completed, ready to claim{{ ready(b) >= maxTiers ? ' (max)' : '' }}</span>
       <div class="b-foot">
-        <span class="reward"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold reward" width="20" height="20">{{ rew(b).gold | compactNumber:1:true }} gold, <img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research reward" width="20" height="20">{{ rew(b).credits | compactNumber }} research,
+        <span class="reward"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold reward" width="20" height="20">{{ rew(b).gold | compactNumber:1:true }} gold, <img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research reward" width="20" height="20">{{ rew(b).credits | compactNumber:1:true }} research,
           {{ rew(b).relicExp | compactNumber:1:true }} relic XP<span *ngIf="rew(b).setTokens">, <img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token reward" width="20" height="20">{{ rew(b).setTokens }} set token</span></span>
         <span class="actions">
           <button class="claim" *ngIf="done(b)" (click)="claim(b)">Claim &times;{{ ready(b) }}</button>

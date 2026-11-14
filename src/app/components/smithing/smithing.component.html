@@ -10,6 +10,7 @@
 
   <div class="gold-count">Gold: {{ gold | compactNumber:1:true }}</div>
 
+  <div class="smithing-layout">
   <div class="smithing-grid">
     <div class="smithing-row" *ngFor="let row of slotRows; trackBy: trackByIndex">
       <button type="button"
@@ -59,5 +60,6 @@
     </button>
     <p class="reason" *ngIf="disabledReason(selectedItem, 1)">{{ disabledReason(selectedItem, 1) }}</p>
     <p class="carry-note">Reinforcement stays with the item. A replacement keeps its own level.</p>
+  </div>
   </div>
 </div>

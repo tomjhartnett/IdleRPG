@@ -4,7 +4,7 @@
   <div class="skill-row skill-header">
     <p><img class="cur-icon" src="/assets/gen/relics/cur_skill_point.webp" alt="" width="20" height="20"> {{ className }} skills - available points: <strong>{{ availableSkillPoints }}</strong> &middot; spent: <strong>{{ spentPoints }}</strong></p>
     <button type="button" class="respec-btn" [disabled]="!canRespec" (click)="respec()"
-            [title]="'Refund every spent point for ' + respecCost + ' gold'">{{ confirmingRespec ? 'Confirm: refund ' + spentPoints + ' points for ' + respecCost + ' gold' : 'Reset skills (' + respecCost + ' gold)' }}</button>
+            [title]="'Refund every spent point for ' + (respecCost | compactNumber:1:true) + ' gold'">{{ confirmingRespec ? 'Confirm: refund ' + spentPoints + ' points for ' + (respecCost | compactNumber:1:true) + ' gold' : 'Reset skills (' + (respecCost | compactNumber:1:true) + ' gold)' }}</button>
     <button type="button" class="respec-btn" *ngIf="confirmingRespec" (click)="cancelRespec()">Cancel</button>
   </div>
   <div class="skill-list">

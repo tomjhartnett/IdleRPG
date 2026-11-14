@@ -42,7 +42,9 @@
 .skill-name { font-weight: bold; }
 .skill-meta { font-size: 0.8rem; opacity: 0.75; }
 .skill-row.locked { opacity: 0.5; }
-.respec-btn { width: auto; padding: 0 10px; }
+.skill-row button.respec-btn { width: auto; height: auto; min-height: 30px; padding: 4px 10px; white-space: normal; }
+.skill-header { flex-wrap: wrap; }
+.skill-row button.add-point { width: auto; height: auto; min-height: 30px; padding: 4px 8px; margin: 0; white-space: nowrap; }
 
 .cur-icon {
   width: 20px;
@@ -65,7 +67,7 @@
 .skill-next.max { color: var(--legendary); }
 
 /* Rows as a left-aligned grid: icon | text | rank | + */
-.skill-list .skill-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 52px; align-items: center; gap: 10px; text-align: left; justify-content: stretch; }
+.skill-list .skill-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px max-content; align-items: center; gap: 10px; text-align: left; justify-content: stretch; }
 .skill-list .skill-row img { width: 44px; height: 44px; margin: 0; object-fit: contain; }
 .skill-list .skill-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .skill-list .skill-level { text-align: right; margin: 0; }

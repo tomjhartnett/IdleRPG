@@ -61,9 +61,9 @@ export class JournalComponent implements OnInit, OnDestroy {
   }
   private rewardText(r: { gold?: number; credits?: number; relicExp?: number; setTokens?: number }): string {
     const parts: string[] = [];
-    if (r.gold) parts.push('+' + compactNumber(r.gold) + ' gold');
-    if (r.credits) parts.push('+' + compactNumber(r.credits) + ' research');
-    if (r.relicExp) parts.push('+' + compactNumber(r.relicExp) + ' relic XP');
+    if (r.gold) parts.push('+' + compactNumber(r.gold, 1, true) + ' gold');
+    if (r.credits) parts.push('+' + compactNumber(r.credits, 1, true) + ' research');
+    if (r.relicExp) parts.push('+' + compactNumber(r.relicExp, 1, true) + ' relic XP');
     if (r.setTokens) parts.push('+' + r.setTokens + ' set token' + (r.setTokens > 1 ? 's' : ''));
     return parts.join(', ');
   }
@@ -102,8 +102,8 @@ export class JournalComponent implements OnInit, OnDestroy {
     const r = a.reward;
     const parts: string[] = [];
     if (r.skillPoints) parts.push(r.skillPoints + ' skill point' + (r.skillPoints > 1 ? 's' : ''));
-    if (r.gold) parts.push(compactNumber(r.gold) + ' gold');
-    if (r.credits) parts.push(compactNumber(r.credits) + ' research');
+    if (r.gold) parts.push(compactNumber(r.gold, 1, true) + ' gold');
+    if (r.credits) parts.push(compactNumber(r.credits, 1, true) + ' research');
     return parts.join(', ');
   }
 
