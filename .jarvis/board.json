@@ -214,7 +214,7 @@
       "id": "w18",
       "goalId": "g-audit-fixes",
       "index": 19,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w19",
@@ -2441,10 +2441,10 @@
         "tools/audit/lib.mjs",
         "docs/audit/2026-11/a2-5/drivers/d.mjs"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Checks passed (build EXIT 0, t.mjs sets ok + narrow ok 390, d.mjs EXIT 0). Done: 5b3dd77 merged e8de2e9 on wave/w18."
     },
     {
       "id": "fu-82",
@@ -2512,10 +2512,10 @@
         "src/app/utils/combat-math.spec.ts",
         "src/app/components/tutorial-overlay/*.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Done: f1635d7 on wave/w18 (5 new specs, 35 tests; in-lane checks 26/26 and 15/15 SUCCESS)."
     },
     {
       "id": "fu-93",
