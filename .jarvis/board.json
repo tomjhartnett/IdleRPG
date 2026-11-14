@@ -2664,10 +2664,10 @@
         "src/app/services/save-load.service.ts",
         "src/app/services/save-load.service.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, but show the main menu (save slots, export, import) below 900 px with the notice and a landscape hint. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-1, w18/fu-83 (npm ci first). Lane committed e2a9cb7 (owns-clean) but npm ci was queued, so build, Karma and shots not run; check lane after the install callback. Lane flagged: in-game below 900 px is blank under the notice with no way back to the menu: check. Check lane running in slot-2 (installed) on w18/fu-83; slot-1 detached at e2a9cb7."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, but show the main menu (save slots, export, import) below 900 px with the notice and a landscape hint. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-1, w18/fu-83 (npm ci first). Lane committed e2a9cb7 (owns-clean) but npm ci was queued, so build, Karma and shots not run; check lane after the install callback. Lane flagged: in-game below 900 px is blank under the notice with no way back to the menu: check. Check lane running in slot-2 (installed) on w18/fu-83; slot-1 detached at e2a9cb7. Check lane: build EXIT 0, Karma 53/53; added Main menu button in the below-900 notice when in game (d5fb39f); shots slot-2 tools/audit/out/shots/fu-83, PM opened 390 menu and in-game 800. Done: merged 586a478 on wave/w18."
     },
     {
       "id": "fu-84",
