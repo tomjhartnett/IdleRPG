@@ -1,6 +1,6 @@
 import { trackByIndex, trackByKey } from '../track-by';
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { runSimulation } from '../../simulation/sim-engine';
@@ -58,7 +58,7 @@ export interface ClassTestResult {
   templateUrl: './dev-page.component.html',
   styleUrls: ['./dev-page.component.css']
 })
-export class DevPageComponent implements OnInit {
+export class DevPageComponent {
   readonly trackByIndex = trackByIndex;
   readonly trackByKey = trackByKey;
   config: TestConfig = {
@@ -84,7 +84,6 @@ export class DevPageComponent implements OnInit {
     else this.combatService.setSpeed(1);
   }
 
-  ngOnInit(): void {}
 
   returnToMenu(): void {
     this.router.navigate(['/menu']);

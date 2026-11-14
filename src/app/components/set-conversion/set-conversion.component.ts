@@ -1,5 +1,5 @@
 import { trackById, trackByValue, trackByIndex, stableList } from '../track-by';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { assetUrl } from '../../data/art';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
@@ -14,7 +14,7 @@ import { random } from '../../utils/rng';
   templateUrl: './set-conversion.component.html',
   styleUrls: ['./set-conversion.component.css']
 })
-export class SetConversionComponent implements OnInit {
+export class SetConversionComponent {
   readonly trackById = trackById;
   readonly trackByValue = trackByValue;
   readonly trackByIndex = trackByIndex;
@@ -27,8 +27,6 @@ export class SetConversionComponent implements OnInit {
     private mastery: SetMasteryService
   ) { }
 
-  ngOnInit(): void {
-  }
 
   /** Page tab: the collection or the Set Item Vault (swap workflow). */
   tab: 'collection' | 'vault' = 'collection';

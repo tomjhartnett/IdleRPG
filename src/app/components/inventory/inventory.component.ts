@@ -1,5 +1,5 @@
 import { trackByValue } from '../track-by';
-import {ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, HostListener, OnDestroy} from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {BehaviorSubject, Subscription} from "rxjs";
 import {Item} from "../../models/item.model";
@@ -9,7 +9,7 @@ import {Item} from "../../models/item.model";
   templateUrl: './inventory.component.html',
   styleUrls: ['./inventory.component.css']
 })
-export class InventoryComponent implements OnInit, OnDestroy {
+export class InventoryComponent implements OnDestroy {
   readonly trackByValue = trackByValue;
 
   inventoryObservable: BehaviorSubject<boolean>;
@@ -99,8 +99,6 @@ export class InventoryComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnInit(): void {
-  }
 
   // Slot that just changed (brief flash) and the short "Equipped ..." note; both are cosmetic.
   flashSlot: string | null = null;

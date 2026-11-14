@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, DoCheck, OnDestroy, ViewChild } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {compactNumber} from "../../pipes/compact-number.pipe";
@@ -14,7 +14,7 @@ export const REFORGE_BAR_LEVEL = 25;
   templateUrl: './player-stats.component.html',
   styleUrls: ['./player-stats.component.css']
 })
-export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
+export class PlayerStatsComponent implements DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;
   @ViewChild('rebirthPreview') rebirthPreview?: RebirthPreviewComponent;
 
@@ -222,8 +222,6 @@ export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
     private offlineProgress: OfflineProgressService
   ) { }
 
-  ngOnInit(): void {
-  }
 
   /**
    * Open the Reforge and Rebirth preview.

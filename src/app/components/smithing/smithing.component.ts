@@ -1,5 +1,5 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, OnInit, Optional } from '@angular/core';
+import { Component, Optional } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
 import { AudioService } from '../../services/audio.service';
@@ -11,7 +11,7 @@ import {reinforceCost} from "../../engine/economy";
   templateUrl: './smithing.component.html',
   styleUrls: ['./smithing.component.css']
 })
-export class SmithingComponent implements OnInit {
+export class SmithingComponent {
   readonly trackByName = trackByName;
   /**
    * The selected SLOT, not the item object: set pieces are re-made on level-up and auto-equip
@@ -36,8 +36,6 @@ export class SmithingComponent implements OnInit {
 
   constructor(public playerService: PlayerManagementService, private prestige: PrestigeService, @Optional() private audio?: AudioService) {}
 
-  ngOnInit(): void {
-  }
 
   /**
    * slotRows builds fresh arrays on every change-detection pass (the combat loop runs one every

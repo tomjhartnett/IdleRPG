@@ -1,5 +1,5 @@
 import { trackByIndex, trackByValue, stableList } from '../track-by';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { Item } from '../../models/item.model';
@@ -11,7 +11,7 @@ import { ITEM_SETS, ItemSet, getActiveSetBonuses } from '../../models/item-set.m
   templateUrl: './loadout-manager.component.html',
   styleUrls: ['./loadout-manager.component.css']
 })
-export class LoadoutManagerComponent implements OnInit {
+export class LoadoutManagerComponent {
   readonly trackByIndex = trackByIndex;
   readonly trackByValue = trackByValue;
   slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Off Hand'];
@@ -34,8 +34,6 @@ export class LoadoutManagerComponent implements OnInit {
     private relicService: RelicManagerService
   ) { }
 
-  ngOnInit(): void {
-  }
 
   /**
    * Get the set vault from player service

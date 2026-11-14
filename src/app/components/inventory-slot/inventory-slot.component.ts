@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, DoCheck, Input, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, DoCheck, Input} from '@angular/core';
 import {Item} from "../../models/item.model";
 import {assetUrl} from "../../data/art";
 
@@ -8,7 +8,7 @@ import {assetUrl} from "../../data/art";
   templateUrl: './inventory-slot.component.html',
   styleUrls: ['./inventory-slot.component.css']
 })
-export class InventorySlotComponent implements OnInit, DoCheck {
+export class InventorySlotComponent implements DoCheck {
 
   @Input() item: Item | undefined;
   /** Name of the equipment slot (e.g. Head); shown as a ghost label when empty. */
@@ -66,6 +66,4 @@ export class InventorySlotComponent implements OnInit, DoCheck {
     }
   }
 
-  ngOnInit(): void {
-  }
 }

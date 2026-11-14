@@ -1,5 +1,5 @@
 import { AudioService } from '../../services/audio.service';
-import { Component, OnInit, Optional } from '@angular/core';
+import { Component, Optional } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 
 @Component({
@@ -7,12 +7,10 @@ import { PlayerManagementService } from '../../services/player-management.servic
   templateUrl: './research-bank.component.html',
   styleUrls: ['./research-bank.component.css']
 })
-export class ResearchBankComponent implements OnInit {
+export class ResearchBankComponent {
 
   constructor(public playerService: PlayerManagementService, @Optional() private audio?: AudioService) { }
 
-  ngOnInit(): void {
-  }
 
   get researchCredits(): number {
     return this.playerService.researchCredits;

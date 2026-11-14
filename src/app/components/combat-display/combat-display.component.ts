@@ -19,6 +19,7 @@ const RARITY_VAR: Record<string, string> = {
   templateUrl: './combat-display.component.html',
   styleUrls: ['./combat-display.component.css']
 })
+// eslint-disable-next-line @angular-eslint/no-conflicting-lifecycle -- ngOnChanges (input transitions) and ngDoCheck (event buffer) both carry real logic
 export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;
   @Input() playerName: string = '';
@@ -96,6 +97,7 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   get visibleLogNewestFirst(): string[] { return this.visibleLog.slice().reverse(); }
   get rewardColor(): string { return this.rewardItem ? rarityColor(this.rewardItem) : 'transparent'; }
 
+  // eslint-disable-next-line @angular-eslint/no-conflicting-lifecycle -- real logic in both hooks
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['playerLevel']) {
       if (this.prevLevel > 0 && this.playerLevel > this.prevLevel) {
@@ -118,6 +120,7 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
     if (changes['rewardItem'] && this.rewardItem) this.lootKey++;
   }
 
+  // eslint-disable-next-line @angular-eslint/no-conflicting-lifecycle -- real logic in both hooks
   ngDoCheck(): void {
     const fresh = this.tracker.take(this.events);
     if (!fresh.length) return;
@@ -134,6 +137,7 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
     this.bannerTimer = setTimeout(() => (this.banner = null), 2600);
   }
 
+  // eslint-disable-next-line @angular-eslint/no-conflicting-lifecycle -- real logic in both hooks
   ngOnDestroy(): void {
     clearTimeout(this.bannerTimer);
   }
