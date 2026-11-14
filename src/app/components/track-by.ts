@@ -1,7 +1,7 @@
 // Shared trackBy functions for *ngFor (CODEUI-5). Bind as a field: `readonly trackByIndex = trackByIndex;`.
 
 /** Track by position: for lists of plain values or lists that only ever change in place. */
-export function trackByIndex(index: number): number {
+export function trackByIndex(index: number, _item?: unknown): number {
   return index;
 }
 
