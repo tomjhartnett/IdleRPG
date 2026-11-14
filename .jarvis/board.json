@@ -2633,10 +2633,10 @@
         "src/app/components/player-info-panel/**",
         "src/app/components/loot-feed/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-2 (inb_28563545) current and new item side by side, a compact stat-change list under them, buttons pinned below, all fitting at 1280x720; Q-7 (inb_0643670f) collapse the empty comparisons box to one line and give the height to Recent drops. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-3, w18/fu-80."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-2 (inb_28563545) current and new item side by side, a compact stat-change list under them, buttons pinned below, all fitting at 1280x720; Q-7 (inb_0643670f) collapse the empty comparisons box to one line and give the height to Recent drops. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-3, w18/fu-80. Build OK, Karma 19/19; shots slot-3 tools/audit/out/shots/fu-80 (prize fits 1280x720; empty box one line, Recent drops takes the height: empty2/). J6 contrast not measured. Done: merged 0778747 on wave/w18."
     },
     {
       "id": "fu-81",
