@@ -1,104 +1,145 @@
-<app-main-menu *ngIf="!inGame && !showDevPage"></app-main-menu>
+@if (!inGame && !showDevPage) {
+  <app-main-menu></app-main-menu>
+}
 
-<ng-container *ngIf="showDevPage && showDevTools" appLazyPage="dev"></ng-container>
+@if (showDevPage && showDevTools) {
+  <ng-container appLazyPage="dev"></ng-container>
+}
 
 <!-- Tutorial Overlay (shows on top of everything) -->
-<app-tutorial-overlay *ngIf="inGame"></app-tutorial-overlay>
+@if (inGame) {
+  <app-tutorial-overlay></app-tutorial-overlay>
+}
 
 <!-- Feature Unlock Notification (shows on top of game) -->
-<app-feature-unlock-notification *ngIf="inGame"></app-feature-unlock-notification>
+@if (inGame) {
+  <app-feature-unlock-notification></app-feature-unlock-notification>
+}
 
 <!-- fu-83: below 900 px the game is hidden (styles.css); this gives a way back to the menu. -->
-<div *ngIf="inGame" class="narrow-menu" data-test="narrow-menu"><button type="button" (click)="returnToMenu()">Main menu</button></div>
+@if (inGame) {
+  <div class="narrow-menu" data-test="narrow-menu"><button type="button" (click)="returnToMenu()">Main menu</button></div>
+}
 
-<div *ngIf="inGame" class="game-container">
-  <app-header (pageChange)="changePage($event)" (returnToMenu)="returnToMenu()"></app-header>
-  <ng-container *ngTemplateOutlet="bannerTpl"></ng-container>
-
-  <!-- Global tooltip for inventory items - follows mouse, doesn't affect layout -->
-  <app-tooltip
-    *ngIf="showTooltip"
-    [showPercents]="showPercents"
-    [item]="hoverItem"
-    [mouseX]="mouseX"
-    [mouseY]="mouseY">
-  </app-tooltip>
-
-  <!-- AUD-J5: the page h1 comes first in DOM order, before the stat headings in the aside. -->
-  <h1 class="visually-hidden">{{ pageHeading }}</h1>
-
-  <div class="columns">
-    <aside class="inventory" aria-label="Character and inventory">
-      <app-player-stats></app-player-stats>
-      <app-inventory></app-inventory>
-    </aside>
-    <main class="rest" id="main-content">
-      <!-- Combat Page -->
-      <app-combat-page *ngIf="currentPage==='home'" [mouseX]="mouseX" [mouseY]="mouseY" (navigate)="goToPage($event)"></app-combat-page>
-
-      <!-- Skills Page -->
-      <app-skills *ngIf="currentPage==='skills'"></app-skills>
-
-      <!-- Bestiary Page -->
-      <app-player-bestiary *ngIf="currentPage==='bestiary'"></app-player-bestiary>
-
-      <!-- Item Sets Page -->
-      <app-set-conversion *ngIf="currentPage==='sets'"></app-set-conversion>
-
-      <!-- Research Bank Page -->
-      <ng-container *ngIf="currentPage==='research'" [appLazyPage]="currentPage"></ng-container>
-
-      <!-- Loadout Manager Page -->
-      <app-loadout-manager *ngIf="currentPage==='loadouts'"></app-loadout-manager>
-
-      <!-- Smithing Page -->
-      <ng-container *ngIf="currentPage==='smithing'" [appLazyPage]="currentPage"></ng-container>
-
-      <!-- Relics Page -->
-      <ng-container *ngIf="currentPage==='relics'" [appLazyPage]="currentPage"></ng-container>
-
-      <!-- Journal Page -->
-      <ng-container *ngIf="currentPage==='journal'" [appLazyPage]="currentPage"></ng-container>
-
-      <!-- Prestige Page -->
-      <ng-container *ngIf="currentPage==='prestige'" [appLazyPage]="currentPage"></ng-container>
-    </main>
+@if (inGame) {
+  <div class="game-container">
+    <app-header (pageChange)="changePage($event)" (returnToMenu)="returnToMenu()"></app-header>
+    <ng-container *ngTemplateOutlet="bannerTpl"></ng-container>
+    <!-- Global tooltip for inventory items - follows mouse, doesn't affect layout -->
+    @if (showTooltip) {
+      <app-tooltip
+        [showPercents]="showPercents"
+        [item]="hoverItem"
+        [mouseX]="mouseX"
+        [mouseY]="mouseY">
+      </app-tooltip>
+    }
+    <!-- AUD-J5: the page h1 comes first in DOM order, before the stat headings in the aside. -->
+    <h1 class="visually-hidden">{{ pageHeading }}</h1>
+    <div class="columns">
+      <aside class="inventory" aria-label="Character and inventory">
+        <app-player-stats></app-player-stats>
+        <app-inventory></app-inventory>
+      </aside>
+      <main class="rest" id="main-content">
+        <!-- Combat Page -->
+        @if (currentPage==='home') {
+          <app-combat-page [mouseX]="mouseX" [mouseY]="mouseY" (navigate)="goToPage($event)"></app-combat-page>
+        }
+        <!-- Skills Page -->
+        @if (currentPage==='skills') {
+          <app-skills></app-skills>
+        }
+        <!-- Bestiary Page -->
+        @if (currentPage==='bestiary') {
+          <app-player-bestiary></app-player-bestiary>
+        }
+        <!-- Item Sets Page -->
+        @if (currentPage==='sets') {
+          <app-set-conversion></app-set-conversion>
+        }
+        <!-- Research Bank Page -->
+        @if (currentPage==='research') {
+          <ng-container [appLazyPage]="currentPage"></ng-container>
+        }
+        <!-- Loadout Manager Page -->
+        @if (currentPage==='loadouts') {
+          <app-loadout-manager></app-loadout-manager>
+        }
+        <!-- Smithing Page -->
+        @if (currentPage==='smithing') {
+          <ng-container [appLazyPage]="currentPage"></ng-container>
+        }
+        <!-- Relics Page -->
+        @if (currentPage==='relics') {
+          <ng-container [appLazyPage]="currentPage"></ng-container>
+        }
+        <!-- Journal Page -->
+        @if (currentPage==='journal') {
+          <ng-container [appLazyPage]="currentPage"></ng-container>
+        }
+        <!-- Prestige Page -->
+        @if (currentPage==='prestige') {
+          <ng-container [appLazyPage]="currentPage"></ng-container>
+        }
+      </main>
+    </div>
   </div>
-</div>
+}
 
 
 <!-- Non-blocking banners: in flow under the header in game (never cover the nav), fixed on the menu -->
 <ng-template #bannerTpl>
-<div class="banner-stack" [class.in-game]="inGame" *ngIf="saveErrorMessage || conflictActive" role="status" aria-live="polite">
-  <div class="banner banner-error" *ngIf="saveErrorMessage" data-test="save-error-banner">
-    <span>Save problem: {{ saveErrorMessage }}</span>
-    <button type="button" (click)="dismissSaveError()">Dismiss</button>
-  </div>
-  <div class="banner banner-warn" *ngIf="conflictActive" data-test="conflict-banner">
-    <span>This save was changed in another tab. Saving is paused here.</span>
-    <button type="button" (click)="overwriteOtherTab()">Keep playing here</button>
-    <button type="button" (click)="reloadPage()">Reload</button>
-  </div>
-</div>
+  @if (saveErrorMessage || conflictActive) {
+    <div class="banner-stack" [class.in-game]="inGame" role="status" aria-live="polite">
+      @if (saveErrorMessage) {
+        <div class="banner banner-error" data-test="save-error-banner">
+          <span>Save problem: {{ saveErrorMessage }}</span>
+          <button type="button" (click)="dismissSaveError()">Dismiss</button>
+        </div>
+      }
+      @if (conflictActive) {
+        <div class="banner banner-warn" data-test="conflict-banner">
+          <span>This save was changed in another tab. Saving is paused here.</span>
+          <button type="button" (click)="overwriteOtherTab()">Keep playing here</button>
+          <button type="button" (click)="reloadPage()">Reload</button>
+        </div>
+      }
+    </div>
+  }
 </ng-template>
-<ng-container *ngIf="!inGame"><ng-container *ngTemplateOutlet="bannerTpl"></ng-container></ng-container>
+@if (!inGame) {
+  <ng-container *ngTemplateOutlet="bannerTpl"></ng-container>
+}
 
 <!-- Welcome back -->
-<div class="modal-backdrop" *ngIf="welcomeBack" data-test="welcome-back">
-  <div class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="wb-title">
-    <img class="wb-icon" src="assets/gen/ui/ui_offline.webp" alt="" width="64" height="64">
-    <h2 id="wb-title">Welcome back</h2>
-    <p class="wb-away">You were away for {{ formatAway(welcomeBack.awaySec) }}.</p>
-    <ul class="wb-list">
-      <li><span>Fights fought</span><strong>{{ welcomeBack.fights | number:'1.0-0' }}</strong></li>
-      <li><span>Experience</span><strong>{{ welcomeBack.xp | number:'1.0-0' }}<ng-container *ngIf="welcomeBack.levels > 0"> (+{{ welcomeBack.levels }} levels)</ng-container></strong></li>
+@if (welcomeBack) {
+  <div class="modal-backdrop" data-test="welcome-back">
+    <div class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="wb-title">
+      <img class="wb-icon" src="assets/gen/ui/ui_offline.webp" alt="" width="64" height="64">
+      <h2 id="wb-title">Welcome back</h2>
+      <p class="wb-away">You were away for {{ formatAway(welcomeBack.awaySec) }}.</p>
+      <ul class="wb-list">
+        <li><span>Fights fought</span><strong>{{ welcomeBack.fights | number:'1.0-0' }}</strong></li>
+        <li><span>Experience</span><strong>{{ welcomeBack.xp | number:'1.0-0' }}@if (welcomeBack.levels > 0) {
+        (+{{ welcomeBack.levels }} levels)
+      }</strong></li>
       <li><span>Gold</span><strong>{{ welcomeBack.gold | number:'1.0-0' }}</strong></li>
-      <li *ngIf="welcomeBack.restedGained" data-test="wb-rested"><span>Rested XP stored</span><strong class="wb-rested">+{{ welcomeBack.restedGained | number:'1.0-0' }}</strong></li>
-      <li *ngIf="welcomeBack.restedGained" class="wb-hint" data-test="wb-rested-hint"><span>Rested XP gives bonus experience on your next kills until it runs out.</span></li>
-      <li *ngIf="welcomeBack.credits > 0"><span>Research credits</span><strong>{{ welcomeBack.credits | number:'1.0-0' }}</strong></li>
+      @if (welcomeBack.restedGained) {
+        <li data-test="wb-rested"><span>Rested XP stored</span><strong class="wb-rested">+{{ welcomeBack.restedGained | number:'1.0-0' }}</strong></li>
+      }
+      @if (welcomeBack.restedGained) {
+        <li class="wb-hint" data-test="wb-rested-hint"><span>Rested XP gives bonus experience on your next kills until it runs out.</span></li>
+      }
+      @if (welcomeBack.credits > 0) {
+        <li><span>Research credits</span><strong>{{ welcomeBack.credits | number:'1.0-0' }}</strong></li>
+      }
     </ul>
     <p class="wb-note" data-test="wb-no-items">No items drop while you are away.</p>
-    <p class="wb-gate" *ngIf="welcomeBack.gated">Progress stopped at a boss gate{{ welcomeBack.bossName ? ': ' + welcomeBack.bossName : '' }}. Beat the boss to keep levelling.</p>
+    @if (welcomeBack.gated) {
+      <p class="wb-gate">Progress stopped at a boss gate{{ welcomeBack.bossName ? ': ' + welcomeBack.bossName : '' }}. Beat the boss to keep levelling.</p>
+    }
     <button type="button" class="wb-continue" (click)="closeWelcomeBack()">Continue</button>
   </div>
 </div>
+}

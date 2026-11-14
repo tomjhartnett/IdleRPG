@@ -20,7 +20,9 @@
       </ul>
     </details>
 
-    <div class="research-feedback" role="status" aria-live="polite" *ngIf="feedback" [class.fail]="!feedbackOk">{{ feedback }}</div>
+    @if (feedback) {
+      <div class="research-feedback" role="status" aria-live="polite" [class.fail]="!feedbackOk">{{ feedback }}</div>
+    }
 
     <h4 class="mt-lg mb-md">Available Upgrades</h4>
 
@@ -31,7 +33,9 @@
         <p class="text-muted">Increases Strength and Intellect</p>
         <div class="flex justify-between mb-sm">
           <span>Level: {{ getUpgradeLevel('combatMastery') }} / 10</span>
-          <span class="text-success">+{{ getUpgradeBonus('combatMastery') }}% Strength &amp; Intellect<span class="text-muted" *ngIf="getUpgradeLevel('combatMastery') < 10"> (next level: +{{ getNextBonus('combatMastery') }}%)</span></span>
+          <span class="text-success">+{{ getUpgradeBonus('combatMastery') }}% Strength &amp; Intellect@if (getUpgradeLevel('combatMastery') < 10) {
+            <span class="text-muted"> (next level: +{{ getNextBonus('combatMastery') }}%)</span>
+          }</span>
         </div>
         <div class="progress mb-md">
           <div class="progress-bar progress-bar-danger" [style.width.%]="getUpgradeLevel('combatMastery') * 10"></div>
@@ -39,8 +43,8 @@
         <div class="flex justify-between items-center">
           <span class="font-mono">Cost: {{ getCost('combatMastery') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-danger btn-sm"
-                  class="research-btn" [disabled]="!canAfford('combatMastery') || getUpgradeLevel('combatMastery') >= 10" [title]="disabledReason('combatMastery')"
-                  (click)="purchaseUpgrade('combatMastery')">{{ getUpgradeLevel('combatMastery') >= 10 ? 'MAX' : 'Upgrade' }}</button>
+            class="research-btn" [disabled]="!canAfford('combatMastery') || getUpgradeLevel('combatMastery') >= 10" [title]="disabledReason('combatMastery')"
+          (click)="purchaseUpgrade('combatMastery')">{{ getUpgradeLevel('combatMastery') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
 
@@ -50,7 +54,9 @@
         <p class="text-muted">Increases Armor and Stamina (max HP)</p>
         <div class="flex justify-between mb-sm">
           <span>Level: {{ getUpgradeLevel('defensiveTraining') }} / 10</span>
-          <span class="text-success">+{{ getUpgradeBonus('defensiveTraining') }}% Armor &amp; Stamina<span class="text-muted" *ngIf="getUpgradeLevel('defensiveTraining') < 10"> (next level: +{{ getNextBonus('defensiveTraining') }}%)</span></span>
+          <span class="text-success">+{{ getUpgradeBonus('defensiveTraining') }}% Armor &amp; Stamina@if (getUpgradeLevel('defensiveTraining') < 10) {
+            <span class="text-muted"> (next level: +{{ getNextBonus('defensiveTraining') }}%)</span>
+          }</span>
         </div>
         <div class="progress mb-md">
           <div class="progress-bar" [style.width.%]="getUpgradeLevel('defensiveTraining') * 10"></div>
@@ -58,8 +64,8 @@
         <div class="flex justify-between items-center">
           <span class="font-mono">Cost: {{ getCost('defensiveTraining') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-primary btn-sm"
-                  class="research-btn" [disabled]="!canAfford('defensiveTraining') || getUpgradeLevel('defensiveTraining') >= 10" [title]="disabledReason('defensiveTraining')"
-                  (click)="purchaseUpgrade('defensiveTraining')">{{ getUpgradeLevel('defensiveTraining') >= 10 ? 'MAX' : 'Upgrade' }}</button>
+            class="research-btn" [disabled]="!canAfford('defensiveTraining') || getUpgradeLevel('defensiveTraining') >= 10" [title]="disabledReason('defensiveTraining')"
+          (click)="purchaseUpgrade('defensiveTraining')">{{ getUpgradeLevel('defensiveTraining') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
 
@@ -69,7 +75,9 @@
         <p class="text-muted">Increases gold from every source</p>
         <div class="flex justify-between mb-sm">
           <span>Level: {{ getUpgradeLevel('treasureHunter') }} / 10</span>
-          <span class="text-success">+{{ getUpgradeBonus('treasureHunter') }}% Gold<span class="text-muted" *ngIf="getUpgradeLevel('treasureHunter') < 10"> (next level: +{{ getNextBonus('treasureHunter') }}%)</span></span>
+          <span class="text-success">+{{ getUpgradeBonus('treasureHunter') }}% Gold@if (getUpgradeLevel('treasureHunter') < 10) {
+            <span class="text-muted"> (next level: +{{ getNextBonus('treasureHunter') }}%)</span>
+          }</span>
         </div>
         <div class="progress mb-md">
           <div class="progress-bar progress-bar-warning" [style.width.%]="getUpgradeLevel('treasureHunter') * 10"></div>
@@ -77,8 +85,8 @@
         <div class="flex justify-between items-center">
           <span class="font-mono">Cost: {{ getCost('treasureHunter') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-warning btn-sm"
-                  class="research-btn" [disabled]="!canAfford('treasureHunter') || getUpgradeLevel('treasureHunter') >= 10" [title]="disabledReason('treasureHunter')"
-                  (click)="purchaseUpgrade('treasureHunter')">{{ getUpgradeLevel('treasureHunter') >= 10 ? 'MAX' : 'Upgrade' }}</button>
+            class="research-btn" [disabled]="!canAfford('treasureHunter') || getUpgradeLevel('treasureHunter') >= 10" [title]="disabledReason('treasureHunter')"
+          (click)="purchaseUpgrade('treasureHunter')">{{ getUpgradeLevel('treasureHunter') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
 
@@ -88,7 +96,9 @@
         <p class="text-muted">Increases experience gained</p>
         <div class="flex justify-between mb-sm">
           <span>Level: {{ getUpgradeLevel('quickLearner') }} / 10</span>
-          <span class="text-success">+{{ getUpgradeBonus('quickLearner') }}% EXP<span class="text-muted" *ngIf="getUpgradeLevel('quickLearner') < 10"> (next level: +{{ getNextBonus('quickLearner') }}%)</span></span>
+          <span class="text-success">+{{ getUpgradeBonus('quickLearner') }}% EXP@if (getUpgradeLevel('quickLearner') < 10) {
+            <span class="text-muted"> (next level: +{{ getNextBonus('quickLearner') }}%)</span>
+          }</span>
         </div>
         <div class="progress mb-md">
           <div class="progress-bar progress-bar-success" [style.width.%]="getUpgradeLevel('quickLearner') * 10"></div>
@@ -96,8 +106,8 @@
         <div class="flex justify-between items-center">
           <span class="font-mono">Cost: {{ getCost('quickLearner') | compactNumber:1:true }} research credits</span>
           <button class="btn btn-success btn-sm"
-                  class="research-btn" [disabled]="!canAfford('quickLearner') || getUpgradeLevel('quickLearner') >= 10" [title]="disabledReason('quickLearner')"
-                  (click)="purchaseUpgrade('quickLearner')">{{ getUpgradeLevel('quickLearner') >= 10 ? 'MAX' : 'Upgrade' }}</button>
+            class="research-btn" [disabled]="!canAfford('quickLearner') || getUpgradeLevel('quickLearner') >= 10" [title]="disabledReason('quickLearner')"
+          (click)="purchaseUpgrade('quickLearner')">{{ getUpgradeLevel('quickLearner') >= 10 ? 'MAX' : 'Upgrade' }}</button>
         </div>
       </div>
     </div>

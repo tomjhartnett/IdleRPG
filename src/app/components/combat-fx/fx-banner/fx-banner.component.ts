@@ -5,10 +5,14 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
     selector: 'app-fx-banner',
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-    <div class="banner" *ngIf="text" [ngClass]="'banner-' + kind" role="status">
-      <img *ngIf="icon" [src]="icon" alt="" width="32" height="32">
-      <span>{{ text }}</span>
-    </div>`,
+    @if (text) {
+      <div class="banner" [ngClass]="'banner-' + kind" role="status">
+        @if (icon) {
+          <img [src]="icon" alt="" width="32" height="32">
+        }
+        <span>{{ text }}</span>
+      </div>
+    }`,
     styles: [`
     :host { display: block; pointer-events: none; }
     .banner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 16px; font-weight: 800;

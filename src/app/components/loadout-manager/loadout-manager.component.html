@@ -12,20 +12,28 @@
   </div>
 
   <!-- Active Set Bonuses Display -->
-  <div *ngIf="getActiveSetBonuses().length > 0" class="mb-md">
-    <h4 class="mb-sm">⚡ Active Set Bonuses</h4>
-    <div class="grid grid-cols-2 gap-md">
-      <div *ngFor="let setBonus of getActiveSetBonuses(); trackBy: trackByIndex" class="card active-set-card">
-        <h5 class="text-primary">{{ setBonus.setName }}</h5>
-        <p class="text-sm text-secondary mb-sm">{{ setBonus.piecesEquipped }}/{{ setBonus.totalPieces }} pieces equipped</p>
-        <ul class="text-sm bonus-list">
-          <li *ngFor="let bonus of setBonus.bonuses; trackBy: trackByIndex" class="text-success">✓ {{ bonus }}</li>
-        </ul>
+  @if (getActiveSetBonuses().length > 0) {
+    <div class="mb-md">
+      <h4 class="mb-sm">⚡ Active Set Bonuses</h4>
+      <div class="grid grid-cols-2 gap-md">
+        @for (setBonus of getActiveSetBonuses(); track trackByIndex($index, setBonus)) {
+          <div class="card active-set-card">
+            <h5 class="text-primary">{{ setBonus.setName }}</h5>
+            <p class="text-sm text-secondary mb-sm">{{ setBonus.piecesEquipped }}/{{ setBonus.totalPieces }} pieces equipped</p>
+            <ul class="text-sm bonus-list">
+              @for (bonus of setBonus.bonuses; track trackByIndex($index, bonus)) {
+                <li class="text-success">✓ {{ bonus }}</li>
+              }
+            </ul>
+          </div>
+        }
       </div>
     </div>
-  </div>
+  }
 
-  <div *ngIf="swapMessage" class="swap-feedback mb-md" data-testid="swap-feedback">{{ swapMessage }}</div>
+  @if (swapMessage) {
+    <div class="swap-feedback mb-md" data-testid="swap-feedback">{{ swapMessage }}</div>
+  }
   <div class="vault-toolbar mb-md" role="tablist" aria-label="Sort vaulted sets">
     <span class="text-secondary text-sm">Sort vaulted sets:</span>
     <button class="btn btn-sm" [class.btn-primary]="!sortByLevel" role="tab" data-testid="sort-toggle" (click)="sortByLevel && toggleSort()">Set name</button>
@@ -33,49 +41,64 @@
   </div>
 
   <div class="vault-grid">
-    <div *ngFor="let slot of filledSlots(); trackBy: trackByValue" class="card vault-slot">
-      <h5 class="mb-sm">{{ slot }}</h5>
-      <div class="equipped-section mb-sm">
-        <span class="text-sm text-secondary">Equipped: </span>
-        <ng-container *ngIf="getEquippedItem(slot) as eq; else noEq">
-          <span [style.color]="eq.color" class="item-name">{{ eq.name }}</span>
-          <span class="text-sm text-secondary"> Lv {{ Math.floor(eq.level || 0) }}
-            <span *ngIf="eq.setId" class="text-primary">({{ getSetName(eq.setId) }})</span>
-            <span *ngIf="!eq.setId" class="text-muted">(non-set)</span></span>
-        </ng-container>
-        <ng-template #noEq><em class="text-muted">none</em></ng-template>
-      </div>
-      <div class="vaulted-section">
-        <div *ngFor="let vaulted of getVaultedItemsForSlot(slot); trackBy: trackBySetId" class="vault-item">
-          <div class="flex-1">
-            <div [style.color]="vaulted.item.color" class="item-name">
-              {{ vaulted.item.name }}
-              <span *ngIf="isEquipped(vaulted.setId, slot)" class="text-success">★</span>
-            </div>
-            <div class="text-sm text-secondary">Level {{ Math.floor(vaulted.item.level) }} ({{ getSetName(vaulted.setId) }})</div>
+    @for (slot of filledSlots(); track trackByValue($index, slot)) {
+      <div class="card vault-slot">
+        <h5 class="mb-sm">{{ slot }}</h5>
+        <div class="equipped-section mb-sm">
+          <span class="text-sm text-secondary">Equipped: </span>
+          @if (getEquippedItem(slot); as eq) {
+            <span [style.color]="eq.color" class="item-name">{{ eq.name }}</span>
+            <span class="text-sm text-secondary"> Lv {{ Math.floor(eq.level || 0) }}
+              @if (eq.setId) {
+                <span class="text-primary">({{ getSetName(eq.setId) }})</span>
+              }
+              @if (!eq.setId) {
+                <span class="text-muted">(non-set)</span>
+              }</span>
+            } @else {
+              <em class="text-muted">none</em>
+            }
           </div>
-          <button class="btn btn-sm btn-primary" (click)="swapItem(vaulted.setId, slot)"
+          <div class="vaulted-section">
+            @for (vaulted of getVaultedItemsForSlot(slot); track trackBySetId($index, vaulted)) {
+              <div class="vault-item">
+                <div class="flex-1">
+                  <div [style.color]="vaulted.item.color" class="item-name">
+                    {{ vaulted.item.name }}
+                    @if (isEquipped(vaulted.setId, slot)) {
+                      <span class="text-success">★</span>
+                    }
+                  </div>
+                  <div class="text-sm text-secondary">Level {{ Math.floor(vaulted.item.level) }} ({{ getSetName(vaulted.setId) }})</div>
+                </div>
+                <button class="btn btn-sm btn-primary" (click)="swapItem(vaulted.setId, slot)"
                   [disabled]="isEquipped(vaulted.setId, slot)">
-            {{ isEquipped(vaulted.setId, slot) ? 'Equipped' : 'Swap' }}
-          </button>
+                  {{ isEquipped(vaulted.setId, slot) ? 'Equipped' : 'Swap' }}
+                </button>
+              </div>
+            }
+          </div>
         </div>
-      </div>
+      }
+    </div>
+    @if (filledSlots().length === 0) {
+      <p class="text-center text-muted"><em>No set items stored yet.</em></p>
+    }
+    @if (emptySlots().length > 0) {
+      <p class="text-secondary text-sm mt-sm" data-testid="empty-slots">
+        No set items stored for: {{ emptySlots().join(', ') }}.
+      </p>
+    }
+
+    <!-- Help Section -->
+    <div class="mt-md p-sm vault-help">
+      <h4 class="text-primary">ℹ️ How the Set Vault Works</h4>
+      <ul>
+        <li>Set items are automatically stored in the vault when you obtain them</li>
+        <li>Click "Swap" to instantly equip a vaulted set item (free and instant)</li>
+        <li>Equipping a non-set item automatically upgrades all vaulted set items in that slot to the new level</li>
+        <li>★ indicates the currently equipped item from the vault</li>
+        <li>Collect full sets to unlock powerful set bonuses</li>
+      </ul>
     </div>
   </div>
-  <p *ngIf="filledSlots().length === 0" class="text-center text-muted"><em>No set items stored yet.</em></p>
-  <p *ngIf="emptySlots().length > 0" class="text-secondary text-sm mt-sm" data-testid="empty-slots">
-    No set items stored for: {{ emptySlots().join(', ') }}.
-  </p>
-
-  <!-- Help Section -->
-  <div class="mt-md p-sm vault-help">
-    <h4 class="text-primary">ℹ️ How the Set Vault Works</h4>
-    <ul>
-      <li>Set items are automatically stored in the vault when you obtain them</li>
-      <li>Click "Swap" to instantly equip a vaulted set item (free and instant)</li>
-      <li>Equipping a non-set item automatically upgrades all vaulted set items in that slot to the new level</li>
-      <li>★ indicates the currently equipped item from the vault</li>
-      <li>Collect full sets to unlock powerful set bonuses</li>
-    </ul>
-  </div>
-</div>

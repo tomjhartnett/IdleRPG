@@ -12,7 +12,9 @@ interface Float { id: number; text: string; kind: FxKind; x: number; }
     template: `
     <div class="fx-wrap" [ngClass]="hitClass">
       <ng-content></ng-content>
-      <span *ngFor="let f of floats; trackBy: track" class="float" [ngClass]="'float-' + f.kind" [style.left.%]="f.x">{{ f.text }}</span>
+      @for (f of floats; track track($index, f)) {
+        <span class="float" [ngClass]="'float-' + f.kind" [style.left.%]="f.x">{{ f.text }}</span>
+      }
     </div>`,
     styles: [`
     :host { display: block; }

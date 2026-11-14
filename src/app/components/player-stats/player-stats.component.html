@@ -5,61 +5,76 @@
       <div class="stat-row">Level: {{level | compactNumber}}</div>
       <div class="xp-bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="xpPercent">
         <div class="xp-fill" [style.width.%]="xpPercent"></div>
-        <div class="xp-rested" *ngIf="restedPercent > 0" [style.width.%]="restedPercent"></div>
+        @if (restedPercent > 0) {
+          <div class="xp-rested" [style.width.%]="restedPercent"></div>
+        }
       </div>
       <div class="stat-row xp-text">XP {{fmtXp(currentXP)}} / {{fmtXp(xpToNextLevel)}} ({{xpPercent}}%)
-        <span class="rested-tag" *ngIf="restedXp > 0" title="Rested XP gives bonus XP on kills until used up">Rested +{{restedXp | compactNumber}}</span></div>
-      <div class="stat-row skill-points" *ngIf="skillPoints > 0 || skillNote">Skill points: {{skillPoints | compactNumber}}
-        <span class="skill-note" role="status">{{skillNote}}</span></div>
-      <div class="stat-row">Gold: {{goldValue | compactNumber}}</div>
-    </section>
+        @if (restedXp > 0) {
+          <span class="rested-tag" title="Rested XP gives bonus XP on kills until used up">Rested +{{restedXp | compactNumber}}</span>
+        }</div>
+        @if (skillPoints > 0 || skillNote) {
+          <div class="stat-row skill-points">Skill points: {{skillPoints | compactNumber}}
+            <span class="skill-note" role="status">{{skillNote}}</span></div>
+          }
+          <div class="stat-row">Gold: {{goldValue | compactNumber}}</div>
+        </section>
 
-    <section class="stat-group" aria-label="Offense">
-      <h2 class="group-title">Offense</h2>
-      <div class="stat-row">Strength: {{strength | compactNumber}}</div>
-      <div class="stat-row">Agility: {{agility | compactNumber}}</div>
-      <div class="stat-row">Intellect: {{intellect | compactNumber}}</div>
-      <div class="stat-row">Spirit: {{spirit | compactNumber}}</div>
-      <div class="stat-row">Crit Chance: {{critChance}}%</div>
-      <div class="attacks">
-        <div class="stat-row">Attacks:</div>
-        <div *ngFor="let attack of attacks; let i = index; trackBy: trackByIndex">
-          <div class="stat-row attack-label" *ngIf="attacks.length > 1">{{ i === 0 ? 'Main hand' : 'Off hand' }}</div>
-          <div class="stat-row">Dmg: {{attack.minDmg | compactNumber}}-{{attack.maxDmg | compactNumber}} at {{attackSpeed(attack)}} Speed</div>
-          <div class="stat-row">({{dps(attack)}} DPS)</div>
-        </div>
+        <section class="stat-group" aria-label="Offense">
+          <h2 class="group-title">Offense</h2>
+          <div class="stat-row">Strength: {{strength | compactNumber}}</div>
+          <div class="stat-row">Agility: {{agility | compactNumber}}</div>
+          <div class="stat-row">Intellect: {{intellect | compactNumber}}</div>
+          <div class="stat-row">Spirit: {{spirit | compactNumber}}</div>
+          <div class="stat-row">Crit Chance: {{critChance}}%</div>
+          <div class="attacks">
+            <div class="stat-row">Attacks:</div>
+            @for (attack of attacks; track trackByIndex(i, attack); let i = $index) {
+              <div>
+                @if (attacks.length > 1) {
+                  <div class="stat-row attack-label">{{ i === 0 ? 'Main hand' : 'Off hand' }}</div>
+                }
+                <div class="stat-row">Dmg: {{attack.minDmg | compactNumber}}-{{attack.maxDmg | compactNumber}} at {{attackSpeed(attack)}} Speed</div>
+                <div class="stat-row">({{dps(attack)}} DPS)</div>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="stat-group" aria-label="Defense">
+          <h2 class="group-title">Defense</h2>
+          <div class="stat-row">HP: {{currentHp | compactNumber}} / {{maxHp | compactNumber}}</div>
+          <div class="stat-row">Mana: {{currentMana | compactNumber}} / {{maxMana | compactNumber}}</div>
+          <div class="stat-row">Stamina: {{stamina | compactNumber}}</div>
+          <div class="stat-row">Armor: {{armor | compactNumber}}</div>
+          <div class="stat-row">Dodge Chance: {{dodgeChance}}%</div>
+          <div class="stat-row">Damage Reduction: {{avgDR}}%</div>
+          <div class="stat-row">Effective HP: {{EHP | compactNumber}}</div>
+        </section>
       </div>
-    </section>
-
-    <section class="stat-group" aria-label="Defense">
-      <h2 class="group-title">Defense</h2>
-      <div class="stat-row">HP: {{currentHp | compactNumber}} / {{maxHp | compactNumber}}</div>
-      <div class="stat-row">Mana: {{currentMana | compactNumber}} / {{maxMana | compactNumber}}</div>
-      <div class="stat-row">Stamina: {{stamina | compactNumber}}</div>
-      <div class="stat-row">Armor: {{armor | compactNumber}}</div>
-      <div class="stat-row">Dodge Chance: {{dodgeChance}}%</div>
-      <div class="stat-row">Damage Reduction: {{avgDR}}%</div>
-      <div class="stat-row">Effective HP: {{EHP | compactNumber}}</div>
-    </section>
-  </div>
-  <div class="rows">
-    <!-- Space is always reserved so the Reforge button never moves when this appears. -->
-    <button class="undo-equip" [style.visibility]="canUndoEquip ? 'visible' : 'hidden'" [disabled]="!canUndoEquip" [attr.aria-hidden]="canUndoEquip ? null : true" [attr.tabindex]="canUndoEquip ? null : -1" (click)="undoEquip()">{{ undoLabel }}</button>
-    <!-- Hidden until the first real Reforge milestone (see showReforge); dulled while locked. -->
-    <button
-      *ngIf="showReforge"
-      class="reforge-button"
-      [class.ready]="canUpgradeWeapon"
-      [class.locked]="!canUpgradeWeapon"
-      [class.capped]="reforgeCapped"
+      <div class="rows">
+        <!-- Space is always reserved so the Reforge button never moves when this appears. -->
+        <button class="undo-equip" [style.visibility]="canUndoEquip ? 'visible' : 'hidden'" [disabled]="!canUndoEquip" [attr.aria-hidden]="canUndoEquip ? null : true" [attr.tabindex]="canUndoEquip ? null : -1" (click)="undoEquip()">{{ undoLabel }}</button>
+        <!-- Hidden until the first real Reforge milestone (see showReforge); dulled while locked. -->
+        @if (showReforge) {
+          <button
+            class="reforge-button"
+            [class.ready]="canUpgradeWeapon"
+            [class.locked]="!canUpgradeWeapon"
+            [class.capped]="reforgeCapped"
       [title]="reforgeCapped ? cappedTitle : canUpgradeWeapon
         ? ('Reforge your weapon to ' + (nextWeaponTier || 'the next tier') + ' and restart the run')
         : ('Reach level ' + reforgeRequiredLevel + ' to reforge (' + levelsUntilReforge + ' to go)')"
-      (click)="openRebirthPreview()">
-      {{ reforgeCapped ? cappedLabel : (canUpgradeWeapon ? 'Reforge' : 'Reforge at level ' + reforgeRequiredLevel) }}
-      <span class="next-tier" *ngIf="canUpgradeWeapon && nextWeaponTier">→ {{ nextWeaponTier }}<ng-container *ngIf="isMythicWeapon"> (max {{ reforgeRankCap }})</ng-container></span>
-    </button>
-  </div>
-</div>
+            (click)="openRebirthPreview()">
+            {{ reforgeCapped ? cappedLabel : (canUpgradeWeapon ? 'Reforge' : 'Reforge at level ' + reforgeRequiredLevel) }}
+            @if (canUpgradeWeapon && nextWeaponTier) {
+              <span class="next-tier">→ {{ nextWeaponTier }}@if (isMythicWeapon) {
+                (max {{ reforgeRankCap }})
+              }</span>
+            }
+          </button>
+        }
+      </div>
+    </div>
 
-<app-rebirth-preview #rebirthPreview></app-rebirth-preview>
+    <app-rebirth-preview #rebirthPreview></app-rebirth-preview>

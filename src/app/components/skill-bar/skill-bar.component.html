@@ -1,15 +1,26 @@
-<div class="skill-bar" *ngIf="slots.length; else none" role="list" aria-label="Skills">
-  <div *ngFor="let s of slots; trackBy: trackById" class="skill" role="listitem" tabindex="0"
-       [class.cooling]="s.remaining > 0" [class.no-mana]="!s.affordable" [class.cast]="s.justCast"
-       [attr.aria-label]="label(s)"
-       (mouseenter)="showTip(s, $event)" (mouseleave)="hideTip()" (focus)="onSlotFocus(s, $event)" (blur)="hideTip()">
-    <img [src]="s.icon" alt="" (error)="hideBroken($event)">
-    <span class="sweep" [style.background]="sweepStyle(s)"></span>
-    <span class="cd" *ngIf="s.remaining >= 0.5">{{ s.remaining | number:'1.0-0' }}</span>
+@if (slots.length) {
+  <div class="skill-bar" role="list" aria-label="Skills">
+    @for (s of slots; track trackById($index, s)) {
+      <div class="skill" role="listitem" tabindex="0"
+        [class.cooling]="s.remaining > 0" [class.no-mana]="!s.affordable" [class.cast]="s.justCast"
+        [attr.aria-label]="label(s)"
+        (mouseenter)="showTip(s, $event)" (mouseleave)="hideTip()" (focus)="onSlotFocus(s, $event)" (blur)="hideTip()">
+        <img [src]="s.icon" alt="" (error)="hideBroken($event)">
+        <span class="sweep" [style.background]="sweepStyle(s)"></span>
+        @if (s.remaining >= 0.5) {
+          <span class="cd">{{ s.remaining | number:'1.0-0' }}</span>
+        }
+      </div>
+    }
   </div>
-</div>
-<ng-template #none><div class="skill-empty" *ngIf="showEmptyHint">No skills equipped</div></ng-template>
-<div class="skill-tip" *ngIf="tip" role="tooltip" [style.left.px]="tip.left" [style.top.px]="tip.top">
-  <strong>{{ tip.title }}</strong>
-  <span>{{ tip.detail }}</span>
-</div>
+} @else {
+  @if (showEmptyHint) {
+    <div class="skill-empty">No skills equipped</div>
+  }
+}
+@if (tip) {
+  <div class="skill-tip" role="tooltip" [style.left.px]="tip.left" [style.top.px]="tip.top">
+    <strong>{{ tip.title }}</strong>
+    <span>{{ tip.detail }}</span>
+  </div>
+}

@@ -24,113 +24,153 @@
   </p></details>
 
   <div class="status-row">
-  <div class="active-bonuses">
-    <strong>Your prestige bonuses:</strong>
-    <span *ngIf="!activeOptions.length && !pendingChoices"> none yet. Unlock a tier and pick an option.</span>
-    <span *ngIf="!activeOptions.length && pendingChoices"> none yet. Pick an option for your unlocked tier to activate it.</span>
-    <span *ngFor="let o of activeOptions; let last = last; trackBy: trackById"> {{ o.name }}{{ last ? '' : ',' }}</span>
-  </div>
+    <div class="active-bonuses">
+      <strong>Your prestige bonuses:</strong>
+      @if (!activeOptions.length && !pendingChoices) {
+        <span> none yet. Unlock a tier and pick an option.</span>
+      }
+      @if (!activeOptions.length && pendingChoices) {
+        <span> none yet. Pick an option for your unlocked tier to activate it.</span>
+      }
+      @for (o of activeOptions; track trackById($index, o); let last = $last) {
+        <span> {{ o.name }}{{ last ? '' : ',' }}</span>
+      }
+    </div>
 
-  <div class="pending-banner" data-testid="pending-banner" *ngIf="pendingChoices">
-    {{ pendingChoices }} unlocked tier{{ pendingChoices === 1 ? '' : 's' }} still need{{ pendingChoices === 1 ? 's' : '' }} an option. Open the path and choose one.
-  </div>
+    @if (pendingChoices) {
+      <div class="pending-banner" data-testid="pending-banner">
+        {{ pendingChoices }} unlocked tier{{ pendingChoices === 1 ? '' : 's' }} still need{{ pendingChoices === 1 ? 's' : '' }} an option. Open the path and choose one.
+      </div>
+    }
   </div>
 
   <!-- path selection -->
-  <div *ngIf="!current" class="path-selection">
-    <div class="path-card" *ngFor="let p of paths; trackBy: trackById" (click)="selectPath(p.id)">
-      <h3>{{ p.name }}</h3>
-      <p>{{ p.description }}</p>
-      <div class="path-progress">
-        <div class="progress-info">
-          <span>Tier {{ p.tierIndex }} / 3</span>
-          <span class="xp-spent">{{ p.xpSpent | compactNumber:1:true }} XP spent</span>
+  @if (!current) {
+    <div class="path-selection">
+      @for (p of paths; track trackById($index, p)) {
+        <div class="path-card" (click)="selectPath(p.id)">
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="path-progress">
+            <div class="progress-info">
+              <span>Tier {{ p.tierIndex }} / 3</span>
+              <span class="xp-spent">{{ p.xpSpent | compactNumber:1:true }} XP spent</span>
+            </div>
+            @for (t of p.tiers; track trackByIndex(i, t); let i = $index) {
+              <div class="path-chosen">
+                @if (i < p.tierIndex) {
+                  Tier {{ i + 1 }}: @if (chosenName(p, i)) {
+                  <span>{{ chosenName(p, i) }}</span>
+                  }@if (!chosenName(p, i)) {
+                  <span class="needs-choice">Choose an option</span>
+                }
+              }
+            </div>
+          }
+          <button class="unlock-btn" (click)="unlockTier(p.id); $event.stopPropagation()"
+            [disabled]="p.tierIndex >= 3 || availableXP < p.xpToNext">
+            {{ p.tierIndex >= 3 ? 'Maxed' : 'Unlock Next (' + (p.xpToNext | compactNumber:1:true) + ' XP)' }}
+          </button>
         </div>
-        <div class="path-chosen" *ngFor="let t of p.tiers; let i = index; trackBy: trackByIndex">
-          <ng-container *ngIf="i < p.tierIndex">Tier {{ i + 1 }}: <span *ngIf="chosenName(p, i)">{{ chosenName(p, i) }}</span><span class="needs-choice" *ngIf="!chosenName(p, i)">Choose an option</span></ng-container>
-        </div>
-        <button class="unlock-btn" (click)="unlockTier(p.id); $event.stopPropagation()"
-                [disabled]="p.tierIndex >= 3 || availableXP < p.xpToNext">
-          {{ p.tierIndex >= 3 ? 'Maxed' : 'Unlock Next (' + (p.xpToNext | compactNumber:1:true) + ' XP)' }}
-        </button>
       </div>
-    </div>
+    }
   </div>
+}
 
-  <!-- path detail -->
-  <div *ngIf="current" class="path-detail">
+<!-- path detail -->
+@if (current) {
+  <div class="path-detail">
     <div class="detail-head">
-    <button class="back-btn" (click)="deselectPath()">← Choose Another Path</button>
-    <h2>{{ current.name }} - {{ current.description }}</h2>
+      <button class="back-btn" (click)="deselectPath()">← Choose Another Path</button>
+      <h2>{{ current.name }} - {{ current.description }}</h2>
     </div>
-
     <div class="path-xp-bar">
       <div class="xp-info">
         <span>Tier {{ current.tierIndex }} / 3</span>
         <span class="xp-spent">{{ current.xpSpent | compactNumber:1:true }} XP invested</span>
       </div>
       <button class="unlock-tier-btn" (click)="unlockTier(current.id)"
-              [disabled]="current.tierIndex >= 3 || availableXP < current.xpToNext">
+        [disabled]="current.tierIndex >= 3 || availableXP < current.xpToNext">
         {{ current.tierIndex >= 3 ? 'All Tiers Unlocked!' : 'Unlock Tier ' + (current.tierIndex + 1) + ' (' + (current.xpToNext | compactNumber:1:true) + ' XP)' }}
       </button>
     </div>
-
     <div class="tiers">
-      <div class="tier" *ngFor="let tier of current.tiers; let i = index; trackBy: trackByIndex">
-        <h4>
-          Tier {{ i + 1 }}
-          <span class="tier-status" [class.unlocked]="current.tierIndex > i" [class.locked]="current.tierIndex <= i">
-            {{ current.tierIndex > i ? '✓ Unlocked' : '🔒 Locked' }}
-          </span>
-        </h4>
-        <div class="options">
-          <div
-            class="option"
-            *ngFor="let o of tier; trackBy: trackById"
-            [class.locked]="current.tierIndex <= i"
-            [class.selected]="current.selectedOptions[i] === o.id"
-            [class.needs-choice]="current.tierIndex > i && !current.selectedOptions[i]"
-            [attr.aria-pressed]="current.selectedOptions[i] === o.id"
-            [class.not-chosen]="current.selectedOptions[i] && current.selectedOptions[i] !== o.id"
-            (click)="choose(current.id, i, o)"
-          >
-            <strong>{{ o.name }}</strong>
-            <p>{{ o.description }}</p>
-            <p class="option-state" *ngIf="current.tierIndex > i">
-              <span class="active-badge" *ngIf="current.selectedOptions[i] === o.id">&#10003; Active</span>
-              <ng-container *ngIf="current.selectedOptions[i] !== o.id">{{ current.selectedOptions[i] ? 'Not active. Click to switch to this option' : 'Not chosen yet. Click to choose this option' }}</ng-container>
-            </p>
-            <p class="option-state" *ngIf="current.tierIndex <= i">Unlocks with Tier {{ i + 1 }} ({{ tierCost(i) | compactNumber:1:true }} XP)</p>
+      @for (tier of current.tiers; track trackByIndex(i, tier); let i = $index) {
+        <div class="tier">
+          <h4>
+            Tier {{ i + 1 }}
+            <span class="tier-status" [class.unlocked]="current.tierIndex > i" [class.locked]="current.tierIndex <= i">
+              {{ current.tierIndex > i ? '✓ Unlocked' : '🔒 Locked' }}
+            </span>
+          </h4>
+          <div class="options">
+            @for (o of tier; track trackById($index, o)) {
+              <div
+                class="option"
+                [class.locked]="current.tierIndex <= i"
+                [class.selected]="current.selectedOptions[i] === o.id"
+                [class.needs-choice]="current.tierIndex > i && !current.selectedOptions[i]"
+                [attr.aria-pressed]="current.selectedOptions[i] === o.id"
+                [class.not-chosen]="current.selectedOptions[i] && current.selectedOptions[i] !== o.id"
+                (click)="choose(current.id, i, o)"
+                >
+                <strong>{{ o.name }}</strong>
+                <p>{{ o.description }}</p>
+                @if (current.tierIndex > i) {
+                  <p class="option-state">
+                    @if (current.selectedOptions[i] === o.id) {
+                      <span class="active-badge">&#10003; Active</span>
+                    }
+                    @if (current.selectedOptions[i] !== o.id) {
+                      {{ current.selectedOptions[i] ? 'Not active. Click to switch to this option' : 'Not chosen yet. Click to choose this option' }}
+                    }
+                  </p>
+                }
+                @if (current.tierIndex <= i) {
+                  <p class="option-state">Unlocks with Tier {{ i + 1 }} ({{ tierCost(i) | compactNumber:1:true }} XP)</p>
+                }
+              </div>
+            }
           </div>
         </div>
-      </div>
+      }
     </div>
-
     <button class="reset-btn" data-testid="respec-path" (click)="resetProgress()">{{ confirmPathRespec ? 'Click again to confirm: refunds ' + refundFor(current) + ' of ' + current.xpSpent + ' XP and clears choices' : 'Respec Path (refunds ' + refundFor(current) + ' of ' + current.xpSpent + ' XP, 75%)' }}</button>
   </div>
+}
 
-  <!-- paragon -->
-  <div class="paragon" data-testid="paragon">
-    <div class="paragon-head">
-      <strong>Paragon {{ paragonLevel }}</strong>
-      <button class="paragon-toggle" data-testid="paragon-toggle" (click)="paragonOpen = !paragonOpen" [attr.aria-expanded]="paragonOpen">{{ paragonOpen ? 'Hide stats' : 'Show stats' }}</button>
-      <span class="paragon-points">{{ paragonPoints }} unspent point{{ paragonPoints === 1 ? '' : 's' }}</span>
-      <button class="paragon-respec" data-testid="paragon-respec" (click)="respecParagon()" [disabled]="!canRespecParagon"
-              title="Returns every point; forfeits the XP progress toward the next level">{{ confirmParagonRespec ? 'Confirm respec (loses XP progress)' : 'Respec' }}</button>
-    </div>
-    <div class="paragon-locked" *ngIf="!paragonUnlocked" data-testid="paragon-locked">Paragon unlocks at level {{ paragonUnlockLevel }}. Prestige XP waits in the pool until then.</div>
-    <div class="paragon-bar"><div class="paragon-fill" [style.width.%]="paragonPercent"></div></div>
-    <div class="paragon-next">
-      <span *ngIf="!allTiersBought">Paragon starts once every tier of every path is bought; prestige XP then flows here.</span>
-      <span *ngIf="allTiersBought">Next level in {{ paragonRemaining | compactNumber:1:true }} XP ({{ paragonXp | compactNumber:1:true }} / {{ paragonXpToNext | compactNumber:1:true }})</span>
-    </div>
-    <div class="paragon-stats" *ngIf="paragonOpen">
-      <div class="paragon-stat" *ngFor="let st of paragonStats; trackBy: trackByIndex">
-        <span class="paragon-stat-name">{{ st.name }}</span>
-        <span class="paragon-stat-total">{{ paragonTotal(st.id) }} ({{ paragonPointsIn(st.id) }})</span>
-        <button (click)="spendParagon(st.id)" [disabled]="paragonPoints < 1">+1</button>
-      </div>
-    </div>
+<!-- paragon -->
+<div class="paragon" data-testid="paragon">
+  <div class="paragon-head">
+    <strong>Paragon {{ paragonLevel }}</strong>
+    <button class="paragon-toggle" data-testid="paragon-toggle" (click)="paragonOpen = !paragonOpen" [attr.aria-expanded]="paragonOpen">{{ paragonOpen ? 'Hide stats' : 'Show stats' }}</button>
+    <span class="paragon-points">{{ paragonPoints }} unspent point{{ paragonPoints === 1 ? '' : 's' }}</span>
+    <button class="paragon-respec" data-testid="paragon-respec" (click)="respecParagon()" [disabled]="!canRespecParagon"
+    title="Returns every point; forfeits the XP progress toward the next level">{{ confirmParagonRespec ? 'Confirm respec (loses XP progress)' : 'Respec' }}</button>
   </div>
+  @if (!paragonUnlocked) {
+    <div class="paragon-locked" data-testid="paragon-locked">Paragon unlocks at level {{ paragonUnlockLevel }}. Prestige XP waits in the pool until then.</div>
+  }
+  <div class="paragon-bar"><div class="paragon-fill" [style.width.%]="paragonPercent"></div></div>
+  <div class="paragon-next">
+    @if (!allTiersBought) {
+      <span>Paragon starts once every tier of every path is bought; prestige XP then flows here.</span>
+    }
+    @if (allTiersBought) {
+      <span>Next level in {{ paragonRemaining | compactNumber:1:true }} XP ({{ paragonXp | compactNumber:1:true }} / {{ paragonXpToNext | compactNumber:1:true }})</span>
+    }
+  </div>
+  @if (paragonOpen) {
+    <div class="paragon-stats">
+      @for (st of paragonStats; track trackByIndex($index, st)) {
+        <div class="paragon-stat">
+          <span class="paragon-stat-name">{{ st.name }}</span>
+          <span class="paragon-stat-total">{{ paragonTotal(st.id) }} ({{ paragonPointsIn(st.id) }})</span>
+          <button (click)="spendParagon(st.id)" [disabled]="paragonPoints < 1">+1</button>
+        </div>
+      }
+    </div>
+  }
+</div>
 </div>
 

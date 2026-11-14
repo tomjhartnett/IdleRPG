@@ -1,62 +1,100 @@
-<div class="item-tooltip" #box *ngIf="item" style="position: fixed; z-index: 99999; left: 0; top: 0;">
-  <div class="tooltip-row title tooltip-title-row" [ngStyle]="{color: item.color}">
-    <img *ngIf="item.imagePath" class="tooltip-icon" [src]="iconUrl" alt="" width="40" height="40" (error)="iconFailed = true" [hidden]="iconFailed">
-    <span>{{ item.name }}<span *ngIf="item.reinforceLevel && item.reinforceLevel > 0"> +{{ item.reinforceLevel }}</span></span>
-  </div>
-  <div class="tooltip-row ancient-line" *ngIf="item.ancient" style="color:#facc15;font-weight:700">Ancient (+25% stats)</div>
-  <div class="tooltip-row rarity-name" [ngStyle]="{color: rarityColor}">{{ rarityLabel }}</div>
-  <div class="tooltip-row item-level-color">Item Level {{itemLevel}}</div>
-
-  <!-- Set Item Information -->
-  <div *ngIf="isSetItem && setInfo" class="set-info">
-    <div class="tooltip-row set-name" [ngStyle]="{color: rarityColor}">
-      {{ setInfo.name }}
+@if (item) {
+  <div class="item-tooltip" #box style="position: fixed; z-index: 99999; left: 0; top: 0;">
+    <div class="tooltip-row title tooltip-title-row" [ngStyle]="{color: item.color}">
+      @if (item.imagePath) {
+        <img class="tooltip-icon" [src]="iconUrl" alt="" width="40" height="40" (error)="iconFailed = true" [hidden]="iconFailed">
+      }
+      <span>{{ item.name }}@if (item.reinforceLevel && item.reinforceLevel > 0) {
+        <span> +{{ item.reinforceLevel }}</span>
+      }</span>
     </div>
-    <div class="tooltip-row set-pieces">
-      ({{ setEquippedCount }}/6 equipped)
-    </div>
-    <div class="set-bonuses">
-      <div *ngFor="let bonus of setInfo.bonuses; trackBy: trackByIndex" class="tooltip-row"
-           [ngClass]="{'set-bonus-active': setEquippedCount >= bonus.pieces, 'set-bonus-inactive': setEquippedCount < bonus.pieces}">
-        <span class="bonus-pieces">({{ bonus.pieces }})</span>
-        <span *ngFor="let mod of bonus.modifiers; let last = last; trackBy: trackByIndex">
-          {{ mod.description }}<span *ngIf="!last">, </span>
-        </span>
+    @if (item.ancient) {
+      <div class="tooltip-row ancient-line" style="color:#facc15;font-weight:700">Ancient (+25% stats)</div>
+    }
+    <div class="tooltip-row rarity-name" [ngStyle]="{color: rarityColor}">{{ rarityLabel }}</div>
+    <div class="tooltip-row item-level-color">Item Level {{itemLevel}}</div>
+    <!-- Set Item Information -->
+    @if (isSetItem && setInfo) {
+      <div class="set-info">
+        <div class="tooltip-row set-name" [ngStyle]="{color: rarityColor}">
+          {{ setInfo.name }}
+        </div>
+        <div class="tooltip-row set-pieces">
+          ({{ setEquippedCount }}/6 equipped)
+        </div>
+        <div class="set-bonuses">
+          @for (bonus of setInfo.bonuses; track trackByIndex($index, bonus)) {
+            <div class="tooltip-row"
+              [ngClass]="{'set-bonus-active': setEquippedCount >= bonus.pieces, 'set-bonus-inactive': setEquippedCount < bonus.pieces}">
+              <span class="bonus-pieces">({{ bonus.pieces }})</span>
+              @for (mod of bonus.modifiers; track trackByIndex($index, mod); let last = $last) {
+                <span>
+                  {{ mod.description }}@if (!last) {
+                  <span>, </span>
+                }
+              </span>
+            }
+          </div>
+        }
       </div>
     </div>
-  </div>
-
-  <div *ngIf="!showPercents">
-    <div *ngFor="let line of item.tooltipLines; trackBy: trackByIndex">
-      <div class="aside-text-container">
-        <div class="tooltip-row" *ngFor="let str of line; trackBy: trackByIndex">{{str}}</div>
-      </div>
+  }
+  @if (!showPercents) {
+    <div>
+      @for (line of item.tooltipLines; track trackByIndex($index, line)) {
+        <div>
+          <div class="aside-text-container">
+            @for (str of line; track trackByIndex($index, str)) {
+              <div class="tooltip-row">{{str}}</div>
+            }
+          </div>
+        </div>
+      }
     </div>
-  </div>
-  <div *ngIf="showPercents">
-    <div *ngFor="let line of item.altTooltipLines; trackBy: trackByIndex">
-      <div class="aside-text-container">
-        <div class="tooltip-row" *ngFor="let str of line; trackBy: trackByIndex">{{str}}</div>
-      </div>
+  }
+  @if (showPercents) {
+    <div>
+      @for (line of item.altTooltipLines; track trackByIndex($index, line)) {
+        <div>
+          <div class="aside-text-container">
+            @for (str of line; track trackByIndex($index, str)) {
+              <div class="tooltip-row">{{str}}</div>
+            }
+          </div>
+        </div>
+      }
     </div>
-  </div>
-  <div *ngFor="let stat of ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit']; trackBy: trackByValue">
-    <div *ngIf="item.getStatValue(stat) > 0" class="tooltip-row">
-      +{{ item.getStatValue(stat) | compactNumber }} {{ stat }}
-      <span *ngIf="showPercents" class="stat-roll">({{ item.getStatPercent(stat) }}%)</span>
+  }
+  @for (stat of ['Strength', 'Stamina', 'Agility', 'Intellect', 'Spirit']; track trackByValue($index, stat)) {
+    <div>
+      @if (item.getStatValue(stat) > 0) {
+        <div class="tooltip-row">
+          +{{ item.getStatValue(stat) | compactNumber }} {{ stat }}
+          @if (showPercents) {
+            <span class="stat-roll">({{ item.getStatPercent(stat) }}%)</span>
+          }
+        </div>
+      }
     </div>
-  </div>
-
-  <div class="compare-block" *ngIf="slotEmpty">
-    <div class="tooltip-row compare-head">Slot is empty: all stats are new</div>
-  </div>
-  <div class="compare-block" *ngIf="wornItem">
-    <div class="tooltip-row compare-head">vs equipped: {{ wornItem.name }}</div>
-    <div class="tooltip-row" *ngFor="let d of comparison; trackBy: trackByIndex" [class.delta-up]="d.delta > 0" [class.delta-down]="d.delta < 0">
-      {{ d.delta > 0 ? '+' : '-' }}{{ (d.delta > 0 ? d.delta : -d.delta) | compactNumber }} {{ d.stat }}
+  }
+  @if (slotEmpty) {
+    <div class="compare-block">
+      <div class="tooltip-row compare-head">Slot is empty: all stats are new</div>
     </div>
-    <div class="tooltip-row compare-same" *ngIf="!comparison.length">No stat change</div>
-  </div>
-
+  }
+  @if (wornItem) {
+    <div class="compare-block">
+      <div class="tooltip-row compare-head">vs equipped: {{ wornItem.name }}</div>
+      @for (d of comparison; track trackByIndex($index, d)) {
+        <div class="tooltip-row" [class.delta-up]="d.delta > 0" [class.delta-down]="d.delta < 0">
+          {{ d.delta > 0 ? '+' : '-' }}{{ (d.delta > 0 ? d.delta : -d.delta) | compactNumber }} {{ d.stat }}
+        </div>
+      }
+      @if (!comparison.length) {
+        <div class="tooltip-row compare-same">No stat change</div>
+      }
+    </div>
+  }
   <div class="tooltip-row quality-row">Quality: {{ item.averagePercent | number:'1.0-1' }}%</div>
 </div>
+}

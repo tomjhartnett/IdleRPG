@@ -48,18 +48,26 @@
       </div>
 
       <div class="control-buttons">
-        <button class="btn-primary" (click)="runTests()" [disabled]="isRunning" *ngIf="!isRunning">
-          ▶️ Run Tests
-        </button>
-        <button class="btn-warning" (click)="pauseTests()" [disabled]="!isRunning || isPaused" *ngIf="isRunning && !isPaused">
-          ⏸️ Pause
-        </button>
-        <button class="btn-success" (click)="resumeTests()" [disabled]="!isPaused" *ngIf="isPaused">
-          ▶️ Resume
-        </button>
-        <button class="btn-danger" (click)="cancelTests()" [disabled]="!isRunning" *ngIf="isRunning">
-          ⏹️ Cancel
-        </button>
+        @if (!isRunning) {
+          <button class="btn-primary" (click)="runTests()" [disabled]="isRunning">
+            ▶️ Run Tests
+          </button>
+        }
+        @if (isRunning && !isPaused) {
+          <button class="btn-warning" (click)="pauseTests()" [disabled]="!isRunning || isPaused">
+            ⏸️ Pause
+          </button>
+        }
+        @if (isPaused) {
+          <button class="btn-success" (click)="resumeTests()" [disabled]="!isPaused">
+            ▶️ Resume
+          </button>
+        }
+        @if (isRunning) {
+          <button class="btn-danger" (click)="cancelTests()" [disabled]="!isRunning">
+            ⏹️ Cancel
+          </button>
+        }
       </div>
     </section>
 
@@ -73,119 +81,126 @@
     </section>
 
     <!-- Progress Display -->
-    <section class="progress-panel" *ngIf="isRunning">
-      <h2>Test Progress</h2>
-      <div class="elapsed-time">Elapsed: {{ getElapsedTime() }}</div>
-
-      <div class="progress-item" *ngIf="config.testWarrior">
-        <div class="progress-label">⚔️ Warrior: Level {{ currentProgress.get('warrior') || 0 }} / {{ config.targetLevel }}</div>
-        <div class="progress-bar">
-          <div class="progress-fill" [style.width.%]="getProgressPercentage('warrior')"></div>
-        </div>
-      </div>
-
-      <div class="progress-item" *ngIf="config.testRogue">
-        <div class="progress-label">🗡️ Rogue: Level {{ currentProgress.get('rogue') || 0 }} / {{ config.targetLevel }}</div>
-        <div class="progress-bar">
-          <div class="progress-fill" [style.width.%]="getProgressPercentage('rogue')"></div>
-        </div>
-      </div>
-
-      <div class="progress-item" *ngIf="config.testMage">
-        <div class="progress-label">🔮 Mage: Level {{ currentProgress.get('mage') || 0 }} / {{ config.targetLevel }}</div>
-        <div class="progress-bar">
-          <div class="progress-fill" [style.width.%]="getProgressPercentage('mage')"></div>
-        </div>
-      </div>
-    </section>
+    @if (isRunning) {
+      <section class="progress-panel">
+        <h2>Test Progress</h2>
+        <div class="elapsed-time">Elapsed: {{ getElapsedTime() }}</div>
+        @if (config.testWarrior) {
+          <div class="progress-item">
+            <div class="progress-label">⚔️ Warrior: Level {{ currentProgress.get('warrior') || 0 }} / {{ config.targetLevel }}</div>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="getProgressPercentage('warrior')"></div>
+            </div>
+          </div>
+        }
+        @if (config.testRogue) {
+          <div class="progress-item">
+            <div class="progress-label">🗡️ Rogue: Level {{ currentProgress.get('rogue') || 0 }} / {{ config.targetLevel }}</div>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="getProgressPercentage('rogue')"></div>
+            </div>
+          </div>
+        }
+        @if (config.testMage) {
+          <div class="progress-item">
+            <div class="progress-label">🔮 Mage: Level {{ currentProgress.get('mage') || 0 }} / {{ config.targetLevel }}</div>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="getProgressPercentage('mage')"></div>
+            </div>
+          </div>
+        }
+      </section>
+    }
 
     <!-- Results Display -->
-    <section class="results-panel" *ngIf="results.length > 0">
-      <h2>Test Results</h2>
-
-      <div class="export-buttons">
-        <button class="btn-export" (click)="exportToJSON()">📥 Export JSON</button>
-        <button class="btn-export" (click)="copyToClipboard()">📋 Copy to Clipboard</button>
-        <button class="btn-export" (click)="downloadMarkdownReport()">📄 Download Report</button>
-      </div>
-
-      <!-- Summary Table -->
-      <table class="results-table">
-        <thead>
-          <tr>
-            <th>Class</th>
-            <th>Time (s)</th>
-            <th>Final Lvl</th>
-            <th>Total Kills</th>
-            <th>Kill Rate</th>
-            <th>Avg DPS</th>
-            <th>Deaths</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let result of results; trackBy: trackByIndex">
-            <td><strong>{{ result.className | titlecase }}</strong></td>
-            <td>{{ result.timeElapsed.toFixed(2) }}</td>
-            <td>{{ result.finalLevel }}</td>
-            <td>{{ result.totalKills }}</td>
-            <td>{{ result.killRate.toFixed(2) }}/s</td>
-            <td>{{ result.averageDPS.toFixed(0) }}</td>
-            <td>{{ result.deathCount }}</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <!-- Detailed Results -->
-      <div class="detailed-results">
-        <div class="class-result" *ngFor="let result of results; trackBy: trackByIndex">
-          <h3>{{ result.className | titlecase }} Details</h3>
-
-          <div class="result-section">
-            <h4>Final Stats</h4>
-            <div class="stats-grid">
-              <div class="stat-item">
-                <span class="stat-label">Strength:</span>
-                <span class="stat-value">{{ result.finalStats.strength }}</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">Agility:</span>
-                <span class="stat-value">{{ result.finalStats.agility }}</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">Intellect:</span>
-                <span class="stat-value">{{ result.finalStats.intellect }}</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">Stamina:</span>
-                <span class="stat-value">{{ result.finalStats.stamina }}</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">Spirit:</span>
-                <span class="stat-value">{{ result.finalStats.spirit }}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="result-section">
-            <h4>Gear Distribution</h4>
-            <div class="gear-distribution">
-              <div class="gear-item" *ngFor="let entry of result.gearDistribution | keyvalue; trackBy: trackByKey">
-                <span class="gear-rarity" [class]="entry.key.toLowerCase()">{{ entry.key }}:</span>
-                <span class="gear-count">{{ entry.value }}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="result-section">
-            <h4>Progression</h4>
-            <div class="progression-stats">
-              <p><strong>Skill Points:</strong> {{ result.skillPoints }}</p>
-              <p><strong>Relics Progressed:</strong> {{ result.relicLevels.length }}</p>
-            </div>
-          </div>
+    @if (results.length > 0) {
+      <section class="results-panel">
+        <h2>Test Results</h2>
+        <div class="export-buttons">
+          <button class="btn-export" (click)="exportToJSON()">📥 Export JSON</button>
+          <button class="btn-export" (click)="copyToClipboard()">📋 Copy to Clipboard</button>
+          <button class="btn-export" (click)="downloadMarkdownReport()">📄 Download Report</button>
         </div>
-      </div>
-    </section>
+        <!-- Summary Table -->
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Time (s)</th>
+              <th>Final Lvl</th>
+              <th>Total Kills</th>
+              <th>Kill Rate</th>
+              <th>Avg DPS</th>
+              <th>Deaths</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (result of results; track trackByIndex($index, result)) {
+              <tr>
+                <td><strong>{{ result.className | titlecase }}</strong></td>
+                <td>{{ result.timeElapsed.toFixed(2) }}</td>
+                <td>{{ result.finalLevel }}</td>
+                <td>{{ result.totalKills }}</td>
+                <td>{{ result.killRate.toFixed(2) }}/s</td>
+                <td>{{ result.averageDPS.toFixed(0) }}</td>
+                <td>{{ result.deathCount }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <!-- Detailed Results -->
+        <div class="detailed-results">
+          @for (result of results; track trackByIndex($index, result)) {
+            <div class="class-result">
+              <h3>{{ result.className | titlecase }} Details</h3>
+              <div class="result-section">
+                <h4>Final Stats</h4>
+                <div class="stats-grid">
+                  <div class="stat-item">
+                    <span class="stat-label">Strength:</span>
+                    <span class="stat-value">{{ result.finalStats.strength }}</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-label">Agility:</span>
+                    <span class="stat-value">{{ result.finalStats.agility }}</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-label">Intellect:</span>
+                    <span class="stat-value">{{ result.finalStats.intellect }}</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-label">Stamina:</span>
+                    <span class="stat-value">{{ result.finalStats.stamina }}</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-label">Spirit:</span>
+                    <span class="stat-value">{{ result.finalStats.spirit }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="result-section">
+                <h4>Gear Distribution</h4>
+                <div class="gear-distribution">
+                  @for (entry of result.gearDistribution | keyvalue; track trackByKey($index, entry)) {
+                    <div class="gear-item">
+                      <span class="gear-rarity" [class]="entry.key.toLowerCase()">{{ entry.key }}:</span>
+                      <span class="gear-count">{{ entry.value }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="result-section">
+                <h4>Progression</h4>
+                <div class="progression-stats">
+                  <p><strong>Skill Points:</strong> {{ result.skillPoints }}</p>
+                  <p><strong>Relics Progressed:</strong> {{ result.relicLevels.length }}</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
   </div>
 </div>
 

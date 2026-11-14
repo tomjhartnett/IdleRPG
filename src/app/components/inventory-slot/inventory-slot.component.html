@@ -1,9 +1,23 @@
 <div class="slot" [class.empty]="!item" [class.ancient]="item?.ancient" [attr.tabindex]="tabIndex" role="img" [attr.aria-label]="ariaLabel">
-  <img class="item-picture" *ngIf="item" [src]="imageSource" [ngStyle]="{'border-color': borderColor}" [attr.data-rarity]="item.setId ? 'Set' : item.rarity" [alt]="altText">
-  <span class="rarity-glyph" *ngIf="item" aria-hidden="true" [style.color]="borderColor">{{ rarityGlyph }}</span>
-  <span class="rank-badge" *ngIf="item?.reforgeRank" [title]="'Reforge rank ' + item?.reforgeRank">★{{ item?.reforgeRank }}</span>
-  <span class="plus-badge" *ngIf="item?.reinforceLevel" [title]="'Smithing +' + item?.reinforceLevel">+{{ item?.reinforceLevel }}</span>
-  <span class="ancient-badge" *ngIf="item?.ancient" title="Ancient: +25% stats">A</span>
-  <span class="empty-frame" *ngIf="!item" role="img" [attr.aria-label]="altText"></span>
-  <span class="ghost-label" *ngIf="!item && slotName">{{ slotName }}</span>
+  @if (item) {
+    <img class="item-picture" [src]="imageSource" [ngStyle]="{'border-color': borderColor}" [attr.data-rarity]="item.setId ? 'Set' : item.rarity" [alt]="altText">
+  }
+  @if (item) {
+    <span class="rarity-glyph" aria-hidden="true" [style.color]="borderColor">{{ rarityGlyph }}</span>
+  }
+  @if (item?.reforgeRank) {
+    <span class="rank-badge" [title]="'Reforge rank ' + item?.reforgeRank">★{{ item?.reforgeRank }}</span>
+  }
+  @if (item?.reinforceLevel) {
+    <span class="plus-badge" [title]="'Smithing +' + item?.reinforceLevel">+{{ item?.reinforceLevel }}</span>
+  }
+  @if (item?.ancient) {
+    <span class="ancient-badge" title="Ancient: +25% stats">A</span>
+  }
+  @if (!item) {
+    <span class="empty-frame" role="img" [attr.aria-label]="altText"></span>
+  }
+  @if (!item && slotName) {
+    <span class="ghost-label">{{ slotName }}</span>
+  }
 </div>

@@ -1,26 +1,40 @@
-<section class="advisor" *ngIf="advice as a" aria-label="Boss gate advice" data-test="advisor">
-  <header class="adv-head">
-    <h3>Stuck on level {{ a.gateLevel }}?</h3>
-    <button type="button" class="dismiss" aria-label="Dismiss advice" (click)="dismiss()">&times;</button>
-  </header>
-  <p class="adv-sub">{{ gateBossName(a) }} has beaten you {{ a.attempts }} times.</p>
-  <div class="cause">
-    <h4>What beat you</h4>
-    <p>It deals about <strong>{{ a.cause.monsterDps | compactNumber }}</strong> damage per second against your
+@if (advice; as a) {
+  <section class="advisor" aria-label="Boss gate advice" data-test="advisor">
+    <header class="adv-head">
+      <h3>Stuck on level {{ a.gateLevel }}?</h3>
+      <button type="button" class="dismiss" aria-label="Dismiss advice" (click)="dismiss()">&times;</button>
+    </header>
+    <p class="adv-sub">{{ gateBossName(a) }} has beaten you {{ a.attempts }} times.</p>
+    <div class="cause">
+      <h4>What beat you</h4>
+      <p>It deals about <strong>{{ a.cause.monsterDps | compactNumber }}</strong> damage per second against your
       <strong>{{ a.cause.playerEhp | compactNumber }}</strong> effective HP.</p>
-    <ul class="counters" *ngIf="a.cause.counterAffixes.length">
-      <li *ngFor="let c of a.cause.counterAffixes; trackBy: trackByIndex">
-        <img *ngIf="affixIcon(c) as src" [src]="src" alt="" width="20" height="20">
-        <span>Punishes: {{ c }}</span>
-      </li>
-    </ul>
-  </div>
-  <ol class="options" *ngIf="a.options.length">
-    <li *ngFor="let o of a.options; trackBy: trackByIndex" class="option">
-      <button type="button" class="opt-btn" [ngClass]="'k-' + o.kind" (click)="act(o)">{{ o.label }}</button>
-      <span class="opt-detail">{{ o.detail }}</span>
-    </li>
-  </ol>
-  <p class="none" *ngIf="!a.options.length">No quick fix is affordable right now. Keep levelling and gathering gold.</p>
-</section>
+      @if (a.cause.counterAffixes.length) {
+        <ul class="counters">
+          @for (c of a.cause.counterAffixes; track trackByIndex($index, c)) {
+            <li>
+              @if (affixIcon(c); as src) {
+                <img [src]="src" alt="" width="20" height="20">
+              }
+              <span>Punishes: {{ c }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+    @if (a.options.length) {
+      <ol class="options">
+        @for (o of a.options; track trackByIndex($index, o)) {
+          <li class="option">
+            <button type="button" class="opt-btn" [ngClass]="'k-' + o.kind" (click)="act(o)">{{ o.label }}</button>
+            <span class="opt-detail">{{ o.detail }}</span>
+          </li>
+        }
+      </ol>
+    }
+    @if (!a.options.length) {
+      <p class="none">No quick fix is affordable right now. Keep levelling and gathering gold.</p>
+    }
+  </section>
+}
 <app-rebirth-preview #rebirthPreview></app-rebirth-preview>

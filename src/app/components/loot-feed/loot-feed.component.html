@@ -1,17 +1,31 @@
 <section class="loot-feed" aria-label="Recent drops">
-  <div class="jackpot" *ngIf="banner" role="status" data-test="jackpot" [style.--glow]="color(banner)">
-    <img *ngIf="banner.item.iconPath" [src]="icon(banner)" alt="" width="32" height="32">
-    <span class="jp-label">Jackpot!</span>
-    <span class="jp-name" [style.color]="color(banner)">{{ banner.item.name }}</span>
-  </div>
+  @if (banner) {
+    <div class="jackpot" role="status" data-test="jackpot" [style.--glow]="color(banner)">
+      @if (banner.item.iconPath) {
+        <img [src]="icon(banner)" alt="" width="32" height="32">
+      }
+      <span class="jp-label">Jackpot!</span>
+      <span class="jp-name" [style.color]="color(banner)">{{ banner.item.name }}</span>
+    </div>
+  }
   <h3 class="feed-title">Recent drops</h3>
-  <p class="empty" *ngIf="!entries.length">Nothing has dropped yet.</p>
-  <ul class="feed-list" *ngIf="entries.length">
-    <li *ngFor="let e of entries; trackBy: trackAt" class="feed-row" data-test="loot-row">
-      <img *ngIf="e.item.iconPath" class="feed-icon" [src]="icon(e)" alt="" width="24" height="24">
-      <span class="feed-name" [style.color]="color(e)" [title]="e.item.name">{{ e.item.name }}</span>
-      <span class="delta" *ngIf="delta(e)" [class.up]="e.upgradeDelta! > 0" [class.down]="e.upgradeDelta! < 0">{{ delta(e) }}</span>
-      <span class="outcome" [ngClass]="'o-' + e.outcome">{{ label(e.outcome, e) }}</span>
-    </li>
-  </ul>
+  @if (!entries.length) {
+    <p class="empty">Nothing has dropped yet.</p>
+  }
+  @if (entries.length) {
+    <ul class="feed-list">
+      @for (e of entries; track trackAt($index, e)) {
+        <li class="feed-row" data-test="loot-row">
+          @if (e.item.iconPath) {
+            <img class="feed-icon" [src]="icon(e)" alt="" width="24" height="24">
+          }
+          <span class="feed-name" [style.color]="color(e)" [title]="e.item.name">{{ e.item.name }}</span>
+          @if (delta(e)) {
+            <span class="delta" [class.up]="e.upgradeDelta! > 0" [class.down]="e.upgradeDelta! < 0">{{ delta(e) }}</span>
+          }
+          <span class="outcome" [ngClass]="'o-' + e.outcome">{{ label(e.outcome, e) }}</span>
+        </li>
+      }
+    </ul>
+  }
 </section>

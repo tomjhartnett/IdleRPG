@@ -1,99 +1,99 @@
-<div *ngIf="currentTutorial && currentStep" class="tutorial-overlay">
-  <!-- Darkened background -->
-  <div class="overlay-backdrop"></div>
-
-  <!-- Spotlight on target element (limited to the visible part) -->
-  <div *ngIf="spotlightRect"
-       class="spotlight"
-       [style.top.px]="spotlightRect.top"
-       [style.left.px]="spotlightRect.left"
-       [style.width.px]="spotlightRect.width"
-       [style.height.px]="spotlightRect.height">
+@if (currentTutorial && currentStep) {
+  <div class="tutorial-overlay">
+    <!-- Darkened background -->
+    <div class="overlay-backdrop"></div>
+    <!-- Spotlight on target element (limited to the visible part) -->
+    @if (spotlightRect) {
+      <div
+        class="spotlight"
+        [style.top.px]="spotlightRect.top"
+        [style.left.px]="spotlightRect.left"
+        [style.width.px]="spotlightRect.width"
+        [style.height.px]="spotlightRect.height">
+      </div>
+    }
+    <!-- Animated arrow on the target edge facing the card, pointing at the target -->
+    @if (spotlightRect && placedSide) {
+      <div
+        class="pointer-arrow"
+        [class.arrow-top]="placedSide === 'bottom'"
+        [class.arrow-bottom]="placedSide === 'top'"
+        [class.arrow-left]="placedSide === 'right'"
+        [class.arrow-right]="placedSide === 'left'"
+        [style.top.px]="arrowPosition.top"
+        [style.left.px]="arrowPosition.left">
+        <span>▶</span>
+      </div>
+    }
+    <!-- Tooltip box -->
+    <div class="tutorial-tooltip" #tooltipBox
+      [style.top.px]="tooltipPosition.top"
+      [style.left.px]="tooltipPosition.left">
+      <!-- Header -->
+      <div class="tooltip-header">
+        <h3 class="tooltip-title">{{ currentStep.title }}</h3>
+        <div class="step-counter">Step {{ currentStepIndex + 1 }} / {{ totalSteps }}</div>
+      </div>
+      <!-- Progress bar -->
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progressPercent"></div>
+      </div>
+      <!-- Content -->
+      <div class="tooltip-content">
+        <p>{{ currentStep.description }}</p>
+      </div>
+      <!-- Actions -->
+      <div class="tooltip-actions">
+        @if (canGoPrevious) {
+          <button
+            class="btn-secondary"
+            (click)="previous()">
+            ← Previous
+          </button>
+        }
+        @if (currentTutorial.skippable) {
+          <button
+            class="btn-skip"
+            (click)="skip()">
+            Skip Tutorial
+          </button>
+        }
+        <button
+          class="btn-skip btn-skip-all"
+          (click)="skipAll()">
+          {{ confirmingSkipAll ? 'Turn off all tutorials? Click again' : 'Skip All' }}
+        </button>
+        @if (confirmingSkipAll) {
+          <button
+            class="btn-skip"
+            (click)="cancelSkipAll()">
+            Cancel
+          </button>
+        }
+        @if (!isLastStep) {
+          <button
+            class="btn-primary"
+            (click)="next()">
+            Next →
+          </button>
+        }
+        @if (isLastStep) {
+          <button
+            class="btn-primary"
+            (click)="next()">
+            {{ isSingleStep ? 'Got it ✓' : 'Finish ✓' }}
+          </button>
+        }
+      </div>
+      <!-- Keyboard hints -->
+      <div class="keyboard-hints">
+        <span><kbd>Enter</kbd> Next</span>
+        @if (currentTutorial.skippable) {
+          <span><kbd>Esc</kbd> Skip</span>
+        }
+        <span><kbd>Shift</kbd>+<kbd>Esc</kbd> Skip all</span>
+      </div>
+    </div>
   </div>
-
-  <!-- Animated arrow on the target edge facing the card, pointing at the target -->
-  <div *ngIf="spotlightRect && placedSide"
-       class="pointer-arrow"
-       [class.arrow-top]="placedSide === 'bottom'"
-       [class.arrow-bottom]="placedSide === 'top'"
-       [class.arrow-left]="placedSide === 'right'"
-       [class.arrow-right]="placedSide === 'left'"
-       [style.top.px]="arrowPosition.top"
-       [style.left.px]="arrowPosition.left">
-    <span>▶</span>
-  </div>
-
-  <!-- Tooltip box -->
-  <div class="tutorial-tooltip" #tooltipBox
-       [style.top.px]="tooltipPosition.top"
-       [style.left.px]="tooltipPosition.left">
-
-    <!-- Header -->
-    <div class="tooltip-header">
-      <h3 class="tooltip-title">{{ currentStep.title }}</h3>
-      <div class="step-counter">Step {{ currentStepIndex + 1 }} / {{ totalSteps }}</div>
-    </div>
-
-    <!-- Progress bar -->
-    <div class="progress-bar">
-      <div class="progress-fill" [style.width.%]="progressPercent"></div>
-    </div>
-
-    <!-- Content -->
-    <div class="tooltip-content">
-      <p>{{ currentStep.description }}</p>
-    </div>
-
-    <!-- Actions -->
-    <div class="tooltip-actions">
-      <button
-        *ngIf="canGoPrevious"
-        class="btn-secondary"
-        (click)="previous()">
-        ← Previous
-      </button>
-
-      <button
-        *ngIf="currentTutorial.skippable"
-        class="btn-skip"
-        (click)="skip()">
-        Skip Tutorial
-      </button>
-
-      <button
-        class="btn-skip btn-skip-all"
-        (click)="skipAll()">
-        {{ confirmingSkipAll ? 'Turn off all tutorials? Click again' : 'Skip All' }}
-      </button>
-
-      <button
-        *ngIf="confirmingSkipAll"
-        class="btn-skip"
-        (click)="cancelSkipAll()">
-        Cancel
-      </button>
-
-      <button
-        *ngIf="!isLastStep"
-        class="btn-primary"
-        (click)="next()">
-        Next →
-      </button>
-
-      <button
-        *ngIf="isLastStep"
-        class="btn-primary"
-        (click)="next()">
-        {{ isSingleStep ? 'Got it ✓' : 'Finish ✓' }}
-      </button>
-    </div>
-
-    <!-- Keyboard hints -->
-    <div class="keyboard-hints">
-      <span><kbd>Enter</kbd> Next</span>
-      <span *ngIf="currentTutorial.skippable"><kbd>Esc</kbd> Skip</span>
-      <span><kbd>Shift</kbd>+<kbd>Esc</kbd> Skip all</span>
-    </div>
-  </div>
-</div>
+}
 

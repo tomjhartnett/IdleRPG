@@ -1,57 +1,75 @@
 <div class="combat-display-container">
   <app-fx-banner class="fx-banner" [text]="banner?.text || ''" [icon]="banner?.icon || ''" [kind]="banner?.kind || 'levelup'"></app-fx-banner>
 
-  <div class="gate-banner" *ngIf="isBossGated" role="status">
-    <img src="assets/gen/ui/ui_boss.webp" alt="" width="32" height="32">
-    <span [title]="'Boss gate — defeat ' + gateBossName + ' to pass level ' + gateLevel + '. Attempt every ' + bossAttemptEvery + ' fights.'">Boss gate — defeat {{ gateBossName }} to pass level {{ gateLevel }}. Attempt every {{ bossAttemptEvery }} fights.</span>
-  </div>
+  @if (isBossGated) {
+    <div class="gate-banner" role="status">
+      <img src="assets/gen/ui/ui_boss.webp" alt="" width="32" height="32">
+      <span [title]="'Boss gate — defeat ' + gateBossName + ' to pass level ' + gateLevel + '. Attempt every ' + bossAttemptEvery + ' fights.'">Boss gate — defeat {{ gateBossName }} to pass level {{ gateLevel }}. Attempt every {{ bossAttemptEvery }} fights.</span>
+    </div>
+  }
 
   <div class="combat-container">
     <div class="combat-section player-section">
       <div class="section-head">
         <div class="name" [title]="playerName">{{ playerName }}</div>
-        <div class="hero-title" *ngIf="title" data-test="hero-title" [title]="title">{{ title }}</div>
+        @if (title) {
+          <div class="hero-title" data-test="hero-title" [title]="title">{{ title }}</div>
+        }
       </div>
       <app-floating-text side="player" [events]="events">
         <img class="portrait" [src]="heroImage" alt="player">
       </app-floating-text>
       <div class="bar-wrap">
         <div class="health-bar" role="progressbar" aria-label="Player HP" aria-valuemin="0" [attr.aria-valuemax]="playerMaxHP" [attr.aria-valuenow]="playerCurrentHP"><div class="red-bar" [style.transform]="barScale(playerHpPct)"></div>
-          <span class="bar-text">{{ playerCurrentHP | compactNumber }} / {{ playerMaxHP | compactNumber }}</span></div>
+        <span class="bar-text">{{ playerCurrentHP | compactNumber }} / {{ playerMaxHP | compactNumber }}</span></div>
         <div class="mana-bar" role="progressbar" aria-label="Player mana" aria-valuemin="0" [attr.aria-valuemax]="playerMaxMana" [attr.aria-valuenow]="playerCurrentMana"><div class="blue-bar" [style.transform]="barScale(playerManaPct)"></div>
-          <span class="bar-text">{{ playerCurrentMana | compactNumber }} / {{ playerMaxMana | compactNumber }}</span></div>
-        <div class="status-row" aria-label="Status effects"><img *ngFor="let s of playerStatuses; trackBy: trackStatus" class="status-icon" [src]="statusIcon(s)" [title]="s" [alt]="s" width="16" height="16"></div>
+        <span class="bar-text">{{ playerCurrentMana | compactNumber }} / {{ playerMaxMana | compactNumber }}</span></div>
+        <div class="status-row" aria-label="Status effects">@for (s of playerStatuses; track trackStatus($index, s)) {
+          <img class="status-icon" [src]="statusIcon(s)" [title]="s" [alt]="s" width="16" height="16">
+        }</div>
       </div>
       <div class="skill-slot"><app-skill-bar></app-skill-bar></div>
     </div>
 
     <div class="combat-section log-section">
-      <div class="recovering-overlay" *ngIf="recovering">
-        <img src="assets/gen/ui/ui_rest.webp" alt="" width="48" height="48">
-        <div>Defeated by {{ monsterName || 'the monster' }}</div>
-        <div class="resume-line">Resuming in</div>
-        <div class="countdown">{{ recoveryRemaining | number:'1.0-0' }}s</div>
-        <button type="button" class="skip-btn" (click)="retry()">Skip</button>
-      </div>
+      @if (recovering) {
+        <div class="recovering-overlay">
+          <img src="assets/gen/ui/ui_rest.webp" alt="" width="48" height="48">
+          <div>Defeated by {{ monsterName || 'the monster' }}</div>
+          <div class="resume-line">Resuming in</div>
+          <div class="countdown">{{ recoveryRemaining | number:'1.0-0' }}s</div>
+          <button type="button" class="skip-btn" (click)="retry()">Skip</button>
+        </div>
+      }
       <ol class="combat-log" aria-label="Combat log">
-        <li *ngFor="let line of visibleLogNewestFirst; let i = index; trackBy: trackByIndex" [class.old]="i >= 4">{{ line }}</li>
-        <li *ngIf="!visibleLog.length" class="empty">Waiting for the first blow…</li>
+        @for (line of visibleLogNewestFirst; track trackByIndex(i, line); let i = $index) {
+          <li [class.old]="i >= 4">{{ line }}</li>
+        }
+        @if (!visibleLog.length) {
+          <li class="empty">Waiting for the first blow…</li>
+        }
       </ol>
     </div>
 
     <div class="combat-section monster-section" [class.boss]="isBoss">
       <div class="section-head">
-        <div class="boss-plate" *ngIf="isBoss" [title]="monsterName"><img src="assets/gen/ui/ui_boss.webp" alt="" width="20" height="20"> {{ monsterName }}</div>
-        <div class="name" *ngIf="!isBoss" [title]="monsterName">{{ monsterName }}</div>
+        @if (isBoss) {
+          <div class="boss-plate" [title]="monsterName"><img src="assets/gen/ui/ui_boss.webp" alt="" width="20" height="20"> {{ monsterName }}</div>
+        }
+        @if (!isBoss) {
+          <div class="name" [title]="monsterName">{{ monsterName }}</div>
+        }
       </div>
       <app-floating-text side="monster" [events]="events">
         <img class="portrait" [src]="monsterPortrait" [style.border-color]="frameColor" [alt]="monsterName">
       </app-floating-text>
       <div class="bar-wrap">
         <div class="health-bar" role="progressbar" aria-label="Monster HP" aria-valuemin="0" [attr.aria-valuemax]="monsterMaxHP" [attr.aria-valuenow]="monsterCurrentHP"><div class="red-bar" [style.transform]="barScale(monsterHpPct)"></div>
-          <span class="bar-text">{{ monsterCurrentHP | compactNumber }} / {{ monsterMaxHP | compactNumber }}</span></div>
+        <span class="bar-text">{{ monsterCurrentHP | compactNumber }} / {{ monsterMaxHP | compactNumber }}</span></div>
         <div class="level-text">Level {{ monsterLevel }}</div>
-        <div class="status-row" aria-label="Status effects"><img *ngFor="let s of monsterStatuses; trackBy: trackStatus" class="status-icon" [src]="statusIcon(s)" [title]="s" [alt]="s" width="16" height="16"></div>
+        <div class="status-row" aria-label="Status effects">@for (s of monsterStatuses; track trackStatus($index, s)) {
+          <img class="status-icon" [src]="statusIcon(s)" [title]="s" [alt]="s" width="16" height="16">
+        }</div>
       </div>
     </div>
   </div>

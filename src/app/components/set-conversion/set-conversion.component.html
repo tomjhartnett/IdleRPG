@@ -7,133 +7,173 @@
       <button class="btn btn-sm" [class.btn-primary]="tab==='collection'" role="tab" data-testid="tab-collection" (click)="tab='collection'">Collection</button>
       <button class="btn btn-sm" [class.btn-primary]="tab==='vault'" role="tab" data-testid="tab-vault" (click)="tab='vault'">Set Item Vault</button>
     </div>
-    <app-loadout-manager *ngIf="tab==='vault'"></app-loadout-manager>
-    <ng-container *ngIf="tab==='collection'">
-    <!-- Toolbar: one sticky line -->
-    <div class="sets-toolbar" data-testid="roll-box">
-      <span class="tb-item" title="Earned from defeating milestone bosses (every 25 levels)"><img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token" width="20" height="20"> Tokens <span class="text-warning font-mono">{{setTokens}}</span></span>
-      <span class="tb-item" title="Collect every piece of a set to count as complete">Sets <span class="font-mono" [class.text-success]="hasAllSets()">{{getCompleteSetsCount()}} / {{getSets().length}}</span></span>
-      <button class="btn btn-sm btn-warning" [disabled]="!canRoll()" (click)="rollPiece()">
-        🎲 Roll a set piece ({{rollCost}} tokens)
-      </button>
-      <span class="text-secondary text-sm">{{piecesLeft}} pieces left to find</span>
-      <span *ngIf="rollShortfall > 0" class="text-danger text-sm" data-testid="roll-shortfall">Need {{rollCost}} tokens, have {{setTokens}} ({{rollShortfall}} more)</span>
-      <span *ngIf="rollShortfall === 0 && piecesLeft === 0 && !canRoll()" class="text-secondary text-sm">Nothing left to roll.</span>
-      <span class="tb-spacer"></span>
-      <button class="btn btn-sm" data-testid="expand-all" (click)="expandAll()">Expand all</button>
-      <button class="btn btn-sm" data-testid="collapse-all" (click)="collapseAll()">Collapse all</button>
-      <details class="help-box" data-testid="sets-help">
-        <summary class="text-primary">ℹ️ How it works</summary>
-        <ul class="help-list">
-          <li><strong>Get sets from bosses</strong> - Every 25 levels (25, 50, 75, etc.), you fight a boss that drops a set item</li>
-          <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot). Once you own every piece, a roll makes a random piece Ancient (+25% stats)</li>
-          <li><strong>Owned pieces</strong> - Shown with their item rarity frame; the Equip button wears them</li>
-          <li><strong>Missing pieces</strong> - Shown as a dashed tile with the slot name and where they drop</li>
-          <li><strong>Set bonuses</strong> - Wear more pieces of one set to switch on its bonus tiers (listed under each set)</li>
-        </ul>
-      </details>
-    </div>
-    <div *ngIf="lastRoll" class="roll-result mb-sm" data-testid="roll-result">
-      <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
-      <span><strong *ngIf="lastRoll.ancient" class="ancient-text">Ancient!</strong> Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})</span>
-      <button class="btn btn-sm btn-primary ml-md" *ngIf="!isEquipped(lastRoll.setId, lastRoll.slot)" (click)="equipPiece(lastRoll.setId, lastRoll.slot)">Equip</button>
-      <button class="btn btn-sm ml-sm" (click)="jumpToSet(lastRoll.setId)">Show in set</button>
-    </div>
-
-    <!-- All Sets Collected Message -->
-    <div *ngIf="hasAllSets()" class="mb-lg p-md all-sets-box">
-      <h3 class="text-success">✅ You have collected all the sets!</h3>
-      <p class="text-secondary mb-0">Congratulations! You've completed your set collection. All {{getSets().length}} sets at your command.</p>
-    </div>
-
-    <!-- Sets Grid -->
-    <p class="text-secondary text-sm mb-sm" data-testid="drop-hint">{{dropHint}}</p>
-    <div class="sets-container">
-      <div *ngFor="let set of getSets(); trackBy: trackById" class="set-section" [id]="'set-' + set.id">
-        <!-- Set Header -->
-        <div class="set-header set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" role="button" [attr.aria-expanded]="isExpanded(set.id)">
-          <div class="set-title-row">
-            <span class="caret text-secondary">{{isExpanded(set.id) ? '▾' : '▸'}}</span>
-            <h3 class="mb-xs">{{set.name}}</h3>
-            <span *ngIf="isSetComplete(set.id)" class="complete-badge">✓ Complete</span>
-            <span class="pips" [attr.aria-label]="getCollectedPiecesCount(set.id) + ' of ' + set.slots.length + ' pieces collected'">
-              <span *ngFor="let s of set.slots; let i = index; trackBy: trackByIndex" class="pip" [class.on]="i < getCollectedPiecesCount(set.id)"></span>
-            </span>
+    @if (tab==='vault') {
+      <app-loadout-manager></app-loadout-manager>
+    }
+    @if (tab==='collection') {
+      <!-- Toolbar: one sticky line -->
+      <div class="sets-toolbar" data-testid="roll-box">
+        <span class="tb-item" title="Earned from defeating milestone bosses (every 25 levels)"><img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token" width="20" height="20"> Tokens <span class="text-warning font-mono">{{setTokens}}</span></span>
+        <span class="tb-item" title="Collect every piece of a set to count as complete">Sets <span class="font-mono" [class.text-success]="hasAllSets()">{{getCompleteSetsCount()}} / {{getSets().length}}</span></span>
+        <button class="btn btn-sm btn-warning" [disabled]="!canRoll()" (click)="rollPiece()">
+          🎲 Roll a set piece ({{rollCost}} tokens)
+        </button>
+        <span class="text-secondary text-sm">{{piecesLeft}} pieces left to find</span>
+        @if (rollShortfall > 0) {
+          <span class="text-danger text-sm" data-testid="roll-shortfall">Need {{rollCost}} tokens, have {{setTokens}} ({{rollShortfall}} more)</span>
+        }
+        @if (rollShortfall === 0 && piecesLeft === 0 && !canRoll()) {
+          <span class="text-secondary text-sm">Nothing left to roll.</span>
+        }
+        <span class="tb-spacer"></span>
+        <button class="btn btn-sm" data-testid="expand-all" (click)="expandAll()">Expand all</button>
+        <button class="btn btn-sm" data-testid="collapse-all" (click)="collapseAll()">Collapse all</button>
+        <details class="help-box" data-testid="sets-help">
+          <summary class="text-primary">ℹ️ How it works</summary>
+          <ul class="help-list">
+            <li><strong>Get sets from bosses</strong> - Every 25 levels (25, 50, 75, etc.), you fight a boss that drops a set item</li>
+            <li><strong>Missing a piece?</strong> - Spend {{rollCost}} Set Tokens to roll a random piece you do not own yet (any set, any slot). Once you own every piece, a roll makes a random piece Ancient (+25% stats)</li>
+            <li><strong>Owned pieces</strong> - Shown with their item rarity frame; the Equip button wears them</li>
+            <li><strong>Missing pieces</strong> - Shown as a dashed tile with the slot name and where they drop</li>
+            <li><strong>Set bonuses</strong> - Wear more pieces of one set to switch on its bonus tiers (listed under each set)</li>
+          </ul>
+        </details>
+      </div>
+      @if (lastRoll) {
+        <div class="roll-result mb-sm" data-testid="roll-result">
+          <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
+          <span>@if (lastRoll.ancient) {
+            <strong class="ancient-text">Ancient!</strong>
+            } Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})</span>
+            @if (!isEquipped(lastRoll.setId, lastRoll.slot)) {
+              <button class="btn btn-sm btn-primary ml-md" (click)="equipPiece(lastRoll.setId, lastRoll.slot)">Equip</button>
+            }
+            <button class="btn btn-sm ml-sm" (click)="jumpToSet(lastRoll.setId)">Show in set</button>
           </div>
-          <p class="text-secondary text-sm mb-xs">{{set.description}}</p>
-          <p class="text-sm set-meta">
-            <span class="text-primary">Collected: {{getCollectedPiecesCount(set.id)}} / {{set.slots.length}}</span>
-            <span class="text-success">Equipped: {{getEquippedPiecesCount(set.id)}} / {{set.slots.length}}</span>
-            <span *ngIf="nextBonus(set.id) as nb" class="text-warning" data-testid="next-bonus">Next: {{nb.description}}</span>
-            <span *ngIf="!nextBonus(set.id)" class="text-success">All bonuses active</span>
-          </p>
-        </div>
-
-        <ng-container *ngIf="isExpanded(set.id)">
-        <div class="text-secondary text-sm mb-sm" *ngIf="!masteryUnlocked" data-testid="mastery-locked">Set Mastery and Ancient pieces unlock at level {{masteryUnlockLevel}}.</div>
-        <div class="mastery-row mb-sm" *ngIf="masteryUnlocked" title="Mastery raises the strength of this set's bonuses. It levels up by killing enemies while wearing the whole set.">
-          <span *ngIf="getMastery(set.id).level > 0">Mastery <strong>{{getMastery(set.id).level}}</strong> (+{{getMastery(set.id).bonusPct}}% to this set's bonus effects)</span>
-          <span *ngIf="getMastery(set.id).level === 0">Mastery not started</span>
-          <div class="mastery-bar"><div class="mastery-fill" [style.width.%]="getMastery(set.id).pct"></div></div>
-          <span class="text-secondary text-sm">{{getMastery(set.id).xp}} / {{getMastery(set.id).needed}} kills with all {{set.slots.length}} worn</span>
-        </div>
-
-        <!-- Set Pieces Grid -->
-        <div class="pieces-grid mb-md set-body-gap">
-          <div *ngFor="let slot of set.slots; trackBy: trackByValue" class="piece-slot">
-            <div class="item-container" [class.owned]="hasSetPiece(set.id, slot)" [class.not-owned]="!hasSetPiece(set.id, slot)">
-              <!-- If owned, show the item -->
-              <div *ngIf="hasSetPiece(set.id, slot)" class="item-display">
-                <div class="hover-container">
-                  <app-inventory-slot [item]="getSetPieceForTooltip(set.id, slot)"></app-inventory-slot>
-                  <div class="hover-tooltip">
-                    <ng-container *ngIf="getSetPieceForTooltip(set.id, slot) as itemData">
-                      <app-tooltip [item]="itemData"></app-tooltip>
-                    </ng-container>
-                  </div>
+        }
+        <!-- All Sets Collected Message -->
+        @if (hasAllSets()) {
+          <div class="mb-lg p-md all-sets-box">
+            <h3 class="text-success">✅ You have collected all the sets!</h3>
+            <p class="text-secondary mb-0">Congratulations! You've completed your set collection. All {{getSets().length}} sets at your command.</p>
+          </div>
+        }
+        <!-- Sets Grid -->
+        <p class="text-secondary text-sm mb-sm" data-testid="drop-hint">{{dropHint}}</p>
+        <div class="sets-container">
+          @for (set of getSets(); track trackById($index, set)) {
+            <div class="set-section" [id]="'set-' + set.id">
+              <!-- Set Header -->
+              <div class="set-header set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" role="button" [attr.aria-expanded]="isExpanded(set.id)">
+                <div class="set-title-row">
+                  <span class="caret text-secondary">{{isExpanded(set.id) ? '▾' : '▸'}}</span>
+                  <h3 class="mb-xs">{{set.name}}</h3>
+                  @if (isSetComplete(set.id)) {
+                    <span class="complete-badge">✓ Complete</span>
+                  }
+                  <span class="pips" [attr.aria-label]="getCollectedPiecesCount(set.id) + ' of ' + set.slots.length + ' pieces collected'">
+                    @for (s of set.slots; track trackByIndex(i, s); let i = $index) {
+                      <span class="pip" [class.on]="i < getCollectedPiecesCount(set.id)"></span>
+                    }
+                  </span>
                 </div>
-                <div class="item-name">{{slot}}</div>
+                <p class="text-secondary text-sm mb-xs">{{set.description}}</p>
+                <p class="text-sm set-meta">
+                  <span class="text-primary">Collected: {{getCollectedPiecesCount(set.id)}} / {{set.slots.length}}</span>
+                  <span class="text-success">Equipped: {{getEquippedPiecesCount(set.id)}} / {{set.slots.length}}</span>
+                  @if (nextBonus(set.id); as nb) {
+                    <span class="text-warning" data-testid="next-bonus">Next: {{nb.description}}</span>
+                  }
+                  @if (!nextBonus(set.id)) {
+                    <span class="text-success">All bonuses active</span>
+                  }
+                </p>
               </div>
-
-              <!-- If not owned, show placeholder named by its slot -->
-              <div *ngIf="!hasSetPiece(set.id, slot)" class="item-placeholder" [attr.title]="dropHint">
-                <div class="placeholder-icon">{{slot}}</div>
-                <div class="text-sm text-muted">Not collected</div>
+              @if (isExpanded(set.id)) {
+                @if (!masteryUnlocked) {
+                  <div class="text-secondary text-sm mb-sm" data-testid="mastery-locked">Set Mastery and Ancient pieces unlock at level {{masteryUnlockLevel}}.</div>
+                }
+                @if (masteryUnlocked) {
+                  <div class="mastery-row mb-sm" title="Mastery raises the strength of this set's bonuses. It levels up by killing enemies while wearing the whole set.">
+                    @if (getMastery(set.id).level > 0) {
+                      <span>Mastery <strong>{{getMastery(set.id).level}}</strong> (+{{getMastery(set.id).bonusPct}}% to this set's bonus effects)</span>
+                    }
+                    @if (getMastery(set.id).level === 0) {
+                      <span>Mastery not started</span>
+                    }
+                    <div class="mastery-bar"><div class="mastery-fill" [style.width.%]="getMastery(set.id).pct"></div></div>
+                    <span class="text-secondary text-sm">{{getMastery(set.id).xp}} / {{getMastery(set.id).needed}} kills with all {{set.slots.length}} worn</span>
+                  </div>
+                }
+                <!-- Set Pieces Grid -->
+                <div class="pieces-grid mb-md set-body-gap">
+                  @for (slot of set.slots; track trackByValue($index, slot)) {
+                    <div class="piece-slot">
+                      <div class="item-container" [class.owned]="hasSetPiece(set.id, slot)" [class.not-owned]="!hasSetPiece(set.id, slot)">
+                        <!-- If owned, show the item -->
+                        @if (hasSetPiece(set.id, slot)) {
+                          <div class="item-display">
+                            <div class="hover-container">
+                              <app-inventory-slot [item]="getSetPieceForTooltip(set.id, slot)"></app-inventory-slot>
+                              <div class="hover-tooltip">
+                                @if (getSetPieceForTooltip(set.id, slot); as itemData) {
+                                  <app-tooltip [item]="itemData"></app-tooltip>
+                                }
+                              </div>
+                            </div>
+                            <div class="item-name">{{slot}}</div>
+                          </div>
+                        }
+                        <!-- If not owned, show placeholder named by its slot -->
+                        @if (!hasSetPiece(set.id, slot)) {
+                          <div class="item-placeholder" [attr.title]="dropHint">
+                            <div class="placeholder-icon">{{slot}}</div>
+                            <div class="text-sm text-muted">Not collected</div>
+                          </div>
+                        }
+                      </div>
+                      <!-- Action Button -->
+                      <div class="action-button mt-sm">
+                        <!-- If owned and equipped -->
+                        @if (hasSetPiece(set.id, slot) && isEquipped(set.id, slot)) {
+                          <button
+                            class="btn btn-sm btn-success" disabled>
+                            ✓ Equipped
+                          </button>
+                        }
+                        <!-- If owned but not equipped -->
+                        @if (hasSetPiece(set.id, slot) && !isEquipped(set.id, slot)) {
+                          <button
+                            class="btn btn-sm btn-primary"
+                            (click)="equipPiece(set.id, slot)">
+                            ⚔️ Equip
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+                <!-- Set Bonuses -->
+                <div class="set-bonuses">
+                  <h4 class="text-warning mb-sm">Set Bonuses:</h4>
+                  <div class="bonus-list">
+                    @for (bonusInfo of getSetBonusInfo(set.id); track trackByIndex($index, bonusInfo)) {
+                      <div
+                        class="bonus-item"
+                        [class.active-bonus]="bonusInfo.isActive">
+                        @if (bonusInfo.isActive) {
+                          <span>✓ Active: </span>
+                          }@if (!bonusInfo.isActive) {
+                          <span>○ </span>
+                          }{{bonusInfo.description}}
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
               </div>
-            </div>
-
-            <!-- Action Button -->
-            <div class="action-button mt-sm">
-              <!-- If owned and equipped -->
-              <button *ngIf="hasSetPiece(set.id, slot) && isEquipped(set.id, slot)"
-                      class="btn btn-sm btn-success" disabled>
-                ✓ Equipped
-              </button>
-
-              <!-- If owned but not equipped -->
-              <button *ngIf="hasSetPiece(set.id, slot) && !isEquipped(set.id, slot)"
-                      class="btn btn-sm btn-primary"
-                      (click)="equipPiece(set.id, slot)">
-                ⚔️ Equip
-              </button>
-            </div>
+            }
           </div>
-        </div>
-
-        <!-- Set Bonuses -->
-        <div class="set-bonuses">
-          <h4 class="text-warning mb-sm">Set Bonuses:</h4>
-          <div class="bonus-list">
-            <div *ngFor="let bonusInfo of getSetBonusInfo(set.id); trackBy: trackByIndex"
-                 class="bonus-item"
-                 [class.active-bonus]="bonusInfo.isActive">
-              <span *ngIf="bonusInfo.isActive">✓ Active: </span><span *ngIf="!bonusInfo.isActive">○ </span>{{bonusInfo.description}}
-            </div>
-          </div>
-        </div>
-        </ng-container>
+        }
       </div>
     </div>
-    </ng-container>
-  </div>
-</div>

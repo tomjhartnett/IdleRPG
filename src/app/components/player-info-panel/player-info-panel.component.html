@@ -1,88 +1,107 @@
 <div class="comparison-container">
   <!-- Item Comparison (when combat ends AND PLAYER WINS AND items are different) -->
-  <div *ngIf="shouldShowComparison" class="comparison-content">
-    <div class="win-message" *ngIf="!autoHandled">You win! Here's your prize.</div>
-    <div class="win-message handled" *ngIf="autoHandled" role="status">Auto-handled: {{ autoHandled }}. Nothing to decide.</div>
-
-    <div class="prize-body">
-    <!-- Side-by-side item comparison -->
-    <div class="items-row">
-      <div class="item-box"
-           tabindex="-1"
-           (mouseenter)="onBoxEnter(rewardItem)"
-           (mouseleave)="onBoxLeave()"
-           (focusin)="onBoxFocus(rewardItem, $event)"
-           (focusout)="hoveredItem = null">
-        <div class="item-label">New Item</div>
-        <app-inventory-slot [item]="rewardItem!" [slotName]="rewardItem!.slot"></app-inventory-slot>
-        <div class="item-name" [style.color]="rewardItem | rarityColor">{{ rewardItem!.name }}</div>
-        <div class="item-rarity" [style.color]="rewardItem | rarityColor">{{ rewardItem | rarityLabel }}</div>
-        <div class="item-ilvl">Item level {{ rewardItem!.level | number:'1.0-0' }}</div>
-      </div>
-
-      <div *ngIf="rewardEquivalent" class="item-box"
-           tabindex="-1"
-           (mouseenter)="onBoxEnter(rewardEquivalent)"
-           (mouseleave)="onBoxLeave()"
-           (focusin)="onBoxFocus(rewardEquivalent, $event)"
-           (focusout)="hoveredItem = null">
-        <div class="item-label">Current Item</div>
-        <app-inventory-slot [item]="rewardEquivalent!" [slotName]="rewardEquivalent!.slot"></app-inventory-slot>
-        <div class="item-name" [style.color]="rewardEquivalent | rarityColor">{{ rewardEquivalent!.name }}</div>
-        <div class="item-rarity" [style.color]="rewardEquivalent | rarityColor">{{ rewardEquivalent | rarityLabel }}</div>
-        <div class="item-ilvl">Item level {{ rewardEquivalent!.level | number:'1.0-0' }}</div>
-      </div>
-    </div>
-
-    <!-- Stat comparison summary -->
-    <div *ngIf="rewardEquivalent" class="stat-summary">
-      <div class="summary-title">Stat Changes:</div>
-      <div class="stat-changes">
-        <!-- Armor comparison -->
-        <div *ngIf="getArmorDiff() !== null" class="stat-line">
-          <span class="stat-name">Armor:</span>
-          <span class="stat-change" [ngClass]="getChangeClass(getArmorDiff()!)">
-            {{ getCurrentArmor() | compactNumber }} → {{ getNewArmor() | compactNumber }} ({{ formatDiff(getArmorDiff()!) }})
-          </span>
+  @if (shouldShowComparison) {
+    <div class="comparison-content">
+      @if (!autoHandled) {
+        <div class="win-message">You win! Here's your prize.</div>
+      }
+      @if (autoHandled) {
+        <div class="win-message handled" role="status">Auto-handled: {{ autoHandled }}. Nothing to decide.</div>
+      }
+      <div class="prize-body">
+        <!-- Side-by-side item comparison -->
+        <div class="items-row">
+          <div class="item-box"
+            tabindex="-1"
+            (mouseenter)="onBoxEnter(rewardItem)"
+            (mouseleave)="onBoxLeave()"
+            (focusin)="onBoxFocus(rewardItem, $event)"
+            (focusout)="hoveredItem = null">
+            <div class="item-label">New Item</div>
+            <app-inventory-slot [item]="rewardItem!" [slotName]="rewardItem!.slot"></app-inventory-slot>
+            <div class="item-name" [style.color]="rewardItem | rarityColor">{{ rewardItem!.name }}</div>
+            <div class="item-rarity" [style.color]="rewardItem | rarityColor">{{ rewardItem | rarityLabel }}</div>
+            <div class="item-ilvl">Item level {{ rewardItem!.level | number:'1.0-0' }}</div>
+          </div>
+          @if (rewardEquivalent) {
+            <div class="item-box"
+              tabindex="-1"
+              (mouseenter)="onBoxEnter(rewardEquivalent)"
+              (mouseleave)="onBoxLeave()"
+              (focusin)="onBoxFocus(rewardEquivalent, $event)"
+              (focusout)="hoveredItem = null">
+              <div class="item-label">Current Item</div>
+              <app-inventory-slot [item]="rewardEquivalent!" [slotName]="rewardEquivalent!.slot"></app-inventory-slot>
+              <div class="item-name" [style.color]="rewardEquivalent | rarityColor">{{ rewardEquivalent!.name }}</div>
+              <div class="item-rarity" [style.color]="rewardEquivalent | rarityColor">{{ rewardEquivalent | rarityLabel }}</div>
+              <div class="item-ilvl">Item level {{ rewardEquivalent!.level | number:'1.0-0' }}</div>
+            </div>
+          }
         </div>
-
-        <!-- Damage comparison -->
-        <div *ngIf="getDamageDiff() !== null" class="stat-line">
-          <span class="stat-name">Damage:</span>
-          <span class="stat-change" [ngClass]="getChangeClass(getDamageDiff()!)">
-            {{ getCurrentDamage() }} → {{ getNewDamage() }} ({{ formatDiff(getDamageDiff()!) }})
-          </span>
-        </div>
-
-        <!-- Individual stat comparisons -->
-        <div *ngFor="let stat of getStatComparisons(); trackBy: trackByName" class="stat-line">
-          <span class="stat-name">{{ stat.name }}:</span>
-          <span class="stat-change" [ngClass]="getChangeClass(stat.diff)">
-            {{ stat.current }} → {{ stat.new }} ({{ formatDiff(stat.diff) }})
-          </span>
-        </div>
+        <!-- Stat comparison summary -->
+        @if (rewardEquivalent) {
+          <div class="stat-summary">
+            <div class="summary-title">Stat Changes:</div>
+            <div class="stat-changes">
+              <!-- Armor comparison -->
+              @if (getArmorDiff() !== null) {
+                <div class="stat-line">
+                  <span class="stat-name">Armor:</span>
+                  <span class="stat-change" [ngClass]="getChangeClass(getArmorDiff()!)">
+                    {{ getCurrentArmor() | compactNumber }} → {{ getNewArmor() | compactNumber }} ({{ formatDiff(getArmorDiff()!) }})
+                  </span>
+                </div>
+              }
+              <!-- Damage comparison -->
+              @if (getDamageDiff() !== null) {
+                <div class="stat-line">
+                  <span class="stat-name">Damage:</span>
+                  <span class="stat-change" [ngClass]="getChangeClass(getDamageDiff()!)">
+                    {{ getCurrentDamage() }} → {{ getNewDamage() }} ({{ formatDiff(getDamageDiff()!) }})
+                  </span>
+                </div>
+              }
+              <!-- Individual stat comparisons -->
+              @for (stat of getStatComparisons(); track trackByName($index, stat)) {
+                <div class="stat-line">
+                  <span class="stat-name">{{ stat.name }}:</span>
+                  <span class="stat-change" [ngClass]="getChangeClass(stat.diff)">
+                    {{ stat.current }} → {{ stat.new }} ({{ formatDiff(stat.diff) }})
+                  </span>
+                </div>
+              }
+            </div>
+          </div>
+        }
       </div>
+      <!-- Action buttons -->
+      @if (!autoHandled) {
+        <div class="action-buttons">
+          <button class="equip-button" (click)="equip()">Equip</button>
+          <button class="discard-button" (click)="discardForSkill()" aria-describedby="discard-hint">Discard for skill point</button>
+          <div class="action-hint" id="discard-hint">Equip swaps it in. Discarding destroys it and gives 1 skill point. An unclaimed prize is lost when the next fight starts.</div>
+        </div>
+      }
     </div>
-    </div>
-    <!-- Action buttons -->
-    <div class="action-buttons" *ngIf="!autoHandled">
-      <button class="equip-button" (click)="equip()">Equip</button>
-      <button class="discard-button" (click)="discardForSkill()" aria-describedby="discard-hint">Discard for skill point</button>
-      <div class="action-hint" id="discard-hint">Equip swaps it in. Discarding destroys it and gives 1 skill point. An unclaimed prize is lost when the next fight starts.</div>
-    </div>
-  </div>
+  }
 
   <!-- Loss Message -->
-  <div *ngIf="playerCurrentHP <= 0" class="loss-message">
-    <span>You lose! Use Skip on the encounter panel to try again.</span>
-  </div>
+  @if (playerCurrentHP <= 0) {
+    <div class="loss-message">
+      <span>You lose! Use Skip on the encounter panel to try again.</span>
+    </div>
+  }
 
   <!-- Empty State -->
-  <div *ngIf="!shouldShowComparison && playerCurrentHP > 0" class="empty-state">
-    <p>Item comparisons will appear here after combat</p>
-  </div>
+  @if (!shouldShowComparison && playerCurrentHP > 0) {
+    <div class="empty-state">
+      <p>Item comparisons will appear here after combat</p>
+    </div>
+  }
 </div>
 
 <!-- Hover tooltip area (external, shows when hovering items) -->
-<app-tooltip *ngIf="hoveredItem && shouldShowComparison" [item]="hoveredItem" [showPercents]="showPercents" [mouseX]="tooltipX" [mouseY]="tooltipY"></app-tooltip>
+@if (hoveredItem && shouldShowComparison) {
+  <app-tooltip [item]="hoveredItem" [showPercents]="showPercents" [mouseX]="tooltipX" [mouseY]="tooltipY"></app-tooltip>
+}
 

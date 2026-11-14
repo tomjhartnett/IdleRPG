@@ -9,11 +9,15 @@ import { Achievement } from '../../models/achievement.model';
     template: `
     <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-test="sr-announcer">{{ announcement }}</div>
     <div class="toast-stack">
-      <button type="button" class="toast" *ngFor="let a of toasts" (click)="dismiss(a)" aria-label="Dismiss achievement notification">
-        <div class="t-head">Achievement unlocked</div>
-        <div class="t-name">{{ a.name }}</div>
-        <div class="t-sub">Title: {{ a.title }}<span *ngIf="a.reward.skillPoints"> &middot; +{{ a.reward.skillPoints }} skill point</span></div>
-      </button>
+      @for (a of toasts; track a) {
+        <button type="button" class="toast" (click)="dismiss(a)" aria-label="Dismiss achievement notification">
+          <div class="t-head">Achievement unlocked</div>
+          <div class="t-name">{{ a.name }}</div>
+          <div class="t-sub">Title: {{ a.title }}@if (a.reward.skillPoints) {
+            <span> &middot; +{{ a.reward.skillPoints }} skill point</span>
+          }</div>
+        </button>
+      }
     </div>`,
     styles: [`
     .toast-stack { position: fixed; bottom: 12px; left: 530px; width: 300px; max-width: calc(100vw - 24px); z-index: 10000; display: flex; flex-direction: column; gap: 4px; }

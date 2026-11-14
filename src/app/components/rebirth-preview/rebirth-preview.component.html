@@ -1,159 +1,198 @@
 <!-- New-run summary after a manual reforge -->
-<div *ngIf="lastReforge && !recovery" class="recovery-banner" data-test="reforge-summary">
-  <div class="recovery-headline">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
-  <button class="recovery-dismiss" (click)="lastReforge = null">Dismiss</button>
-</div>
+@if (lastReforge && !recovery) {
+  <div class="recovery-banner" data-test="reforge-summary">
+    <div class="recovery-headline">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
+    <button class="recovery-dismiss" (click)="lastReforge = null">Dismiss</button>
+  </div>
+}
 
 <!-- Result banner: shown after any rebirth, including automatic ones in Auto mode -->
-<div *ngIf="recovery" class="recovery-banner" [class.slower]="recovery.percentFaster < 0">
-  <div class="recovery-detail" *ngIf="lastReforge">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
-  <div class="recovery-headline" *ngIf="!recordReached" data-test="record-pending">Previous record: level <strong>{{ recovery.previousPeak }}</strong> in {{ duration(recovery.previousTimeToPeak) }}. Now at level {{ runHistory.currentPeak }}.</div>
-  <div class="recovery-headline" *ngIf="recordReached" data-test="record-reached">
-    <ng-container *ngIf="recovery.percentFaster > 0">
-      Reached your previous record <strong>{{ recovery.percentFaster }}% faster</strong>.
-    </ng-container>
-    <ng-container *ngIf="recovery.percentFaster === 0">
-      Matched your previous record exactly.
-    </ng-container>
-    <ng-container *ngIf="recovery.percentFaster < 0">
-      Took <strong>{{ -recovery.percentFaster }}% longer</strong> to reach your previous record.
-    </ng-container>
+@if (recovery) {
+  <div class="recovery-banner" [class.slower]="recovery.percentFaster < 0">
+    @if (lastReforge) {
+      <div class="recovery-detail">Reforged to <strong>{{ lastReforge.tier }}</strong>, starting level {{ lastReforge.startingLevel }}.</div>
+    }
+    @if (!recordReached) {
+      <div class="recovery-headline" data-test="record-pending">Previous record: level <strong>{{ recovery.previousPeak }}</strong> in {{ duration(recovery.previousTimeToPeak) }}. Now at level {{ runHistory.currentPeak }}.</div>
+    }
+    @if (recordReached) {
+      <div class="recovery-headline" data-test="record-reached">
+        @if (recovery.percentFaster > 0) {
+          Reached your previous record <strong>{{ recovery.percentFaster }}% faster</strong>.
+        }
+        @if (recovery.percentFaster === 0) {
+          Matched your previous record exactly.
+        }
+        @if (recovery.percentFaster < 0) {
+          Took <strong>{{ -recovery.percentFaster }}% longer</strong> to reach your previous record.
+        }
+      </div>
+    }
+    @if (recordReached) {
+      <div class="recovery-detail">
+        Level {{ recovery.previousPeak }} —
+        {{ duration(recovery.previousTimeToPeak) }} last run
+        → {{ duration(recovery.currentTimeToPeak) }} this run
+      </div>
+    }
+    <button class="recovery-dismiss" (click)="dismissRecovery()">Dismiss</button>
   </div>
-  <div class="recovery-detail" *ngIf="recordReached">
-    Level {{ recovery.previousPeak }} —
-    {{ duration(recovery.previousTimeToPeak) }} last run
-    → {{ duration(recovery.currentTimeToPeak) }} this run
-  </div>
-  <button class="recovery-dismiss" (click)="dismissRecovery()">Dismiss</button>
-</div>
+}
 
 <!-- Confirmation preview -->
-<div *ngIf="isOpen && preview" class="rebirth-backdrop" (click)="cancel()"></div>
+@if (isOpen && preview) {
+  <div class="rebirth-backdrop" (click)="cancel()"></div>
+}
 
-<div *ngIf="isOpen && preview" class="rebirth-panel" role="dialog" aria-modal="true" aria-labelledby="rebirth-title">
-  <h2 class="rebirth-title" id="rebirth-title">Reforge</h2>
-  <p class="rebirth-subtitle">
-    Your weapon is reforged and carried forward. Everything else starts over.
-  </p>
-
-  <!-- Locked: explain the gate rather than showing a dead button -->
-  <div class="rebirth-locked" *ngIf="!preview.unlocked">
-    <div class="locked-title">Not available yet</div>
-    <p class="star-cap-locked" data-test="star-cap-locked" *ngIf="reforgeCapped">
-      <ng-container *ngIf="weaponAboveCap">This weapon is above its star cap (stars kept), equip a higher-level weapon to reforge it further.</ng-container>
-      <ng-container *ngIf="!weaponAboveCap">This weapon is at its star cap. Equip a higher-level weapon to reforge it further;
-      gaining more levels will not help.</ng-container>
+@if (isOpen && preview) {
+  <div class="rebirth-panel" role="dialog" aria-modal="true" aria-labelledby="rebirth-title">
+    <h2 class="rebirth-title" id="rebirth-title">Reforge</h2>
+    <p class="rebirth-subtitle">
+      Your weapon is reforged and carried forward. Everything else starts over.
     </p>
-    <p *ngIf="!reforgeCapped">
-      You have to catch up to your weapon before it can be reforged again. Your weapon is
-      item level <strong>{{ preview.requiredLevel }}</strong>, so this run needs to reach
-      <strong>level {{ preview.requiredLevel }}</strong> first —
-      <strong>{{ preview.levelsRemaining }}</strong>
-      {{ preview.levelsRemaining === 1 ? 'level' : 'levels' }} to go.
-    </p>
-    <p class="locked-why" data-test="locked-why" *ngIf="!reforgeCapped">
-      Without that, you could reforge over and over the moment a run began, and the
-      weapon would outpace everything else instantly.
-    </p>
-  </div>
-
-  <!-- The headline trade -->
-  <div class="rebirth-headline" *ngIf="reforgeCapped" data-test="weapon-single">
-    <div class="headline-col">
-      <div class="headline-label">Weapon</div>
-      <div class="headline-value">{{ preview.currentWeaponTier }}</div>
-      <div class="hint" data-test="no-change">No change: star cap reached</div>
-    </div>
-  </div>
-
-  <div class="rebirth-headline" *ngIf="!reforgeCapped">
-    <div class="headline-col">
-      <div class="headline-label">Weapon</div>
-      <div class="headline-value">{{ preview.currentWeaponTier }}</div>
-    </div>
-    <div class="headline-arrow">→</div>
-    <div class="headline-col gain">
-      <div class="headline-label">Becomes</div>
-      <div class="headline-value">{{ preview.nextWeaponTier }}</div>
-    </div>
-  </div>
-
-  <p class="star-cap-note" data-test="star-cap-note" *ngIf="preview.currentWeaponLevel !== undefined">
-    Star cap for this weapon: <strong>{{ reforgeRankCap }}</strong> (item level {{ preview.currentWeaponLevel }}, one star per 10 levels)
-  </p>
-
-  <p class="weapon-level-note" *ngIf="preview.nextWeaponLevel !== undefined">
-    The weapon keeps item level <strong>{{ preview.currentWeaponLevel }}</strong>. Reach level
-    <strong>{{ (preview.currentWeaponLevel || 0) * 2 }}</strong> in the next run for a guaranteed weapon drop.
-    <span *ngIf="preview.weaponReinforce">Smithing +{{ preview.weaponReinforce }} is kept.</span>
-  </p>
-
-  <div class="rebirth-headline" *ngIf="!reforgeCapped" data-test="projected-dps">
-    <div class="headline-col">
-      <div class="headline-label">Starting DPS</div>
-      <div class="headline-value">{{ preview.currentStartingDps | compactNumber }}</div>
-    </div>
-    <div class="headline-arrow">→</div>
-    <div class="headline-col gain">
-      <div class="headline-label">Projected</div>
-      <div class="headline-value">
-        {{ preview.projectedStartingDps | compactNumber }}
-        <span class="delta" *ngIf="dpsDeltaPercent > 0">+{{ dpsDeltaPercent }}%</span>
+    <!-- Locked: explain the gate rather than showing a dead button -->
+    @if (!preview.unlocked) {
+      <div class="rebirth-locked">
+        <div class="locked-title">Not available yet</div>
+        @if (reforgeCapped) {
+          <p class="star-cap-locked" data-test="star-cap-locked">
+            @if (weaponAboveCap) {
+              This weapon is above its star cap (stars kept), equip a higher-level weapon to reforge it further.
+            }
+            @if (!weaponAboveCap) {
+              This weapon is at its star cap. Equip a higher-level weapon to reforge it further;
+              gaining more levels will not help.
+            }
+          </p>
+        }
+        @if (!reforgeCapped) {
+          <p>
+            You have to catch up to your weapon before it can be reforged again. Your weapon is
+            item level <strong>{{ preview.requiredLevel }}</strong>, so this run needs to reach
+            <strong>level {{ preview.requiredLevel }}</strong> first —
+            <strong>{{ preview.levelsRemaining }}</strong>
+            {{ preview.levelsRemaining === 1 ? 'level' : 'levels' }} to go.
+          </p>
+        }
+        @if (!reforgeCapped) {
+          <p class="locked-why" data-test="locked-why">
+            Without that, you could reforge over and over the moment a run began, and the
+            weapon would outpace everything else instantly.
+          </p>
+        }
+      </div>
+    }
+    <!-- The headline trade -->
+    @if (reforgeCapped) {
+      <div class="rebirth-headline" data-test="weapon-single">
+        <div class="headline-col">
+          <div class="headline-label">Weapon</div>
+          <div class="headline-value">{{ preview.currentWeaponTier }}</div>
+          <div class="hint" data-test="no-change">No change: star cap reached</div>
+        </div>
+      </div>
+    }
+    @if (!reforgeCapped) {
+      <div class="rebirth-headline">
+        <div class="headline-col">
+          <div class="headline-label">Weapon</div>
+          <div class="headline-value">{{ preview.currentWeaponTier }}</div>
+        </div>
+        <div class="headline-arrow">→</div>
+        <div class="headline-col gain">
+          <div class="headline-label">Becomes</div>
+          <div class="headline-value">{{ preview.nextWeaponTier }}</div>
+        </div>
+      </div>
+    }
+    @if (preview.currentWeaponLevel !== undefined) {
+      <p class="star-cap-note" data-test="star-cap-note">
+        Star cap for this weapon: <strong>{{ reforgeRankCap }}</strong> (item level {{ preview.currentWeaponLevel }}, one star per 10 levels)
+      </p>
+    }
+    @if (preview.nextWeaponLevel !== undefined) {
+      <p class="weapon-level-note">
+        The weapon keeps item level <strong>{{ preview.currentWeaponLevel }}</strong>. Reach level
+        <strong>{{ (preview.currentWeaponLevel || 0) * 2 }}</strong> in the next run for a guaranteed weapon drop.
+        @if (preview.weaponReinforce) {
+          <span>Smithing +{{ preview.weaponReinforce }} is kept.</span>
+        }
+      </p>
+    }
+    @if (!reforgeCapped) {
+      <div class="rebirth-headline" data-test="projected-dps">
+        <div class="headline-col">
+          <div class="headline-label">Starting DPS</div>
+          <div class="headline-value">{{ preview.currentStartingDps | compactNumber }}</div>
+        </div>
+        <div class="headline-arrow">→</div>
+        <div class="headline-col gain">
+          <div class="headline-label">Projected</div>
+          <div class="headline-value">
+            {{ preview.projectedStartingDps | compactNumber }}
+            @if (dpsDeltaPercent > 0) {
+              <span class="delta">+{{ dpsDeltaPercent }}%</span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+    <!-- Recovery expectation -->
+    <div class="rebirth-recovery">
+      <div class="recovery-row">
+        <span>Previous best level</span>
+        <strong>{{ preview.previousPeakLevel || '—' }}</strong>
+      </div>
+      <div class="recovery-row">
+        <span>Last run took</span>
+        <strong>{{ duration(preview.previousRunSeconds) }}</strong>
+      </div>
+      <div class="recovery-row highlight">
+        <span>Estimated recovery</span>
+        <strong>{{ duration(preview.estimatedRecoverySeconds) }}</strong>
+      </div>
+      <div class="recovery-row">
+        <span>Starting level</span>
+        <strong>
+          {{ preview.projectedStartingLevel }}
+          @if (preview.bonusStartingLevels > 0) {
+            <span class="hint">
+              (+{{ preview.bonusStartingLevels }} from relics)
+            </span>
+          }
+        </strong>
       </div>
     </div>
-  </div>
-
-  <!-- Recovery expectation -->
-  <div class="rebirth-recovery">
-    <div class="recovery-row">
-      <span>Previous best level</span>
-      <strong>{{ preview.previousPeakLevel || '—' }}</strong>
+    <!-- Kept vs lost -->
+    <div class="rebirth-columns">
+      <div class="rebirth-column keep">
+        <h3>You keep</h3>
+        <ul>
+          @for (item of preview.retained; track trackByIndex($index, item)) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div class="rebirth-column lose">
+        <h3>You lose</h3>
+        <ul>
+          @for (item of preview.lost; track trackByIndex($index, item)) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
     </div>
-    <div class="recovery-row">
-      <span>Last run took</span>
-      <strong>{{ duration(preview.previousRunSeconds) }}</strong>
-    </div>
-    <div class="recovery-row highlight">
-      <span>Estimated recovery</span>
-      <strong>{{ duration(preview.estimatedRecoverySeconds) }}</strong>
-    </div>
-    <div class="recovery-row">
-      <span>Starting level</span>
-      <strong>
-        {{ preview.projectedStartingLevel }}
-        <span class="hint" *ngIf="preview.bonusStartingLevels > 0">
-          (+{{ preview.bonusStartingLevels }} from relics)
-        </span>
-      </strong>
-    </div>
-  </div>
-
-  <!-- Kept vs lost -->
-  <div class="rebirth-columns">
-    <div class="rebirth-column keep">
-      <h3>You keep</h3>
-      <ul>
-        <li *ngFor="let item of preview.retained; trackBy: trackByIndex">{{ item }}</li>
-      </ul>
-    </div>
-    <div class="rebirth-column lose">
-      <h3>You lose</h3>
-      <ul>
-        <li *ngFor="let item of preview.lost; trackBy: trackByIndex">{{ item }}</li>
-      </ul>
+    <div class="rebirth-actions">
+      <button class="btn-cancel" (click)="cancel()">
+        {{ preview.unlocked ? 'Not yet' : 'Close' }}
+      </button>
+      <button
+        class="btn-confirm"
+        [disabled]="!preview.unlocked"
+        [title]="preview.unlocked ? '' : (reforgeCapped ? 'Equip a higher-level weapon to reforge further' : 'Reach level ' + preview.requiredLevel + ' first')"
+        (click)="confirm()">
+        {{ preview.unlocked ? 'Reforge' : (reforgeCapped ? 'Locked: star cap reached' : 'Locked until level ' + preview.requiredLevel) }}
+      </button>
     </div>
   </div>
-
-  <div class="rebirth-actions">
-    <button class="btn-cancel" (click)="cancel()">
-      {{ preview.unlocked ? 'Not yet' : 'Close' }}
-    </button>
-    <button
-      class="btn-confirm"
-      [disabled]="!preview.unlocked"
-      [title]="preview.unlocked ? '' : (reforgeCapped ? 'Equip a higher-level weapon to reforge further' : 'Reach level ' + preview.requiredLevel + ' first')"
-      (click)="confirm()">
-      {{ preview.unlocked ? 'Reforge' : (reforgeCapped ? 'Locked: star cap reached' : 'Locked until level ' + preview.requiredLevel) }}
-    </button>
-  </div>
-</div>
+}

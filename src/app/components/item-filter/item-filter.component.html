@@ -11,7 +11,9 @@
     <label [attr.title]="autoFilterItems ? null : 'Needs auto-discard'">
       <input type="checkbox" [ngModel]="autoEquipItems" (change)="autoEquip()" [disabled]="!autoFilterItems">
       Auto-equip upgrades (except Main Hand)
-      <span class="reason" *ngIf="!autoFilterItems">(needs auto-discard)</span>
+      @if (!autoFilterItems) {
+        <span class="reason">(needs auto-discard)</span>
+      }
     </label>
   </div>
   <div class="checkbox">
@@ -21,19 +23,29 @@
     </label>
   </div>
 
-  <div class="presets" *ngIf="autoFilterItems" role="group" aria-label="Filter priority preset">
-    <span class="presets-label">Prioritise:</span>
-    <button type="button" *ngFor="let p of presetNames; trackBy: trackByValue" class="preset-button"
-            [class.active]="activePreset === p" [attr.aria-pressed]="activePreset === p"
-            (click)="applyPreset(p)">{{ p }}</button>
-    <span class="custom-label" *ngIf="activePreset === 'Custom'">Custom weights</span>
-  </div>
+  @if (autoFilterItems) {
+    <div class="presets" role="group" aria-label="Filter priority preset">
+      <span class="presets-label">Prioritise:</span>
+      @for (p of presetNames; track trackByValue($index, p)) {
+        <button type="button" class="preset-button"
+          [class.active]="activePreset === p" [attr.aria-pressed]="activePreset === p"
+        (click)="applyPreset(p)">{{ p }}</button>
+      }
+      @if (activePreset === 'Custom') {
+        <span class="custom-label">Custom weights</span>
+      }
+    </div>
+  }
 
-  <details class="advanced" *ngIf="autoFilterItems">
-    <summary>Advanced: stat weights</summary>
-    <div class="weights"><div *ngFor="let weight of weights; trackBy: trackByIndex" class="row">
-      <label [for]="'weight-' + weight.stat">{{ weight.stat }}:</label>
-      <input [id]="'weight-' + weight.stat" type="number" [(ngModel)]="weight.weight" (input)="changeWeights()" min="0" max="999" step="1">
-    </div></div>
-  </details>
+  @if (autoFilterItems) {
+    <details class="advanced">
+      <summary>Advanced: stat weights</summary>
+      <div class="weights">@for (weight of weights; track trackByIndex($index, weight)) {
+        <div class="row">
+          <label [for]="'weight-' + weight.stat">{{ weight.stat }}:</label>
+          <input [id]="'weight-' + weight.stat" type="number" [(ngModel)]="weight.weight" (input)="changeWeights()" min="0" max="999" step="1">
+        </div>
+      }</div>
+    </details>
+  }
 </div>
