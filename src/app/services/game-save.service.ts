@@ -374,7 +374,6 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
 
     // Restore inventory items
     prepared.items.forEach(([slotName, item]) => inventory.slots.set(slotName, item));
-    // TODO: Full implementation would restore actual items with item generator
 
     // Restore progression
     this.playerService.gold = saveData.gold;

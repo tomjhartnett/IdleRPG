@@ -54,7 +54,6 @@ describe('Save slot isolation', () => {
       researchCredits: 0,
       researchUpgrades: { combatMastery: 0, defensiveTraining: 0, treasureHunter: 0, quickLearner: 0 },
       setVault: { collectedSets: [], setItems: {} },
-      loadouts: [],
       activeModifiers: [],
       modifierSnapshot: null
     };
