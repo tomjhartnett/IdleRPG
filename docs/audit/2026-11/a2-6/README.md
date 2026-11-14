@@ -37,8 +37,8 @@
 | Main thread per 100 ms tick, 1x | 24 ms (242 ms/s) | TODO |
 | Main thread per 100 ms tick, 5x | 40 ms (400 ms/s) | TODO |
 | DOM nodes after 30 s, 5x | 2766 | TODO |
-| Prod initial bundle (main/total) | 894.5 kB / 985 kB | TODO |
-| Lazy chunk sizes, build warnings | none / 19 CSS warnings | TODO |
+| Prod initial bundle (main/total) | 894.5 kB / 985 kB | 886.82 kB main (204 kB transferred) / 1003.64 kB initial total (225.82 kB transferred); no initial budget warning (1mb = 1048.6 kB, about 45 kB headroom) |
+| Lazy chunk sizes, build warnings | none / 19 CSS warnings | lazy: smithing 13.04 kB, relic page 11.35 kB, research bank 9.68 kB, two shared chunks 22.8 and 21.4 kB, 5 module stubs about 345 B. 10 component CSS warnings over 4 kB (main-menu 6.63, header 6.05, combat-display 5.93, prestige 5.72, journal 5.17, set-conversion 4.57, rebirth-preview 4.52, dev-page 4.50, bestiary 4.22, tutorial 4.16), 0 errors; 2 NG8107 (inventory-slot.html:2 `item?.`); unused-in-compilation files set-power.ts and loadout.model.ts |
 | Load (slot screen, header after Enter) | 302 ms / 663 ms | TODO |
 | Gate run time | unmeasured | not logged (AUD-K6) |
 
