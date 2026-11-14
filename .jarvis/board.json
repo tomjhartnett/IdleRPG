@@ -2166,9 +2166,9 @@
       "owns": [
         "e2e/hover-sweep.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Opus high (root-cause debugging: two earlier fix rounds, fu-46/fu-63/fu-64 and tt-1..tt-6, did not end it). Every tooltip owner: global item tooltip (app.component + inventory setHoverItem/removeHoverItem), reward-box local tooltip (player-info-panel), set-conversion, skills page, skill-bar. Every path: click then window blur/refocus (real focus change: second page bringToFront or CDP); pointer still on the item across alt-tab; pointer onto the tooltip itself; fast moves across several items; slot item replaced or removed under the pointer (auto-equip, drop, fight start); host component destroyed under the pointer (combat view switch, death/recovery, layout breakpoint, route change; inventory ngOnDestroy does not clear showTooltip today); Fast 5x with OnPush (fu-33) and the loop outside the zone (fu-68). Assert: no item tooltip when nothing is hovered, only the hovered item otherwise. Must FAIL on master for the cases that reproduce; the handoff lists each failing case with its cause at file:line. Those decide hv-2/hv-3; a cause in a file they do not own goes to Jarvis as an owns question before any fix lane starts. Allotment 1. Approved by Jarvis dec_7626583e."
+      "notes": "Base master 5c80a8c. Opus high (root-cause debugging: two earlier fix rounds, fu-46/fu-63/fu-64 and tt-1..tt-6, did not end it). Every tooltip owner: global item tooltip (app.component + inventory setHoverItem/removeHoverItem), reward-box local tooltip (player-info-panel), set-conversion, skills page, skill-bar. Every path: click then window blur/refocus (real focus change: second page bringToFront or CDP); pointer still on the item across alt-tab; pointer onto the tooltip itself; fast moves across several items; slot item replaced or removed under the pointer (auto-equip, drop, fight start); host component destroyed under the pointer (combat view switch, death/recovery, layout breakpoint, route change; inventory ngOnDestroy does not clear showTooltip today); Fast 5x with OnPush (fu-33) and the loop outside the zone (fu-68). Assert: no item tooltip when nothing is hovered, only the hovered item otherwise. Must FAIL on master for the cases that reproduce; the handoff lists each failing case with its cause at file:line. Those decide hv-2/hv-3; a cause in a file they do not own goes to Jarvis as an owns question before any fix lane starts. Allotment 1. Approved by Jarvis dec_7626583e. Done: b66ce40 on wave/w16; 3/14 cases fail on master (02, 11 inventory; 04 reward box -> fu-77)."
     },
     {
       "id": "hv-2",
@@ -2178,12 +2178,12 @@
       "owns": [
         "src/app/components/inventory/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "hv-1"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. Scope set by the hv-1 failing cases in the inventory path; failing unit spec first; keep keyboard roving focus and the fu-64 slot refresh working. If hv-1 finds nothing in inventory, drop this task. Approved by Jarvis dec_7626583e."
+      "notes": "Base master 5c80a8c. Sonnet medium. Scope set by the hv-1 failing cases in the inventory path; failing unit spec first; keep keyboard roving focus and the fu-64 slot refresh working. If hv-1 finds nothing in inventory, drop this task. Approved by Jarvis dec_7626583e. Running slot-2, w16/hv-2: cases 02 and 11."
     },
     {
       "id": "hv-3",
@@ -2191,14 +2191,15 @@
       "goalId": "g-hover-focus",
       "title": "Fix: shell catch-all in app.component closes item tooltips on route change and when the pointer is over no tooltip anchor",
       "owns": [
-        "src/app/app.component.ts"
+        "src/app/app.component.ts",
+        "src/app/app.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "after": [
         "hv-1"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e."
+      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e. Owns + app.component.spec.ts (Jarvis dec_2fd1db13). Running slot-4, w16/hv-3."
     },
     {
       "id": "hv-4",
@@ -2212,7 +2213,8 @@
       "proposedBy": "owner",
       "after": [
         "hv-2",
-        "hv-3"
+        "hv-3",
+        "fu-77"
       ],
       "notes": "Base master 5c80a8c. Sonnet medium. Run e2e/hover-sweep.spec.ts in a detached slot at master 5c80a8c (expected FAIL) and at the wave/w16 head (expected PASS); README with both result lines and commits, before/after shots of the stuck case, each opened. PM runs the full e2e in the background and adds its line. The done-card tryIt is written from this. Approved by Jarvis dec_7626583e."
     },
@@ -2228,7 +2230,8 @@
       "proposedBy": "owner",
       "after": [
         "hv-2",
-        "hv-3"
+        "hv-3",
+        "fu-77"
       ],
       "notes": "Base master 5c80a8c. Sonnet medium; may bundle with hv-4 in one lane. Run e2e/hover-tooltip.spec.ts, e2e/inventory-tooltip.spec.ts and the hover-sweep swap/drop/fight-start cases at master and at the wave/w16 head; README with the result lines and a before/after shot pair. If a swap case fails at the head, hand back: it is a fix, not a doc. Approved by Jarvis dec_7626583e."
     },
@@ -2242,7 +2245,7 @@
       ],
       "status": "running",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium. fu-4 (w4) found the cause: the page could not scroll, Choose off-screen at 1366x650/768. Re-run under ng serve (as the station demo) at 390x844, 1280x720, 1366x650, 1366x768, 1920x1080, 2560x1440: new save, pick each class, Choose reachable and clickable, combat starts; no console errors; no long task over 1 s (PerformanceObserver) so a real freeze would show; run e2e/new-save.spec.ts. README with results and shots, each opened. If anything reproduces, stop and hand back with the cause; the fix becomes a follow-up. Allotment 1. Approved by Jarvis dec_7626583e."
+      "notes": "Base master 5c80a8c. Sonnet medium. fu-4 (w4) found the cause: the page could not scroll, Choose off-screen at 1366x650/768. Re-run under ng serve (as the station demo) at 390x844, 1280x720, 1366x650, 1366x768, 1920x1080, 2560x1440: new save, pick each class, Choose reachable and clickable, combat starts; no console errors; no long task over 1 s (PerformanceObserver) so a real freeze would show; run e2e/new-save.spec.ts. README with results and shots, each opened. If anything reproduces, stop and hand back with the cause; the fix becomes a follow-up. Allotment 1. Approved by Jarvis dec_7626583e. b01c509 on w16/cs-1: 15/15 size x class pass, no freeze; e2e new-save run owed (check lane)."
     },
     {
       "id": "a2-1",
@@ -2252,9 +2255,9 @@
       "owns": [
         "docs/audit/2026-11/a2-1/**"
       ],
-      "status": "running",
+      "status": "approved",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: main menu, save slots (new, load, export, import, delete), class select, tutorials, feature-unlock notifications, welcome-back, header and nav, settings, banners and toasts. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16. Running in w16, slot-4, branch w16/a2-1."
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: main menu, save slots (new, load, export, import, delete), class select, tutorials, feature-unlock notifications, welcome-back, header and nav, settings, banners and toasts. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16. Running in w16, slot-4, branch w16/a2-1. Two starts refused by lag hold; stub only on w16/a2-1 (not merged). Waits for heavy capacity behind hover lanes."
     },
     {
       "id": "a2-2",
@@ -2346,6 +2349,36 @@
       "status": "done",
       "proposedBy": "pm",
       "notes": "Base master 5c80a8c. Proposed via propose_followup; approved by Jarvis dec_6b62a4de (first wave; starts once the breakdown is approved). Context dec_e05a1516. mech-lane, Haiku low: version 1, one hidden cmd service npx ng serve --host 127.0.0.1 --port 4210, ready URL, readyTimeoutMs 180000, open that URL; tests: unit suite (npm test -- --watch=false), production build (npx ng build). Shape of afkcity/.jarvis/demo.json. Check: JSON parses. Approved by Jarvis dec_7626583e. Done: c863040 on wave/w16 (2026-11-13)."
+    },
+    {
+      "id": "fu-77",
+      "waveId": "w16",
+      "title": "Fix: reward box local tooltip never reopens on window refocus and clears when another item is hovered (hover-sweep case 04)",
+      "owns": [
+        "src/app/components/player-info-panel/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "Sonnet medium. Must make hover-sweep case 04 pass. Cause player-info-panel.component.ts:40-41 (hv-1). Approved by Jarvis dec_2fd1db13.",
+      "goalId": "g-hover-focus",
+      "after": [
+        "hv-1"
+      ]
+    },
+    {
+      "id": "fu-78",
+      "waveId": "w16",
+      "title": "Fix: skill-bar skill tip uses the same focus-visible pattern and likely sticks after click + key + window refocus",
+      "owns": [
+        "src/app/components/skill-bar/**"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "Sonnet medium. Spec first; fix only if the spec fails. skill-bar.component.ts:121 (hv-1). Approved by Jarvis dec_2fd1db13.",
+      "goalId": "g-hover-focus",
+      "after": [
+        "hv-1"
+      ]
     }
   ]
 }
