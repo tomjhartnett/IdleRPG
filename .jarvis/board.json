@@ -226,7 +226,7 @@
       "id": "w20",
       "goalId": "g-audit-fixes",
       "index": 21,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w21",
@@ -2540,10 +2540,10 @@
         "src/app/engine/**",
         "src/app/utils/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w20/fu-92 from w19/fu-85 (185a86a).",
       "after": [
         "fu-81",
         "fu-83",
@@ -2697,7 +2697,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-8 (inb_b7c01ee3): tidy the vault (collapse empty slots into a summary or a two-column grid, match the other pages' tabs and sort) and delete the unused loadout model, its save field and the TODO. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w19/fu-85 (from wave/w18 8ddae51; wave/w19 cut after the w18 gate). Vault tidy committed 25d3c21 on w19/fu-85 (build OK, 8/8, shots slot-2 tools/audit/out/shots/fu-85). Parked: model/save-field delete needs owns extension (loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts); question to Jarvis. Owns extended by Jarvis (approved in reply to the question): + loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts; unparked, delete lane in slot-2.",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-8 (inb_b7c01ee3): tidy the vault (collapse empty slots into a summary or a two-column grid, match the other pages' tabs and sort) and delete the unused loadout model, its save field and the TODO. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w19/fu-85 (from wave/w18 8ddae51; wave/w19 cut after the w18 gate). Vault tidy committed 25d3c21 on w19/fu-85 (build OK, 8/8, shots slot-2 tools/audit/out/shots/fu-85). Parked: model/save-field delete needs owns extension (loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts); question to Jarvis. Owns extended by Jarvis (approved in reply to the question): + loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts; unparked, delete lane in slot-2. Delete done 377e4ed (+merge 185a86a): model+spec, save field, TODO removed; old-save test added; build EXIT 0, 85/85. PM opened vault 1366 after shot. Ready to merge into wave/w19 once cut.",
       "after": [
         "fu-84"
       ]
