@@ -47,11 +47,15 @@
     </div>
   </div>
 
-  <div class="compare-block" *ngIf="comparison.length">
-    <div class="tooltip-row compare-head">vs equipped</div>
+  <div class="compare-block" *ngIf="slotEmpty">
+    <div class="tooltip-row compare-head">Slot is empty: all stats are new</div>
+  </div>
+  <div class="compare-block" *ngIf="wornItem">
+    <div class="tooltip-row compare-head">vs equipped: {{ wornItem.name }}</div>
     <div class="tooltip-row" *ngFor="let d of comparison; trackBy: trackByIndex" [class.delta-up]="d.delta > 0" [class.delta-down]="d.delta < 0">
       {{ d.delta > 0 ? '+' : '-' }}{{ (d.delta > 0 ? d.delta : -d.delta) | compactNumber }} {{ d.stat }}
     </div>
+    <div class="tooltip-row compare-same" *ngIf="!comparison.length">No stat change</div>
   </div>
 
   <div class="tooltip-row quality-row">Quality: {{ item.averagePercent | number:'1.0-1' }}%</div>

@@ -32,6 +32,21 @@ describe('TooltipComponent', () => {
     expect(component.setEquippedCount).toBe(2);
   });
 
+  it('compares against the worn item in the same slot and flags an empty slot', () => {
+    const gen = TestBed.inject(ItemGeneratorService);
+    const players = TestBed.inject(PlayerManagementService);
+    const worn = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+    const other = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+    component.item = other;
+    expect(component.slotEmpty).toBe(true);
+    expect(component.wornItem).toBeUndefined();
+    players.playerSet.slots.set(other.slot, worn);
+    expect(component.slotEmpty).toBe(false);
+    expect(component.wornItem).toBe(worn);
+    component.compare = false;
+    expect(component.wornItem).toBeUndefined();
+  });
+
   describe('computeTooltipPosition', () => {
     for (const [w, h] of [[1366, 768], [1280, 720], [400, 800]]) {
       it('keeps a 250x320 box inside ' + w + 'x' + h + ' at every corner', () => {
