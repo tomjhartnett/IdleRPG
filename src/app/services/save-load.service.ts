@@ -9,6 +9,7 @@ import type { RecordsService } from './records.service';
 import type { OfflineProgressService } from './offline-progress.service';
 import type { SerializedItem } from '../utils/item-serialization';
 import { Subject } from 'rxjs';
+import { random } from '../utils/rng';
 
 /**
  * Save/Load Manager Service
@@ -144,7 +145,7 @@ export const BACKUP_SUFFIX = '_backup';
 const METADATA_KEY = 'idleRpg_metadata';
 
 /** Identifies this browser tab; stamped on every write so other tabs can spot foreign writes. */
-export const TAB_ID: string = Math.random().toString(36).slice(2) + Date.now().toString(36);
+export const TAB_ID: string = random().toString(36).slice(2) + Date.now().toString(36);
 
 /** djb2 hash used as a simple integrity checksum. */
 function generateChecksum(data: string): string {

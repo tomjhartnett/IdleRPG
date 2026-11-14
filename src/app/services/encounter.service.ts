@@ -14,6 +14,7 @@ import {
   TIER_ORDER
 } from '../models/encounter.model';
 import { affixLootBonus } from '../models/monster-affix.model';
+import { random as rngRandom } from '../utils/rng';
 
 /**
  * Owns the player's risk policy and rolls the next encounter.
@@ -82,7 +83,7 @@ export class EncounterService {
       baseMonsterHp: number;
       baseMonsterDps: number;
     },
-    random: () => number = Math.random
+    random: () => number = rngRandom
   ): EncounterPlan {
     const allowed = allowedTiersAfterDeaths(this.consecutiveDeaths);
 

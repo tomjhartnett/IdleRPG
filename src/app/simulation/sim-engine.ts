@@ -30,6 +30,7 @@ import { PrestigeService } from '../services/prestige.service';
 import { FeatureUnlockService } from '../services/feature-unlock.service';
 import { TutorialService } from '../services/tutorial.service';
 import { withSeededRandom } from '../utils/combat-math';
+import { random } from '../utils/rng';
 import { getMilestoneBoss } from '../models/milestone-boss.model';
 import { FightEngine, MAX_FIGHT_SECONDS, attacksDps, monsterAttackProfile } from '../engine/fight-engine';
 import {
@@ -330,16 +331,16 @@ export class SimulationEngine {
 
     const allowed = allowedTiersAfterDeaths(this.consecutiveDeaths);
     if (allowed.length === TIER_ORDER.length) {
-      return planEncounter(this.config.riskPolicy, Math.random, stats);
+      return planEncounter(this.config.riskPolicy, random, stats);
     }
-    const tier = rollTier(this.config.riskPolicy, Math.random, allowed);
-    return buildPlan(tier, rollAffixes(ENCOUNTER_TIERS[tier].affixCount, Math.random), stats, this.config.riskPolicy);
+    const tier = rollTier(this.config.riskPolicy, random, allowed);
+    return buildPlan(tier, rollAffixes(ENCOUNTER_TIERS[tier].affixCount, random), stats, this.config.riskPolicy);
   }
 
   private monsterWeapon: Weapon | null = null;
 
   private rollMonsterRarity(): 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' {
-    const roll = Math.random();
+    const roll = random();
     if (roll < 0.60) return 'Common';
     if (roll < 0.85) return 'Uncommon';
     if (roll < 0.95) return 'Rare';

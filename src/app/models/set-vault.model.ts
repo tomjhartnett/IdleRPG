@@ -9,6 +9,7 @@
 import { setMasteryLevels } from './item-set.model';
 import { Item } from './item.model';
 import { serializeItem, deserializeItem, SerializedItem } from '../utils/item-serialization';
+import { random } from '../utils/rng';
 
 /**
  * Vault storage structure: setId -> slot -> Item
@@ -314,7 +315,7 @@ export function chooseSetRoll(
   vault: SetVault,
   equipped: Map<string, (Item | { setId?: string; ancient?: boolean }) | null | undefined> | undefined,
   sets: { id: string; slots: string[] }[],
-  rng: () => number = Math.random,
+  rng: () => number = random,
   allowAncient = true
 ): SetRoll | null {
   const unowned = listUnownedSetPieces(vault, equipped, sets);

@@ -14,6 +14,7 @@ export interface ItemIcon {
 }
 
 import { EXTRA_ITEM_ART } from './item-art-extra';
+import { random } from '../utils/rng';
 
 const GEN = 'gen/';
 
@@ -152,13 +153,13 @@ export function assetUrl(path: string): string {
 }
 
 /** Pick a random icon from the pool for an item type; undefined if the type has no pool. */
-export function pickItemIcon(type: string, rand: (max: number) => number = m => Math.floor(Math.random() * m)): ItemIcon | undefined {
+export function pickItemIcon(type: string, rand: (max: number) => number = m => Math.floor(random() * m)): ItemIcon | undefined {
   const pool = ITEM_ICON_POOLS[type];
   return pool && pool.length ? pool[rand(pool.length)] : undefined;
 }
 
 /** Pick a random icon for an armour piece of this type and slot. */
-export function pickArmorIcon(armorType: string, slot: string, rand: (max: number) => number = m => Math.floor(Math.random() * m)): ItemIcon | undefined {
+export function pickArmorIcon(armorType: string, slot: string, rand: (max: number) => number = m => Math.floor(random() * m)): ItemIcon | undefined {
   const pool = ARMOR_ICON_POOLS[armorType as ArmorType]?.[slot];
   return pool && pool.length ? pool[rand(pool.length)] : undefined;
 }

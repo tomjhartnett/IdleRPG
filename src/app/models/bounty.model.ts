@@ -1,4 +1,5 @@
 import { GameEvent } from '../services/game-events.service';
+import { random } from '../utils/rng';
 
 export interface Zone { id: string; name: string; minLevel: number; boss: string; }
 
@@ -133,7 +134,7 @@ export interface GenerateOpts {
 }
 
 export function generateBounty(o: GenerateOpts): Bounty {
-  const rng = o.rng ?? Math.random;
+  const rng = o.rng ?? random;
   const level = Math.max(1, Math.floor(o.level));
   const filtered = KINDS.filter(k => !(o.avoid ?? []).includes(k));
   const pool = filtered.length ? filtered : KINDS;

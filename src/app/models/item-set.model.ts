@@ -7,6 +7,8 @@
  * - Low drop weight + slot-based pity system
  */
 
+import { random } from '../utils/rng';
+
 export interface ItemSetBonus {
   pieces: number;           // Number of pieces required (2, 4, or 6)
   modifiers: SetModifier[]; // Bonuses granted
@@ -627,11 +629,11 @@ export function getRandomSet(availableSets: ItemSet[]): ItemSet | null {
   );
 
   // Random selection weighted by drop chance
-  let random = Math.random() * totalWeight;
+  let remaining = random() * totalWeight;
 
   for (const set of availableSets) {
-    random -= getDropWeightWithPity(set);
-    if (random <= 0) {
+    remaining -= getDropWeightWithPity(set);
+    if (remaining <= 0) {
       return set;
     }
   }

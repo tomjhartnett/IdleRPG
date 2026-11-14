@@ -7,6 +7,7 @@
  *
  * Pure apart from Math.random(), which the simulation seeds via withSeededRandom().
  */
+import { random } from './rng';
 
 export interface AttackProfile {
   minDmg: number;
@@ -34,7 +35,7 @@ export function rollAttack(
   let critMultiplier = 1;
   let wasCrit = false;
 
-  if (Math.floor(Math.random() * 100) + 1 <= critChance) {
+  if (Math.floor(random() * 100) + 1 <= critChance) {
     critMultiplier = 2 + critDmgBonus;
     wasCrit = true;
   }
@@ -42,7 +43,7 @@ export function rollAttack(
   // Inclusive of both ends: min..max.
   const lo = Math.min(attack.minDmg, attack.maxDmg);
   const hi = Math.max(attack.minDmg, attack.maxDmg);
-  const base = Math.floor(Math.random() * (hi - lo + 1)) + lo;
+  const base = Math.floor(random() * (hi - lo + 1)) + lo;
 
   return {
     damage: base * critMultiplier,

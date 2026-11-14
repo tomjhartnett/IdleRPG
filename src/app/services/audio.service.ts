@@ -3,6 +3,7 @@ import { BehaviorSubject, Subscription } from 'rxjs';
 import { GameEventsService } from './game-events.service';
 import { AchievementService } from './achievement.service';
 import { CombatManagerService } from './combat-manager.service';
+import { random } from '../utils/rng';
 
 export type SoundKind =
   | 'hit' | 'crit' | 'dodge' | 'monsterDeath' | 'playerDeath' | 'levelUp' | 'loot' | 'boss'
@@ -231,7 +232,7 @@ export class AudioService implements OnDestroy {
     const len = Math.max(1, Math.floor(ctx.sampleRate * o.dur));
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    for (let i = 0; i < len; i++) d[i] = random() * 2 - 1;
     const src = ctx.createBufferSource();
     src.buffer = buf;
     const f = ctx.createBiquadFilter();
