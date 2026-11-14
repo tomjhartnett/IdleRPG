@@ -9,3 +9,10 @@
 .swap-feedback { background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; border-radius: var(--border-radius); padding: 6px 10px; }
 .vault-toolbar { display: flex; align-items: center; gap: 8px; }
 .flex-1 { flex: 1; }
+.vault-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 1100px) { .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1800px) { .vault-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.vault-slot { padding: 10px 12px; }
+.vault-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 4px; background: rgba(147, 51, 234, 0.1); border-radius: 8px; }
+.equipped-section { padding: 6px 10px; }
+.vaulted-section { padding: 0; background: none; }
