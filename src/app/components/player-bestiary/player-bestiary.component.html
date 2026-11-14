@@ -41,6 +41,10 @@
     <button type="button" (click)="close()" aria-label="Close detail">Close</button>
   </div>
 
+  <div class="no-match" *ngIf="noMatch" data-test="no-match" role="status">
+    No creatures match your search. <button type="button" (click)="clearSearch()" data-test="clear-search">Clear search</button>
+  </div>
+
   <div class="zones-scroll">
   <section *ngFor="let z of visibleZones; trackBy: trackZone" class="zone" [class.locked]="z.locked" [class.current]="z.current"
            [attr.data-zone]="z.zone.id">
