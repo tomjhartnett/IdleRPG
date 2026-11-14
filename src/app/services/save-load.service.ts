@@ -62,9 +62,6 @@ export interface SaveData {
   // Prestige data
   prestigePath: unknown | null;
 
-  // Loadouts data
-  loadouts?: unknown[];
-
   // Set Vault data (stores collected set items)
   setVault?: unknown;
 
@@ -269,7 +266,6 @@ export function migrateV2toV3(data: any): any {
   const out: any = {
     ...data,
     version: 3,
-    loadouts: data.loadouts ?? [],
     setTokens: data.setTokens ?? 0,
     researchCredits: data.researchCredits ?? 0,
     researchUpgrades: data.researchUpgrades ?? {},

@@ -76,6 +76,16 @@ describe('SaveLoadService', () => {
       expect(svc.isCorrupt(0)).toBe(false);
     });
 
+    it('loads an old save that still carries a loadouts array and keeps the rest intact', () => {
+      const old = { ...makeSave({ gold: 321 }), loadouts: [{ id: 0, name: 'old' }] };
+      localStorage.setItem('idleRpg_save_0', JSON.stringify(old));
+      const loaded = svc.load(0);
+      expect(loaded).not.toBeNull();
+      expect(loaded?.gold).toBe(321);
+      expect(loaded?.player.level).toBe(7);
+      expect(svc.isCorrupt(0)).toBe(false);
+    });
+
     it('marks the slot corrupt when neither save nor backup is readable', () => {
       svc.save(0);
       localStorage.setItem('idleRpg_save_0', '{broken');
@@ -95,7 +105,7 @@ describe('SaveLoadService', () => {
 
     it('migrateSave throws instead of returning an unmigrated blob when a step fails', () => {
       const bad = { version: 2, timestamp: 5, player: { level: 4 } };
-      Object.defineProperty(bad, 'loadouts', { enumerable: true, get() { throw new Error('boom'); } });
+      Object.defineProperty(bad, 'setTokens', { enumerable: true, get() { throw new Error('boom'); } });
       expect(() => migrateSave(bad)).toThrow();
     });
   });

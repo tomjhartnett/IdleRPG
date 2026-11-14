@@ -22,6 +22,11 @@ export class LoadoutManagerComponent implements OnInit {
   /** Sort vaulted pieces per slot by level (true) or by set name (false). */
   sortByLevel = false;
 
+  /** Slots holding at least one vaulted piece. */
+  filledSlots(): string[] { return this.slots.filter(s => this.getVaultedItemsForSlot(s).length > 0); }
+  /** Slots with nothing vaulted, shown as one summary line. */
+  emptySlots(): string[] { return this.slots.filter(s => this.getVaultedItemsForSlot(s).length === 0); }
+
   toggleSort(): void { this.sortByLevel = !this.sortByLevel; }
 
   constructor(
