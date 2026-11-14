@@ -3,6 +3,7 @@ import { SetConversionComponent } from './set-conversion.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
 import { InventorySet } from '../../models/inventory-set.model';
+import { createPlayerManagementServiceMock } from '../../testing/mock-services';
 
 describe('SetConversionComponent', () => {
   let component: SetConversionComponent;
@@ -25,7 +26,7 @@ describe('SetConversionComponent', () => {
       setVault: mockSetVault
     };
 
-    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['spendSetTokens', 'updateAllBonuses']);
+    const playerSpy = createPlayerManagementServiceMock(['spendSetTokens', 'updateAllBonuses']);
     Object.defineProperty(playerSpy, 'setTokens', { get: () => 100, configurable: true });
     Object.defineProperty(playerSpy, 'inventorySet', { get: () => mockInventorySet, configurable: true });
     Object.defineProperty(playerSpy, 'player', {

@@ -6,6 +6,7 @@ import { PlayerManagementService } from '../../services/player-management.servic
 import { Player, Monster } from '../../models/entity.model';
 import { Weapon } from '../../models/item.model';
 import { InventorySet } from '../../models/inventory-set.model';
+import { createCombatManagerServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 
 describe('CombatPageComponent', () => {
   let component: CombatPageComponent;
@@ -18,7 +19,7 @@ describe('CombatPageComponent', () => {
     const mockMonster = new Monster(1, 'Common', 0, 1);
     const mockWeapon = new Weapon('Sword', 'Main Hand', 'img', 10, 20, 1.5, 15, 25, 1.2, 'Sword', 1, [], [], 'Common');
 
-    mockCombatService = jasmine.createSpyObj('CombatManagerService',
+    mockCombatService = createCombatManagerServiceMock(
       ['nextMonster'],
       {
         _currentMonster: mockMonster,
@@ -28,7 +29,7 @@ describe('CombatPageComponent', () => {
       }
     );
 
-    mockPlayerService = jasmine.createSpyObj('PlayerManagementService',
+    mockPlayerService = createPlayerManagementServiceMock(
       [],
       {
         player: mockPlayer

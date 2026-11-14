@@ -1,13 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { ItemGeneratorService } from './item-generator.service';
 import { RelicManagerService } from './relic-manager.service';
+import { createRelicManagerServiceMock } from '../testing/mock-services';
 
 describe('ItemGeneratorService - Slot Unlock Integration', () => {
   let service: ItemGeneratorService;
   let mockRelicService: jasmine.SpyObj<RelicManagerService>;
 
   beforeEach(() => {
-    mockRelicService = jasmine.createSpyObj('RelicManagerService', [], {
+    mockRelicService = createRelicManagerServiceMock([], {
       totalRareDropBonus: 0,
       totalExpBonusPercent: 0,
       totalSpeedReduction: 0

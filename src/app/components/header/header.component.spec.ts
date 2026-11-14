@@ -10,6 +10,13 @@ import { ItemFilterService } from '../../services/item-filter.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { of, Subject } from 'rxjs';
 import { AudioService } from '../../services/audio.service';
+import {
+  createCombatManagerServiceMock,
+  createItemFilterServiceMock,
+  createPlayerManagementServiceMock,
+  createRelicManagerServiceMock,
+  createSaveSlotManagerServiceMock
+} from '../../testing/mock-services';
 
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
@@ -20,14 +27,14 @@ describe('HeaderComponent', () => {
   let relicService: jasmine.SpyObj<RelicManagerService>;
 
   beforeEach(async () => {
-    const saveSpy = jasmine.createSpyObj('SaveSlotManagerService', [
+    const saveSpy = createSaveSlotManagerServiceMock([
       'saveCurrentSlot',
       'getCurrentSlot',
       'toggleShowPercents',
       'toggleFastMode',
       'getSettingsValue'
     ]);
-    const playerSpy = jasmine.createSpyObj('PlayerManagementService', ['resetPlayer', 'canSpendSkillPoint'], {
+    const playerSpy = createPlayerManagementServiceMock(['resetPlayer', 'canSpendSkillPoint'], {
       unlock$: new Subject<string>(), player: { level: 5, skillPoints: 0, classId: 'warrior' }, gold: 12345, researchCredits: 0,
       skillsUnlocked: false,
       bestiaryUnlocked: false,
@@ -36,15 +43,15 @@ describe('HeaderComponent', () => {
       relicsUnlocked: false,
       prestigeUnlocked: false
     });
-    const combatSpy = jasmine.createSpyObj('CombatManagerService', ['toggleShowPercents'], {
+    const combatSpy = createCombatManagerServiceMock(['toggleShowPercents'], {
       showPercents: false,
       is_testing_mode: false,
       is_slow_test_mode: true
     });
-    const relicSpy = jasmine.createSpyObj('RelicManagerService', ['equipRelic'], {
+    const relicSpy = createRelicManagerServiceMock(['equipRelic'], {
       ascended$: new Subject<void>()
     });
-    const filterSpy = jasmine.createSpyObj('ItemFilterService', ['toggleFilter']);
+    const filterSpy = createItemFilterServiceMock(['toggleFilter']);
 
     saveSpy.getCurrentSlot.and.returnValue(1);
     saveSpy.getSettingsValue.and.returnValue({ fastModeOn: false });

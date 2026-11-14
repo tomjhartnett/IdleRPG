@@ -7,6 +7,7 @@ import { TutorialService } from '../../services/tutorial.service';
 import { PrestigeService } from '../../services/prestige.service';
 import { of, BehaviorSubject } from 'rxjs';
 import { createTutorialServiceMock } from '../../testing/tutorial-service.mock';
+import { createItemFilterServiceMock, createSaveSlotManagerServiceMock } from '../../testing/mock-services';
 
 describe('ItemFilterComponent', () => {
   let component: ItemFilterComponent;
@@ -15,7 +16,7 @@ describe('ItemFilterComponent', () => {
   let saveSlotService: jasmine.SpyObj<SaveSlotManagerService>;
 
   beforeEach(async () => {
-    const filterSpy = jasmine.createSpyObj('ItemFilterService', [
+    const filterSpy = createItemFilterServiceMock([
       'setAutoEquip',
       'setFiltering',
       'setAutoUpgradeSetItems',
@@ -31,7 +32,7 @@ describe('ItemFilterComponent', () => {
       ]
     });
 
-    const saveSpy = jasmine.createSpyObj('SaveSlotManagerService', [
+    const saveSpy = createSaveSlotManagerServiceMock([
       'getSettingsValue',
       'updateItemFilter'
     ]);

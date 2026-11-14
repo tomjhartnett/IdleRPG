@@ -6,6 +6,7 @@ import { PlayerManagementService } from '../../services/player-management.servic
 import { ItemFilterService } from '../../services/item-filter.service';
 import { BehaviorSubject } from 'rxjs';
 import { Item } from '../../models/item.model';
+import { createItemFilterServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 
 describe('InventoryComponent', () => {
   let component: InventoryComponent;
@@ -14,7 +15,7 @@ describe('InventoryComponent', () => {
   let mockItemFilterService: jasmine.SpyObj<ItemFilterService>;
 
   beforeEach(async () => {
-    mockPlayerService = jasmine.createSpyObj('PlayerManagementService',
+    mockPlayerService = createPlayerManagementServiceMock(
       ['undoEquip'],
       {
         currentItems: new Map(),
@@ -26,7 +27,7 @@ describe('InventoryComponent', () => {
       }
     );
 
-    mockItemFilterService = jasmine.createSpyObj('ItemFilterService',
+    mockItemFilterService = createItemFilterServiceMock(
       ['setFiltering', 'setAutoEquip'],
       {
         isFiltering: false,

@@ -5,6 +5,7 @@ import { SmithingComponent } from './smithing.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
+import { createAudioServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 import { of } from 'rxjs';
 
 describe('SmithingComponent', () => {
@@ -13,7 +14,7 @@ describe('SmithingComponent', () => {
   let mockPlayerService: jasmine.SpyObj<PlayerManagementService>;
 
   beforeEach(async () => {
-    mockPlayerService = jasmine.createSpyObj('PlayerManagementService',
+    mockPlayerService = createPlayerManagementServiceMock(
       ['upgradeWeapon'],
       {
         gold: 100,
@@ -56,7 +57,7 @@ describe('SmithingComponent', () => {
   });
 
   it('purchase cue fires when levels are bought', () => {
-    const audio = jasmine.createSpyObj('AudioService', ['cue']);
+    const audio = createAudioServiceMock(['cue']);
     (component as any).audio = audio;
     spyOnProperty(component, 'selectedItem').and.returnValue({ name: 'Sword', reinforceLevel: 1 } as any);
     const up = spyOn(component, 'upgradeSelectedItemBy').and.returnValue(0);
