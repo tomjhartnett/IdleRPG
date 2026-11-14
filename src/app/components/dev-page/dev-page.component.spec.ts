@@ -1,5 +1,6 @@
+import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DOCUMENT } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { fixedClock } from '../../testing/fixed-clock';
 import { createCombatManagerServiceMock } from '../../testing/mock-services';

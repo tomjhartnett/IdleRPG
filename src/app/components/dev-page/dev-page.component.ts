@@ -1,6 +1,6 @@
 import { trackByIndex, trackByKey } from '../track-by';
-import { DOCUMENT } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+
+import { Component, Inject, DOCUMENT } from '@angular/core';
 import { Router } from '@angular/router';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { runSimulation } from '../../simulation/sim-engine';
