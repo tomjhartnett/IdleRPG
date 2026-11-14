@@ -2743,6 +2743,17 @@
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
       "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-9. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "w16-fix-check",
+      "waveId": "w17",
+      "title": "Scratch check branch check/w16-fix-check (parked, kept, not merged)",
+      "owns": [
+        "(none)"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "notes": "Branch check/w16-fix-check (31b368d) is parked, kept and not merged. It was a scratch merge of w16/hv-3, fu-77 and fu-78, used only for the combined w16 unit and hover-sweep check. Its src and e2e content equals wave/w16 (empty git diff), and it holds only its own merge commits, so there is no work to merge. Kept, not deleted: deleting it needs the owner. Also recorded on hv-3."
     }
   ]
 }
