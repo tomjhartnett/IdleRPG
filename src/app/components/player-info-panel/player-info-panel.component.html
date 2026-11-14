@@ -8,8 +8,8 @@
     <div class="items-row">
       <div class="item-box"
            tabindex="-1"
-           (mouseenter)="hoveredItem = rewardItem"
-           (mouseleave)="hoveredItem = null"
+           (mouseenter)="onBoxEnter(rewardItem)"
+           (mouseleave)="onBoxLeave()"
            (focusin)="onBoxFocus(rewardItem, $event)"
            (focusout)="hoveredItem = null">
         <div class="item-label">New Item</div>
@@ -21,8 +21,8 @@
 
       <div *ngIf="rewardEquivalent" class="item-box"
            tabindex="-1"
-           (mouseenter)="hoveredItem = rewardEquivalent"
-           (mouseleave)="hoveredItem = null"
+           (mouseenter)="onBoxEnter(rewardEquivalent)"
+           (mouseleave)="onBoxLeave()"
            (focusin)="onBoxFocus(rewardEquivalent, $event)"
            (focusout)="hoveredItem = null">
         <div class="item-label">Current Item</div>

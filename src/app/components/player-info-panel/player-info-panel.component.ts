@@ -29,6 +29,8 @@ export class PlayerInfoPanelComponent implements OnChanges {
 
   // The hovered box can leave the DOM under a still pointer (no mouseleave fires), so drop the hover when its inputs move.
   ngOnChanges(changes: SimpleChanges): void {
+    // Pointer moved while not over a reward box: a tooltip left by focus must close.
+    if ((changes['mouseX'] || changes['mouseY']) && !this.pointerOver) this.hoveredItem = null;
     if (changes['rewardItem'] || changes['rewardEquivalent'] || changes['combatActive']) this.hoveredItem = null;
     // The box leaves the DOM when HP hits 0; an HP tick above 0 must keep the hover.
     if (changes['playerCurrentHP'] && changes['playerCurrentHP'].currentValue <= 0) this.hoveredItem = null;
@@ -36,13 +38,25 @@ export class PlayerInfoPanelComponent implements OnChanges {
 
   /** Focus opens the tooltip only for keyboard focus; a click leaves focus behind and Chromium re-fires focusin on window refocus. */
   onBoxFocus(item: Item | null | undefined, event: Event): void {
+    if (this.windowRefocus) return;
     let visible = true;
     try { visible = (event.target as Element).matches(':focus-visible'); } catch { visible = true; }
     if (visible) this.hoveredItem = item;
   }
 
+  private pointerOver = false;
+  /** True from a window blur until the next key or pointer press: a focusin in between is the window regaining focus. */
+  private windowRefocus = false;
+
+  onBoxEnter(item: Item | null | undefined): void { this.pointerOver = true; this.hoveredItem = item; }
+  onBoxLeave(): void { this.pointerOver = false; this.hoveredItem = null; }
+
   @HostListener('window:blur')
-  onWindowBlur(): void { this.hoveredItem = null; }
+  onWindowBlur(): void { this.hoveredItem = null; this.windowRefocus = true; }
+
+  @HostListener('document:keydown')
+  @HostListener('document:pointerdown')
+  onUserInput(): void { this.windowRefocus = false; }
 
   /** Outcome text when the newest feed entry for this prize was already settled automatically (RWD-2), else ''. */
   get autoHandled(): string {
