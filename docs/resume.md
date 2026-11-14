@@ -5,7 +5,12 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w16 (hover bugs + char select + demo.json) ready to merge: wave/w16 (2026-11-13). START HERE
+## w16 (hover bugs + char select + demo.json) merged to master (2026-11-13). START HERE
+
+- **Main: master = 88bbcd6** (fast_forward of wave/w16, approved; board commit after it). Main gate: run ecf3515b EXIT 0 at 88bbcd6 (also adb8606d EXIT 0 at 4f7ec1f). Station push of master FAILED: 403 permission denied to tomjhartnett/IdleRPG (reported to Jarvis). Goals g-hover-focus, g-hover-swap, g-charselect-freeze done (doneCommit 88bbcd6).
+- **w17 running** on wave/w17 (slot-5): a2-1, a2-2, a2-4 merged; a2-5 running (slot-4); a2-3, a2-6 startable now; a2-7 after all six.
+
+History of the w16 run (as it stood at ready-to-merge):
 
 - **Main: master = 62df56a-era board commits, code 9072b5c** (merged into wave/w16 at 4f7ec1f). Nothing of w16 on master yet.
 - **wave/w16** head = this resume commit on top of 14f8cf5 (checked out in slot-1). Gate: run adb8606d EXIT 0 at 4f7ec1f (code tip); everything after 4f7ec1f is docs/board/resume only (hv-4/hs-1 QA docs, board, resume).
