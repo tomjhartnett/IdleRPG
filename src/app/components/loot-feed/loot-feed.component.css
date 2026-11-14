@@ -31,3 +31,10 @@
 .jackpot { position: absolute; left: var(--spacing-sm); right: var(--spacing-sm); top: var(--spacing-sm); z-index: 2; margin: 0; }
 .jackpot img { width: 28px; height: 28px; object-fit: contain; flex: none; }
 @media (max-width: 1100px) { .loot-feed { height: auto; } .feed-list { flex: none; } }
+
+/* fu-80 (AUD-I2): grows into the height the collapsed comparison box frees; (AUD-J6) AA contrast on --bg-tertiary / --bg-card */
+:host { flex: 1 1 240px !important; }
+@media (max-width: 1100px) { :host { flex: none !important; } }
+.delta.down { color: #f87171; }
+.delta.up { color: #34d399; }
+.o-discarded { color: var(--text-secondary); }

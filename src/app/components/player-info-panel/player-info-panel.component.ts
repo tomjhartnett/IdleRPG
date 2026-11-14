@@ -1,5 +1,5 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener, HostBinding } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
@@ -11,6 +11,8 @@ import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
 })
 export class PlayerInfoPanelComponent implements OnChanges {
   readonly trackByName = trackByName;
+  /** Collapsed state: no prize, no loss message. The host shrinks to one line so Recent drops gets the height. */
+  @HostBinding('class.is-empty') get isEmpty(): boolean { return !this.shouldShowComparison && this.playerCurrentHP > 0; }
   @Input() rewardItem: Item | null | undefined = null;
   @Input() rewardEquivalent: Item | null | undefined = null;
   @Input() combatActive: boolean = true;

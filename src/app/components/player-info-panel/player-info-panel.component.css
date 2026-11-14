@@ -204,3 +204,28 @@
 .comparison-container { box-sizing: border-box; }
 .empty-state { height: 100%; min-height: 120px; text-align: center; padding: 0 var(--spacing-md); }
 @media (max-width: 1100px) { .comparison-container { height: auto; } .empty-state { height: 160px; } }
+
+/* fu-80 (AUD-C2): current and new side by side, compact stat list, buttons pinned below the scrolling body */
+.comparison-container { display: flex; flex-direction: column; overflow: hidden; }
+.comparison-content { flex: 1 1 auto; min-height: 0; }
+.win-message { flex: none; font-size: 14px; padding: 0; }
+.prize-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.prize-body > * { flex: none; }
+.item-box app-inventory-slot { zoom: 0.8; }
+.item-name { font-size: 12px; }
+.item-rarity, .item-ilvl { font-size: 11px; line-height: 1.1; }
+@media (max-height: 800px) { .action-hint { display: none; } .item-label { font-size: 11px; } }
+.items-row { flex-wrap: nowrap; gap: var(--spacing-xs); padding: 0; }
+.item-box { flex: 1 1 0; min-width: 0; max-width: none; gap: 2px; }
+.items-row .item-box:first-child:not(:last-child) { order: 2; }
+.stat-summary { margin-top: 0; }
+.summary-title { font-size: 12px; margin-bottom: 2px; }
+.stat-changes { gap: 1px; }
+.stat-line { padding: 1px var(--spacing-xs); }
+.action-buttons { position: static; flex: none; padding: var(--spacing-xs) 0 0; gap: 4px; }
+/* AUD-I2 (Q-7): empty state is one line; Recent drops takes the freed height */
+:host(.is-empty) { flex: 0 0 auto !important; height: auto; }
+:host(:not(.is-empty)) { flex: 1000 1 0 !important; }
+.empty-state { height: auto; min-height: 0; padding: 0; font-size: 12px; }
+:host(.is-empty) .comparison-container { height: auto; overflow: visible; padding: var(--spacing-xs) var(--spacing-sm); }
+@media (max-width: 1100px) { :host(.is-empty), :host(:not(.is-empty)) { flex: none !important; } }
