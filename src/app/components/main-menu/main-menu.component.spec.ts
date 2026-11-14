@@ -171,7 +171,27 @@ describe('MainMenuComponent', () => {
       return input;
     };
 
+    it('AUD-S4: an invalid file over an existing save shows the error and no replace prompt', async () => {
+      await component.onImportFile(0, { target: fileInput() } as any);
+      expect(component.pendingImport).toBeNull();
+      expect(component.notice?.error).toBeTrue();
+      expect(saveSlotService.importSlot).not.toHaveBeenCalled();
+    });
+
+    it('AUD-S3: opening delete closes the import prompt and the reverse', async () => {
+      component.validateImport = () => null;
+      await component.onImportFile(0, { target: fileInput() } as any);
+      expect(component.pendingImport).not.toBeNull();
+      component.onDeleteSave(0);
+      expect(component.pendingImport).toBeNull();
+      expect(component.confirmingDelete).toBe(0);
+      await component.onImportFile(0, { target: fileInput() } as any);
+      expect(component.confirmingDelete).toBeNull();
+      expect(component.pendingImport).not.toBeNull();
+    });
+
     it('ONB-3: importing over an existing save waits for a second click', async () => {
+      component.validateImport = () => null;
       saveSlotService.importSlot.and.resolveTo({ ok: true });
       await component.onImportFile(0, { target: fileInput() } as any);
       expect(saveSlotService.importSlot).not.toHaveBeenCalled();
@@ -184,6 +204,7 @@ describe('MainMenuComponent', () => {
     });
 
     it('ONB-3: cancel keeps the save; empty slot imports straight away', async () => {
+      component.validateImport = () => null;
       await component.onImportFile(0, { target: fileInput() } as any);
       component.cancelImport();
       expect(saveSlotService.importSlot).not.toHaveBeenCalled();

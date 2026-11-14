@@ -6,6 +6,7 @@ import { CLASSES, CLASS_INFO } from '../../models/class.model';
 import { AbilityDef, CLASS_ABILITY_IDS, ClassId, getAbility, isClassId } from '../../engine/abilities';
 import { heroImageUrl, HERO_IDS } from '../../data/creature-art';
 import { zoneForLevel } from '../../engine/zones';
+import { checkImportText, MAX_IMPORT_BYTES } from '../../services/save-load.service';
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -31,6 +32,8 @@ export class MainMenuComponent implements OnInit, OnDestroy {
 
   /** Import waiting for the player to confirm replacing an existing save (ONB-3). */
   pendingImport: { slot: number; file: File; input: HTMLInputElement } | null = null;
+  /** Pre-check of an import file's text (error message or null); replaceable in tests. */
+  validateImport: (text: string) => string | null = checkImportText;
   private noticeTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
@@ -120,6 +123,8 @@ export class MainMenuComponent implements OnInit, OnDestroy {
 
   /** First click asks for confirmation inside the UI; confirmDelete does the delete. */
   onDeleteSave(slot: number): void {
+    // AUD-S3: one confirmation per slot at a time.
+    this.cancelImport();
     this.confirmingDelete = slot;
   }
 
@@ -145,15 +150,28 @@ export class MainMenuComponent implements OnInit, OnDestroy {
     this.setNotice(slot, ok ? 'Save exported. Check your downloads folder for the .json file.' : 'Nothing valid to export.', !ok);
   }
 
-  onImportFile(slot: number, event: Event): Promise<void> {
+  async onImportFile(slot: number, event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
     const file = input.files && input.files[0];
-    if (!file) return Promise.resolve();
+    if (!file) return;
     const existing = this.saveSlots.find(s => s.slot === slot);
     if (existing && existing.exists) {
-      // ONB-3: replacing a save needs a second click.
+      // AUD-S4: validate first; a bad file shows its error and never asks to replace.
+      let error: string | null;
+      try {
+        error = file.size > MAX_IMPORT_BYTES ? 'That file is too large to be a save.' : this.validateImport(await file.text());
+      } catch {
+        error = 'Could not read that file.';
+      }
+      if (error) {
+        try { input.value = ''; } catch { /* harmless */ }
+        this.setNotice(slot, 'Import failed: ' + error, true);
+        return;
+      }
+      // ONB-3: replacing a save needs a second click. AUD-S3: close a delete prompt first.
+      this.confirmingDelete = null;
       this.pendingImport = { slot, file, input };
-      return Promise.resolve();
+      return;
     }
     return this.runImport(slot, file, input);
   }
