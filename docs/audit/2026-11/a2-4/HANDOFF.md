@@ -1,7 +1,7 @@
 # a2-4 handoff
-Built: nothing. Branch w17/a2-4 from wave/w17.
-Issue: `npx ng build` refused three times (pool full, lag hold, CPU 98%). Not retried in a loop.
+Built: README.md (Part 1: 26 rows; Part 2: AUD-M1..M4, P2 x1, P3 x3; Part 3), drivers a/b/c.mjs, shots/ (about 35 PNG).
+Issues: none blocking. Earlier attempts were refused by lag hold; the build then ran fine.
 Files touched outside my paths: none.
-Not done: build, drivers, README Parts 1-3, shots.
-Re-run in slot-4: npx ng build --configuration development --output-path tools/audit/out/dist
-Test state: none run.
+Not done: see Part 3 (390x844, other presets, state-changing clicks: respec, upgrade, research buy, reroll).
+Test state: no gate or suite run (not allowed). Browsers and servers all closed (tasklist shows 0 chrome).
+Rerun: node docs/audit/2026-11/a2-4/drivers/{a,b,c}.mjs after `npx ng build --configuration development --output-path tools/audit/out/dist`.
