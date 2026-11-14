@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TutorialService, Tutorial, TutorialStep } from '../../services/tutorial.service';
 import { computePlacement, clampBoxToViewport, Side, Box } from './tutorial-placement';
 import { Subject, takeUntil, combineLatest } from 'rxjs';
@@ -7,6 +7,7 @@ import { Subject, takeUntil, combineLatest } from 'rxjs';
     selector: 'app-tutorial-overlay',
     templateUrl: './tutorial-overlay.component.html',
     styleUrls: ['./tutorial-overlay.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TutorialOverlayComponent implements OnInit, OnDestroy {

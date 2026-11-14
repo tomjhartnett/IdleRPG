@@ -1,5 +1,5 @@
 import { trackByIndex, trackByValue } from '../track-by';
-import {AfterViewChecked, Component, ElementRef, Input, ViewChild} from '@angular/core';
+import {AfterViewChecked, Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {Item} from "../../models/item.model";
 import {rarityColor, rarityLabel} from "../../pipes/rarity";
 import {assetUrl} from "../../data/art";
@@ -29,6 +29,7 @@ export function computeTooltipPosition(mouseX: number, mouseY: number, width: nu
     selector: 'app-tooltip',
     templateUrl: './tooltip.component.html',
     styleUrls: ['./tooltip.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TooltipComponent implements AfterViewChecked {

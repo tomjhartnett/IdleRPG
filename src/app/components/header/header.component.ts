@@ -1,4 +1,4 @@
-import {Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {ItemFilterService} from "../../services/item-filter.service";
 import {RelicManagerService} from "../../services/relic-manager.service";
@@ -15,6 +15,7 @@ import {AchievementService} from "../../services/achievement.service";
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HeaderComponent implements OnInit, OnDestroy {

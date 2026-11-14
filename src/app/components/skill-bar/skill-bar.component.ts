@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { AbilitySpec } from '../../engine/fight-engine';
@@ -32,6 +32,7 @@ const CAST_FLASH_MS = 450;
     selector: 'app-skill-bar',
     templateUrl: './skill-bar.component.html',
     styleUrls: ['./skill-bar.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SkillBarComponent implements OnInit, OnDestroy {

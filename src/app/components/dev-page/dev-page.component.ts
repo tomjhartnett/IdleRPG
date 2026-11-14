@@ -1,6 +1,6 @@
 import { trackByIndex, trackByKey } from '../track-by';
 
-import { Component, Inject, DOCUMENT } from '@angular/core';
+import { Component, Inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { runSimulation } from '../../simulation/sim-engine';
@@ -57,6 +57,7 @@ export interface ClassTestResult {
     selector: 'app-dev-page',
     templateUrl: './dev-page.component.html',
     styleUrls: ['./dev-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DevPageComponent {

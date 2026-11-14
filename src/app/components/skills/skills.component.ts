@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {Skill} from "../../models/skill.model";
 import {AbilityDef, abilitiesForClass, manaCostFor} from "../../engine/abilities";
@@ -23,6 +23,7 @@ export interface SkillRow {
     selector: 'app-skills',
     templateUrl: './skills.component.html',
     styleUrls: ['./skills.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SkillsComponent {

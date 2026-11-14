@@ -1,5 +1,5 @@
 import { trackByValue, trackByIndex } from '../track-by';
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {ItemFilterService, Stat} from "../../services/item-filter.service";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
@@ -16,6 +16,7 @@ export const FILTER_PRESETS: Record<FilterPreset, Partial<Record<string, number>
     selector: 'app-item-filter',
     templateUrl: './item-filter.component.html',
     styleUrls: ['./item-filter.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ItemFilterComponent implements OnInit {

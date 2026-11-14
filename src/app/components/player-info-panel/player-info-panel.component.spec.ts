@@ -1,4 +1,4 @@
-import { Component, Input, NO_ERRORS_SCHEMA, SimpleChange } from '@angular/core';
+import { Component, Input, NO_ERRORS_SCHEMA, SimpleChange, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { PlayerInfoPanelComponent } from './player-info-panel.component';
@@ -9,6 +9,7 @@ import { Item } from '../../models/item.model';
 
 @Component({
     selector: 'app-tooltip', template: '',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 class StubTooltipComponent { @Input() item: any; @Input() showPercents: any; @Input() mouseX: any; @Input() mouseY: any; }

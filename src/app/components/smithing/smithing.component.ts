@@ -1,5 +1,5 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, Optional } from '@angular/core';
+import { Component, Optional, ChangeDetectionStrategy } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
 import { AudioService } from '../../services/audio.service';
@@ -10,6 +10,7 @@ import {reinforceCost} from "../../engine/economy";
     selector: 'app-smithing',
     templateUrl: './smithing.component.html',
     styleUrls: ['./smithing.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SmithingComponent {

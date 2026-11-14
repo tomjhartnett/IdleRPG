@@ -1,5 +1,5 @@
 import { trackByValue } from '../track-by';
-import {ChangeDetectorRef, Component, HostListener, OnDestroy} from '@angular/core';
+import {ChangeDetectorRef, Component, HostListener, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {BehaviorSubject, Subscription} from "rxjs";
 import {Item} from "../../models/item.model";
@@ -8,6 +8,7 @@ import {Item} from "../../models/item.model";
     selector: 'app-inventory',
     templateUrl: './inventory.component.html',
     styleUrls: ['./inventory.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InventoryComponent implements OnDestroy {

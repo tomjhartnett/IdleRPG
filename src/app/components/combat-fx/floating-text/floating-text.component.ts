@@ -1,4 +1,4 @@
-import { Component, DoCheck, Input, OnDestroy } from '@angular/core';
+import { Component, DoCheck, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FxEvent, FxKind, NewEventTracker, floatText } from '../combat-log';
 
 interface Float { id: number; text: string; kind: FxKind; x: number; }
@@ -37,6 +37,7 @@ interface Float { id: number; text: string; kind: FxKind; x: number; }
       @keyframes fade-only { from { opacity: 1; } to { opacity: 0; } }
     }
   `],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FloatingTextComponent implements DoCheck, OnDestroy {

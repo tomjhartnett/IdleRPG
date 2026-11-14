@@ -1,5 +1,5 @@
 import { trackByValue, trackByIndex, trackById } from '../track-by';
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SaveSlotManagerService, SaveSlot } from '../../services/save-slot-manager.service';
 import { CLASSES, CLASS_INFO } from '../../models/class.model';
@@ -13,6 +13,7 @@ import { environment } from '../../../environments/environment';
     selector: 'app-main-menu',
     templateUrl: './main-menu.component.html',
     styleUrls: ['./main-menu.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MainMenuComponent implements OnInit, OnDestroy {

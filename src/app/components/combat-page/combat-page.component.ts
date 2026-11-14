@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { RecordsService, PaceComparison } from "../../services/records.service";
 import { AchievementService } from "../../services/achievement.service";
 import {PlayerManagementService} from "../../services/player-management.service";
@@ -12,6 +12,7 @@ import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
     selector: 'app-combat-page',
     templateUrl: './combat-page.component.html',
     styleUrls: ['./combat-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CombatPageComponent {

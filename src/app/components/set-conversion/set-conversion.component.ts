@@ -1,5 +1,5 @@
 import { trackById, trackByValue, trackByIndex, stableList } from '../track-by';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { assetUrl } from '../../data/art';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
@@ -13,6 +13,7 @@ import { random } from '../../utils/rng';
     selector: 'app-set-conversion',
     templateUrl: './set-conversion.component.html',
     styleUrls: ['./set-conversion.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SetConversionComponent {

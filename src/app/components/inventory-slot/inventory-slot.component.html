@@ -6,10 +6,10 @@
     <span class="rarity-glyph" aria-hidden="true" [style.color]="borderColor">{{ rarityGlyph }}</span>
   }
   @if (item?.reforgeRank) {
-    <span class="rank-badge" [title]="'Reforge rank ' + item?.reforgeRank">★{{ item?.reforgeRank }}</span>
+    <span class="rank-badge" [title]="'Reforge rank ' + $safeNavigationMigration(item?.reforgeRank)">★{{ item?.reforgeRank }}</span>
   }
   @if (item?.reinforceLevel) {
-    <span class="plus-badge" [title]="'Smithing +' + item?.reinforceLevel">+{{ item?.reinforceLevel }}</span>
+    <span class="plus-badge" [title]="'Smithing +' + $safeNavigationMigration(item?.reinforceLevel)">+{{ item?.reinforceLevel }}</span>
   }
   @if (item?.ancient) {
     <span class="ancient-badge" title="Ancient: +25% stats">A</span>

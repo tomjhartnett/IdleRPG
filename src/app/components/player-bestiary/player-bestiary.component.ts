@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { MONSTER_AFFIX_BONUSES } from '../../models/entity.model';
@@ -46,6 +46,7 @@ export interface CreatureDetail {
     selector: 'app-player-bestiary',
     templateUrl: './player-bestiary.component.html',
     styleUrls: ['./player-bestiary.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PlayerBestiaryComponent {

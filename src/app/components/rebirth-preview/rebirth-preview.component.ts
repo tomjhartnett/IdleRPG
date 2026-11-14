@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
@@ -25,6 +25,7 @@ import { RebirthPreview, formatDuration } from '../../models/rebirth-preview.mod
     selector: 'app-rebirth-preview',
     templateUrl: './rebirth-preview.component.html',
     styleUrls: ['./rebirth-preview.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RebirthPreviewComponent implements OnInit, OnDestroy {

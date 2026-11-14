@@ -1,11 +1,12 @@
 import { trackById, trackByIndex } from '../track-by';
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {PARAGON_STATS, ParagonStat, PrestigeOption, PrestigePath, PrestigeService} from "../../services/prestige.service";
 
 @Component({
     selector: 'app-prestige-page',
     templateUrl: './prestige-page.component.html',
     styleUrls: ['./prestige-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PrestigePageComponent {

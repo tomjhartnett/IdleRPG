@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { EncounterService } from '../../services/encounter.service';
 import {
@@ -23,6 +23,7 @@ import { MONSTER_AFFIXES, AffixId } from '../../models/monster-affix.model';
     selector: 'app-encounter-panel',
     templateUrl: './encounter-panel.component.html',
     styleUrls: ['./encounter-panel.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EncounterPanelComponent {

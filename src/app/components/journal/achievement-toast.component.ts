@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AchievementService } from '../../services/achievement.service';
 import { GameEventsService } from '../../services/game-events.service';
@@ -26,6 +26,7 @@ import { Achievement } from '../../models/achievement.model';
       border-radius: var(--border-radius); padding: 4px var(--spacing-md); width: 100%; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--text-primary); }
     .t-head { color: var(--legendary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .t-name { font-weight: 700; } .t-sub { font-size: 12px; color: var(--text-secondary); }`],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AchievementToastComponent implements OnInit, OnDestroy {

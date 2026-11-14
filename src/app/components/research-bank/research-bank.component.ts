@@ -1,11 +1,12 @@
 import { AudioService } from '../../services/audio.service';
-import { Component, Optional } from '@angular/core';
+import { Component, Optional, ChangeDetectionStrategy } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 
 @Component({
     selector: 'app-research-bank',
     templateUrl: './research-bank.component.html',
     styleUrls: ['./research-bank.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResearchBankComponent {

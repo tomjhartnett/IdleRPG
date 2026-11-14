@@ -1,6 +1,6 @@
 import { trackByIndex } from '../track-by';
 import { AudioService } from '../../services/audio.service';
-import {Component, OnDestroy, OnInit, Optional} from '@angular/core';
+import {Component, OnDestroy, OnInit, Optional, ChangeDetectionStrategy} from '@angular/core';
 import {Relic, RelicManagerService, SECOND_SLOT_REFORGE_RANK, AWAKEN_BONUS_PER_LEVEL} from "../../services/relic-manager.service";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {Subscription} from "rxjs";
@@ -10,6 +10,7 @@ import {relicIconPath, assetUrl} from "../../data/art";
     selector: 'app-relic-page',
     templateUrl: './relic-page.component.html',
     styleUrls: ['./relic-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RelicPageComponent implements OnInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component, DoCheck, OnDestroy, ViewChild } from '@angular/core';
+import { Component, DoCheck, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {compactNumber} from "../../pipes/compact-number.pipe";
@@ -13,6 +13,7 @@ export const REFORGE_BAR_LEVEL = 25;
     selector: 'app-player-stats',
     templateUrl: './player-stats.component.html',
     styleUrls: ['./player-stats.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PlayerStatsComponent implements DoCheck, OnDestroy {

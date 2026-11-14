@@ -1,5 +1,5 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener, HostBinding } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener, HostBinding, ChangeDetectionStrategy } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
@@ -8,6 +8,7 @@ import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
     selector: 'app-player-info-panel',
     templateUrl: './player-info-panel.component.html',
     styleUrls: ['./player-info-panel.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PlayerInfoPanelComponent implements OnChanges {

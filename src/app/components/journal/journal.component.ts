@@ -1,5 +1,5 @@
 import { trackByValue, trackByIndex } from '../track-by';
-import { Component, OnDestroy, OnInit, Optional } from '@angular/core';
+import { Component, OnDestroy, OnInit, Optional, ChangeDetectionStrategy } from '@angular/core';
 import { AudioService } from '../../services/audio.service';
 import { Subscription, interval } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
@@ -13,6 +13,7 @@ import { Bounty, MAX_TIERS, nextTierGoal, readyTiers, rewardFor, tierProgress } 
     selector: 'app-journal',
     templateUrl: './journal.component.html',
     styleUrls: ['./journal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class JournalComponent implements OnInit, OnDestroy {

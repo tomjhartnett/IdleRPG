@@ -1,5 +1,5 @@
 import { trackByIndex, trackByValue, stableList } from '../track-by';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { Item } from '../../models/item.model';
@@ -10,6 +10,7 @@ import { ITEM_SETS, ItemSet, getActiveSetBonuses } from '../../models/item-set.m
     selector: 'app-loadout-manager',
     templateUrl: './loadout-manager.component.html',
     styleUrls: ['./loadout-manager.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoadoutManagerComponent {

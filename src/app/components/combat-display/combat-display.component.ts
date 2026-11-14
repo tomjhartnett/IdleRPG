@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component, DoCheck, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
+import { Component, DoCheck, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { creatureImageUrl, heroImageUrl } from '../../data/creature-art';
 import { FxEvent, LOG_CAP, NewEventTracker, logLine } from '../combat-fx/combat-log';
@@ -18,6 +18,7 @@ const RARITY_VAR: Record<string, string> = {
     selector: 'app-combat-display',
     templateUrl: './combat-display.component.html',
     styleUrls: ['./combat-display.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 // eslint-disable-next-line @angular-eslint/no-conflicting-lifecycle -- ngOnChanges (input transitions) and ngDoCheck (event buffer) both carry real logic
