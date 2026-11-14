@@ -2267,9 +2267,9 @@
       "owns": [
         "docs/audit/2026-11/a2-2/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: combat screen, encounter panel (odds line), skill bar, FX and banners, death and recovery, prize panel, loot feed, next goal, wall advisor, reforge and rebirth modal (star cap). Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16. Running slot-4, w17/a2-2."
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: combat screen, encounter panel (odds line), skill bar, FX and banners, death and recovery, prize panel, loot feed, next goal, wall advisor, reforge and rebirth modal (star cap). Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16. Running slot-4, w17/a2-2. Done: a03b308 on wave/w17. AUD-C1..C4 (C2 P2: prize panel hides current item and stat change at 1366x768). Not covered: death, wall advisor, boss banner, FX."
     },
     {
       "id": "a2-3",
@@ -2291,9 +2291,9 @@
       "owns": [
         "docs/audit/2026-11/a2-4/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: Skills, Research Bank, Smithing, Prestige, Journal, Bestiary, Records. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16."
+      "notes": "Base master 5c80a8c. Sonnet medium, headless only (tools/audit harness; docs/audit/2026-10/README.md method and finding format), allotment 1. Scope: Skills, Research Bank, Smithing, Prestige, Journal, Bestiary, Records. Part 1: every docs/audit/2026-10/RANKED.md row in this area marked fixed, partly, regressed or still open, with evidence. Part 2: new findings, every owner aspect (UI, user experience, workflow, actions and their response, clarity, clutter, pictures, functionality) at 390x844, 1280x720, 1366x768, 1920x1080, 2560x1440. Part 3: Not covered. Read-only on src and tools: a preset that fails on current master is a finding plus a hand-back, never a tools edit. Stuck tooltips belong to g-hover-focus. Runs after the w16 hover fixes so it audits the fixed build. Approved by Jarvis dec_7626583e. Jarvis 2026-11-13: may join w16 one at a time when a slot is free and no hover lane is ready; hover findings noted as covered by w16. Running slot-4, w17/a2-4."
     },
     {
       "id": "a2-5",
