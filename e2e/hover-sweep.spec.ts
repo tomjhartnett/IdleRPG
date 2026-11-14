@@ -132,6 +132,7 @@ test('01 inventory: click, pointer away, window blur and refocus', async ({ page
   await startCombat(page);
   await pauseLoop(page);
   await seedItems(page, ['Chest']);
+  await hoverUntilTip(page, 'Chest');
   await slotEl(page, 'Chest').click();
   await expectOnlyTip(page, 'Sweep Chest', 'hovered slot shows its tooltip');
   await page.mouse.move(EMPTY.x, EMPTY.y);
@@ -205,8 +206,7 @@ test('06 inventory: pointer stays on the item across alt-tab, item updates while
   await startCombat(page);
   await pauseLoop(page);
   await seedItems(page, ['Chest', 'Head']);
-  await slotEl(page, 'Chest').hover();
-  await expectOnlyTip(page, 'Sweep Chest', 'hovered');
+  await hoverUntilTip(page, 'Chest');
   await blurAndRefocus(page, async () => {
     await expectNoTips(page, 'window blur hides the tooltip');
     await seedItems(page, ['Chest']); // an inventory update while the window is in the background
@@ -221,8 +221,7 @@ test('07 inventory: pointer moved onto the tooltip itself', async ({ page }) => 
   await startCombat(page);
   await pauseLoop(page);
   await seedItems(page, ['Chest']);
-  await slotEl(page, 'Chest').hover();
-  await expectOnlyTip(page, 'Sweep Chest', 'hovered');
+  await hoverUntilTip(page, 'Chest');
   const box = await page.locator('app-tooltip .item-tooltip').first().boundingBox();
   expect(box).not.toBeNull();
   await page.mouse.move(box!.x + 5, box!.y + 5, { steps: 1 }); // jump onto where the tooltip was drawn
@@ -278,8 +277,7 @@ test('11 game view destroyed under a hovered inventory slot (return to menu, the
   await startCombat(page);
   await pauseLoop(page);
   await seedItems(page, ['Chest']);
-  await slotEl(page, 'Chest').hover();
-  await expectOnlyTip(page, 'Sweep Chest', 'hovered');
+  await hoverUntilTip(page, 'Chest');
   await page.evaluate(`window.ng.getComponent(document.querySelector('app-root')).returnToMenu()`);
   await page.locator('.save-slot').first().waitFor();
   await page.mouse.move(EMPTY.x, EMPTY.y);
@@ -295,7 +293,7 @@ test('12 combat page destroyed under a hovered reward box (route change and back
   await seedReward(page);
   await page.locator('app-player-info-panel .item-box').first().hover();
   await expectOnlyTip(page, 'Reward Blade', 'hovered reward');
-  await page.evaluate(`window.ng.getComponent(document.querySelector('app-root')).changePage('skills')`);
+  await page.evaluate(`window.ng.getComponent(document.querySelector('app-root')).changePage('sets')`); // 'skills' is locked on a new game and falls back to home, so the combat page never detaches
   await page.waitForSelector('app-combat-page', { state: 'detached' });
   await page.evaluate(`window.ng.getComponent(document.querySelector('app-root')).changePage('home')`);
   await page.waitForSelector('app-combat-page');
@@ -307,6 +305,7 @@ test('13 layout breakpoint while hovering an inventory slot', async ({ page }) =
   await startCombat(page);
   await pauseLoop(page);
   await seedItems(page, ['Chest']);
+  await hoverUntilTip(page, 'Chest');
   const b = (await slotEl(page, 'Chest').boundingBox())!;
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
   await expectOnlyTip(page, 'Sweep Chest', 'hovered');
