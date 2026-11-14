@@ -1,0 +1,117 @@
+import { BehaviorSubject } from 'rxjs';
+import { Tutorial } from '../../services/tutorial.service';
+import { TutorialOverlayComponent } from './tutorial-overlay.component';
+
+/** Step-flow tests drive the component class directly against a stub service (no template, no timers left over). */
+describe('TutorialOverlayComponent step flow', () => {
+  let tutorial$: BehaviorSubject<Tutorial | null>;
+  let index$: BehaviorSubject<number>;
+  let service: any;
+  let cmp: TutorialOverlayComponent;
+  let stepAction: jasmine.Spy;
+
+  const makeTutorial = (skippable = true): Tutorial => ({
+    id: 't1', name: 'T', skippable,
+    steps: [
+      { id: 's1', title: 'One', description: 'd1', action: stepAction },
+      { id: 's2', title: 'Two', description: 'd2' },
+      { id: 's3', title: 'Three', description: 'd3' }
+    ]
+  });
+
+  beforeEach(() => {
+    stepAction = jasmine.createSpy('action');
+    tutorial$ = new BehaviorSubject<Tutorial | null>(null);
+    index$ = new BehaviorSubject<number>(0);
+    service = {
+      getCurrentTutorial: () => tutorial$.asObservable(),
+      getCurrentStepIndex: () => index$.asObservable(),
+      nextStep: jasmine.createSpy('nextStep'),
+      previousStep: jasmine.createSpy('previousStep'),
+      skipTutorial: jasmine.createSpy('skipTutorial'),
+      skipAllTutorials: jasmine.createSpy('skipAllTutorials'),
+      warnMissingTarget: jasmine.createSpy('warnMissingTarget')
+    };
+    cmp = new TutorialOverlayComponent(service);
+    cmp.ngOnInit();
+  });
+
+  afterEach(() => cmp.ngOnDestroy());
+
+  it('has no step while no tutorial is active', () => {
+    expect(cmp.currentStep).toBeNull();
+    expect(cmp.progressPercent).toBe(0);
+  });
+
+  it('tracks the current step, total and progress as the step index moves', () => {
+    tutorial$.next(makeTutorial());
+    expect(cmp.totalSteps).toBe(3);
+    expect(cmp.currentStep?.id).toBe('s1');
+    expect(cmp.canGoPrevious).toBeFalse();
+    expect(cmp.canGoNext).toBeTrue();
+    expect(cmp.progressPercent).toBeCloseTo(100 / 3);
+
+    index$.next(2);
+    expect(cmp.currentStep?.id).toBe('s3');
+    expect(cmp.isLastStep).toBeTrue();
+    expect(cmp.canGoNext).toBeFalse();
+    expect(cmp.canGoPrevious).toBeTrue();
+    expect(cmp.progressPercent).toBe(100);
+  });
+
+  it('next runs the step action then advances; previous goes back', () => {
+    tutorial$.next(makeTutorial());
+    cmp.next();
+    expect(stepAction).toHaveBeenCalledTimes(1);
+    expect(service.nextStep).toHaveBeenCalledTimes(1);
+    cmp.previous();
+    expect(service.previousStep).toHaveBeenCalledTimes(1);
+  });
+
+  it('clears the step when the tutorial ends', () => {
+    tutorial$.next(makeTutorial());
+    tutorial$.next(null);
+    expect(cmp.currentStep).toBeNull();
+    expect(cmp.highlightElement).toBeNull();
+  });
+
+  it('skip-all needs two calls: the first only arms the confirmation', () => {
+    tutorial$.next(makeTutorial());
+    cmp.skipAll();
+    expect(cmp.confirmingSkipAll).toBeTrue();
+    expect(service.skipAllTutorials).not.toHaveBeenCalled();
+    cmp.skipAll();
+    expect(service.skipAllTutorials).toHaveBeenCalledTimes(1);
+    expect(cmp.confirmingSkipAll).toBeFalse();
+  });
+
+  it('cancelSkipAll disarms the confirmation', () => {
+    cmp.skipAll();
+    cmp.cancelSkipAll();
+    expect(cmp.confirmingSkipAll).toBeFalse();
+  });
+
+  it('Escape skips only skippable tutorials', () => {
+    tutorial$.next(makeTutorial(false));
+    cmp.onEscapeKey(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(service.skipTutorial).not.toHaveBeenCalled();
+
+    tutorial$.next(makeTutorial(true));
+    cmp.onEscapeKey(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(service.skipTutorial).toHaveBeenCalledTimes(1);
+  });
+
+  it('Enter advances the tutorial', () => {
+    tutorial$.next(makeTutorial());
+    cmp.onEnterKey(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(service.nextStep).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a missing highlight target to the service', () => {
+    const t = makeTutorial();
+    t.steps[0].targetElement = '#does-not-exist-fu90';
+    tutorial$.next(t);
+    expect(service.warnMissingTarget).toHaveBeenCalledWith(t.steps[0]);
+    expect(cmp.highlightElement).toBeNull();
+  });
+});
