@@ -102,8 +102,8 @@
     <app-achievement-toast></app-achievement-toast>
     <span class="player-summary" aria-label="Player summary">
       <span class="summary-item">Lv {{ level | compactNumber }}</span>
-      <span class="summary-item gold" title="Gold"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold" width="20" height="20">{{ gold | compactNumber }} gold</span>
-      <span class="summary-item research" title="Research credits"><img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research credits" width="20" height="20">{{ researchCredits | compactNumber }} research</span>
+      <span class="summary-item gold" title="Gold"><img class="cur-icon" src="/assets/gen/relics/cur_gold.webp" alt="Gold" width="20" height="20">{{ gold | compactNumber }}<span class="cur-word"> gold</span></span>
+      <span class="summary-item research" title="Research credits"><img class="cur-icon" src="/assets/gen/relics/cur_research.webp" alt="Research credits" width="20" height="20">{{ researchCredits | compactNumber }}<span class="cur-word"> research</span></span>
     </span>
     <label class="fast-toggle" title="Combat at 5x speed (off is 1x)">
       <input type="checkbox" data-test="fast-toggle" role="switch" [checked]="fastModeOn" [attr.aria-pressed]="fastModeOn" (change)="toggleFast()" />
