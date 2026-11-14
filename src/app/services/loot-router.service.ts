@@ -11,6 +11,7 @@ import {addOrUpgradeSetItem} from "../models/set-vault.model";
 import {ITEM_SETS} from "../models/item-set.model";
 import {MIMIC_LOOT_LEVEL_BONUS} from "../engine/zones";
 import {lootLevel} from "../engine/rewards";
+import {random} from "../utils/rng";
 
 /** What the fight that dropped the loot looked like. */
 export interface LootRoll {
@@ -174,8 +175,8 @@ export class LootRouterService {
       });
 
     if (allSetsComplete) {
-      const set = ITEM_SETS[Math.floor(Math.random() * ITEM_SETS.length)];
-      const slot = set.slots[Math.floor(Math.random() * set.slots.length)];
+      const set = ITEM_SETS[Math.floor(random() * ITEM_SETS.length)];
+      const slot = set.slots[Math.floor(random() * set.slots.length)];
       return this.itemGeneratorService.generateSetItem(bossLevel + 10, set.id, set.name, slot, set.tier);
     }
 

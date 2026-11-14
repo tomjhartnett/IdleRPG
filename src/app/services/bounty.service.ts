@@ -4,6 +4,7 @@ import { GameEventsService } from './game-events.service';
 import { PlayerManagementService } from './player-management.service';
 import { RelicManagerService } from './relic-manager.service';
 import { Bounty, applyEvent, generateBounty, isComplete, isThreshold, normalizeBounty, readyTiers, rewardFor, localDateKey, zoneForLevel } from '../models/bounty.model';
+import { random } from '../utils/rng';
 
 export const ACTIVE_BOUNTIES = 3;
 
@@ -14,7 +15,7 @@ export class BountyService {
   dailyDate = '';
   /** Injectable for tests. */
   now: () => Date = () => new Date();
-  rng: () => number = Math.random;
+  rng: () => number = random;
   readonly changed$ = new BehaviorSubject<void>(undefined);
 
   constructor(

@@ -32,6 +32,7 @@ import {
   affixRelicEffectMultiplier,
   affixRetaliation
 } from '../models/monster-affix.model';
+import { random } from '../utils/rng';
 
 /** Anything that can take part in a fight. Player and Monster both satisfy this. */
 export interface FightCombatant {
@@ -425,7 +426,7 @@ export class FightEngine {
     for (const e of a.effects ?? []) {
       switch (e.kind) {
         case 'damage': {
-          const isCrit = !!e.guaranteedCrit || Math.random() * 100 < player.critChance;
+          const isCrit = !!e.guaranteedCrit || random() * 100 < player.critChance;
           crit = crit || isCrit;
           const raw = e.amount * (isCrit ? 2 + this.critDmgBonus : 1) * (1 - affixDamageReduction(this.affixes));
           damage += monster.takeDamage(Math.max(0, Math.round(raw)));
@@ -470,7 +471,7 @@ export class FightEngine {
       let outgoing = damage * affixIncomingDamageMultiplier(this.affixes, ctx);
       outgoing *= 1 - affixDamageReduction(this.affixes);
       let dodged = false;
-      if (Math.floor(Math.random() * 100) + 1 <= affixDodgeChance(this.affixes)) {
+      if (Math.floor(random() * 100) + 1 <= affixDodgeChance(this.affixes)) {
         outgoing = 0;
         dodged = true;
       }
@@ -500,7 +501,7 @@ export class FightEngine {
       const outgoing = damage * affixOutgoingDamageMultiplier(this.affixes, ctx);
       let dealt = 0;
       const dodgeBuff = this.statusValue('dodge');
-      if (!(dodgeBuff > 0 && Math.random() < dodgeBuff)) {
+      if (!(dodgeBuff > 0 && random() < dodgeBuff)) {
         const before = player.currentHp;
         dealt = player.takeDamage(Math.max(0, Math.round(outgoing)));
         const shield = this.statuses.shield;

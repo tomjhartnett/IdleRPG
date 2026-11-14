@@ -1,3 +1,5 @@
+import { random as rngRandom } from '../utils/rng';
+
 /**
  * Zones (PLAN.md D14). Each 25-level band is a named zone with its own creature
  * roster and boss. Past the last zone the table cycles as "Corrupted" variants.
@@ -79,7 +81,7 @@ export function corruptionExtraAffixes(tier: number): number {
 }
 
 /** Add Corruption's guaranteed affixes (distinct, from `pool`) to an encounter's affix list. */
-export function addCorruptionAffixes<T>(affixes: readonly T[], tier: number, pool: readonly T[], random: () => number = Math.random): T[] {
+export function addCorruptionAffixes<T>(affixes: readonly T[], tier: number, pool: readonly T[], random: () => number = rngRandom): T[] {
   const out = [...affixes];
   const free = pool.filter(a => !out.includes(a));
   for (let i = corruptionExtraAffixes(tier); i > 0 && free.length; i--) {
@@ -101,7 +103,7 @@ export const GOBLIN_GOLD_MULTIPLIER = 10;
 export const MIMIC_LOOT_LEVEL_BONUS = 5;
 
 /** Pure roll for a non-boss encounter: one random() call decides. Mimic first (0.5%), then goblin (1.5%). */
-export function rollRareSpawn(random: () => number = Math.random): RareSpawnKind | null {
+export function rollRareSpawn(random: () => number = rngRandom): RareSpawnKind | null {
   const r = random();
   if (r < MIMIC_CHANCE) return 'mimic';
   if (r < MIMIC_CHANCE + GOBLIN_CHANCE) return 'goblin';
@@ -153,7 +155,7 @@ export function bossZoneForMilestone(level: number): ZoneAtLevel {
 }
 
 /** Pick a regular creature name from the zone roster for `level`. */
-export function rollCreature(level: number, random: () => number = Math.random): string {
+export function rollCreature(level: number, random: () => number = rngRandom): string {
   const { zone } = zoneForLevel(level);
   const creature = zone.creatures[Math.floor(random() * zone.creatures.length)];
   return creature;

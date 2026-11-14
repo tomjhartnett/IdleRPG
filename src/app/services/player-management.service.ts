@@ -18,6 +18,7 @@ import {GameEventsService} from "./game-events.service";
 import {ClassId, abilitiesForClass, abilityRank, buildAbilitySpecs, getAbility, isClassId, manaRegenPerSecond} from "../engine/abilities";
 import {AbilitySpec} from "../engine/fight-engine";
 import {BonusAggregatorService} from "./bonus-aggregator.service";
+import {random} from "../utils/rng";
 
 /** Saved class state (D7). */
 export interface ClassState {
@@ -697,7 +698,7 @@ export class PlayerManagementService {
   }
 
   /** Floor plus a chance of +1 equal to the fractional part. */
-  static stochasticRound(value: number, rng: () => number = Math.random): number {
+  static stochasticRound(value: number, rng: () => number = random): number {
     if (!isFinite(value) || value <= 0) return 0;
     const floor = Math.floor(value);
     return floor + (rng() < value - floor ? 1 : 0);

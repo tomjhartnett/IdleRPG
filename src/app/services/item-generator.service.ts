@@ -3,6 +3,7 @@ import {Armor, Item, Shield, Weapon} from "../models/item.model";
 import {pickItemIcon, pickArmorIcon, ARMOR_ICON_POOLS, ITEM_ICON_POOLS, ARMOR_SLOTS, ItemIcon} from "../data/art";
 import {RelicManagerService} from "./relic-manager.service";
 import {ITEM_SETS, getRandomSet, getAvailableSets} from "../models/item-set.model";
+import {random} from "../utils/rng";
 
 @Injectable({
   providedIn: 'root'
@@ -133,7 +134,7 @@ export class ItemGeneratorService {
     }
 
     // 4) roll
-    const roll = Math.random() * 100;
+    const roll = random() * 100;
     let cumulative = 0;
     let rolled: keyof typeof base = "Common";
     for (const key of order) {
@@ -439,7 +440,7 @@ export class ItemGeneratorService {
 
   // generates a number from 0 to max - 1
   _getRandomInt(max: number): number {
-    return Math.floor(Math.random() * max);
+    return Math.floor(random() * max);
   }
 
   maxImages = 2;

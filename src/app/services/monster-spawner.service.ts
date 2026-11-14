@@ -11,6 +11,7 @@ import {ALL_AFFIX_IDS} from "../models/monster-affix.model";
 import {withSeededRandom} from "../utils/combat-math";
 import {attacksDps, monsterAttackProfile} from "../engine/fight-engine";
 import {RARE_SPAWN_NAMES, RareSpawnKind, addCorruptionAffixes, corruptionLootMultiplier, zoneForLevel} from "../engine/zones";
+import {random} from "../utils/rng";
 
 export type MonsterRarity = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Boss";
 
@@ -132,11 +133,11 @@ export class MonsterSpawnerService {
 
   // Random level multiplier from 0.81 to 1.20 (-19% to +20%).
   generateOffset(): number {
-    return (1 + ((Math.floor(Math.random() * 40) - 19)/100));
+    return (1 + ((Math.floor(random() * 40) - 19)/100));
   }
 
   getRarity(): MonsterRarity {
-    const rand = Math.floor(Math.random() * 100) + 1;
+    const rand = Math.floor(random() * 100) + 1;
     if(rand > 99) {
       return "Boss";
     } else if(rand > 97) {

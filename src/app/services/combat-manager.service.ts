@@ -21,6 +21,7 @@ import {
 } from "../engine/rewards";
 import {LootRouterService} from "./loot-router.service";
 import {MonsterRarity, MonsterSpawnerService} from "./monster-spawner.service";
+import {random} from "../utils/rng";
 
 export type CombatSpeed = 1 | 2 | 5 | 1000;
 export type CombatPhase = 'idle' | 'fighting' | 'won' | 'recovering' | 'awaitingLoot';
@@ -101,7 +102,7 @@ export class CombatManagerService implements OnDestroy {
   goblinEscaped = false;
   /** Switch for tests and the sim; random source for the rare roll. */
   rareSpawnsEnabled = true;
-  rareRandom: () => number = Math.random;
+  rareRandom: () => number = random;
 
   /** Game seconds left before the current Treasure Goblin escapes, or null. */
   get goblinSecondsLeft(): number | null {
