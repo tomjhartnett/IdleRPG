@@ -61,20 +61,29 @@
     {
       "id": "g-hover-focus",
       "title": "Owner bug og_4d645320: hovering an item sometimes still loses focus and the item tooltip sticks, following the mouse, even after hovering other items (reported 28 Oct, after the w12 g-stuck-tooltip fix)",
-      "status": "open",
-      "review": true
+      "status": "done",
+      "review": true,
+      "doneCommit": "88bbcd6871e57c854ee9e3d67442c012a20ba371",
+      "changed": "Item tooltips no longer stick to the mouse: clicking an item, pressing a key and alt-tabbing back, returning to the menu, or the reward box tooltip all close properly now.",
+      "tryIt": "In the demo, Combat page: click an inventory item, press a key, move the mouse away, alt-tab out and back: no tooltip appears or follows the mouse; same with the reward box."
     },
     {
       "id": "g-hover-swap",
       "title": "Owner bug og_eb7d74d2: item tooltip stays hovered forever when the slot item changes under the pointer (item drop, equip) until you swap screens; fixed in w9/w9b by fu-63/fu-64, re-verify with the hover fixes",
-      "status": "open",
-      "review": true
+      "status": "done",
+      "review": true,
+      "doneCommit": "88bbcd6871e57c854ee9e3d67442c012a20ba371",
+      "changed": "Re-verified: when an item is swapped, dropped or a fight starts under the pointer, its tooltip clears (now guarded by the hover sweep e2e).",
+      "tryIt": "In the demo, Combat page: hover an inventory item while auto-equip swaps it or the next fight starts: the old tooltip does not stay."
     },
     {
       "id": "g-charselect-freeze",
       "title": "Owner bug og_dd223ae6: game froze on the character select screen on a new save; fixed in w4 by fu-4 (Choose button unreachable, page could not scroll), re-verify on current master",
-      "status": "open",
-      "review": true
+      "status": "done",
+      "review": true,
+      "doneCommit": "88bbcd6871e57c854ee9e3d67442c012a20ba371",
+      "changed": "Re-verified: a new save reaches combat from class select at every window size, no freeze (no fix needed; fu-4 holds).",
+      "tryIt": "In the demo, start a new save, pick any class and press Choose: combat starts."
     }
   ],
   "waves": [
@@ -185,7 +194,7 @@
       "id": "w16",
       "goalId": "g-hover-focus",
       "index": 17,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w17",
