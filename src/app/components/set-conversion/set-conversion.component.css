@@ -1,8 +1,25 @@
 .sets-container {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: var(--spacing-md);
+  align-items: start;
 }
+@media (min-width: 1100px) { .sets-container { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1800px) { .sets-container { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 2400px) { :host { font-size: 1.2rem; } }
+
+.sets-toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 8px; margin-bottom: var(--spacing-sm); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--border-radius); }
+.sets-toolbar .tb-spacer { flex: 1 1 0; }
+.sets-toolbar .help-box { position: relative; background: none; border: 0; padding: 0; margin: 0; }
+.sets-toolbar .help-box[open] .help-list { position: absolute; right: 0; top: 100%; width: 420px; max-width: 80vw; margin: 4px 0 0; padding: 10px 10px 10px 28px; background: var(--bg-card, #1f2937); border: 1px solid var(--primary); border-radius: var(--border-radius); z-index: 6; }
+.roll-result { display: flex; align-items: center; gap: 8px; }
+.set-title-row { display: flex; align-items: center; gap: 8px; }
+.set-title-row h3 { margin: 0; }
+.set-title-row .caret { font-size: 1.1rem; }
+.set-title-row .complete-badge { padding: 2px 8px; }
+.pips { margin-left: auto; display: inline-flex; gap: 4px; }
+.pip { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-color); background: transparent; }
+.pip.on { background: var(--uncommon); border-color: var(--uncommon); }
 
 .set-section {
   background: var(--bg-card);
@@ -110,14 +127,21 @@
 }
 
 .placeholder-icon {
-  width: 56px;
+  /* named by slot instead of an identical "?" */
+  min-width: 56px;
+  padding: 0 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
   height: 56px;
+  width: auto;
+  max-width: 100%;
   border-radius: 8px;
   background: var(--bg-tertiary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
   color: var(--text-muted);
   margin-bottom: var(--spacing-xs);
 }
