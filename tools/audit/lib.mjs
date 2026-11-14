@@ -14,7 +14,7 @@ export const STATES = ['fresh', 'early', 'unlocked', 'late'];
 export const VIEWPORTS = { '1366x768': [1366, 768], '1920x1080': [1920, 1080], '1280x720': [1280, 720], narrow: [400, 800], '400': [400, 800] };
 /** Header nav button aria-labels (e2e/helpers.ts gotoPage uses `app-header button[aria-label=...]`). */
 export const NAV = {
-  home: 'Combat', combat: 'Combat', journal: 'Journal', skills: 'Skills', bestiary: 'Bestiary', sets: 'Item Sets',
+  home: 'Combat', combat: 'Combat', journal: 'Journal', skills: 'Skills', bestiary: 'Bestiary', sets: 'Item Sets and Set Item Vault',
   research: 'Research Bank', smithing: 'Smithing', relics: 'Relics', prestige: 'Prestige',
 };
 // There is no Loadouts nav button: the header comment says it is merged into the Item Sets page ('sets').
@@ -56,7 +56,7 @@ export async function openGame(opts = {}) {
   } catch (e) { await server.close(); throw e; }
   const closeAll = async () => { try { await browser.close(); } catch {} try { await server.close(); } catch {} };
   try {
-    const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+    const context = await browser.newContext({ viewport: { width: Math.max(w, 1366), height: w < 900 ? Math.max(h, 768) : h }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push('EXC ' + (e.message ?? e)));
@@ -137,6 +137,8 @@ export async function openGame(opts = {}) {
     if (opts.skipTutorials ?? (state !== 'fresh')) await g.skipTutorials();
     await g.setFast(!!fast);
     await page.waitForSelector('app-combat-page', { timeout: 10000 });
+    // Below 900 px the game shows a "needs a wider window" gate, so the slot is entered at 1366 and resized afterwards.
+    if (w < 900) await g.resize([w, h]);
     return g;
   } catch (e) { await closeAll(); throw e; }
 }
