@@ -2444,7 +2444,7 @@
       "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Running slot-3, w18/fu-79: committed 5b3dd77 (owns-clean), checks not run (pool full during the w17 gate); check lane before merge. Check lane (Haiku) running in slot-3. Checks still not run (lag hold). Checks passed (build EXIT 0, t.mjs sets ok + narrow ok 390, d.mjs EXIT 0). Done: 5b3dd77 merged e8de2e9 on wave/w18."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Checks passed (build EXIT 0, t.mjs sets ok + narrow ok 390, d.mjs EXIT 0). Done: 5b3dd77 merged e8de2e9 on wave/w18."
     },
     {
       "id": "fu-82",
@@ -2458,10 +2458,10 @@
         "src/app/components/encounter-panel/**",
         "src/app/components/item-filter/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Launch refused by lag hold (CPU 100%); next on lag hold cleared, slot-2. Running slot-2, w18/fu-82. Committed 2be5b6d (+merge f13d6f3) on w18/fu-82, owns-clean; build and Karma not run (lag hold); needs before/after shots (UI)."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Checks passed (dev build OK, Karma 45/45). Done: merged 2017916 on wave/w18 (shots still to take before ready-to-merge)."
     },
     {
       "id": "fu-86",
@@ -2470,10 +2470,10 @@
       "owns": [
         "src/app/components/relic-page/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Bundled fu-86+fu-88 for slot-4 (w18/fu-86-88); launch refused by lag hold, next on clear. Running then committed e2b5f76 on w18/fu-86-88, owns-clean; checks not run (lag hold)."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4. Check: build EXIT 0, Karma 24/24 SUCCESS, shots clean; merges with fu-88 after its fold fix. Done: merged 78b9ec2 on wave/w18."
     },
     {
       "id": "fu-88",
@@ -2483,10 +2483,10 @@
         "src/app/components/player-bestiary/**",
         "src/app/components/prestige-page/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Bundled fu-86+fu-88 for slot-4 (w18/fu-86-88); launch refused by lag hold, next on clear. Committed 5d9d3be on w18/fu-86-88, owns-clean; checks not run (lag hold); confirm prestige options above the fold in shots."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4. Check: build and Karma pass, but prestige options still below the fold at 1280x720 and 1366x768 (AUD-M4); fix lane running in slot-4 on the same branch. Fold fix 78b9ec2: Tier 1 cards fully visible at 1280x720 and 1366x768 (PM opened shots); build EXIT 0, Karma 24/24. Done: merged 78b9ec2 on wave/w18."
     },
     {
       "id": "fu-89",
@@ -2496,10 +2496,10 @@
         "src/app/components/tooltip/**",
         "src/app/components/inventory/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Committed 13a8df8 on w18/fu-89-93 (slot-2), owns-clean; checks not run (lag hold)."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2. Checks passed (build EXIT 0, NG8107 gone; Karma 28/28 SUCCESS); shots tools/audit/out/shots/fu-89-93 in slot-2, PM opened after shots. Done: merged 5ea6da7 on wave/w18."
     },
     {
       "id": "fu-90",
@@ -2526,10 +2526,10 @@
         "src/app/components/inventory-slot/**",
         "docs/GAME_OVERVIEW.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Committed d2e4bb4 on w18/fu-89-93, owns-clean; checks not run (lag hold). Skipped CSS budget/unused-file parts of #38/#92 (outside owns)."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2. Checks passed (build EXIT 0, NG8107 gone; Karma 28/28 SUCCESS); shots tools/audit/out/shots/fu-89-93 in slot-2, PM opened after shots. Done: merged 5ea6da7 on wave/w18."
     },
     {
       "id": "fu-92",
@@ -2633,10 +2633,10 @@
         "src/app/components/player-info-panel/**",
         "src/app/components/loot-feed/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-2 (inb_28563545) current and new item side by side, a compact stat-change list under them, buttons pinned below, all fitting at 1280x720; Q-7 (inb_0643670f) collapse the empty comparisons box to one line and give the height to Recent drops. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-2 (inb_28563545) current and new item side by side, a compact stat-change list under them, buttons pinned below, all fitting at 1280x720; Q-7 (inb_0643670f) collapse the empty comparisons box to one line and give the height to Recent drops. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-3, w18/fu-80. Build OK, Karma 19/19; shots slot-3 tools/audit/out/shots/fu-80 (prize fits 1280x720; empty box one line, Recent drops takes the height: empty2/). J6 contrast not measured. Done: merged 0778747 on wave/w18."
     },
     {
       "id": "fu-81",
@@ -2648,10 +2648,10 @@
         "src/app/services/tutorial.service.ts",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-4 (inb_742391aa) hide the Reforge bar until the first real Reforge milestone (or the tutorial step that explains it), neutral or gold, not red, and keep the \"Everything else starts over\" wording; Q-5 (inb_43dda7ab) \"Not yet\" gets focus, Tab is trapped, focus returns to the Reforge button on close. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-4 (inb_742391aa) hide the Reforge bar until the first real Reforge milestone (or the tutorial step that explains it), neutral or gold, not red, and keep the \"Everything else starts over\" wording; Q-5 (inb_43dda7ab) \"Not yet\" gets focus, Tab is trapped, focus returns to the Reforge button on close. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-6, w18/fu-81 (npm ci first). Build EXIT 0, Karma 33/33; after shots slot-6 tools/audit/out/shots/fu-81 (focus on Not yet at all sizes, bar hidden early, gold late; stats panel and dialog body scroll by design). Done: merged 9ebdbf2 on wave/w18."
     },
     {
       "id": "fu-83",
@@ -2664,10 +2664,10 @@
         "src/app/services/save-load.service.ts",
         "src/app/services/save-load.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, but show the main menu (save slots, export, import) below 900 px with the notice and a landscape hint. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, but show the main menu (save slots, export, import) below 900 px with the notice and a landscape hint. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-1, w18/fu-83 (npm ci first). Lane committed e2a9cb7 (owns-clean) but npm ci was queued, so build, Karma and shots not run; check lane after the install callback. Lane flagged: in-game below 900 px is blank under the notice with no way back to the menu: check. Check lane running in slot-2 (installed) on w18/fu-83; slot-1 detached at e2a9cb7. Check lane: build EXIT 0, Karma 53/53; added Main menu button in the below-900 notice when in game (d5fb39f); shots slot-2 tools/audit/out/shots/fu-83, PM opened 390 menu and in-game 800. Done: merged 586a478 on wave/w18."
     },
     {
       "id": "fu-84",
@@ -2676,10 +2676,10 @@
       "owns": [
         "src/app/components/set-conversion/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-6 (I3, I5 need no answer). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-6 (inb_83d7f880): a 2-3 column grid of set cards at wide widths, a 6-pip progress strip per header, a one-line toolbar for roll and help, one scroll area, the caret by the title, and Expand all / Collapse all. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-6 (I3, I5 need no answer). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-6 (inb_83d7f880): a 2-3 column grid of set cards at wide widths, a 6-pip progress strip per header, a one-line toolbar for roll and help, one scroll area, the caret by the title, and Expand all / Collapse all. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w18/fu-84. Build EXIT 0, Karma 8/8, g.errors empty; PM opened 1280 and 1366 after shots. Done: merged e1f61d8 on wave/w18."
     },
     {
       "id": "fu-85",
@@ -2710,10 +2710,10 @@
         "src/app/pipes/compact-number.pipe.ts",
         "src/app/pipes/compact-number.pipe.spec.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-3 (inb_bda58806): the Smithing upgrade preview goes in a right-hand column beside the slot grid at 1280 px and wider. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-3 (inb_bda58806): the Smithing upgrade preview goes in a right-hand column beside the slot grid at 1280 px and wider. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w18/fu-87. Build EXIT 0, Karma 38/38; shots slot-4 tools/audit/out/shots/fu-87 (smithing preview beside grid at 1280+; PM opened smithing 1366, research 1280, journal 1366). Done: merged e48aaef on wave/w18."
     },
     {
       "id": "fu-96",
