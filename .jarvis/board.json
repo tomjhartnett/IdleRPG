@@ -211,7 +211,7 @@
       "id": "w18",
       "goalId": "g-audit-fixes",
       "index": 19,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w19",
@@ -2438,10 +2438,10 @@
         "tools/audit/lib.mjs",
         "docs/audit/2026-11/a2-5/drivers/d.mjs"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Running slot-3, w18/fu-79: committed 5b3dd77 (owns-clean), checks not run (pool full during the w17 gate); check lane before merge."
     },
     {
       "id": "fu-82",
@@ -2458,7 +2458,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Launch refused by lag hold (CPU 100%); next on lag hold cleared, slot-2."
     },
     {
       "id": "fu-86",
