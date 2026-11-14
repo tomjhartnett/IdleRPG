@@ -1,7 +1,6 @@
 # Handoff a2-1
-- Built: dev build done (tools/audit/out/dist, ignored). Driver tools/audit/out/a2-1/a.mjs ran menu/import/delete/export/class-select at 5 viewports. README holds partial Part 1, 2 findings, Part 3.
-- Stopped: at coordinator request (hover lane needs the heavy lease). No browsers or servers left running.
-- Issues: 390x844 menu and class cards measured zero rects (unverified, maybe real); view shots in tools/audit/out/a2-1/a/ first.
-- Outside my paths: none.
-- Next: rerun a second driver for header/nav (unlocked/late), tutorials (fresh), settings, welcome-back, banners, then fill Part 1 rest. Raw viewports [390,844], [2560,1440]. The dist build is reusable if src is unchanged.
-- Test state: nothing else run; gate not run.
+- Built: README complete for what ran: Part 1 (about 20 rows), Part 2 (AUD-S1 P2 owner question, AUD-S2..S4 P3), Part 3. 3 cited shots in shots/.
+- Issues: welcome-back and unlock toast not triggered with presets; set-items tutorial step 3 not reached (Part 3 lists them).
+- Touched outside my paths: none (drivers in git-ignored tools/audit/out/a2-1/).
+- Not done: see README Part 3. A follow-up lane could drive WelcomeBack via offlineProgress service and the unlock toast via FeatureUnlockService events.
+- Test state: no gate run. No browsers or servers left running.
