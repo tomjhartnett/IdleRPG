@@ -2194,7 +2194,7 @@
         "src/app/app.component.ts",
         "src/app/app.component.spec.ts"
       ],
-      "status": "running",
+      "status": "approved",
       "proposedBy": "owner",
       "after": [
         "hv-1"
@@ -2243,9 +2243,9 @@
       "owns": [
         "docs/qa/char-select/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
-      "notes": "Base master 5c80a8c. Sonnet medium. fu-4 (w4) found the cause: the page could not scroll, Choose off-screen at 1366x650/768. Re-run under ng serve (as the station demo) at 390x844, 1280x720, 1366x650, 1366x768, 1920x1080, 2560x1440: new save, pick each class, Choose reachable and clickable, combat starts; no console errors; no long task over 1 s (PerformanceObserver) so a real freeze would show; run e2e/new-save.spec.ts. README with results and shots, each opened. If anything reproduces, stop and hand back with the cause; the fix becomes a follow-up. Allotment 1. Approved by Jarvis dec_7626583e. b01c509 on w16/cs-1: 15/15 size x class pass, no freeze; e2e new-save run owed (check lane)."
+      "notes": "Base master 5c80a8c. Sonnet medium. fu-4 (w4) found the cause: the page could not scroll, Choose off-screen at 1366x650/768. Re-run under ng serve (as the station demo) at 390x844, 1280x720, 1366x650, 1366x768, 1920x1080, 2560x1440: new save, pick each class, Choose reachable and clickable, combat starts; no console errors; no long task over 1 s (PerformanceObserver) so a real freeze would show; run e2e/new-save.spec.ts. README with results and shots, each opened. If anything reproduces, stop and hand back with the cause; the fix becomes a follow-up. Allotment 1. Approved by Jarvis dec_7626583e. b01c509 on w16/cs-1: 15/15 size x class pass, no freeze; e2e new-save run owed (check lane). Done: 8d7cc39 on wave/w16; e2e new-save 9 passed (2.7m)."
     },
     {
       "id": "a2-1",
@@ -2359,7 +2359,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "Sonnet medium. Must make hover-sweep case 04 pass. Cause player-info-panel.component.ts:40-41 (hv-1). Approved by Jarvis dec_2fd1db13.",
+      "notes": "Sonnet medium. Must make hover-sweep case 04 pass. Cause player-info-panel.component.ts:40-41 (hv-1). Approved by Jarvis dec_2fd1db13. Slot-3 (branch w16/fu-77).",
       "goalId": "g-hover-focus",
       "after": [
         "hv-1"
@@ -2374,7 +2374,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "Sonnet medium. Spec first; fix only if the spec fails. skill-bar.component.ts:121 (hv-1). Approved by Jarvis dec_2fd1db13.",
+      "notes": "Sonnet medium. Spec first; fix only if the spec fails. skill-bar.component.ts:121 (hv-1). Approved by Jarvis dec_2fd1db13. Slot-6 (branch w16/fu-78, needs install).",
       "goalId": "g-hover-focus",
       "after": [
         "hv-1"
