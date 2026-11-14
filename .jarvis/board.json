@@ -32,7 +32,10 @@
     {
       "id": "g-audit",
       "title": "Owner goal og_e76207a7: Full audit of IdleRPG: code plus a full UI/UX audit (findings first, fixes as follow-ups)",
-      "status": "open"
+      "status": "done",
+      "doneCommit": "f009fffb35d7d92679e316f73c18cd35b68054b2",
+      "changed": "A second full audit of IdleRPG is in docs/audit/2026-11: six area reports, and one ranked list (RANKED.md) of 41 open findings with 19 fix batches. The batches are filed as fu-79 to fu-97, and owner questions Q-1 to Q-9 are answered.",
+      "tryIt": "Open docs/audit/2026-11/RANKED.md: the ranked table is section 1, the fix batches are section 3, and the owner questions are section 4."
     },
     {
       "id": "g-stuck-tooltip",
@@ -205,7 +208,7 @@
       "id": "w17",
       "goalId": "g-audit",
       "index": 18,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w18",
@@ -2530,7 +2533,7 @@
     },
     {
       "id": "fu-92",
-      "waveId": "w19",
+      "waveId": "w20",
       "title": "Audit fix B14: one random-number source (AUD-K3, R1 #132)",
       "owns": [
         "src/app/services/**",
@@ -2540,7 +2543,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
       "after": [
         "fu-81",
         "fu-83",
@@ -2549,7 +2552,7 @@
     },
     {
       "id": "fu-91",
-      "waveId": "w20",
+      "waveId": "w21",
       "title": "Audit fix B13: e2e waits (AUD-K2)",
       "owns": [
         "e2e/**"
@@ -2557,7 +2560,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
       "after": [
         "fu-80",
         "fu-81",
@@ -2573,7 +2576,7 @@
     },
     {
       "id": "fu-94",
-      "waveId": "w20",
+      "waveId": "w21",
       "title": "Audit fix B16: shared test mock factories (AUD-K5, R1 #135)",
       "owns": [
         "src/app/testing/**",
@@ -2582,7 +2585,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
       "after": [
         "fu-80",
         "fu-81",
@@ -2598,7 +2601,7 @@
     },
     {
       "id": "fu-95",
-      "waveId": "w21",
+      "waveId": "w22",
       "title": "Audit fix B17: OnPush and CSS budget sweep (R1 #36, #38 part)",
       "owns": [
         "src/app/components/**"
@@ -2606,7 +2609,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: solo; timing checks only on a quiet machine. Source: docs/audit/2026-11/RANKED.md.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo; timing checks only on a quiet machine. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
       "after": [
         "fu-80",
         "fu-81",
@@ -2624,20 +2627,20 @@
     },
     {
       "id": "fu-80",
-      "waveId": "w22",
+      "waveId": "w18",
       "title": "Audit fix B2: prize panel and loot feed (AUD-C2, AUD-I2, AUD-J6)",
       "owns": [
         "src/app/components/player-info-panel/**",
         "src/app/components/loot-feed/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-2, Q-7. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-2 (inb_28563545) current and new item side by side, a compact stat-change list under them, buttons pinned below, all fitting at 1280x720; Q-7 (inb_0643670f) collapse the empty comparisons box to one line and give the height to Recent drops. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
     },
     {
       "id": "fu-81",
-      "waveId": "w22",
+      "waveId": "w18",
       "title": "Audit fix B3: stats panel, Reforge button and Reforge dialog (AUD-I1+C4, J1, J2, J5)",
       "owns": [
         "src/app/components/player-stats/**",
@@ -2645,14 +2648,14 @@
         "src/app/services/tutorial.service.ts",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-4, Q-5. Source: docs/audit/2026-11/RANKED.md. Owner answers: Q-4 (inb_742391aa) hide the Reforge bar until the first real Reforge milestone (or the tutorial step that explains it), neutral or gold, not red, and keep the \"Everything else starts over\" wording; Q-5 (inb_43dda7ab) \"Not yet\" gets focus, Tab is trapped, focus returns to the Reforge button on close. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
     },
     {
       "id": "fu-83",
-      "waveId": "w22",
+      "waveId": "w18",
       "title": "Audit fix B5: app shell, main menu and save-slot data (AUD-S1 small option, S3, S4, R1 #10, J3, J5)",
       "owns": [
         "src/app/components/main-menu/**",
@@ -2661,40 +2664,43 @@
         "src/app/services/save-load.service.ts",
         "src/app/services/save-load.service.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, but show the main menu (save slots, export, import) below 900 px with the notice and a landscape hint. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
     },
     {
       "id": "fu-84",
-      "waveId": "w22",
+      "waveId": "w18",
       "title": "Audit fix B6: Sets page layout (AUD-I3..I6; R1 #123, #138; remove unused set-power.ts)",
       "owns": [
         "src/app/components/set-conversion/**"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-6 (I3, I5 need no answer). Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-6 (I3, I5 need no answer). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-6 (inb_83d7f880): a 2-3 column grid of set cards at wide widths, a 6-pip progress strip per header, a one-line toolbar for roll and help, one scroll area, the caret by the title, and Expand all / Collapse all. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
     },
     {
       "id": "fu-85",
-      "waveId": "w22",
+      "waveId": "w19",
       "title": "Audit fix B7: set vault and named loadouts (AUD-I7, R1 #90)",
       "owns": [
         "src/app/components/loadout-manager/**",
         "src/app/models/loadout.model.ts",
         "src/app/services/game-save.service.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-8 (inb_b7c01ee3): tidy the vault (collapse empty slots into a summary or a two-column grid, match the other pages' tabs and sort) and delete the unused loadout model, its save field and the TODO. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
+      "after": [
+        "fu-84"
+      ]
     },
     {
       "id": "fu-87",
-      "waveId": "w22",
+      "waveId": "w18",
       "title": "Audit fix B9: Skills, Research, Smithing and Journal (AUD-N1, M1, M2)",
       "owns": [
         "src/app/components/skills/**",
@@ -2704,10 +2710,10 @@
         "src/app/pipes/compact-number.pipe.ts",
         "src/app/pipes/compact-number.pipe.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-3 (inb_bda58806): the Smithing upgrade preview goes in a right-hand column beside the slot grid at 1280 px and wider. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
     },
     {
       "id": "fu-96",
@@ -2721,10 +2727,10 @@
         "src/app/components/relic-page/**",
         "src/styles.css"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-1. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-1. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, so the narrow layout is not wanted; the PM recommends dropping this task (awaiting Jarvis). Awaiting Jarvis approval to start. Dropped by Jarvis (dec_f0074f7c): Q-1 chose desktop-only."
     },
     {
       "id": "fu-97",
@@ -2739,10 +2745,13 @@
         "tsconfig.spec.json",
         ".eslintrc.json"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-9. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-9. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-9 (inb_38e91fcd): one solo lane after the UI batches, upgrading step by step (14 to 15, and so on) with the gate green at each step; the advisories are recorded as accepted until then. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
+      "after": [
+        "fu-95"
+      ]
     },
     {
       "id": "w16-fix-check",
