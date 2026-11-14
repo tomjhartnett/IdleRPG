@@ -10,9 +10,10 @@ import { checkImportText, MAX_IMPORT_BYTES } from '../../services/save-load.serv
 import { environment } from '../../../environments/environment';
 
 @Component({
-  selector: 'app-main-menu',
-  templateUrl: './main-menu.component.html',
-  styleUrls: ['./main-menu.component.css']
+    selector: 'app-main-menu',
+    templateUrl: './main-menu.component.html',
+    styleUrls: ['./main-menu.component.css'],
+    standalone: false
 })
 export class MainMenuComponent implements OnInit, OnDestroy {
   readonly trackByValue = trackByValue;

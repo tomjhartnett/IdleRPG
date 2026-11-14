@@ -26,9 +26,10 @@ export function computeTooltipPosition(mouseX: number, mouseY: number, width: nu
 }
 
 @Component({
-  selector: 'app-tooltip',
-  templateUrl: './tooltip.component.html',
-  styleUrls: ['./tooltip.component.css']
+    selector: 'app-tooltip',
+    templateUrl: './tooltip.component.html',
+    styleUrls: ['./tooltip.component.css'],
+    standalone: false
 })
 export class TooltipComponent implements AfterViewChecked {
   readonly trackByIndex = trackByIndex;

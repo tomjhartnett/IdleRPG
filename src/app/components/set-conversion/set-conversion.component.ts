@@ -10,9 +10,10 @@ import { getSetItem, addOrUpgradeSetItem, swapSetItem, SET_ROLL_COST, listUnowne
 import { random } from '../../utils/rng';
 
 @Component({
-  selector: 'app-set-conversion',
-  templateUrl: './set-conversion.component.html',
-  styleUrls: ['./set-conversion.component.css']
+    selector: 'app-set-conversion',
+    templateUrl: './set-conversion.component.html',
+    styleUrls: ['./set-conversion.component.css'],
+    standalone: false
 })
 export class SetConversionComponent {
   readonly trackById = trackById;

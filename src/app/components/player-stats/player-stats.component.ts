@@ -10,9 +10,10 @@ import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.compon
 export const REFORGE_BAR_LEVEL = 25;
 
 @Component({
-  selector: 'app-player-stats',
-  templateUrl: './player-stats.component.html',
-  styleUrls: ['./player-stats.component.css']
+    selector: 'app-player-stats',
+    templateUrl: './player-stats.component.html',
+    styleUrls: ['./player-stats.component.css'],
+    standalone: false
 })
 export class PlayerStatsComponent implements DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;

@@ -25,7 +25,10 @@ export function compactNumber(value: number | null | undefined, decimals = 1, gr
   return out + SUFFIXES[tier];
 }
 
-@Pipe({ name: 'compactNumber' })
+@Pipe({
+    name: 'compactNumber',
+    standalone: false
+})
 export class CompactNumberPipe implements PipeTransform {
   /** `group` adds thousands separators to exact integers below 10,000 (1125 -> "1,125"). */
   transform(value: number | string | null | undefined, decimals = 1, group = false): string {

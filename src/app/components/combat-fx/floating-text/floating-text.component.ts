@@ -8,13 +8,13 @@ interface Float { id: number; text: string; kind: FxKind; x: number; }
  * Events name the side that was hit in `source`.
  */
 @Component({
-  selector: 'app-floating-text',
-  template: `
+    selector: 'app-floating-text',
+    template: `
     <div class="fx-wrap" [ngClass]="hitClass">
       <ng-content></ng-content>
       <span *ngFor="let f of floats; trackBy: track" class="float" [ngClass]="'float-' + f.kind" [style.left.%]="f.x">{{ f.text }}</span>
     </div>`,
-  styles: [`
+    styles: [`
     :host { display: block; }
     .fx-wrap { position: relative; display: inline-block; max-width: 100%; }
     .float { position: absolute; top: 45%; transform: translateX(-50%); font-weight: 800; font-size: 22px; color: #fff;
@@ -34,7 +34,8 @@ interface Float { id: number; text: string; kind: FxKind; x: number; }
       .hit-a, .hit-b { animation: none; }
       @keyframes fade-only { from { opacity: 1; } to { opacity: 0; } }
     }
-  `]
+  `],
+    standalone: false
 })
 export class FloatingTextComponent implements DoCheck, OnDestroy {
   /** Which side this portrait is: events with this `source` are shown here. */

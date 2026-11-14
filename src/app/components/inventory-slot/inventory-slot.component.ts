@@ -3,10 +3,11 @@ import {Item} from "../../models/item.model";
 import {assetUrl} from "../../data/art";
 
 @Component({
-  selector: 'app-inventory-slot',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './inventory-slot.component.html',
-  styleUrls: ['./inventory-slot.component.css']
+    selector: 'app-inventory-slot',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './inventory-slot.component.html',
+    styleUrls: ['./inventory-slot.component.css'],
+    standalone: false
 })
 export class InventorySlotComponent implements DoCheck {
 

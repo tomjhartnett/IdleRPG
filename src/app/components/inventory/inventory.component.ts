@@ -5,9 +5,10 @@ import {BehaviorSubject, Subscription} from "rxjs";
 import {Item} from "../../models/item.model";
 
 @Component({
-  selector: 'app-inventory',
-  templateUrl: './inventory.component.html',
-  styleUrls: ['./inventory.component.css']
+    selector: 'app-inventory',
+    templateUrl: './inventory.component.html',
+    styleUrls: ['./inventory.component.css'],
+    standalone: false
 })
 export class InventoryComponent implements OnDestroy {
   readonly trackByValue = trackByValue;

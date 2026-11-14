@@ -4,9 +4,10 @@ import { computePlacement, clampBoxToViewport, Side, Box } from './tutorial-plac
 import { Subject, takeUntil, combineLatest } from 'rxjs';
 
 @Component({
-  selector: 'app-tutorial-overlay',
-  templateUrl: './tutorial-overlay.component.html',
-  styleUrls: ['./tutorial-overlay.component.css']
+    selector: 'app-tutorial-overlay',
+    templateUrl: './tutorial-overlay.component.html',
+    styleUrls: ['./tutorial-overlay.component.css'],
+    standalone: false
 })
 export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();

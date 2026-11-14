@@ -7,7 +7,10 @@ import { RarityColorPipe, RarityLabelPipe } from '../../pipes/rarity.pipes';
 import { ItemGeneratorService } from '../../services/item-generator.service';
 import { Item } from '../../models/item.model';
 
-@Component({ selector: 'app-tooltip', template: '' })
+@Component({
+    selector: 'app-tooltip', template: '',
+    standalone: false
+})
 class StubTooltipComponent { @Input() item: any; @Input() showPercents: any; @Input() mouseX: any; @Input() mouseY: any; }
 
 describe('PlayerInfoPanelComponent hover tooltip', () => {

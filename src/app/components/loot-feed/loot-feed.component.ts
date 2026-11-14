@@ -14,10 +14,11 @@ export const OUTCOME_LABELS: Record<LootOutcome, string> = {
 
 /** Compact list of recent drops plus a short banner for jackpot drops. */
 @Component({
-  selector: 'app-loot-feed',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './loot-feed.component.html',
-  styleUrls: ['./loot-feed.component.css']
+    selector: 'app-loot-feed',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './loot-feed.component.html',
+    styleUrls: ['./loot-feed.component.css'],
+    standalone: false
 })
 export class LootFeedComponent implements OnDestroy {
   static readonly SHOWN = 8;

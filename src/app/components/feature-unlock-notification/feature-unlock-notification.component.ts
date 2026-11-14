@@ -4,9 +4,10 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-feature-unlock-notification',
-  templateUrl: './feature-unlock-notification.component.html',
-  styleUrls: ['./feature-unlock-notification.component.css']
+    selector: 'app-feature-unlock-notification',
+    templateUrl: './feature-unlock-notification.component.html',
+    styleUrls: ['./feature-unlock-notification.component.css'],
+    standalone: false
 })
 export class FeatureUnlockNotificationComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();

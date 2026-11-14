@@ -22,9 +22,10 @@ import { RebirthPreview, formatDuration } from '../../models/rebirth-preview.mod
  * button, so it also appears after automatic rebirths in Auto mode.
  */
 @Component({
-  selector: 'app-rebirth-preview',
-  templateUrl: './rebirth-preview.component.html',
-  styleUrls: ['./rebirth-preview.component.css']
+    selector: 'app-rebirth-preview',
+    templateUrl: './rebirth-preview.component.html',
+    styleUrls: ['./rebirth-preview.component.css'],
+    standalone: false
 })
 export class RebirthPreviewComponent implements OnInit, OnDestroy {
   readonly trackByIndex = trackByIndex;

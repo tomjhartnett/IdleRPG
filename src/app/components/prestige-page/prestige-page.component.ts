@@ -3,9 +3,10 @@ import {Component} from '@angular/core';
 import {PARAGON_STATS, ParagonStat, PrestigeOption, PrestigePath, PrestigeService} from "../../services/prestige.service";
 
 @Component({
-  selector: 'app-prestige-page',
-  templateUrl: './prestige-page.component.html',
-  styleUrls: ['./prestige-page.component.css']
+    selector: 'app-prestige-page',
+    templateUrl: './prestige-page.component.html',
+    styleUrls: ['./prestige-page.component.css'],
+    standalone: false
 })
 export class PrestigePageComponent {
   readonly trackById = trackById;

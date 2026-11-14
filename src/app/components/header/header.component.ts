@@ -12,9 +12,10 @@ import {FeatureUnlockService, FeatureUnlocks} from "../../services/feature-unloc
 import {AchievementService} from "../../services/achievement.service";
 
 @Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+    selector: 'app-header',
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.css'],
+    standalone: false
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   @Output() pageChange: EventEmitter<string> = new EventEmitter<string>();

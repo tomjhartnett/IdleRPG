@@ -7,9 +7,10 @@ import {PrestigeService} from "../../services/prestige.service";
 import {reinforceCost} from "../../engine/economy";
 
 @Component({
-  selector: 'app-smithing',
-  templateUrl: './smithing.component.html',
-  styleUrls: ['./smithing.component.css']
+    selector: 'app-smithing',
+    templateUrl: './smithing.component.html',
+    styleUrls: ['./smithing.component.css'],
+    standalone: false
 })
 export class SmithingComponent {
   readonly trackByName = trackByName;

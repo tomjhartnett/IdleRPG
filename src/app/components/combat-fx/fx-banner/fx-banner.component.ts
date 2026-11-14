@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 /** A short animated banner: level up, zone change, boss clear. Shown while `text` is non-empty. */
 @Component({
-  selector: 'app-fx-banner',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
+    selector: 'app-fx-banner',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <div class="banner" *ngIf="text" [ngClass]="'banner-' + kind" role="status">
       <img *ngIf="icon" [src]="icon" alt="" width="32" height="32">
       <span>{{ text }}</span>
     </div>`,
-  styles: [`
+    styles: [`
     :host { display: block; pointer-events: none; }
     .banner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 16px; font-weight: 800;
       font-size: 20px; letter-spacing: 1px; border-radius: var(--border-radius, 8px); color: #fff;
@@ -19,7 +19,8 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
     .banner-boss { border-color: var(--danger, #ef4444); color: var(--accent-light, #fbbf24); }
     @keyframes banner-in { from { opacity: 0; transform: scale(0.7) translateY(-12px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .banner { animation: none; } }
-  `]
+  `],
+    standalone: false
 })
 export class FxBannerComponent {
   @Input() text = '';

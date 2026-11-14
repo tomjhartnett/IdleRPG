@@ -7,9 +7,10 @@ import {Subscription} from "rxjs";
 import {relicIconPath, assetUrl} from "../../data/art";
 
 @Component({
-  selector: 'app-relic-page',
-  templateUrl: './relic-page.component.html',
-  styleUrls: ['./relic-page.component.css']
+    selector: 'app-relic-page',
+    templateUrl: './relic-page.component.html',
+    styleUrls: ['./relic-page.component.css'],
+    standalone: false
 })
 export class RelicPageComponent implements OnInit, OnDestroy {
   readonly trackByIndex = trackByIndex;

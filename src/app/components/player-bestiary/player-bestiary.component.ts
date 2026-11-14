@@ -43,9 +43,10 @@ export interface CreatureDetail {
 }
 
 @Component({
-  selector: 'app-player-bestiary',
-  templateUrl: './player-bestiary.component.html',
-  styleUrls: ['./player-bestiary.component.css']
+    selector: 'app-player-bestiary',
+    templateUrl: './player-bestiary.component.html',
+    styleUrls: ['./player-bestiary.component.css'],
+    standalone: false
 })
 export class PlayerBestiaryComponent {
 

@@ -3,9 +3,10 @@ import { Component, Optional } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 
 @Component({
-  selector: 'app-research-bank',
-  templateUrl: './research-bank.component.html',
-  styleUrls: ['./research-bank.component.css']
+    selector: 'app-research-bank',
+    templateUrl: './research-bank.component.html',
+    styleUrls: ['./research-bank.component.css'],
+    standalone: false
 })
 export class ResearchBankComponent {
 

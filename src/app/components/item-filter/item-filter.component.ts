@@ -13,9 +13,10 @@ export const FILTER_PRESETS: Record<FilterPreset, Partial<Record<string, number>
 };
 
 @Component({
-  selector: 'app-item-filter',
-  templateUrl: './item-filter.component.html',
-  styleUrls: ['./item-filter.component.css']
+    selector: 'app-item-filter',
+    templateUrl: './item-filter.component.html',
+    styleUrls: ['./item-filter.component.css'],
+    standalone: false
 })
 export class ItemFilterComponent implements OnInit {
   readonly trackByValue = trackByValue;

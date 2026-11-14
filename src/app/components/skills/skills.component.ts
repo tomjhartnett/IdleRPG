@@ -20,9 +20,10 @@ export interface SkillRow {
  * refundable one by one: a full reset costs gold (PlayerManagementService.respecSkills).
  */
 @Component({
-  selector: 'app-skills',
-  templateUrl: './skills.component.html',
-  styleUrls: ['./skills.component.css']
+    selector: 'app-skills',
+    templateUrl: './skills.component.html',
+    styleUrls: ['./skills.component.css'],
+    standalone: false
 })
 export class SkillsComponent {
 

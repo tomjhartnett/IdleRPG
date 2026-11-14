@@ -5,8 +5,8 @@ import { GameEventsService } from '../../services/game-events.service';
 import { Achievement } from '../../models/achievement.model';
 
 @Component({
-  selector: 'app-achievement-toast',
-  template: `
+    selector: 'app-achievement-toast',
+    template: `
     <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-test="sr-announcer">{{ announcement }}</div>
     <div class="toast-stack">
       <button type="button" class="toast" *ngFor="let a of toasts" (click)="dismiss(a)" aria-label="Dismiss achievement notification">
@@ -15,13 +15,14 @@ import { Achievement } from '../../models/achievement.model';
         <div class="t-sub">Title: {{ a.title }}<span *ngIf="a.reward.skillPoints"> &middot; +{{ a.reward.skillPoints }} skill point</span></div>
       </button>
     </div>`,
-  styles: [`
+    styles: [`
     .toast-stack { position: fixed; bottom: 12px; left: 530px; width: 300px; max-width: calc(100vw - 24px); z-index: 10000; display: flex; flex-direction: column; gap: 4px; }
     @media (max-width: 1100px) { .toast-stack { left: auto; right: 12px; width: 260px; } }
     .toast { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border: 2px solid var(--legendary);
       border-radius: var(--border-radius); padding: 4px var(--spacing-md); width: 100%; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--text-primary); }
     .t-head { color: var(--legendary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .t-name { font-weight: 700; } .t-sub { font-size: 12px; color: var(--text-secondary); }`]
+    .t-name { font-weight: 700; } .t-sub { font-size: 12px; color: var(--text-secondary); }`],
+    standalone: false
 })
 export class AchievementToastComponent implements OnInit, OnDestroy {
   toasts: Achievement[] = [];

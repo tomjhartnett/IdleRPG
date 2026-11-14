@@ -9,9 +9,10 @@ import {bossZoneForMilestone, zoneForLevel} from "../../engine/zones";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
 @Component({
-  selector: 'app-combat-page',
-  templateUrl: './combat-page.component.html',
-  styleUrls: ['./combat-page.component.css']
+    selector: 'app-combat-page',
+    templateUrl: './combat-page.component.html',
+    styleUrls: ['./combat-page.component.css'],
+    standalone: false
 })
 export class CombatPageComponent {
   @Input() mouseX: number = 0;

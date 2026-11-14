@@ -9,10 +9,11 @@ import { RebirthPreviewComponent } from '../rebirth-preview/rebirth-preview.comp
 
 /** Card shown after repeated deaths on one boss gate: what beat you and ranked ways forward. */
 @Component({
-  selector: 'app-wall-advisor',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './wall-advisor.component.html',
-  styleUrls: ['./wall-advisor.component.css']
+    selector: 'app-wall-advisor',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './wall-advisor.component.html',
+    styleUrls: ['./wall-advisor.component.css'],
+    standalone: false
 })
 export class WallAdvisorComponent implements OnDestroy {
   readonly trackByIndex = trackByIndex;

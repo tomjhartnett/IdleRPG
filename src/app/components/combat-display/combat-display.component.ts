@@ -15,9 +15,10 @@ const RARITY_VAR: Record<string, string> = {
 };
 
 @Component({
-  selector: 'app-combat-display',
-  templateUrl: './combat-display.component.html',
-  styleUrls: ['./combat-display.component.css']
+    selector: 'app-combat-display',
+    templateUrl: './combat-display.component.html',
+    styleUrls: ['./combat-display.component.css'],
+    standalone: false
 })
 // eslint-disable-next-line @angular-eslint/no-conflicting-lifecycle -- ngOnChanges (input transitions) and ngDoCheck (event buffer) both carry real logic
 export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {

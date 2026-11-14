@@ -54,9 +54,10 @@ export interface ClassTestResult {
  * fully seeded, and a full run completes in milliseconds without touching live state.
  */
 @Component({
-  selector: 'app-dev-page',
-  templateUrl: './dev-page.component.html',
-  styleUrls: ['./dev-page.component.css']
+    selector: 'app-dev-page',
+    templateUrl: './dev-page.component.html',
+    styleUrls: ['./dev-page.component.css'],
+    standalone: false
 })
 export class DevPageComponent {
   readonly trackByIndex = trackByIndex;

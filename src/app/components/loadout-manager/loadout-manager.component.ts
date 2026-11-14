@@ -7,9 +7,10 @@ import { SetVault, getSetItem, getSetItems, swapSetItem, addOrUpgradeSetItem } f
 import { ITEM_SETS, ItemSet, getActiveSetBonuses } from '../../models/item-set.model';
 
 @Component({
-  selector: 'app-loadout-manager',
-  templateUrl: './loadout-manager.component.html',
-  styleUrls: ['./loadout-manager.component.css']
+    selector: 'app-loadout-manager',
+    templateUrl: './loadout-manager.component.html',
+    styleUrls: ['./loadout-manager.component.css'],
+    standalone: false
 })
 export class LoadoutManagerComponent {
   readonly trackByIndex = trackByIndex;

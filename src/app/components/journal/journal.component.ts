@@ -10,9 +10,10 @@ import { RecordsService } from "../../services/records.service";
 import { Bounty, MAX_TIERS, nextTierGoal, readyTiers, rewardFor, tierProgress } from '../../models/bounty.model';
 
 @Component({
-  selector: 'app-journal',
-  templateUrl: './journal.component.html',
-  styleUrls: ['./journal.component.css']
+    selector: 'app-journal',
+    templateUrl: './journal.component.html',
+    styleUrls: ['./journal.component.css'],
+    standalone: false
 })
 export class JournalComponent implements OnInit, OnDestroy {
   readonly trackByValue = trackByValue;

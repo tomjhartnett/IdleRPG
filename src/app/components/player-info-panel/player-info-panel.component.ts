@@ -5,9 +5,10 @@ import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
 
 @Component({
-  selector: 'app-player-info-panel',
-  templateUrl: './player-info-panel.component.html',
-  styleUrls: ['./player-info-panel.component.css']
+    selector: 'app-player-info-panel',
+    templateUrl: './player-info-panel.component.html',
+    styleUrls: ['./player-info-panel.component.css'],
+    standalone: false
 })
 export class PlayerInfoPanelComponent implements OnChanges {
   readonly trackByName = trackByName;

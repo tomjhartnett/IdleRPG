@@ -29,9 +29,10 @@ const CAST_FLASH_MS = 450;
  * Passive skills are not shown; they have no cooldown to watch.
  */
 @Component({
-  selector: 'app-skill-bar',
-  templateUrl: './skill-bar.component.html',
-  styleUrls: ['./skill-bar.component.css']
+    selector: 'app-skill-bar',
+    templateUrl: './skill-bar.component.html',
+    styleUrls: ['./skill-bar.component.css'],
+    standalone: false
 })
 export class SkillBarComponent implements OnInit, OnDestroy {
   constructor(private combat: CombatManagerService, private players: PlayerManagementService) {}

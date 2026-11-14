@@ -17,9 +17,10 @@ import { OfflineProgressService, WelcomeBackSummary } from './services/offline-p
 import { SetMasteryService } from './services/set-mastery.service';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css'],
+    standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'IdleRPG';

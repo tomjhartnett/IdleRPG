@@ -46,21 +46,22 @@ export function pickNextGoal(c: GoalContext, rotation = 0): NextGoal | null {
 }
 
 @Component({
-  selector: 'app-next-goal',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
+    selector: 'app-next-goal',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <button *ngIf="goal" class="next-goal" (click)="navigate.emit(goal.page)" [title]="goal.text">
       <mat-icon>{{ goal.icon }}</mat-icon>
       <span class="goal-text" [title]="goal.text">{{ goal.text }}</span>
     </button>`,
-  styles: [`
+    styles: [`
     .next-goal { display: inline-flex; align-items: center; gap: var(--spacing-xs); max-width: min(560px, 100%); min-width: 0; box-sizing: border-box; height: 32px;
       background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color);
       border-radius: var(--border-radius-sm); padding: 2px var(--spacing-sm); cursor: pointer; font-size: 13px; line-height: 1.2; }
     .next-goal:hover { background: var(--bg-hover); }
     .next-goal mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .next-goal mat-icon { flex: 0 0 16px; }
-    .goal-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`]
+    .goal-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`],
+    standalone: false
 })
 export class NextGoalComponent implements OnInit, OnDestroy {
   @Output() navigate = new EventEmitter<string>();

@@ -20,9 +20,10 @@ import { MONSTER_AFFIXES, AffixId } from '../../models/monster-affix.model';
  * than an exact win percentage; some uncertainty is healthy.
  */
 @Component({
-  selector: 'app-encounter-panel',
-  templateUrl: './encounter-panel.component.html',
-  styleUrls: ['./encounter-panel.component.css']
+    selector: 'app-encounter-panel',
+    templateUrl: './encounter-panel.component.html',
+    styleUrls: ['./encounter-panel.component.css'],
+    standalone: false
 })
 export class EncounterPanelComponent {
   readonly trackByIndex = trackByIndex;
