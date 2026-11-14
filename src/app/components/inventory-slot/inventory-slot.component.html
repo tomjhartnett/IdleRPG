@@ -1,5 +1,5 @@
 <div class="slot" [class.empty]="!item" [class.ancient]="item?.ancient" [attr.tabindex]="tabIndex" role="img" [attr.aria-label]="ariaLabel">
-  <img class="item-picture" *ngIf="item" [src]="imageSource" [ngStyle]="{'border-color': borderColor}" [attr.data-rarity]="item?.setId ? 'Set' : item?.rarity" [alt]="altText">
+  <img class="item-picture" *ngIf="item" [src]="imageSource" [ngStyle]="{'border-color': borderColor}" [attr.data-rarity]="item.setId ? 'Set' : item.rarity" [alt]="altText">
   <span class="rarity-glyph" *ngIf="item" aria-hidden="true" [style.color]="borderColor">{{ rarityGlyph }}</span>
   <span class="rank-badge" *ngIf="item?.reforgeRank" [title]="'Reforge rank ' + item?.reforgeRank">★{{ item?.reforgeRank }}</span>
   <span class="plus-badge" *ngIf="item?.reinforceLevel" [title]="'Smithing +' + item?.reinforceLevel">+{{ item?.reinforceLevel }}</span>
