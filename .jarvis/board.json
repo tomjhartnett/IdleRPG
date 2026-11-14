@@ -226,13 +226,13 @@
       "id": "w20",
       "goalId": "g-audit-fixes",
       "index": 21,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w21",
       "goalId": "g-audit-fixes",
       "index": 22,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w22",
@@ -2533,17 +2533,17 @@
     },
     {
       "id": "fu-92",
-      "waveId": "w20",
+      "waveId": "w19",
       "title": "Audit fix B14: one random-number source (AUD-K3, R1 #132)",
       "owns": [
         "src/app/services/**",
         "src/app/engine/**",
         "src/app/utils/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w20/fu-92 from w19/fu-85 (185a86a). Lane done 9c95357 on w20/fu-92: utils/rng.ts random(), 13 files; build OK, Karma services/engine/utils 693/693. Hits outside owns go to fu-98.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w20/fu-92 from w19/fu-85 (185a86a). Lane done 9c95357 on w20/fu-92: utils/rng.ts random(), 13 files; build OK, Karma services/engine/utils 693/693. Hits outside owns go to fu-98. Moved into w19 (one merge batch, saves a gate). Done: merged 6ad6107 on wave/w19.",
       "after": [
         "fu-81",
         "fu-83",
@@ -2557,10 +2557,10 @@
       "owns": [
         "e2e/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w21/fu-91 from wave/w19.",
       "after": [
         "fu-80",
         "fu-81",
@@ -2582,10 +2582,10 @@
         "src/app/testing/**",
         "src/app/**/*.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261).",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w21/fu-94 from wave/w19.",
       "after": [
         "fu-80",
         "fu-81",
@@ -2694,10 +2694,10 @@
         "src/app/services/save-load.service.spec.ts",
         "src/app/services/save-isolation.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-8 (inb_b7c01ee3): tidy the vault (collapse empty slots into a summary or a two-column grid, match the other pages' tabs and sort) and delete the unused loadout model, its save field and the TODO. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w19/fu-85 (from wave/w18 8ddae51; wave/w19 cut after the w18 gate). Vault tidy committed 25d3c21 on w19/fu-85 (build OK, 8/8, shots slot-2 tools/audit/out/shots/fu-85). Parked: model/save-field delete needs owns extension (loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts); question to Jarvis. Owns extended by Jarvis (approved in reply to the question): + loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts; unparked, delete lane in slot-2. Delete done 377e4ed (+merge 185a86a): model+spec, save field, TODO removed; old-save test added; build EXIT 0, 85/85. PM opened vault 1366 after shot. Ready to merge into wave/w19 once cut.",
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-8. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-8 (inb_b7c01ee3): tidy the vault (collapse empty slots into a summary or a two-column grid, match the other pages' tabs and sort) and delete the unused loadout model, its save field and the TODO. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w19/fu-85 (from wave/w18 8ddae51; wave/w19 cut after the w18 gate). Vault tidy committed 25d3c21 on w19/fu-85 (build OK, 8/8, shots slot-2 tools/audit/out/shots/fu-85). Parked: model/save-field delete needs owns extension (loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts); question to Jarvis. Owns extended by Jarvis (approved in reply to the question): + loadout.model.spec.ts, save-load.service.ts + spec, save-isolation.spec.ts; unparked, delete lane in slot-2. Delete done 377e4ed (+merge 185a86a): model+spec, save field, TODO removed; old-save test added; build EXIT 0, 85/85. PM opened vault 1366 after shot. Ready to merge into wave/w19 once cut. Done: merged e3bfc7d on wave/w19.",
       "after": [
         "fu-84"
       ]
@@ -2770,7 +2770,7 @@
     },
     {
       "id": "fu-98",
-      "waveId": "w20",
+      "waveId": "w19",
       "title": "Route the remaining Math.random calls (models, data, set-conversion, dev page, simulation) through utils/rng",
       "owns": [
         "src/app/models/bounty.model.ts",
@@ -2783,9 +2783,9 @@
         "src/app/components/dev-page/dev-page.component.ts",
         "src/app/simulation/sim-engine.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Follow-up of fu-92 (AUD-K3): ~18 Math.random hits outside fu-92 owns. Proposed 2026-11-14. Approved by Jarvis dec_8ace8a1e (w20, after fu-92). Running in slot-4, w20/fu-98 from w20/fu-92 (9c95357). Lane done 5185bf7 on w20/fu-98 (owns-clean, PM checked diff): no Math.random left outside utils/combat-math withSeededRandom; build EXIT 0, Karma models/set-conversion/simulation 482 of 529 (47 skipped) SUCCESS.",
+      "notes": "Follow-up of fu-92 (AUD-K3): ~18 Math.random hits outside fu-92 owns. Proposed 2026-11-14. Approved by Jarvis dec_8ace8a1e (w20, after fu-92). Running in slot-4, w20/fu-98 from w20/fu-92 (9c95357). Lane done 5185bf7 on w20/fu-98 (owns-clean, PM checked diff): no Math.random left outside utils/combat-math withSeededRandom; build EXIT 0, Karma models/set-conversion/simulation 482 of 529 (47 skipped) SUCCESS. Moved into w19 (one merge batch, saves a gate). Done: merged 6ad6107 on wave/w19.",
       "after": [
         "fu-92"
       ],
