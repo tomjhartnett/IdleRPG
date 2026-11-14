@@ -2557,10 +2557,10 @@
       "owns": [
         "e2e/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w21/fu-91 from wave/w19. Launch refused by lag hold (CPU 97%); next on lag hold cleared, slot-4.",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w21/fu-91 from wave/w19. Launch refused by lag hold (CPU 97%); next on lag hold cleared, slot-4. Committed b6ae0a6 on w21/fu-91 (slot-4): 23 waitForTimeout -> nextFrames helper + 2 condition waits; e2e NOT run (pool full, lag). Check lane next: layout+stuck-tooltip then hover-sweep at 1280x720, workers=1.",
       "after": [
         "fu-80",
         "fu-81",
