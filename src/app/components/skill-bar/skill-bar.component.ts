@@ -118,13 +118,21 @@ export class SkillBarComponent implements OnInit, OnDestroy {
 
   /** Focus shows the tip only for keyboard focus; refocusing the window after a click must not open it. */
   onSlotFocus(s: SkillSlot, ev: Event): void {
+    if (this.windowRefocus) return;
     let visible = true;
     try { visible = (ev.target as Element).matches(':focus-visible'); } catch { visible = true; }
     if (visible) this.showTip(s, ev);
   }
 
+  /** True from a window blur until the next key or pointer press: a focusin in between is the window regaining focus. */
+  private windowRefocus = false;
+
   @HostListener('window:blur')
-  onWindowBlur(): void { this.tip = null; }
+  onWindowBlur(): void { this.tip = null; this.windowRefocus = true; }
+
+  @HostListener('document:keydown')
+  @HostListener('document:pointerdown')
+  onUserInput(): void { this.windowRefocus = false; }
 
   hideTip(): void { this.tip = null; }
 
