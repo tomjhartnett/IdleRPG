@@ -2470,10 +2470,10 @@
       "owns": [
         "src/app/components/relic-page/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4. Check: build EXIT 0, Karma 24/24 SUCCESS, shots clean; merges with fu-88 after its fold fix."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4. Check: build EXIT 0, Karma 24/24 SUCCESS, shots clean; merges with fu-88 after its fold fix. Done: merged 78b9ec2 on wave/w18."
     },
     {
       "id": "fu-88",
@@ -2483,10 +2483,10 @@
         "src/app/components/player-bestiary/**",
         "src/app/components/prestige-page/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4. Check: build and Karma pass, but prestige options still below the fold at 1280x720 and 1366x768 (AUD-M4); fix lane running in slot-4 on the same branch."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4. Check: build and Karma pass, but prestige options still below the fold at 1280x720 and 1366x768 (AUD-M4); fix lane running in slot-4 on the same branch. Fold fix 78b9ec2: Tier 1 cards fully visible at 1280x720 and 1366x768 (PM opened shots); build EXIT 0, Karma 24/24. Done: merged 78b9ec2 on wave/w18."
     },
     {
       "id": "fu-89",
@@ -2667,7 +2667,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, but show the main menu (save slots, export, import) below 900 px with the notice and a landscape hint. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-1, w18/fu-83 (npm ci first)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-1 (inb_1fe6d39c). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-1 (inb_1fe6d39c): stay desktop-only, but show the main menu (save slots, export, import) below 900 px with the notice and a landscape hint. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-1, w18/fu-83 (npm ci first). Lane committed e2a9cb7 (owns-clean) but npm ci was queued, so build, Karma and shots not run; check lane after the install callback. Lane flagged: in-game below 900 px is blank under the notice with no way back to the menu: check."
     },
     {
       "id": "fu-84",
@@ -2710,10 +2710,10 @@
         "src/app/pipes/compact-number.pipe.ts",
         "src/app/pipes/compact-number.pipe.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-3 (inb_bda58806): the Smithing upgrade preview goes in a right-hand column beside the slot grid at 1280 px and wider. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-3. Source: docs/audit/2026-11/RANKED.md. Owner answer Q-3 (inb_bda58806): the Smithing upgrade preview goes in a right-hand column beside the slot grid at 1280 px and wider. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w18/fu-87."
     },
     {
       "id": "fu-96",
