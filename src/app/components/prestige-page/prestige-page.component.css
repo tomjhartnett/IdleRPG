@@ -294,3 +294,25 @@
 .option.needs-choice { border-color: #e0b040; }
 .active-badge { color: #6fcf6f; font-weight: 700; }
 .paragon-toggle { margin-left: 8px; }
+
+/* fu-88: compact header so tier option cards sit above the fold (AUD-M4) */
+.prestige-page { padding: var(--spacing-sm) var(--spacing-md); }
+.page-title { font-size: 1.4rem; margin: 0 0 var(--spacing-xs); }
+.prestige-xp-display { gap: var(--spacing-lg); margin-bottom: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-md); flex-wrap: wrap; }
+.xp-stat { flex-direction: row; gap: var(--spacing-sm); }
+.xp-stat .label { font-size: 0.85rem; }
+.xp-stat .value { font-size: 1.1rem; }
+.xp-stat .cur-icon { width: 20px; height: 20px; }
+.intro-wrap { margin-bottom: var(--spacing-xs); font-size: 0.85rem; }
+.intro { margin-bottom: var(--spacing-xs); }
+.status-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs) var(--spacing-md); margin-bottom: var(--spacing-xs); font-size: 0.85rem; }
+.status-row .active-bonuses, .status-row .pending-banner { margin: 0; padding: 2px var(--spacing-sm); }
+.path-detail { margin-top: var(--spacing-xs); padding: var(--spacing-sm) var(--spacing-md); }
+.detail-head { display: flex; align-items: center; gap: var(--spacing-md); flex-wrap: wrap; }
+.detail-head h2 { margin: 0; font-size: 1.05rem; }
+.detail-head .back-btn { margin: 0; padding: 2px var(--spacing-sm); }
+.path-xp-bar { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-xs) var(--spacing-sm); margin: var(--spacing-xs) 0; }
+.path-xp-bar .xp-info { margin: 0; gap: var(--spacing-md); }
+.path-xp-bar .unlock-tier-btn { width: auto; padding: 2px var(--spacing-md); }
+.tiers { gap: var(--spacing-sm); }
+.tier h4 { margin: 0 0 var(--spacing-xs); font-size: 1rem; }
