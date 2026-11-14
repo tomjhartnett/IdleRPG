@@ -1,5 +1,12 @@
 # Resume archive (older PM handoffs, newest first)
 
+## Handoff: stopped mid-w18 (context cap), 2026-11-14. (older)
+
+- Main: master = f009fff (fast_forward of wave/w17); gate 4ec85b3d EXIT 0 at 742ddf9. Station push of master failed (403).
+- wave/w18 held fu-79 (e8de2e9) and fu-90 (f1635d7); w18/fu-82 checked, w18/fu-86-88 and w18/fu-89-93 unverified; fu-80, fu-81, fu-83, fu-84, fu-87 approved, not started.
+- Later waves: w19 fu-85; w20 fu-92; w21 fu-91 + fu-94; w22 fu-95; w23 fu-97. fu-96 dropped.
+- Leftovers: branch check/w16-fix-check (keep); file .claude/worktrees/handoff-hv-1.md.
+
 
 
 ## Handoff: stopped mid-w17 (context cap), 2026-11-13. (older)

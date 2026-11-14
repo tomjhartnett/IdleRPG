@@ -5,24 +5,16 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## Stopped mid-w18 (context cap), 2026-11-14; w17 on master. START HERE
+## w18 complete on wave/w18, gate queued; w19/w20 lanes done, unmerged (2026-11-14). START HERE
 
-- **Main: master = f009fff** (fast_forward of wave/w17, approved; board + resume commit after it). Gate: run 4ec85b3d EXIT 0 at 742ddf9 (f009fff adds board-only commits). An earlier run, f617598a, gave EXIT 1 because slot-5 has no node_modules ('ng' not recognized); use slot-2/3/4 for gates. The station push of master FAILED (403, known station bug), so master is not on GitHub.
-- **Goals:** g-audit is done (doneCommit f009fff): docs/audit/2026-11 holds the a2-1..a2-6 reports plus RANKED.md (41 rows: P1 1, P2 20, P3 20; 19 batches = fu-79..fu-97). Q-1..Q-9 are answered by the owner (recorded in the task notes). Open: g-audit-fixes.
-- **Wave branch: wave/w18** (merge home slot-5, which has no node_modules). It holds fu-79 (e8de2e9) and fu-90 (f1635d7).
-  - Committed and owns-clean, NOT merged (stopped on the context cap, 2026-11-14):
-    - w18/fu-82 (2be5b6d + f13d6f3): checks PASSED (dev build OK, Karma 45 of 45 SUCCESS); merge it first.
-    - w18/fu-86-88 (e2b5f76, 5d9d3be): build and Karma returned empty output, so this is unverified. Rerun: `npx ng build --configuration development`, then `npx ng test --watch=false --browsers=ChromeHeadless --include='src/app/components/{relic-page,player-bestiary,prestige-page}/**/*.spec.ts'`.
-    - w18/fu-89-93 (13a8df8, d2e4bb4; checked out in slot-2): build OK (the inventory-slot NG8107 is gone). Karma returned empty output, so rerun `--include='src/app/components/{tooltip,inventory,inventory-slot}/**/*.spec.ts'`.
-    - All three change the UI, so they need before/after shots (review_shots) before ready-to-merge. fu-88: confirm the prestige options sit above the fold.
-  - Added to w18 by Jarvis (dec_f0074f7c), approved, not started: fu-80, fu-81, fu-83, fu-84, fu-87 (owner answers are in each task's notes).
-- **Next (fresh PM):**
-  1. Merge w18/fu-82 into wave/w18 (merge_lane in slot-5).
-  2. Launch the fu-86-88 and fu-89-93 checks, plus lanes for fu-80, fu-81, fu-83, fu-84 and fu-87, up to your pool share. The owner lifted the lag hold until about 09:35Z on 2026-11-14. slot-1 and slot-6 need `npm ci` first, one install at a time.
-  3. Take shots, gate wave/w18 in an installed slot, then report ready-to-merge.
-- **Later waves (approved):** w19 fu-85 (after fu-84); w20 fu-92 solo; w21 fu-91 + fu-94; w22 fu-95 solo (quiet machine); w23 fu-97 solo, last. fu-96 dropped (Q-1 chose desktop-only).
-- **Paused lanes:** none. **Ready-to-merge:** none.
-- **Carry list:** a2-1..a2-7 done (w17, on master).
-- **Slots:** slot-1 wave/w16 (merged, no node_modules), slot-2 w18/fu-89-93 (installed), slot-3 and slot-4 detached at wave/w18 (installed), slot-5 wave/w18 (merge home, no node_modules), slot-6 detached (no node_modules). All clean. No lane, background job or child process is running. No orphan folders, broken entries or locks.
-- **Leftovers:** branch check/w16-fix-check (parked task w16-fix-check; keep, ask before delete); file .claude/worktrees/handoff-hv-1.md. The station reads master's board, so lanes for w18-only tasks trip the owns-guard warning: check the diffs by hand.
+- **Main: master = f4f6fa3** (board-only commits on f009fff, the w17 fast-forward; gate 4ec85b3d EXIT 0 at 742ddf9). Station push of master failed earlier (403, station bug): master is not on GitHub.
+- **Wave branch: wave/w18** (merge home slot-5, no node_modules). All 12 w18 tasks merged: fu-79, fu-80 (0778747), fu-81 (9ebdbf2), fu-82 (2017916), fu-83 (586a478), fu-84 (e1f61d8), fu-86+fu-88 (78b9ec2), fu-87 (e48aaef), fu-89+fu-93 (5ea6da7), fu-90. Master merged in as 8ddae51 (so master is an ancestor for fast_forward). **Gate queued at 8ddae51 in slot-3** (detached; waiting behind jarvis gates for 60+ min). Board/resume-only commits after it (b262dce..) keep the gate. Board edits now go on wave/w18, NOT master (a master commit would break the fast-forward).
+- **On EXIT 0:** report ready-to-merge (main..wave/w18). Then cut wave/w19 from wave/w18, merge w19/fu-85 (185a86a); gate. Cut wave/w20 from wave/w19, merge w20/fu-92 (9c95357) then w20/fu-98 (5185bf7, built on fu-92); gate. Then start w21 fu-91 + fu-94 (after fu-85 merged).
+- **Lane branches done, unmerged:** w19/fu-85 (vault tidy + loadout model/save-field delete; owns extended by Jarvis; build OK, 85/85), w20/fu-92 (utils/rng.ts random(); 693/693), w20/fu-98 (approved dec_8ace8a1e; rest of Math.random; 482/529, 47 skipped).
+- **Shots:** in each slot's tools/audit/out/shots/<task>/ (git-ignored): slot-2 fu-89-93, fu-84, fu-83, fu-85; slot-3 fu-80; slot-4 fu-86-88, fu-87; slot-6 fu-81. PM opened at least one after shot per task. No .jarvis/ui.json, so review_shots is not available; lanes shoot with tools/audit/lib.mjs openGame.
+- **Later waves (approved):** w21 fu-91 + fu-94; w22 fu-95 solo (quiet machine); w23 fu-97 solo, last.
+- **Paused lanes:** none. **Ready-to-merge:** none yet (gate pending).
+- **Carry list:** w16-fix-check parked (branch check/w16-fix-check kept; delete needs the owner).
+- **Slots:** slot-1 detached e2a9cb7 (no node_modules: its npm ci was queued and never ran), slot-2 w19/fu-85, slot-3 detached 8ddae51 (gate), slot-4 w20/fu-98, slot-5 wave/w18 (merge home), slot-6 w18/fu-81. All clean.
+- **Leftovers:** branch check/w16-fix-check (keep); file .claude/worktrees/handoff-hv-1.md. Lanes cannot write handoff files outside their slot; their final report is the handoff. Shell redirects to files are refused for lanes: pipe through tail.
 
