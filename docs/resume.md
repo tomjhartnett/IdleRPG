@@ -7,9 +7,10 @@ itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and 
 
 ## Stopped after w21 + w23 part 1 gated; owner holds w18, fu-95, fu-97 part 2 (2026-11-14). START HERE
 
-- **Main: master = f4f6fa3** (board-only on f009fff, the w17 fast-forward; gate 4ec85b3d EXIT 0 at 742ddf9). Not on GitHub (station push 403 bug). Board and resume edits go on the newest wave branch (now wave/w23), NOT master.
-- **Merge order to master:** w18, then w19, then w21, then w23; each needs its own "merge approved for <w>" before fast_forward.
-  - **wave/w18** (088c6e3): gate 004e85d1 EXIT 0 at 8ddae51. Ready-to-merge reported; waits on the owner (inb_0080003f). dc3a7206 is a checker false positive (dec_ac36a594).
+- **Main: master = 088c6e3** (w18 fast-forward, 2026-11-14, owner inb_0080003f; gate 004e85d1 EXIT 0 at 8ddae51, board/resume-only since). Not on GitHub (station push 403 again). Board and resume edits go on the newest wave branch (now wave/w23), NOT master.
+- **Merge order to master:** w19, then w21, then w23; each needs its own "merge approved for <w>" before fast_forward.
+  - **wave/w18**: on master (088c6e3). Done.
+- **Session 2026-11-14 (later):** owner widened fu-97 owns (inb_fd15c1bc: + src/**, karma.conf.js); fu-95 closes with no code change, sizes recorded, fu-97 raises the style warning to 8 kB (inb_f0009cf6). fu-97 part 2 lane in slot-4.
   - **wave/w19** (from w18): fu-85, fu-92, fu-98. Gate c491033d EXIT 0 at 1825c51. Ready-to-merge reported; card after w18 is on master.
   - **wave/w21** (from w19): fu-94 (6aa596f), fu-91 (9967f2a). **Gate f9896ff6 EXIT 0 at e10ad6a.** Ready-to-merge reported against wave/w19; card after w19 is on master.
   - **wave/w23** (from w21 at 0241981): fu-97 part 1 (ESLint: angular-eslint 14.4.0, eslint 8, `lint` script + target) d5a5f18. **Gate 62c45bae EXIT 0 at d5a5f18.** Not reported ready: fu-97 is still running (part 2). `ng lint` = 16 errors in src (10 no-empty-lifecycle-method, 6 no-conflicting-lifecycle), not fixed (src not owned).
