@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { runSimulation } from '../../simulation/sim-engine';
 import { SimClass, SimResult } from '../../simulation/sim-types';
+import { random } from '../../utils/rng';
 
 export interface TestConfig {
   targetLevel: number;
@@ -91,7 +92,7 @@ export class DevPageComponent implements OnInit {
 
   randomizeSeed(): void {
     // Kept as an explicit action so a run is reproducible unless you ask otherwise.
-    this.config.rngSeed = Math.floor(Math.random() * 2_147_483_647);
+    this.config.rngSeed = Math.floor(random() * 2_147_483_647);
   }
 
   async runTests(): Promise<void> {

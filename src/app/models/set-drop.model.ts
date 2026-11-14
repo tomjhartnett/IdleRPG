@@ -7,6 +7,7 @@
  */
 
 import { ITEM_SETS, ItemSet } from './item-set.model';
+import { random } from '../utils/rng';
 
 export interface SetDropInfo {
   canDrop: boolean;
@@ -108,7 +109,7 @@ export function getSetForDrop(
   }
 
   // Random selection
-  return availableSets[Math.floor(Math.random() * availableSets.length)];
+  return availableSets[Math.floor(random() * availableSets.length)];
 }
 
 /**
@@ -122,11 +123,11 @@ export function getSlotForSetDrop(
   const unownedSlots = set.slots.filter(slot => !ownedSlots.includes(slot));
 
   if (unownedSlots.length > 0) {
-    return unownedSlots[Math.floor(Math.random() * unownedSlots.length)];
+    return unownedSlots[Math.floor(random() * unownedSlots.length)];
   }
 
   // If all owned, pick random slot (upgrade opportunity)
-  return set.slots[Math.floor(Math.random() * set.slots.length)];
+  return set.slots[Math.floor(random() * set.slots.length)];
 }
 
 /**

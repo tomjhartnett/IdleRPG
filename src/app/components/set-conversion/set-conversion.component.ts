@@ -7,6 +7,7 @@ import { ITEM_SETS, ItemSet, masteryMultiplier } from '../../models/item-set.mod
 import { SetMasteryService } from '../../services/set-mastery.service';
 import { Item } from '../../models/item.model';
 import { getSetItem, addOrUpgradeSetItem, swapSetItem, SET_ROLL_COST, listUnownedSetPieces, UnownedSetPiece, chooseSetRoll, makePieceAncient } from '../../models/set-vault.model';
+import { random } from '../../utils/rng';
 
 @Component({
   selector: 'app-set-conversion',
@@ -165,7 +166,7 @@ export class SetConversionComponent implements OnInit {
   }
 
   canRoll(): boolean {
-    return this.setTokens >= this.rollCost && chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets, Math.random, this.mastery.unlocked) !== null;
+    return this.setTokens >= this.rollCost && chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets, random, this.mastery.unlocked) !== null;
   }
 
   /**
@@ -174,7 +175,7 @@ export class SetConversionComponent implements OnInit {
    */
   rollPiece(): Item | null {
     if (!this.canRoll()) return null;
-    const roll = chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets, Math.random, this.mastery.unlocked);
+    const roll = chooseSetRoll(this.playerService.setVault, this.playerService.player.inventorySet.slots, this.availableSets, random, this.mastery.unlocked);
     if (!roll) return null;
     const pick = roll;
     const set = this.availableSets.find(s => s.id === pick.setId);

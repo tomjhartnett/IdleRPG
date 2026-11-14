@@ -5,6 +5,7 @@ import {Skill} from "./skill.model";
 import {rollCreature, zoneForLevel} from "../engine/zones";
 import {ClassId, ClassPassiveBonuses, abilitiesForClass, abilityRank, passiveBonuses} from "../engine/abilities";
 import {CLASS_SPREADS, ClassSpread} from "./class.model";
+import {random} from "../utils/rng";
 
 /**
  * Monster difficulty (PLAN.md D2), tuned with the balance report (docs/SIMULATION.md).
@@ -128,7 +129,7 @@ export abstract class Entity {
 
   takeDamage(dmg: number): number {
     let modifiedDmg = Math.round(dmg * (1.0 - this.DR));
-    if(Math.floor(Math.random() * 100) + 1 <= Math.floor(this.dodgeChance)) {
+    if(Math.floor(random() * 100) + 1 <= Math.floor(this.dodgeChance)) {
       modifiedDmg = 0;
     }
     if(this.currentHp - modifiedDmg < 0) {
@@ -443,13 +444,13 @@ export class Monster extends Entity {
 
   // generates a number from 0 to max
   getRandomInt(max: number): number {
-    return Math.floor(Math.random() * max);
+    return Math.floor(random() * max);
   }
 
   private generateName(): string {
     const prefix = Monster.prefixes[this.getRandomInt(Monster.prefixes.length)];
     // Creature names come from the zone roster for this level (D14).
-    const species = rollCreature(this.level, Math.random);
+    const species = rollCreature(this.level, random);
 
     // Guaranteed affix from the trackable list
     const suffixes = Object.keys(MONSTER_AFFIX_BONUSES);
