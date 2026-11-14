@@ -25,6 +25,14 @@ export async function newGame(page: Page, classIndex = 0): Promise<void> {
   await page.locator('app-header').waitFor();
 }
 
+/** Wait for n animation frames (default 4): lets frame-paced change detection (renderSoon) and layout land, instead of a fixed sleep. */
+export async function nextFrames(page: Page, n = 4): Promise<void> {
+  await page.evaluate((k) => new Promise<void>((res) => {
+    const step = (left: number) => (left <= 0 ? res() : requestAnimationFrame(() => step(left - 1)));
+    step(k);
+  }), n);
+}
+
 /** Skip every tutorial (two-step confirm). Safe if no tutorial is showing. */
 export async function skipTutorials(page: Page): Promise<void> {
   for (let i = 0; i < 4; i++) {
@@ -32,7 +40,7 @@ export async function skipTutorials(page: Page): Promise<void> {
     if (!(await skip.first().isVisible({ timeout: 1500 }).catch(() => false))) break;
     await skip.first().click();
     await page.getByRole('button', { name: /Click again/ }).first().click();
-    await page.waitForTimeout(300);
+    await nextFrames(page);
   }
 }
 
@@ -60,12 +68,13 @@ export async function startCombat(page: Page, speed = 5): Promise<void> {
   await disableTutorials(page);
   await page.waitForSelector('app-combat-page');
   await setSpeed(page, speed);
-  await page.waitForTimeout(500);
+  await expect.poll(() => phase(page)).not.toBe('');
+  await nextFrames(page);
 }
 
 export async function gotoPage(page: Page, label: string): Promise<void> {
   await page.locator(`app-header button[aria-label="${label}"]`).first().click();
-  await page.waitForTimeout(400);
+  await nextFrames(page);
 }
 
 export interface Rect { x: number; y: number; w: number; h: number }
@@ -99,5 +108,5 @@ export async function disableTutorials(page: Page): Promise<void> {
 export async function unlockAllFeatures(page: Page): Promise<void> {
   await page.waitForSelector('app-next-goal');
   await page.evaluate(`(() => { const c = window.ng.getComponent(document.querySelector('app-next-goal')); c.features.unlockAll(); c.refresh && c.refresh(); })()`);
-  await page.waitForTimeout(300);
+  await nextFrames(page);
 }

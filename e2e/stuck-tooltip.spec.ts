@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-import { startCombat } from './helpers';
+import { startCombat, nextFrames } from './helpers';
 
 // Repro for the owner's "stuck item tooltip" (goal g-stuck-tooltip, board task tt-1). Written against master e29d9c5, where
 // these tests are expected to FAIL for the focus paths. They stay as regression guards once tt-2..tt-5 land.
@@ -50,7 +50,7 @@ async function blurAndRefocus(page: Page): Promise<void> {
   } finally {
     await other.close();
   }
-  await page.waitForTimeout(300); // let Angular run change detection after the re-fired focusin
+  await nextFrames(page); // let Angular run change detection after the re-fired focusin
 }
 
 /** Make a reward on screen without fighting: halt combat in the "won" phase with a prize that differs from the equipped item. */
