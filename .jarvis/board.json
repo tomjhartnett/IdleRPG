@@ -2496,10 +2496,10 @@
         "src/app/components/tooltip/**",
         "src/app/components/inventory/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2. Checks passed (build EXIT 0, NG8107 gone; Karma 28/28 SUCCESS); shots tools/audit/out/shots/fu-89-93 in slot-2, PM opened after shots. Done: merged 5ea6da7 on wave/w18."
     },
     {
       "id": "fu-90",
@@ -2526,10 +2526,10 @@
         "src/app/components/inventory-slot/**",
         "docs/GAME_OVERVIEW.md"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2. Checks passed (build EXIT 0, NG8107 gone; Karma 28/28 SUCCESS); shots tools/audit/out/shots/fu-89-93 in slot-2, PM opened after shots. Done: merged 5ea6da7 on wave/w18."
     },
     {
       "id": "fu-92",
@@ -2676,10 +2676,10 @@
       "owns": [
         "src/app/components/set-conversion/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-6 (I3, I5 need no answer). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-6 (inb_83d7f880): a 2-3 column grid of set cards at wide widths, a 6-pip progress strip per header, a one-line toolbar for roll and help, one scroll area, the caret by the title, and Expand all / Collapse all. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261)."
+      "notes": "Held for the owner (dec_e49f9c8d): waits on owner questions; do not start. Owner question: Q-6 (I3, I5 need no answer). Source: docs/audit/2026-11/RANKED.md. Owner answer Q-6 (inb_83d7f880): a 2-3 column grid of set cards at wide widths, a 6-pip progress strip per header, a one-line toolbar for roll and help, one scroll area, the caret by the title, and Expand all / Collapse all. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-2, w18/fu-84."
     },
     {
       "id": "fu-85",
