@@ -2199,7 +2199,7 @@
       "after": [
         "hv-1"
       ],
-      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e. Owns + app.component.spec.ts (Jarvis dec_2fd1db13). Running slot-4, w16/hv-3. Done: 3ca72a4 on wave/w16 (anchor fix-up included). Combined check w16/fix-check 31b368d: unit 46 SUCCESS; hover-sweep 1920x1080 14 passed, 0 failed."
+      "notes": "Base master 5c80a8c. Sonnet medium. A missed mouseleave must never leave a tooltip following the mouse: on navigation, and on a pointermove whose target is outside the element that opened the tooltip, call clearTooltips. Exact rule from the hv-1 findings; failing unit spec first; the tt-4 blur/visibility/mouseout guards stay. Approved by Jarvis dec_7626583e. Owns + app.component.spec.ts (Jarvis dec_2fd1db13). Running slot-4, w16/hv-3. Done: 3ca72a4 on wave/w16 (anchor fix-up included). Combined check w16/fix-check 31b368d: unit 46 SUCCESS; hover-sweep 1920x1080 14 passed, 0 failed. Branch check/w16-fix-check (31b368d) parked, kept, not merged: scratch check merge of w16/hv-3+fu-77+fu-78 used for the combined unit+sweep check; its src/e2e content equals wave/w16 (git diff empty), it holds only its own merge commits, no needed work."
     },
     {
       "id": "hv-4",
