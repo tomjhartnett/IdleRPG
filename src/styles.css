@@ -419,7 +419,12 @@ html, body { max-width: 100%; }
 
 /* !important kept (as in the 900 px layout block above): needed to beat component-scoped rules, which a global sheet cannot out-rank by specificity. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Desktop is a single screen: panels scroll inside themselves. Transient effects (floating
@@ -434,14 +439,19 @@ html, body { max-width: 100%; }
 
 /* fu-24 (B20, Q-1 option b): under 900 px the single-screen layout cannot fit, so show a notice
    instead of a broken page (owner-accepted threshold, Q-1 b). */
+/* fu-83 (Q-1): under 900 px only the game is gated. The main menu (save slots, export, import)
+   stays usable, with the notice and a landscape hint above it. */
 @media (max-width: 899px) {
-  :root app-root { display: none; }
+  html, body { height: auto; overflow: auto; }
+  app-root .game-container,
+  app-root app-tutorial-overlay,
+  app-root app-feature-unlock-notification { display: none !important; }
   body::before {
-    content: "This game needs a wider window. Please widen the window or use a larger screen (at least 900 px).";
+    content: "This game needs a wider window to play (at least 900 px). You can still manage your saves below: export, import and delete. On a phone, try landscape.";
     display: block;
-    padding: 32px 20px;
+    padding: 20px;
     text-align: center;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.5;
     color: var(--text-primary, #fff);
   }

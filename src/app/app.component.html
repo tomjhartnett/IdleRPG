@@ -21,13 +21,15 @@
     [mouseY]="mouseY">
   </app-tooltip>
 
+  <!-- AUD-J5: the page h1 comes first in DOM order, before the stat headings in the aside. -->
+  <h1 class="visually-hidden">{{ pageHeading }}</h1>
+
   <div class="columns">
     <aside class="inventory" aria-label="Character and inventory">
       <app-player-stats></app-player-stats>
       <app-inventory></app-inventory>
     </aside>
     <main class="rest" id="main-content">
-      <h1 class="visually-hidden">{{ pageHeading }}</h1>
       <!-- Combat Page -->
       <app-combat-page *ngIf="currentPage==='home'" [mouseX]="mouseX" [mouseY]="mouseY" (navigate)="goToPage($event)"></app-combat-page>
 
