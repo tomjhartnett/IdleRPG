@@ -2438,10 +2438,10 @@
         "tools/audit/lib.mjs",
         "docs/audit/2026-11/a2-5/drivers/d.mjs"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Running slot-3, w18/fu-79: committed 5b3dd77 (owns-clean), checks not run (pool full during the w17 gate); check lane before merge. Check lane (Haiku) running in slot-3. Checks still not run (lag hold)."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Running slot-3, w18/fu-79: committed 5b3dd77 (owns-clean), checks not run (pool full during the w17 gate); check lane before merge. Check lane (Haiku) running in slot-3. Checks still not run (lag hold). Checks passed (build EXIT 0, t.mjs sets ok + narrow ok 390, d.mjs EXIT 0). Done: 5b3dd77 merged e8de2e9 on wave/w18."
     },
     {
       "id": "fu-82",
@@ -2493,10 +2493,10 @@
         "src/app/components/tooltip/**",
         "src/app/components/inventory/**"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Committed 13a8df8 on w18/fu-89-93 (slot-2), owns-clean; checks not run (lag hold)."
     },
     {
       "id": "fu-90",
@@ -2523,10 +2523,10 @@
         "src/app/components/inventory-slot/**",
         "docs/GAME_OVERVIEW.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Committed d2e4bb4 on w18/fu-89-93, owns-clean; checks not run (lag hold). Skipped CSS budget/unused-file parts of #38/#92 (outside owns)."
     },
     {
       "id": "fu-92",
