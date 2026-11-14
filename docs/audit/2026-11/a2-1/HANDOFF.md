@@ -1,6 +1,7 @@
 # Handoff a2-1
-- Built: README stub only (Part 3 lists everything). Branch w16/a2-1 in slot-4, npm ci done.
-- Issues: `npx ng build` blocked twice by station hook "pool full, lag hold (CPU 99%, then 97%)". Not retried.
-- Touched outside paths: none.
-- Not done: whole audit. Next: after "[station] lag hold cleared", in slot-4 run `npx ng build --configuration development --output-path tools/audit/out/dist`, then the drivers (raw viewports [390,844], [2560,1440]).
-- Test state: nothing run. No browsers or servers started.
+- Built: dev build done (tools/audit/out/dist, ignored). Driver tools/audit/out/a2-1/a.mjs ran menu/import/delete/export/class-select at 5 viewports. README holds partial Part 1, 2 findings, Part 3.
+- Stopped: at coordinator request (hover lane needs the heavy lease). No browsers or servers left running.
+- Issues: 390x844 menu and class cards measured zero rects (unverified, maybe real); view shots in tools/audit/out/a2-1/a/ first.
+- Outside my paths: none.
+- Next: rerun a second driver for header/nav (unlocked/late), tutorials (fresh), settings, welcome-back, banners, then fill Part 1 rest. Raw viewports [390,844], [2560,1440]. The dist build is reusable if src is unchanged.
+- Test state: nothing else run; gate not run.
