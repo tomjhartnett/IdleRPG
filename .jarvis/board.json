@@ -2557,10 +2557,10 @@
       "owns": [
         "e2e/**"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w21/fu-91 from wave/w19. Launch refused by lag hold (CPU 97%); next on lag hold cleared, slot-4. Committed b6ae0a6 on w21/fu-91 (slot-4): 23 waitForTimeout -> nextFrames helper + 2 condition waits; e2e NOT run (pool full, lag). Check lane next: layout+stuck-tooltip then hover-sweep at 1280x720, workers=1. Check lane refused by lag hold (no run); playwright config starts its own ng serve. Rerun on lag clear. Check: layout+stuck-tooltip 1280x720 19 passed, 4 skipped, 0 failed; hover-sweep runs only on 1920x1080, rerun there pending (lag).",
+      "notes": "Approved by Jarvis dec_e49f9c8d: after the UI batches. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w21/fu-91 from wave/w19. Launch refused by lag hold (CPU 97%); next on lag hold cleared, slot-4. Committed b6ae0a6 on w21/fu-91 (slot-4): 23 waitForTimeout -> nextFrames helper + 2 condition waits; e2e NOT run (pool full, lag). Check lane next: layout+stuck-tooltip then hover-sweep at 1280x720, workers=1. Check lane refused by lag hold (no run); playwright config starts its own ng serve. Rerun on lag clear. Check: layout+stuck-tooltip 1280x720 19 passed, 4 skipped, 0 failed; hover-sweep runs only on 1920x1080, rerun there pending (lag). Fix 94fbf1c: test 12 changePage(sets) (skills locked on new game), hoverUntilTip for setup hovers in 01/06/07/11/13. hover-sweep 1920x1080 14/14 pass, 0 flaky (3.6m; was 8.2m with 2 fails). Done: merged 9967f2a on wave/w21.",
       "after": [
         "fu-80",
         "fu-81",
