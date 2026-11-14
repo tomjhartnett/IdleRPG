@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-import { startCombat, setFast } from './helpers';
+import { startCombat, setFast, nextFrames } from './helpers';
 
 // hv-1 (goal g-hover-focus, owner bug og_4d645320): hover sweep over every item-tooltip owner and every path that could
 // leave an item tooltip on screen with nothing hovered. Each path is its own test so failures list one by one.
@@ -33,7 +33,7 @@ async function visibleTips(page: Page): Promise<string[]> {
 }
 
 async function expectNoTips(page: Page, why: string, soft = false): Promise<void> {
-  await page.waitForTimeout(250); // let the frame-paced change detection (fu-68 renderSoon) land
+  await nextFrames(page, 8); // let the frame-paced change detection (fu-68 renderSoon) land
   const e = soft ? expect.configure({ soft: true }) : expect;
   await e.poll(() => visibleTips(page), { message: why, timeout: 1_500 }).toEqual([]);
 }
@@ -57,7 +57,7 @@ async function hoverUntilTip(page: Page, name: string): Promise<void> {
 }
 
 async function expectOnlyTip(page: Page, name: string, why: string): Promise<void> {
-  await page.waitForTimeout(250);
+  await nextFrames(page, 8);
   await expect
     .poll(async () => { const t = await visibleTips(page); return t.length === 1 && t[0].includes(name) ? 'ok' : t.join(' | ') || '(none)'; }, { message: why, timeout: 1_500 })
     .toBe('ok');
@@ -84,7 +84,7 @@ async function blurAndRefocus(page: Page, whileBlurred?: () => Promise<void>): P
   } finally {
     await other.close();
   }
-  await page.waitForTimeout(300);
+  await nextFrames(page, 8);
 }
 
 const PMS = `window.ng.getComponent(document.querySelector('app-inventory')).playerManagementService`;
@@ -100,7 +100,7 @@ async function seedItems(page: Page, slots: string[]): Promise<void> {
     }
     pms.playerSet.updateObservable.next(true);
   }, [PMS, slots] as const);
-  await page.waitForTimeout(200);
+  await nextFrames(page, 8);
 }
 
 const slotEl = (page: Page, name: string) => page.locator('app-inventory app-inventory-slot').nth(SLOT_INDEX[name]);
@@ -182,7 +182,7 @@ test('04 reward box: click, a key press, pointer away, blur and refocus; then ho
   await page.mouse.move(EMPTY.x - 3, EMPTY.y - 3);
   await expectNoTips(page, 'no reward tooltip after refocus with nothing hovered; ' + (await focusInfo(page)), true);
   await slotEl(page, 'Chest').hover();
-  await page.waitForTimeout(300);
+  await nextFrames(page, 8);
   expect.soft(await visibleTips(page), 'only the hovered inventory item shows a tooltip').toEqual(['global:Sweep Chest Zq']);
   await page.mouse.move(EMPTY.x, EMPTY.y);
   await expectNoTips(page, 'still none after hovering another item and leaving it');
@@ -296,7 +296,7 @@ test('12 combat page destroyed under a hovered reward box (route change and back
   await page.locator('app-player-info-panel .item-box').first().hover();
   await expectOnlyTip(page, 'Reward Blade', 'hovered reward');
   await page.evaluate(`window.ng.getComponent(document.querySelector('app-root')).changePage('skills')`);
-  await page.waitForTimeout(300);
+  await page.waitForSelector('app-combat-page', { state: 'detached' });
   await page.evaluate(`window.ng.getComponent(document.querySelector('app-root')).changePage('home')`);
   await page.waitForSelector('app-combat-page');
   await page.mouse.move(EMPTY.x, EMPTY.y);
@@ -332,15 +332,15 @@ test('14 Fast 5x with the loop running: hover sweep across inventory and reward 
     const box = page.locator('app-player-info-panel .item-box').first();
     if (i % 2 === 0 && (await box.isVisible())) {
       await box.hover({ timeout: 1_000 }).catch(() => undefined);
-      await page.waitForTimeout(400 + (i % 5) * 300); // stay put while the next fight may start under the pointer
+      await nextFrames(page, 24 + (i % 5) * 18); // stay put while the next fight may start under the pointer
     } else {
       await slotEl(page, ['Head', 'Chest', 'Neck'][i % 3]).hover({ timeout: 1_000 }).catch(() => undefined);
-      await page.waitForTimeout(300);
+      await nextFrames(page, 8);
       const t = await visibleTips(page);
       if (t.length > 1) bad.push(`#${i} hovering a slot shows ${t.length} tooltips: ${t.join(' | ')}`);
     }
     await page.mouse.move(EMPTY.x - (i % 7), EMPTY.y - (i % 5));
-    await page.waitForTimeout(300);
+    await nextFrames(page, 8);
     const t = await visibleTips(page);
     if (t.length) bad.push(`#${i} nothing hovered but visible: ${t.join(' | ')}`);
   }

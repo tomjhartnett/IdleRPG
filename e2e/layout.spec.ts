@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
-import { unlockAllFeatures, skipTutorials, startCombat, waitForPhase, phase, setSpeed, gotoPage, regionRects, REGIONS, Rect } from './helpers';
+import { unlockAllFeatures, skipTutorials, startCombat, waitForPhase, phase, setSpeed, gotoPage, regionRects, REGIONS, Rect, nextFrames } from './helpers';
 
 const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline', 'master-rects.json'), 'utf8'));
 
@@ -46,7 +46,7 @@ test.describe('no page scroll', () => {
   test('combat screen, out of combat (prize / recovering)', async ({ page }) => {
     await setSpeed(page, 5);
     await waitForPhase(page, ['won', 'recovering', 'awaitingLoot']);
-    await page.waitForTimeout(300);
+    await nextFrames(page, 8);
     expectNoPageScroll(await pageOverflow(page));
   });
 
@@ -109,7 +109,7 @@ for (const unlocked of [false, true]) test(`no layout shift between fighting, wo
   const end = Date.now() + 20_000;
   while (Date.now() < end) {
     samples.push({ phase: await phase(page), rects: await regionRects(page) });
-    await page.waitForTimeout(150);
+    await nextFrames(page, 9);
   }
   const phases = Array.from(new Set(samples.map(s => s.phase)));
   const watched = ['stats', 'inventory', 'prize', 'combatArea', 'playerPortrait', 'monsterPortrait', 'combatLog', 'encounter'];
@@ -176,7 +176,7 @@ test('quest / goal text is readable and on screen', async ({ page }) => {
 
 test('long bounty and goal text stays one line, ellipsised, titled, on screen', async ({ page }) => {
   await page.evaluate(`(() => { const c = ${NG}; const b = c.bounty.all[0]; b.description = '${LONG}'; b.progress = b.target; b.claimed = false; c.refresh(); })()`);
-  await page.waitForTimeout(400);
+  await nextFrames(page, 8);
   const r = await page.evaluate(() => {
     const h = document.querySelector('.header-container') as HTMLElement;
     const t = document.querySelector('app-next-goal .goal-text') as HTMLElement | null;
@@ -204,7 +204,8 @@ test('long bounty and goal text stays one line, ellipsised, titled, on screen', 
   // the same long text inside the Journal bounty card must stay inside the viewport
   await skipTutorials(page); // a late tutorial overlay would intercept the click
   await page.locator('app-header button[aria-label*="Journal"]').first().click();
-  await page.waitForTimeout(500);
+  await page.locator('.bounty .b-title').first().waitFor();
+  await nextFrames(page, 4);
   const j = await page.evaluate(() => {
     const t = document.querySelector('.bounty .b-title') as HTMLElement | null;
     const bar = document.querySelector('.bounty .bar') as HTMLElement | null;
@@ -247,7 +248,7 @@ for (const unlocked of [false, true]) test(`combat log has a fixed height and sc
     expect(s.logH, 'combat log height changed as lines were added').toBe(first.logH);
     expect(JSON.stringify(s.others), 'a region moved while the log grew').toBe(JSON.stringify(first.others));
     expect(s.pageScroll, 'page gained scroll as log grew').toBeLessThanOrEqual(1);
-    await page.waitForTimeout(200);
+    await nextFrames(page, 12);
   }
   expect(maxLines).toBeGreaterThan(first.lines - 1);
 });
@@ -255,7 +256,7 @@ for (const unlocked of [false, true]) test(`combat log has a fixed height and sc
 test('placement stays close to master', async ({ page }) => {
   await setSpeed(page, 1);
   await waitForPhase(page, 'fighting');
-  await page.waitForTimeout(500);
+  await nextFrames(page, 8);
   const key = test.info().project.name;
   const vp = page.viewportSize()!;
   const master = baseline[key].rects as Record<string, Rect | null>;
