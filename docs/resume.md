@@ -5,16 +5,18 @@ Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only i
 itself: the PM copies its output to `.jarvis/gate.log` ending `EXIT <code>` and appends a line to
 `.jarvis/gate-history.log` (both git-ignored).
 
-## w18 complete on wave/w18, gate queued; w19/w20 lanes done, unmerged (2026-11-14). START HERE
+## w18 + w19 ready-to-merge (owner), w21 gate queued, fu-95 parked on owner (2026-11-14). START HERE
 
-- **Main: master = f4f6fa3** (board-only commits on f009fff, the w17 fast-forward; gate 4ec85b3d EXIT 0 at 742ddf9). Station push of master failed earlier (403, station bug): master is not on GitHub.
-- **Wave branch: wave/w18** (merge home slot-5, no node_modules). All 12 w18 tasks merged: fu-79, fu-80 (0778747), fu-81 (9ebdbf2), fu-82 (2017916), fu-83 (586a478), fu-84 (e1f61d8), fu-86+fu-88 (78b9ec2), fu-87 (e48aaef), fu-89+fu-93 (5ea6da7), fu-90. Master merged in as 8ddae51 (so master is an ancestor for fast_forward). **Gate queued at 8ddae51 in slot-3** (detached; waiting behind jarvis gates for 60+ min). Board/resume-only commits after it (b262dce..) keep the gate. Board edits now go on wave/w18, NOT master (a master commit would break the fast-forward).
-- **On EXIT 0:** report ready-to-merge (main..wave/w18). Then cut wave/w19 from wave/w18, merge w19/fu-85 (185a86a); gate. Cut wave/w20 from wave/w19, merge w20/fu-92 (9c95357) then w20/fu-98 (5185bf7, built on fu-92); gate. Then start w21 fu-91 + fu-94 (after fu-85 merged).
-- **Lane branches done, unmerged:** w19/fu-85 (vault tidy + loadout model/save-field delete; owns extended by Jarvis; build OK, 85/85), w20/fu-92 (utils/rng.ts random(); 693/693), w20/fu-98 (approved dec_8ace8a1e; rest of Math.random; 482/529, 47 skipped).
-- **Shots:** in each slot's tools/audit/out/shots/<task>/ (git-ignored): slot-2 fu-89-93, fu-84, fu-83, fu-85; slot-3 fu-80; slot-4 fu-86-88, fu-87; slot-6 fu-81. PM opened at least one after shot per task. No .jarvis/ui.json, so review_shots is not available; lanes shoot with tools/audit/lib.mjs openGame.
-- **Later waves (approved):** w21 fu-91 + fu-94; w22 fu-95 solo (quiet machine); w23 fu-97 solo, last.
-- **Paused lanes:** none. **Ready-to-merge:** none yet (gate pending).
-- **Carry list:** w16-fix-check parked (branch check/w16-fix-check kept; delete needs the owner).
-- **Slots:** slot-1 detached e2a9cb7 (no node_modules: its npm ci was queued and never ran), slot-2 w19/fu-85, slot-3 detached 8ddae51 (gate), slot-4 w20/fu-98, slot-5 wave/w18 (merge home), slot-6 w18/fu-81. All clean.
+- **Main: master = f4f6fa3** (board-only commits on f009fff, the w17 fast-forward; gate 4ec85b3d EXIT 0 at 742ddf9). Not on GitHub (station push 403 bug). Board edits go on the newest wave branch, NOT master (a master commit would break the fast-forwards); the station reads master's board, so it shows stale statuses until master moves.
+- **wave/w18** (head 088c6e3): fu-79, fu-80, fu-81, fu-82, fu-83, fu-84, fu-86, fu-87, fu-88, fu-89, fu-90, fu-93. Gate 004e85d1 EXIT 0 at 8ddae51 (later commits board/resume only). Ready-to-merge reported; merge waits on the owner (inb_0080003f). check_wave_done item dc3a7206 is a false positive (dec_ac36a594).
+- **wave/w19** (cut from wave/w18; gated head 1825c51, board-only after): fu-85 (e3bfc7d), fu-92 + fu-98 (6ad6107; planned w20 folded in). Gate c491033d EXIT 0 at 1825c51. Ready-to-merge reported; Jarvis files its card after w18 is on master.
+- **wave/w21** (cut from wave/w19; merge home slot-5): fu-94 (6aa596f; touched specs 143/143, build OK; full run cut at 1032/1505, no failures), fu-91 (9967f2a; e2e layout+stuck-tooltip 1280 19 pass/4 skip, hover-sweep 1920 14/14). **Gate queued at e10ad6a in slot-3** (board/resume commits after it keep the gate). On EXIT 0: report ready-to-merge (against wave/w19 until w19 is on master).
+- **fu-95 (w22) parked:** owner decides scope (inb_f0009cf6). Branch w22/fu-95 = 1b9e57a (comment/whitespace strip): do NOT merge. Prod build at wave/w21: 11 component CSS over the 4 kB warning (max prestige-page 7.30 kB), none over 8 kB; no safe OnPush candidate. Recommended: close fu-95, fu-97 raises the warning to 8 kB.
+- **fu-97 (w23):** approved, waits on fu-95 (after). Owns package.json, lockfile, angular.json, tsconfig*, .eslintrc.json. npm install in a lane = one queued install.
+- **Order of merges to master:** w18, then w19, then w21 (each fast_forward on its own approval).
+- **Paused lanes:** none. **Running:** nothing (no lane, no background job).
+- **Carry list:** w16-fix-check parked (branch check/w16-fix-check kept; delete needs the owner). fu-95 parked (owner). fu-97 approved, not started.
+- **Slots (all clean):** slot-1 detached e2a9cb7 (no node_modules), slot-2 w22/fu-95 (1b9e57a), slot-3 detached e10ad6a (gate), slot-4 w21/fu-91, slot-5 wave/w21 (merge home, no node_modules), slot-6 w18/fu-81. Lane shells may start in the PM's cwd: briefs say "prefix every command with cd <slot>".
+- **Shots:** each slot's tools/audit/out/shots/<task>/ (git-ignored). No .jarvis/ui.json, so no review_shots; lanes shoot with tools/audit/lib.mjs openGame.
 - **Leftovers:** branch check/w16-fix-check (keep); file .claude/worktrees/handoff-hv-1.md. Lanes cannot write handoff files outside their slot; their final report is the handoff. Shell redirects to files are refused for lanes: pipe through tail.
 

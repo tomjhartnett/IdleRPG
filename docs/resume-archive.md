@@ -1,5 +1,9 @@
 # Resume archive (older PM handoffs, newest first)
 
+## Handoff: w18 complete on wave/w18, gate queued (2026-11-14). (older)
+
+- Main f4f6fa3. wave/w18 held all 12 w18 tasks; gate queued at 8ddae51 (later passed: 004e85d1 EXIT 0). w19/fu-85, w20/fu-92, w20/fu-98 lane branches done, unmerged at the time.
+
 ## Handoff: stopped mid-w18 (context cap), 2026-11-14. (older)
 
 - Main: master = f009fff (fast_forward of wave/w17); gate 4ec85b3d EXIT 0 at 742ddf9. Station push of master failed (403).
