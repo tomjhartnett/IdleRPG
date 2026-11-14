@@ -43,7 +43,7 @@ export class SmithingComponent {
    * 100ms). Tracking rows and slots by position keeps the DOM stable, so slots stop flickering
    * and clicks land.
    */
-  trackByIndex(index: number): number {
+  trackByIndex(index: number, _item?: unknown): number {
     return index;
   }
 

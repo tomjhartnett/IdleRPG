@@ -80,7 +80,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('document:keydown.enter', ['$event'])
-  onEnterKey(event: KeyboardEvent): void {
+  onEnterKey(event: Event): void {
     if (this.currentTutorial) {
       event.preventDefault();
       this.next();
@@ -88,7 +88,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('document:keydown.escape', ['$event'])
-  onEscapeKey(event: KeyboardEvent): void {
+  onEscapeKey(event: Event): void {
     if (this.currentTutorial && this.currentTutorial.skippable) {
       event.preventDefault();
       this.skip();
@@ -96,7 +96,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('document:keydown.shift.escape', ['$event'])
-  onShiftEscapeKey(event: KeyboardEvent): void {
+  onShiftEscapeKey(event: Event): void {
     if (this.currentTutorial) {
       event.preventDefault();
       this.skipAll();
