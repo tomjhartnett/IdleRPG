@@ -40,6 +40,14 @@ export class SetConversionComponent implements OnInit {
     if (!this.expanded.delete(setId)) this.expanded.add(setId);
   }
 
+  expandAll(): void { this.availableSets.forEach(s => this.expanded.add(s.id)); }
+  collapseAll(): void { this.expanded.clear(); }
+
+  /** First bonus tier not yet active for the set, or null when all are on. */
+  nextBonus(setId: string): { description: string; isActive: boolean; pieces: number } | null {
+    return this.getSetBonusInfo(setId).find(b => !b.isActive) ?? null;
+  }
+
   /** Tokens still needed for a roll (0 when affordable). */
   get rollShortfall(): number { return Math.max(0, this.rollCost - this.setTokens); }
 

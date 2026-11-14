@@ -173,6 +173,24 @@ function validateChecksum(data: SaveData): boolean {
 }
 
 /** Returns an error message when the parsed value is not a usable save, otherwise null. */
+/**
+ * Check import text (size, JSON, shape, checksum) without writing anything. Returns an error
+ * message, or null when the text is a valid save. The menu uses it to validate BEFORE asking to replace.
+ */
+export function checkImportText(text: string): string | null {
+  if (typeof text !== 'string' || text.length > MAX_IMPORT_BYTES) return 'That file is too large to be a save.';
+  let data: any;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return 'That file is not valid JSON.';
+  }
+  const shapeError = validateSaveShape(data);
+  if (shapeError) return shapeError;
+  if (!validateChecksum(data)) return 'The save failed its integrity check and may be damaged or edited.';
+  return null;
+}
+
 export function validateSaveShape(data: any): string | null {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return 'Save file is not a JSON object.';
   if (!data.player || typeof data.player !== 'object') return 'Save file has no player data.';

@@ -1,4 +1,4 @@
-import { SaveLoadService, SaveData, CURRENT_VERSION, MAX_IMPORT_BYTES, validateSaveShape, migrateSave } from './save-load.service';
+import { SaveLoadService, SaveData, CURRENT_VERSION, MAX_IMPORT_BYTES, validateSaveShape, migrateSave, checkImportText } from './save-load.service';
 
 /** Minimal concrete service so the load/import path can be tested without the game services. */
 class TestSaveLoad extends SaveLoadService {
@@ -143,6 +143,13 @@ describe('SaveLoadService', () => {
     it('accepts a valid save and round-trips it', () => {
       expect(svc.importSaveText(JSON.stringify(makeSave()), 3)).toEqual({ ok: true });
       expect(svc.load(3)?.totalKills).toBe(9);
+    });
+
+    it('checkImportText validates without writing (AUD-S4)', () => {
+      expect(checkImportText('{"x":1}')).not.toBeNull();
+      expect(checkImportText('not json')).toContain('not valid JSON');
+      expect(checkImportText(JSON.stringify(makeSave()))).toBeNull();
+      expect(svc.load(0)).toBeNull();
     });
 
     it('refuses oversized text and files before reading them', async () => {

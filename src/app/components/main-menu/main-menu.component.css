@@ -46,6 +46,11 @@
 .damaged-title { color: var(--danger); font-weight: bold }
 .damaged-hint, .slot-notice { color: var(--text-secondary); font-size: 0.9em }
 .slot-notice.error { color: var(--danger) }
+@media (max-width: 600px) {
+  .main-menu { padding: 8px }
+  .menu-container { padding: 20px 14px }
+  .game-title { font-size: 34px; margin-bottom: 20px }
+}
 .class-playstyle { font-size: 0.9rem; opacity: 0.9; margin: 0 0 8px }
 .class-spread, .class-passive { font-size: 0.85rem; margin: 4px 0 }
 .class-skills h3 { margin: 8px 0 4px; font-size: 1rem }
