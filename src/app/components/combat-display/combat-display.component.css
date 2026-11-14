@@ -10,7 +10,8 @@
 }
 
 /* Anchored to the container bottom (over the filter row) so it never reaches the name heads or the log at any card height */
-.fx-banner { position: absolute; bottom: 8px; left: 0; right: 0; z-index: 10; pointer-events: none; }
+/* fu-82 (AUD-S2): sits above the filter row (over the log), so it hides neither the priority controls nor the name heads */
+.fx-banner { position: absolute; bottom: 96px; left: 0; right: 0; z-index: 10; pointer-events: none; }
 
 .gate-banner {
   position: absolute; top: 4px; left: 50%; transform: translateX(-50%); z-index: 9;

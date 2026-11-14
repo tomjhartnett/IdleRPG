@@ -39,10 +39,22 @@ export class TooltipComponent implements OnInit, AfterViewChecked {
   @Input() compare = true;
 
   /** Stat deltas of the hovered item versus the item worn in the same slot (empty when it is the worn item). */
-  get comparison(): {stat: string, delta: number}[] {
-    if (!this.compare || !this.item) return [];
+  /** The item worn in the hovered item's slot, when a comparison applies (undefined for the worn item itself). */
+  get wornItem(): Item | undefined {
+    if (!this.compare || !this.item) return undefined;
     const worn = this.playerService?.playerSet?.slots.get(this.item.slot);
-    if (!worn || worn === this.item) return [];
+    return worn && worn !== this.item ? worn : undefined;
+  }
+
+  /** True when nothing is worn in this slot, so the hovered item is a pure gain. */
+  get slotEmpty(): boolean {
+    if (!this.compare || !this.item) return false;
+    return !this.playerService?.playerSet?.slots.get(this.item.slot);
+  }
+
+  get comparison(): {stat: string, delta: number}[] {
+    const worn = this.wornItem;
+    if (!worn) return [];
     return COMPARE_STATS
       .map(stat => ({stat, delta: Math.round(this.item.getStatValue(stat) - worn.getStatValue(stat))}))
       .filter(d => d.delta !== 0);

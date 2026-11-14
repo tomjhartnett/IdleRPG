@@ -19,7 +19,7 @@ try {
   console.log('combat behind dialog', h1, '=>', h2);
   await g.page.keyboard.press('Escape'); await sleep(400);
   console.log('after Esc dialog still', await g.ev(`!!document.querySelector('[role=dialog]')`));
-  await g.page.getByRole('button', { name: 'Not yet' }).click(); await sleep(300);
+  if (await g.page.locator('[role=dialog]').count()) { await g.page.getByRole('button', { name: 'Not yet' }).click(); await sleep(300); }
   console.log('after Not yet dialog', await g.ev(`!!document.querySelector('[role=dialog]')`), 'focus', await g.ev(`document.activeElement.tagName+' '+(document.activeElement.className||'')`));
   // item slot: click once and hover/focus tooltip, count tab stops of 14 slots
   console.log('slots', await g.ev(`document.querySelectorAll('.slot').length+' slots, tabbable '+[...document.querySelectorAll('.slot')].filter(s=>s.tabIndex>=0).length+', role='+document.querySelector('.slot')?.getAttribute('role')+', aria-label='+(document.querySelector('.slot')?.getAttribute('aria-label')||'').slice(0,60)`));

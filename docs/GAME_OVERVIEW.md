@@ -139,7 +139,7 @@ Main Hand is replaced only when the new weapon's DPS clearly beats the current o
 ## 7. Smithing (level 50)
 
 Reinforce equipped items (+10% stats per level) with x10 and Max buttons and a preview of stat and EHP gain. Cost from `engine/economy.ts`: `ceil(itemLevel x 20 x (n+1) x prestige multiplier)` for reinforcement n to n+1. Reinforcing plays the reforge clang.
-**Carry-over:** when auto-equip replaces an item in the same slot, the reinforcement level carries to the new item.
+**Carry-over:** when auto-equip replaces an item in the same slot, the reinforcement level carries to the new item (`LootRouterService.equip`, owner Q-23 (a)); the drop is scored at the replaced item's level so the comparison is like for like.
 Prestige can discount smithing cost.
 
 ## 8. Relics (level 25)
