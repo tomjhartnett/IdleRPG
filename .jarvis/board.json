@@ -2543,7 +2543,7 @@
       "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w20/fu-92 from w19/fu-85 (185a86a).",
+      "notes": "Approved by Jarvis dec_e49f9c8d: solo wave after B3 (fu-81), B5 (fu-83), B12 (fu-90) land. Source: docs/audit/2026-11/RANKED.md. Placed and approved by Jarvis (dec_f0074f7c, dec_b04ad261). 2026-11-14: running in slot-4, w20/fu-92 from w19/fu-85 (185a86a). Lane done 9c95357 on w20/fu-92: utils/rng.ts random(), 13 files; build OK, Karma services/engine/utils 693/693. Hits outside owns go to fu-98.",
       "after": [
         "fu-81",
         "fu-83",
@@ -2767,6 +2767,29 @@
       "status": "parked",
       "proposedBy": "pm",
       "notes": "Branch check/w16-fix-check (31b368d) is parked, kept and not merged. It was a scratch merge of w16/hv-3, fu-77 and fu-78, used only for the combined w16 unit and hover-sweep check. Its src and e2e content equals wave/w16 (empty git diff), and it holds only its own merge commits, so there is no work to merge. Kept, not deleted: deleting it needs the owner. Also recorded on hv-3."
+    },
+    {
+      "id": "fu-98",
+      "waveId": "w20",
+      "title": "Route the remaining Math.random calls (models, data, set-conversion, dev page, simulation) through utils/rng",
+      "owns": [
+        "src/app/models/bounty.model.ts",
+        "src/app/models/entity.model.ts",
+        "src/app/models/item-set.model.ts",
+        "src/app/models/set-drop.model.ts",
+        "src/app/models/set-vault.model.ts",
+        "src/app/data/art.ts",
+        "src/app/components/set-conversion/set-conversion.component.ts",
+        "src/app/components/dev-page/dev-page.component.ts",
+        "src/app/simulation/sim-engine.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "Follow-up of fu-92 (AUD-K3): ~18 Math.random hits outside fu-92 owns. Proposed 2026-11-14.",
+      "after": [
+        "fu-92"
+      ],
+      "goalId": "g-audit-fixes"
     }
   ]
 }
