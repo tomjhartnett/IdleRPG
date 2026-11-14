@@ -2458,10 +2458,10 @@
         "src/app/components/encounter-panel/**",
         "src/app/components/item-filter/**"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Checks passed (dev build OK, Karma 45/45). Done: merged 2017916 on wave/w18 (shots still to take before ready-to-merge)."
     },
     {
       "id": "fu-86",
@@ -2473,7 +2473,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4."
     },
     {
       "id": "fu-88",
@@ -2486,7 +2486,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-4."
     },
     {
       "id": "fu-89",
@@ -2499,7 +2499,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2."
     },
     {
       "id": "fu-90",
@@ -2529,7 +2529,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. 2026-11-14: check + shots lane running in slot-2."
     },
     {
       "id": "fu-92",
