@@ -1,5 +1,5 @@
 import { trackByValue } from '../track-by';
-import {ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {BehaviorSubject, Subscription} from "rxjs";
 import {Item} from "../../models/item.model";
@@ -139,8 +139,18 @@ export class InventoryComponent implements OnInit, OnDestroy {
     // Unsubscribe from the subscription, NOT the BehaviorSubject
     this.subscription.unsubscribe();
     clearTimeout(this.toastTimer);
-    clearTimeout(this.toastTimer);
+    this.removeHoverItem();
   }
+
+  /** True from a window blur until the next key or pointer press: a focusin in between is the window regaining focus, not navigation. */
+  private windowRefocus = false;
+
+  @HostListener('window:blur')
+  onWindowBlur(): void { this.windowRefocus = true; }
+
+  @HostListener('document:keydown')
+  @HostListener('document:pointerdown')
+  onUserInput(): void { this.windowRefocus = false; }
 
   /** Slot under the pointer or focus; the tooltip follows this slot when its item changes. */
   private hoverSlot: string | null = null;
@@ -155,6 +165,7 @@ export class InventoryComponent implements OnInit, OnDestroy {
 
   /** Focus shows the tooltip only for keyboard focus; refocusing the window after a click must not open it. */
   onSlotFocus(item: Item | undefined, slotName: string, event: Event) {
+    if (this.windowRefocus) return;
     let visible = true;
     try { visible = (event.target as Element).matches(':focus-visible'); } catch { visible = true; }
     if (visible) this.setHoverItem(item, slotName);

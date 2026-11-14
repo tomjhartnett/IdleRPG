@@ -63,6 +63,17 @@ describe('SkillBarComponent', () => {
       b.onWindowBlur();
       expect(b.tip).toBeNull();
     });
+
+    it('ignores the refocus after window blur until the next key or pointer press', () => {
+      const b = bar();
+      b.onUserInput();
+      b.onWindowBlur();
+      b.onSlotFocus(slot, evFor(true));
+      expect(b.tip).toBeNull();
+      b.onUserInput();
+      b.onSlotFocus(slot, evFor(true));
+      expect(b.tip).not.toBeNull();
+    });
   });
 });
 

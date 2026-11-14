@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, HostListener, ViewChild } from '@angular/core';
 import { HeaderComponent } from './components/header/header.component';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd, NavigationStart } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { Item } from "./models/item.model";
 import { PlayerManagementService } from "./services/player-management.service";
@@ -55,10 +55,28 @@ export class AppComponent implements OnInit, OnDestroy {
   onMouseMove(event: MouseEvent): void {
     this.mouseX = event.clientX;
     this.mouseY = event.clientY;
+    // A missed mouseleave must never leave the item tooltip following the mouse.
+    const t = event.target as Node | null;
+    // No anchor while the tooltip is shown counts as outside (keyboard-opened ones always have one).
+    if (this.playerManagerService.showTooltip && !(this.tooltipAnchor && t && this.tooltipAnchor.contains(t))) {
+      this.clearTooltips();
+    }
+  }
+
+  /** Element that opened the global item tooltip (focused or hovered slot). */
+  private tooltipAnchor: Element | null = null;
+
+  @HostListener('document:mouseover', ['$event'])
+  onMouseOver(event: MouseEvent): void {
+    const t = event.target as Element | null;
+    // Only a slot can open the tooltip, so only entering one changes the anchor (never reset on other elements).
+    const slot = t && typeof t.closest === 'function' ? t.closest('app-inventory-slot, [tabindex]') : null;
+    if (slot) this.tooltipAnchor = slot;
   }
 
   // One tooltip owner: clear item and skill tooltips on scroll, popover open and pointer leaving the page.
   clearTooltips = (): void => {
+    this.tooltipAnchor = null;
     this.playerManagerService.showTooltip = false;
     this.playerManagerService.showSkillTooltip = false;
   };
@@ -84,6 +102,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const rect = el.getBoundingClientRect();
     this.mouseX = rect.right;
     this.mouseY = rect.top;
+    this.tooltipAnchor = el;
   }
 
   get showPercents(): boolean {
@@ -134,6 +153,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.offlineProgress.stop();
     this.saveSlotManager.flushCurrentSlot();
 
+    this.clearTooltips();
     // Navigate to menu (will trigger route change and set inGame = false)
     await this.router.navigate(['/menu']);
   }
@@ -179,6 +199,11 @@ export class AppComponent implements OnInit, OnDestroy {
       console.log(`📄 Tutorial requested page change to: ${page}`);
       this.changePage(page);
     });
+
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationStart),
+      takeUntil(this.destroy$)
+    ).subscribe(() => this.clearTooltips());
 
     // Handle route changes for URL-based save slots
     this.router.events.pipe(

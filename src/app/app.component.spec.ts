@@ -1,6 +1,7 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
+import { Router } from '@angular/router';
 import { Subject, of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { PlayerManagementService } from './services/player-management.service';
@@ -139,5 +140,84 @@ describe('AppComponent banners and saves', () => {
     arm(); document.body.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: null })); clear();
     arm(); document.body.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.documentElement }));
     expect(pm.showTooltip).toBeTrue();
+  });
+});
+
+describe('AppComponent tooltip safety net', () => {
+  let fixture: ComponentFixture<AppComponent>;
+  let comp: AppComponent;
+  let pm: any;
+  let router: Router;
+
+  beforeEach(() => {
+    pm = { setVault: { mastery: {} }, showTooltip: false, showSkillTooltip: false };
+    TestBed.configureTestingModule({
+      imports: [RouterTestingModule.withRoutes([{ path: 'menu', children: [] }])],
+      declarations: [AppComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        { provide: PlayerManagementService, useValue: pm },
+        { provide: CombatManagerService, useValue: { setSpeed: () => {}, showPercents: false } },
+        { provide: GameSaveService, useValue: { saveError$: new Subject(), conflict$: new Subject() } },
+        { provide: SaveSlotManagerService, useValue: {
+          requestSaveCurrentSlot: () => {}, flushCurrentSlot: () => {}, getCurrentSlotValue: () => 1,
+          getSettingsValue: () => ({ showPercents: false, fastModeOn: false }),
+          getSettings: () => of({ showPercents: false, fastModeOn: false }) } },
+        { provide: TutorialService, useValue: { getPageNavigation: () => new Subject(), stopActiveTutorial: () => {} } },
+        { provide: OfflineProgressService, useValue: { stop: () => {}, start: () => {}, claim: () => null } }
+      ]
+    });
+    fixture = TestBed.createComponent(AppComponent);
+    comp = fixture.componentInstance;
+    router = TestBed.inject(Router);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('clears the item tooltip on router navigation', async () => {
+    pm.showTooltip = true;
+    await router.navigate(['/menu']);
+    expect(pm.showTooltip).toBeFalse();
+  });
+
+  it('clears the item tooltip on returnToMenu', async () => {
+    pm.showTooltip = true;
+    await comp.returnToMenu();
+    expect(pm.showTooltip).toBeFalse();
+  });
+
+  it('clears a stuck tooltip when the pointer moves outside its anchor', () => {
+    const anchor = document.createElement('button');
+    const other = document.createElement('div');
+    document.body.append(anchor, other);
+    anchor.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    pm.showTooltip = true;
+    anchor.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+    expect(pm.showTooltip).toBeTrue();
+    other.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+    expect(pm.showTooltip).toBeFalse();
+    anchor.remove(); other.remove();
+  });
+
+  it('clears a hover-opened tooltip with no mouseleave when the pointer moves onto a non-anchor element', () => {
+    const slot = document.createElement('app-inventory-slot');
+    const other = document.createElement('div');
+    document.body.append(slot, other);
+    slot.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    pm.showTooltip = true;
+    other.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    other.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+    expect(pm.showTooltip).toBeFalse();
+    slot.remove(); other.remove();
+  });
+
+  it('keeps a keyboard-opened tooltip open without mouse movement', () => {
+    const anchor = document.createElement('button');
+    document.body.append(anchor);
+    anchor.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    pm.showTooltip = true;
+    expect(pm.showTooltip).toBeTrue();
+    anchor.remove();
   });
 });

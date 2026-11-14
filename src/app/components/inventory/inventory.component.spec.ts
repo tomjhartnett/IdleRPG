@@ -132,4 +132,22 @@ describe('InventoryComponent', () => {
     component.onSlotFocus(helm, 'Head', evt(true));
     expect(mockPlayerService.showTooltip).toBeTrue();
   });
+
+  it('ignores a focusin from the window regaining focus, but opens after a key press', () => {
+    const helm = { name: 'Helm' } as Item;
+    const evt = { target: { matches: () => true } } as unknown as Event;
+    component.onWindowBlur();
+    component.onSlotFocus(helm, 'Head', evt);
+    expect(mockPlayerService.showTooltip).toBeFalsy();
+    component.onUserInput();
+    component.onSlotFocus(helm, 'Head', evt);
+    expect(mockPlayerService.showTooltip).toBeTrue();
+  });
+
+  it('clears the global tooltip on destroy', () => {
+    component.setHoverItem({ name: 'Helm' } as Item, 'Head');
+    expect(mockPlayerService.showTooltip).toBeTrue();
+    component.ngOnDestroy();
+    expect(mockPlayerService.showTooltip).toBeFalse();
+  });
 });
