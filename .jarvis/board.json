@@ -211,7 +211,7 @@
       "id": "w18",
       "goalId": "g-audit-fixes",
       "index": 19,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w19",
@@ -2377,7 +2377,7 @@
       "owns": [
         "docs/audit/2026-11/RANKED.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "after": [
         "a2-1",
@@ -2387,7 +2387,7 @@
         "a2-5",
         "a2-6"
       ],
-      "notes": "Base master 5c80a8c. Sonnet high (bounded planning). Merge a2-1..a2-6 into one de-duplicated ranked table (severity, impact, size, files) plus the 2026-10 carry-over status, fix batches and a short owner-question list. The PM then files fixes as propose_followup items and questions as question reports; g-audit goes done when that is filed (findings first, fixes as follow-ups). Approved by Jarvis dec_7626583e. Launch refused by lag hold (CPU 98%) 2026-11-14; starts on lag hold cleared, slot-4, w17/a2-7, Allotment 0. Running slot-4, w17/a2-7 (launched in the sudoku-app quiet window, Allotment 0; dec_d5aae1e4)."
+      "notes": "Base master 5c80a8c. Sonnet high (bounded planning). Merge a2-1..a2-6 into one de-duplicated ranked table (severity, impact, size, files) plus the 2026-10 carry-over status, fix batches and a short owner-question list. The PM then files fixes as propose_followup items and questions as question reports; g-audit goes done when that is filed (findings first, fixes as follow-ups). Approved by Jarvis dec_7626583e. Launch refused by lag hold (CPU 98%) 2026-11-14; starts on lag hold cleared, slot-4, w17/a2-7, Allotment 0. Running slot-4, w17/a2-7 (launched in the sudoku-app quiet window, Allotment 0; dec_d5aae1e4). Done: 76fb924 + 8c389e9 (PM filled timing rows), merge 742ddf9 on wave/w17. 41 rows (P1 1, P2 20, P3 20), 19 batches filed as fu-79..fu-97, 9 owner questions Q-1..Q-9 sent. w17 gate 4ec85b3d EXIT 0 at 742ddf9."
     },
     {
       "id": "fu-76",
@@ -2438,10 +2438,10 @@
         "tools/audit/lib.mjs",
         "docs/audit/2026-11/a2-5/drivers/d.mjs"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Running slot-3, w18/fu-79: committed 5b3dd77 (owns-clean), checks not run (pool full during the w17 gate); check lane before merge."
     },
     {
       "id": "fu-82",
@@ -2458,7 +2458,7 @@
       "status": "approved",
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
-      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md."
+      "notes": "Approved by Jarvis dec_e49f9c8d, wave after w17; fu-79 launches first. Source: docs/audit/2026-11/RANKED.md. Launch refused by lag hold (CPU 100%); next on lag hold cleared, slot-2."
     },
     {
       "id": "fu-86",
@@ -2743,6 +2743,17 @@
       "proposedBy": "pm",
       "goalId": "g-audit-fixes",
       "notes": "Held for the owner (dec_e49f9c8d): fu-96 only if Q-1 picks the narrow layout; fu-97 waits on Q-9. Owner question: Q-9. Source: docs/audit/2026-11/RANKED.md."
+    },
+    {
+      "id": "w16-fix-check",
+      "waveId": "w17",
+      "title": "Scratch check branch check/w16-fix-check (parked, kept, not merged)",
+      "owns": [
+        "(none)"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "notes": "Branch check/w16-fix-check (31b368d) is parked, kept and not merged. It was a scratch merge of w16/hv-3, fu-77 and fu-78, used only for the combined w16 unit and hover-sweep check. Its src and e2e content equals wave/w16 (empty git diff), and it holds only its own merge commits, so there is no work to merge. Kept, not deleted: deleting it needs the owner. Also recorded on hv-3."
     }
   ]
 }
