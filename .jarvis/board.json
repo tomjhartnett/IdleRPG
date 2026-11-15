@@ -91,7 +91,10 @@
     {
       "id": "g-audit-fixes",
       "title": "Owner goal og_e76207a7 follow-ups: audit round 2 fix batches B1-B19 (docs/audit/2026-11/RANKED.md)",
-      "status": "open"
+      "status": "done",
+      "doneCommit": "8cd452b5969a28ebec3f45bac3ed0ea6de1125d6",
+      "changed": "The audit round 2 fixes are all on master, ending with the app moved from Angular 14 to Angular 22 with ESLint added; the game looks and plays the same.",
+      "tryIt": "Run npm start and play as usual (every page should behave as before); npm run lint and npm test -- --watch=false both pass."
     }
   ],
   "waves": [
@@ -244,7 +247,7 @@
       "id": "w23",
       "goalId": "g-audit-fixes",
       "index": 24,
-      "status": "running"
+      "status": "done"
     }
   ],
   "tasks": [
