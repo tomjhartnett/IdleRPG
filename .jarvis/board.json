@@ -115,7 +115,7 @@
     {
       "id": "g-gpu-tests",
       "title": "Browser tests on the hardware GPU, still headless, with a renderer check (og_0fd22e0f follow-up)",
-      "status": "open"
+      "status": "dropped"
     }
   ],
   "waves": [
@@ -274,7 +274,7 @@
       "id": "w24",
       "goalId": "g-gpu-tests",
       "index": 25,
-      "status": "planned"
+      "status": "done"
     }
   ],
   "tasks": [
@@ -2845,9 +2845,9 @@
         "e2e/gpu-renderer.spec.ts",
         "src/testing/gpu-renderer.spec.ts"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "notes": "Karma ChromeHeadless passes --disable-gpu (karma-chrome-launcher index.js:172); Playwright and tools use channel chrome headless with no GPU flag. Lane: custom headless launcher without --disable-gpu, WebGL renderer check failing on SwiftShader/llvmpipe. Sonnet medium, allotment 1, 1 worker."
+      "notes": "Dropped: no GPU need, research doc (Jarvis 2026-11-19). Checked src/**/*.ts and e2e/**/*.ts: no WebGL, canvas or getContext; Date.now hits are polling deadlines, fight-engine elapsed is simulated time, requestAnimationFrame only waits a frame. No code change. Karma ChromeHeadless passes --disable-gpu (karma-chrome-launcher index.js:172); Playwright and tools use channel chrome headless with no GPU flag. Lane: custom headless launcher without --disable-gpu, WebGL renderer check failing on SwiftShader/llvmpipe. Sonnet medium, allotment 1, 1 worker."
     }
   ]
 }
