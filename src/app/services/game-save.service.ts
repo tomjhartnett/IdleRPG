@@ -265,8 +265,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     if (shapeError) return shapeError;
     const src = saveData as unknown as { relics?: unknown[]; setVault?: unknown; player: { inventory?: { slots?: unknown[] } } };
 
-    const relics: unknown[] = src.relics ?? [];
-    for (const r of relics) {
+    for (const r of src.relics ?? []) {
       if (!isPlain(r) || typeof r['id'] !== 'string') return 'Save file has an invalid relic entry.';
       for (const k of ['level', 'xp', 'xpToNext']) {
         if (r[k] !== undefined && !(typeof r[k] === 'number' && isFinite(r[k] as number))) return 'Save file has an invalid relic value.';
@@ -309,7 +308,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       totalKills: clampNum(saveData.totalKills, 0),
       highestMonsterLevelKilled: clampNum(saveData.highestMonsterLevelKilled, 0),
       bestiary: cleanNumberMap(saveData.bestiary),
-      relics,
+      relics: saveData.relics ?? [],
       relicMaterials: clampNum(saveData.relicMaterials, 0),
       highestReforgeRank: clampNum(saveData.highestReforgeRank, 0),
       setTokens: clampNum(saveData.setTokens, 0),

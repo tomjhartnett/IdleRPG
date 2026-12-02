@@ -446,7 +446,8 @@ export class SaveLoadService {
       this.saveError$.next('Could not restore the backup: browser storage is full.');
       return false;
     }
-    this.updateMetadata(slot, backup.raw);
+    // readKey already ran validateSaveShape and validateChecksum on raw.
+    this.updateMetadata(slot, backup.raw as SaveData);
     return true;
   }
 
