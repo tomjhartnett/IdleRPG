@@ -2998,7 +2998,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Why: the Angular upgrade (fu-97) raised the initial bundle budget step by step from 1 MB to 1.25 MB; the prod initial bundle is 1.20 MB, so about 50 kB of room is left. Sets/vault, Bestiary and Skills still load up front. Moving them behind the existing LAZY_PAGES loader, then lowering the budget to just above the new size, keeps future work from hitting the error line. Approved by Jarvis dec_b9db1d12. Running in slot-5 on w25/dc-7."
+      "notes": "Why: the Angular upgrade (fu-97) raised the initial bundle budget step by step from 1 MB to 1.25 MB; the prod initial bundle is 1.20 MB, so about 50 kB of room is left. Sets/vault, Bestiary and Skills still load up front. Moving them behind the existing LAZY_PAGES loader, then lowering the budget to just above the new size, keeps future work from hitting the error line. Approved by Jarvis dec_b9db1d12. Running in slot-5 on w25/dc-7. Code d980fe2 on w25/dc-7, checks not run (lag hold); check lane next."
     },
     {
       "id": "dc-8",
@@ -3222,6 +3222,25 @@
       "estimateMin": 75,
       "gated": false,
       "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
+    },
+    {
+      "id": "fu-107",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Tutorial highlight retries its target lookup so lazily loaded pages still get highlighted (dc-7 regression guard)",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "fix",
+        "ui"
+      ],
+      "estimateMin": 25,
+      "gated": false,
+      "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. propose_followup sent 2026-12-02."
     }
   ]
 }
