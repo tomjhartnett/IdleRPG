@@ -3232,7 +3232,7 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -3240,7 +3240,7 @@
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. propose_followup sent 2026-12-02."
+      "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step."
     }
   ]
 }
