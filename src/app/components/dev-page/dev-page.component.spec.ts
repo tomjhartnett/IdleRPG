@@ -7,12 +7,16 @@ import { createCombatManagerServiceMock } from '../../testing/mock-services';
 import { DevPageComponent } from './dev-page.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { FormsModule } from '@angular/forms';
+import { fixedClock } from '../../testing/fixed-clock';
 
 describe('DevPageComponent', () => {
   let component: DevPageComponent;
   let fixture: ComponentFixture<DevPageComponent>;
   let mockRouter: jasmine.SpyObj<Router>;
   let mockCombat: jasmine.SpyObj<CombatManagerService>;
+
+  beforeEach(() => fixedClock.install());
+  afterEach(() => fixedClock.uninstall());
 
   beforeEach(async () => {
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
