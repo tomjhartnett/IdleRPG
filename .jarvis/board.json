@@ -3122,14 +3122,14 @@
         "src/app/simulation/sim-engine.spec.ts",
         "src/app/utils/combat-math.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "tests"
       ],
       "estimateMin": 45,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Code 630976f on w25/fu-101 (rarity pipe spec, dev-page clock; lint 0); coverage floor not set (no coverage run yet); tests pending."
     },
     {
       "id": "fu-102",
@@ -3140,7 +3140,7 @@
         "src/app/models/encounter.model.ts",
         "src/app/models/encounter.model.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "ui",
@@ -3148,7 +3148,7 @@
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique. Code 09cd1e0 on w25/fu-102; tests pending."
     },
     {
       "id": "fu-103",
@@ -3159,16 +3159,18 @@
         "src/app/services/audio.service.ts",
         "src/app/services/audio.service.spec.ts",
         "src/app/services/loot-router.service.ts",
-        "src/app/services/loot-router.service.spec.ts"
+        "src/app/services/loot-router.service.spec.ts",
+        "src/app/components/combat-page/combat-page.component.ts",
+        "src/app/components/combat-page/combat-page.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "fix"
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique. Code fdcfbba (auto-equip cue, typed event). Owns + combat-page.component.ts/.spec.ts (Jarvis approved): manual Equip cue next."
     },
     {
       "id": "fu-104",
@@ -3179,14 +3181,14 @@
         "src/app/services/item-filter.service.ts",
         "src/app/services/item-filter.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "fix"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Must keep existing weights: test the copy-over."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Must keep existing weights: test the copy-over. Code d583a23 (idleRpg_weights_<slot>, copy-over) not yet wired to slot changes; rework inside owns next."
     },
     {
       "id": "fu-105",
