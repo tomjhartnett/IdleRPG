@@ -116,6 +116,11 @@
       "id": "g-gpu-tests",
       "title": "Browser tests on the hardware GPU, still headless, with a renderer check (og_0fd22e0f follow-up)",
       "status": "dropped"
+    },
+    {
+      "id": "g-backlog-dec",
+      "title": "Owner goal og_7beb7e9d: next work from the IdleRPG backlog (Dec 2026 breakdown: open docs items, audit leftovers, tech debt)",
+      "status": "open"
     }
   ],
   "waves": [
@@ -275,6 +280,18 @@
       "goalId": "g-gpu-tests",
       "index": 25,
       "status": "done"
+    },
+    {
+      "id": "w25",
+      "goalId": "g-backlog-dec",
+      "index": 26,
+      "status": "planned"
+    },
+    {
+      "id": "w26",
+      "goalId": "g-backlog-dec",
+      "index": 27,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -2848,6 +2865,225 @@
       "status": "dropped",
       "proposedBy": "pm",
       "notes": "Dropped: no GPU need, research doc (Jarvis 2026-11-19). Checked src/**/*.ts and e2e/**/*.ts: no WebGL, canvas or getContext; Date.now hits are polling deadlines, fight-engine elapsed is simulated time, requestAnimationFrame only waits a frame. No code change. Karma ChromeHeadless passes --disable-gpu (karma-chrome-launcher index.js:172); Playwright and tools use channel chrome headless with no GPU flag. Lane: custom headless launcher without --disable-gpu, WebGL renderer check failing on SwiftShader/llvmpipe. Sonnet medium, allotment 1, 1 worker."
+    },
+    {
+      "id": "dc-1",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Check the round-1 audit rows nobody re-checked; list the ones still open",
+      "owns": [
+        "docs/audit/2026-12/VERIFY.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "research",
+        "docs"
+      ],
+      "estimateMin": 90,
+      "gated": false,
+      "notes": "Why: about 45 rows in docs/audit/2026-11/RANKED.md section 2 are marked \"not checked\" (e.g. #44 death messages, #91 unclaimed drop, #93 Infinity multipliers, #107 floating text over the name). Many were likely fixed by w6-w23, but nobody confirmed it. A researcher lane reads the code (and runs the tools/audit drivers on the late preset at 1366 where needed) and writes one table: fixed / still open (file, size). No src change. Its still-open rows become w26 fix tasks."
+    },
+    {
+      "id": "dc-2",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Add tutorials for Research Bank, Bestiary and Relic Awakening",
+      "owns": [
+        "src/app/services/tutorial.service.ts",
+        "src/app/services/tutorial.service.spec.ts",
+        "src/app/components/research-bank/research-bank.component.html",
+        "src/app/components/player-bestiary/player-bestiary.component.html",
+        "src/app/components/relic-page/relic-page.component.html"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "feature",
+        "ui"
+      ],
+      "estimateMin": 60,
+      "gated": false,
+      "notes": "Why: Research (unlocks at level 150), Bestiary and Awakening get only an unlock toast; every other system has a 2-4 step tutorial. DEV_REVIEW 4.2 and PLAYTEST 2.3 (P1) still list \"Research has no introduction\" as open. Adds one short tutorial per system on first visit, with highlight targets (data-tutorial attributes) in the three page templates. Copy only explains; no balance change."
+    },
+    {
+      "id": "dc-3",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Balance study: smithing cost curve, research/smithing payoff, set tokens, the level 100-150 band",
+      "owns": [
+        "docs/balance/2026-12/"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "research"
+      ],
+      "estimateMin": 90,
+      "gated": false,
+      "notes": "Why: DEV_REVIEW 3.2-3.4 are still \"Open\" (smithing cost exponential vs linear benefit; research and smithing may not pay for themselves; set tokens out of reach), and PLAN.md NEXT asks about a boost in the 100-150 band and set rolls before level 300. A researcher runs the existing sim (tools/sim, simulation specs) and writes recommended numbers with evidence. No src change: any tuning is a later task the owner approves, since it changes game feel."
+    },
+    {
+      "id": "dc-4",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "OnPush pilot on three leaf components, plus a plan for the other 22",
+      "owns": [
+        "src/app/components/combat-fx/floating-text/",
+        "src/app/components/journal/achievement-toast.component.ts",
+        "src/app/components/journal/achievement-toast.component.spec.ts",
+        "src/app/components/feature-unlock-notification/",
+        "docs/perf/ONPUSH-PLAN.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "perf",
+        "tech-debt"
+      ],
+      "estimateMin": 60,
+      "gated": false,
+      "notes": "Why: only 5 of 30 components use OnPush, so the 100 ms combat loop re-checks the whole tree; the Angular 22 lint rule for it is switched off (28 hits, fu-97). fu-95 found no safe drop-in switch, so this pilots three small leaf components (signals or async pipe), runs no timing on a busy machine, and writes which other components can follow and what each needs. Next batches come as follow-ups."
+    },
+    {
+      "id": "dc-5",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Add .gitattributes so line endings stop dirtying slots",
+      "owns": [
+        ".gitattributes"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 15,
+      "gated": false,
+      "notes": "Why: the machine sets core.autocrlf=true, so formatters that rewrite files in LF leave content-identical \"M\" files in slots (owner rule, 28 Oct, asks for a repo .gitattributes per project). Adds \"* text=auto eol=lf\" plus binary lines for images. The lane first counts files stored with CRLF in the index (git ls-files --eol); if any, it stops and reports, since a renormalize commit is a separate call."
+    },
+    {
+      "id": "dc-6",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Delete one unused art file: off_tome.webp (DELETE item, owner call)",
+      "owns": [
+        "src/assets/gen/items/accessories/off_tome.webp"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 10,
+      "gated": true,
+      "notes": "DELETE item. Why: audit ART-1 (R1 #140) lists off_tome.webp as shipped but unused; the 7 status icons it also named are now used (combat-display statusIcon). No code or art table names off_tome (grep: 0 references), so it only adds weight to the build. Approving deletes this one file (git rm) and nothing else; it stays in git history."
+    },
+    {
+      "id": "dc-7",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Lazy-load the remaining side pages to win back initial bundle headroom",
+      "owns": [
+        "src/app/lazy/",
+        "src/app/app.module.ts",
+        "src/app/app.component.html",
+        "src/app/app.component.ts",
+        "angular.json"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "perf"
+      ],
+      "estimateMin": 60,
+      "gated": false,
+      "notes": "Why: the Angular upgrade (fu-97) raised the initial bundle budget step by step from 1 MB to 1.25 MB; the prod initial bundle is 1.20 MB, so about 50 kB of room is left. Sets/vault, Bestiary and Skills still load up front. Moving them behind the existing LAZY_PAGES loader, then lowering the budget to just above the new size, keeps future work from hitting the error line."
+    },
+    {
+      "id": "dc-8",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Record the dependency advisories left after Angular 22",
+      "owns": [
+        "docs/audit/2026-12/DEPS.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "security",
+        "docs"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "Why: audit P1 R1 #16 (10 advisories on Angular 14) was the reason for the fu-97 climb to 22, but nobody re-ran npm audit afterwards. A small lane runs npm audit (prod and dev split) and writes what is left, with a fix or \"accepted\" line per advisory. No package change; any upgrade is its own task and a dependency change for the owner."
+    },
+    {
+      "id": "dc-9",
+      "waveId": "w25",
+      "goalId": "g-backlog-dec",
+      "title": "Make the gate run lint too (GATE change, owner call)",
+      "owns": [
+        "package.json"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "gate",
+        "tests"
+      ],
+      "estimateMin": 20,
+      "gated": true,
+      "notes": "GATE change. Why: lint (ng lint, 0 errors since fu-97) is not in the gate, which runs only npm test, so a lane can merge lint errors unseen. Adds a \"pretest\" script running ng lint, so the gate fails on a lint error. Cost: about 30 s more per gate and per lane test run. Not approving keeps lint as a lane check only."
+    },
+    {
+      "id": "dc-10",
+      "waveId": "w26",
+      "goalId": "g-backlog-dec",
+      "title": "Turn on the Angular template accessibility lint rules and fix the hits",
+      "owns": [
+        "eslint.config.js",
+        "src/app/**/*.html"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "ui",
+        "tech-debt"
+      ],
+      "estimateMin": 75,
+      "gated": false,
+      "after": [
+        "dc-2",
+        "dc-7"
+      ],
+      "notes": "Why: eslint.config.js uses only templateRecommended; the templateAccessibility set (click handlers on non-focusable elements, missing alt or labels: audit CODEUI-11, R1 #101, never re-checked) is off. Turns it on and fixes each hit in templates, so keyboard and screen-reader gaps are caught by lint from now on. Waits for dc-2 and dc-7, which edit templates."
+    },
+    {
+      "id": "dc-11",
+      "waveId": "w26",
+      "goalId": "g-backlog-dec",
+      "title": "Refresh the design docs to the current game and archive the old playtest log",
+      "owns": [
+        "docs/GAME_OVERVIEW.md",
+        "docs/DEV_REVIEW.md",
+        "docs/SIMULATION.md",
+        "README.md",
+        "docs/PLAYTEST_SUGGESTIONS.md",
+        "docs/archive/"
+      ],
+      "status": "proposed",
+      "proposedBy": "owner",
+      "tags": [
+        "docs"
+      ],
+      "estimateMin": 45,
+      "gated": false,
+      "after": [
+        "dc-1",
+        "dc-3"
+      ],
+      "notes": "Why: DEV_REVIEW still lists items as \"Open\" that dc-1 and dc-3 will settle, README and GAME_OVERVIEW predate Angular 22, and PLAYTEST_SUGGESTIONS.md says it is superseded by DEV_REVIEW but still sits in docs/. Updates the status table and facts, and moves the playtest log to docs/archive/ (a move, not a delete). Waits for dc-1 and dc-3."
     }
   ]
 }
