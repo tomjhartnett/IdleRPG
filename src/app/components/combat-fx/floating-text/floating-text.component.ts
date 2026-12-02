@@ -1,4 +1,4 @@
-import { Component, DoCheck, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DoCheck, Input, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
 import { FxEvent, FxKind, NewEventTracker, floatText } from '../combat-log';
 
 interface Float { id: number; text: string; kind: FxKind; x: number; }
@@ -37,7 +37,7 @@ interface Float { id: number; text: string; kind: FxKind; x: number; }
       @keyframes fade-only { from { opacity: 1; } to { opacity: 0; } }
     }
   `],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class FloatingTextComponent implements DoCheck, OnDestroy {
@@ -51,12 +51,15 @@ export class FloatingTextComponent implements DoCheck, OnDestroy {
   private nextId = 1;
   private flip = false;
   private timers = new Set<any>();
+  private cdr = inject(ChangeDetectorRef);
 
   ngDoCheck(): void {
+    let changed = false;
     for (const e of this.tracker.take(this.events)) {
       if (e.source !== this.side) continue;
       const t = floatText(e);
       if (!t) continue;
+      changed = true;
       const id = this.nextId++;
       this.floats = [...this.floats.slice(-7), { id, text: t.text, kind: t.kind, x: 30 + ((id * 37) % 40) }];
       if (t.kind === 'damage' || t.kind === 'crit') {
@@ -66,9 +69,12 @@ export class FloatingTextComponent implements DoCheck, OnDestroy {
       const timer = setTimeout(() => {
         this.timers.delete(timer);
         this.floats = this.floats.filter(f => f.id !== id);
+        this.cdr.markForCheck();
       }, 800);
       this.timers.add(timer);
     }
+    // ngDoCheck runs even when OnPush skips the view: mark it dirty only when new floats arrived.
+    if (changed) this.cdr.markForCheck();
   }
 
   track(_: number, f: Float): number { return f.id; }

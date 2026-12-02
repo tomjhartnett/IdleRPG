@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { FeatureUnlockService, FeatureUnlockLevel } from '../../services/feature-unlock.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -7,20 +7,21 @@ import { takeUntil } from 'rxjs/operators';
     selector: 'app-feature-unlock-notification',
     templateUrl: './feature-unlock-notification.component.html',
     styleUrls: ['./feature-unlock-notification.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class FeatureUnlockNotificationComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   recentlyUnlocked: FeatureUnlockLevel | null = null;
 
-  constructor(private featureUnlockService: FeatureUnlockService) {}
+  constructor(private featureUnlockService: FeatureUnlockService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.featureUnlockService.getRecentlyUnlocked().pipe(
       takeUntil(this.destroy$)
     ).subscribe(unlock => {
       this.recentlyUnlocked = unlock;
+      this.cdr.markForCheck();
     });
   }
 
