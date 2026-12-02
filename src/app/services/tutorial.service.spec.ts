@@ -31,6 +31,10 @@ const KNOWN_SELECTORS: Record<string, string> = {
   'app-header button[aria-label="Bestiary"]': 'header',
   'app-header button[aria-label="Skills"]': 'header',
   'app-header button[aria-label="Journal"]': 'header',
+  'app-header button[aria-label="Research Bank"]': 'header',
+  '[data-tutorial="research-upgrades"]': 'research-bank',
+  '[data-tutorial="bestiary-help"]': 'player-bestiary',
+  '[data-tutorial="relic-awaken-info"]': 'relic-page',
 };
 
 describe('TutorialService', () => {
@@ -100,6 +104,39 @@ describe('TutorialService', () => {
     expect(seen()).not.toContain('boss-gate');
     events.emit({ type: 'levelUp', level: 25 });
     expect(seen()).toContain('boss-gate');
+  });
+
+  it('research-unlock triggers from level 150 and navigates to research', () => {
+    const pages: string[] = [];
+    service.getPageNavigation().subscribe(p => pages.push(p));
+    service.checkAndTriggerTutorial(149);
+    expect(seen()).not.toContain('research-unlock');
+    service.checkAndTriggerTutorial(150);
+    expect(seen()).toContain('research-unlock');
+    expect(pages).toContain('research');
+    const t = service.getTutorialList().find(x => x.id === 'research-unlock')!;
+    expect(t.steps.length).toBeGreaterThanOrEqual(2);
+    expect(t.steps.length).toBeLessThanOrEqual(3);
+  });
+
+  it('awakening-unlock triggers from level 350 and navigates to relics', () => {
+    const pages: string[] = [];
+    service.getPageNavigation().subscribe(p => pages.push(p));
+    service.checkAndTriggerTutorial(349);
+    expect(seen()).not.toContain('awakening-unlock');
+    service.checkAndTriggerTutorial(350);
+    expect(seen()).toContain('awakening-unlock');
+    expect(pages).toContain('relics');
+  });
+
+  it('bestiary-intro has a page step and navigates to the bestiary', () => {
+    const pages: string[] = [];
+    service.getPageNavigation().subscribe(p => pages.push(p));
+    events.emit({ type: 'levelUp', level: 10 });
+    expect(seen()).toContain('bestiary-intro');
+    expect(pages).toContain('bestiary');
+    const t = service.getTutorialList().find(x => x.id === 'bestiary-intro')!;
+    expect(t.steps.map(s => s.targetElement)).toContain('[data-tutorial="bestiary-help"]');
   });
 
   it('reforge triggers on a death once the player has reached the gate', () => {

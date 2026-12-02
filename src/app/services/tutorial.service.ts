@@ -283,6 +283,57 @@ export class TutorialService implements OnDestroy {
           description: 'Every monster you slay is logged by zone. Kills at your best level earn permanent bonuses.',
           targetElement: 'app-header button[aria-label="Bestiary"]',
           position: 'bottom'
+        },
+        {
+          id: 'bestiary-2',
+          title: 'Affix Bonuses',
+          description: 'Kill monsters with unique affixes to earn permanent bonuses. Only kills at or above your highest level count, and the bonuses survive rebirth.',
+          targetElement: '[data-tutorial="bestiary-help"]',
+          position: 'bottom'
+        }
+      ]
+    },
+    {
+      id: 'research-unlock',
+      name: 'Research Bank',
+      triggerLevel: 150,
+      skippable: true,
+      steps: [
+        {
+          id: 'research-1',
+          title: '🔓 Research Bank Unlocked!',
+          description: 'Spend research credits on permanent upgrades. Open the Research Bank any time from the header.',
+          targetElement: 'app-header button[aria-label="Research Bank"]',
+          position: 'bottom'
+        },
+        {
+          id: 'research-2',
+          title: 'Permanent Upgrades',
+          description: 'You earn 1 research credit for every monster killed. Each upgrade caps at level 10, costs rise steeply, and every upgrade survives rebirth.',
+          targetElement: '[data-tutorial="research-upgrades"]',
+          position: 'top'
+        }
+      ]
+    },
+    {
+      id: 'awakening-unlock',
+      name: 'Relic Awakening',
+      triggerLevel: 350,
+      skippable: true,
+      steps: [
+        {
+          id: 'awakening-1',
+          title: '🔓 Relic Awakening Unlocked!',
+          description: 'Relics that have ascended can now be awakened for extra stars of bonus power.',
+          targetElement: '[data-tutorial="relic-awaken-info"]',
+          position: 'bottom'
+        },
+        {
+          id: 'awakening-2',
+          title: 'Awaken a Relic',
+          description: 'Press Awaken on an ascended relic and spend relic materials from bosses. Each star adds a bonus, and each costs more than the last.',
+          targetElement: '.relic-list',
+          position: 'top'
         }
       ]
     },
@@ -542,6 +593,9 @@ export class TutorialService implements OnDestroy {
     const pageNavigationMap: Record<string, string> = {
       'smithing-unlock': 'smithing',
       'relics-unlock': 'relics',
+      'research-unlock': 'research',
+      'awakening-unlock': 'relics',
+      'bestiary-intro': 'bestiary',
       'set-items-first': 'sets',
       'prestige-unlock': 'prestige',
       'risk-speed': 'home',
