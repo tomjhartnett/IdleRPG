@@ -7,7 +7,6 @@ import { createCombatManagerServiceMock } from '../../testing/mock-services';
 import { DevPageComponent } from './dev-page.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { FormsModule } from '@angular/forms';
-import { fixedClock } from '../../testing/fixed-clock';
 
 describe('DevPageComponent', () => {
   let component: DevPageComponent;
