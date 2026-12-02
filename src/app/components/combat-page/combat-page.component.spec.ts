@@ -5,6 +5,8 @@ import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { Player, Monster } from '../../models/entity.model';
 import { Weapon } from '../../models/item.model';
+import { AudioService } from '../../services/audio.service';
+import { SaveSlotManagerService } from '../../services/save-slot-manager.service';
 import { InventorySet } from '../../models/inventory-set.model';
 import { createCombatManagerServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 
@@ -89,5 +91,28 @@ describe('CombatPageComponent', () => {
 
   it("exposes the selected title", () => {
     expect(component.selectedTitle).toBeNull();
+  });
+
+  describe('manual Equip', () => {
+    let cue: jasmine.Spy;
+    beforeEach(() => {
+      cue = spyOn(TestBed.inject(AudioService), 'cue');
+      spyOn(TestBed.inject(SaveSlotManagerService), 'saveCurrentSlot').and.resolveTo();
+      const svc = mockCombatService as any;
+      svc.generateMonster = svc.generateMonster ?? jasmine.createSpy('generateMonster');
+      spyOn(mockPlayerService.player, 'equipItem');
+    });
+
+    it('plays the equip cue when a reward item is equipped', async () => {
+      (mockCombatService as any)._rewardItem = new Weapon('Axe', 'Main Hand', 'img', 10, 20, 1.5, 15, 25, 1.2, 'Axe', 1, [], [], 'Common');
+      await component.equip();
+      expect(cue).toHaveBeenCalledOnceWith('equip');
+    });
+
+    it('does not play the equip cue when there is no reward item', async () => {
+      (mockCombatService as any)._rewardItem = undefined;
+      await component.equip();
+      expect(cue).not.toHaveBeenCalled();
+    });
   });
 });
