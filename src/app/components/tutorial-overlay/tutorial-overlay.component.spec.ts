@@ -1,3 +1,4 @@
+import { fakeAsync, tick } from '@angular/core/testing';
 import { BehaviorSubject } from 'rxjs';
 import { Tutorial } from '../../services/tutorial.service';
 import { TutorialOverlayComponent } from './tutorial-overlay.component';
@@ -107,11 +108,41 @@ describe('TutorialOverlayComponent step flow', () => {
     expect(service.nextStep).toHaveBeenCalledTimes(1);
   });
 
-  it('reports a missing highlight target to the service', () => {
+  it('reports a missing highlight target to the service after retrying', fakeAsync(() => {
     const t = makeTutorial();
     t.steps[0].targetElement = '#does-not-exist-fu90';
     tutorial$.next(t);
+    expect(service.warnMissingTarget).not.toHaveBeenCalled();
+    tick(3000);
     expect(service.warnMissingTarget).toHaveBeenCalledWith(t.steps[0]);
     expect(cmp.highlightElement).toBeNull();
-  });
+  }));
+
+  it('highlights a target that appears after 1 s', fakeAsync(() => {
+    const t = makeTutorial();
+    t.steps[0].targetElement = '#late-target-fu107';
+    tutorial$.next(t);
+    tick(1000);
+    const el = document.createElement('div');
+    el.id = 'late-target-fu107';
+    document.body.appendChild(el);
+    try {
+      tick(100);
+      expect(cmp.highlightElement).toBe(el);
+      expect(el.classList.contains('tutorial-highlight')).toBeTrue();
+      expect(service.warnMissingTarget).not.toHaveBeenCalled();
+      tick(1);
+    } finally {
+      el.remove();
+    }
+  }));
+
+  it('clears the retry timer when the tutorial closes', fakeAsync(() => {
+    const t = makeTutorial();
+    t.steps[0].targetElement = '#never-fu107';
+    tutorial$.next(t);
+    tutorial$.next(null);
+    tick(5000);
+    expect(service.warnMissingTarget).not.toHaveBeenCalled();
+  }));
 });
