@@ -2904,7 +2904,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Why: Research (unlocks at level 150), Bestiary and Awakening get only an unlock toast; every other system has a 2-4 step tutorial. DEV_REVIEW 4.2 and PLAYTEST 2.3 (P1) still list \"Research has no introduction\" as open. Adds one short tutorial per system on first visit, with highlight targets (data-tutorial attributes) in the three page templates. Copy only explains; no balance change. Approved by Jarvis dec_b9db1d12. Running in slot-4 on w25/dc-2."
+      "notes": "Why: Research (unlocks at level 150), Bestiary and Awakening get only an unlock toast; every other system has a 2-4 step tutorial. DEV_REVIEW 4.2 and PLAYTEST 2.3 (P1) still list \"Research has no introduction\" as open. Adds one short tutorial per system on first visit, with highlight targets (data-tutorial attributes) in the three page templates. Copy only explains; no balance change. Approved by Jarvis dec_b9db1d12. Running in slot-4 on w25/dc-2. Code 5b24dbb on w25/dc-2; lint EXIT 0; build and tests pending a heavy lease."
     },
     {
       "id": "dc-3",
@@ -2914,14 +2914,14 @@
       "owns": [
         "docs/balance/2026-12/"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "tags": [
         "research"
       ],
       "estimateMin": 90,
       "gated": false,
-      "notes": "Why: DEV_REVIEW 3.2-3.4 are still \"Open\" (smithing cost exponential vs linear benefit; research and smithing may not pay for themselves; set tokens out of reach), and PLAN.md NEXT asks about a boost in the 100-150 band and set rolls before level 300. A researcher runs the existing sim (tools/sim, simulation specs) and writes recommended numbers with evidence. No src change: any tuning is a later task the owner approves, since it changes game feel. Approved by Jarvis dec_b9db1d12."
+      "notes": "Why: DEV_REVIEW 3.2-3.4 are still \"Open\" (smithing cost exponential vs linear benefit; research and smithing may not pay for themselves; set tokens out of reach), and PLAN.md NEXT asks about a boost in the 100-150 band and set rolls before level 300. A researcher runs the existing sim (tools/sim, simulation specs) and writes recommended numbers with evidence. No src change: any tuning is a later task the owner approves, since it changes game feel. Approved by Jarvis dec_b9db1d12. Part 1 (analysis from code) 19f4415 on wave/w25; sim runs pending a heavy lease."
     },
     {
       "id": "dc-4",
@@ -2935,7 +2935,7 @@
         "src/app/components/feature-unlock-notification/",
         "docs/perf/ONPUSH-PLAN.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "tags": [
         "perf",
@@ -2943,7 +2943,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Why: only 5 of 30 components use OnPush, so the 100 ms combat loop re-checks the whole tree; the Angular 22 lint rule for it is switched off (28 hits, fu-97). fu-95 found no safe drop-in switch, so this pilots three small leaf components (signals or async pipe), runs no timing on a busy machine, and writes which other components can follow and what each needs. Next batches come as follow-ups. Approved by Jarvis dec_b9db1d12."
+      "notes": "Why: only 5 of 30 components use OnPush, so the 100 ms combat loop re-checks the whole tree; the Angular 22 lint rule for it is switched off (28 hits, fu-97). fu-95 found no safe drop-in switch, so this pilots three small leaf components (signals or async pipe), runs no timing on a busy machine, and writes which other components can follow and what each needs. Next batches come as follow-ups. Approved by Jarvis dec_b9db1d12. Edit-only 358cf5e on w25/dc-4 (pilot + docs/perf/ONPUSH-PLAN.md); checks pending."
     },
     {
       "id": "dc-5",
@@ -3232,7 +3232,7 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -3240,7 +3240,7 @@
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step."
+      "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step. Code 4c95f3d on w25/fu-107; tests pending."
     },
     {
       "id": "fu-108",
