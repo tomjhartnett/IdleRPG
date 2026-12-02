@@ -16,6 +16,41 @@ describe('ItemFilterService', () => {
     expect(service).toBeTruthy();
   });
 
+  describe('weights per save slot', () => {
+    const w = (n: number) => JSON.stringify([{ stat: Stat.Strength, weight: n }]);
+    const strength = (s: ItemFilterService) => s._weights.find(x => x.stat === Stat.Strength)!.weight;
+    const clear = () => ['weights', 'idleRpg_weights_1', 'idleRpg_weights_2'].forEach(k => localStorage.removeItem(k));
+    beforeEach(clear);
+    afterEach(clear);
+
+    it('copies the global weights into a slot with none, keeping the global key', () => {
+      localStorage.setItem('weights', w(7));
+      const svc = new ItemFilterService();
+      svc.setActiveSlot(1);
+      expect(strength(svc)).toBe(7);
+      expect(localStorage.getItem('idleRpg_weights_1')).toBe(w(7));
+      expect(localStorage.getItem('weights')).toBe(w(7));
+    });
+
+    it('ignores the global key when the slot has its own weights', () => {
+      localStorage.setItem('weights', w(7));
+      localStorage.setItem('idleRpg_weights_1', w(3));
+      const svc = new ItemFilterService();
+      svc.setActiveSlot(1);
+      expect(strength(svc)).toBe(3);
+    });
+
+    it('does not leak weight changes from slot A to slot B', () => {
+      const svc = new ItemFilterService();
+      svc.setActiveSlot(1);
+      svc.setWeights([{ stat: Stat.Strength, weight: 9 }]);
+      svc.setActiveSlot(2);
+      expect(strength(svc)).toBe(1);
+      svc.setActiveSlot(1);
+      expect(strength(svc)).toBe(9);
+    });
+  });
+
   describe('hardening', () => {
     afterEach(() => localStorage.removeItem('weights'));
 

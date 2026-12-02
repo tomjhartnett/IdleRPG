@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 
+const WEIGHTS_KEY = 'weights';
+const WEIGHTS_KEY_SLOT_PREFIX = 'idleRpg_weights_';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -23,9 +26,36 @@ export class ItemFilterService {
 
   _weights: {stat: Stat, weight: number}[] = [];
 
+  /** Active save slot; null until a slot is opened (weights then use the legacy global key). */
+  private slot: number | null = null;
+
   constructor() {
+    this.loadWeights();
+    this.loadSettings();
+  }
+
+  /** Slot-scoped weights key (same slot suffix style as idleRpg_save_<slot>). */
+  private weightsKey(): string {
+    return this.slot === null ? WEIGHTS_KEY : `${WEIGHTS_KEY_SLOT_PREFIX}${this.slot}`;
+  }
+
+  /**
+   * Switches to a save slot's weights. A slot with no weights of its own copies the legacy global
+   * 'weights' value on first load (the global key stays so other slots can copy it too).
+   */
+  setActiveSlot(slot: number | null): void {
+    this.slot = slot;
+    if (slot !== null && localStorage.getItem(this.weightsKey()) === null) {
+      const legacy = localStorage.getItem(WEIGHTS_KEY);
+      if (legacy !== null) localStorage.setItem(this.weightsKey(), legacy);
+    }
+    this.loadWeights();
+  }
+
+  private loadWeights(): void {
+    this._weights = [];
     try {
-      const cookies = localStorage.getItem("weights");
+      const cookies = localStorage.getItem(this.weightsKey());
       if (cookies) {
         const parsed = JSON.parse(cookies);
         if (Array.isArray(parsed)) {
@@ -43,7 +73,9 @@ export class ItemFilterService {
         this._weights.push({stat: Stat[key as keyof typeof Stat], weight: 1});
       }
     }
+  }
 
+  private loadSettings(): void {
     // Load saved auto-equip state from settings
     const settingsJson = localStorage.getItem('idleRpg_settings');
     if (settingsJson) {
@@ -70,7 +102,7 @@ export class ItemFilterService {
 
   setWeights(weights: {stat: Stat, weight: number}[]) {
     this._weights = weights;
-    localStorage.setItem('weights', JSON.stringify(weights));
+    localStorage.setItem(this.weightsKey(), JSON.stringify(weights));
   }
 
   setAutoEquip(isAutoEquiping: boolean) {
