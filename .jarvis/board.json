@@ -3087,7 +3087,7 @@
     },
     {
       "id": "fu-100",
-      "waveId": "w26",
+      "waveId": "w25",
       "goalId": "g-backlog-dec",
       "title": "Save code typing (audit #79, #94) and unseeded clocks in their specs",
       "owns": [
@@ -3098,18 +3098,18 @@
         "src/app/services/offline-progress.service.ts",
         "src/app/services/offline-progress.service.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). propose_followup sent to Jarvis 2026-12-02; not approved yet."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
     },
     {
       "id": "fu-101",
-      "waveId": "w26",
+      "waveId": "w25",
       "goalId": "g-backlog-dec",
       "title": "Test hygiene: coverage floor, rarity pipe spec, fixed clocks/seeds in six specs (audit #57, #58, #134)",
       "owns": [
@@ -3122,25 +3122,25 @@
         "src/app/simulation/sim-engine.spec.ts",
         "src/app/utils/combat-math.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "tests"
       ],
       "estimateMin": 45,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). propose_followup sent to Jarvis 2026-12-02; not approved yet."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
     },
     {
       "id": "fu-102",
-      "waveId": "w26",
+      "waveId": "w25",
       "goalId": "g-backlog-dec",
       "title": "Encounter tier copy by strength, not outcome (audit #22)",
       "owns": [
         "src/app/models/encounter.model.ts",
         "src/app/models/encounter.model.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "ui",
@@ -3148,11 +3148,11 @@
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). propose_followup sent to Jarvis 2026-12-02; not approved yet."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique."
     },
     {
       "id": "fu-103",
-      "waveId": "w26",
+      "waveId": "w25",
       "goalId": "g-backlog-dec",
       "title": "Play the equip sound cue; type the audio event (audit #88, #94 part)",
       "owns": [
@@ -3161,67 +3161,67 @@
         "src/app/services/loot-router.service.ts",
         "src/app/services/loot-router.service.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "fix"
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). propose_followup sent to Jarvis 2026-12-02; not approved yet."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique."
     },
     {
       "id": "fu-104",
-      "waveId": "w26",
+      "waveId": "w25",
       "goalId": "g-backlog-dec",
       "title": "Item filter weights per save slot (audit #99)",
       "owns": [
         "src/app/services/item-filter.service.ts",
         "src/app/services/item-filter.service.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "fix"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). propose_followup sent to Jarvis 2026-12-02; not approved yet."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Must keep existing weights: test the copy-over."
     },
     {
       "id": "fu-105",
-      "waveId": "w26",
+      "waveId": "w25",
       "goalId": "g-backlog-dec",
       "title": "Combat-manager tidy: orphan comment and unused deprecated shims (audit #96)",
       "owns": [
         "src/app/services/combat-manager.service.ts",
         "src/app/models/entity.model.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). propose_followup sent to Jarvis 2026-12-02; not approved yet."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
     },
     {
       "id": "fu-106",
-      "waveId": "w26",
+      "waveId": "w25",
       "goalId": "g-backlog-dec",
       "title": "Browser walk of 10 audit rows code could not settle, plus the coverage run",
       "owns": [
         "docs/audit/2026-12/BROWSER.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "research"
       ],
       "estimateMin": 75,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). propose_followup sent to Jarvis 2026-12-02; not approved yet."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
     }
   ]
 }
