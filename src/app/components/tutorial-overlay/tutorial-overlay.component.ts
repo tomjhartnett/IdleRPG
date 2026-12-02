@@ -28,6 +28,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   placedSide: Side | null = null;
   arrowPosition: { top: number; left: number } = { top: 0, left: 0 };
   private measureTimer: any = null;
+  /** Retries the target lookup while a lazily loaded page is still arriving. */
+  private retryTimer: any = null;
+  private static readonly RETRY_MS = 100;
+  private static readonly RETRY_MAX_MS = 3000;
 
   @ViewChild('tooltipBox') set tooltipBox(ref: ElementRef<HTMLElement> | undefined) {
     this.tooltipEl = ref?.nativeElement ?? null;
@@ -55,6 +59,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
           this.previousHighlightElement.classList.remove('tutorial-highlight');
           this.previousHighlightElement = null;
         }
+        this.cancelRetry();
         this.currentStep = null;
         this.highlightElement = null;
         this.highlightRect = null;
@@ -63,6 +68,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.cancelRetry();
+    if (this.measureTimer) { clearTimeout(this.measureTimer); this.measureTimer = null; }
     // Clean up highlight class
     if (this.previousHighlightElement) {
       this.previousHighlightElement.classList.remove('tutorial-highlight');
@@ -161,7 +168,26 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     return this.totalSteps === 1;
   }
 
+  private cancelRetry(): void {
+    if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
+  }
+
+  private retryLookup(step: TutorialStep, waited: number): void {
+    if (waited >= TutorialOverlayComponent.RETRY_MAX_MS) {
+      this.tutorialService.warnMissingTarget(step);
+      return;
+    }
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      if (this.currentStep !== step) return;
+      const el = step.targetElement ? document.querySelector(step.targetElement) : null;
+      if (el) this.updateHighlight();
+      else this.retryLookup(step, waited + TutorialOverlayComponent.RETRY_MS);
+    }, TutorialOverlayComponent.RETRY_MS);
+  }
+
   private updateHighlight(): void {
+    this.cancelRetry();
     // Remove highlight from previous element
     if (this.previousHighlightElement) {
       this.previousHighlightElement.classList.remove('tutorial-highlight');
@@ -178,10 +204,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // Find the target element
     const element = document.querySelector(this.currentStep.targetElement) as HTMLElement;
     if (!element) {
-      this.tutorialService.warnMissingTarget(this.currentStep);
       this.highlightElement = null;
       this.highlightRect = null;
       this.calculateTooltipPosition();
+      this.retryLookup(this.currentStep, 0);
       return;
     }
 
