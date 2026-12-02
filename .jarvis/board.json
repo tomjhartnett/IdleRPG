@@ -2991,14 +2991,14 @@
         "src/app/app.component.ts",
         "angular.json"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "perf"
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Why: the Angular upgrade (fu-97) raised the initial bundle budget step by step from 1 MB to 1.25 MB; the prod initial bundle is 1.20 MB, so about 50 kB of room is left. Sets/vault, Bestiary and Skills still load up front. Moving them behind the existing LAZY_PAGES loader, then lowering the budget to just above the new size, keeps future work from hitting the error line. Approved by Jarvis dec_b9db1d12. Running in slot-5 on w25/dc-7. Code d980fe2 on w25/dc-7, checks not run (lag hold); check lane next."
+      "notes": "Why: the Angular upgrade (fu-97) raised the initial bundle budget step by step from 1 MB to 1.25 MB; the prod initial bundle is 1.20 MB, so about 50 kB of room is left. Sets/vault, Bestiary and Skills still load up front. Moving them behind the existing LAZY_PAGES loader, then lowering the budget to just above the new size, keeps future work from hitting the error line. Approved by Jarvis dec_b9db1d12. Running in slot-5 on w25/dc-7. Done: initial 1.23 to 1.17 MB, main 1.08 to 1.02 MB, budget 1.20mb (6fc59ed); lint 0, prod+dev build OK, 59/59; on wave/w25 a92e027."
     },
     {
       "id": "dc-8",
@@ -3232,7 +3232,7 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -3240,7 +3240,7 @@
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step. Code 4c95f3d on w25/fu-107; tests pending."
+      "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step. Done 4c95f3d (lint 0, 17/17); on wave/w25 1a31037."
     },
     {
       "id": "fu-108",
