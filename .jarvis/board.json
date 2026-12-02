@@ -3098,14 +3098,14 @@
         "src/app/services/offline-progress.service.ts",
         "src/app/services/offline-progress.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Code 7e49395 on w25/fu-100 (any 15+4+1 to 0); checks pending."
     },
     {
       "id": "fu-101",
@@ -3197,14 +3197,14 @@
         "src/app/services/combat-manager.service.ts",
         "src/app/models/entity.model.ts"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Done with no code change (Jarvis): audit #96 = shims still in use (is_testing_mode, is_slow_test_mode: combat-manager and header specs; combatStart: game-save.service; endCombat: combat-manager specs); comment kept (above generateOffset). Polish list: unused Entity skills getter."
     },
     {
       "id": "fu-106",
