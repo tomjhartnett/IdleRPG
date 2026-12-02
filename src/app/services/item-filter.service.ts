@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
+import { GameSaveService } from './game-save.service';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 
 const WEIGHTS_KEY = 'weights';
@@ -24,12 +25,34 @@ export class ItemFilterService {
     return this._autoUpgradeSetItems;
   }
 
-  _weights: {stat: Stat, weight: number}[] = [];
+  private _w: {stat: Stat, weight: number}[] = [];
+
+  /**
+   * Weights of the active save slot. GameSaveService (through CombatManagerService) injects this
+   * service, so the save service is looked up lazily through the Injector (no constructor cycle) and
+   * the active slot is re-checked on every access: switching the save slot switches the weights.
+   */
+  get _weights(): {stat: Stat, weight: number}[] {
+    this.followActiveSlot();
+    return this._w;
+  }
+  set _weights(v: {stat: Stat, weight: number}[]) { this._w = v; }
+
+  private following = false;
+  private followActiveSlot(): void {
+    if (!this.injector || this.following) return;
+    this.following = true;
+    try {
+      const active = this.injector.get(GameSaveService, null)?.getActiveSlot();
+      if (active !== undefined && active !== this.slot) this.setActiveSlot(active);
+    } catch { /* services not ready: keep the current slot */ }
+    finally { this.following = false; }
+  }
 
   /** Active save slot; null until a slot is opened (weights then use the legacy global key). */
   private slot: number | null = null;
 
-  constructor() {
+  constructor(private injector?: Injector) {
     this.loadWeights();
     this.loadSettings();
   }
@@ -53,24 +76,24 @@ export class ItemFilterService {
   }
 
   private loadWeights(): void {
-    this._weights = [];
+    this._w = [];
     try {
       const cookies = localStorage.getItem(this.weightsKey());
       if (cookies) {
         const parsed = JSON.parse(cookies);
         if (Array.isArray(parsed)) {
-          this._weights = parsed
+          this._w = parsed
             .filter((w: any) => w && typeof w.stat === "string" && typeof w.weight === "number" && isFinite(w.weight))
             .map((w: {stat: string, weight: number}) => ({stat: w.stat as Stat, weight: w.weight}));
         }
       }
     } catch (e) {
       console.warn("Ignoring corrupt item filter weights:", e);
-      this._weights = [];
+      this._w = [];
     }
     for(let key of Object.keys(Stat)) {
-      if(!this._weights.map(w => w.stat).includes(Stat[key as keyof typeof Stat])) {
-        this._weights.push({stat: Stat[key as keyof typeof Stat], weight: 1});
+      if(!this._w.map(w => w.stat).includes(Stat[key as keyof typeof Stat])) {
+        this._w.push({stat: Stat[key as keyof typeof Stat], weight: 1});
       }
     }
   }
@@ -101,7 +124,8 @@ export class ItemFilterService {
   }
 
   setWeights(weights: {stat: Stat, weight: number}[]) {
-    this._weights = weights;
+    this.followActiveSlot();
+    this._w = weights;
     localStorage.setItem(this.weightsKey(), JSON.stringify(weights));
   }
 

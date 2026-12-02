@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { ItemFilterService, Stat } from './item-filter.service';
 import { ItemGeneratorService } from './item-generator.service';
+import { GameSaveService } from './game-save.service';
 import { Weapon } from '../models/item.model';
 
 describe('ItemFilterService', () => {
@@ -48,6 +49,23 @@ describe('ItemFilterService', () => {
       expect(strength(svc)).toBe(1);
       svc.setActiveSlot(1);
       expect(strength(svc)).toBe(9);
+    });
+
+    it('follows the active save slot of GameSaveService', () => {
+      localStorage.setItem('idleRpg_weights_1', w(3));
+      localStorage.setItem('idleRpg_weights_2', w(5));
+      const save = TestBed.inject(GameSaveService);
+      const svc = TestBed.inject(ItemFilterService);
+      save.setActiveSlot(1);
+      expect(strength(svc)).toBe(3);
+      save.setActiveSlot(2);
+      expect(strength(svc)).toBe(5);
+      svc.setWeights([{ stat: Stat.Strength, weight: 8 }]);
+      expect(localStorage.getItem('idleRpg_weights_2')).toContain('8');
+      expect(localStorage.getItem('idleRpg_weights_1')).toBe(w(3));
+      save.setActiveSlot(1);
+      expect(strength(svc)).toBe(3);
+      save.setActiveSlot(null);
     });
   });
 
