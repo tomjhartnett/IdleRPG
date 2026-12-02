@@ -2953,14 +2953,14 @@
       "owns": [
         ".gitattributes"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 15,
       "gated": false,
-      "notes": "Why: the machine sets core.autocrlf=true, so formatters that rewrite files in LF leave content-identical \"M\" files in slots (owner rule, 28 Oct, asks for a repo .gitattributes per project). Adds \"* text=auto eol=lf\" plus binary lines for images. The lane first counts files stored with CRLF in the index (git ls-files --eol); if any, it stops and reports, since a renormalize commit is a separate call. Approved by Jarvis dec_b9db1d12. Running in slot-1 on w25/dc-5-dc-8."
+      "notes": "Why: the machine sets core.autocrlf=true, so formatters that rewrite files in LF leave content-identical \"M\" files in slots (owner rule, 28 Oct, asks for a repo .gitattributes per project). Adds \"* text=auto eol=lf\" plus binary lines for images. The lane first counts files stored with CRLF in the index (git ls-files --eol); if any, it stops and reports, since a renormalize commit is a separate call. Approved by Jarvis dec_b9db1d12. Done 27fa8b9 (0 CRLF in index, 0 files dirtied); on wave/w25 af3d6a8."
     },
     {
       "id": "dc-6",
@@ -3008,7 +3008,7 @@
       "owns": [
         "docs/audit/2026-12/DEPS.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "security",
@@ -3016,7 +3016,7 @@
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "Why: audit P1 R1 #16 (10 advisories on Angular 14) was the reason for the fu-97 climb to 22, but nobody re-ran npm audit afterwards. A small lane runs npm audit (prod and dev split) and writes what is left, with a fix or \"accepted\" line per advisory. No package change; any upgrade is its own task and a dependency change for the owner. Approved by Jarvis dec_b9db1d12. Running in slot-1 on w25/dc-5-dc-8."
+      "notes": "Why: audit P1 R1 #16 (10 advisories on Angular 14) was the reason for the fu-97 climb to 22, but nobody re-ran npm audit afterwards. A small lane runs npm audit (prod and dev split) and writes what is left, with a fix or \"accepted\" line per advisory. No package change; any upgrade is its own task and a dependency change for the owner. Approved by Jarvis dec_b9db1d12. Done 20e2ea4+bf7add6: prod 0, dev 24 (1 crit, 14 high), all fixable w/o major; on wave/w25 af3d6a8; fix proposed as fu-108."
     },
     {
       "id": "dc-9",
@@ -3241,6 +3241,24 @@
       "estimateMin": 25,
       "gated": false,
       "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step."
+    },
+    {
+      "id": "fu-108",
+      "waveId": "w26",
+      "goalId": "g-backlog-dec",
+      "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
+      "owns": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "tags": [
+        "security"
+      ],
+      "estimateMin": 30,
+      "gated": true,
+      "notes": "From dc-8 (docs/audit/2026-12/DEPS.md). Dependency change: parked, owner decides (inb_20e1bf04, relayed by Jarvis)."
     }
   ]
 }
