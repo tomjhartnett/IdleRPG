@@ -48,15 +48,15 @@
         }
         <!-- Skills Page -->
         @if (currentPage==='skills') {
-          <app-skills></app-skills>
+          <ng-container [appLazyPage]="currentPage"></ng-container>
         }
         <!-- Bestiary Page -->
         @if (currentPage==='bestiary') {
-          <app-player-bestiary></app-player-bestiary>
+          <ng-container [appLazyPage]="currentPage"></ng-container>
         }
         <!-- Item Sets Page -->
         @if (currentPage==='sets') {
-          <app-set-conversion></app-set-conversion>
+          <ng-container [appLazyPage]="currentPage"></ng-container>
         }
         <!-- Research Bank Page -->
         @if (currentPage==='research') {
@@ -64,7 +64,7 @@
         }
         <!-- Loadout Manager Page -->
         @if (currentPage==='loadouts') {
-          <app-loadout-manager></app-loadout-manager>
+          <ng-container [appLazyPage]="currentPage"></ng-container>
         }
         <!-- Smithing Page -->
         @if (currentPage==='smithing') {
