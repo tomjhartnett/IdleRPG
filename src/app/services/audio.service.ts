@@ -1,6 +1,6 @@
 import { Injectable, NgZone, OnDestroy } from '@angular/core';
 import { BehaviorSubject, Subscription } from 'rxjs';
-import { GameEventsService } from './game-events.service';
+import { GameEvent, GameEventsService } from './game-events.service';
 import { AchievementService } from './achievement.service';
 import { CombatManagerService } from './combat-manager.service';
 import { random } from '../utils/rng';
@@ -93,7 +93,7 @@ export class AudioService implements OnDestroy {
   }
 
   /** Maps a game event to a sound. */
-  onGameEvent(e: { type: string }): void {
+  onGameEvent(e: GameEvent): void {
     switch (e.type) {
       case 'kill': this.play('monsterDeath'); break;
       case 'death': this.play('playerDeath'); break;
@@ -104,12 +104,14 @@ export class AudioService implements OnDestroy {
       case 'setPieceGained':
       case 'researchPurchased':
       case 'relicAscended': this.play('loot'); break;
-      case 'loot': this.lootCue(e as any); break;
+      case 'loot': this.lootCue(e); break;
     }
   }
 
   // Loot drop cue scaled by rarity; discarded/absorbed drops are silent. Rate limited like hits.
-  private lootCue(e: { item?: { rarity?: string }; outcome?: string }): void {
+  // An auto-equipped drop (outcome 'equipped') plays the 'equip' cue INSTEAD of a loot cue, so one
+  // drop never sounds twice.
+  private lootCue(e: Extract<GameEvent, { type: 'loot' }>): void {
     if (e.outcome === 'discarded' || e.outcome === 'absorbed') return;
     const r = (e.item?.rarity ?? '').toLowerCase();
     const kind: SoundKind = e.outcome === 'equipped' ? 'equip'
