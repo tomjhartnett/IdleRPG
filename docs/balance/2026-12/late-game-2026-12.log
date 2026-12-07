@@ -1,11 +1,17 @@
-PARTIAL: hidden-launch timeout after 580s; Karma reported "Executed 9 of 40 SUCCESS". 9 result lines out of 40 (10 seeds x 4 variants); seeds run in parallel/out of order.
-[LATE] target L150, seeds 1,2,3,4,5,6,7,8,9,10, maxFights 600000
-[LATE] neither      seed 6   reached=true peak=150 fights=22019 rebirths=0 gold=5749611 dps=14135 reinf=- research=- ms=12154
-[LATE] no research  seed 3   reached=true peak=150 fights=5533 rebirths=1 gold=1395292 dps=73483 reinf=50 research=- ms=3185
-[LATE] no smithing  seed 8   reached=true peak=150 fights=2539 rebirths=0 gold=458859 dps=29818 reinf=- research=150 ms=1562
-[LATE] no research  seed 4   reached=true peak=150 fights=1267 rebirths=0 gold=288135 dps=16152 reinf=50 research=- ms=765
-[LATE] neither      seed 5   reached=true peak=150 fights=1307 rebirths=0 gold=330098 dps=7993 reinf=- research=- ms=623
-[LATE] no research  seed 5   reached=true peak=150 fights=2711 rebirths=0 gold=657606 dps=41767 reinf=50 research=- ms=1565
-[LATE] neither      seed 8   reached=true peak=150 fights=2539 rebirths=0 gold=458859 dps=28845 reinf=- research=- ms=1409
-[LATE] no smithing  seed 10  reached=true peak=150 fights=1140 rebirths=0 gold=187891 dps=15193 reinf=- research=150 ms=521
-[LATE] both on      seed 1   reached=true peak=150 fights=2584 rebirths=0 gold=390178 dps=40431 reinf=50 research=150 ms=1035
+Sim 2026-12 run 1 (late-game, target L150, maxFights 600000), seed pairs, one call each. Replaces the earlier partial log.
+[LATE] both on      seed 1   reached=true peak=150 fights=2584 rebirths=0 gold=390178 dps=40431 reinf=50 research=150 ms=1482
+[LATE] both on      seed 2   reached=true peak=150 fights=1488 rebirths=0 gold=308308 dps=72022 reinf=50 research=150 ms=452
+[LATE] no smithing  seed 1   reached=true peak=150 fights=101093 rebirths=1 gold=21448584 dps=24370 reinf=- research=150 ms=35030
+[LATE] no smithing  seed 2   reached=true peak=150 fights=2108 rebirths=0 gold=300283 dps=27123 reinf=- research=150 ms=1204
+[LATE] no research  seed 1   reached=true peak=150 fights=2584 rebirths=0 gold=390178 dps=39091 reinf=50 research=- ms=1381
+[LATE] no research  seed 2   reached=true peak=150 fights=1488 rebirths=0 gold=308308 dps=70770 reinf=50 research=- ms=603
+[LATE] neither      seed 1   reached=true peak=150 fights=101093 rebirths=1 gold=21448584 dps=22095 reinf=- research=- ms=37610
+[LATE] neither      seed 2   reached=true peak=150 fights=2108 rebirths=0 gold=300283 dps=26655 reinf=- research=- ms=866
+[LATE] both on      seed 3   reached=true peak=150 fights=5533 rebirths=1 gold=1395292 dps=78089 reinf=50 research=150 ms=2548
+[LATE] both on      seed 4   reached=true peak=150 fights=1267 rebirths=0 gold=288135 dps=17146 reinf=50 research=150 ms=1366
+[LATE] no research  seed 3   reached=true peak=150 fights=5533 rebirths=1 gold=1395292 dps=73483 reinf=50 research=- ms=2005
+[LATE] no research  seed 4   reached=true peak=150 fights=1267 rebirths=0 gold=288135 dps=16152 reinf=50 research=- ms=554
+NOTE: seeds 3,4 with "no smithing,neither" ended with no result lines; full pair 3,4 DISCONNECTED after 3m21s (Executed 0 of 8). Pending: seeds 3,4 no smithing / neither, then pairs 5-6, 7-8, 9-10.
+[LATE] neither      seeds 3,4 pair: DISCONNECTED after 3m28s (Executed 0 of 2), no result lines
+[LATE] neither      seed 3    did not finish: DISCONNECTED after 3m33s (Executed 0 of 1) (stall)
+[LATE] neither      seed 4    pending (lag hold refused the launch)
