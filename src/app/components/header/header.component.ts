@@ -10,6 +10,7 @@ import {AudioService} from "../../services/audio.service";
 import {abilitiesForClass} from "../../engine/abilities";
 import {FeatureUnlockService, FeatureUnlocks} from "../../services/feature-unlock.service";
 import {AchievementService} from "../../services/achievement.service";
+import {TutorialService} from "../../services/tutorial.service";
 
 @Component({
     selector: 'app-header',
@@ -131,6 +132,20 @@ export class HeaderComponent implements OnInit, OnDestroy {
       })
     );
 
+    // A tutorial navigates through AppComponent.changePage, which never touches the header:
+    // follow it here so the active button matches the page on screen.
+    this.subs.add(
+      this.tutorialService.getPageNavigation().subscribe(page => {
+        if (!page) return;
+        const target = this.pageAllowed(page) ? page : 'home';
+        this.currentPage = target;
+        this.newPages.delete(target);
+        if (target === 'smithing') this.smithingAlert = false;
+        if (target === 'relics')   this.relicAlert    = false;
+        if (target === 'prestige') this.prestigeAlert = false;
+      })
+    );
+
     // also flash relics on ascension as before
     this.subs.add(
       this.relicService.ascended$.subscribe(() => this.relicAlert = true)
@@ -150,6 +165,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private bountyService: BountyService,
     private featureUnlock: FeatureUnlockService,
     private achievementService: AchievementService,
+    private tutorialService: TutorialService,
     public audio: AudioService,
     private host: ElementRef<HTMLElement>
   ) {

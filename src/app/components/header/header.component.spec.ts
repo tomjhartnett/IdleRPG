@@ -9,6 +9,7 @@ import { CombatManagerService } from '../../services/combat-manager.service';
 import { ItemFilterService } from '../../services/item-filter.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { of, Subject } from 'rxjs';
+import { TutorialService } from '../../services/tutorial.service';
 import { AudioService } from '../../services/audio.service';
 import {
   createCombatManagerServiceMock,
@@ -26,7 +27,10 @@ describe('HeaderComponent', () => {
   let combatService: jasmine.SpyObj<CombatManagerService>;
   let relicService: jasmine.SpyObj<RelicManagerService>;
 
+  let tutorialNav$: Subject<string>;
+
   beforeEach(async () => {
+    tutorialNav$ = new Subject<string>();
     const saveSpy = createSaveSlotManagerServiceMock([
       'saveCurrentSlot',
       'getCurrentSlot',
@@ -65,6 +69,7 @@ describe('HeaderComponent', () => {
         { provide: CombatManagerService, useValue: combatSpy },
         { provide: RelicManagerService, useValue: relicSpy },
         { provide: ItemFilterService, useValue: filterSpy },
+        { provide: TutorialService, useValue: { getPageNavigation: () => tutorialNav$.asObservable() } },
         { provide: AudioService, useValue: { enabled$: of(true), volume$: of(0.4), setEnabled: () => {}, toggleMute: jasmine.createSpy('toggleMute'), setVolume: () => {} } }
       ]
     })
@@ -88,6 +93,27 @@ describe('HeaderComponent', () => {
     expect(btn.getAttribute('aria-pressed')).toBe('false');
     btn.click();
     expect((component.audio as any).toggleMute).toHaveBeenCalled();
+  });
+
+  describe('active page follows tutorial navigation', () => {
+    const activeLabel = () => fixture.nativeElement.querySelector('button.icon-buttons.active')?.getAttribute('aria-label');
+
+    it('moves the active button to the page a tutorial navigates to', () => {
+      (playerService as any).researchUnlocked = true;
+      fixture.detectChanges();
+      expect(activeLabel()).toBe('Combat');
+      tutorialNav$.next('research');
+      fixture.detectChanges();
+      expect(component.currentPage).toBe('research');
+      expect(activeLabel()).toBe('Research Bank');
+    });
+
+    it('falls back to Combat when the tutorial page is still locked', () => {
+      tutorialNav$.next('research');
+      fixture.detectChanges();
+      expect(component.currentPage).toBe('home');
+      expect(activeLabel()).toBe('Combat');
+    });
   });
 
   it('should create', () => {
