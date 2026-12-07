@@ -1,6 +1,6 @@
 # Browser walk (fu-106), 2026-12
 
-Status: PARTIAL. Only item 1 is recorded. Items 2-10 not run: the dev-server launch was refused twice by the guard (pool full, desktop lag hold).
+Status: PARTIAL. Only item 1 is recorded. Items 2-10 not run: the dev-server launch was refused three times by the guard (pool full).
 
 ## Item 1: #3 coverage run (TEST-1, TEST-11)
 - Row: coverage run disconnects; gate time unmeasured.
