@@ -292,6 +292,12 @@
       "goalId": "g-backlog-dec",
       "index": 27,
       "status": "planned"
+    },
+    {
+      "id": "w27",
+      "goalId": "g-backlog-dec",
+      "index": 28,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3357,16 +3363,16 @@
     },
     {
       "id": "fu-113",
-      "waveId": "w26",
+      "waveId": "w27",
       "title": "Header highlights the page a tutorial navigates to (not Combat)",
       "owns": [
         "src/app/components/header/header.component.ts",
         "src/app/components/header/header.component.html",
         "src/app/components/header/header.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: header keeps Combat active after a tutorial navigates.",
+      "notes": "From the fu-106 UI walk: header keeps Combat active after a tutorial navigates. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
@@ -3377,14 +3383,14 @@
     },
     {
       "id": "fu-114",
-      "waveId": "w26",
+      "waveId": "w27",
       "title": "Place tutorial tooltips beside their target instead of over page text",
       "owns": [
         "src/app/components/tutorial-overlay/"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920.",
+      "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Stops and asks if the overlay lives outside tutorial-overlay/.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
@@ -3395,16 +3401,16 @@
     },
     {
       "id": "fu-115",
-      "waveId": "w26",
+      "waveId": "w27",
       "title": "Combat screen at 1366x768: unlock toast and level-up banner cover panels",
       "owns": [
         "src/app/components/feature-unlock-notification/",
         "src/app/components/combat-page/combat-page.component.css",
         "src/app/components/combat-page/combat-page.component.html"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: shots/combat-1366.png.",
+      "notes": "From the fu-106 UI walk: shots/combat-1366.png. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
