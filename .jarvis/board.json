@@ -3430,7 +3430,7 @@
       ],
       "status": "done",
       "proposedBy": "pm",
-      "notes": "review finding rev_600b77220a87-1 (major, dc-4). Approved dec_9b810b0c. Merged d840bc4: render specs for the OnPush achievement toast and floating text; lint pass; tests checked by the w25 wave gate (the check lane was refused by the pool twice).",
+      "notes": "review finding rev_600b77220a87-1 (major, dc-4). Approved dec_9b810b0c. Render specs for the OnPush achievement toast and floating text (d840bc4); fix round 94e6745: spec host Eager so input changes reach the OnPush component (the component was fine). Gate 9f9649d8 EXIT 0 at 94e6745.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
