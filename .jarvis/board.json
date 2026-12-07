@@ -3019,6 +3019,24 @@
       "notes": "Why: audit P1 R1 #16 (10 advisories on Angular 14) was the reason for the fu-97 climb to 22, but nobody re-ran npm audit afterwards. A small lane runs npm audit (prod and dev split) and writes what is left, with a fix or \"accepted\" line per advisory. No package change; any upgrade is its own task and a dependency change for the owner. Approved by Jarvis dec_b9db1d12. Done 20e2ea4+bf7add6: prod 0, dev 24 (1 crit, 14 high), all fixable w/o major; on wave/w25 af3d6a8; fix proposed as fu-108."
     },
     {
+      "id": "fu-108",
+      "waveId": "w26",
+      "goalId": "g-backlog-dec",
+      "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
+      "owns": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "tags": [
+        "security"
+      ],
+      "estimateMin": 30,
+      "gated": true,
+      "notes": "Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); Jarvis: moved to w26 (before dc-9), resumes once a file-guard fix lets a lane restore and diff-count a lockfile; minimatch major stays out. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
+    },
+    {
       "id": "dc-9",
       "waveId": "w26",
       "goalId": "g-backlog-dec",
@@ -3246,24 +3264,6 @@
       "estimateMin": 25,
       "gated": false,
       "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step. Done 4c95f3d (lint 0, 17/17); on wave/w25 1a31037."
-    },
-    {
-      "id": "fu-108",
-      "waveId": "w25",
-      "goalId": "g-backlog-dec",
-      "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
-      "owns": [
-        "package-lock.json",
-        "package.json"
-      ],
-      "status": "parked",
-      "proposedBy": "pm",
-      "tags": [
-        "security"
-      ],
-      "estimateMin": 30,
-      "gated": true,
-      "notes": "Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); blocker to Jarvis. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
     }
   ]
 }
