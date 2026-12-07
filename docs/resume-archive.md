@@ -1,5 +1,20 @@
 # Resume archive (older PM handoffs, newest first)
 
+## Stopped mid-wave: w25 (goal g-backlog-dec, og_7beb7e9d), lag hold (2026-12-02). (older)
+
+Jarvis stopped this PM so higher-priority projects could merge; the owner kept the desktop lag hold, so heavy checks could not run.
+
+- **Main: master = 47012ff** (board-only commits since c08ab38/8cd452b code; gate eb82f819 EXIT 0 at 01f7ebe still covers it). Nothing of w25 is on master.
+- **Wave branch: wave/w25** (this commit is its tip; it holds board/resume commits plus merged lanes). Not reviewed, not gated, no ready-to-merge filed.
+- **On wave/w25 (merged, checked):** dc-1 (VERIFY.md), dc-5 (.gitattributes), dc-8 (DEPS.md, prod 0 advisories, dev 24), dc-7 (lazy Sets/Bestiary/Skills, initial 1.23 to 1.17 MB, budget 1.20mb; lint 0, builds OK, 59/59), fu-107 (tutorial lookup retry; 17/17), dc-3 part 1 (docs/balance/2026-12/BALANCE.md, analysis only). fu-105 done with no code change (Jarvis: shims still in use; unused Entity `skills` getter goes on the end-of-goal polish list).
+- **Committed, not checked (lane branches, not merged):** w25/dc-2 0982bec (tutorials; lint 0), w25/dc-4 358cf5e (OnPush pilot + docs/perf/ONPUSH-PLAN.md), w25/fu-100 52ce4de (save typing; last commit is a WIP fix: relics typed, restoreBackup casts backup.raw to SaveData; tsc spec+app EXIT 0; review that cast), w25/fu-101 c2011ea (rarity pipe spec, dev-page clock; duplicate import fixed, tsc EXIT 0; coverage floor NOT set: needs one coverage run), w25/fu-102 5c3b382 (tier copy by strength), w25/fu-103 d4b4cc4 (equip cue auto + manual Equip; owns + combat-page.component.ts/.spec.ts, Jarvis dec_2f812035), w25/fu-104 31d8d44 (weights per slot via lazy Injector lookup of GameSaveService; copy-over kept).
+- **Combined check gate:** scratch branch check/w25-all 89980e7 (wave/w25 + those 7 branches, clean merges) gate 708f92ab EXIT 1: compile errors only (dev-page spec duplicate fixedClock; game-save.service.ts:312 relics unknown[]; save-load.service.ts:449 unknown to SaveData). Both fixed since (c2011ea, 52ce4de). check/w25-all is a scratch branch: do not merge it.
+- **Next (in order, on a lag-hold clear):** 1) rebuild a fresh scratch merge (new name, e.g. check/w25-all-2) in slot-4 from wave/w25 + the 7 branches and run_gate on it; 2) lint + dev build on it; 3) if green, merge_lane each branch into wave/w25 (slot-2); 4) fu-101 coverage floor (one --code-coverage run) and dc-3 sim runs (commands in BALANCE.md); 5) fu-106 browser walk + flow walk and UI/UX critique for dc-2, fu-102, fu-103 and a lazily loaded tutorial step (Jarvis rule), Chromium --mute-audio, dev server via hidden-launch; 6) request_review w25, run_gate, resume names the wave, ready-to-merge. Then w26: dc-10, dc-11 (after dc-1, dc-3).
+- **Parked for the owner:** dc-6 (delete off_tome.webp, inb_f690eb2b), dc-9 (lint in gate, inb_8a512710), fu-108 (npm audit fix, inb_20e1bf04).
+- **Slots:** slot-1 w25/dc-5-dc-8 (merged, clean, no node_modules), slot-2 wave/w25 (merge slot, clean), slot-3 detached (stale Angular 15 node_modules), slot-4 check/w25-all (clean, Angular 22 node_modules), slot-5 w25/fu-100 (clean, Angular 22 node_modules), slot-6 w25/dc-3 (merged, clean).
+- **Paused lanes:** none (no lane running). **Leftover processes:** a lane's background `ng lint` in slot-5 (pids 12212, 16068) still alive; the guard refused my kill (not started by this session): Jarvis to stop. No orphan folders, broken entries or locks (6 slots registered = 6 folders).
+- **Carry:** w16-fix-check parked (branch check/w16-fix-check 31b368d kept); fu-97-a22-wip parked (check/fu-97-a22-wip a0761d0 kept); w22/fu-95 1b9e57a kept. Branch deletes are the owner's call (unmerged, safe -d refuses).
+
 ## Stopped: breakdown done, nothing left (2026-11-19). (older)
 
 - **Main: master = 8cd452b code** (w23 fast-forward; gate eb82f819 EXIT 0 at 01f7ebe). Every commit since is board or resume only (e750e0a, b5b990e, this one), so that gate still covers master.
