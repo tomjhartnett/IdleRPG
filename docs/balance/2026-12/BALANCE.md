@@ -179,6 +179,15 @@ Class parity (`SIMULATION.md:296-302`, after the 2026-10-14 retune) walls: warri
 
 **Sim must confirm.** Class parity and REFORGE LOOP with the same seeds 1-5 before and after; the table's warrior line and `to-old-wall` for ranks 4-5.
 
+**Sim 2026-12 (run 3, balance report, seeds 1-5, current code; log `balance-2026-12.log`).**
+- Class walls (median, Balanced, rank 0): warrior 100 (per seed 75/100/125/125/100), rogue 75 (75/125/50/50/150), mage 75 (100/75/75/25/75). Fights to L60 median: warrior 306, rogue 319, mage 222.
+- Reforge loop walls by rank: 100, 100, 175, 175, 175, 200. To-old-wall: rank 1 54%, rank 2 67%, rank 3 87%, rank 4 59%, rank 5 93%.
+- Warrior line: the warrior wall (100) is NOT lower than rogue/mage (75) in this run, so the "warriors wall early" finding is not confirmed as a wall-level gap; the warrior is the slowest at 100 only by 25 levels at the median, and its fights-to-60 (306) is mid-range. The recommendation (+10% base damage) is therefore weaker than written: treat as optional, owner call.
+- Ranks 4-5: to-old-wall is 59% (rank 4) and 93% (rank 5) against a 60% target, so rank 4 is on target and rank 5 is far over (it barely speeds up). Changes the finding: the problem is rank 5 alone, not 4-5. Several rank 3-5 seeds show wall 0 on seed 2 (the run did not reach a wall in the loop), so seed 2 is excluded from the medians by eye.
+- System contribution (seed 42): smithing off reaches L60 in 140 fights vs 150 with it on, with higher DPS (2692 vs 2000), so at this early target smithing does not pay; it matters later (see (a)). Research on/off identical (16,600 gold both), as expected before its unlock.
+- Risk policy: Balanced is fastest (272 fights, 87% win); Safe 680, Reckless 760.
+- Note: the log was hand-transcribed from the Karma console (the shell guard refuses file redirection in lanes). Medians and seed lists are as printed.
+
 ---
 
 ## Sim runs still to do
@@ -192,6 +201,8 @@ All run by the PM in the main session (background job writing to a file, not in 
    `BALANCE_REPORT=1 npx ng test --watch=false --browsers=ChromeHeadless --include='src/app/simulation/balance-report.spec.ts' 2>&1 | grep "\[BALANCE\]" > balance-2026-12.log`
 4. After the owner picks any lever in (a), (c), (d), (e): re-run 1 and 3 on the changed branch and diff the tables; for the weapon-first smithing policy, a one-line edit in `sim-engine.ts:576-590` in a lane, then run 1 with seeds 1-10.
 5. Set tokens: no sim exists; a small spec that counts tokens per fight and rolls to the first complete set over seeds 1-10 (lane, owns `src/app/simulation/`).
+
+**Status 2026-12-07 (lane dc-3).** Run 3 done (see (e), log `balance-2026-12.log`). Run 1 NOT done: the station held heavy work (CPU lag), so `late-game-2026-12.log` does not exist yet; (a), (b) and (d) "Sim must confirm" items still wait on it. Follow-ups for the PM, all outside dc-3's owns: run 1 (command above, note the shell guard refuses `>` redirection in lanes, so the PM runs it); run 2 (needs a `LATE_TARGET = 250` spec copy in `src/app/simulation/`); run 4 (weapon-first policy edit at `sim-engine.ts:576-590`, then run 1 and 3 again); run 5 (set-token spec). Items 2, 4, 5 are not done.
 
 ## Owner decisions
 

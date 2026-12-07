@@ -1,0 +1,37 @@
+[BALANCE] PROGRESSION - target level 60, auto mode on
+[BALANCE] seed 1                 peak L60   fights 265    win 86.4%   rebirths 0     gold 23889    dps 1754
+[BALANCE] seed 2                 peak L61   fights 322    win 82.6%   rebirths 0     gold 26628    dps 2362
+[BALANCE] seed 3                 peak L60   fights 139    win 100.0%  rebirths 0     gold 15891    dps 1348
+[BALANCE] seed 4                 peak L60   fights 329    win 80.2%   rebirths 0     gold 25910    dps 1769
+[BALANCE] seed 5                 peak L60   fights 306    win 85.9%   rebirths 0     gold 27161    dps 1876
+[BALANCE] reached target: 5/5 ; median peak level 60 ; median rebirths 0 ; median fights 306
+[BALANCE] CLASS PARITY - Balanced, rank 0, median of seeds 1-5
+[BALANCE] class    wall(median)  per seed        fights-to-60(median)  per seed
+[BALANCE] warrior  100           75 / 100 / 125 / 125 / 100    306  265 / 322 / 139 / 329 / 306
+[BALANCE] rogue    75            75 / 125 / 50 / 50 / 150      319  188 / 150 / 475 / 779 / 319
+[BALANCE] mage     75            100 / 75 / 75 / 25 / 75       222  2328 / 222 / 189 / 661 / 176
+[BALANCE] EARLY ECONOMY - seed 7 (fight, time s, level, gold, dps)
+[BALANCE] 25 152 14 413 43 | 50 440 22 971 102 | 75 555 34 3583 1241 | 100 621 41 5643 1692 | 125 693 56 11969 2321
+[BALANCE] first reinforce at level (seeds 1-5): - / - / - / - / -
+[BALANCE] first research at level (seeds 1-5):  - / - / - / - / -
+[BALANCE] REFORGE LOOP - Balanced, reforge after 250 fights without a level, median of seeds 1-5
+[BALANCE] rank   wall   per seed                 fights-to-wall(median)  to-old-wall
+[BALANCE] 0      100    75 / 100 / 125 / 125 / 100   483                     -
+[BALANCE] 1      100    100 / 100 / 150 / 200 / 100  307                     54.0%
+[BALANCE] 2      175    100 / 200 / 175 / 225 / 125  425                     67.0%
+[BALANCE] 3      175    150 / 0 / 200 / 275 / 175    543                     87.0%
+[BALANCE] 4      175    175 / 0 / 200 / 300 / 175    333                     59.0%
+[BALANCE] 5      200    200 / 0 / 225 / 325 / 200    390                     93.0%
+[BALANCE] SYSTEM CONTRIBUTION - seed 42, target level 60
+[BALANCE] everything on          peak L60   fights 150    win 96.7%   rebirths 0     gold 16600    dps 2000
+[BALANCE] no research            peak L60   fights 150    win 96.7%   rebirths 0     gold 16600    dps 2000
+[BALANCE] no smithing            peak L60   fights 140    win 96.4%   rebirths 0     gold 15196    dps 2692
+[BALANCE] no auto-equip          peak L25   fights 40000  win 69.2%   rebirths 1     gold 1290520  dps 42
+[BALANCE] no auto mode           peak L7    fights 10     win 90.0%   rebirths 0     gold 94       dps 12
+[BALANCE] RISK POLICY - target level 60, mean of seeds 1-5
+[BALANCE] Safe         0.1485     60     680     85.9    138     W44% S51% S5% E0% N0%
+[BALANCE] Balanced     0.1707     60     272     87.0    40      W29% S46% S16% E7% N2%
+[BALANCE] Aggressive   0.1834     60     255     83.0    50      W14% S36% S32% E15% N3%
+[BALANCE] Reckless     0.1990     60     760     76.9    216     W5% S21% S39% E24% N11%
+[BALANCE] WARNINGS: none
+[BALANCE] (hand-transcribed from the Karma console; columns where the raw line ran together are split by eye: wall and fights-to-60 medians)
