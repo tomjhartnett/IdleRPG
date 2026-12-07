@@ -7,14 +7,11 @@ import { AppRoutingModule } from './app-routing.module';
 
 import { AppComponent } from './app.component';
 import { InventoryComponent } from './components/inventory/inventory.component';
-import { TooltipComponent } from './components/tooltip/tooltip.component';
 import {PlayerStatsComponent} from "./components/player-stats/player-stats.component";
 import {RebirthPreviewComponent} from "./components/rebirth-preview/rebirth-preview.component";
 import {EncounterPanelComponent} from "./components/encounter-panel/encounter-panel.component";
 import {CombatPageComponent} from "./components/combat-page/combat-page.component";
 import { ItemFilterComponent } from './components/item-filter/item-filter.component';
-import {SkillsComponent} from "./components/skills/skills.component";
-import {PlayerBestiaryComponent} from "./components/player-bestiary/player-bestiary.component";
 import {HeaderComponent} from "./components/header/header.component";
 import {NextGoalComponent} from "./components/next-goal/next-goal.component";
 import {AchievementToastComponent} from "./components/journal/achievement-toast.component";
@@ -29,8 +26,6 @@ import { LootFeedService } from './services/loot-feed.service';
 import { WallAdvisorService } from './services/wall-advisor.service';
 import { RecordsService } from './services/records.service';
 import { RarityColorPipe, RarityLabelPipe } from './pipes/rarity.pipes';
-import { SetConversionComponent } from './components/set-conversion/set-conversion.component';
-import { LoadoutManagerComponent } from './components/loadout-manager/loadout-manager.component';
 import { CombatDisplayComponent } from './components/combat-display/combat-display.component';
 import { SkillBarComponent } from './components/skill-bar/skill-bar.component';
 import { PlayerInfoPanelComponent } from './components/player-info-panel/player-info-panel.component';
@@ -44,14 +39,11 @@ import { LazyPageDirective } from './lazy/lazy-page.directive';
   declarations: [
     AppComponent,
     InventoryComponent,
-    TooltipComponent,
     PlayerStatsComponent,
     RebirthPreviewComponent,
     EncounterPanelComponent,
     CombatPageComponent,
     ItemFilterComponent,
-    SkillsComponent,
-    PlayerBestiaryComponent,
     HeaderComponent,
     MainMenuComponent,
     FloatingTextComponent,
@@ -60,8 +52,6 @@ import { LazyPageDirective } from './lazy/lazy-page.directive';
     WallAdvisorComponent,
     RarityColorPipe,
     RarityLabelPipe,
-    SetConversionComponent,
-    LoadoutManagerComponent,
     CombatDisplayComponent,
     SkillBarComponent,
     PlayerInfoPanelComponent,
