@@ -3419,6 +3419,45 @@
         "ui",
         "fix"
       ]
+    },
+    {
+      "id": "fu-116",
+      "waveId": "w25",
+      "title": "Review fix (w25): tests that render the OnPush achievement toast and floating damage numbers",
+      "owns": [
+        "src/app/components/journal/achievement-toast.component.spec.ts",
+        "src/app/components/combat-fx/floating-text/floating-text.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review finding rev_600b77220a87-1 (major, dc-4): OnPush toast and floating text have no rendering test. Blocks the w25 gate.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "tests",
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-117",
+      "waveId": "w26",
+      "title": "Tech debt from the w25 review: 4 minor findings (slot weights on delete, two VERIFY.md rows, a silent empty sim filter)",
+      "owns": [
+        "src/app/services/item-filter.service.ts",
+        "src/app/services/item-filter.service.spec.ts",
+        "docs/audit/2026-12/VERIFY.md",
+        "src/app/simulation/late-game.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review findings rev_600b77220a87-2..5 (minor): fu-104 weights left on slot delete; VERIFY.md rows #140 and #96; LATE_VARIANTS typo runs nothing.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 40,
+      "gated": false,
+      "tags": [
+        "tech-debt"
+      ]
     }
   ]
 }
