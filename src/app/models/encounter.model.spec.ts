@@ -45,6 +45,14 @@ describe('Encounter tiers', () => {
     expect(safe / total).toBeGreaterThan(0.7);
   });
 
+  it('describes enemy strength relative to the player, not the outcome', () => {
+    for (const t of TIER_ORDER) {
+      const text = ENCOUNTER_TIERS[t].description;
+      expect(text).toContain('your level');
+      expect(text).not.toMatch(/win|loss|lose|danger|risk/i);
+    }
+  });
+
   it('gives only the harder tiers affixes', () => {
     expect(ENCOUNTER_TIERS['Weak'].affixCount).toBe(0);
     expect(ENCOUNTER_TIERS['Standard'].affixCount).toBe(0);
