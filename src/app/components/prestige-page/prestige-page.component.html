@@ -48,7 +48,7 @@
   @if (!current) {
     <div class="path-selection">
       @for (p of paths; track trackById($index, p)) {
-        <div class="path-card" (click)="selectPath(p.id)">
+        <div class="path-card" role="button" tabindex="0" (click)="selectPath(p.id)" (keydown.enter)="selectPath(p.id)" (keydown.space)="selectPath(p.id); $event.preventDefault()">
           <h3>{{ p.name }}</h3>
           <p>{{ p.description }}</p>
           <div class="path-progress">
@@ -112,7 +112,11 @@
                 [class.needs-choice]="current.tierIndex > i && !current.selectedOptions[i]"
                 [attr.aria-pressed]="current.selectedOptions[i] === o.id"
                 [class.not-chosen]="current.selectedOptions[i] && current.selectedOptions[i] !== o.id"
+                role="button"
+                tabindex="0"
                 (click)="choose(current.id, i, o)"
+                (keydown.enter)="choose(current.id, i, o)"
+                (keydown.space)="choose(current.id, i, o); $event.preventDefault()"
                 >
                 <strong>{{ o.name }}</strong>
                 <p>{{ o.description }}</p>

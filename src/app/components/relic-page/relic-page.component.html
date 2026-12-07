@@ -37,7 +37,11 @@
           [class.equipped]="isEquipped(relic)"
           [class.idle]="!isEquipped(relic) && !relic.ascended"
           [class.ascended]="relic.ascended"
+          role="button"
+          tabindex="0"
           (click)="onEquip(relic)"
+          (keydown.enter)="onEquip(relic)"
+          (keydown.space)="onEquip(relic); $event.preventDefault()"
           >
           <div class="state-badge" data-testid="relic-state">{{ stateLabel(relic) }}</div>
           @if (iconFor(relic.id); as src) {
