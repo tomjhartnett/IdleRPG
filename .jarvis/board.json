@@ -3088,7 +3088,7 @@
         "dc-2",
         "dc-7"
       ],
-      "notes": "Why: eslint.config.js uses only templateRecommended; the templateAccessibility set (click handlers on non-focusable elements, missing alt or labels: audit CODEUI-11, R1 #101, never re-checked) is off. Turns it on and fixes each hit in templates, so keyboard and screen-reader gaps are caught by lint from now on. Waits for dc-2 and dc-7, which edit templates. Approved by Jarvis dec_b9db1d12."
+      "notes": "Why: eslint.config.js uses only templateRecommended; the templateAccessibility set (click handlers on non-focusable elements, missing alt or labels: audit CODEUI-11, R1 #101, never re-checked) is off. Turns it on and fixes each hit in templates, so keyboard and screen-reader gaps are caught by lint from now on. Waits for dc-2 and dc-7, which edit templates. Approved by Jarvis dec_b9db1d12. Code df4200e (9 hits fixed, lint 0, tsc 0); specs pending."
     },
     {
       "id": "dc-11",
@@ -3447,11 +3447,13 @@
         "src/app/services/item-filter.service.ts",
         "src/app/services/item-filter.service.spec.ts",
         "docs/audit/2026-12/VERIFY.md",
-        "src/app/simulation/late-game.spec.ts"
+        "src/app/simulation/late-game.spec.ts",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/save-load.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "review findings rev_600b77220a87-2..5 (minor): fu-104 weights left on slot delete; VERIFY.md rows #140 and #96; LATE_VARIANTS typo runs nothing. Approved by Jarvis dec_9b810b0c; stops and asks on a real missing redraw or a delete hook outside owns.",
+      "notes": "review findings rev_600b77220a87-2..5 (minor): fu-104 weights left on slot delete; VERIFY.md rows #140 and #96; LATE_VARIANTS typo runs nothing. Approved by Jarvis dec_9b810b0c; stops and asks on a real missing redraw or a delete hook outside owns. Owns + save-load.service.ts/.spec.ts (Jarvis): one-line removeItem in deleteSave() plus a spec. Items 2-4 done 26f16e9.",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
