@@ -2922,7 +2922,10 @@
       ],
       "estimateMin": 90,
       "gated": false,
-      "notes": "Owner goal task; approved dec_b9db1d12. Part 1 analysis and run 3 merged (0cd1021); run 1 partial (9 of 40 in 580 s). fu-112 folded in (Jarvis dec_fede1c6c): seed/variant subset hook in late-game.spec.ts, default unchanged and off in the gate, then run 1 in calls of about 8 results via hidden-launch --wait --timeout 580. karma.conf.js plumbing: question to Jarvis (fu-101 owns it in w25)."
+      "notes": "Owner goal task; approved dec_b9db1d12. Part 1 analysis and run 3 merged (0cd1021); run 1 partial (9 of 40 in 580 s). fu-112 folded in (Jarvis dec_fede1c6c): seed/variant subset hook in late-game.spec.ts, default unchanged and off in the gate, then run 1 in calls of about 8 results via hidden-launch --wait --timeout 580. karma.conf.js plumbing is fu-101s (Jarvis); dc-3 runs after fu-101 merges.",
+      "after": [
+        "fu-101"
+      ]
     },
     {
       "id": "dc-4",
@@ -3151,7 +3154,7 @@
       ],
       "estimateMin": 45,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc. Rarity pipe spec + dev-page clock merged caf83b3 (fix 35e4f1b: no double clock install). Coverage floor still open: needs one --code-coverage run."
+      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc. Rarity pipe spec + dev-page clock merged caf83b3 (fix 35e4f1b: no double clock install). Coverage floor still open: needs one --code-coverage run. Plus (Jarvis): a second small commit passing LATE_SEEDS/LATE_VARIANTS into karma client args (default none) for dc-3."
     },
     {
       "id": "fu-102",
