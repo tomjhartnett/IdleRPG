@@ -14,6 +14,12 @@ export interface Placement {
 export const TOOLTIP_GAP = 20;
 export const VIEWPORT_MARGIN = 8;
 
+/**
+ * The card goes beside the target, not over the content it explains: computePlacement is asked for
+ * this side first, then tries left, bottom and top in that order (the other sides follow the preferred one).
+ */
+export const BESIDE_FIRST: Side = 'right';
+
 const OPPOSITE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
 
 function clamp(v: number, min: number, max: number): number {
