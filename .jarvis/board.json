@@ -3484,6 +3484,51 @@
       "tags": [
         "tests"
       ]
+    },
+    {
+      "id": "fu-119",
+      "waveId": "w26",
+      "title": "Review fix (w26): card keyboard handlers must not swallow Enter/Space on the buttons inside them, with tests",
+      "owns": [
+        "src/app/components/relic-page/relic-page.component.html",
+        "src/app/components/relic-page/relic-page.component.spec.ts",
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/prestige-page/prestige-page.component.spec.ts",
+        "src/app/components/set-conversion/set-conversion.component.spec.ts",
+        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review finding rev_5fb62d737bf8-1, -2, -3 (major, dc-10): inner Awaken/Slot 2/Unlock Next keys bubble to the card handler; no keyboard tests. Blocks the w26 gate.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 45,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-120",
+      "waveId": "w28",
+      "title": "Tech debt from the w26 review: 5 minor findings (modal backdrop tab stop, a lost space, a VERIFY row, in-memory filter weights, README gate wording)",
+      "owns": [
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/set-conversion/set-conversion.component.html",
+        "docs/audit/2026-12/VERIFY.md",
+        "src/app/services/item-filter.service.ts",
+        "src/app/services/item-filter.service.spec.ts",
+        "README.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review findings rev_5fb62d737bf8-4..8 (minor).",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 40,
+      "gated": false,
+      "tags": [
+        "tech-debt"
+      ]
     }
   ]
 }
