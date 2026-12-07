@@ -3103,7 +3103,7 @@
         "docs/PLAYTEST_SUGGESTIONS.md",
         "docs/archive/"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "docs"
@@ -3114,7 +3114,7 @@
         "dc-1",
         "dc-3"
       ],
-      "notes": "Why: DEV_REVIEW still lists items as \"Open\" that dc-1 and dc-3 will settle, README and GAME_OVERVIEW predate Angular 22, and PLAYTEST_SUGGESTIONS.md says it is superseded by DEV_REVIEW but still sits in docs/. Updates the status table and facts, and moves the playtest log to docs/archive/ (a move, not a delete). Waits for dc-1 and dc-3. Approved by Jarvis dec_b9db1d12."
+      "notes": "Why: DEV_REVIEW still lists items as \"Open\" that dc-1 and dc-3 will settle, README and GAME_OVERVIEW predate Angular 22, and PLAYTEST_SUGGESTIONS.md says it is superseded by DEV_REVIEW but still sits in docs/. Updates the status table and facts, and moves the playtest log to docs/archive/ (a move, not a delete). Waits for dc-1 and dc-3. Approved dec_b9db1d12. Merged e0e6f96: DEV_REVIEW 6 rows updated from the Dec audit, README/GAME_OVERVIEW to Angular 22, SIMULATION stat 0.6 + 2026-12 runs note, playtest log moved to docs/archive/."
     },
     {
       "id": "fu-100",
