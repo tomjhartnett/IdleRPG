@@ -6,6 +6,14 @@ Numbers marked "calc" are arithmetic on the cited formulas (script: scratch `dc3
 Numbers marked "sim" come from `tools/sim/late-game-2026-10-16.md` (wave/w6 at cc9d8d7, before smithing moved to level 50) or the
 tables in `docs/SIMULATION.md`; they predate several retunes, so treat them as direction, not truth.
 
+## Summary for the owner (run 1 partial, 16 of 40 results)
+
+We ran the late-game simulation (a new character played to level 150) in 4 variants: smithing and research both on, no smithing, no research, and neither. So far 16 of the 40 planned results are in (log: `late-game-2026-12.log`): seeds 1 and 2 in all 4 variants, and seeds 3 and 4 in "both on" and "no research".
+What it shows so far: every finished run reached level 150. Smithing matters most on an unlucky seed: seed 1 took 2,584 fights with smithing and 101,093 without (one rebirth), and final damage per second (DPS) was 40,431 against 24,370; seed 2 took 1,488 against 2,108 fights, with DPS 72,022 against 27,123. Research on or off changes final DPS by only about 2 to 6 percent (1.8% to 6.3% on seeds 1-4) and not the fights, because research unlocks at level 150, the target.
+Not finished: seed 3 "neither" did not finish within about 3.5 minutes (disconnected twice), consistent with the October run's 600,000-fight stall.
+Not measured yet (24 of 40): seed 4 "neither", seeds 3 and 4 "no smithing", and seeds 5 to 10 in all 4 variants. Two seeds per comparison is too few to settle anything, so no median is quoted.
+Task fu-109 (wave w26) runs the remaining 24.
+
 ## Constants used
 
 | Thing | Formula | Where |
@@ -77,6 +85,8 @@ Also recommended: change the sim's smithing policy to weapon-first, then set pie
 
 **Sim must confirm.** (1) Weapon-first policy vs the current "fewest reinforcements" policy: fights to L150, seeds 1-10. (2) Smithing now unlocks at 50 (B22), the 10-16 run had it at 100: re-run the late-game spec. Commands under "Sim runs still to do".
 
+**Sim 2026-12 (partial, 16 of 40; smithing now unlocks at 50, the October run had it at 100).** Fights to L150 / final DPS / rebirths, "both on" vs "no smithing" (late-game-2026-12.log): seed 1 2,584 / 40,431 / 0 vs 101,093 / 24,370 / 1; seed 2 1,488 / 72,022 / 0 vs 2,108 / 27,123 / 0. "Neither" vs "no research": seed 1 101,093 / 22,095 vs 2,584 / 39,091; seed 2 2,108 / 26,655 vs 1,488 / 70,770. Seed 3 "both on" 5,533 fights / 78,089 DPS / 1 rebirth; seed 4 1,267 / 17,146 / 0; seed 3 "neither" did not finish (disconnected at ~3.5 min, no result); seeds 3 and 4 "no smithing" not run yet. Supports the finding that smithing pays (fewer fights, and 1.7x to 2.7x final DPS on seeds 1 and 2) and the stall risk without it; it cannot judge the weapon-first policy (needs the sim edit, run 4), and 2 comparable seeds are too few for a median. Item (2) is answered: all finished runs reach L150 with smithing at 50.
+
 ---
 
 ## (b) Do research and smithing pay for themselves?
@@ -106,6 +116,8 @@ Reaching L150 takes median 3,431 fights in the sim (per run, rebirths add more),
 2. Do not touch smithing numbers; fix the sim policy first (a).
 
 **Sim must confirm.** Run the late-game spec with `LATE_TARGET` raised to 250 in a scratch copy (research then spends from 150 onward; prestige at 200 is not modelled), 4 variants, seeds 1-10: compare fights from L150 to L250 and final DPS for "both on" vs "no research". The spec has no env hook for the target (constant at `late-game.spec.ts:15`); see the command below.
+
+**Sim 2026-12 (partial, 16 of 40).** At target 150 research cannot change fights (it unlocks at 150): "both on" and "no research" have identical fights and gold on seeds 1-4 (2,584; 1,488; 5,533; 1,267). Final DPS "both on" vs "no research": seed 1 40,431 vs 39,091 (+3.4%); seed 2 72,022 vs 70,770 (+1.8%); seed 3 78,089 vs 73,483 (+6.3%); seed 4 17,146 vs 16,152 (+6.2%). So research adds a few percent of DPS at the moment it unlocks, which weakens "research does nothing" but only the target-250 run (run 2, fu-110) can say whether it pays back; 4 seeds are too few for a firm figure.
 
 ---
 
@@ -164,6 +176,8 @@ That bonus **does not apply on the new frontier** (above the old wall), which is
 
 **Sim must confirm.** Per-band fights to wall and to-old-wall at ranks 0-5, seeds 1-5 and 6-10 (extra seeds, the class-wall bound only holds on 1-5 per `SIMULATION.md:309`), and per-band fights L100-L150 after the change. Balance report + late-game commands below.
 
+**Sim 2026-12 (partial, 16 of 40).** Fights to L150 with smithing at 50: seed 1 2,584, seed 2 1,488, seed 3 5,533 (1 rebirth), seed 4 1,267 (all "both on"). All reached 150; the 100-150 band is not a problem on these 4 seeds, which supports "not a median problem". The tail is not judged: the only stall-like results are seed 1 "no smithing"/"neither" (101,093 fights, 1 rebirth) and seed 3 "neither" (did not finish). Per-band fights and seeds 5-10 are not measured, so the frontier-bonus recommendation cannot be confirmed or weakened yet.
+
 ---
 
 ## (e) PLAN.md follow-up: warriors wall early; reforge ranks 4-5 over the 60% target
@@ -202,9 +216,9 @@ All run by the PM in the main session (background job writing to a file, not in 
 4. After the owner picks any lever in (a), (c), (d), (e): re-run 1 and 3 on the changed branch and diff the tables; for the weapon-first smithing policy, a one-line edit in `sim-engine.ts:576-590` in a lane, then run 1 with seeds 1-10.
 5. Set tokens: no sim exists; a small spec that counts tokens per fight and rolls to the first complete set over seeds 1-10 (lane, owns `src/app/simulation/`).
 
-**Run 1 attempt 2026-12-07 (lane dc-3, second try).** Timed out at 580 s with 9 of 40 results (`late-game-2026-12.log`): all reached L150 (smithing unlocks at 50 now). Fights: both on seed 1 2584; no research seeds 3/4/5 5533/1267/2711; no smithing seeds 8/10 2539/1140; neither seeds 5/6/8 1307/22019/2539. Too partial for a median or to confirm (a), (b), (d); seed 6 "neither" (22019 fights) is the stall candidate. The spec needs a seed/variant hook or a longer timeout. Runs 2, 4, 5 are board tasks fu-110, fu-109, fu-111 in w26.
+**Run 1 2026-12-07 (partial, 16 of 40; log `late-game-2026-12.log`).** 16 results: seeds 1, 2 all 4 variants; seeds 3, 4 "both on" and "no research". Not run: seed 3 "neither" (did not finish, disconnected at about 3.5 min twice), seed 4 "neither", seeds 3 and 4 "no smithing", seeds 5-10 all variants (24 in total). Findings are in the "Sim 2026-12 (partial)" lines under (a), (b), (d). The spec needs a seed/variant hook or a longer timeout.
 
-**Status 2026-12-07 (lane dc-3).** Run 3 done (see (e), log `balance-2026-12.log`). Run 1 NOT done: the station held heavy work (CPU lag), so `late-game-2026-12.log` does not exist yet; (a), (b) and (d) "Sim must confirm" items still wait on it. Follow-ups for the PM, all outside dc-3's owns: run 1 (command above, note the shell guard refuses `>` redirection in lanes, so the PM runs it); run 2 (needs a `LATE_TARGET = 250` spec copy in `src/app/simulation/`); run 4 (weapon-first policy edit at `sim-engine.ts:576-590`, then run 1 and 3 again); run 5 (set-token spec). Items 2, 4, 5 are not done.
+**Status 2026-12-07 (lane dc-3).** Run 1 partial (16 of 40), run 3 done (see (e), log `balance-2026-12.log`). The remaining 24 of run 1 are fu-109 (w26); runs 2, 4, 5 are board tasks fu-110, fu-109, fu-111 in w26. Run 2 needs a `LATE_TARGET = 250` spec copy in `src/app/simulation/`; run 4 is the weapon-first policy edit at `sim-engine.ts:576-590`, then runs 1 and 3 again; run 5 is the set-token spec. Items 2, 4, 5 are not done.
 
 ## Owner decisions
 
