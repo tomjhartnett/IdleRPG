@@ -11,6 +11,23 @@ questions in milliseconds instead of by playing for an hour.
 > is Smithing 50, Research 150, Prestige 200 (`feature-unlock.service.ts`): a 60-level run never reaches Smithing or Research, so
 > use the late-game run in `tools/sim/README.md` for those. The sim does not model prestige, mastery, awakening or Paragon.
 
+## 2026-12 runs
+
+The December balance study is in `docs/balance/2026-12/` (`BALANCE.md`; logs `late-game-2026-12.log`, `balance-2026-12.log`).
+It found that the 0.3 in the 2026-10-14 reforge notes below is stale (the code has 0.6), that smithing cost is linear per rank
+(not exponential), and that the Research "no effect" reading came from a target of 150, the level where Research unlocks.
+Run 1 (late-game, 4 variants x seeds 1-10) has 16 of 40 results; the rest are task fu-109.
+
+`src/app/simulation/late-game.spec.ts` takes two optional env options, passed through `karma.conf.js` as `--late-seeds` and
+`--late-variants`. Unset means all seeds and all variants:
+
+```bash
+LATE_SEEDS=3,4 LATE_VARIANTS="both on,neither" BALANCE_REPORT=1 npx ng test --watch=false --browsers=ChromeHeadless \
+  --include='src/app/simulation/late-game*.spec.ts' 2>&1 | grep "\[LATE\]"
+```
+
+Variant names are `both on`, `no smithing`, `no research` and `neither` (comma separated, exact match).
+
 ## Running it
 
 ```bash
@@ -246,8 +263,9 @@ Levers (all shared with the live game):
 - `MONSTER_TUNING` (models/entity.model.ts): `curveScale` 50 (regular monsters x exp(level/50)); `bossHp`/`bossDamage` 2
   and `bossCurveScale` 75 (bosses x2 at 25, growing exp((L-25)/75)): bosses are the wall; `earlyLevels` 30 (monsters
   below 30 are up to 50% weaker, so a fresh start wins).
-- `REFORGE_TUNING.statPercentPerTier` 0.3 (entity.model.ts): each main-hand tier (Common 0 .. Mythic 5, +1 per reforge
-  rank) compounds +30% on primary stats and armor. This is what pushes each wall later.
+- `REFORGE_TUNING.statPercentPerTier` 0.3 at the time of this pass (entity.model.ts): each main-hand tier (Common 0 .. Mythic 5,
+  +1 per reforge rank) compounded +30% on primary stats and armor. **The code now has 0.6** (+60% per tier, since Balance
+  pass 2 below; `docs/balance/2026-12/BALANCE.md` "Constants used"), so the tables in this section are stale. This is what pushes each wall later.
 - `victoryXp` (engine/rewards.ts): XP x up to 3 by the gap between weapon and monster level, both ways, so a reforged
   weapon above the monster's level speeds the climb back to the old wall.
 - `lootLevel`: loot never outlevels the player (a higher weapon blocked the next reforge); Weak tier still drops lower.

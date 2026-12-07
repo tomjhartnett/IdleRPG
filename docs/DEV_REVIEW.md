@@ -1,5 +1,8 @@
 # IdleRPG: Developer Review
 
+> **Refreshed 2026-12-07** from `docs/audit/2026-12/VERIFY.md` and `BROWSER.md`, `docs/balance/2026-12/BALANCE.md` and
+> `docs/perf/ONPUSH-PLAN.md`, plus the w25 work. Rows with no new evidence keep their October status.
+>
 > **Status (2026-10-14): most findings below were resolved in the overhaul** (branch `claude/overhaul`; plan in
 > `docs/overhaul/PLAN.md`, evidence in `docs/overhaul/handoffs/`). The text below the table is the original
 > review, kept as history; it describes the pre-overhaul game.
@@ -15,15 +18,24 @@
 | 2.3 Prestige is a shell | Fixed. 45 options with typed effects, respec refunds 75% | progression handoff (D8) |
 | 2.4 Duplicate unlock systems | Fixed. One `FeatureUnlockService` | progression handoff (D12) |
 | 2.5 `require()` in modules | Fixed | progression handoff |
-| 3.1 Gold curve | Changed: gold scales with level and tier through `addGold`; numbers still being tuned (Open for tuning) | progression, engine handoffs; SIMULATION.md |
-| 3.2 Smithing cost curve | Partly. x10 / Max and prestige discount added; the exponential curve is unchanged (Open) | progression handoff |
-| 3.3 Research / smithing payoff | Open. Awaiting balance pass | classes handoff (wall above target) |
-| 3.4 Set tokens out of reach | Open for tuning. Prestige can add set tokens | progression handoff |
+| 3.1 Gold curve | Changed: gold per kill is `round((2 + 1.5*L) * rarity * tierLoot)`, then relic, research, set and prestige multipliers. Still open for tuning: the owner has not picked from the BALANCE.md decisions list, and the late-game sim has 16 of 40 results. The other 24 (fu-109) would settle the numbers | progression, engine handoffs; BALANCE.md "Constants used", "Owner decisions" |
+| 3.2 Smithing cost curve | Analysed, owner decision pending. The curve is linear per rank (`20 * itemLevel * (r+1)`), so cumulative cost is quadratic, not exponential, and a rank costs the same number of kills at any item level. BALANCE.md recommends no change to the curve and a weapon-first sim policy. x10 / Max and the prestige discount were added earlier | BALANCE.md (a), "Constants used" |
+| 3.3 Research / smithing payoff | Open, partly measured. "Research has no effect" was an artefact: Research unlocks at 150, the late-game target. In 16 of 40 sim results research adds 1.8% to 6.3% final DPS at its unlock; smithing decides whether a seed reaches 150 (seed 1: 2,584 fights with it, 101,093 without). Needs the other 24 results (fu-109) and a target-250 run (fu-110) | BALANCE.md (b), run 1 partial |
+| 3.4 Set tokens out of reach | Open, confirmed by calculation (no sim). By level 150 a player has about 3 rolls (15 tokens each) against 42 set pieces; a first complete set takes a median 29 rolls. The pre-300 Ancient roll is moot. Options are owner decisions 5-7 in BALANCE.md. Needs a token sim spec to measure | BALANCE.md (c); progression handoff |
 | 4.1 Loot prompt details | Fixed. Name, rarity, ilvl, stat deltas | ui-hygiene handoff |
-| 4.2 Research / Bestiary introduction | Partly. Bestiary rebuilt zone by zone; Research has no new intro (Open) | bestiary handoff |
+| 4.2 Research / Bestiary introduction | Fixed in code (w25 dc-2): tutorials for Research Bank, a Bestiary page step and Relic Awakening. Seen working at 1920 wide; the 1366 rerun was not run (browser launch refused), so placement at 1366 is unconfirmed. The Bestiary tutorial also fired at 29.9 s on a fresh save | bestiary handoff; docs/handoffs/w25-ui-walk.md; BROWSER.md item 4 |
 | 4.3 Filter weight panel | Fixed. Presets, weights under Advanced | ui-hygiene handoff |
 | 4.4 Smaller items | Mostly fixed (slot labels, bulk smithing, dark menu, Dev Tools hidden in production, Fast Mode gone, Bestiary header). Combat log legend and the 0 s attack-speed display not confirmed | ui-hygiene, persistence, header handoffs |
-| 5 Code health | Fixed: single combat loop, dead code and unused services deleted. Silent-catch audit not confirmed | engine, persistence handoffs |
+| 5 Code health | Mostly fixed: single combat loop; dead code and unused services deleted and re-verified gone. Residue open: `any` in save typing (save-load.service.ts 15 hits, game-save.service.ts 4), five `@deprecated` shims, combat-manager.service.ts 750 and player-management.service.ts 832 lines. Silent-catch audit still not confirmed (no December source covers it) | engine, persistence handoffs; VERIFY.md rows 79, 89, 92, 94, 96 |
+
+### December 2026 rows (round-2 audit, w25)
+
+| Area | Status | Source |
+|---|---|---|
+| 62 round-2 audit rows re-checked in code | 35 fixed, 16 open (all P3: save `any`, tier copy, test config, hard-coded colours, god services), 11 need a browser or run | VERIFY.md |
+| Browser walk, 10 items | Fixed: #3 coverage run (396 s, no disconnect), #107 floating text never covers the monster name, #141 rarity readable without colour. Partly: #39 main thread (1x 12.3%, 5x 42.9% busy), #51, #52, #53 (overlays collide), #84, #124. Open: #41 (skill bar not tested with 3+ skills), #109 (no nav flash on unlock; the toast shows) | BROWSER.md |
+| Coverage floor | Set at statements 83, branches 72, functions 80, lines 85 (measured 85.12 / 74.35 / 82.72 / 87.49) | karma.conf.js; BROWSER.md item 1 |
+| Change detection | OnPush pilot done on floating-text, achievement-toast, feature-unlock-notification; the rest is planned in 5 batches and the lint rule is still off | docs/perf/ONPUSH-PLAN.md |
 
 Also fixed beyond the review: offline progress, save backups and import/export, bounties and achievements, zones
 and art.
@@ -39,7 +51,7 @@ Consolidated findings for team review: everything surfaced from a full manual pl
 Companion docs: [GAME_OVERVIEW.md](./GAME_OVERVIEW.md) (how the game works) ·
 [SIMULATION.md](./SIMULATION.md) (the balance harness and its full output)
 
-> Supersedes `PLAYTEST_SUGGESTIONS.md`, which was the raw session log. Everything from it
+> Supersedes `docs/archive/PLAYTEST_SUGGESTIONS.md`, which was the raw session log. Everything from it
 > is carried forward here.
 
 **Severity:** 🔴 blocks or breaks a system · 🟠 materially hurts the player experience ·

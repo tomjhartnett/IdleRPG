@@ -1,6 +1,6 @@
 # IdleRPG: Game Overview
 
-How the game plays and how each system works **as implemented on branch `claude/overhaul`**. The
+How the game plays and how each system works **as implemented on `master`** (Angular 22, TypeScript 6; refreshed 2026-12-07). The
 overhaul design decisions (D1 to D15) are in `docs/overhaul/PLAN.md`; per-lane details are in
 `docs/overhaul/handoffs/`. The pre-overhaul version of this document described a game with a
 rebirth-after-every-kill loop and inert classes; that is gone (see `docs/DEV_REVIEW.md` for the history).
@@ -8,7 +8,8 @@ rebirth-after-every-kill loop and inert classes; that is gone (see `docs/DEV_REV
 > **Balance status (as of 2026-10-18).** Mechanisms below match the code; exact tuning numbers are being
 > retuned (rogue tuning, risk policy, research curve, prestige XP) and may change, so read constants from
 > `src/app/engine/` and `src/app/models/entity.model.ts`. Feature unlock levels are in section 1a. See section 21
-> and `docs/SIMULATION.md`.
+> and `docs/SIMULATION.md`. The December 2026 balance study (constants, owner decisions) is
+> `docs/balance/2026-12/BALANCE.md`; note smithing cost is linear per rank (`engine/economy.ts`), not exponential.
 
 ---
 
