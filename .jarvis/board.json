@@ -3264,6 +3264,73 @@
       "estimateMin": 25,
       "gated": false,
       "notes": "From the dc-7 lane: the overlay looks up its target once 800 ms after navigation, no retry; with Sets, Bestiary and Skills lazy, a slow chunk leaves the highlight missing. Approved dec_6088f146; ships with dc-7; flow walk covers a lazy tutorial step. Done 4c95f3d (lint 0, 17/17); on wave/w25 1a31037."
+    },
+    {
+      "id": "fu-109",
+      "waveId": "w26",
+      "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
+      "owns": [
+        "src/app/simulation/sim-engine.ts",
+        "src/app/simulation/sim-engine.spec.ts",
+        "docs/balance/2026-12/sim-weapon-first.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "after": [
+        "dc-3"
+      ],
+      "goalId": "g-backlog-dec",
+      "estimateMin": 60,
+      "gated": false,
+      "tags": [
+        "research",
+        "tests"
+      ]
+    },
+    {
+      "id": "fu-110",
+      "waveId": "w26",
+      "title": "Sim: late-game run to level 250 to measure whether Research pays",
+      "owns": [
+        "src/app/simulation/late-game-250.spec.ts",
+        "docs/balance/2026-12/research-250.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "after": [
+        "fu-109"
+      ],
+      "goalId": "g-backlog-dec",
+      "estimateMin": 60,
+      "gated": false,
+      "tags": [
+        "research",
+        "tests"
+      ]
+    },
+    {
+      "id": "fu-111",
+      "waveId": "w26",
+      "title": "Sim: count set tokens and rolls to the first complete set",
+      "owns": [
+        "src/app/simulation/set-tokens.spec.ts",
+        "docs/balance/2026-12/set-tokens.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "From dc-3 BALANCE.md (c): the sim has no set tokens or rolls. Feeds owner decisions 5-6. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "after": [
+        "fu-110"
+      ],
+      "goalId": "g-backlog-dec",
+      "estimateMin": 45,
+      "gated": false,
+      "tags": [
+        "research",
+        "tests"
+      ]
     }
   ]
 }
