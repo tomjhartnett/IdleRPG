@@ -11,18 +11,29 @@ import { SimConfig, SimResult } from './sim-types';
  */
 
 const LATE_TARGET = 150;
-const LATE_SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const ALL_SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const LATE_MAX_FIGHTS = 600_000;
 
 const args: string[] = (window as any).__karma__?.config?.args ?? [];
 const ENABLED = args.includes('--late-game') || args.includes('--balance-report');
 
-const VARIANTS: Array<[string, Partial<SimConfig>]> = [
+// Optional subset: karma.conf.js passes env LATE_SEEDS / LATE_VARIANTS as --late-seeds=1,2 /
+// --late-variants=both on,neither. Unset means all seeds and all variants.
+const argList = (name: string): string[] | null => {
+  const a = args.find(x => x.startsWith(`--${name}=`));
+  return a ? a.slice(name.length + 3).split(',').map(x => x.trim()).filter(Boolean) : null;
+};
+const seedSubset = argList('late-seeds')?.map(Number).filter(n => Number.isFinite(n));
+const LATE_SEEDS = seedSubset?.length ? seedSubset : ALL_SEEDS;
+const variantSubset = argList('late-variants');
+
+const ALL_VARIANTS: Array<[string, Partial<SimConfig>]> = [
   ['both on', {}],
   ['no smithing', { spendSmithing: false }],
   ['no research', { spendResearch: false }],
   ['neither', { spendSmithing: false, spendResearch: false }]
 ];
+const VARIANTS = variantSubset?.length ? ALL_VARIANTS.filter(([l]) => variantSubset.includes(l)) : ALL_VARIANTS;
 
 function line(text = ''): void {
   console.log(`[LATE] ${text}`);
