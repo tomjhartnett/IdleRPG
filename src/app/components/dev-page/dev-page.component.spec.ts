@@ -14,6 +14,9 @@ describe('DevPageComponent', () => {
   let mockRouter: jasmine.SpyObj<Router>;
   let mockCombat: jasmine.SpyObj<CombatManagerService>;
 
+  beforeEach(() => fixedClock.install());
+  afterEach(() => fixedClock.uninstall());
+
   beforeEach(async () => {
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
     mockCombat = createCombatManagerServiceMock(['setSpeed']);
@@ -63,14 +66,9 @@ describe('DevPageComponent', () => {
   });
 
   it('should format elapsed time', () => {
-    fixedClock.install();
-    try {
-      component.startTime = Date.now() - 125000; // 2:05 elapsed
-      component.isRunning = true;
-      expect(component.getElapsedTime()).toMatch(/^2:05$/);
-    } finally {
-      fixedClock.uninstall();
-    }
+    component.startTime = Date.now() - 125000; // 2:05 elapsed
+    component.isRunning = true;
+    expect(component.getElapsedTime()).toMatch(/^2:05$/);
   });
 
   it('downloads the markdown report through the injected document', () => {
