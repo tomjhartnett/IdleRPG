@@ -21,7 +21,7 @@ Severity key: **P0** breaks a feature outright · **P1** materially hurts the ne
 > **Status (2026-08-15, later that day):** §1.1, §1.2, §1.3, §1.4, §1.6, §1.7, §1.8, §2.4 and
 > §3.1 are now fixed; see "Fixed" tags inline. §1.5 was **withdrawn** — pausing combat and
 > pulling the player into a sub-screen is intended design, not a bug. A headless balance
-> simulation was added; its findings are in [SIMULATION.md](./SIMULATION.md) and summarised
+> simulation was added; its findings are in [SIMULATION.md](../SIMULATION.md) and summarised
 > in §4 below.
 
 ---
@@ -275,7 +275,7 @@ so there's one source of truth.
 
 ### 4.0 — From the simulation (added after the playthrough)
 
-The headless simulation ([SIMULATION.md](./SIMULATION.md)) confirmed and quantified three
+The headless simulation ([SIMULATION.md](../SIMULATION.md)) confirmed and quantified three
 things the manual playthrough could only hint at. Full tables there; the headlines:
 
 1. **Win rate is ~100% across every seed.** With auto-equip on, the player essentially
