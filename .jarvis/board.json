@@ -2970,14 +2970,14 @@
       "owns": [
         "src/assets/gen/items/accessories/off_tome.webp"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 10,
       "gated": true,
-      "notes": "DELETE item: git rm src/assets/gen/items/accessories/off_tome.webp only (0 references), normal commit. Owner approved inb_f690eb2b: \"Delete that one file (dc-6)\"."
+      "notes": "DELETE item: off_tome.webp removed (1b69084, merged 094e5d6). 0 references in src/scripts/build config; art-pipeline generation records kept (a re-export would re-create it). Owner approved inb_f690eb2b."
     },
     {
       "id": "dc-7",
