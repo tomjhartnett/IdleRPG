@@ -3147,14 +3147,14 @@
         "src/app/simulation/sim-engine.spec.ts",
         "src/app/utils/combat-math.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tests"
       ],
       "estimateMin": 45,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc. Rarity pipe spec + dev-page clock merged caf83b3 (fix 35e4f1b: no double clock install). Coverage floor still open: needs one --code-coverage run. Plus (Jarvis): a second small commit passing LATE_SEEDS/LATE_VARIANTS into karma client args (default none) for dc-3."
+      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc. Merged: rarity pipe spec + dev-page clock (caf83b3); coverage floor 83/72/80/85 from a run of 85.12/74.35/82.72/87.49, no disconnect, 396 s (921e3a2); LATE_SEEDS/LATE_VARIANTS karma args for dc-3 (aefd989); merge d84c367."
     },
     {
       "id": "fu-102",
@@ -3239,16 +3239,17 @@
       "goalId": "g-backlog-dec",
       "title": "Browser walk of 10 audit rows code could not settle, plus the coverage run",
       "owns": [
-        "docs/audit/2026-12/BROWSER.md"
+        "docs/audit/2026-12/BROWSER.md",
+        "docs/audit/2026-12/shots/"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "research"
       ],
       "estimateMin": 75,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25."
+      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc; owns + shots/ (Jarvis). Merged a7f29b3: BROWSER.md (2 fixed, 6 partly, 1 open #109, 1 undecided #41) and the w25 UI walk (docs/handoffs/w25-ui-walk.md: fu-103 cue fires, fu-102 copy by strength, dc-2 tutorials work at 1920, lazy highlight lands, no console errors). Follow-ups fu-113..115 proposed."
     },
     {
       "id": "fu-107",
@@ -3352,6 +3353,64 @@
       "tags": [
         "research",
         "tests"
+      ]
+    },
+    {
+      "id": "fu-113",
+      "waveId": "w26",
+      "title": "Header highlights the page a tutorial navigates to (not Combat)",
+      "owns": [
+        "src/app/components/header/header.component.ts",
+        "src/app/components/header/header.component.html",
+        "src/app/components/header/header.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From the fu-106 UI walk: header keeps Combat active after a tutorial navigates.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-114",
+      "waveId": "w26",
+      "title": "Place tutorial tooltips beside their target instead of over page text",
+      "owns": [
+        "src/app/components/tutorial-overlay/"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 45,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-115",
+      "waveId": "w26",
+      "title": "Combat screen at 1366x768: unlock toast and level-up banner cover panels",
+      "owns": [
+        "src/app/components/feature-unlock-notification/",
+        "src/app/components/combat-page/combat-page.component.css",
+        "src/app/components/combat-page/combat-page.component.html"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "From the fu-106 UI walk: shots/combat-1366.png.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 45,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
       ]
     }
   ]
