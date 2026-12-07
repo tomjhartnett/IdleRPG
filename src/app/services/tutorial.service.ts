@@ -393,6 +393,13 @@ export class TutorialService implements OnDestroy {
   private pageNavigationSubject = new Subject<string>();
   private tutorialQueue: string[] = []; // Queue of tutorial IDs waiting to start
   private queueTimeout: any = null; // Pending processQueue timer
+  /**
+   * A page tutorial navigates first and shows ~800 ms later. While it waits it is
+   * still the active tutorial: nothing else may start (two starts used to overlap,
+   * the later timer replacing the first) and skip/stop must cancel it.
+   */
+  private pendingTutorial: Tutorial | null = null;
+  private navTimeout: any = null;
 
   private lastLevel = 1;
   private warnedSteps = new Set<string>();
@@ -447,7 +454,7 @@ export class TutorialService implements OnDestroy {
   private triggerByEvent(kind: NonNullable<Tutorial['eventTrigger']>, level: number): void {
     const progress = this.progressSubject.value;
     if (!progress.showTips) return;
-    const current = this.currentTutorialSubject.value;
+    const current = this.activeTutorial;
     for (const t of this.TUTORIALS) {
       if (t.eventTrigger !== kind) continue;
       if (level < (TutorialService.EVENT_MIN_LEVEL[t.id] ?? 0)) continue;
@@ -455,7 +462,7 @@ export class TutorialService implements OnDestroy {
       if (this.tutorialQueue.includes(t.id) || current?.id === t.id) continue;
       this.tutorialQueue.push(t.id);
     }
-    if (this.tutorialQueue.length && !this.currentTutorialSubject.value && !this.queueTimeout) {
+    if (this.tutorialQueue.length && !this.activeTutorial && !this.queueTimeout) {
       this.processQueue();
     }
   }
@@ -498,7 +505,7 @@ export class TutorialService implements OnDestroy {
 
   checkAndTriggerTutorial(level: number, flag?: keyof TutorialProgress['firstTimeFlags']): void {
     const progress = this.progressSubject.value;
-    const currentTutorial = this.currentTutorialSubject.value;
+    const currentTutorial = this.activeTutorial;
 
     // Player turned tutorials off entirely - never queue anything again
     if (!progress.showTips) {
@@ -546,7 +553,7 @@ export class TutorialService implements OnDestroy {
 
       // If no tutorial is currently active (and none is already waiting out the
       // cooldown gap), start the queue
-      if (!this.currentTutorialSubject.value && !this.queueTimeout) {
+      if (!this.activeTutorial && !this.queueTimeout) {
         this.processQueue();
       }
     }
@@ -564,8 +571,8 @@ export class TutorialService implements OnDestroy {
   }
 
   private processQueue(): void {
-    // If there's a tutorial running, don't start another
-    if (this.currentTutorialSubject.value) {
+    // If there's a tutorial running (or waiting out its navigation), don't start another
+    if (this.activeTutorial) {
       return;
     }
 
@@ -585,6 +592,7 @@ export class TutorialService implements OnDestroy {
   startTutorial(tutorialId: string): void {
     const tutorial = this.TUTORIALS.find(t => t.id === tutorialId);
     if (!tutorial) return;
+    this.cancelPending();
 
     // NOTE: fast mode is paused/resumed by CombatManagerService, which subscribes to
     // getCurrentTutorial(). Keeping that dependency one-way avoids a circular import.
@@ -608,7 +616,10 @@ export class TutorialService implements OnDestroy {
       // Navigate first, then show tutorial after a short delay
       console.log(`🔀 Tutorial navigating to page: ${targetPage}`);
       this.pageNavigationSubject.next(targetPage);
-      setTimeout(() => {
+      this.pendingTutorial = tutorial;
+      this.navTimeout = setTimeout(() => {
+        this.navTimeout = null;
+        this.pendingTutorial = null;
         console.log(`✅ Tutorial starting after navigation: ${tutorial.name}`);
         this.currentTutorialSubject.next(tutorial);
         this.currentStepIndexSubject.next(0);
@@ -682,7 +693,7 @@ export class TutorialService implements OnDestroy {
    * as skipped (used when leaving the game for the main menu).
    */
   stopActiveTutorial(): void {
-    if (!this.currentTutorialSubject.value && this.tutorialQueue.length === 0) return;
+    if (!this.activeTutorial && this.tutorialQueue.length === 0) return;
 
     this.clearActive();
   }
@@ -693,8 +704,22 @@ export class TutorialService implements OnDestroy {
       clearTimeout(this.queueTimeout);
       this.queueTimeout = null;
     }
+    this.cancelPending();
     this.currentTutorialSubject.next(null);
     this.currentStepIndexSubject.next(0);
+  }
+
+  /** The tutorial on screen, or the one waiting out its page navigation. */
+  private get activeTutorial(): Tutorial | null {
+    return this.currentTutorialSubject.value ?? this.pendingTutorial;
+  }
+
+  private cancelPending(): void {
+    if (this.navTimeout) {
+      clearTimeout(this.navTimeout);
+      this.navTimeout = null;
+    }
+    this.pendingTutorial = null;
   }
 
   completeTutorial(): void {
@@ -744,7 +769,7 @@ export class TutorialService implements OnDestroy {
   getQueueStatus(): { queue: string[], current: string | null } {
     return {
       queue: [...this.tutorialQueue],
-      current: this.currentTutorialSubject.value?.id || null
+      current: this.activeTutorial?.id || null
     };
   }
 

@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { TutorialService } from './tutorial.service';
 import { GameEvent, GameEventsService } from './game-events.service';
 import { BountyService } from './bounty.service';
@@ -75,11 +75,18 @@ describe('TutorialService', () => {
     }
   });
 
-  it('a level-up triggers class-skills but not the level-gated ones', () => {
+  // A page tutorial waits ~800 ms after navigating before it shows; while it waits it
+  // counts as the current tutorial (getQueueStatus), so seen() includes it.
+  it('a level-9 level-up triggers risk-speed but not class-skills or the bestiary', () => {
     events.emit({ type: 'levelUp', level: 9 });
+    expect(seen()).toContain('risk-speed');
     expect(seen()).not.toContain('class-skills');
-    expect(seen()).not.toContain('risk-speed');
     expect(seen()).not.toContain('bestiary-intro');
+  });
+
+  it('a second tutorial waits while the first is navigating, and starts nothing in between', () => {
+    events.emit({ type: 'levelUp', level: 10 });
+    expect(service.getQueueStatus()).toEqual({ current: 'risk-speed', queue: ['bestiary-intro'] });
   });
 
   it('risk-speed triggers from level 3 and bestiary at level 10', () => {
@@ -120,6 +127,8 @@ describe('TutorialService', () => {
   });
 
   it('awakening-unlock triggers from level 350 and navigates to relics', () => {
+    // research-unlock (150) would otherwise be the active tutorial at 349
+    service.importProgress({ completedTutorials: ['research-unlock'] });
     const pages: string[] = [];
     service.getPageNavigation().subscribe(p => pages.push(p));
     service.checkAndTriggerTutorial(349);
@@ -130,6 +139,8 @@ describe('TutorialService', () => {
   });
 
   it('bestiary-intro has a page step and navigates to the bestiary', () => {
+    // risk-speed (level 3) would otherwise run first
+    service.importProgress({ completedTutorials: ['risk-speed'] });
     const pages: string[] = [];
     service.getPageNavigation().subscribe(p => pages.push(p));
     events.emit({ type: 'levelUp', level: 10 });
@@ -156,16 +167,29 @@ describe('TutorialService', () => {
     expect(seen()).toContain('journal-intro');
   });
 
-  it('skipAllTutorials terminates, leaves no current tutorial and an empty queue', () => {
+  it('skipAllTutorials terminates, leaves no current tutorial and an empty queue', fakeAsync(() => {
     events.emit({ type: 'levelUp', level: 30 });
+    tick(800); // risk-speed navigates home, then shows
     let current: any = 'unset';
     service.getCurrentTutorial().subscribe(t => current = t).unsubscribe();
     expect(current).not.toBeNull();
     service.skipAllTutorials();
     service.skipAllTutorials();
+    tick(10000);
     service.getCurrentTutorial().subscribe(t => current = t).unsubscribe();
     expect(current).toBeNull();
-  });
+    expect(service.getQueueStatus()).toEqual({ current: null, queue: [] });
+  }));
+
+  it('skipping while a page tutorial is still navigating cancels it', fakeAsync(() => {
+    events.emit({ type: 'levelUp', level: 10 });
+    service.skipAllTutorials();
+    tick(10000);
+    let current: any = 'unset';
+    service.getCurrentTutorial().subscribe(t => current = t).unsubscribe();
+    expect(current).toBeNull();
+    expect(service.getQueueStatus()).toEqual({ current: null, queue: [] });
+  }));
 
   it('does not trigger when tips are off or the tutorial was already done', () => {
     service.skipAllTutorials();
