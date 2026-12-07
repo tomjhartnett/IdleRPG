@@ -2896,7 +2896,7 @@
         "src/app/components/player-bestiary/player-bestiary.component.html",
         "src/app/components/relic-page/relic-page.component.html"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "feature",
@@ -2904,7 +2904,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Why: Research (unlocks at level 150), Bestiary and Awakening get only an unlock toast; every other system has a 2-4 step tutorial. DEV_REVIEW 4.2 and PLAYTEST 2.3 (P1) still list \"Research has no introduction\" as open. Adds one short tutorial per system on first visit, with highlight targets (data-tutorial attributes) in the three page templates. Copy only explains; no balance change. Approved by Jarvis dec_b9db1d12. Running in slot-4 on w25/dc-2. Code 5b24dbb on w25/dc-2; lint EXIT 0; build and tests pending a heavy lease. Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "Why: Research (unlocks at level 150), Bestiary and Awakening get only an unlock toast; every other system has a 2-4 step tutorial. DEV_REVIEW 4.2 and PLAYTEST 2.3 (P1) still list \"Research has no introduction\" as open. Adds one short tutorial per system on first visit, with highlight targets (data-tutorial attributes) in the three page templates. Copy only explains; no balance change. Approved by Jarvis dec_b9db1d12. Fix round 724307a: a navigating page tutorial counts as active. Merged 724307a on wave/w25 (combined check gate 8478d9ab EXIT 0 at a674e87; lint, tsc 0)."
     },
     {
       "id": "dc-3",
@@ -2935,7 +2935,7 @@
         "src/app/components/feature-unlock-notification/",
         "docs/perf/ONPUSH-PLAN.md"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "perf",
@@ -2943,7 +2943,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Why: only 5 of 30 components use OnPush, so the 100 ms combat loop re-checks the whole tree; the Angular 22 lint rule for it is switched off (28 hits, fu-97). fu-95 found no safe drop-in switch, so this pilots three small leaf components (signals or async pipe), runs no timing on a busy machine, and writes which other components can follow and what each needs. Next batches come as follow-ups. Approved by Jarvis dec_b9db1d12. Edit-only 358cf5e on w25/dc-4 (pilot + docs/perf/ONPUSH-PLAN.md); checks pending. Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "Why: only 5 of 30 components use OnPush, so the 100 ms combat loop re-checks the whole tree; the Angular 22 lint rule for it is switched off (28 hits, fu-97). fu-95 found no safe drop-in switch, so this pilots three small leaf components (signals or async pipe), runs no timing on a busy machine, and writes which other components can follow and what each needs. Next batches come as follow-ups. Approved by Jarvis dec_b9db1d12. Edit-only 358cf5e on w25/dc-4 (pilot + docs/perf/ONPUSH-PLAN.md); checks pending. Merged 2e70e45 on wave/w25 (combined check gate 8478d9ab EXIT 0 at a674e87; lint, tsc 0)."
     },
     {
       "id": "dc-5",
@@ -3101,14 +3101,14 @@
         "src/app/services/offline-progress.service.ts",
         "src/app/services/offline-progress.service.spec.ts"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Code 7e49395 on w25/fu-100 (any 15+4+1 to 0); checks pending. Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Code 7e49395 on w25/fu-100 (any 15+4+1 to 0); checks pending. Merged 0981edc on wave/w25 (combined check gate 8478d9ab EXIT 0 at a674e87; lint, tsc 0)."
     },
     {
       "id": "fu-101",
@@ -3125,14 +3125,14 @@
         "src/app/simulation/sim-engine.spec.ts",
         "src/app/utils/combat-math.spec.ts"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "tests"
       ],
       "estimateMin": 45,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Code 630976f on w25/fu-101 (rarity pipe spec, dev-page clock; lint 0); coverage floor not set (no coverage run yet); tests pending. Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc. Rarity pipe spec + dev-page clock merged caf83b3 (fix 35e4f1b: no double clock install). Coverage floor still open: needs one --code-coverage run."
     },
     {
       "id": "fu-102",
@@ -3143,7 +3143,7 @@
         "src/app/models/encounter.model.ts",
         "src/app/models/encounter.model.spec.ts"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "ui",
@@ -3151,7 +3151,7 @@
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique. Code 09cd1e0 on w25/fu-102; tests pending. Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique. Code 09cd1e0 on w25/fu-102; tests pending. Merged c5d8e89 on wave/w25 (combined check gate 8478d9ab EXIT 0 at a674e87; lint, tsc 0)."
     },
     {
       "id": "fu-103",
@@ -3166,14 +3166,14 @@
         "src/app/components/combat-page/combat-page.component.ts",
         "src/app/components/combat-page/combat-page.component.spec.ts"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "fix"
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique. Code fdcfbba (auto-equip cue, typed event). Owns + combat-page.component.ts/.spec.ts (Jarvis approved): manual Equip cue next. Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. In the w25 flow walk and critique. Code fdcfbba (auto-equip cue, typed event). Owns + combat-page.component.ts/.spec.ts (Jarvis approved): manual Equip cue next. Merged d3e296b on wave/w25 (combined check gate 8478d9ab EXIT 0 at a674e87; lint, tsc 0)."
     },
     {
       "id": "fu-104",
@@ -3184,14 +3184,14 @@
         "src/app/services/item-filter.service.ts",
         "src/app/services/item-filter.service.spec.ts"
       ],
-      "status": "parked",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "fix"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Must keep existing weights: test the copy-over. Code d583a23 (idleRpg_weights_<slot>, copy-over) not yet wired to slot changes; rework inside owns next. Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "From dc-1 VERIFY.md (docs/audit/2026-12). Approved by Jarvis dec_e079d0fc into w25. Must keep existing weights: test the copy-over. Code d583a23 (idleRpg_weights_<slot>, copy-over) not yet wired to slot changes; rework inside owns next. Merged be3d171 on wave/w25 (combined check gate 8478d9ab EXIT 0 at a674e87; lint, tsc 0)."
     },
     {
       "id": "fu-105",
@@ -3256,7 +3256,7 @@
         "package-lock.json",
         "package.json"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "security"
