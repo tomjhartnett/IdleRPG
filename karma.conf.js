@@ -26,7 +26,11 @@ module.exports = function (config) {
         seed: jasmineSeed
       },
       // BALANCE_REPORT=1 enables the printing balance-report.spec.ts (off by default, TEST-3)
-      args: process.env.BALANCE_REPORT ? ["--balance-report"] : [],
+      args: [
+        ...(process.env.BALANCE_REPORT ? ["--balance-report"] : []),
+        ...(process.env.LATE_SEEDS ? ["--late-seeds=" + process.env.LATE_SEEDS] : []),
+        ...(process.env.LATE_VARIANTS ? ["--late-variants=" + process.env.LATE_VARIANTS] : [])
+      ],
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },
     jasmineHtmlReporter: {
