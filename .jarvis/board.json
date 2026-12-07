@@ -3076,7 +3076,7 @@
         "eslint.config.js",
         "src/app/**/*.html"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "ui",
@@ -3088,7 +3088,7 @@
         "dc-2",
         "dc-7"
       ],
-      "notes": "Why: eslint.config.js uses only templateRecommended; the templateAccessibility set (click handlers on non-focusable elements, missing alt or labels: audit CODEUI-11, R1 #101, never re-checked) is off. Turns it on and fixes each hit in templates, so keyboard and screen-reader gaps are caught by lint from now on. Waits for dc-2 and dc-7, which edit templates. Approved by Jarvis dec_b9db1d12. Code df4200e (9 hits fixed, lint 0, tsc 0); specs pending."
+      "notes": "Why: eslint.config.js uses only templateRecommended; the templateAccessibility set (click handlers on non-focusable elements, missing alt or labels: audit CODEUI-11, R1 #101, never re-checked) is off. Turns it on and fixes each hit in templates, so keyboard and screen-reader gaps are caught by lint from now on. Waits for dc-2 and dc-7, which edit templates. Approved by Jarvis dec_b9db1d12. Merged a20eb91: templateAccessibility on, 9 hits fixed (role/tabindex/keydown) in prestige-page, rebirth-preview, relic-page, set-conversion; check gate 11b02d8a EXIT 0."
     },
     {
       "id": "dc-11",
@@ -3286,7 +3286,7 @@
         "docs/balance/2026-12/sim-weapon-first.md",
         "docs/balance/2026-12/late-game-2026-12.log"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Also runs the current-policy baseline for the 24 missing dc-3 results (Jarvis).",
       "after": [
@@ -3451,9 +3451,9 @@
         "src/app/services/save-load.service.ts",
         "src/app/services/save-load.service.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "review findings rev_600b77220a87-2..5 (minor): fu-104 weights left on slot delete; VERIFY.md rows #140 and #96; LATE_VARIANTS typo runs nothing. Approved by Jarvis dec_9b810b0c; stops and asks on a real missing redraw or a delete hook outside owns. Owns + save-load.service.ts/.spec.ts (Jarvis): one-line removeItem in deleteSave() plus a spec. Items 2-4 done 26f16e9.",
+      "notes": "review findings rev_600b77220a87-2..5. Approved dec_9b810b0c; owns + save-load.service (Jarvis). Merged e970f39: slot delete clears idleRpg_weights_<slot> (spec, mutation-checked); VERIFY rows 96, 140; unknown LATE_VARIANTS throws. Check gate 11b02d8a EXIT 0.",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
