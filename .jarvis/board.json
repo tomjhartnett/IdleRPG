@@ -3515,24 +3515,74 @@
     {
       "id": "fu-120",
       "waveId": "w27",
-      "title": "Tech debt from the w26 review: 5 minor findings (modal backdrop tab stop, a lost space, a VERIFY row, in-memory filter weights, README gate wording)",
+      "title": "Tech debt from the w26 reviews: 11 minor findings (rev_5fb62d737bf8-4..8, rev_8fe12df3a4e1-2..7)",
       "owns": [
         "src/app/components/rebirth-preview/rebirth-preview.component.html",
         "src/app/components/set-conversion/set-conversion.component.html",
         "docs/audit/2026-12/VERIFY.md",
         "src/app/services/item-filter.service.ts",
         "src/app/services/item-filter.service.spec.ts",
-        "README.md"
+        "README.md",
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/relic-page/relic-page.component.html",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/save-load.service.spec.ts"
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "review findings rev_5fb62d737bf8-4..8 (minor). Approved by Jarvis dec_0794c581 into w27.",
+      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27.",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
       "tags": [
         "tech-debt"
       ]
+    },
+    {
+      "id": "fu-121",
+      "waveId": "w26",
+      "goalId": "g-backlog-dec",
+      "title": "w26 review fix: keyboard tests for the prestige option cards (rev_8fe12df3a4e1-1, major)",
+      "owns": [
+        "src/app/components/prestige-page/prestige-page.component.spec.ts",
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/prestige-page/prestige-page.component.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 20,
+      "gated": true,
+      "notes": "review finding rev_8fe12df3a4e1-1 (major): prestige option cards Enter/Space handlers have no spec. Blocks the w26 gate. Approved dec_9082882c: specs first, template change only if a spec shows a real bug."
+    },
+    {
+      "id": "fu-122",
+      "waveId": "w27",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w26 re-review: 6 minor findings (rev_8fe12df3a4e1-2..7)",
+      "owns": [
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/relic-page/relic-page.component.html",
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/set-conversion/set-conversion.component.html",
+        "docs/audit/2026-12/VERIFY.md",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/save-load.service.spec.ts",
+        "src/app/services/item-filter.service.ts",
+        "src/app/services/item-filter.service.spec.ts",
+        "README.md"
+      ],
+      "status": "dropped",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 40,
+      "gated": true,
+      "notes": "Folded into fu-120 (Jarvis dec_9082882c): no owns overlap with fu-113/114/115."
     }
   ]
 }
