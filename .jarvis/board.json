@@ -3533,6 +3533,52 @@
       "tags": [
         "tech-debt"
       ]
+    },
+    {
+      "id": "fu-121",
+      "waveId": "w26",
+      "goalId": "g-backlog-dec",
+      "title": "w26 review fix: keyboard tests for the prestige option cards (rev_8fe12df3a4e1-1, major)",
+      "owns": [
+        "src/app/components/prestige-page/prestige-page.component.spec.ts",
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/prestige-page/prestige-page.component.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 20,
+      "gated": true,
+      "notes": "review finding rev_8fe12df3a4e1-1 (major): prestige option cards Enter/Space handlers have no spec. Blocks the w26 gate."
+    },
+    {
+      "id": "fu-122",
+      "waveId": "w27",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w26 re-review: 6 minor findings (rev_8fe12df3a4e1-2..7)",
+      "owns": [
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/relic-page/relic-page.component.html",
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/set-conversion/set-conversion.component.html",
+        "docs/audit/2026-12/VERIFY.md",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/save-load.service.spec.ts",
+        "src/app/services/item-filter.service.ts",
+        "src/app/services/item-filter.service.spec.ts",
+        "README.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 40,
+      "gated": true,
+      "notes": "review findings rev_8fe12df3a4e1-2..7 (minor). Suggested: fold into fu-120 (shared files)."
     }
   ]
 }
