@@ -3147,14 +3147,14 @@
         "src/app/simulation/sim-engine.spec.ts",
         "src/app/utils/combat-math.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tests"
       ],
       "estimateMin": 45,
       "gated": false,
-      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc. Rarity pipe spec + dev-page clock merged caf83b3 (fix 35e4f1b: no double clock install). Coverage floor still open: needs one --code-coverage run. Plus (Jarvis): a second small commit passing LATE_SEEDS/LATE_VARIANTS into karma client args (default none) for dc-3."
+      "notes": "From dc-1 VERIFY.md. Approved dec_e079d0fc. Merged: rarity pipe spec + dev-page clock (caf83b3); coverage floor 83/72/80/85 from a run of 85.12/74.35/82.72/87.49, no disconnect, 396 s (921e3a2); LATE_SEEDS/LATE_VARIANTS karma args for dc-3 (aefd989); merge d84c367."
     },
     {
       "id": "fu-102",
