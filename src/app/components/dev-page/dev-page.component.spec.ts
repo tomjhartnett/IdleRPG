@@ -66,14 +66,9 @@ describe('DevPageComponent', () => {
   });
 
   it('should format elapsed time', () => {
-    fixedClock.install();
-    try {
-      component.startTime = Date.now() - 125000; // 2:05 elapsed
-      component.isRunning = true;
-      expect(component.getElapsedTime()).toMatch(/^2:05$/);
-    } finally {
-      fixedClock.uninstall();
-    }
+    component.startTime = Date.now() - 125000; // 2:05 elapsed
+    component.isRunning = true;
+    expect(component.getElapsedTime()).toMatch(/^2:05$/);
   });
 
   it('downloads the markdown report through the injected document', () => {
