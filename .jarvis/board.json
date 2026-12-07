@@ -2912,16 +2912,17 @@
       "goalId": "g-backlog-dec",
       "title": "Balance study: smithing cost curve, research/smithing payoff, set tokens, the level 100-150 band",
       "owns": [
-        "docs/balance/2026-12/"
+        "docs/balance/2026-12/",
+        "src/app/simulation/late-game.spec.ts"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "owner",
       "tags": [
         "research"
       ],
       "estimateMin": 90,
       "gated": false,
-      "notes": "Why: DEV_REVIEW 3.2-3.4 open (smithing, research payoff, set tokens) and PLAN.md NEXT (100-150 band). Approved dec_b9db1d12. Part 1 (analysis) 19f4415 on wave/w25; sim runs pending a heavy lease (commands in BALANCE.md). Parked by stop (Jarvis, 2026-12-02): resumable from docs/resume.md."
+      "notes": "Owner goal task; approved dec_b9db1d12. Part 1 analysis and run 3 merged (0cd1021); run 1 partial (9 of 40 in 580 s). fu-112 folded in (Jarvis dec_fede1c6c): seed/variant subset hook in late-game.spec.ts, default unchanged and off in the gate, then run 1 in calls of about 8 results via hidden-launch --wait --timeout 580. karma.conf.js plumbing: question to Jarvis (fu-101 owns it in w25)."
     },
     {
       "id": "dc-4",
@@ -3324,6 +3325,24 @@
       "after": [
         "fu-110"
       ],
+      "goalId": "g-backlog-dec",
+      "estimateMin": 45,
+      "gated": false,
+      "tags": [
+        "research",
+        "tests"
+      ]
+    },
+    {
+      "id": "fu-112",
+      "waveId": "w25",
+      "title": "Late-game sim: run a chosen subset of seeds and variants per call, then finish run 1 (seeds 1-10)",
+      "owns": [
+        "src/app/simulation/late-game.spec.ts"
+      ],
+      "status": "dropped",
+      "proposedBy": "pm",
+      "notes": "Folded into dc-3 (Jarvis dec_fede1c6c): BALANCE.md is dc-3s, so one task does it.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
