@@ -187,4 +187,17 @@ describe('RebirthPreviewComponent', () => {
     expect(comp.lastReforge).toEqual({ tier: 'Epic', startingLevel: 12 });
     expect(combat.performRebirth).toHaveBeenCalled();
   });
+
+  it('Enter and Space on the backdrop close the preview', async () => {
+    for (const key of ['Enter', ' ']) {
+      const { TestBed } = await import('@angular/core/testing');
+      TestBed.resetTestingModule();
+      const fx = await render({ reforgeCapped: false });
+      const backdrop = (fx.nativeElement as HTMLElement).querySelector('.rebirth-backdrop') as HTMLElement;
+      expect(backdrop).toBeTruthy();
+      backdrop.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      fx.detectChanges();
+      expect(fx.componentInstance.preview).toBeNull();
+    }
+  });
 });
