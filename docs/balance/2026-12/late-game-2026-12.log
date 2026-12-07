@@ -12,3 +12,6 @@ Sim 2026-12 run 1 (late-game, target L150, maxFights 600000), seed pairs, one ca
 [LATE] no research  seed 3   reached=true peak=150 fights=5533 rebirths=1 gold=1395292 dps=73483 reinf=50 research=- ms=2005
 [LATE] no research  seed 4   reached=true peak=150 fights=1267 rebirths=0 gold=288135 dps=16152 reinf=50 research=- ms=554
 NOTE: seeds 3,4 with "no smithing,neither" ended with no result lines; full pair 3,4 DISCONNECTED after 3m21s (Executed 0 of 8). Pending: seeds 3,4 no smithing / neither, then pairs 5-6, 7-8, 9-10.
+[LATE] neither      seeds 3,4 pair: DISCONNECTED after 3m28s (Executed 0 of 2), no result lines
+[LATE] neither      seed 3    did not finish: DISCONNECTED after 3m33s (Executed 0 of 1) (stall)
+[LATE] neither      seed 4    pending (lag hold refused the launch)
