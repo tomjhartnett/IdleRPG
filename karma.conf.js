@@ -33,6 +33,7 @@ module.exports = function (config) {
       suppressAll: true // removes the duplicated traces
     },
     coverageReporter: {
+      check: { global: { statements: 83, branches: 72, functions: 80, lines: 85 } },
       dir: require('path').join(__dirname, './coverage/idle-rpg'),
       subdir: '.',
       reporters: [
