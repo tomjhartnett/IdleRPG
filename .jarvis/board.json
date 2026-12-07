@@ -3020,7 +3020,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w25",
+      "waveId": "w26",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3034,7 +3034,7 @@
       ],
       "estimateMin": 20,
       "gated": true,
-      "notes": "GATE change: adds a \"pretest\" script running ng lint so npm test (the gate) fails on a lint error. Owner approved inb_8a512710: \"Add lint to the gate (dc-9)\". After fu-108 (both own package.json).",
+      "notes": "GATE change: adds a \"pretest\" script running ng lint so npm test (the gate) fails on a lint error. Owner approved inb_8a512710: \"Add lint to the gate (dc-9)\". In w26 after fu-108 (w25): both own package.json, so not one wave (Jarvis).",
       "after": [
         "fu-108"
       ]
