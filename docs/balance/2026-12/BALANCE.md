@@ -202,6 +202,8 @@ All run by the PM in the main session (background job writing to a file, not in 
 4. After the owner picks any lever in (a), (c), (d), (e): re-run 1 and 3 on the changed branch and diff the tables; for the weapon-first smithing policy, a one-line edit in `sim-engine.ts:576-590` in a lane, then run 1 with seeds 1-10.
 5. Set tokens: no sim exists; a small spec that counts tokens per fight and rolls to the first complete set over seeds 1-10 (lane, owns `src/app/simulation/`).
 
+**Run 1 attempt 2026-12-07 (lane dc-3, second try).** Timed out at 580 s with 9 of 40 results (`late-game-2026-12.log`): all reached L150 (smithing unlocks at 50 now). Fights: both on seed 1 2584; no research seeds 3/4/5 5533/1267/2711; no smithing seeds 8/10 2539/1140; neither seeds 5/6/8 1307/22019/2539. Too partial for a median or to confirm (a), (b), (d); seed 6 "neither" (22019 fights) is the stall candidate. The spec needs a seed/variant hook or a longer timeout. Runs 2, 4, 5 are board tasks fu-110, fu-109, fu-111 in w26.
+
 **Status 2026-12-07 (lane dc-3).** Run 3 done (see (e), log `balance-2026-12.log`). Run 1 NOT done: the station held heavy work (CPU lag), so `late-game-2026-12.log` does not exist yet; (a), (b) and (d) "Sim must confirm" items still wait on it. Follow-ups for the PM, all outside dc-3's owns: run 1 (command above, note the shell guard refuses `>` redirection in lanes, so the PM runs it); run 2 (needs a `LATE_TARGET = 250` spec copy in `src/app/simulation/`); run 4 (weapon-first policy edit at `sim-engine.ts:576-590`, then run 1 and 3 again); run 5 (set-token spec). Items 2, 4, 5 are not done.
 
 ## Owner decisions
