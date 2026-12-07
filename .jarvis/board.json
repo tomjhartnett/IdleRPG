@@ -3086,7 +3086,7 @@
         "src/app/components/set-conversion/set-conversion.component.spec.ts",
         "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "ui",
@@ -3098,7 +3098,7 @@
         "dc-2",
         "dc-7"
       ],
-      "notes": "Why: eslint.config.js uses only templateRecommended; the templateAccessibility set (click handlers on non-focusable elements, missing alt or labels: audit CODEUI-11, R1 #101, never re-checked) is off. Turns it on and fixes each hit in templates, so keyboard and screen-reader gaps are caught by lint from now on. Waits for dc-2 and dc-7, which edit templates. Approved by Jarvis dec_b9db1d12. Merged a20eb91 (9 hits fixed). Fix-up for review rev_5fb62d737bf8-1..3 (fu-119 folded in, Jarvis dec_0794c581): cards ignore keys from inner buttons; Enter/Space tests; owns + 4 spec files."
+      "notes": "Why: templateAccessibility lint set was off (CODEUI-11). Turned on, 9 hits fixed (a20eb91). Fix-up for rev_5fb62d737bf8-1..3 (fu-119 folded in, dec_0794c581): cards ignore Enter/Space from inner buttons, never return false; 6 inner-button specs. Merged d653091 (6c005d5, lane gate 7286c706 EXIT 0). Approved dec_b9db1d12."
     },
     {
       "id": "dc-11",
