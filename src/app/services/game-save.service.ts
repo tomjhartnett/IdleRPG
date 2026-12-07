@@ -263,10 +263,9 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
   private prepareSave(saveData: SaveData): PreparedSave | string {
     const shapeError = validateSaveShape(saveData);
     if (shapeError) return shapeError;
-    const src: any = saveData;
+    const src = saveData as unknown as { relics?: unknown[]; setVault?: unknown; player: { inventory?: { slots?: unknown[] } } };
 
-    const relics: any[] = src.relics ?? [];
-    for (const r of relics) {
+    for (const r of src.relics ?? []) {
       if (!isPlain(r) || typeof r['id'] !== 'string') return 'Save file has an invalid relic entry.';
       for (const k of ['level', 'xp', 'xpToNext']) {
         if (r[k] !== undefined && !(typeof r[k] === 'number' && isFinite(r[k] as number))) return 'Save file has an invalid relic value.';
@@ -283,7 +282,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     }
 
     const items: Array<[string, Item]> = [];
-    for (const entry of (src.player.inventory?.slots ?? []) as any[]) {
+    for (const entry of (src.player.inventory?.slots ?? [])) {
       if (entry === null || entry === undefined) continue;
       if (!isPlain(entry)) return 'Save file has an invalid inventory slot.';
       if (!entry['item']) continue;
@@ -309,7 +308,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       totalKills: clampNum(saveData.totalKills, 0),
       highestMonsterLevelKilled: clampNum(saveData.highestMonsterLevelKilled, 0),
       bestiary: cleanNumberMap(saveData.bestiary),
-      relics,
+      relics: saveData.relics ?? [],
       relicMaterials: clampNum(saveData.relicMaterials, 0),
       highestReforgeRank: clampNum(saveData.highestReforgeRank, 0),
       setTokens: clampNum(saveData.setTokens, 0),
@@ -365,7 +364,10 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.playerService.restoreBestiaryState(saveData.player.bestiaryState);
     if (!saveData.player.classState) {
       player.skillPoints += (saveData.player.skills ?? [])
-        .reduce((sum: number, s: any) => sum + Math.max(0, (s?.level ?? 1) - 1), 0);
+        .reduce((sum: number, s) => {
+          const lvl = isPlain(s) && typeof s['level'] === 'number' ? s['level'] : 1;
+          return sum + Math.max(0, lvl - 1);
+        }, 0);
     }
 
     // Clear every equipment slot first so a save without (say) a Head item cannot

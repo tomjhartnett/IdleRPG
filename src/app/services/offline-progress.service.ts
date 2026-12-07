@@ -60,7 +60,7 @@ export class OfflineProgressService implements OnDestroy {
   lastSeen = 0;
 
   private last: { kills: number; gold: number; xp: number; credits: number; t: number; speed: number } | null = null;
-  private timer?: any;
+  private timer?: ReturnType<typeof setInterval>;
   /** Called with a summary when a claim happens while playing (tab returned). */
   onWelcomeBack?: (s: WelcomeBackSummary) => void;
 

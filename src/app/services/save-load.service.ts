@@ -159,7 +159,7 @@ function generateChecksum(data: string): string {
 
 /** Checksum of a save object, computed over the object without its checksum field. */
 function checksumOf(data: SaveData): string {
-  const copy: any = { ...data };
+  const copy: Partial<SaveData> = { ...data };
   delete copy.checksum;
   return generateChecksum(JSON.stringify(copy));
 }
@@ -177,7 +177,7 @@ function validateChecksum(data: SaveData): boolean {
  */
 export function checkImportText(text: string): string | null {
   if (typeof text !== 'string' || text.length > MAX_IMPORT_BYTES) return 'That file is too large to be a save.';
-  let data: any;
+  let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
@@ -185,49 +185,54 @@ export function checkImportText(text: string): string | null {
   }
   const shapeError = validateSaveShape(data);
   if (shapeError) return shapeError;
-  if (!validateChecksum(data)) return 'The save failed its integrity check and may be damaged or edited.';
+  if (!validateChecksum(data as SaveData)) return 'The save failed its integrity check and may be damaged or edited.';
   return null;
 }
 
-export function validateSaveShape(data: any): string | null {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return 'Save file is not a JSON object.';
-  if (!data.player || typeof data.player !== 'object') return 'Save file has no player data.';
-  if (typeof data.player.level !== 'number' || !isFinite(data.player.level)) return 'Save file has an invalid player level.';
-  if (data.version !== undefined && (typeof data.version !== 'number' || data.version > CURRENT_VERSION)) {
+export function validateSaveShape(input: unknown): string | null {
+  if (!isPlainObject(input)) return 'Save file is not a JSON object.';
+  const data = input;
+  if (!isPlainObject(data['player'])) return 'Save file has no player data.';
+  const player = data['player'];
+  if (typeof player['level'] !== 'number' || !isFinite(player['level'])) return 'Save file has an invalid player level.';
+  if (data['version'] !== undefined && (typeof data['version'] !== 'number' || data['version'] > CURRENT_VERSION)) {
     return 'Save file is from a newer or unknown version.';
   }
-  if (data.player.skills !== undefined && !Array.isArray(data.player.skills)) return 'Save file has invalid skills.';
+  if (player['skills'] !== undefined && !Array.isArray(player['skills'])) return 'Save file has invalid skills.';
   return validateSaveFields(data);
 }
 
-const isPlainObject = (v: unknown): boolean => !!v && typeof v === 'object' && !Array.isArray(v);
+type Raw = Record<string, unknown>;
+const isPlainObject = (v: unknown): v is Raw => !!v && typeof v === 'object' && !Array.isArray(v);
 const isFiniteNum = (v: unknown): boolean => typeof v === 'number' && isFinite(v);
 
 /** Type checks on the fields applySaveData reads. Absent fields are fine (old saves). */
-function validateSaveFields(data: any): string | null {
-  const numeric: Array<[any, string]> = [
-    [data.player.xp, 'xp'], [data.player.skillPoints, 'skill points'], [data.gold, 'gold'],
-    [data.totalKills, 'kill count'], [data.highestMonsterLevelKilled, 'highest monster level'],
-    [data.setTokens, 'set tokens'], [data.researchCredits, 'research credits'],
-    [data.relicMaterials, 'relic materials'], [data.highestReforgeRank, 'reforge rank']
+function validateSaveFields(data: Raw): string | null {
+  const player = data['player'] as Raw;
+  const numeric: Array<[unknown, string]> = [
+    [player['xp'], 'xp'], [player['skillPoints'], 'skill points'], [data['gold'], 'gold'],
+    [data['totalKills'], 'kill count'], [data['highestMonsterLevelKilled'], 'highest monster level'],
+    [data['setTokens'], 'set tokens'], [data['researchCredits'], 'research credits'],
+    [data['relicMaterials'], 'relic materials'], [data['highestReforgeRank'], 'reforge rank']
   ];
   for (const [value, label] of numeric) {
     if (value !== undefined && value !== null && !isFiniteNum(value)) return `Save file has an invalid ${label} value.`;
   }
-  if (data.relics !== undefined && !Array.isArray(data.relics)) return 'Save file has invalid relics.';
-  if (data.player.inventory !== undefined && data.player.inventory !== null) {
-    if (!isPlainObject(data.player.inventory)) return 'Save file has invalid inventory data.';
-    const slots = data.player.inventory.slots;
+  if (data['relics'] !== undefined && !Array.isArray(data['relics'])) return 'Save file has invalid relics.';
+  const inventory = player['inventory'];
+  if (inventory !== undefined && inventory !== null) {
+    if (!isPlainObject(inventory)) return 'Save file has invalid inventory data.';
+    const slots = inventory['slots'];
     if (slots !== undefined && !Array.isArray(slots)) return 'Save file has invalid inventory slots.';
   }
-  const objects: Array<[any, string]> = [[data.bestiary, 'bestiary'], [data.researchUpgrades, 'research upgrades']];
+  const objects: Array<[unknown, string]> = [[data['bestiary'], 'bestiary'], [data['researchUpgrades'], 'research upgrades']];
   for (const [value, label] of objects) {
     if (value !== undefined && value !== null && !isPlainObject(value)) return `Save file has invalid ${label} data.`;
   }
   return null;
 }
 
-type MigrationFn = (data: any) => any;
+type MigrationFn = (data: Raw) => Raw;
 
 const MIGRATIONS: Map<number, MigrationFn> = new Map([
   [0, migrateV0toV1],
@@ -235,25 +240,25 @@ const MIGRATIONS: Map<number, MigrationFn> = new Map([
   [2, migrateV2toV3]
 ]);
 
-function migrateV0toV1(data: any): any {
+function migrateV0toV1(data: Raw): Raw {
   return {
     ...data,
     version: 1,
-    highestMonsterLevelKilled: data.highestMonsterLevelKilled || 0
+    highestMonsterLevelKilled: data['highestMonsterLevelKilled'] || 0
   };
 }
 
-function migrateV1toV2(data: any): any {
+function migrateV1toV2(data: Raw): Raw {
   return {
     ...data,
     version: 2,
-    activeModifiers: data.activeModifiers || [],
-    modifierSnapshot: data.modifierSnapshot || null
+    activeModifiers: data['activeModifiers'] || [],
+    modifierSnapshot: data['modifierSnapshot'] || null
   };
 }
 
-function withReforge(item: any): any {
-  if (item && typeof item === 'object' && item.reforgeRank === undefined) {
+function withReforge(item: unknown): unknown {
+  if (isPlainObject(item) && item['reforgeRank'] === undefined) {
     return { ...item, reforgeRank: 0 };
   }
   return item;
@@ -263,57 +268,61 @@ function withReforge(item: any): any {
  * v2 to v3: default every field added since v2 so later code can rely on them.
  * Onboarding and run state default to null (applySaveData treats null as "reset").
  */
-export function migrateV2toV3(data: any): any {
-  const out: any = {
+export function migrateV2toV3(data: Raw): Raw {
+  const out: Raw = {
     ...data,
     version: 3,
-    setTokens: data.setTokens ?? 0,
-    researchCredits: data.researchCredits ?? 0,
-    researchUpgrades: data.researchUpgrades ?? {},
-    setVault: data.setVault ?? { sets: {}, lastModified: 0 },
-    tutorialProgress: data.tutorialProgress ?? null,
-    featureUnlocks: data.featureUnlocks ?? null,
-    runHistory: data.runHistory ?? null,
-    encounter: data.encounter ?? null
+    setTokens: data['setTokens'] ?? 0,
+    researchCredits: data['researchCredits'] ?? 0,
+    researchUpgrades: data['researchUpgrades'] ?? {},
+    setVault: data['setVault'] ?? { sets: {}, lastModified: 0 },
+    tutorialProgress: data['tutorialProgress'] ?? null,
+    featureUnlocks: data['featureUnlocks'] ?? null,
+    runHistory: data['runHistory'] ?? null,
+    encounter: data['encounter'] ?? null
   };
-  if (out.player && out.player.inventory && Array.isArray(out.player.inventory.slots)) {
-    out.player = {
-      ...out.player,
+  const player = out['player'];
+  if (isPlainObject(player) && isPlainObject(player['inventory']) && Array.isArray(player['inventory']['slots'])) {
+    const slots: unknown[] = player['inventory']['slots'];
+    out['player'] = {
+      ...player,
       inventory: {
-        ...out.player.inventory,
-        slots: out.player.inventory.slots.map((s: any) => (s ? { ...s, item: withReforge(s.item) } : s))
+        ...player['inventory'],
+        slots: slots.map(s => (isPlainObject(s) ? { ...s, item: withReforge(s['item']) } : s))
       }
     };
   }
-  if (out.setVault && out.setVault.sets && typeof out.setVault.sets === 'object') {
-    const sets: any = {};
-    Object.entries(out.setVault.sets).forEach(([setId, slots]: [string, any]) => {
-      sets[setId] = {};
-      Object.entries(slots || {}).forEach(([slot, item]) => { sets[setId][slot] = withReforge(item); });
+  const vault = out['setVault'];
+  if (isPlainObject(vault) && isPlainObject(vault['sets'])) {
+    const sets: Record<string, Raw> = {};
+    Object.entries(vault['sets']).forEach(([setId, slots]) => {
+      const converted: Raw = {};
+      Object.entries(isPlainObject(slots) ? slots : {}).forEach(([slot, item]) => { converted[slot] = withReforge(item); });
+      sets[setId] = converted;
     });
-    out.setVault = { ...out.setVault, sets };
+    out['setVault'] = { ...vault, sets };
   }
   return out;
 }
 
 /** Run the migration chain on parsed save data. Throws when a migration step fails. */
-export function migrateSave(data: any): SaveData {
-  let current = { ...data };
-  const start = current.version || 0;
+export function migrateSave(data: unknown): SaveData {
+  let current: Raw = isPlainObject(data) ? { ...data } : {};
+  const start = Number(current['version']) || 0;
   try {
     for (let v = start; v < CURRENT_VERSION; v++) {
       const fn = MIGRATIONS.get(v);
       if (fn) console.log(`Running migration v${v} → v${v + 1}`);
       current = fn ? fn(current) : { ...current, version: v + 1 };
     }
-    return current as SaveData;
+    return current as unknown as SaveData;
   } catch (error) {
     console.error('Migration failed:', error);
     throw new Error('The save could not be upgraded to the current version.');
   }
 }
 
-type ReadResult = { ok: true; raw: any; text: string } | { ok: false; missing: boolean };
+type ReadResult = { ok: true; raw: unknown; text: string } | { ok: false; missing: boolean };
 
 export class SaveLoadService {
   /** Emits a human-readable message whenever a write fails (quota, storage disabled). */
@@ -328,9 +337,9 @@ export class SaveLoadService {
     try { text = localStorage.getItem(key); } catch { return { ok: false, missing: false }; }
     if (!text) return { ok: false, missing: true };
     try {
-      const raw = JSON.parse(text);
+      const raw: unknown = JSON.parse(text);
       if (validateSaveShape(raw) !== null) return { ok: false, missing: false };
-      if (!validateChecksum(raw)) return { ok: false, missing: false };
+      if (!validateChecksum(raw as SaveData)) return { ok: false, missing: false };
       return { ok: true, raw, text };
     } catch {
       return { ok: false, missing: false };
@@ -437,7 +446,8 @@ export class SaveLoadService {
       this.saveError$.next('Could not restore the backup: browser storage is full.');
       return false;
     }
-    this.updateMetadata(slot, backup.raw);
+    // readKey already ran validateSaveShape and validateChecksum on raw.
+    this.updateMetadata(slot, backup.raw as SaveData);
     return true;
   }
 
@@ -551,7 +561,7 @@ export class SaveLoadService {
     if (typeof text !== 'string' || text.length > MAX_IMPORT_BYTES) {
       return { ok: false, error: 'That file is too large to be a save.' };
     }
-    let data: any;
+    let data: unknown;
     try {
       data = JSON.parse(text);
     } catch {
@@ -559,7 +569,7 @@ export class SaveLoadService {
     }
     const shapeError = validateSaveShape(data);
     if (shapeError) return { ok: false, error: shapeError };
-    if (!validateChecksum(data)) {
+    if (!validateChecksum(data as SaveData)) {
       return { ok: false, error: 'The save failed its integrity check and may be damaged or edited.' };
     }
     let migrated: SaveData;
