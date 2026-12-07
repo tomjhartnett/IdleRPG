@@ -1,4 +1,4 @@
-# w25 UI walk (fu-106): NOT DONE (blocked three times)
+# w25 UI walk (fu-106): NOT DONE (blocked four times; fourth refusal 2026-12-07: "pool full, retry in ~30s: The desktop is lagging (CPU 100% over 90%)", same launch command, no retry)
 
 Third attempt stopped at the dev-server launch by the guard (hook on the Bash tool):
 "pool full, retry in ~40s: this project's share is 1 of 4 (priority 18)"
