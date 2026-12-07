@@ -7,6 +7,7 @@ import {Item} from "../../models/item.model";
 import {rarityColor} from "../../pipes/rarity";
 import {bossZoneForMilestone, zoneForLevel} from "../../engine/zones";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
+import {AudioService} from "../../services/audio.service";
 
 @Component({
     selector: 'app-combat-page',
@@ -148,7 +149,8 @@ export class CombatPageComponent {
     private combatManagerService: CombatManagerService,
     private saveSlotManager: SaveSlotManagerService,
     private records: RecordsService,
-    private achievements: AchievementService
+    private achievements: AchievementService,
+    private audio: AudioService
   ) { }
 
 
@@ -160,6 +162,7 @@ export class CombatPageComponent {
 
       // Now equip the item
       this.playerManagementService.player.equipItem(itemToEquip);
+      this.audio.cue('equip');
 
       // Save after equipping item (await to ensure it completes)
       await this.saveSlotManager.saveCurrentSlot();

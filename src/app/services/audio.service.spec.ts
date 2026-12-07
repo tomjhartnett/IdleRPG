@@ -98,6 +98,17 @@ describe('AudioService', () => {
     expect(svc.played).toEqual(['loot', 'lootRare', 'lootEpic', 'equip']);
   });
 
+  it('plays the equip cue once for an equipped drop, and nothing when muted', () => {
+    svc.onGesture();
+    const synth = spyOn<any>(svc, 'synth');
+    events.emit(drop('Rare', 'equipped'));
+    expect(svc.played).toEqual(['equip']);
+    expect(synth).toHaveBeenCalledTimes(1);
+    svc.setEnabled(false);
+    events.emit(drop('Rare', 'equipped'));
+    expect(synth).toHaveBeenCalledTimes(1);
+  });
+
   it('rate limits loot cues above 1x', () => {
     combat.speed = 5;
     for (let i = 0; i < 20; i++) events.emit(drop('Epic', 'vaulted'));
