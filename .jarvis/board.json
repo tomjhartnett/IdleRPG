@@ -3296,7 +3296,8 @@
       "proposedBy": "pm",
       "notes": "From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Also runs the current-policy baseline for the 24 missing dc-3 results (Jarvis). Moved to w28 (Jarvis): sims run when the machine is quiet; branch w28/fu-109 87571e3 (16 of 40, slow seeds did not finish).",
       "after": [
-        "dc-3"
+        "dc-3",
+        "fu-118"
       ],
       "goalId": "g-backlog-dec",
       "estimateMin": 60,
@@ -3474,9 +3475,9 @@
       "owns": [
         "karma.conf.js"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "Slow seeds disconnect at ~3m20s under Karma (dc-3, fu-109). BALANCE_REPORT runs only; normal runs keep todays timeouts.",
+      "notes": "Slow seeds disconnect at ~3m20s under Karma (dc-3, fu-109). BALANCE_REPORT runs only; normal runs keep todays timeouts. Approved by Jarvis dec_47671945, before fu-109. Raised timeout must fit the 580 s per-call cap (split seeds per call), or the notes say why longer. Read config with Read/Grep or the test output; no node -e in lanes.",
       "goalId": "g-backlog-dec",
       "estimateMin": 20,
       "gated": false,
