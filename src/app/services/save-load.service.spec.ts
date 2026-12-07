@@ -59,6 +59,15 @@ describe('SaveLoadService', () => {
       spyOn(Storage.prototype, 'setItem').and.throwError('disabled');
       expect(() => svc.deleteSave(0)).not.toThrow();
     });
+
+    it("deleteSave clears that slot's item-filter weights and keeps other slots", () => {
+      localStorage.setItem('idleRpg_weights_0', '{"a":1}');
+      localStorage.setItem('idleRpg_weights_1', '{"a":2}');
+      svc.deleteSave(0);
+      expect(localStorage.getItem('idleRpg_weights_0')).toBeNull();
+      expect(localStorage.getItem('idleRpg_weights_1')).toBe('{"a":2}');
+      localStorage.removeItem('idleRpg_weights_1');
+    });
   });
 
   describe('load and backup', () => {

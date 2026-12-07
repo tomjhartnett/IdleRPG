@@ -33,6 +33,11 @@ const ALL_VARIANTS: Array<[string, Partial<SimConfig>]> = [
   ['no research', { spendResearch: false }],
   ['neither', { spendSmithing: false, spendResearch: false }]
 ];
+const VALID_LABELS = ALL_VARIANTS.map(([l]) => l);
+const unknownVariants = (variantSubset ?? []).filter(v => !VALID_LABELS.includes(v));
+if (unknownVariants.length) {
+  throw new Error(`Unknown LATE_VARIANTS name(s): ${unknownVariants.join(', ')}. Valid labels: ${VALID_LABELS.join(', ')}`);
+}
 const VARIANTS = variantSubset?.length ? ALL_VARIANTS.filter(([l]) => variantSubset.includes(l)) : ALL_VARIANTS;
 
 function line(text = ''): void {

@@ -457,6 +457,7 @@ export class SaveLoadService {
       localStorage.removeItem(this.key(slot));
       localStorage.removeItem(this.backupKey(slot));
       localStorage.removeItem(`${SAVE_KEY_PREFIX}${slot}_temp`); // legacy temp key
+      localStorage.removeItem(`idleRpg_weights_${slot}`); // item-filter weights of the deleted character
     } catch (error) {
       console.warn('Could not delete save keys:', error);
     }
