@@ -291,7 +291,7 @@
       "id": "w26",
       "goalId": "g-backlog-dec",
       "index": 27,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w27",
@@ -3076,7 +3076,7 @@
         "eslint.config.js",
         "src/app/**/*.html"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "tags": [
         "ui",
@@ -3103,7 +3103,7 @@
         "docs/PLAYTEST_SUGGESTIONS.md",
         "docs/archive/"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "tags": [
         "docs"
