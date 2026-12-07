@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { CommonModule } from '@angular/common';
 import { FloatingTextComponent } from './floating-text.component';
@@ -7,6 +7,7 @@ import { FxEvent } from '../combat-log';
 @Component({
   template: `<app-floating-text [side]="side" [events]="events"><span>portrait</span></app-floating-text>`,
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 class HostComponent {
   side: 'player' | 'monster' = 'monster';
