@@ -3428,9 +3428,9 @@
         "src/app/components/journal/achievement-toast.component.spec.ts",
         "src/app/components/combat-fx/floating-text/floating-text.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "review finding rev_600b77220a87-1 (major, dc-4): OnPush toast and floating text have no rendering test. Blocks the w25 gate.",
+      "notes": "review finding rev_600b77220a87-1 (major, dc-4): OnPush toast and floating text have no rendering test. Blocks the w25 gate. Approved by Jarvis dec_9b810b0c; stops and asks on a real missing redraw or a delete hook outside owns.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
@@ -3449,9 +3449,9 @@
         "docs/audit/2026-12/VERIFY.md",
         "src/app/simulation/late-game.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "review findings rev_600b77220a87-2..5 (minor): fu-104 weights left on slot delete; VERIFY.md rows #140 and #96; LATE_VARIANTS typo runs nothing.",
+      "notes": "review findings rev_600b77220a87-2..5 (minor): fu-104 weights left on slot delete; VERIFY.md rows #140 and #96; LATE_VARIANTS typo runs nothing. Approved by Jarvis dec_9b810b0c; stops and asks on a real missing redraw or a delete hook outside owns.",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
