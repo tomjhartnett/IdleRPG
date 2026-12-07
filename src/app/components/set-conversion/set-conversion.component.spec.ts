@@ -153,4 +153,17 @@ describe('SetConversionComponent', () => {
       expect(component.isExpanded('basic_warrior')).toBeTrue();
     });
   });
+
+  describe('keyboard on set headers', () => {
+    ['Enter', ' '].forEach(key => {
+      it((key === ' ' ? 'Space' : key) + ' on a set header toggles it', () => {
+        const id = component.getSets()[0].id;
+        const header = fixture.nativeElement.querySelector('.set-header') as HTMLElement;
+        const was = component.isExpanded(id);
+        header.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+        fixture.detectChanges();
+        expect(component.isExpanded(id)).toBe(!was);
+      });
+    });
+  });
 });

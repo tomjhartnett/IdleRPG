@@ -95,4 +95,36 @@ describe('PrestigePageComponent', () => {
     expect(fixture.nativeElement.querySelector('[data-testid=intro]').textContent).toContain('spend-only');
     expect(fixture.nativeElement.querySelector('.paragon-stats')).toBeNull();
   });
+
+  describe('keyboard on path cards', () => {
+    const press = (el: Element, key: string) => {
+      const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      el.dispatchEvent(ev);
+      fixture.detectChanges();
+      return ev;
+    };
+    ['Enter', ' '].forEach(key => {
+      const name = key === ' ' ? 'Space' : key;
+
+      it(name + ' on the path card selects the path', () => {
+        mockPrestigeService.getPaths.and.returnValue([path()] as any);
+        fixture.detectChanges();
+        press(fixture.nativeElement.querySelector('.path-card'), key);
+        expect(mockPrestigeService.selectPath).toHaveBeenCalledWith('a');
+      });
+
+      it(name + ' on Unlock Next does not select the path and keeps the default action', () => {
+        mockPrestigeService.getPaths.and.returnValue([path({ tierIndex: 0, xpSpent: 0 })] as any);
+        mockPrestigeService.getAvailableXP.and.returnValue(1000);
+        fixture.detectChanges();
+        const btn = fixture.nativeElement.querySelector('.unlock-btn') as HTMLButtonElement;
+        expect(btn.disabled).toBeFalse();
+        const ev = press(btn, key);
+        expect(ev.defaultPrevented).toBeFalse();
+        expect(mockPrestigeService.selectPath).not.toHaveBeenCalled();
+        btn.click();
+        expect(mockPrestigeService.spendXpOnPath).toHaveBeenCalledWith('a');
+      });
+    });
+  });
 });

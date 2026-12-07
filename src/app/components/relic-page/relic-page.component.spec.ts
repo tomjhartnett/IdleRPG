@@ -146,4 +146,59 @@ describe('RelicPageComponent', () => {
       expect(component.notice).toContain("awakened");
     });
   });
+
+  describe("keyboard on cards and inner buttons", () => {
+    const relic = (o: any = {}) => ({id: "r1", name: "R", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended: false, ...o} as any);
+    const press = (el: Element, key: string) => {
+      const ev = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+      el.dispatchEvent(ev);
+      fixture.detectChanges();
+      return ev;
+    };
+
+    ["Enter", " "].forEach(key => {
+      const name = key === " " ? "Space" : key;
+
+      it(name + " on the card equips the relic", () => {
+        component.relics = [relic()];
+        fixture.detectChanges();
+        press(fixture.nativeElement.querySelector(".relic-card"), key);
+        expect(mockRelicService.equipRelic).toHaveBeenCalledWith("r1");
+      });
+
+      it(name + " on the Awaken button asks, then confirms, without running the card action", () => {
+        const awaken = jasmine.createSpy("awaken").and.returnValue(true);
+        Object.assign(mockRelicService as any, {
+          awakeningUnlocked: true, relicMaterials: 50, awaken,
+          nextAwakenCost: () => 10, canAwaken: () => true
+        });
+        component.relics = [relic({ascended: true})];
+        fixture.detectChanges();
+        const btn = () => fixture.nativeElement.querySelector(".awaken-btn") as HTMLElement;
+        const onEquip = spyOn(component, "onEquip").and.callThrough();
+        const ev = press(btn(), key);
+        expect(ev.defaultPrevented).toBeFalse();
+        // A real browser turns Enter/Space on a button into a click when keydown is not prevented.
+        btn().click();
+        expect(component.confirmingId).toBe("r1");
+        press(btn(), key);
+        expect(component.confirmingId).toBe("r1");
+        btn().click();
+        expect(awaken).toHaveBeenCalledWith("r1");
+        expect(onEquip).not.toHaveBeenCalled();
+      });
+
+      it(name + " on the Slot 2 button changes only slot 2", () => {
+        Object.assign(mockRelicService as any, { secondSlotUnlocked: true });
+        component.relics = [relic()];
+        fixture.detectChanges();
+        const btn = fixture.nativeElement.querySelector(".slot2-btn") as HTMLElement;
+        const ev = press(btn, key);
+        expect(ev.defaultPrevented).toBeFalse();
+        btn.click();
+        expect(mockRelicService.equipRelic).toHaveBeenCalledTimes(1);
+        expect(mockRelicService.equipRelic).toHaveBeenCalledWith("r1", 2);
+      });
+    });
+  });
 });

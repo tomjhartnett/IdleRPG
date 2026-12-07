@@ -41,7 +41,7 @@
 
 <!-- Confirmation preview -->
 @if (isOpen && preview) {
-  <div class="rebirth-backdrop" role="button" tabindex="0" aria-label="Close preview" (click)="cancel()" (keydown.enter)="cancel()" (keydown.space)="cancel(); $event.preventDefault()"></div>
+  <div class="rebirth-backdrop" role="button" tabindex="0" aria-label="Close preview" (click)="cancel()" (keydown.enter)="$event.target === $event.currentTarget && cancel()" (keydown.space)="$event.target === $event.currentTarget && (cancel() || $event.preventDefault())"></div>
 }
 
 @if (isOpen && preview) {

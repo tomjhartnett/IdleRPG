@@ -64,7 +64,7 @@
           @for (set of getSets(); track trackById($index, set)) {
             <div class="set-section" [id]="'set-' + set.id">
               <!-- Set Header -->
-              <div class="set-header set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" (keydown.enter)="toggleSet(set.id)" (keydown.space)="toggleSet(set.id); $event.preventDefault()" tabindex="0" role="button"[attr.aria-expanded]="isExpanded(set.id)">
+              <div class="set-header set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" (keydown.enter)="$event.target === $event.currentTarget && toggleSet(set.id)" (keydown.space)="$event.target === $event.currentTarget && (toggleSet(set.id) || $event.preventDefault())" tabindex="0" role="button"[attr.aria-expanded]="isExpanded(set.id)">
                 <div class="set-title-row">
                   <span class="caret text-secondary">{{isExpanded(set.id) ? '▾' : '▸'}}</span>
                   <h3 class="mb-xs">{{set.name}}</h3>
