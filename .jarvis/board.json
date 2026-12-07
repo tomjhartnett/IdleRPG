@@ -3256,14 +3256,14 @@
         "package-lock.json",
         "package.json"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "pm",
       "tags": [
         "security"
       ],
       "estimateMin": 30,
       "gated": true,
-      "notes": "From dc-8 (docs/audit/2026-12/DEPS.md). Owner approved inb_20e1bf04: \"Approve fu-108\". npm audit fix with no major bumps, then lint, both builds and the full suite; runs on its own (package files), other lanes re-checked against it."
+      "notes": "Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); blocker to Jarvis. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
     }
   ]
 }
