@@ -1,12 +1,9 @@
-# w25 UI walk (fu-106): NOT STARTED
+# w25 UI walk (fu-106): NOT DONE (blocked twice)
 
-Blocked at the dev-server launch by the guard: "pool full, retry in ~30s: The desktop is lagging (station loop p99 164 ms over 100 ms) ... heavy lease waits for the hold to clear."
+Second attempt also stopped at the dev-server launch by the guard:
+"pool full, retry in ~30s: The desktop is lagging (station loop p99 153 ms over 100 ms) ... heavy lease waits for the hold to clear."
 
-Nothing run: no dev server, no browser, no screenshots. BROWSER.md not written.
-
-Findings from reading (for the re-brief):
-- Item 1 of VERIFY "Needs browser" is already done (fu-101): 396 s, no disconnect, 1483 passed / 47 skipped, coverage 85.12 / 74.35 / 82.72 / 87.49.
-- Research tutorial: triggerLevel 150; awakening: triggerLevel 350; both navigate via pageNavigationSubject. startTutorial(id) is callable via window.ng.getComponent(app-root).tutorialService.
-- Equip cue: combat-page.component.ts:165 `audio.cue('equip')`; auto-equip via audio.service.ts lootCue (outcome 'equipped'). Spy by wrapping audio.cue / audio.play via ng.getComponent.
-- Helpers: e2e/helpers.ts (newGame, skipTutorials, unlockAllFeatures, disableTutorials).
-Resume: relaunch the lane once the lag hold clears.
+Built: docs/audit/2026-12/BROWSER.md with item 1 only (coverage: fixed; 396 s, 1483 pass / 47 skip, 85.12/74.35/82.72/87.49).
+Not done: Part A items 2-10, all of Part B (dc-2 tutorials, fu-102 tier copy, fu-103 equip cue, lazy tutorial highlight). No server, no browser, no screenshots.
+Notes for re-brief: helpers in e2e/helpers.ts (newGame, skipTutorials, setSpeed via ng.getComponent). Start tutorials with ng.getComponent(app-root).tutorialService.startTutorial(id). Spy audio by wrapping audioService.cue.
+Files touched outside my paths: none. Test state: nothing run.
