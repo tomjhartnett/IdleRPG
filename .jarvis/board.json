@@ -4023,9 +4023,9 @@
         "docs/handoffs/w32-ui-walk.md",
         "docs/audit/2026-12/shots/w32-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "dec_71792a0d: fresh branch w32/fu-138-fix4 from wave/w32 keeps only the layout-size measure (offsetWidth/Height) + spec, no gap or slide; shots 1366/1920. At 1920 the step 1 card touches the first row (0px, nothing covered). w32/fu-138-fix3 stays parked (entry fu-138-fix3).",
+      "notes": "Merged 7d34b8f (fix 4, dec_71792a0d): placement reads layout size (offsetWidth/Height). 1366: 21px clear; 1920: step 1 card touches the first row (0px gap, nothing covered). Karma 71/71, lint clean (lane). Fix 3 parked as fu-138-fix3.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
