@@ -4309,7 +4309,7 @@
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "rev_5c7fff4897b1-1/-2 (dec_c99367a8). Plus fu-151 (Got it/Next first in the Tab order) and fu-153 (12px gap from the spotlight beside a target; Risk Policy 19px overlap), folded by dec_96158d50; they run as a second lane right after the first fu-150 lane."
+      "notes": "Part 1 merged bb2f48d (rev_5c7fff4897b1-1/-2: Tab trap stands down for another aria-modal dialog; dead fallback; Karma 68/68, bite, lint). Part 2 fu-151 (Got it/Next first in the Tab order) and fu-153 (12px gap beside a target) running on w35/fu-151-153 (dec_96158d50)."
     },
     {
       "id": "fu-151",
