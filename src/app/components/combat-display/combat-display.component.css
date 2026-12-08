@@ -217,7 +217,11 @@ app-floating-text { display: flex; justify-content: center; }
      inside its own padding, under the banner. */
   .combat-display-container:has(.fx-banner .banner) .combat-log { margin-top: 36px; }
   .combat-display-container:has(.fx-banner .banner-zone) .combat-log,
-  .combat-display-container:has(.fx-banner .banner-boss) .combat-log { margin-top: 38px; }
+  .combat-display-container:has(.fx-banner .banner-boss) .combat-log { margin-top: 56px; }
+}
+/* fu-141 round 3: at 769-1440px the 36% cap (178px at 1366) wrapped long zone/boss texts to three lines (banner 70px) over the newest log line. Zone/boss banners get up to 220px (the free space between the name heads is 906-950 | 1214-1341 at 1366, so 111px each side of centre), so they wrap to at most two lines; the log gap is sized for those two lines. */
+@media (min-width: 769px) and (max-width: 1440px) {
+  .fx-banner:has(.banner-zone), .fx-banner:has(.banner-boss) { max-width: 220px; }
 }
 @media (min-width: 1441px) and (min-height: 801px) {
   .combat-display-container:has(.fx-banner .banner) .combat-log { margin-top: 46px; }
