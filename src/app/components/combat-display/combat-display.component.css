@@ -1,5 +1,6 @@
 /* Compact combat card like master: player | log (middle) | monster, then the item filter.
-   Every height here is fixed so nothing moves between fighting, won, awaitingLoot, recovering and idle.
+   Heights are fixed so nothing moves between fighting, won, awaitingLoot, recovering and idle: rows 242px (panel) + 112px (filter);
+   from 900px high 280px + 150px; auto rows up to 1100px wide. While the gate banner shows (769px up) row 1 grows by 38px and the panel moves down with it.
    Banners, the loot reveal, the gate banner and the recovery overlay are absolute overlays. */
 .combat-display-container {
   position: relative;
@@ -212,8 +213,9 @@ app-floating-text { display: flex; justify-content: center; }
   @media (min-height: 900px) { .combat-display-container:has(.gate-banner) { grid-template-rows: 318px 150px; } }
   @media (max-width: 1100px) { .combat-display-container:has(.gate-banner) { grid-template-rows: auto auto; } }
   /* fu-141: while a banner shows, the log gets a top gap = banner top (4px) + banner height + 2px clear. With the gate banner the banner starts
-     at 42px but the panel row has moved down 38px, so the same gap applies. Banner heights (measured): level-up 30px / 40px, zone and boss
-     (icon) 32px / 52px, small (769-1440px wide or up to 800px high) / large. margin, not padding: a scrolled, overflowing log draws its lines
+     at 42px but the panel row has moved down 38px, so the same gap applies. Banner heights (measured): level-up 30px small / 40px large;
+     zone and boss (icon) 32px one line, 50px two lines at the small size (round 3 allows two lines: max-width 220px at 769-1440px; the 56px
+     gap = 4 + 50 + 2), 52px large (small = 769-1440px wide or up to 800px high). margin, not padding: a scrolled, overflowing log draws its lines
      inside its own padding, under the banner. */
   .combat-display-container:has(.fx-banner .banner) .combat-log { margin-top: 36px; }
   .combat-display-container:has(.fx-banner .banner-zone) .combat-log,

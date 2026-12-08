@@ -98,4 +98,59 @@ describe('CombatDisplayComponent', () => {
     expect(el().querySelector('.monster-section .section-head .boss-plate')).not.toBeNull();
     expect(el().querySelector('.player-section .section-head .name')).not.toBeNull();
   });
+
+  describe('gated layout and per-banner log gaps (fu-144)', () => {
+    const norm = (t: string) => t.replace(/\[_ng[a-z]+-[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    /** Rules whose normalised selector equals sel, with their enclosing @media conditions, read from the live stylesheets. */
+    const rules = (sel: string): { media: string; style: CSSStyleDeclaration }[] => {
+      const out: { media: string; style: CSSStyleDeclaration }[] = [];
+      const walk = (list: CSSRuleList, media: string) => {
+        for (const r of Array.from(list)) {
+          if (r instanceof CSSMediaRule) walk(r.cssRules, media + ' ' + r.conditionText);
+          else if (r instanceof CSSStyleRule) {
+            if (r.selectorText.split(',').map(norm).includes(sel)) out.push({ media: media.trim(), style: r.style });
+          }
+        }
+      };
+      for (const sheet of Array.from(document.styleSheets)) { try { walk(sheet.cssRules, ''); } catch { /* cross-origin sheet */ } }
+      return out;
+    };
+    /** Value of prop in the rule for sel that sits directly under @media (min-width: 769px). */
+    const base = (sel: string, prop: string) =>
+      rules(sel).filter(r => r.media === '(min-width: 769px)').map(r => r.style.getPropertyValue(prop)).pop();
+    const mq = (q: string) => window.matchMedia(q).matches;
+    const gateRows = '.combat-display-container:has(.gate-banner)';
+    const gate = () => { c.isBossGated = true; c.gateBossName = 'Gnarlfang'; c.gateLevel = 25; };
+
+    it('gate banner: rows are 280px 112px and the panel row moves down 38px (stylesheet)', () => {
+      expect(base(gateRows, 'grid-template-rows')).toBe('280px 112px');
+      expect(base(gateRows + ' .combat-container', 'margin-top')).toBe('38px');
+    });
+
+    it('gate banner: computed margin 38px, and rows 280px 112px where the base band applies', () => {
+      if (!mq('(min-width: 769px)')) { pending('window narrower than 769px: the gated rules do not apply'); return; }
+      gate(); fixture.detectChanges();
+      document.body.appendChild(el());
+      try {
+        expect(getComputedStyle(el().querySelector('.combat-container')!).marginTop).toBe('38px');
+        if (!mq('(min-width: 1101px) and (max-height: 899px)')) return; // rows are auto or 318px 150px there: covered by the stylesheet spec
+        const rows = getComputedStyle(el().querySelector('.combat-display-container')!).gridTemplateRows.split(' ');
+        expect(rows).toEqual(['280px', '112px']);
+      } finally { el().remove(); }
+    });
+
+    for (const [kind, text, px] of [['levelup', 'Level 6!', '36px'], ['zone', 'Zone 3', '56px'], ['boss', 'Boss down', '56px']] as const) {
+      const sel = '.combat-display-container:has(.fx-banner .banner' + (kind === 'levelup' ? '' : '-' + kind) + ') .combat-log';
+      it('log gap under the ' + kind + ' banner is ' + px + ' (stylesheet)', () => {
+        expect(base(sel, 'margin-top')).toBe(px);
+      });
+      it('log gap under the ' + kind + ' banner is ' + px + ' with the gate banner present (computed)', () => {
+        if (!mq('(min-width: 769px) and (max-width: 1440px)')) { pending('window outside 769-1440px: the gaps differ above 1440px'); return; }
+        gate(); c.banner = { text, icon: '', kind }; fixture.detectChanges();
+        document.body.appendChild(el());
+        try { expect(getComputedStyle(el().querySelector('.combat-log')!).marginTop).toBe(px); }
+        finally { el().remove(); }
+      });
+    }
+  });
 });
