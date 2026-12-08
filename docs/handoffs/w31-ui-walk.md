@@ -1,19 +1,18 @@
-# w31 UI walk (fu-136, fu-137, fu-139): NOT WALKED
+# w31 UI walk (fu-136, fu-137, fu-139) at wave/w31 (merged into w31/walk), slot-6, Chrome headless, 1366x768 and 1920x1080
 
-Base aea84b9, slot-6, branch w31/walk. No source changes. Karma and the gate not run.
+Shots: docs/audit/2026-12/shots/w31-<item>-<width>.png (+ .review.png). Script slot-6/tmp/w31walk/walk.mjs (gitignored). No source changes. Karma and the gate not run. Dev server stopped by pid.
 
-## Built
-- Walk script tmp/w31walk/walk.mjs (slot-6, gitignored, so not in the commit). Sections by argv: `toast` (900/1024/1100/1366/1920), `log` (nogate/gate/gatealone at 1366 and 1920, lists any log line under either banner), `relic` (tutorial steps 1-4, lists first-row cards covered by the tooltip), `reg` (skip link with and without tutorial, header, research, rebirth), `all`. Writes docs/audit/2026-12/shots/w31-<item>-<width>.png plus .review.png. Prints console and page errors at the end.
+## Verdicts
+1. fu-136 toast: PARTLY. 900: box 592,72-892,190 (header bottom 64, 8px gap), top-right under the header, covers the enemy name ("Frostbitten Wild Boar of ..." at 650,104-815,122). 1024: 716,72-1016,190, covers "Stonebound Forest Spider" and a number (14) at 861,152. 1100: 792,72-1092,190, covers "Burning Forest Spider of ..." (810,114-1039,132). So it no longer hides journal rows but now covers the enemy name at all three widths (recorded for the owner's decision). 1366 unchanged from w30: 528,642-828,760, covers only its own achievement rows; close X white with dark glyph (778,685-818,718). 1920: 1508,920-1908,1068, nothing under it. Shots w31-toast-900/1024/1100/1366/1920.
+2. fu-139 log vs LEVEL banner: PARTLY. 1920: WORKS in all three states (no gate, with gate, gate alone): no log line under either banner (log 1186,161-1574,389; banner 1326,120-1434,151). 1366: FAILS. No gate: banner 1063,118-1143,141 sits over the newest log line ("You hit Slime for 18" at 1018,128-1188,166), because the log box starts at y=161 but the line list reaches up to y=128. With gate: banner 1060,157-1146,181 over "You hit Slime for 19" (1018,166-1188,203). Gate alone: the gate banner (882,122-1324,156) covers a log line (1018,91-1128 and 128-166 rows); known, fu-141. The log box itself shifts (127 vs 199 top) but its first rows overflow upward past the box top at 1366 (8 lines in a 190px box). Shots w31-log-{nogate,gate,gatealone}-{1366,1920}.
+3. fu-137 Relics tutorial: WORKS. Step 2 "Equip a Relic" (Step 2 / 4): tooltip 701,491-1161,680 at 1366 and 978,470-1438,659 at 1920, below the first row (cards 593,269-1097,471 and 612,248-1116,450); no first-row card covered (covered cards are 4-7 and 9-11, lower rows). Steps 3 and 4 tooltips at the left (56,329-516,519 at 1366; 56,506-516,695 at 1920), whole-list spotlight, nothing covered. Step 1 (header tab) 1366 fine (463,73-923,262, no cards); at 1920 it overlaps the top of the first row by about 14px (tooltip bottom 262, cards from 248: cards 0-2). Shots w31-relics-s1..s4-{1366,1920}.
+4. Regression: WORKS. Skip link: first Tab = "Skip to content" (8,8-138,48), Enter focuses MAIN#main-content (520,80-1350,752 / 520,80-1904,1064), with and without a tutorial overlay (overlay count 0 on all four runs this time, so the with-tutorial case was not truly exercised). Next Tab: combat log (1366) or a checkbox (1920). Research: no horizontal overflow. Rebirth panel 403,46-963,722 and 680,145-1240,935 with "Not yet" / "Reforge". Header shots taken. Console and page errors: none in any section.
 
-## Issues
-- The station lag hold ("desktop is lagging, CPU 99-100% over 90%") refused every heavy command: `pnpm install --frozen-lockfile` once, and the `ng serve --port 4236` hidden launch three times (about 60 s apart). node_modules already exists in slot-6, so the install was likely not needed.
+## Critique (ranked)
+1. fu-139 is not fixed at 1366: the LEVEL banner still sits on the newest combat log line. Fix: clip or scroll the log list inside its box (overflow hidden, anchored to bottom) so lines never extend above the box top, and keep the box top below the banner bottom (y 141 no gate, 181 with gate) at 1366.
+2. Toast at 900-1100 now covers the enemy name in the combat card. Fix: owner decision; options are a right-edge rail below the enemy card (top ~ 200px), or a compact icon + title toast (about 300x56) so the name stays readable.
+3. Gate banner alone covers a log line at 1366 (fu-141). Fix: move the gate banner above the log box or reserve its height in the log column.
+4. Relics step 1 tooltip clips the first card row top by 14px at 1920. Fix: place it with a 24px gap below the tab, or shift cards via placement 'bottom' with the same offset used in step 2.
+5. Skip-with-tutorial is not reliably exercised (no overlay appeared in any run). Fix: add a spec that starts a tutorial explicitly, then Tab, Enter.
 
-## Not done
-- Everything: no verdicts, no shots, no critique. Items 1 to 4 of the brief are all unwalked.
-- No dev server was started, so nothing is left running.
-
-## To resume (fresh lane or the PM, once the lag hold clears)
-1. `node C:/Users/tomjh/AppData/Local/jarvis/app/scripts/hidden-launch.mjs -- npx ng serve --port 4236` (alone), wait for the build.
-2. `cd slot-6 && node tmp/w31walk/walk.mjs toast`, then `log`, `relic`, `reg` (each under ~3 min).
-3. Write the Verdicts and ranked Critique in this file, following docs/handoffs/w30-ui-walk.md.
-4. Stop the server: `node C:/Users/tomjh/AppData/Local/jarvis/app/scripts/hidden-launch.mjs --stop <pid>`.
+Not done: 800x900 (game blocked below 900px by design).
