@@ -309,7 +309,7 @@
       "id": "w29",
       "goalId": "g-backlog-dec",
       "index": 30,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w30",
@@ -3759,9 +3759,9 @@
         "src/app/app.component.css",
         "src/styles.css"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "w27 walk critique points 2, 4-7, 9 (docs/handoffs/w27-ui-walk.md). After fu-127, fu-128 (owns overlap). Approved dec_cd80c462: one lane, shots 1366+1920 per fix, WCAG AA (4.5:1 text, 3:1 controls).",
+      "notes": "w27 walk critique points 2, 4-7, 9 (docs/handoffs/w27-ui-walk.md). After fu-127, fu-128 (owns overlap). Approved dec_cd80c462: one lane, shots 1366+1920 per fix, WCAG AA (4.5:1 text, 3:1 controls). + relic card hover (dec_58ac1674).",
       "goalId": "g-backlog-dec",
       "estimateMin": 60,
       "gated": false,
@@ -3781,7 +3781,7 @@
         "src/app/components/combat-display/combat-display.component.css",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "review findings rev_6e0b66ed9c75-6..8 (minor). Approved dec_03a97518: stack gate + level-up banners when both show; shots 1366 and 1920.",
       "goalId": "g-backlog-dec",
@@ -3794,16 +3794,15 @@
     {
       "id": "fu-132",
       "waveId": "w29",
-      "title": "UI fixes from the w28 walk: rebirth preview keyboard focus, relic card hover",
+      "title": "UI fix from the w28 walk: rebirth preview keyboard focus trap",
       "owns": [
         "src/app/components/rebirth-preview/rebirth-preview.component.ts",
         "src/app/components/rebirth-preview/rebirth-preview.component.html",
-        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts",
-        "src/app/components/relic-page/relic-page.component.css"
+        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "w28 walk critique 1, 4 (docs/handoffs/w28-ui-walk.md). Owns overlap fu-130 (relic css): after fu-130.",
+      "notes": "w28 walk critique 1. Approved dec_58ac1674: spec per dialog state; shots 1366 and 1920. Relic hover moved to fu-130.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
@@ -3811,9 +3810,7 @@
         "ui",
         "fix"
       ],
-      "after": [
-        "fu-130"
-      ]
+      "after": []
     }
   ]
 }
