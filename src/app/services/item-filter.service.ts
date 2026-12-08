@@ -3,7 +3,7 @@ import { GameSaveService } from './game-save.service';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 
 const WEIGHTS_KEY = 'weights';
-const WEIGHTS_KEY_SLOT_PREFIX = 'idleRpg_weights_';
+export const WEIGHTS_KEY_SLOT_PREFIX = 'idleRpg_weights_';
 
 @Injectable({
   providedIn: 'root'
@@ -39,11 +39,17 @@ export class ItemFilterService {
   set _weights(v: {stat: Stat, weight: number}[]) { this._w = v; }
 
   private following = false;
+  private deleteSub?: { unsubscribe(): void };
   private followActiveSlot(): void {
     if (!this.injector || this.following) return;
     this.following = true;
     try {
-      const active = this.injector.get(GameSaveService, null)?.getActiveSlot();
+      const saves = this.injector.get(GameSaveService, null);
+      if (saves && !this.deleteSub) {
+        // A deleted character's weights must not outlive it in memory (a new game in the same slot).
+        this.deleteSub = saves.slotDeleted$.subscribe(s => { if (s === this.slot) this.loadWeights(); });
+      }
+      const active = saves?.getActiveSlot();
       if (active !== undefined && active !== this.slot) this.setActiveSlot(active);
     } catch { /* services not ready: keep the current slot */ }
     finally { this.following = false; }

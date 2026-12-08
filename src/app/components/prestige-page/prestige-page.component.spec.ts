@@ -109,8 +109,22 @@ describe('PrestigePageComponent', () => {
       it(name + ' on the path card selects the path', () => {
         mockPrestigeService.getPaths.and.returnValue([path()] as any);
         fixture.detectChanges();
-        press(fixture.nativeElement.querySelector('.path-card'), key);
+        const ev = press(fixture.nativeElement.querySelector('.path-select'), key);
         expect(mockPrestigeService.selectPath).toHaveBeenCalledWith('a');
+        expect(ev.defaultPrevented).toBe(key === ' ');
+      });
+
+      it(name + ' keeps no button nested in any role=button element', () => {
+        const p = path({ tiers: [[{ id: 'o1', name: 'O1', description: '' }, { id: 'o2', name: 'O2', description: '' }], [], []] });
+        mockPrestigeService.getPaths.and.returnValue([p] as any);
+        mockPrestigeService.getCurrentPath.and.returnValue(null as any);
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelectorAll('.path-select').length).toBe(1);
+        expect(fixture.nativeElement.querySelector('[role=button] button')).toBeNull();
+        mockPrestigeService.getCurrentPath.and.returnValue(p as any);
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelectorAll('.option').length).toBe(2);
+        expect(fixture.nativeElement.querySelector('[role=button] button')).toBeNull();
       });
 
       it(name + ' on Unlock Next does not select the path and keeps the default action', () => {

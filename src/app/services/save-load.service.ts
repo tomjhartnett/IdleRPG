@@ -10,6 +10,7 @@ import type { OfflineProgressService } from './offline-progress.service';
 import type { SerializedItem } from '../utils/item-serialization';
 import { Subject } from 'rxjs';
 import { random } from '../utils/rng';
+import { WEIGHTS_KEY_SLOT_PREFIX } from './item-filter.service';
 
 /**
  * Save/Load Manager Service
@@ -327,6 +328,8 @@ type ReadResult = { ok: true; raw: unknown; text: string } | { ok: false; missin
 export class SaveLoadService {
   /** Emits a human-readable message whenever a write fails (quota, storage disabled). */
   readonly saveError$ = new Subject<string>();
+  /** Emits the slot number after deleteSave removed it. */
+  readonly slotDeleted$ = new Subject<number>();
 
   protected key(slot: number): string { return `${SAVE_KEY_PREFIX}${slot}`; }
   protected backupKey(slot: number): string { return `${SAVE_KEY_PREFIX}${slot}${BACKUP_SUFFIX}`; }
@@ -457,10 +460,11 @@ export class SaveLoadService {
       localStorage.removeItem(this.key(slot));
       localStorage.removeItem(this.backupKey(slot));
       localStorage.removeItem(`${SAVE_KEY_PREFIX}${slot}_temp`); // legacy temp key
-      localStorage.removeItem(`idleRpg_weights_${slot}`); // item-filter weights of the deleted character
+      localStorage.removeItem(`${WEIGHTS_KEY_SLOT_PREFIX}${slot}`); // item-filter weights of the deleted character
     } catch (error) {
       console.warn('Could not delete save keys:', error);
     }
+    this.slotDeleted$.next(slot); // ItemFilterService drops its in-memory weights for the slot
     this.removeMetadata(slot);
   }
 
