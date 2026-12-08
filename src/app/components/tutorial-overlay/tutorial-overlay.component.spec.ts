@@ -252,6 +252,58 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    describe('header tooltip tuck above the first relic row (fu-138)', () => {
+      const setup = (cardTopFor: (tipTop: number, tipH: number) => number) => {
+        const header = document.createElement('app-header');
+        header.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:60px;display:block';
+        const btn = document.createElement('button');
+        btn.id = 'hdr-tuck-fu138';
+        btn.style.cssText = 'position:absolute;top:10px;left:20px;width:100px;height:40px';
+        header.appendChild(btn);
+        const card = document.createElement('div');
+        card.className = 'relic-card';
+        card.style.cssText = 'position:fixed;left:20px;width:120px;height:50px;top:5000px';
+        const list = document.createElement('div');
+        list.className = 'relic-list';
+        list.appendChild(card);
+        document.body.appendChild(header);
+        document.body.appendChild(list);
+        const t = makeTutorial();
+        t.steps[0].targetElement = '#hdr-tuck-fu138';
+        tutorial$.next(t);
+        tick(1);
+        const tipH = cmp.tooltipEl!.getBoundingClientRect().height;
+        const tipTop = cmp.tooltipPosition.top;
+        card.style.top = cardTopFor(tipTop, tipH) + 'px';
+        (cmp as any).calculateTooltipPosition();
+        tick(1);
+        return { header, list, card, tipH, btnBottom: btn.getBoundingClientRect().bottom };
+      };
+
+      it('tucks the card above the first relic card so it covers none of it', fakeAsync(() => {
+        const s = setup((top, h) => top + h - 10);
+        try {
+          expect(cmp.placedSide).toBe('bottom');
+          const cardTop = s.card.getBoundingClientRect().top;
+          expect(cmp.tooltipPosition.top + s.tipH).toBeLessThanOrEqual(cardTop - 1);
+          expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(s.btnBottom + 6);
+        } finally {
+          s.header.remove();
+          s.list.remove();
+        }
+      }));
+
+      it('never tucks closer than 6px to the button, even if the row is nearer', fakeAsync(() => {
+        const s = setup(() => 60);
+        try {
+          expect(cmp.tooltipPosition.top).toBe(s.btnBottom + 6);
+        } finally {
+          s.header.remove();
+          s.list.remove();
+        }
+      }));
+    });
+
     const place = (targetVertical: 'top' | 'bottom', targetLeft: (vw: number) => number) => {
       const el = document.createElement('div');
       el.id = 'place-target-fu114';

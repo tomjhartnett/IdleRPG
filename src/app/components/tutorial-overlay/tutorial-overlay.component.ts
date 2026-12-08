@@ -293,7 +293,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       const cy = s.top + s.height / 2;
       switch (p.side) {
         case 'bottom': {
-          // fu-138: under a row of cards the tooltip is centred on the row; the arrow still points at the first card.
+          // fu-138: under a row of cards the tooltip starts just left of the first card's centre; the arrow lands on
+          // that centre, clamped inside the tooltip when the card sits near a viewport edge (left or maxLeft wins).
           const edge = 16;
           const left = rowBox
             ? Math.min(Math.max(cx, p.left + edge), p.left + tip.width - edge)
