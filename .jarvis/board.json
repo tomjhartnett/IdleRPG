@@ -322,6 +322,12 @@
       "goalId": "g-backlog-dec",
       "index": 32,
       "status": "planned"
+    },
+    {
+      "id": "w32",
+      "goalId": "g-backlog-dec",
+      "index": 33,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3989,6 +3995,50 @@
       "status": "approved",
       "proposedBy": "pm",
       "notes": "w30 walk critique 2 (shot w30-relics-tut-s1-1366): tooltip hides cards 2-4. Approved dec_f86930df: tooltip below the card row; spec plus shots at 1366 and 1920.",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-138",
+      "waveId": "w32",
+      "goalId": "g-backlog-dec",
+      "title": "Tutorial spotlight stays at its old place after the player switches pages",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-138.md",
+        "docs/audit/2026-12/shots/fu138-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32.",
+      "estimateMin": 40,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "after": [
+        "fu-137"
+      ]
+    },
+    {
+      "id": "fu-139",
+      "waveId": "w31",
+      "goalId": "g-backlog-dec",
+      "title": "Level-up banner covers the top lines of a full combat log at 1366",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.css",
+        "docs/handoffs/fu-139.md",
+        "docs/audit/2026-12/shots/fu139-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "Seen in the w30 walk (w30-skip-notut-enter-1366). Banner place from fu-129 (w28). Shots at 1366/1920 with and without the gate banner.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
