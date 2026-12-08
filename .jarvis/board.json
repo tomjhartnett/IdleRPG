@@ -358,6 +358,12 @@
       "goalId": "g-backlog-dec",
       "index": 38,
       "status": "planned"
+    },
+    {
+      "id": "w38",
+      "goalId": "g-backlog-dec",
+      "index": 39,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -4429,6 +4435,30 @@
       ],
       "estimateMin": 40,
       "notes": "Folded into fu-154 (dec_7f48a711). w35 walk critique 2 and 1."
+    },
+    {
+      "id": "fu-156",
+      "waveId": "w38",
+      "goalId": "g-backlog-dec",
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "fu-154"
+      ],
+      "gated": false,
+      "title": "Tutorial card inert while it is being placed; spec on the placing class; Esc behind a self-closing dialog",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "docs/handoffs/fu-156.md"
+      ],
+      "tags": [
+        "tech-debt",
+        "fix"
+      ],
+      "estimateMin": 30,
+      "notes": "rev_1387dd450ab9-1/-2/-3 (minor, w36 review pass, score 83). Approved dec_68d575c1 into new wave w38; fu-152 folds in if the owner approves inb_9983373b first. Lane w38/fu-156 from wave/w36."
     }
   ]
 }
