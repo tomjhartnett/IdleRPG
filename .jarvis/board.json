@@ -346,6 +346,12 @@
       "goalId": "g-backlog-dec",
       "index": 36,
       "status": "running"
+    },
+    {
+      "id": "w36",
+      "goalId": "g-backlog-dec",
+      "index": 37,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -4370,6 +4376,29 @@
       ],
       "estimateMin": 35,
       "notes": "Folded into fu-150 (dec_96158d50)."
+    },
+    {
+      "id": "fu-154",
+      "waveId": "w36",
+      "goalId": "g-backlog-dec",
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-150"
+      ],
+      "gated": false,
+      "title": "Tutorial overlay: re-place once while the card is hidden (no repeating zero-delay timer); Esc and Enter stand down behind another open dialog",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-154.md"
+      ],
+      "tags": [
+        "tech-debt",
+        "fix"
+      ],
+      "estimateMin": 25,
+      "notes": "rev_7e535d26372b-5/-6 (minor, w35 review pass, score 50). Shares the overlay with fu-150, so a later wave (w36)."
     }
   ]
 }
