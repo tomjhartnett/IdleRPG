@@ -198,7 +198,7 @@ app-floating-text { display: flex; justify-content: center; }
 .resume-line { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
 .skip-btn { padding: 2px 12px; font-size: 12px; cursor: pointer; }
 
-/* fu-115: at laptop sizes the banner is placed in grid row 2 (the filter row, top-aligned), so it starts just below the panel row whatever its height (242px, 280px or auto) */
-@media (min-width: 769px) and (max-width: 1440px), (min-width: 769px) and (max-height: 800px) {
-  .fx-banner { grid-row: 2; grid-column: 1 / -1; bottom: auto; top: 2px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 100%; }
+/* fu-129: from 769px up the banner is anchored to the bottom of the panel row (grid row 1, so any row height works), centred and capped to about the log column width (1.3fr of 3.3fr). It sits over the log panel's lower area and covers neither the name heads, bars, portraits nor the filter row controls. */
+@media (min-width: 769px) {
+  .fx-banner { grid-row: 1; grid-column: 1; bottom: 6px; top: auto; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 36%; }
 }
