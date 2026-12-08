@@ -167,13 +167,13 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
-    const place = (stepPosition: 'top' | 'bottom', targetLeft: (vw: number) => number) => {
+    const place = (targetVertical: 'top' | 'bottom', targetLeft: (vw: number) => number) => {
       const el = document.createElement('div');
       el.id = 'place-target-fu114';
       const vw = window.innerWidth;
-      // 'bottom' puts the target near the top and 'top' near the bottom, where a below/above card would
+      // 'top' puts the target near the top of the viewport and 'bottom' near the bottom, where a below/above card would
       // fit, so only beside-first picks right/left.
-      const topPx = stepPosition === 'bottom' ? 20 : window.innerHeight - 60;
+      const topPx = targetVertical === 'top' ? 20 : window.innerHeight - 60;
       el.style.cssText = 'position:fixed;width:100px;height:40px;top:' + topPx + 'px;left:' + targetLeft(vw) + 'px';
       document.body.appendChild(el);
       try {
@@ -187,13 +187,13 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     };
 
-    it('puts the card to the right of the target even when the step says top', fakeAsync(() => {
+    it('puts the card to the right of the target with the target near the top of the viewport', fakeAsync(() => {
       const { rect, tip, side } = place('top', () => 20);
       expect(side).toBe('right');
       expect(tip.left).toBeGreaterThanOrEqual(rect.right);
     }));
 
-    it('puts the card to the right of the target even when the step says bottom', fakeAsync(() => {
+    it('puts the card to the right of the target with the target near the bottom of the viewport', fakeAsync(() => {
       const { rect, tip, side } = place('bottom', () => 20);
       expect(side).toBe('right');
       expect(tip.left).toBeGreaterThanOrEqual(rect.right);
