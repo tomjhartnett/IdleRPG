@@ -297,7 +297,7 @@
       "id": "w27",
       "goalId": "g-backlog-dec",
       "index": 28,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w28",
@@ -3382,7 +3382,7 @@
         "src/app/components/header/header.component.html",
         "src/app/components/header/header.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From the fu-106 UI walk: header keeps Combat active after a tutorial navigates. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Committed on w27/fu-113 (5562f4c), checks not run (pool): needs a check lane.",
       "goalId": "g-backlog-dec",
@@ -3400,7 +3400,7 @@
       "owns": [
         "src/app/components/tutorial-overlay/"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Stops and asks if the overlay lives outside tutorial-overlay/. Committed on w27/fu-113 (5562f4c), checks not run (pool): needs a check lane.",
       "goalId": "g-backlog-dec",
@@ -3418,11 +3418,12 @@
       "owns": [
         "src/app/components/feature-unlock-notification/",
         "src/app/components/combat-page/combat-page.component.css",
-        "src/app/components/combat-page/combat-page.component.html"
+        "src/app/components/combat-page/combat-page.component.html",
+        "src/app/app.component.css"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: shots/combat-1366.png. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique.",
+      "notes": "From the fu-106 UI walk: shots/combat-1366.png. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Owns + app.component.css (CSS only, .banner-stack), Jarvis dec_998d46cf. Toast part 458817e.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
@@ -3548,7 +3549,7 @@
         "src/app/components/prestige-page/prestige-page.component.html",
         "src/app/components/prestige-page/prestige-page.component.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "ui",
