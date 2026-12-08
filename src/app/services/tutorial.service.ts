@@ -27,7 +27,6 @@ export interface TutorialStep {
   title: string;
   description: string;
   targetElement?: string; // CSS selector for element to highlight
-  position?: 'top' | 'bottom' | 'left' | 'right';
   action?: () => void;
   condition?: () => boolean;
 }
@@ -59,15 +58,13 @@ export class TutorialService implements OnDestroy {
           id: 'combat-1',
           title: 'Welcome to Combat!',
           description: 'This is where you battle monsters. Your character fights automatically - defeat them for XP, gold, and items!',
-          targetElement: '.combat-container',
-          position: 'bottom'
+          targetElement: '.combat-container'
         },
         {
           id: 'combat-2',
           title: 'Health & Mana',
           description: 'Watch your HP (red) and Mana (blue) bars. Don\'t let HP reach zero!',
-          targetElement: '.player-section',
-          position: 'right'
+          targetElement: '.player-section'
         }
       ]
     },
@@ -81,15 +78,13 @@ export class TutorialService implements OnDestroy {
           id: 'items-1',
           title: 'You Got an Item!',
           description: 'Items make you stronger. Click "Equip" to wear a better one, or discard the rest.',
-          targetElement: '.comparison-container',
-          position: 'right'
+          targetElement: '.comparison-container'
         },
         {
           id: 'items-2',
           title: 'Your Inventory',
           description: 'Your equipped gear lives here. Rarity runs Common (gray) → Uncommon (green) → Rare (blue) → Epic (purple) → Legendary (orange) → Mythic (red) → Set (pink).',
-          targetElement: 'app-inventory',
-          position: 'right'
+          targetElement: 'app-inventory'
         }
       ]
     },
@@ -104,22 +99,19 @@ export class TutorialService implements OnDestroy {
           id: 'smithing-1',
           title: '🔓 Smithing Unlocked!',
           description: 'You can now reinforce your items. Come back here any time using the hammer icon.',
-          targetElement: 'app-header button[aria-label="Smithing"]',
-          position: 'bottom'
+          targetElement: 'app-header button[aria-label="Smithing"]'
         },
         {
           id: 'smithing-2',
           title: 'Reinforcement',
           description: 'Reinforcing items makes them stronger. Each level adds 10% to stats!',
-          targetElement: '.smithing-page',
-          position: 'top'
+          targetElement: '.smithing-page'
         },
         {
           id: 'smithing-3',
           title: 'Gold Cost',
           description: 'Upgrading costs gold. Spend wisely on your best items!',
-          targetElement: '.smithing-page',
-          position: 'top'
+          targetElement: '.smithing-page'
         }
       ]
     },
@@ -134,29 +126,25 @@ export class TutorialService implements OnDestroy {
           id: 'relics-1',
           title: '🔓 Relics Unlocked!',
           description: 'Relics provide powerful passive bonuses!',
-          targetElement: 'app-header button[aria-label="Relics"]',
-          position: 'bottom'
+          targetElement: 'app-header button[aria-label="Relics"]'
         },
         {
           id: 'relics-2',
           title: 'Equip a Relic',
           description: 'Only ONE relic can be equipped at a time. Choose wisely!',
-          targetElement: '.relic-list',
-          position: 'top'
+          targetElement: '.relic-list'
         },
         {
           id: 'relics-3',
           title: 'Leveling Relics',
           description: 'Equipped relics gain XP and level up. At level 50, they ASCEND!',
-          targetElement: '.relic-list',
-          position: 'top'
+          targetElement: '.relic-list'
         },
         {
           id: 'relics-4',
           title: 'Ascension Power',
           description: 'Ascended relics provide bonuses even when not equipped!',
-          targetElement: '.relic-list',
-          position: 'top'
+          targetElement: '.relic-list'
         }
       ]
     },
@@ -171,29 +159,25 @@ export class TutorialService implements OnDestroy {
           id: 'sets-1',
           title: '🎯 Boss Defeated!',
           description: 'Bosses guard every 25th level. You earned a SET ITEM! Set items have pink borders and special powers.',
-          targetElement: '.summary-section',
-          position: 'bottom'
+          targetElement: '.summary-section'
         },
         {
           id: 'sets-2',
           title: 'The Vault',
           description: 'Set items are stored in your VAULT forever. You never lose them!',
-          targetElement: 'app-header button[aria-label="Item Sets"]',
-          position: 'bottom'
+          targetElement: 'app-header button[aria-label="Item Sets"]'
         },
         {
           id: 'sets-3',
           title: 'Set Bonuses',
           description: 'Collect multiple pieces of a set for powerful bonuses at 2, 4, and 6 pieces!',
-          targetElement: '.set-bonuses',
-          position: 'top'
+          targetElement: '.set-bonuses'
         },
         {
           id: 'sets-4',
           title: 'Free Swapping',
           description: 'Swap between vault set items for free anytime!',
-          targetElement: '.pieces-grid',
-          position: 'top'
+          targetElement: '.pieces-grid'
         }
       ]
     },
@@ -208,29 +192,25 @@ export class TutorialService implements OnDestroy {
           id: 'prestige-1',
           title: '🔓 Prestige Unlocked!',
           description: 'Prestige choices matter: you pick which paths to grow, and every pick is permanent.',
-          targetElement: 'app-header button[aria-label="Prestige"]',
-          position: 'bottom'
+          targetElement: 'app-header button[aria-label="Prestige"]'
         },
         {
           id: 'prestige-2',
           title: 'Prestige XP',
           description: 'You earn 1 Prestige XP per monster kill, from the very start. It is never lost - not on death, not on rebirth.',
-          targetElement: '.prestige-xp-display',
-          position: 'bottom'
+          targetElement: '.prestige-xp-display'
         },
         {
           id: 'prestige-3',
           title: 'Choose Your Path',
           description: 'Spend XP to unlock tiers in any of the five paths: Blademaster, Juggernaut, Arcanist, Stalker, or Collector.',
-          targetElement: '.path-selection',
-          position: 'top'
+          targetElement: '.path-selection'
         },
         {
           id: 'prestige-4',
           title: 'Permanent Power',
           description: 'Every tier you unlock is permanent and stacks with your relics, research, and set bonuses.',
-          targetElement: '.intro',
-          position: 'bottom'
+          targetElement: '.intro'
         }
       ]
     },
@@ -244,15 +224,13 @@ export class TutorialService implements OnDestroy {
           id: 'class-skills-1',
           title: 'Your Class',
           description: 'Your class sets your stats and skills. Skills cast automatically in fights, using mana.',
-          targetElement: 'app-player-stats',
-          position: 'right'
+          targetElement: 'app-player-stats'
         },
         {
           id: 'class-skills-2',
           title: 'Skill Points',
           description: 'Each level gives a skill point. Spend them on the skills page to raise a skill up to rank 10.',
-          targetElement: 'app-header button[aria-label="Skills"]',
-          position: 'right'
+          targetElement: 'app-header button[aria-label="Skills"]'
         }
       ]
     },
@@ -266,8 +244,7 @@ export class TutorialService implements OnDestroy {
           id: 'risk-speed-1',
           title: 'Risk Policy',
           description: 'Pick how bold you are. Riskier fights pay more but can cost you the run.',
-          targetElement: '.risk-section',
-          position: 'left'
+          targetElement: '.risk-section'
         }
       ]
     },
@@ -281,15 +258,13 @@ export class TutorialService implements OnDestroy {
           id: 'bestiary-1',
           title: 'Bestiary',
           description: 'Every monster you slay is logged by zone. Kills at your best level earn permanent bonuses.',
-          targetElement: 'app-header button[aria-label="Bestiary"]',
-          position: 'bottom'
+          targetElement: 'app-header button[aria-label="Bestiary"]'
         },
         {
           id: 'bestiary-2',
           title: 'Affix Bonuses',
           description: 'Kill monsters with unique affixes to earn permanent bonuses. Only kills at or above your highest level count, and the bonuses survive rebirth.',
-          targetElement: '[data-tutorial="bestiary-help"]',
-          position: 'bottom'
+          targetElement: '[data-tutorial="bestiary-help"]'
         }
       ]
     },
@@ -303,15 +278,13 @@ export class TutorialService implements OnDestroy {
           id: 'research-1',
           title: '🔓 Research Bank Unlocked!',
           description: 'Spend research credits on permanent upgrades. Open the Research Bank any time from the header.',
-          targetElement: 'app-header button[aria-label="Research Bank"]',
-          position: 'bottom'
+          targetElement: 'app-header button[aria-label="Research Bank"]'
         },
         {
           id: 'research-2',
           title: 'Permanent Upgrades',
           description: 'You earn 1 research credit for every monster killed. Each upgrade caps at level 10, costs rise steeply, and every upgrade survives rebirth.',
-          targetElement: '[data-tutorial="research-upgrades"]',
-          position: 'top'
+          targetElement: '[data-tutorial="research-upgrades"]'
         }
       ]
     },
@@ -325,15 +298,13 @@ export class TutorialService implements OnDestroy {
           id: 'awakening-1',
           title: '🔓 Relic Awakening Unlocked!',
           description: 'Relics that have ascended can now be awakened for extra stars of bonus power.',
-          targetElement: '[data-tutorial="relic-awaken-info"]',
-          position: 'bottom'
+          targetElement: '[data-tutorial="relic-awaken-info"]'
         },
         {
           id: 'awakening-2',
           title: 'Awaken a Relic',
           description: 'Press Awaken on an ascended relic and spend relic materials from bosses. Each star adds a bonus, and each costs more than the last.',
-          targetElement: '.relic-list',
-          position: 'top'
+          targetElement: '.relic-list'
         }
       ]
     },
@@ -347,8 +318,7 @@ export class TutorialService implements OnDestroy {
           id: 'boss-gate-1',
           title: 'Boss Gate',
           description: 'A boss guards every 25th level. You earn almost no XP until it falls. It attempts you every 4th fight.',
-          targetElement: '.gate-banner',
-          position: 'bottom'
+          targetElement: '.gate-banner'
         }
       ]
     },
@@ -362,8 +332,7 @@ export class TutorialService implements OnDestroy {
           id: 'reforge-1',
           title: 'Reforge and Rebirth',
           description: 'Stuck at a gate? Reforge your weapon to a higher tier and restart the run, stronger. You keep your class, skills and prestige; everything else starts over. The Reforge button first appears at level 25.',
-          targetElement: '.reforge-button',
-          position: 'top'
+          targetElement: '.reforge-button'
         }
       ]
     },
@@ -377,8 +346,7 @@ export class TutorialService implements OnDestroy {
           id: 'journal-1',
           title: 'Bounty Complete!',
           description: 'Open the Journal to claim your reward. Bounties and achievements live there.',
-          targetElement: 'app-header button[aria-label="Journal"]',
-          position: 'bottom'
+          targetElement: 'app-header button[aria-label="Journal"]'
         }
       ]
     }

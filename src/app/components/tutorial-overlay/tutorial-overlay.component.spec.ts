@@ -146,20 +146,39 @@ describe('TutorialOverlayComponent step flow', () => {
     expect(service.warnMissingTarget).not.toHaveBeenCalled();
   }));
 
-  describe('tooltip placement ignores step.position', () => {
+  describe('tooltip placement', () => {
+    it('puts the card below the header for a header nav button, covering no neighbour', fakeAsync(() => {
+      const header = document.createElement('app-header');
+      header.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:60px;display:block';
+      const btn = document.createElement('button');
+      btn.id = 'hdr-target-fu128';
+      btn.style.cssText = 'position:absolute;top:10px;left:20px;width:100px;height:40px';
+      header.appendChild(btn);
+      document.body.appendChild(header);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '#hdr-target-fu128';
+        tutorial$.next(t);
+        tick(1);
+        expect(cmp.placedSide).toBe('bottom');
+        expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom);
+      } finally {
+        header.remove();
+      }
+    }));
+
     const place = (stepPosition: 'top' | 'bottom', targetLeft: (vw: number) => number) => {
       const el = document.createElement('div');
       el.id = 'place-target-fu114';
       const vw = window.innerWidth;
-      // Target where the step's own side has room (bottom: near the top; top: near the bottom), so the
-      // old step.position code would pick that side and only beside-first picks right/left.
+      // 'bottom' puts the target near the top and 'top' near the bottom, where a below/above card would
+      // fit, so only beside-first picks right/left.
       const topPx = stepPosition === 'bottom' ? 20 : window.innerHeight - 60;
       el.style.cssText = 'position:fixed;width:100px;height:40px;top:' + topPx + 'px;left:' + targetLeft(vw) + 'px';
       document.body.appendChild(el);
       try {
         const t = makeTutorial();
         t.steps[0].targetElement = '#place-target-fu114';
-        t.steps[0].position = stepPosition;
         tutorial$.next(t);
         tick(1);
         return { rect: el.getBoundingClientRect(), tip: cmp.tooltipPosition, side: cmp.placedSide };

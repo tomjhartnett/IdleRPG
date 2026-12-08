@@ -241,8 +241,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     const vis = this.highlightRect ? clampBoxToViewport(this.highlightRect, vp) : null;
     this.spotlightRect = vis && vis.width > 0 && vis.height > 0 ? vis : null;
 
-    // Step.position is ignored: beside the target first (right, left, bottom, top), whichever has room.
-    const p = computePlacement(this.highlightRect, BESIDE_FIRST, tip, vp);
+    // Beside the target first (right, left, bottom, top), whichever has room. A header nav button goes
+    // below the header instead, so the card covers none of its neighbouring buttons.
+    const inHeader = !!this.highlightElement?.closest('app-header');
+    const p = computePlacement(this.highlightRect, inHeader ? 'bottom' : BESIDE_FIRST, tip, vp);
     this.tooltipPosition = { top: p.top, left: p.left };
     this.placedSide = p.side;
 

@@ -2,8 +2,9 @@ import { Injectable, Injector } from '@angular/core';
 import { GameSaveService } from './game-save.service';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 
-const WEIGHTS_KEY = 'weights';
 import { WEIGHTS_KEY_SLOT_PREFIX } from './storage-keys';
+
+const WEIGHTS_KEY = 'weights';
 
 @Injectable({
   providedIn: 'root'
