@@ -1,5 +1,28 @@
 # w32 UI walk (fu-141, fu-138) at wave/w32 b062a78 (merged into w32/walk), slot-6, Chrome headless, 1366x768, 1920x1080, 1024x768 (item 1)
 
+## Re-walk at 29bc9ba (pre-gate)
+
+Slot-6, ng serve port 4262, Chrome headless, 1366x768 / 1920x1080 (1024x768 item 1). No source changes; no Karma, gate or build. Script slot-6/tmp/w32walk/walk2.mjs (gitignored). Shots overwritten: w32-log-zone-*, w32-log-boss-* (1024, 1366, 1920), w32-relics-s1-* and s2-* (1366, 1920), each with .review.png. "Visible" log line = line rect clipped to the log box.
+
+1. fu-141 banners: WORKS at 1024, 1366, 1920 (no visible log line and no player/enemy name under any banner).
+ - 1366 zone and boss: banner 993,122-1213,172 (220 wide, both). Log box now starts at 183 (was 165), 11px below the banner. Names 906,127-950,145 and 1214,134-1341,172: clear.
+ - 1920 zone 1255,121-1505,163, boss 1191,122-1569,182 (wider than 220: the cap applies at 769-1440); log from 185; names clear (990,146 / 1657,163).
+ - 1024 zone/boss banner 424,91-600,131; log from 153; names clear.
+ - Gate alone: WORKS (1366 gate 882,122-1324,156, log from 165; 1920 log from 211; 1024 log from 135). Gate + level-up: WORKS (1366 banner 1050,160-1156,190, log from 201; 1920 1312,160-1448,200, log from 211; 1024 470,127-554,151, log from 171). No overlap.
+ - Combat container to filter area gap is 8px in all 12 cases; filter height unchanged by banners (112 / 150 / 44).
+2. fu-138 Relics (identical in all 3 runs per width; the old 1920 run-to-run variance is gone):
+ - Step 1: 1366 WORKS, gap tooltip bottom to first card row top +21px (tooltip 463,59-923,248, cards from 269) in runs 1, 2, 3. 1920 PARTLY, gap 0px (tooltip 627,59-1087,248, cards from 248) in runs 1, 2, 3: touching, no card covered, no air. Covered cards: none.
+ - Step 2: WORKS. Arrow on the first card (1366 arrow 657,477-689,505 on card 593,269-753,471; 1920 arrow 676,456-708,484 on card 612,248-772,450). Tooltip below the row (1366 625,491-1085,680; 1920 644,470-1104,659), 20px under row 1. Only lower rows covered (cards 4-6 at 1366, 7-9 at 1920); row 1 clear.
+3. Console and page errors over the whole walk: none.
+
+### Expert critique (ranked)
+1. Relics step 1 at 1920 has a 0px gap to the card row and sits on the page intro text (shot w32-relics-s1-1920: the "Equip a Relic..." paragraph and the "Slot 1" line are cut by the tooltip). Fix: add a 16px offset below the spotlight for step 1 and, on wide viewports, place it to the right of the Relics tab so it clears the heading text.
+2. Step 2 tooltip hides rows 2-3 of the relic list, so the user cannot see other relics while equipping. Fix: side placement (right of the first card) when there is room at 1366+, else the compact tooltip variant.
+3. Banner width differs per viewport (220 at 1366, 250 to 378 at 1920), so the same banner jumps size. Fix: one max-width token (e.g. 280px) at every width, text wraps to two lines.
+4. Carried from the first walk, not rechecked: skip-to-content unreachable first while a tutorial is open; tutorial stays on a centred card after a page switch; toast at 1024 covers the enemy name. Fixes as in the first-walk critique below.
+
+# First walk at b062a78
+
 Shots: docs/audit/2026-12/shots/w32-<item>-<width>.png (+ .review.png). Script slot-6/tmp/w32walk/walk.mjs (gitignored). No source changes. Karma and the gate not run. Dev server stopped by pid. Log text measured by its visible part (line rect clipped to the log box).
 
 ## Verdicts
