@@ -4381,7 +4381,7 @@
       "id": "fu-154",
       "waveId": "w36",
       "goalId": "g-backlog-dec",
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-150"
@@ -4398,7 +4398,7 @@
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "Merged 9d00b0e: re-place once while the card is hidden (no zero-delay loop); otherModalOpen() makes Tab, Enter, Esc and Shift+Esc stand down behind another dialog. Karma 71/71, both bites, lint (PM). rev_7e535d26372b-5/-6, dec_6d9ec52f."
+      "notes": "Merged 9d00b0e (re-place once while hidden; Tab/Enter/Esc/Shift+Esc stand down behind another dialog). Review finding rev_b92ba1cbbe6d-1 (major): the Shift+Escape spec passes without the guard; fix round on w36/fu-154-fix (assert confirmingSkipAll stays false). dec_6d9ec52f."
     }
   ]
 }
