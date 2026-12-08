@@ -10,7 +10,7 @@ import type { OfflineProgressService } from './offline-progress.service';
 import type { SerializedItem } from '../utils/item-serialization';
 import { Subject } from 'rxjs';
 import { random } from '../utils/rng';
-import { WEIGHTS_KEY_SLOT_PREFIX } from './item-filter.service';
+import { WEIGHTS_KEY_SLOT_PREFIX } from './storage-keys';
 
 /**
  * Save/Load Manager Service

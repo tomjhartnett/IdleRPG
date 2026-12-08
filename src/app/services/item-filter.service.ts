@@ -3,7 +3,7 @@ import { GameSaveService } from './game-save.service';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 
 const WEIGHTS_KEY = 'weights';
-export const WEIGHTS_KEY_SLOT_PREFIX = 'idleRpg_weights_';
+import { WEIGHTS_KEY_SLOT_PREFIX } from './storage-keys';
 
 @Injectable({
   providedIn: 'root'
