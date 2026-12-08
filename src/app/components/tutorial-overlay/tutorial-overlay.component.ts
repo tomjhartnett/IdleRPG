@@ -276,7 +276,15 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       const cx = s.left + s.width / 2;
       const cy = s.top + s.height / 2;
       switch (p.side) {
-        case 'bottom': this.arrowPosition = { top: s.top + s.height + 4, left: cx }; break;
+        case 'bottom': {
+          // fu-138: under a row of cards the tooltip is centred on the row; the arrow still points at the first card.
+          const edge = 16;
+          const left = rowBox
+            ? Math.min(Math.max(cx, p.left + edge), p.left + tip.width - edge)
+            : cx;
+          this.arrowPosition = { top: s.top + s.height + 4, left };
+          break;
+        }
         case 'top': this.arrowPosition = { top: s.top - 4, left: cx }; break;
         case 'left': this.arrowPosition = { top: cy, left: s.left - 4 }; break;
         case 'right': this.arrowPosition = { top: cy, left: s.left + s.width + 4 }; break;
