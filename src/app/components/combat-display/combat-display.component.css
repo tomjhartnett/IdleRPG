@@ -204,4 +204,7 @@ app-floating-text { display: flex; justify-content: center; }
   /* fu-131: the gate banner (z-index 9) sits at the same top spot; when it shows, the level-up banner stacks just below it
      (gate banner height = 24px icon + 2x4px padding + 2x1px border = 34px, from top 4px, plus a 4px gap). */
   .combat-display-container:has(.gate-banner) .fx-banner { top: 42px; }
+  /* fu-139: while a level-up banner shows, the log gets a top gap so no log line sits under it (+38px when the gate banner is stacked above) */
+  .combat-display-container:has(.fx-banner .banner) .combat-log { padding-top: 40px; }
+  .combat-display-container:has(.gate-banner):has(.fx-banner .banner) .combat-log { padding-top: 78px; }
 }
