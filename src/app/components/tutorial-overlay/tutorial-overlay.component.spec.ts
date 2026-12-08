@@ -61,6 +61,37 @@ describe('TutorialOverlayComponent step flow', () => {
     }
   });
 
+  it('after a click on a page element, opening a tutorial parks the focus start at the top of body via a removed sentinel (fu-145 case B)', () => {
+    const skip = document.createElement('a');
+    skip.href = '#main-content';
+    document.body.insertBefore(skip, document.body.firstChild);
+    const btn = document.createElement('button');
+    document.body.appendChild(btn);
+    const focused: HTMLElement[] = [];
+    const origFocus = HTMLElement.prototype.focus;
+    spyOn(HTMLElement.prototype, 'focus').and.callFake(function (this: HTMLElement, opts?: FocusOptions) {
+      focused.push(this);
+      origFocus.call(this, opts);
+    });
+    try {
+      // The page element was clicked (mouse focus + selection), then the tutorial opens.
+      btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      origFocus.call(btn);
+      tutorial$.next(makeTutorial());
+      // A throwaway node at the very start of <body> (before the skip link) took focus, and is gone again.
+      expect(focused.length).toBe(1);
+      const sentinel = focused[0];
+      expect(sentinel).not.toBe(btn);
+      expect(sentinel.isConnected).toBeFalse();
+      expect(document.activeElement).toBe(document.body);
+      expect(document.body.firstChild).toBe(skip);
+      expect(document.getSelection()?.anchorNode).toBe(document.body);
+    } finally {
+      btn.remove();
+      skip.remove();
+    }
+  });
+
   it('keeps focus on the overlay when only the step changes (fu-145)', () => {
     tutorial$.next(makeTutorial());
     const btn = document.createElement('button');
