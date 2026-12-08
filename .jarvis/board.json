@@ -4023,9 +4023,9 @@
         "docs/handoffs/w32-ui-walk.md",
         "docs/audit/2026-12/shots/w32-*"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged 0ba1ccb. A: stale spotlight not reproduced by real clicks (backdrop blocks the header; Enter dismisses), no code. B: relics-2 arrow on the first card (673/673 at 1366, 692/692 at 1920). C: step 1 card clears the first row at 1920. Karma 67/67, lint (PM). Owns also the w32 walk doc/shots.",
+      "notes": "Merged 0ba1ccb (A no repro; B arrow on first card; C step 1 clears the row). Review-fix round (rev_bb453c6f7238-3 major): spec for the header-tooltip tuck above the relic row incl. the 6px minimum. Branch w32/fu-138-fix. Owns also the w32 walk doc/shots.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
@@ -4085,9 +4085,9 @@
         "docs/handoffs/fu-141.md",
         "docs/audit/2026-12/shots/fu141-*"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged ee205ff: gate banner moves the panel row down 38px; log gap per banner type and breakpoint (36/38px, 46/58px above 1440x800); 9-11px clear in every state at 1366/1920. Karma 9/9 (PM), lint clean. Approved dec_4f7a9d47, fu-142 folded (dec_2c10b407).",
+      "notes": "Merged ee205ff. Review-fix round (rev_bb453c6f7238-1, -2 major): the gated grid-template-rows override breaks the >=900px-high and 769-1100px layouts (panel overflows onto the filter; filter clipped/spilling). Branch w32/fu-141-fix.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
