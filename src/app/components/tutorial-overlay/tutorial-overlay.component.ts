@@ -234,6 +234,23 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     element.scrollIntoView?.({ block: r.height > vh ? 'start' : 'center', inline: 'nearest' });
   }
 
+  /** Box around the whole first row of relic cards when the highlighted element is one of them, else null. */
+  private relicRowBox(): Box | null {
+    const el = this.highlightElement;
+    const list = el?.matches('.relic-card') ? el.closest('.relic-list') : null;
+    if (!el || !list || !this.highlightRect) return null;
+    const first = this.highlightRect;
+    let left = first.left, right = first.left + first.width, bottom = first.top + first.height;
+    list.querySelectorAll('.relic-card').forEach(card => {
+      const r = card.getBoundingClientRect();
+      if (Math.abs(r.top - first.top) > 4) return;
+      left = Math.min(left, r.left);
+      right = Math.max(right, r.right);
+      bottom = Math.max(bottom, r.bottom);
+    });
+    return { top: first.top, left, width: right - left, height: bottom - first.top };
+  }
+
   private calculateTooltipPosition(): void {
     const vp = { width: window.innerWidth, height: window.innerHeight };
     const measured = this.tooltipEl?.getBoundingClientRect();
@@ -246,7 +263,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // Beside the target first (right, left, bottom, top), whichever has room. A header nav button goes
     // below the header instead, so the card covers none of its neighbouring buttons.
     const inHeader = !!this.highlightElement?.closest('app-header');
-    const p = computePlacement(this.highlightRect, inHeader ? 'bottom' : BESIDE_FIRST, tip, vp);
+    // fu-137: a relic card sits in a row of cards; beside it the card would hide the rest of the row,
+    // so it goes below the whole row instead.
+    const rowBox = this.relicRowBox();
+    const p = computePlacement(rowBox ?? this.highlightRect, inHeader || rowBox ? 'bottom' : BESIDE_FIRST, tip, vp);
     this.tooltipPosition = { top: p.top, left: p.left };
     this.placedSide = p.side;
 

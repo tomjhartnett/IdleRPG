@@ -197,6 +197,32 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    it('puts the card below the whole row of relic cards (fu-137), covering none of them', fakeAsync(() => {
+      const list = document.createElement('div');
+      list.className = 'relic-list';
+      list.style.cssText = 'position:fixed;top:0;left:20px;display:block';
+      const cards: HTMLElement[] = [];
+      for (let i = 0; i < 4; i++) {
+        const c = document.createElement('div');
+        c.className = 'relic-card';
+        c.style.cssText = 'position:absolute;top:0;width:120px;height:50px;left:' + (i * 130) + 'px';
+        list.appendChild(c);
+        cards.push(c);
+      }
+      document.body.appendChild(list);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '.relic-list .relic-card';
+        tutorial$.next(t);
+        tick(1);
+        expect(cmp.placedSide).toBe('bottom');
+        const rowBottom = Math.max(...cards.map(c => c.getBoundingClientRect().bottom));
+        expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(rowBottom);
+      } finally {
+        list.remove();
+      }
+    }));
+
     const place = (targetVertical: 'top' | 'bottom', targetLeft: (vw: number) => number) => {
       const el = document.createElement('div');
       el.id = 'place-target-fu114';

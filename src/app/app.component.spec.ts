@@ -9,6 +9,7 @@ import { CombatManagerService } from './services/combat-manager.service';
 import { GameSaveService } from './services/game-save.service';
 import { SaveSlotManagerService } from './services/save-slot-manager.service';
 import { TutorialService } from './services/tutorial.service';
+import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
 import { OfflineProgressService } from './services/offline-progress.service';
 
 describe('AppComponent banners and saves', () => {
@@ -145,11 +146,12 @@ describe('AppComponent banners and saves', () => {
 
 describe('AppComponent skip link', () => {
   let fixture: ComponentFixture<AppComponent>;
+  let tutorial: TutorialService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [RouterTestingModule],
-      declarations: [AppComponent],
+      declarations: [AppComponent, TutorialOverlayComponent],
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
         { provide: PlayerManagementService, useValue: { setVault: { mastery: {} } } },
@@ -159,10 +161,11 @@ describe('AppComponent skip link', () => {
           requestSaveCurrentSlot: () => {}, flushCurrentSlot: () => {}, getCurrentSlotValue: () => 1,
           getSettingsValue: () => ({ showPercents: false, fastModeOn: false }),
           getSettings: () => of({ showPercents: false, fastModeOn: false }) } },
-        { provide: TutorialService, useValue: { getPageNavigation: () => new Subject(), stopActiveTutorial: () => {} } },
         { provide: OfflineProgressService, useValue: { stop: () => {}, start: () => {}, claim: () => null } }
       ]
     });
+    // fu-135: the real TutorialService and overlay, so the open-tutorial case renders real controls.
+    tutorial = TestBed.inject(TutorialService);
     fixture = TestBed.createComponent(AppComponent);
     document.body.appendChild(fixture.nativeElement);
     fixture.detectChanges();
@@ -171,7 +174,7 @@ describe('AppComponent skip link', () => {
     fixture.detectChanges();
   });
 
-  afterEach(() => { fixture.nativeElement.remove(); fixture.destroy(); });
+  afterEach(() => { tutorial.stopActiveTutorial(); fixture.nativeElement.remove(); fixture.destroy(); });
 
   it('is the first focusable element', () => {
     const first = fixture.nativeElement.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])');
@@ -180,7 +183,9 @@ describe('AppComponent skip link', () => {
 
   it('is still first when a tutorial overlay with focusable controls is open', () => {
     const overlay = fixture.nativeElement.querySelector('app-tutorial-overlay') as HTMLElement;
-    overlay.innerHTML = '<button type="button">Next</button><button type="button">Skip</button>';
+    tutorial.startTutorial('combat-basics'); // fu-135: a real tutorial, rendered by the real overlay
+    fixture.detectChanges();
+    expect(overlay.querySelector('button')).not.toBeNull();
     const first = fixture.nativeElement.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])');
     expect(first.getAttribute('data-test')).toBe('skip-link');
   });
