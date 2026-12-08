@@ -145,4 +145,43 @@ describe('TutorialOverlayComponent step flow', () => {
     tick(5000);
     expect(service.warnMissingTarget).not.toHaveBeenCalled();
   }));
+
+  describe('tooltip placement ignores step.position', () => {
+    const place = (stepPosition: 'top' | 'bottom', targetLeft: (vw: number) => number) => {
+      const el = document.createElement('div');
+      el.id = 'place-target-fu114';
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      el.style.cssText = 'position:fixed;width:100px;height:40px;top:' + Math.round(vh / 2 - 20) + 'px;left:' + targetLeft(vw) + 'px';
+      document.body.appendChild(el);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '#place-target-fu114';
+        t.steps[0].position = stepPosition;
+        tutorial$.next(t);
+        tick(1);
+        return { rect: el.getBoundingClientRect(), tip: cmp.tooltipPosition, side: cmp.placedSide };
+      } finally {
+        el.remove();
+      }
+    };
+
+    it('puts the card to the right of the target even when the step says top', fakeAsync(() => {
+      const { rect, tip, side } = place('top', () => 20);
+      expect(side).toBe('right');
+      expect(tip.left).toBeGreaterThanOrEqual(rect.right);
+    }));
+
+    it('puts the card to the right of the target even when the step says bottom', fakeAsync(() => {
+      const { rect, tip, side } = place('bottom', () => 20);
+      expect(side).toBe('right');
+      expect(tip.left).toBeGreaterThanOrEqual(rect.right);
+    }));
+
+    it('falls to the left when the right side has no room', fakeAsync(() => {
+      const { rect, tip, side } = place('top', vw => vw - 120);
+      expect(side).toBe('left');
+      expect(tip.left).toBeLessThan(rect.left);
+    }));
+  });
 });
