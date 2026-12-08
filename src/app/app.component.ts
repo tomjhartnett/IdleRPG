@@ -269,6 +269,12 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Skip link: focus the main region; preventDefault keeps the hash route (#/game/N) unchanged. */
+  skipToMain(event: Event): void {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
+  }
+
   dismissSaveError(): void { this.saveErrorMessage = null; }
 
   overwriteOtherTab(): void {
