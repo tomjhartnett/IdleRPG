@@ -109,6 +109,35 @@ describe('TutorialOverlayComponent step flow', () => {
     expect(service.nextStep).toHaveBeenCalledTimes(1);
   });
 
+  /** Dispatches a cancelable Enter keydown on `target` (attached to the document) and routes it to onEnterKey. */
+  const pressEnterOn = (target: HTMLElement): KeyboardEvent => {
+    document.body.appendChild(target);
+    const listener = (e: Event) => cmp.onEnterKey(e as KeyboardEvent);
+    target.addEventListener('keydown', listener);
+    const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    target.dispatchEvent(event);
+    target.removeEventListener('keydown', listener);
+    target.remove();
+    return event;
+  };
+
+  it('Enter on a link is neither prevented nor advances the tutorial', () => {
+    tutorial$.next(makeTutorial());
+    const link = document.createElement('a');
+    link.setAttribute('href', '#x');
+    const event = pressEnterOn(link);
+    expect(event.defaultPrevented).toBeFalse();
+    expect(service.nextStep).not.toHaveBeenCalled();
+    expect(cmp.currentStep?.id).toBe('s1');
+  });
+
+  it('Enter on a non-link target still advances and is prevented', () => {
+    tutorial$.next(makeTutorial());
+    const event = pressEnterOn(document.createElement('div'));
+    expect(event.defaultPrevented).toBeTrue();
+    expect(service.nextStep).toHaveBeenCalledTimes(1);
+  });
+
   it('reports a missing highlight target to the service after retrying', fakeAsync(() => {
     const t = makeTutorial();
     t.steps[0].targetElement = '#does-not-exist-fu90';
