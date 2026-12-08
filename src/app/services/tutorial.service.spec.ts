@@ -76,6 +76,13 @@ describe('TutorialService', () => {
     expect(step?.targetElement).toBe('.relic-list .relic-card');
   });
 
+  it('relics-1 and relics-2 both set rowGroup to the relic cards, so the spotlight can cover the whole first row (fu-147)', () => {
+    const relics = service.getTutorialList().find(t => t.id === 'relics-unlock');
+    for (const id of ['relics-1', 'relics-2']) {
+      expect(relics?.steps.find(s => s.id === id)?.rowGroup).withContext(id).toBe('.relic-list .relic-card');
+    }
+  });
+
   it('new tutorials have at most 2 steps', () => {
     for (const t of service.getTutorialList().filter(x => x.eventTrigger)) {
       expect(t.steps.length).toBeLessThanOrEqual(2);

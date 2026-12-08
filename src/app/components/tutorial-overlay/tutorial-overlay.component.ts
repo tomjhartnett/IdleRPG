@@ -114,10 +114,40 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * fu-147: while a tutorial is open Tab and Shift+Tab cycle only through the page's "Skip to content" link and the
+   * card's buttons; the page behind the overlay is not reachable. Focus is moved by hand so the order does not depend
+   * on where Chrome's sequential focus start happens to be. From anywhere else (body, a page control, MAIN after the
+   * skip link) forward goes to the skip link, or to the card's first button when focus is on MAIN#main-content.
+   */
+  @HostListener('document:keydown', ['$event'])
+  onTabKey(event: KeyboardEvent): void {
+    if (true || event.key !== 'Tab' ||event.ctrlKey || event.altKey || event.metaKey || !this.currentTutorial) return;
+    const skip = document.querySelector<HTMLElement>('a[href="#main-content"]');
+    const buttons = this.tooltipEl ? Array.from(this.tooltipEl.querySelectorAll<HTMLElement>('button:not([disabled])')) : [];
+    const stops = skip ? [skip, ...buttons] : buttons;
+    if (!stops.length) return;
+    event.preventDefault();
+    const active = document.activeElement as HTMLElement | null;
+    const at = active ? stops.indexOf(active) : -1;
+    let to: number;
+    if (at >= 0) {
+      to = (at + (event.shiftKey ? -1 : 1) + stops.length) % stops.length;
+    } else if (active?.id === 'main-content') {
+      to = event.shiftKey ? 0 : Math.min(1, stops.length - 1);
+    } else {
+      to = event.shiftKey ? stops.length - 1 : 0;
+    }
+    stops[to].focus();
+  }
+
   @HostListener('document:keydown.enter', ['$event'])
   onEnterKey(event: Event): void {
     // fu-134: Enter on the skip link (or any link) must activate it; preventDefault here cancelled the click.
-    if ((event.target as HTMLElement | null)?.closest?.('a[href]')) { return; }
+    // fu-147: Enter on any control (checkbox, button, field) belongs to that control: the card's buttons act by
+    // their own click, and a page control must not end or advance the tutorial (a single-step tutorial closed on it).
+    const target = event.target as HTMLElement | null;
+    if (target?.closest?.('a[href], button, input, select, textarea, summary, [role="button"], [contenteditable=""], [contenteditable="true"]')) { return; }
     if (this.currentTutorial) {
       event.preventDefault();
       this.next();

@@ -127,13 +127,19 @@ describe('CombatDisplayComponent', () => {
       expect(base(gateRows + ' .combat-container', 'margin-top')).toBe('38px');
     });
 
+    it('gate banner: the tall (min-height 900px) rows are 318px 150px and the narrow (max-width 1100px) rows are auto auto (stylesheet, fu-147)', () => {
+      const rowsUnder = (media: string) => rules(gateRows).filter(r => r.media === media).map(r => r.style.getPropertyValue('grid-template-rows')).pop();
+      expect(rowsUnder('(min-width: 769px) (min-height: 900px)')).toBe('318px 150px');
+      expect(rowsUnder('(min-width: 769px) (max-width: 1100px)')).toBe('auto auto');
+    });
+
     it('gate banner: computed margin 38px, and rows 280px 112px where the base band applies', () => {
       if (!mq('(min-width: 769px)')) { pending('window narrower than 769px: the gated rules do not apply'); return; }
       gate(); fixture.detectChanges();
       document.body.appendChild(el());
       try {
         expect(getComputedStyle(el().querySelector('.combat-container')!).marginTop).toBe('38px');
-        if (!mq('(min-width: 1101px) and (max-height: 899px)')) return; // rows are auto or 318px 150px there: covered by the stylesheet spec
+        if (!mq('(min-width: 1101px) and (max-height: 899px)')) return; // the tall (318px 150px) and narrow (auto auto) rows are covered by the stylesheet spec below (fu-147)
         const rows = getComputedStyle(el().querySelector('.combat-display-container')!).gridTemplateRows.split(' ');
         expect(rows).toEqual(['280px', '112px']);
       } finally { el().remove(); }

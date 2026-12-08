@@ -334,7 +334,7 @@ describe('TutorialOverlayComponent step flow', () => {
         t.steps[0].rowGroup = '.relic-list .relic-card';
         tutorial$.next(t);
         tick(1);
-        const r =cards[0].getBoundingClientRect();
+        const r = cards[0].getBoundingClientRect();
         const firstCx = r.left + r.width / 2;
         const tipLeft = cmp.tooltipPosition.left;
         // The card starts just left of the first card's centre, so the arrow sits exactly on that centre.
@@ -477,5 +477,137 @@ describe('TutorialOverlayComponent skip-all confirming class', () => {
     fx.detectChanges();
     expect(actions().classList.contains('confirming')).toBeFalse();
     fx.destroy();
+  });
+});
+
+/** fu-147: rendered overlay (real template and document keydown listeners) with a skip link, MAIN and a page checkbox around it. */
+describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => {
+  let tutorial$: BehaviorSubject<Tutorial | null>;
+  let index$: BehaviorSubject<number>;
+  let service: any;
+  let fx: any;
+  let skip: HTMLAnchorElement, main: HTMLElement, box: HTMLInputElement, pageBtn: HTMLButtonElement;
+
+  const tutorialOf = (steps: number): Tutorial => ({
+    id: 't1', name: 'T', skippable: true,
+    steps: Array.from({ length: steps }, (_, i) => ({ id: 's' + i, title: 'T' + i, description: 'd' + i }))
+  });
+  const open = (steps: number) => {
+    tutorial$.next(tutorialOf(steps));
+    fx.detectChanges();
+  };
+  const labels = () => Array.from(fx.nativeElement.querySelectorAll('button') as NodeListOf<HTMLElement>).map(b => (b.textContent || '').trim());
+  const press = (key: string, opts: KeyboardEventInit = {}, on: EventTarget = document.body): KeyboardEvent => {
+    const e = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...opts });
+    on.dispatchEvent(e);
+    return e;
+  };
+  const focusedLabel = () => {
+    const a = document.activeElement as HTMLElement;
+    return a === skip ? 'SKIP' : a === main ? 'MAIN' : a === document.body ? 'BODY' : (a.textContent || '').trim();
+  };
+
+  beforeEach(() => {
+    tutorial$ = new BehaviorSubject<Tutorial | null>(null);
+    index$ = new BehaviorSubject<number>(0);
+    service = {
+      getCurrentTutorial: () => tutorial$.asObservable(),
+      getCurrentStepIndex: () => index$.asObservable(),
+      nextStep: jasmine.createSpy('nextStep'), previousStep: jasmine.createSpy('previousStep'),
+      skipTutorial: jasmine.createSpy('skipTutorial'), skipAllTutorials: jasmine.createSpy('skipAllTutorials'),
+      warnMissingTarget: () => {}
+    };
+    skip = document.createElement('a');
+    skip.setAttribute('href', '#main-content');
+    skip.textContent = 'Skip to content';
+    main = document.createElement('main');
+    main.id = 'main-content';
+    main.tabIndex = -1;
+    box = document.createElement('input');
+    box.type = 'checkbox';
+    pageBtn = document.createElement('button');
+    pageBtn.textContent = 'Page button';
+    main.append(box, pageBtn);
+    document.body.insertBefore(skip, document.body.firstChild);
+    document.body.appendChild(main);
+    TestBed.configureTestingModule({
+      declarations: [TutorialOverlayComponent],
+      providers: [{ provide: TutorialService, useValue: service }],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    fx = TestBed.createComponent(TutorialOverlayComponent);
+    fx.detectChanges();
+  });
+
+  afterEach(() => {
+    fx.destroy();
+    skip.remove();
+    main.remove();
+  });
+
+  it('Tab cycles only through the skip link and the card buttons, never the page controls', () => {
+    open(2);
+    expect(labels()).toEqual(['Skip Tutorial', 'Skip All', 'Next →']);
+    box.focus();
+    const seen: string[] = [];
+    for (let i = 0; i < 6; i++) { expect(press('Tab').defaultPrevented).toBeTrue(); seen.push(focusedLabel()); }
+    expect(seen).toEqual(['SKIP', 'Skip Tutorial', 'Skip All', 'Next →', 'SKIP', 'Skip Tutorial']);
+  });
+
+  it('Shift+Tab cycles backwards through the same stops', () => {
+    open(2);
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) { press('Tab', { shiftKey: true }); seen.push(focusedLabel()); }
+    expect(seen).toEqual(['Next →', 'Skip All', 'Skip Tutorial', 'SKIP']);
+  });
+
+  it('after the skip link moved focus to MAIN, the next Tab goes to the first card button and the tutorial stays open', () => {
+    open(2);
+    main.focus();
+    press('Tab');
+    expect(focusedLabel()).toBe('Skip Tutorial');
+    main.focus();
+    press('Tab', { shiftKey: true });
+    expect(focusedLabel()).toBe('SKIP');
+    expect(service.skipTutorial).not.toHaveBeenCalled();
+    expect(fx.nativeElement.querySelector('.tutorial-overlay')).not.toBeNull();
+  });
+
+  it('Tab is left alone when no tutorial is open', () => {
+    expect(press('Tab').defaultPrevented).toBeFalse();
+  });
+
+  it('Enter on a page checkbox neither advances nor ends a single-step tutorial', () => {
+    open(1);
+    box.focus();
+    const e = press('Enter', {}, box);
+    expect(e.defaultPrevented).toBeFalse();
+    expect(service.nextStep).not.toHaveBeenCalled();
+    expect(fx.nativeElement.querySelector('.tutorial-overlay')).not.toBeNull();
+  });
+
+  it('Enter on a page button does not advance the tutorial; Enter with focus on MAIN still does', () => {
+    open(2);
+    press('Enter', {}, pageBtn);
+    expect(service.nextStep).not.toHaveBeenCalled();
+    press('Enter', {}, main);
+    expect(service.nextStep).toHaveBeenCalledTimes(1);
+  });
+
+  it('Enter on a card button is left to its own click (no double advance)', () => {
+    open(2);
+    const next = fx.nativeElement.querySelector('.btn-primary') as HTMLElement;
+    const e = press('Enter', {}, next);
+    expect(e.defaultPrevented).toBeFalse();
+    expect(service.nextStep).not.toHaveBeenCalled();
+  });
+
+  it('the step counter has a data-testid="tutorial-step" hook that follows the step', () => {
+    open(3);
+    const label = () => (fx.nativeElement.querySelector('[data-testid="tutorial-step"]') as HTMLElement).textContent!.trim();
+    expect(label()).toBe('Step 1 / 3');
+    index$.next(2);
+    fx.detectChanges();
+    expect(label()).toBe('Step 3 / 3');
   });
 });
