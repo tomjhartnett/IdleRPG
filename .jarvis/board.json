@@ -4075,9 +4075,9 @@
         "docs/handoffs/fu-141.md",
         "docs/audit/2026-12/shots/fu141-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "Seen in fu-139 shots (fu139-1366-gate). Same top gap whenever the gate banner shows; shots at 1366 and 1920.",
+      "notes": "Seen in fu-139 shots (fu139-1366-gate). Approved dec_4f7a9d47 into w32: same top gap as fu-139 whenever the gate banner shows; shots at 1366 and 1920, with and without the level-up banner.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
