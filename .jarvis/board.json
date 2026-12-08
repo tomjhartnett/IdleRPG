@@ -3954,6 +3954,47 @@
         "tests",
         "tech-debt"
       ]
+    },
+    {
+      "id": "fu-136",
+      "waveId": "w31",
+      "goalId": "g-backlog-dec",
+      "title": "Toast stops covering the Recent drops list between 900 and 1100px wide",
+      "owns": [
+        "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css",
+        "docs/handoffs/fu-136.md",
+        "docs/audit/2026-12/shots/fu136-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "w30 walk critique 1 (docs/handoffs/w30-ui-walk.md, shot w30-toast-1024). Top-right under the header or compact toast below 1101px; shots at 900, 1024, 1100.",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-137",
+      "waveId": "w31",
+      "goalId": "g-backlog-dec",
+      "title": "Relics tutorial step 2: tooltip below the card row so the other relics stay visible",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-137.md",
+        "docs/audit/2026-12/shots/fu137-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "w30 walk critique 2 (shot w30-relics-tut-s1-1366): tooltip hides cards 2-4. Spec plus shots at 1366 and 1920.",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ]
     }
   ]
 }
