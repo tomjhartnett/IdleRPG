@@ -678,6 +678,75 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     expect(service.nextStep).toHaveBeenCalled();
   });
 
+  it('card and arrow carry the placing class until the card was placed, then lose it (fu-156)', () => {
+    const target = document.createElement('div');
+    target.id = 'fu156-target';
+    target.style.cssText = 'position:fixed;top:200px;left:500px;width:100px;height:100px';
+    document.body.appendChild(target);
+    try {
+      const t = tutorialOf(1);
+      t.steps[0].targetElement = '#fu156-target';
+      tutorial$.next(t);
+      fx.detectChanges();
+      const card = () => fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
+      const arrow = () => fx.nativeElement.querySelector('.pointer-arrow') as HTMLElement | null;
+      fx.componentInstance.tooltipReady = false;
+      fx.detectChanges();
+      expect(card().classList.contains('placing')).toBeTrue();
+      expect(arrow()).not.toBeNull();
+      expect(arrow()!.classList.contains('placing')).toBeTrue();
+      fx.componentInstance.tooltipReady = true;
+      fx.detectChanges();
+      expect(card().classList.contains('placing')).toBeFalse();
+      expect(arrow()!.classList.contains('placing')).toBeFalse();
+    } finally {
+      target.remove();
+    }
+  });
+
+  it('while placing the card is inert: Tab never reaches a card button and a button cannot take focus (fu-156)', () => {
+    open(2);
+    fx.componentInstance.tooltipReady = false;
+    fx.detectChanges();
+    const card = fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
+    expect(card.hasAttribute('inert')).toBeTrue();
+    box.focus();
+    for (let i = 0; i < 4; i++) {
+      press('Tab');
+      expect(card.contains(document.activeElement)).toBeFalse();
+    }
+    expect(focusedLabel()).toBe('SKIP');
+    (card.querySelector('.btn-primary') as HTMLElement).focus();
+    expect(card.contains(document.activeElement)).toBeFalse();
+    press('Enter', {}, document.activeElement as HTMLElement);
+    expect(service.nextStep).not.toHaveBeenCalled();
+    fx.componentInstance.tooltipReady = true;
+    fx.detectChanges();
+    expect(card.hasAttribute('inert')).toBeFalse();
+    press('Tab');
+    press('Tab');
+    expect(focusedLabel()).toBe('Next →');
+  });
+
+  it('Escape is not taken for the tutorial when a dialog closes itself on that same keydown first (fu-156)', () => {
+    open(2);
+    const dlg = document.createElement('div');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.style.cssText = 'position:fixed;top:0;left:0;width:100px;height:100px';
+    document.body.appendChild(dlg);
+    // Capture phase on document runs before the overlay's bubble listener: the dialog is already gone when the overlay looks.
+    const selfClose = (e: KeyboardEvent) => { if (e.key === 'Escape') dlg.remove(); };
+    document.addEventListener('keydown', selfClose, true);
+    try {
+      press('Escape');
+      expect(dlg.isConnected).toBeFalse();
+      expect(service.skipTutorial).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener('keydown', selfClose, true);
+      dlg.remove();
+    }
+  });
+
   it('Shift+Tab cycles backwards through the same stops', () => {
     open(2);
     const seen: string[] = [];

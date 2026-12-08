@@ -59,6 +59,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   constructor(private tutorialService: TutorialService) {}
 
   ngOnInit(): void {
+    window.addEventListener('keydown', this.recordModal, true);
     combineLatest([
       this.tutorialService.getCurrentTutorial(),
       this.tutorialService.getCurrentStepIndex()
@@ -109,6 +110,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    window.removeEventListener('keydown', this.recordModal, true);
     this.unwatchDom();
     this.cancelRetry();
     if (this.measureTimer) { clearTimeout(this.measureTimer); this.measureTimer = null; }
@@ -141,10 +143,11 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // Below 900px styles.css hides the overlay host (display:none) while the tutorial stays active: no card to trap in.
     if (!this.tooltipEl || this.tooltipEl.getClientRects().length === 0) return;
     // fu-150: another showing aria-modal dialog (welcome-back, rebirth) owns Tab; stand down so its buttons stay reachable.
-    if (this.otherModalOpen()) return;
+    if (this.otherModalOpen(event)) return;
     const card = this.tooltipEl;
     const skip = document.querySelector<HTMLElement>('a[href="#main-content"]');
-    const buttons = Array.from(card.querySelectorAll<HTMLElement>('button:not([disabled])'));
+    // fu-156: while the card is still being placed it is invisible and inert; Tab goes only to the skip link.
+    const buttons = this.tooltipReady ? Array.from(card.querySelectorAll<HTMLElement>('button:not([disabled])')) : [];
     // fu-151: the primary button (Next / Got it / Finish) is the first card stop after the skip link; the rest follow in visual order.
     const primary = buttons.find(b => b.classList.contains('btn-primary'));
     const ordered = primary ? [primary, ...buttons.filter(b => b !== primary)] : buttons;
@@ -171,7 +174,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // their own click, and a page control must not end or advance the tutorial (a single-step tutorial closed on it).
     const target = event.target as HTMLElement | null;
     if (target?.closest?.('a[href], button, input, select, textarea, summary, [role="button"], [contenteditable=""], [contenteditable="true"]')) { return; }
-    if (this.otherModalOpen()) return;
+    if (this.otherModalOpen(event)) return;
     if (this.currentTutorial) {
       event.preventDefault();
       this.next();
@@ -180,7 +183,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape', ['$event'])
   onEscapeKey(event: Event): void {
-    if (this.otherModalOpen()) return;
+    if (this.otherModalOpen(event)) return;
     if (this.currentTutorial && this.currentTutorial.skippable) {
       event.preventDefault();
       this.skip();
@@ -189,7 +192,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.shift.escape', ['$event'])
   onShiftEscapeKey(event: Event): void {
-    if (this.otherModalOpen()) return;
+    if (this.otherModalOpen(event)) return;
     if (this.currentTutorial) {
       event.preventDefault();
       this.skipAll();
@@ -197,7 +200,20 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   /** fu-154: another showing aria-modal dialog (welcome-back, rebirth) owns Tab, Enter and Escape while it is open. */
-  private otherModalOpen(): boolean {
+  private otherModalOpen(event?: Event): boolean {
+    // fu-156: a dialog that closes itself on this same keydown may already be gone when this listener runs; the window
+    // capture listener below saw it open before any document listener ran.
+    if (event && this.modalAtCapture?.event === event && this.modalAtCapture.open) return true;
+    return this.anotherModalShowing();
+  }
+
+  /** fu-156: records, for each keydown, whether another dialog was showing before any listener could close it. */
+  private modalAtCapture: { event: Event; open: boolean } | null = null;
+  private readonly recordModal = (event: Event): void => {
+    this.modalAtCapture = { event, open: this.currentTutorial ? this.anotherModalShowing() : false };
+  };
+
+  private anotherModalShowing(): boolean {
     const card = this.tooltipEl;
     return Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]'))
       .some(el => !(card && (card.contains(el) || el.contains(card))) && el.getClientRects().length > 0);

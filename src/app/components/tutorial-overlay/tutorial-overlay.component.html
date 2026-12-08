@@ -29,6 +29,7 @@
     <!-- Tooltip box -->
     <div class="tutorial-tooltip" #tooltipBox
       [class.placing]="!tooltipReady"
+      [attr.inert]="tooltipReady ? null : ''"
       [style.top.px]="tooltipPosition.top"
       [style.left.px]="tooltipPosition.left">
       <!-- Header -->
