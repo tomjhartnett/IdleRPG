@@ -4129,6 +4129,26 @@
       "tags": [
         "tech-debt"
       ]
+    },
+    {
+      "id": "fu-144",
+      "waveId": "w33",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w32 review: stale combat-display header comment; spec for the gated row heights",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.css",
+        "src/app/components/combat-display/combat-display.component.spec.ts",
+        "docs/handoffs/fu-144.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "rev_4225754a087b-2/-3 (minor). Approved dec_c83a4e10 into w33; starts once w32 is gated.",
+      "estimateMin": 20,
+      "gated": false,
+      "tags": [
+        "tech-debt",
+        "tests"
+      ]
     }
   ]
 }
