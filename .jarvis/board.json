@@ -3549,7 +3549,7 @@
         "src/app/components/prestige-page/prestige-page.component.html",
         "src/app/components/prestige-page/prestige-page.component.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "ui",
@@ -3557,7 +3557,7 @@
       ],
       "estimateMin": 20,
       "gated": true,
-      "notes": "review finding rev_8fe12df3a4e1-1 (major): prestige option cards Enter/Space handlers have no spec. Blocks the w26 gate. Approved dec_9082882c: specs first, template change only if a spec shows a real bug."
+      "notes": "review finding rev_8fe12df3a4e1-1 (major): prestige option cards Enter/Space handlers have no spec. Blocks the w26 gate. Approved dec_9082882c: specs first, template change only if a spec shows a real bug. Done: merged 0ffca82 (890f15a: 8 keyboard specs, prestige suite 16/16, no template bug; spec eslint clean)."
     },
     {
       "id": "fu-122",
