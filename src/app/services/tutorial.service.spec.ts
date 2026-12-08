@@ -70,6 +70,12 @@ describe('TutorialService', () => {
     }
   });
 
+  it('relics-2 spotlights the first relic card, not the whole list (fu-134)', () => {
+    const relics = service.getTutorialList().find(t => t.id === 'relics-unlock');
+    const step = relics?.steps.find(s => s.id === 'relics-2');
+    expect(step?.targetElement).toBe('.relic-list .relic-card');
+  });
+
   it('new tutorials have at most 2 steps', () => {
     for (const t of service.getTutorialList().filter(x => x.eventTrigger)) {
       expect(t.steps.length).toBeLessThanOrEqual(2);
