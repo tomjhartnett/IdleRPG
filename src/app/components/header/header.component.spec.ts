@@ -99,7 +99,8 @@ describe('HeaderComponent', () => {
     const activeLabel = () => fixture.nativeElement.querySelector('button.icon-buttons.active')?.getAttribute('aria-label');
 
     it('moves the active button to the page a tutorial navigates to', () => {
-      (playerService as any).researchUnlocked = true;
+      // createSpyObj props are getter-only, so plain assignment is ignored
+      Object.defineProperty(playerService, 'researchUnlocked', { get: () => true, configurable: true });
       fixture.detectChanges();
       expect(activeLabel()).toBe('Combat');
       tutorialNav$.next('research');
