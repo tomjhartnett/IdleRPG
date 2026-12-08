@@ -4163,9 +4163,9 @@
         "docs/audit/2026-12/shots/fu145-*",
         "src/app/services/tutorial.service.ts"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged c15c18a: Tab start reset to the page top on tutorial open (no focus trap existed; skip link is first in DOM), rowGroup field on TutorialStep (Relics steps) replaces the overlay relic selectors. Karma 56/56, bite 1 failed, lint clean (PM). Chrome proof in the w33 walk. dec_e81f71de, dec_db811ff0, dec_44037771.",
+      "notes": "Merged c15c18a (rowGroup refactor works; Tab start reset). w33 walk 916ae76: case B FAILS (click on the page, tutorial opens, Tab lands on a page checkbox): fix round on w33/fu-145-fix (focus a tabindex=-1 top sentinel, spec click-then-open). dec_e81f71de, dec_db811ff0, dec_44037771.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
