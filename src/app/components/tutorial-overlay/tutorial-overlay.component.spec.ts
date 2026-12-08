@@ -45,6 +45,35 @@ describe('TutorialOverlayComponent step flow', () => {
     expect(cmp.progressPercent).toBe(0);
   });
 
+  it('opening a tutorial releases page focus and restarts Tab at the document top, so the skip link is first (fu-145)', () => {
+    const btn = document.createElement('button');
+    document.body.appendChild(btn);
+    try {
+      btn.focus();
+      expect(document.activeElement).toBe(btn);
+      tutorial$.next(makeTutorial());
+      expect(document.activeElement).toBe(document.body);
+      const sel = document.getSelection();
+      expect(sel?.anchorNode).toBe(document.body);
+      expect(sel?.anchorOffset).toBe(0);
+    } finally {
+      btn.remove();
+    }
+  });
+
+  it('keeps focus on the overlay when only the step changes (fu-145)', () => {
+    tutorial$.next(makeTutorial());
+    const btn = document.createElement('button');
+    document.body.appendChild(btn);
+    try {
+      btn.focus();
+      index$.next(1);
+      expect(document.activeElement).toBe(btn);
+    } finally {
+      btn.remove();
+    }
+  });
+
   it('tracks the current step, total and progress as the step index moves', () => {
     tutorial$.next(makeTutorial());
     expect(cmp.totalSteps).toBe(3);
@@ -213,6 +242,7 @@ describe('TutorialOverlayComponent step flow', () => {
       try {
         const t = makeTutorial();
         t.steps[0].targetElement = '.relic-list .relic-card';
+        t.steps[0].rowGroup = '.relic-list .relic-card';
         tutorial$.next(t);
         tick(1);
         expect(cmp.placedSide).toBe('bottom');
@@ -270,9 +300,10 @@ describe('TutorialOverlayComponent step flow', () => {
       try {
         const t = makeTutorial();
         t.steps[0].targetElement = '.relic-list .relic-card';
+        t.steps[0].rowGroup = '.relic-list .relic-card';
         tutorial$.next(t);
         tick(1);
-        const r = cards[0].getBoundingClientRect();
+        const r =cards[0].getBoundingClientRect();
         const firstCx = r.left + r.width / 2;
         const tipLeft = cmp.tooltipPosition.left;
         // The card starts just left of the first card's centre, so the arrow sits exactly on that centre.
@@ -311,6 +342,7 @@ describe('TutorialOverlayComponent step flow', () => {
         (cmp as any).tooltipEl = tipBox;
         const t = makeTutorial();
         t.steps[0].targetElement = '#hdr-tuck-fu138';
+        t.steps[0].rowGroup = '.relic-list .relic-card';
         tutorial$.next(t);
         tick(1);
         const tipH = ((cmp as any).tooltipEl as HTMLElement).getBoundingClientRect().height;
