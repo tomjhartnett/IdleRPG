@@ -125,8 +125,13 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey || !this.currentTutorial) return;
     // Below 900px styles.css hides the overlay host (display:none) while the tutorial stays active: no card to trap in.
     if (!this.tooltipEl || this.tooltipEl.getClientRects().length === 0) return;
+    // fu-150: another showing aria-modal dialog (welcome-back, rebirth) owns Tab; stand down so its buttons stay reachable.
+    const card = this.tooltipEl;
+    const otherModal = Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]'))
+      .some(el => !card.contains(el) && !el.contains(card) && el.getClientRects().length > 0);
+    if (otherModal) return;
     const skip = document.querySelector<HTMLElement>('a[href="#main-content"]');
-    const buttons = this.tooltipEl ? Array.from(this.tooltipEl.querySelectorAll<HTMLElement>('button:not([disabled])')) : [];
+    const buttons = Array.from(card.querySelectorAll<HTMLElement>('button:not([disabled])'));
     const stops = skip ? [skip, ...buttons] : buttons;
     if (!stops.length) return;
     event.preventDefault();
