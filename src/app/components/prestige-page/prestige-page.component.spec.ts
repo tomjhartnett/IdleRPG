@@ -185,6 +185,37 @@ describe('PrestigePageComponent', () => {
       });
     });
 
+    describe('locked tier', () => {
+      const openLocked = () => {
+        const opts = [{ id: 'o1', name: 'O1', description: '' }];
+        const p = path({ tierIndex: 1, selectedOptions: [undefined, undefined], tiers: [opts, [{ id: 'p1', name: 'P1', description: '' }], []] });
+        mockPrestigeService.getPaths.and.returnValue([p] as any);
+        mockPrestigeService.getCurrentPath.and.returnValue(p as any);
+        fixture.detectChanges();
+        return Array.from(fixture.nativeElement.querySelectorAll('.option')) as HTMLElement[];
+      };
+
+      it('sets aria-disabled true on locked cards and not true on unlocked cards', () => {
+        const [unlocked, locked] = openLocked();
+        expect(locked.getAttribute('aria-disabled')).toBe('true');
+        expect(unlocked.getAttribute('aria-disabled')).not.toBe('true');
+      });
+
+      it('click does not choose a locked option', () => {
+        const [, locked] = openLocked();
+        locked.click();
+        expect(mockPrestigeService.chooseOption).not.toHaveBeenCalled();
+      });
+
+      [['Enter', 'Enter'], [' ', 'Space']].forEach(([key, name]) => {
+        it(name + ' does not choose a locked option', () => {
+          const [, locked] = openLocked();
+          press(locked, key);
+          expect(mockPrestigeService.chooseOption).not.toHaveBeenCalled();
+        });
+      });
+    });
+
     it('other keys do nothing', () => {
       const cards = open();
       ['a', 'Tab', 'Escape', 'ArrowDown', 'Shift'].forEach(k => {
