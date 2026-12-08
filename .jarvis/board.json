@@ -333,7 +333,7 @@
       "id": "w33",
       "goalId": "g-backlog-dec",
       "index": 34,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4140,7 +4140,7 @@
         "src/app/components/combat-display/combat-display.component.spec.ts",
         "docs/handoffs/fu-144.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "rev_4225754a087b-2/-3 (minor). Approved dec_c83a4e10 into w33; starts once w32 is gated. Plus dec_db811ff0: rev_c3704090907b-1 (fix the 32px comment: 50px banner, 56px gap) and -2 (spec for gated row heights and per-banner log gaps).",
       "estimateMin": 20,
