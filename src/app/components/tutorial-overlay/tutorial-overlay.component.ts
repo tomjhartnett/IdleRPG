@@ -122,7 +122,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
    */
   @HostListener('document:keydown', ['$event'])
   onTabKey(event: KeyboardEvent): void {
-    if (true || event.key !== 'Tab' ||event.ctrlKey || event.altKey || event.metaKey || !this.currentTutorial) return;
+    if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey || !this.currentTutorial) return;
     const skip = document.querySelector<HTMLElement>('a[href="#main-content"]');
     const buttons = this.tooltipEl ? Array.from(this.tooltipEl.querySelectorAll<HTMLElement>('button:not([disabled])')) : [];
     const stops = skip ? [skip, ...buttons] : buttons;
