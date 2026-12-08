@@ -4044,9 +4044,9 @@
         "docs/handoffs/fu-139.md",
         "docs/audit/2026-12/shots/fu139-*"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged a1b858d: log margin-top 34px (72px with the gate banner) while the level-up banner shows; measured 7-22px clear at 1366/1920 with and without the gate. Gate-only overlap is fu-141.",
+      "notes": "Merged a1b858d (log margin-top 34/72px while the level-up banner shows). w31 walk FAIL at 1366: older log lines overflow above the log box under the banner (w31-log-nogate-1366). Fix round on branch w31/fu-139-fix: clip the log list inside its box. fu-142 folded into fu-141 (dec_2c10b407).",
       "estimateMin": 30,
       "gated": false,
       "tags": [
