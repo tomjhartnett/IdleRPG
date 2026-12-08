@@ -3382,9 +3382,9 @@
         "src/app/components/header/header.component.html",
         "src/app/components/header/header.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: header keeps Combat active after a tutorial navigates. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. w27/fu-113 b63c222: spec fix (getter-only spy prop); header+tutorial-overlay 41/41, lint clean.",
+      "notes": "From the fu-106 UI walk: header keeps Combat active after a tutorial navigates. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. w27/fu-113 b63c222: spec fix (getter-only spy prop); header+tutorial-overlay 41/41, lint clean. Merged dcab012.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
@@ -3400,9 +3400,9 @@
       "owns": [
         "src/app/components/tutorial-overlay/"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Stops and asks if the overlay lives outside tutorial-overlay/. On w27/fu-113 (6b304ab); checked with fu-113: lint clean, specs pass.",
+      "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Stops and asks if the overlay lives outside tutorial-overlay/. On w27/fu-113 (6b304ab); checked with fu-113: lint clean, specs pass. Merged dcab012.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
@@ -3421,9 +3421,9 @@
         "src/app/components/combat-page/combat-page.component.html",
         "src/app/app.component.css"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: shots/combat-1366.png. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Owns + app.component.css (CSS only, .banner-stack), Jarvis dec_998d46cf. Lane done: 458817e toast, f8dfeed banner; lint + 28/28 specs; walk pending.",
+      "notes": "From the fu-106 UI walk: shots/combat-1366.png. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Owns + app.component.css (CSS only, .banner-stack), Jarvis dec_998d46cf. Lane done: 458817e toast, f8dfeed banner; lint + 28/28 specs; walk pending. Merged 4b79eab.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
@@ -3531,9 +3531,9 @@
         "src/app/components/relic-page/relic-page.component.spec.ts",
         "src/app/components/prestige-page/prestige-page.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27. + rev_92c840349e0e-1..9 (fu-123 folded in, dec_44a596a6). 04a4d65; owns + prestige spec for path-card split (dec_415d7285).",
+      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27. + rev_92c840349e0e-1..9 (fu-123 folded in, dec_44a596a6). 04a4d65; owns + prestige spec for path-card split (dec_415d7285). Merged f83d158.",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
