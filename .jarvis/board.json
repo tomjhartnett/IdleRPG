@@ -3965,9 +3965,9 @@
         "docs/handoffs/fu-136.md",
         "docs/audit/2026-12/shots/fu136-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "w30 walk critique 1 (docs/handoffs/w30-ui-walk.md, shot w30-toast-1024). Top-right under the header or compact toast below 1101px; shots at 900, 1024, 1100.",
+      "notes": "w30 walk critique 1 (shot w30-toast-1024). Approved dec_f86930df: move the toast top-right under the header at 900-1100px (not shrink); shots at 900, 1024, 1100.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
@@ -3986,9 +3986,9 @@
         "docs/handoffs/fu-137.md",
         "docs/audit/2026-12/shots/fu137-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "w30 walk critique 2 (shot w30-relics-tut-s1-1366): tooltip hides cards 2-4. Spec plus shots at 1366 and 1920.",
+      "notes": "w30 walk critique 2 (shot w30-relics-tut-s1-1366): tooltip hides cards 2-4. Approved dec_f86930df: tooltip below the card row; spec plus shots at 1366 and 1920.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
