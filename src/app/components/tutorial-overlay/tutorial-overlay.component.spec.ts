@@ -390,6 +390,54 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    it('shows the card only once it was placed with its real size, at its final position (fu-155)', fakeAsync(() => {
+      const target = document.createElement('div');
+      const left = 500;
+      target.style.cssText = `position:fixed;top:200px;left:${left}px;width:${window.innerWidth - left - 20}px;height:100px`;
+      target.id = 'fu155-target';
+      const tipBox = document.createElement('div');
+      tipBox.style.cssText = 'position:fixed;top:0;left:0;width:460px;height:200px;visibility:hidden';
+      document.body.appendChild(target);
+      document.body.appendChild(tipBox);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '#fu155-target';
+        tutorial$.next(t);
+        tick(1); // placed with the guessed 420x260 card: no card in the DOM yet
+        expect(cmp.tooltipReady).toBeFalse(); // so nothing may be drawn at that position
+        const guessedLeft = cmp.tooltipPosition.left;
+        cmp.tooltipBox = { nativeElement: tipBox } as any;
+        expect(cmp.tooltipReady).toBeFalse(); // still hidden until the real-size placement ran
+        tick(1);
+        expect(cmp.tooltipReady).toBeTrue();
+        // The revealed position is the real-size one (460 wide, not 420), 20px left of the target.
+        expect(cmp.tooltipPosition.left).toBe(target.getBoundingClientRect().left - 20 - 460);
+        expect(cmp.tooltipPosition.left).not.toBe(guessedLeft);
+      } finally {
+        target.remove();
+        tipBox.remove();
+      }
+    }));
+
+    it('keeps a card that has no width (hidden below 900px) invisible until it can be measured (fu-155)', fakeAsync(() => {
+      const tipBox = document.createElement('div');
+      tipBox.style.cssText = 'display:none;width:460px;height:200px';
+      document.body.appendChild(tipBox);
+      try {
+        tutorial$.next(makeTutorial());
+        tick(1);
+        cmp.tooltipBox = { nativeElement: tipBox } as any;
+        tick(1);
+        expect(cmp.tooltipReady).toBeFalse();
+        tipBox.style.display = 'block';
+        cmp.onResize(); // the window resize that shows the host again
+        tick(1);
+        expect(cmp.tooltipReady).toBeTrue();
+      } finally {
+        tipBox.remove();
+      }
+    }));
+
     describe('header tooltip tuck above the first relic row (fu-138)', () => {
       let added: HTMLElement[] = [];
       afterEach(() => { added.forEach(n => n.remove()); added = []; });
@@ -442,6 +490,14 @@ describe('TutorialOverlayComponent step flow', () => {
         const settled = run(1);
         const midAnimation = run(0.9);
         expect(midAnimation).toBe(settled);
+      }));
+
+      it('keeps 12px between the card bottom and the first relic row when the tab still clears (fu-155)', fakeAsync(() => {
+        // Untucked the card would end 5px above the row (bottom 270, row 275): inside the 12px air, so it moves up 7px.
+        const s = setup(() => 275);
+        const rowTop = s.card.getBoundingClientRect().top;
+        expect(rowTop - (cmp.tooltipPosition.top + s.tipH)).toBe(12);
+        expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(s.btnBottom + 6);
       }));
 
       it('never tucks closer than 6px to the button, even if the row is nearer', fakeAsync(() => {
