@@ -188,16 +188,20 @@ describe('RebirthPreviewComponent', () => {
     expect(combat.performRebirth).toHaveBeenCalled();
   });
 
-  it('Enter and Space on the backdrop close the preview', async () => {
-    for (const key of ['Enter', ' ']) {
-      const { TestBed } = await import('@angular/core/testing');
-      TestBed.resetTestingModule();
-      const fx = await render({ reforgeCapped: false });
-      const backdrop = (fx.nativeElement as HTMLElement).querySelector('.rebirth-backdrop') as HTMLElement;
-      expect(backdrop).toBeTruthy();
-      backdrop.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
-      fx.detectChanges();
-      expect(fx.componentInstance.preview).toBeNull();
-    }
+  it('clicking the backdrop closes the preview', async () => {
+    const fx = await render({ reforgeCapped: false });
+    const backdrop = (fx.nativeElement as HTMLElement).querySelector('.rebirth-backdrop') as HTMLElement;
+    expect(backdrop).toBeTruthy();
+    backdrop.click();
+    fx.detectChanges();
+    expect(fx.componentInstance.preview).toBeNull();
+  });
+
+  it('Escape closes the preview', async () => {
+    const fx = await render({ reforgeCapped: false });
+    expect(fx.componentInstance.preview).toBeTruthy();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fx.detectChanges();
+    expect(fx.componentInstance.preview).toBeNull();
   });
 });

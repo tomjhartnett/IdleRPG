@@ -38,13 +38,16 @@
   border: 2px solid var(--border-color);
   border-radius: var(--border-radius);
   width: 200px;
-  cursor: pointer;
   background: var(--bg-card);
   transition: var(--transition);
   box-shadow: var(--shadow-md);
 }
 
-.path-card:hover {
+.path-select { cursor: pointer; }
+.path-select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Hover effect only while the pointer is over the interactive inner element */
+.path-card:has(.path-select:hover) {
   border-color: var(--primary);
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);

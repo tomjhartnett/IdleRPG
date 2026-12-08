@@ -42,7 +42,7 @@
 <!-- Confirmation preview -->
 @if (isOpen && preview) {
   <!-- Mouse-only convenience: keyboard users close with Escape or the Not yet button, so no tab stop here -->
-  <div class="rebirth-backdrop" aria-hidden="true" (click)="cancel()" (keydown.enter)="$event.target === $event.currentTarget ? cancel() : null; true" (keydown.space)="$event.target === $event.currentTarget ? $event.preventDefault() : null; $event.target === $event.currentTarget ? cancel() : null; true"></div>
+  <div class="rebirth-backdrop" aria-hidden="true" (click)="cancel()"></div>
 }
 
 @if (isOpen && preview) {

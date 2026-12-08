@@ -137,12 +137,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.subs.add(
       this.tutorialService.getPageNavigation().subscribe(page => {
         if (!page) return;
-        const target = this.pageAllowed(page) ? page : 'home';
-        this.currentPage = target;
-        this.newPages.delete(target);
-        if (target === 'smithing') this.smithingAlert = false;
-        if (target === 'relics')   this.relicAlert    = false;
-        if (target === 'prestige') this.prestigeAlert = false;
+        this.showPage(page);
       })
     );
 
@@ -172,13 +167,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   setPage(page: string) {
+    this.pageChange.emit(this.showPage(page));
+  }
+
+  /** Shared by setPage and tutorial navigation: locked pages fall back to home; clears the new dot and alert. */
+  private showPage(page: string): string {
     if (!this.pageAllowed(page)) page = 'home';
     this.currentPage = page;
     this.newPages.delete(page);
-    this.pageChange.emit(page);
     if (page === 'smithing') this.smithingAlert = false;
     if (page === 'relics')   this.relicAlert    = false;
     if (page === 'prestige') this.prestigeAlert = false;
+    return page;
   }
 
   /** Locked pages fall back to Combat (links, tutorials and saved pages can name them). */
