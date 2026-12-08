@@ -54,10 +54,13 @@ module.exports = function (config) {
     browsers: ['ChromeHeadless'],
     singleRun: true,
     // Instrumented (--code-coverage) runs block the browser for long stretches (TEST-1)
-    browserNoActivityTimeout: 300000,
-    browserDisconnectTimeout: 60000,
+    // fu-118: BALANCE_REPORT runs block the browser for one seed batch (up to ~560 s, inside the
+    // 580 s per-call cap) without a ping; raise the quiet/disconnect/ping limits above that.
+    // Normal runs keep the original values.
+    browserNoActivityTimeout: process.env.BALANCE_REPORT ? 700000 : 300000,
+    browserDisconnectTimeout: process.env.BALANCE_REPORT ? 700000 : 60000,
     browserDisconnectTolerance: 2,
-    pingTimeout: 120000,
+    pingTimeout: process.env.BALANCE_REPORT ? 700000 : 120000,
     captureTimeout: 180000,
     restartOnFileChange: false
   });
