@@ -3646,7 +3646,7 @@
       "estimateMin": 20,
       "gated": false,
       "tags": [
-        "test"
+        "tests"
       ]
     },
     {
@@ -3663,7 +3663,7 @@
       "estimateMin": 15,
       "gated": false,
       "tags": [
-        "test"
+        "tests"
       ]
     },
     {
