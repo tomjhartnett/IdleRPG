@@ -13,7 +13,9 @@
 :host > .card > .card-header { flex: 0 0 auto; }
 :host > .card > .card-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 
-.research-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.7); }
+/* fu-130: disabled stays readable. Text #f1f5f9 on #475569 = 6.9:1; the #94a3b8 border against the card #283544 = 4.9:1 (control >= 3:1).
+   The old rule faded the whole button (opacity 0.45 plus grayscale), which also dimmed its text. Credits text is #10b981 on the card (4.9:1) and is no longer dimmed. */
+.research-btn:disabled { opacity: 1; cursor: not-allowed; filter: none; background: #475569; color: #f1f5f9; border: 2px solid #94a3b8; }
 .research-feedback { margin: 8px 0; padding: 6px 10px; border-radius: var(--border-radius); border: 1px solid var(--success); color: var(--success); }
 .research-feedback.fail { border-color: var(--danger); color: var(--danger); }
 .how-it-works { padding: 8px 12px; border-radius: var(--border-radius); border: 1px solid var(--success); background: rgba(16, 185, 129, 0.1); color: var(--text-secondary); }
