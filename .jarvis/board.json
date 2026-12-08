@@ -316,6 +316,12 @@
       "goalId": "g-backlog-dec",
       "index": 31,
       "status": "running"
+    },
+    {
+      "id": "w31",
+      "goalId": "g-backlog-dec",
+      "index": 32,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3048,7 +3054,7 @@
     },
     {
       "id": "fu-108",
-      "waveId": "w30",
+      "waveId": "w31",
       "goalId": "g-backlog-dec",
       "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
       "owns": [
@@ -3066,7 +3072,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w30",
+      "waveId": "w31",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3080,7 +3086,7 @@
       ],
       "estimateMin": 20,
       "gated": true,
-      "notes": "GATE change: adds a \"pretest\" script running ng lint so npm test (the gate) fails on a lint error. Owner approved inb_8a512710: \"Add lint to the gate (dc-9)\". In w26 after fu-108 (w25): both own package.json, so not one wave (Jarvis).",
+      "notes": "Waits for a quiet machine (dec_58ac1674). GATE change: adds a \"pretest\" script running ng lint so npm test (the gate) fails on a lint error. Owner approved inb_8a512710: \"Add lint to the gate (dc-9)\". In w26 after fu-108 (w25): both own package.json, so not one wave (Jarvis).",
       "after": [
         "fu-108"
       ]
@@ -3300,7 +3306,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w30",
+      "waveId": "w31",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3310,7 +3316,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Also runs the current-policy baseline for the 24 missing dc-3 results (Jarvis). Moved to w28 (Jarvis): sims run when the machine is quiet; branch w28/fu-109 87571e3 (16 of 40, slow seeds did not finish).",
+      "notes": "Waits for a quiet machine (dec_58ac1674). From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Also runs the current-policy baseline for the 24 missing dc-3 results (Jarvis). Moved to w28 (Jarvis): sims run when the machine is quiet; branch w28/fu-109 87571e3 (16 of 40, slow seeds did not finish).",
       "after": [
         "dc-3",
         "fu-118"
@@ -3325,7 +3331,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w30",
+      "waveId": "w31",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3333,7 +3339,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "notes": "Waits for a quiet machine (dec_58ac1674). From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
       "after": [
         "fu-109"
       ],
@@ -3347,7 +3353,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w30",
+      "waveId": "w31",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -3355,7 +3361,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "From dc-3 BALANCE.md (c): the sim has no set tokens or rolls. Feeds owner decisions 5-6. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "notes": "Waits for a quiet machine (dec_58ac1674). From dc-3 BALANCE.md (c): the sim has no set tokens or rolls. Feeds owner decisions 5-6. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
       "after": [
         "fu-110"
       ],
@@ -3498,9 +3504,9 @@
       "owns": [
         "karma.conf.js"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Slow seeds disconnect at ~3m20s under Karma (dc-3, fu-109). BALANCE_REPORT runs only; normal runs keep todays timeouts. Approved by Jarvis dec_47671945, before fu-109. Raised timeout must fit the 580 s per-call cap (split seeds per call), or the notes say why longer. Read config with Read/Grep or the test output; no node -e in lanes.",
+      "notes": "Merged c653344 into wave/w30: BALANCE_REPORT runs raise browserNoActivity/Disconnect/ping timeouts to 700 s (above the ~560 s seed batch under the 580 s call cap); normal runs unchanged. Approved dec_47671945.",
       "goalId": "g-backlog-dec",
       "estimateMin": 20,
       "gated": false,
@@ -3867,9 +3873,9 @@
         "docs/audit/2026-12/shots/fu134-*",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Branch w30/fu-134 (3611576): fix round adds .relic-list .relic-card to the tutorial.service.spec allow-list (owns + spec, dec_9496e10a), then merge.",
+      "notes": "Merged 43ee72c into wave/w30: Enter on a link is no longer swallowed by the tutorial overlay; skip link stays first Tab stop (spec); relics-2 spotlights the first relic card; allow-list row added (dec_9496e10a). Targeted specs 62/62, lint clean.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
