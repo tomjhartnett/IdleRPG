@@ -339,7 +339,7 @@
       "id": "w34",
       "goalId": "g-backlog-dec",
       "index": 35,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w35",
@@ -4224,7 +4224,7 @@
       "id": "fu-147",
       "waveId": "w34",
       "goalId": "g-backlog-dec",
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-145"
