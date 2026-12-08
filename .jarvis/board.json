@@ -303,7 +303,7 @@
       "id": "w28",
       "goalId": "g-backlog-dec",
       "index": 29,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w29",
@@ -3687,7 +3687,7 @@
         "src/app/components/header/header.component.ts",
         "src/app/components/header/header.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "review findings rev_d3657d883338-4..6 (minor). Approved dec_ff5a0e48; w28 (no owns overlap).",
       "goalId": "g-backlog-dec",
