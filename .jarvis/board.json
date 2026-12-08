@@ -310,6 +310,12 @@
       "goalId": "g-backlog-dec",
       "index": 30,
       "status": "planned"
+    },
+    {
+      "id": "w30",
+      "goalId": "g-backlog-dec",
+      "index": 31,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3042,7 +3048,7 @@
     },
     {
       "id": "fu-108",
-      "waveId": "w29",
+      "waveId": "w30",
       "goalId": "g-backlog-dec",
       "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
       "owns": [
@@ -3060,7 +3066,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w29",
+      "waveId": "w30",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3294,7 +3300,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w29",
+      "waveId": "w30",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3319,7 +3325,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w29",
+      "waveId": "w30",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3341,7 +3347,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w29",
+      "waveId": "w30",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -3483,7 +3489,7 @@
     },
     {
       "id": "fu-118",
-      "waveId": "w29",
+      "waveId": "w30",
       "title": "Let long balance sims finish: longer Karma disconnect timeout for BALANCE_REPORT runs only",
       "owns": [
         "karma.conf.js"
@@ -3775,9 +3781,9 @@
         "src/app/components/combat-display/combat-display.component.css",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "review findings rev_6e0b66ed9c75-6..8 (minor).",
+      "notes": "review findings rev_6e0b66ed9c75-6..8 (minor). Approved dec_03a97518: stack gate + level-up banners when both show; shots 1366 and 1920.",
       "goalId": "g-backlog-dec",
       "estimateMin": 25,
       "gated": false,
