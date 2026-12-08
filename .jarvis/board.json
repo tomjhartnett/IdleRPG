@@ -4023,9 +4023,9 @@
         "docs/handoffs/w32-ui-walk.md",
         "docs/audit/2026-12/shots/w32-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Merged 0ba1ccb, 0e22d04. Review-fix round rev_bb453c6f7238 done. New major rev_4225754a087b-1: the stale spotlight on a page switch is not fixed and not tested. Fix round on w32/fu-138-fix2: reproduce with keyboard (Tab to a header button, Space) and other page switches; recompute or hide the spotlight on a page change; spec.",
+      "notes": "Merged 0ba1ccb, 0e22d04, 0bf5d7d. Stale spotlight reproduced (Tab + Space on a header button) and fixed: a MutationObserver while a tutorial is open recomputes or hides the spotlight when the target changes (rev_4225754a087b-1). Relics arrow and step 1 fixes; tuck specs. Karma 70/70 twice, bite-proven, lint clean.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
