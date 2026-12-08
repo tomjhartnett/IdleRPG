@@ -5,6 +5,11 @@
 const jasmineSeed = process.env.JASMINE_SEED || String(Math.floor(Math.random() * 100000));
 console.log('Jasmine random seed: ' + jasmineSeed + ' (replay with JASMINE_SEED=' + jasmineSeed + ')');
 
+// BALANCE_REPORT runs block the browser for one seed batch, so every Karma quiet/disconnect/ping
+// limit stretches to this one value (fu-140).
+const balanceReport = !!process.env.BALANCE_REPORT;
+const BALANCE_TIMEOUT_MS = 700000;
+
 module.exports = function (config) {
   config.set({
     basePath: '',
@@ -27,7 +32,7 @@ module.exports = function (config) {
       },
       // BALANCE_REPORT=1 enables the printing balance-report.spec.ts (off by default, TEST-3)
       args: [
-        ...(process.env.BALANCE_REPORT ? ["--balance-report"] : []),
+        ...(balanceReport ? ["--balance-report"] : []),
         ...(process.env.LATE_SEEDS ? ["--late-seeds=" + process.env.LATE_SEEDS] : []),
         ...(process.env.LATE_VARIANTS ? ["--late-variants=" + process.env.LATE_VARIANTS] : [])
       ],
@@ -57,10 +62,10 @@ module.exports = function (config) {
     // fu-118: BALANCE_REPORT runs block the browser for one seed batch (up to ~560 s, inside the
     // 580 s per-call cap) without a ping; raise the quiet/disconnect/ping limits above that.
     // Normal runs keep the original values.
-    browserNoActivityTimeout: process.env.BALANCE_REPORT ? 700000 : 300000,
-    browserDisconnectTimeout: process.env.BALANCE_REPORT ? 700000 : 60000,
+    browserNoActivityTimeout: balanceReport ? BALANCE_TIMEOUT_MS : 300000,
+    browserDisconnectTimeout: balanceReport ? BALANCE_TIMEOUT_MS : 60000,
     browserDisconnectTolerance: 2,
-    pingTimeout: process.env.BALANCE_REPORT ? 700000 : 120000,
+    pingTimeout: balanceReport ? BALANCE_TIMEOUT_MS : 120000,
     captureTimeout: 180000,
     restartOnFileChange: false
   });
