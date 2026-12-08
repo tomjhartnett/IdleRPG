@@ -3584,6 +3584,32 @@
       "estimateMin": 40,
       "gated": true,
       "notes": "Folded into fu-120 (Jarvis dec_9082882c): no owns overlap with fu-113/114/115."
+    },
+    {
+      "id": "fu-123",
+      "waveId": "w27",
+      "title": "Tech debt from the w26 re-review rev_92c840349e0e: 10 minor findings",
+      "owns": [
+        "src/app/components/relic-page/relic-page.component.html",
+        "src/app/components/relic-page/relic-page.component.spec.ts",
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/set-conversion/set-conversion.component.html",
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "README.md",
+        "docs/audit/2026-12/VERIFY.md",
+        "src/app/services/save-load.service.ts",
+        "src/app/services/save-load.service.spec.ts",
+        "src/app/services/item-filter.service.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review findings rev_92c840349e0e-1..10 (minor; review pass, score 87). Overlaps fu-120 owns: suggested fold into fu-120.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 40,
+      "gated": false,
+      "tags": [
+        "tech-debt"
+      ]
     }
   ]
 }
