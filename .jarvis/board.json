@@ -3934,6 +3934,24 @@
       "tags": [
         "tests"
       ]
+    },
+    {
+      "id": "fu-135",
+      "waveId": "w31",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w30 review: the fu-134 skip-link spec uses fake buttons, not a real open tutorial",
+      "owns": [
+        "src/app/app.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "rev_db1f07d0aa86-3 (minor). Start a real tutorial in app.component.spec.ts and check the first focusable element is still the skip link.",
+      "estimateMin": 15,
+      "gated": false,
+      "tags": [
+        "tests",
+        "tech-debt"
+      ]
     }
   ]
 }
