@@ -3725,9 +3725,9 @@
         "src/app/components/combat-display/combat-display.component.css",
         "src/app/components/combat-display/combat-display.component.html"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "review finding rev_aa27c2ab5aa4-1 (minor). Approved dec_4191e9e3 into w28 (no owns overlap). Card needs four-size shots (1280x1024, 1366x768, 1440x900, 1920x1080). Coded d54dcb3 (banner over log panel bottom); four-size check pending.",
+      "notes": "review finding rev_aa27c2ab5aa4-1 (minor). Approved dec_4191e9e3 into w28 (no owns overlap). Card needs four-size shots (1280x1024, 1366x768, 1440x900, 1920x1080). Merged 7db1bd9: banner top of log panel (log is column-reverse), four-size boxes clear; lint, 16/16. Clean shots retake pending.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
