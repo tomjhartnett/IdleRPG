@@ -3612,6 +3612,81 @@
       "tags": [
         "tech-debt"
       ]
+    },
+    {
+      "id": "fu-124",
+      "waveId": "w27",
+      "title": "w27 review fix: weights key prefix in a file with no service imports (import cycle)",
+      "owns": [
+        "src/app/services/storage-keys.ts",
+        "src/app/services/item-filter.service.ts",
+        "src/app/services/save-load.service.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review finding rev_d3657d883338-1 (major).",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 20,
+      "gated": false,
+      "tags": [
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-125",
+      "waveId": "w27",
+      "title": "w27 review fix: overlay spec for beside-target placement ignoring step.position",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review finding rev_d3657d883338-2 (major).",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 20,
+      "gated": false,
+      "tags": [
+        "test"
+      ]
+    },
+    {
+      "id": "fu-126",
+      "waveId": "w27",
+      "title": "w27 review fix: specs for locked prestige options (no choose, aria-disabled)",
+      "owns": [
+        "src/app/components/prestige-page/prestige-page.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review finding rev_d3657d883338-3 (major).",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 15,
+      "gated": false,
+      "tags": [
+        "test"
+      ]
+    },
+    {
+      "id": "fu-127",
+      "waveId": "w27",
+      "title": "Tech debt from the w27 review: 3 minor findings (card pointer, dead backdrop keys, header page logic)",
+      "owns": [
+        "src/app/components/relic-page/relic-page.component.css",
+        "src/app/components/prestige-page/prestige-page.component.css",
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts",
+        "src/app/components/header/header.component.ts",
+        "src/app/components/header/header.component.spec.ts"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "review findings rev_d3657d883338-4..6 (minor).",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "tech-debt"
+      ]
     }
   ]
 }
