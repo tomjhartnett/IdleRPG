@@ -223,6 +223,37 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    it('hides the spotlight when a page switch removes the target, and re-places it when a new one arrives (fu-138)', async () => {
+      const make = (top: number) => {
+        const el = document.createElement('div');
+        el.id = 'pageswitch-target-fu138';
+        el.style.cssText = `position:fixed;top:${top}px;left:300px;width:100px;height:40px`;
+        document.body.appendChild(el);
+        return el;
+      };
+      const settle = () => new Promise<void>(r => setTimeout(r, 20));
+      const first = make(100);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '#pageswitch-target-fu138';
+        tutorial$.next(t);
+        await settle();
+        expect(cmp.spotlightRect?.top).toBe(100);
+
+        first.remove(); // page switch: the old page's element is gone
+        await settle();
+        expect(cmp.spotlightRect).toBeNull();
+        expect(cmp.highlightElement).toBeNull();
+
+        const second = make(250); // the new page renders its own element
+        await new Promise<void>(r => setTimeout(r, 250));
+        expect(cmp.spotlightRect?.top).toBe(250);
+        second.remove();
+      } finally {
+        first.remove();
+      }
+    });
+
     it('points the arrow at the first relic card centre, not the row centre (fu-138)', fakeAsync(() => {
       const list = document.createElement('div');
       list.className = 'relic-list';

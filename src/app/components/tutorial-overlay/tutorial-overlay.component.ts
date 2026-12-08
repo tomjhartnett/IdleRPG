@@ -28,6 +28,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   placedSide: Side | null = null;
   arrowPosition: { top: number; left: number } = { top: 0, left: 0 };
   private measureTimer: any = null;
+  /** fu-138: watches the DOM while a tutorial is open so a page switch cannot leave the spotlight at the old rect. */
+  private domObserver: MutationObserver | null = null;
   /** Retries the target lookup while a lazily loaded page is still arriving. */
   private retryTimer: any = null;
   private static readonly RETRY_MS = 100;
@@ -53,7 +55,9 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         this.totalSteps = tutorial.steps.length;
         this.currentStep = tutorial.steps[stepIndex];
         this.updateHighlight();
+        this.watchDom();
       } else {
+        this.unwatchDom();
         // Tutorial ended - clean up highlight
         if (this.previousHighlightElement) {
           this.previousHighlightElement.classList.remove('tutorial-highlight');
@@ -68,6 +72,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.unwatchDom();
     this.cancelRetry();
     if (this.measureTimer) { clearTimeout(this.measureTimer); this.measureTimer = null; }
     // Clean up highlight class
@@ -168,6 +173,32 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   get isSingleStep(): boolean {
     return this.totalSteps === 1;
+  }
+
+  private watchDom(): void {
+    if (this.domObserver || typeof MutationObserver === 'undefined') return;
+    // childList only: updateHighlight toggles a class (an attribute change), which must not retrigger this.
+    this.domObserver = new MutationObserver(() => this.syncWithDom());
+    this.domObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  private unwatchDom(): void {
+    this.domObserver?.disconnect();
+    this.domObserver = null;
+  }
+
+  /**
+   * fu-138: a page switch (header button, Back) removes or replaces the highlighted element. Recompute the
+   * spotlight on the current target, or hide it (the retry lookup brings it back) when the target is gone.
+   */
+  private syncWithDom(): void {
+    const sel = this.currentStep?.targetElement;
+    if (!sel) return;
+    const now = document.querySelector(sel);
+    const stale = this.highlightElement
+      ? (!this.highlightElement.isConnected || now !== this.highlightElement)
+      : !!now;
+    if (stale) this.updateHighlight();
   }
 
   private cancelRetry(): void {
