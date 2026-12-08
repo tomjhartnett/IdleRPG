@@ -4045,6 +4045,25 @@
         "ui",
         "fix"
       ]
+    },
+    {
+      "id": "fu-140",
+      "waveId": "w31",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w30 review: karma.conf.js repeats the BALANCE_REPORT timeout three times",
+      "owns": [
+        "karma.conf.js",
+        "docs/handoffs/fu-140.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "rev_3af14f2ecaf6-3 (minor). One named constant for the 700 s BALANCE_REPORT timeouts; normal runs unchanged. Other w30 minors are fu-135 and fu-136.",
+      "estimateMin": 10,
+      "gated": false,
+      "tags": [
+        "tech-debt",
+        "tests"
+      ]
     }
   ]
 }
