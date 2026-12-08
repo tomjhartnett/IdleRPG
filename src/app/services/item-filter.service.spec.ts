@@ -67,6 +67,17 @@ describe('ItemFilterService', () => {
       expect(strength(svc)).toBe(3);
       save.setActiveSlot(null);
     });
+
+    it('drops the in-memory weights of a deleted slot so a new game there starts at defaults', () => {
+      localStorage.setItem('idleRpg_weights_1', w(3));
+      const save = TestBed.inject(GameSaveService);
+      const svc = TestBed.inject(ItemFilterService);
+      save.setActiveSlot(1);
+      expect(strength(svc)).toBe(3);
+      save.deleteSave(1);
+      expect(strength(svc)).toBe(1);
+      save.setActiveSlot(null);
+    });
   });
 
   describe('hardening', () => {

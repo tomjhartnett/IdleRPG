@@ -9,8 +9,8 @@ Runs entirely client-side with 5 local save slots. Built with Angular 22 and Typ
 ```sh
 npm install
 npm start          # dev server (ng serve)
-npm test -- --watch=false   # unit tests (Karma, ChromeHeadless); the gate. Coverage floor is set in karma.conf.js
-npm run test:coverage       # same with a coverage report (over 3 minutes)
+npm test -- --watch=false   # unit tests (Karma, ChromeHeadless); the gate (collects no coverage)
+npm run test:coverage       # same with a coverage report (over 3 minutes); only this command checks the coverage floor set in karma.conf.js
 npm run lint       # ng lint, rules in eslint.config.js
 npm run build      # production build
 npm run smoke      # headless end-to-end smoke test: plays hands-off; fails on console errors, uncaught exceptions,

@@ -162,8 +162,17 @@ describe('RelicPageComponent', () => {
       it(name + " on the card equips the relic", () => {
         component.relics = [relic()];
         fixture.detectChanges();
-        press(fixture.nativeElement.querySelector(".relic-card"), key);
+        const ev = press(fixture.nativeElement.querySelector(".relic-select"), key);
         expect(mockRelicService.equipRelic).toHaveBeenCalledWith("r1");
+        // Space must not also scroll the page; Enter has no default to stop.
+        expect(ev.defaultPrevented).toBe(key === " ");
+      });
+
+      it(name + " card keeps no interactive control nested in a role=button", () => {
+        Object.assign(mockRelicService as any, { secondSlotUnlocked: true });
+        component.relics = [relic()];
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector("[role=button] button")).toBeNull();
       });
 
       it(name + " on the Awaken button asks, then confirms, without running the card action", () => {

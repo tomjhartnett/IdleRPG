@@ -41,7 +41,8 @@
 
 <!-- Confirmation preview -->
 @if (isOpen && preview) {
-  <div class="rebirth-backdrop" role="button" tabindex="0" aria-label="Close preview" (click)="cancel()" (keydown.enter)="$event.target === $event.currentTarget ? cancel() : null; true" (keydown.space)="$event.target === $event.currentTarget ? $event.preventDefault() : null; $event.target === $event.currentTarget ? cancel() : null; true"></div>
+  <!-- Mouse-only convenience: keyboard users close with Escape or the Not yet button, so no tab stop here -->
+  <div class="rebirth-backdrop" aria-hidden="true" (click)="cancel()" (keydown.enter)="$event.target === $event.currentTarget ? cancel() : null; true" (keydown.space)="$event.target === $event.currentTarget ? $event.preventDefault() : null; $event.target === $event.currentTarget ? cancel() : null; true"></div>
 }
 
 @if (isOpen && preview) {

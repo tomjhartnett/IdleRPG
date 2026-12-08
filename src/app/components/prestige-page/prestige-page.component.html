@@ -114,9 +114,10 @@
                 [class.not-chosen]="current.selectedOptions[i] && current.selectedOptions[i] !== o.id"
                 role="button"
                 tabindex="0"
-                (click)="choose(current.id, i, o)"
-                (keydown.enter)="choose(current.id, i, o)"
-                (keydown.space)="choose(current.id, i, o); $event.preventDefault()"
+                [attr.aria-disabled]="current.tierIndex <= i"
+                (click)="current.tierIndex > i && choose(current.id, i, o)"
+                (keydown.enter)="current.tierIndex > i && choose(current.id, i, o)"
+                (keydown.space)="current.tierIndex > i && choose(current.id, i, o); $event.preventDefault()"
                 >
                 <strong>{{ o.name }}</strong>
                 <p>{{ o.description }}</p>
