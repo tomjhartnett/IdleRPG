@@ -4178,7 +4178,7 @@
       "goalId": "g-backlog-dec",
       "title": "Parked branch w32/fu-138-fix3 (8px gap + 3px slide attempt for relics step 1)",
       "owns": [
-        "docs/handoffs/fu-138.md"
+        "docs/handoffs/fu-138-fix3.md"
       ],
       "status": "parked",
       "proposedBy": "pm",
