@@ -595,6 +595,9 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
   });
   const open = (steps: number) => {
     tutorial$.next(tutorialOf(steps));
+    // fu-156: these specs drive an already-placed card (Tab skips a card that is still being placed). The fixture is not
+    // in the page, so the card never measures; mark it placed. The fu-156 specs below set tooltipReady back to false.
+    fx.componentInstance.tooltipReady = true;
     fx.detectChanges();
   };
   const labels = () => Array.from(fx.nativeElement.querySelectorAll('button') as NodeListOf<HTMLElement>).map(b => (b.textContent || '').trim());
