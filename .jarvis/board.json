@@ -4224,7 +4224,7 @@
       "id": "fu-147",
       "waveId": "w34",
       "goalId": "g-backlog-dec",
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-145"
@@ -4246,7 +4246,7 @@
         "tests"
       ],
       "estimateMin": 50,
-      "notes": "Merged 89a98b5: Tab/Shift+Tab cycle only the skip link and the card buttons while a tutorial is open; Enter on any control is left to it (a single-step tutorial closed on a checkbox Enter); data-testid on the step counter; specs for rev_9f505859e5b5-5/-6/-7. Karma 80/84, two bite proofs, lint, Chrome 1366/1920 (PM). dec_a39996f4, dec_8abb3794."
+      "notes": "Merged 89a98b5 (Tab cycle skip link + card buttons, Enter left to controls, data-testid, w33 review specs). Review finding rev_d2931b9c9c4f-1 (major): below 900px styles.css hides the overlay but the Tab trap still runs; fix round on w34/fu-147-fix (skip the trap when the card is not visibly rendered, spec). dec_a39996f4, dec_8abb3794."
     },
     {
       "id": "fu-148",
