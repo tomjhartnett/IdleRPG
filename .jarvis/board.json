@@ -4023,7 +4023,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32. Approved dec_f4858419: reproduce first; if no repro, close with a handoff note and no code.",
+      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32. Approved dec_f4858419: reproduce first; if no repro, close with a handoff note and no code. Also (folded fu-142, rev_69099a864a6f-6): point the relics-2 tooltip arrow at the first card on wide rows.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
@@ -4085,12 +4085,30 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "Seen in fu-139 shots (fu139-1366-gate). Approved dec_4f7a9d47 into w32: same top gap as fu-139 whenever the gate banner shows; shots at 1366 and 1920, with and without the level-up banner.",
+      "notes": "Seen in fu-139 shots (fu139-1366-gate). Approved dec_4f7a9d47 into w32: same top gap as fu-139 whenever the gate banner shows; shots at 1366 and 1920, with and without the level-up banner. Also (folded fu-142, rev_69099a864a6f-7): size the log gap per banner type (level-up, zone, boss).",
       "estimateMin": 30,
       "gated": false,
       "tags": [
         "ui",
         "fix"
+      ]
+    },
+    {
+      "id": "fu-142",
+      "waveId": "w32",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w31 review: relics tooltip arrow on wide rows; log gap also hits zone and boss banners",
+      "owns": [
+        "docs/handoffs/fu-142.md"
+      ],
+      "status": "dropped",
+      "proposedBy": "pm",
+      "notes": "Folded by Jarvis: rev_69099a864a6f-6 (arrow) goes into fu-138, rev_69099a864a6f-7 (per-banner gap) into fu-141, no owns change.",
+      "estimateMin": 20,
+      "gated": false,
+      "tags": [
+        "tech-debt",
+        "ui"
       ]
     }
   ]
