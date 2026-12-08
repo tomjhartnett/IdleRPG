@@ -352,6 +352,12 @@
       "goalId": "g-backlog-dec",
       "index": 37,
       "status": "planned"
+    },
+    {
+      "id": "w37",
+      "goalId": "g-backlog-dec",
+      "index": 38,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3084,7 +3090,7 @@
     },
     {
       "id": "fu-108",
-      "waveId": "w35",
+      "waveId": "w37",
       "goalId": "g-backlog-dec",
       "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
       "owns": [
@@ -3102,7 +3108,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w35",
+      "waveId": "w37",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3336,7 +3342,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w35",
+      "waveId": "w37",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3361,7 +3367,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w35",
+      "waveId": "w37",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3383,7 +3389,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w35",
+      "waveId": "w37",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
