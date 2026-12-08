@@ -573,6 +573,18 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     expect(fx.nativeElement.querySelector('.tutorial-overlay')).not.toBeNull();
   });
 
+  it('Tab is left alone and focus not moved while the overlay host is hidden (below 900px, rev_d2931b9c9c4f-1)', () => {
+    open(2);
+    (fx.nativeElement as HTMLElement).style.display = 'none';
+    box.focus();
+    const e = press('Tab');
+    expect(e.defaultPrevented).toBeFalse();
+    expect(document.activeElement).toBe(box);
+    const s = press('Tab', { shiftKey: true });
+    expect(s.defaultPrevented).toBeFalse();
+    expect(document.activeElement).toBe(box);
+  });
+
   it('Tab is left alone when no tutorial is open', () => {
     expect(press('Tab').defaultPrevented).toBeFalse();
   });

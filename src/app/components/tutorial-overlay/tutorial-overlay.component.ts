@@ -123,6 +123,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   @HostListener('document:keydown', ['$event'])
   onTabKey(event: KeyboardEvent): void {
     if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey || !this.currentTutorial) return;
+    // Below 900px styles.css hides the overlay host (display:none) while the tutorial stays active: no card to trap in.
+    if (!this.tooltipEl || this.tooltipEl.getClientRects().length === 0) return;
     const skip = document.querySelector<HTMLElement>('a[href="#main-content"]');
     const buttons = this.tooltipEl ? Array.from(this.tooltipEl.querySelectorAll<HTMLElement>('button:not([disabled])')) : [];
     const stops = skip ? [skip, ...buttons] : buttons;
