@@ -4055,9 +4055,9 @@
         "karma.conf.js",
         "docs/handoffs/fu-140.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "rev_3af14f2ecaf6-3 (minor). One named constant for the 700 s BALANCE_REPORT timeouts; normal runs unchanged. Other w30 minors are fu-135 and fu-136.",
+      "notes": "rev_3af14f2ecaf6-3 (minor). One named constant for the 700 s BALANCE_REPORT timeouts; normal runs unchanged. Other w30 minors are fu-135 and fu-136. Approved dec_b99899c7.",
       "estimateMin": 10,
       "gated": false,
       "tags": [
