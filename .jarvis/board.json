@@ -3866,9 +3866,9 @@
         "docs/handoffs/fu-134.md",
         "docs/audit/2026-12/shots/fu134-*"
       ],
-      "status": "approved",
+      "status": "parked",
       "proposedBy": "pm",
-      "notes": "w29 walk critique 1-3. Approved dec_5f632c66 into w30 (no overlap with fu-133, fu-118). Tests via app.component.spec.ts only. Browser check 1366 and 1920.",
+      "notes": "Branch w30/fu-134 (3611576) is parked, kept and not merged. 1 of 62 targeted specs fails: tutorial.service.spec allow-list lacks .relic-list .relic-card. Owns question to Jarvis; fix lane adds one row.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
