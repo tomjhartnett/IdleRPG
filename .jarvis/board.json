@@ -3423,9 +3423,9 @@
         "src/app/components/combat-display/combat-display.component.css",
         "src/app/components/combat-fx/fx-banner/fx-banner.component.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: shots/combat-1366.png. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Owns + app.component.css (CSS only, .banner-stack), Jarvis dec_998d46cf. Lane done: 458817e toast, f8dfeed banner; lint + 28/28 specs; walk pending. Merged 4b79eab. Fix round rev_60715bcb090d-1 (dec_8fbc2a9c): owns + combat-display css, fx-banner ts.",
+      "notes": "From the fu-106 UI walk: shots/combat-1366.png. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Owns + app.component.css (CSS only, .banner-stack), Jarvis dec_998d46cf. Lane done: 458817e toast, f8dfeed banner; lint + 28/28 specs; walk pending. Merged 4b79eab. Fix round rev_60715bcb090d-1 (dec_8fbc2a9c) merged 3baea96: fx banner below the panel row at laptop sizes; wrong app.component.css rule removed.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
