@@ -315,7 +315,7 @@
       "id": "w30",
       "goalId": "g-backlog-dec",
       "index": 31,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -3839,11 +3839,13 @@
       "owns": [
         "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
-        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
+        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts",
+        "docs/handoffs/fu-133.md",
+        "docs/audit/2026-12/shots/fu133-*"
       ],
-      "status": "approved",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "review findings rev_fc3e303d0085-1, -3, -4 (minor). Approved dec_4ed3afc8 into w30 (no owns overlap); shots 800x900 and 1024x768.",
+      "notes": "review findings rev_fc3e303d0085-1, -3, -4 (minor). Approved dec_4ed3afc8 into w30 (no owns overlap); shots 800x900 and 1024x768. Merged 15e6a22 (lint, 47/47; at 1024 the toast covers the loot banner corner).",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
@@ -3860,7 +3862,9 @@
         "src/app/app.component.html",
         "src/app/app.component.spec.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
-        "src/app/services/tutorial.service.ts"
+        "src/app/services/tutorial.service.ts",
+        "docs/handoffs/fu-134.md",
+        "docs/audit/2026-12/shots/fu134-*"
       ],
       "status": "approved",
       "proposedBy": "pm",
