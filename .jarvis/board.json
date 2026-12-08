@@ -4085,9 +4085,9 @@
         "docs/handoffs/fu-141.md",
         "docs/audit/2026-12/shots/fu141-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Merged ee205ff. Review-fix round (rev_bb453c6f7238-1, -2 major): the gated grid-template-rows override breaks the >=900px-high and 769-1100px layouts (panel overflows onto the filter; filter clipped/spilling). Branch w32/fu-141-fix.",
+      "notes": "Merged ee205ff and d5d68ed (review fix rev_bb453c6f7238-1/-2: gated rows 280/112, 318/150 at min-height 900, auto at max-width 1100). Verified: no panel/filter overlap, filter height unchanged by the gate at 1366/1920/1024, names clear 9-45px. Karma 9/9, lint clean.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
