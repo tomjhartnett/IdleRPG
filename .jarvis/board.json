@@ -3527,11 +3527,12 @@
         "src/app/components/prestige-page/prestige-page.component.html",
         "src/app/components/relic-page/relic-page.component.html",
         "src/app/services/save-load.service.ts",
-        "src/app/services/save-load.service.spec.ts"
+        "src/app/services/save-load.service.spec.ts",
+        "src/app/components/relic-page/relic-page.component.spec.ts"
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27.",
+      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27. + rev_92c840349e0e-1..9 (fu-123 folded in, dec_44a596a6).",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
@@ -3601,9 +3602,9 @@
         "src/app/services/save-load.service.spec.ts",
         "src/app/services/item-filter.service.ts"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "notes": "review findings rev_92c840349e0e-1..10 (minor; review pass, score 87). Overlaps fu-120 owns: suggested fold into fu-120.",
+      "notes": "folded into fu-120 (Jarvis dec_44a596a6): rev_92c840349e0e-1..9; -10 is a process note.",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
