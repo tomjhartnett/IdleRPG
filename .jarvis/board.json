@@ -4162,9 +4162,9 @@
         "docs/handoffs/fu-145.md",
         "docs/audit/2026-12/shots/fu145-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "w32 walk critique 3 (w32-skip-tut-focus-1366/1920): with a tutorial open the first Tab lands on Skip Tutorial; Enter ends the tutorial.",
+      "notes": "w32 walk critique 3 (w32-skip-tut-focus-1366/1920): with a tutorial open the first Tab lands on Skip Tutorial; Enter ends the tutorial. Approved dec_e81f71de into w33: prefer making the page skip link reachable first over a second skip stop in the card, unless the cause makes that wrong (say which in the handoff).",
       "estimateMin": 30,
       "gated": false,
       "tags": [
