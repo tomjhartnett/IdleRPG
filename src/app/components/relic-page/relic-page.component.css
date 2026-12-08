@@ -40,9 +40,12 @@
   border-radius: 4px;
   background: #222;
   color: #fff;
-  cursor: pointer;
   transition: border-color 0.2s;
 }
+/* Only the inner select control is interactive, so only it shows the pointer */
+.relic-select { cursor: pointer; }
+.relic-card.ascended .relic-select { cursor: default; }
+.relic-select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .relic-card.equipped { border-color: #4fc75d; }
 .relic-card.ascended { opacity: 0.75; cursor: default; border-color: gold; }
 .relic-card.idle { border-style: dashed; }
