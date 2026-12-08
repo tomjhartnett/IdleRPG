@@ -3790,6 +3790,30 @@
       "tags": [
         "tech-debt"
       ]
+    },
+    {
+      "id": "fu-132",
+      "waveId": "w29",
+      "title": "UI fixes from the w28 walk: rebirth preview keyboard focus, relic card hover",
+      "owns": [
+        "src/app/components/rebirth-preview/rebirth-preview.component.ts",
+        "src/app/components/rebirth-preview/rebirth-preview.component.html",
+        "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts",
+        "src/app/components/relic-page/relic-page.component.css"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "w28 walk critique 1, 4 (docs/handoffs/w28-ui-walk.md). Owns overlap fu-130 (relic css): after fu-130.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "after": [
+        "fu-130"
+      ]
     }
   ]
 }
