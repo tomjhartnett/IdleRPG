@@ -27,6 +27,8 @@ export interface TutorialStep {
   title: string;
   description: string;
   targetElement?: string; // CSS selector for element to highlight
+  /** CSS selector for a row of cards; the tooltip tucks above or below its first row (relics, fu-145). */
+  rowGroup?: string;
   action?: () => void;
   condition?: () => boolean;
 }
@@ -126,13 +128,15 @@ export class TutorialService implements OnDestroy {
           id: 'relics-1',
           title: '🔓 Relics Unlocked!',
           description: 'Relics provide powerful passive bonuses!',
-          targetElement: 'app-header button[aria-label="Relics"]'
+          targetElement: 'app-header button[aria-label="Relics"]',
+          rowGroup: '.relic-list .relic-card'
         },
         {
           id: 'relics-2',
           title: 'Equip a Relic',
           description: 'Only ONE relic can be equipped at a time. Choose wisely!',
-          targetElement: '.relic-list .relic-card'
+          targetElement: '.relic-list .relic-card',
+          rowGroup: '.relic-list .relic-card'
         },
         {
           id: 'relics-3',

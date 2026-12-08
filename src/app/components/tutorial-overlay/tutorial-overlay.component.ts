@@ -48,10 +48,12 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       this.tutorialService.getCurrentTutorial(),
       this.tutorialService.getCurrentStepIndex()
     ]).pipe(takeUntil(this.destroy$)).subscribe(([tutorial, stepIndex]) => {
+      const opening = !this.currentTutorial && !!tutorial;
       this.currentTutorial = tutorial;
       this.currentStepIndex = stepIndex;
 
       if (tutorial) {
+        if (opening) this.resetFocusStart();
         this.totalSteps = tutorial.steps.length;
         this.currentStep = tutorial.steps[stepIndex];
         this.updateHighlight();
@@ -69,6 +71,17 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         this.highlightRect = null;
       }
     });
+  }
+
+  /**
+   * fu-145: Tab continues from wherever focus last was, so a tutorial opened after a click on the page put the
+   * overlay's buttons (not the page's "Skip to content" link) first. Release focus and move the sequential
+   * focus start to the top of the document, so the skip link is the first Tab stop again.
+   */
+  private resetFocusStart(): void {
+    const active = document.activeElement as HTMLElement | null;
+    if (active && active !== document.body) active.blur();
+    document.getSelection()?.collapse(document.body, 0);
   }
 
   ngOnDestroy(): void {
@@ -265,14 +278,14 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     element.scrollIntoView?.({ block: r.height > vh ? 'start' : 'center', inline: 'nearest' });
   }
 
-  /** Box around the whole first row of relic cards when the highlighted element is one of them, else null. */
-  private relicRowBox(): Box | null {
+  /** Box around the whole first row of the step's rowGroup cards when the highlighted element is one of them, else null. */
+  private rowGroupBox(): Box | null {
     const el = this.highlightElement;
-    const list = el?.matches('.relic-card') ? el.closest('.relic-list') : null;
-    if (!el || !list || !this.highlightRect) return null;
+    const group = this.currentStep?.rowGroup;
+    if (!el || !group || !el.matches(group) || !this.highlightRect) return null;
     const first = this.highlightRect;
     let left = first.left, right = first.left + first.width, bottom = first.top + first.height;
-    list.querySelectorAll('.relic-card').forEach(card => {
+    document.querySelectorAll(group).forEach(card => {
       const r = card.getBoundingClientRect();
       if (Math.abs(r.top - first.top) > 4) return;
       left = Math.min(left, r.left);
@@ -297,7 +310,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     const inHeader = !!this.highlightElement?.closest('app-header');
     // fu-137: a relic card sits in a row of cards; beside it the card would hide the rest of the row,
     // so it goes below the whole row instead.
-    const rowBox = this.relicRowBox();
+    const rowBox = this.rowGroupBox();
     const p = computePlacement(rowBox ?? this.highlightRect, inHeader || rowBox ? 'bottom' : BESIDE_FIRST, tip, vp);
     if (rowBox && p.side === 'bottom' && this.highlightRect) {
       // fu-138: start the card just left of the first card's centre so the arrow lands on that card, not on the row middle.
@@ -308,7 +321,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     if (inHeader && p.side === 'bottom' && this.highlightRect) {
       // fu-138: a header card must not cover the first row of relic cards below the header; tuck it up
       // (never closer than 6px to the button) so its bottom edge clears that row.
-      const row = document.querySelector('.relic-list .relic-card');
+      const group = this.currentStep?.rowGroup;
+      const row = group ? document.querySelector(group) : null;
       if (row) {
         const rowTop = row.getBoundingClientRect().top;
         const minTop = this.highlightRect.top + this.highlightRect.height + 6;
