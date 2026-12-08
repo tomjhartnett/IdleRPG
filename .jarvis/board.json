@@ -4402,14 +4402,15 @@
         "src/app/components/tutorial-overlay/tutorial-placement.spec.ts",
         "docs/handoffs/fu-154.md",
         "docs/handoffs/fu-155.md",
-        "docs/audit/2026-12/shots/fu155-*"
+        "docs/audit/2026-12/shots/fu155-*",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html"
       ],
       "tags": [
         "tech-debt",
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "Merged 9d00b0e and review fix 0905367 (rev_b92ba1cbbe6d-1: Shift+Esc spec bites; PM fixed an undefined cmp; Karma 50/50, three bites, lint). Next round fu-155 on w36/fu-155 (dec_7f48a711): card at its final place from the first frame, 12px above the relic row at 1366. dec_6d9ec52f."
+      "notes": "Merged 9d00b0e and review fix 0905367 (rev_b92ba1cbbe6d-1: Shift+Esc spec bites; PM fixed an undefined cmp; Karma 50/50, three bites, lint). Next round fu-155 on w36/fu-155 (dec_7f48a711): card at its final place from the first frame, 12px above the relic row at 1366. Owns + overlay .html (dec_1139145f). dec_6d9ec52f."
     },
     {
       "id": "fu-155",
