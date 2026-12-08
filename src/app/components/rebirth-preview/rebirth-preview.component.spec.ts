@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { RebirthPreviewComponent } from './rebirth-preview.component';
 import { BehaviorSubject } from 'rxjs';
 
@@ -68,7 +69,6 @@ describe('RebirthPreviewComponent', () => {
   });
 
   async function render(extra: any, unlocked = false) {
-    const { TestBed } = await import('@angular/core/testing');
     const { NO_ERRORS_SCHEMA } = await import('@angular/core');
     const { PlayerManagementService } = await import('../../services/player-management.service');
     const { CombatManagerService } = await import('../../services/combat-manager.service');
@@ -118,7 +118,6 @@ describe('RebirthPreviewComponent', () => {
 
   it('level-locked and unlocked modals keep the weapon trade and projection', async () => {
     for (const unlocked of [false, true]) {
-      const { TestBed } = await import('@angular/core/testing');
       TestBed.resetTestingModule();
       const fx = await render({ reforgeCapped: false }, unlocked);
       const el = fx.nativeElement as HTMLElement;
@@ -130,7 +129,6 @@ describe('RebirthPreviewComponent', () => {
   });
 
   it('renders cap note, locked button and explanation', async () => {
-    const { TestBed } = await import('@angular/core/testing');
     const { NO_ERRORS_SCHEMA } = await import('@angular/core');
     const { PlayerManagementService } = await import('../../services/player-management.service');
     const { CombatManagerService } = await import('../../services/combat-manager.service');
@@ -224,7 +222,6 @@ describe('RebirthPreviewComponent', () => {
       return seen;
     }
     async function openDialog(extra: any, unlocked: boolean) {
-      const { TestBed } = await import('@angular/core/testing');
       TestBed.resetTestingModule();
       const fx = await render(extra, unlocked);
       document.body.appendChild(fx.nativeElement);

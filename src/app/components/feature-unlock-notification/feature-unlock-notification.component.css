@@ -136,11 +136,11 @@
 /* Laptop-size viewports (e.g. 1366x768): compact toast so it covers little panel content */
 @media (min-width: 769px) and (max-width: 1440px), (min-width: 769px) and (max-height: 800px) {
   .unlock-notification {
-    /* fu-130: sit in the empty lower part of the middle column (the stats and inventory columns are fixed
-       width, so it starts at x ~520 on every laptop size), clear of the combat and risk panel text */
+    /* fu-133: from 769px to 1100px the columns stack (no middle column), so the toast stays anchored to the
+       right edge; the 1101px+ placement below is fu-130's */
     bottom: 8px;
-    left: 528px;
-    right: auto;
+    right: 8px;
+    max-width: calc(100vw - 16px);
     animation: slideInRight 0.5s ease-out;
   }
 
@@ -170,6 +170,15 @@
   .unlock-description,
   .unlock-location {
     font-size: 12px;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1440px), (min-width: 1101px) and (max-height: 800px) {
+  .unlock-notification {
+    /* fu-130: sit in the empty lower part of the middle column (the stats and inventory columns are fixed
+       width, so it starts at x ~520 on every laptop size), clear of the combat and risk panel text */
+    left: 528px;
+    right: auto;
   }
 }
 

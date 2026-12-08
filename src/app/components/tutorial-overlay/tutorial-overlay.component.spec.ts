@@ -1,6 +1,7 @@
-import { fakeAsync, tick } from '@angular/core/testing';
+import { fakeAsync, tick, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { Tutorial } from '../../services/tutorial.service';
+import { Tutorial, TutorialService } from '../../services/tutorial.service';
 import { TutorialOverlayComponent } from './tutorial-overlay.component';
 
 /** Step-flow tests drive the component class directly against a stub service (no template, no timers left over). */
@@ -204,5 +205,40 @@ describe('TutorialOverlayComponent step flow', () => {
       expect(side).toBe('left');
       expect(tip.left).toBeLessThan(rect.left);
     }));
+  });
+});
+
+/** Template check: the footer gets the `confirming` class (lets it wrap) only while Skip All is awaiting confirmation. */
+describe('TutorialOverlayComponent skip-all confirming class', () => {
+  it('sets the class when Skip All confirmation starts and removes it when it ends', () => {
+    const tutorial: Tutorial = {
+      id: 't1', name: 'T', skippable: true,
+      steps: [{ id: 's1', title: 'One', description: 'd1' }]
+    };
+    const service: any = {
+      getCurrentTutorial: () => new BehaviorSubject<Tutorial | null>(tutorial).asObservable(),
+      getCurrentStepIndex: () => new BehaviorSubject<number>(0).asObservable(),
+      nextStep: () => {}, previousStep: () => {}, skipTutorial: () => {}, skipAllTutorials: () => {},
+      warnMissingTarget: () => {}
+    };
+    TestBed.configureTestingModule({
+      declarations: [TutorialOverlayComponent],
+      providers: [{ provide: TutorialService, useValue: service }],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    const fx = TestBed.createComponent(TutorialOverlayComponent);
+    fx.detectChanges();
+    const actions = () => fx.nativeElement.querySelector('.tooltip-actions') as HTMLElement;
+    expect(actions()).not.toBeNull();
+    expect(actions().classList.contains('confirming')).toBeFalse();
+
+    fx.componentInstance.skipAll();
+    fx.detectChanges();
+    expect(actions().classList.contains('confirming')).toBeTrue();
+
+    fx.componentInstance.cancelSkipAll();
+    fx.detectChanges();
+    expect(actions().classList.contains('confirming')).toBeFalse();
+    fx.destroy();
   });
 });
