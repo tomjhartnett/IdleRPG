@@ -340,6 +340,12 @@
       "goalId": "g-backlog-dec",
       "index": 35,
       "status": "planned"
+    },
+    {
+      "id": "w35",
+      "goalId": "g-backlog-dec",
+      "index": 36,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3072,7 +3078,7 @@
     },
     {
       "id": "fu-108",
-      "waveId": "w33",
+      "waveId": "w35",
       "goalId": "g-backlog-dec",
       "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
       "owns": [
@@ -3090,7 +3096,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w33",
+      "waveId": "w35",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3324,7 +3330,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w33",
+      "waveId": "w35",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3349,7 +3355,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w33",
+      "waveId": "w35",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3371,7 +3377,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w33",
+      "waveId": "w35",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -4256,6 +4262,30 @@
       ],
       "estimateMin": 15,
       "notes": "Folded into fu-147 (dec_a39996f4, owns = union)."
+    },
+    {
+      "id": "fu-149",
+      "waveId": "w34",
+      "goalId": "g-backlog-dec",
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-147"
+      ],
+      "gated": false,
+      "title": "Tech debt from the w33 review: specs for the tall/narrow gated rows and the Relics rowGroup, one spec format fix",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.spec.ts",
+        "src/app/services/tutorial.service.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-149.md"
+      ],
+      "tags": [
+        "tech-debt",
+        "tests"
+      ],
+      "estimateMin": 25,
+      "notes": "rev_9f505859e5b5-5/-6/-7 (minor, w33 review pass, score 56). Shares the overlay spec with fu-147, so after it."
     }
   ]
 }
