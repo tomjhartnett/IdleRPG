@@ -4163,9 +4163,9 @@
         "docs/audit/2026-12/shots/fu145-*",
         "src/app/services/tutorial.service.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "w32 walk critique 3 (w32-skip-tut-focus-1366/1920): with a tutorial open the first Tab lands on Skip Tutorial; Enter ends the tutorial. Approved dec_e81f71de into w33: prefer making the page skip link reachable first over a second skip stop in the card, unless the cause makes that wrong (say which in the handoff). Plus dec_db811ff0 (owns + tutorial.service.ts, dec_44037771: one optional TutorialStep field and the Relics step line only): rev_c3704090907b-3 (relic-list selector moves into the Relics step config).",
+      "notes": "Merged c15c18a: Tab start reset to the page top on tutorial open (no focus trap existed; skip link is first in DOM), rowGroup field on TutorialStep (Relics steps) replaces the overlay relic selectors. Karma 56/56, bite 1 failed, lint clean (PM). Chrome proof in the w33 walk. dec_e81f71de, dec_db811ff0, dec_44037771.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
