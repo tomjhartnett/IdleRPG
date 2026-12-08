@@ -1,5 +1,19 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w34 gated; w26+w27 (inb_74069110) through w33 wait on the owner; w35 next, 2026-12-08. (older)
+
+- **Main: master = 1a425bc** (gate 9f9649d8 EXIT 0 at 94e6745, w25). Nothing of w26-w34 on master yet.
+- **Waiting, in order:** wave/w26 (gate 9ec67ffb EXIT 0 at 72cc67d) + wave/w27 (a7119d9d EXIT 0 at 4d7af88), one card inb_74069110; wave/w28 (4433cab1 EXIT 0 at aaa4684); wave/w29 (02c679fa EXIT 0 at 320da94); wave/w30 (c51791af EXIT 0 at 9c3b735); wave/w31 (1b58faae EXIT 0 at f92cb72); wave/w32 (e9c18f27 EXIT 0 at 4ace08c, head b5665ce, dec checks accepted; build 1.18 MB); wave/w33 (4b4bdc48 EXIT 0 at 2f7c5f9, head eaf29d4, dec_9379d114; build 1.18 MB). No commits on wave/w26..w33.
+- **wave/w34 (cut from the w33 resume eaf29d4; slot-1 is its merge/board slot): gate c5c903c2 EXIT 0 at 38a9755** (slot-4 detached). Reviews: rev_d2931b9c9c4f block 82 (major -1: Tab trap ran while the card is hidden below 900px; fixed d365956), rev_5c7fff4897b1 pass 83 (2 minors -> fu-150, dec_c99367a8, in w35). Task: fu-147 (Tab cycles only the skip link and the card buttons while a tutorial is open; Enter left to controls; data-testid="tutorial-step"; w33 review specs; fu-148, fu-149 folded). Commits after 38a9755 are board and resume only.
+- **Walk:** docs/handoffs/fu-147.md ("Checks and walk" at 809948d and the review-fix Chrome proof at 800/1366), shots fu147-*. From w34 walk commits start with the task id (Jarvis).
+- **w35 (cut from the w34 tip after this commit):** fu-150 approved (rev_5c7fff4897b1-1/-2: Tab trap stands down while another aria-modal dialog is open; dead fallback), lane w35/fu-150 from wave/w34 in slot-5 (waiting on the lag hold at this commit). fu-108 (parked, slot-3 held), dc-9, fu-109 -> fu-110 -> fu-111 wait for a quiet machine (dec_58ac1674, dec_8abb3794).
+- **Next:** launch fu-150, merge into wave/w35, walk (commit "fu-150: walk ..."), review, gate. Fast-forward w26+w27 .. w34 in order as each is approved; record each gate for master; board, wave-done. Report w34 against wave/w33 until the earlier waves are on master.
+- **Slots:** slot-1 wave/w34 (merge/board); slot-2 wave/w32 (frozen; stale Angular 14 node_modules, never gate); slot-3 w28/fu-108 dirty by design; slot-4 detached 38a9755 (w34 gate); slot-5 w34/fu-147-fix (merged, clean; next fu-150); slot-6 w33/fu-144 (merged, clean). Angular 22 in 4, 5, 6.
+- **Lane notes:** lanes write only inside their slot with Edit/Write; scripts in <slot>/tmp/. Start the dev server first, alone (gets the lease). Under lag holds lanes take up to 3 tries and never commit placeholders; the PM often runs checks itself (Karma, bite, lint, Chrome probes tmp/probe145.mjs, probe147.mjs, probe147fix.mjs in slot-5). Verify every hand-back with git log and git status (the fu-147 fix lane said committed but was not). Board edits with a script file in tmp/ (a node -e naming a handoff path is refused by the file guard).
+- **Leftovers:** stray `.claude/worktrees/handoff-hv-1.md` (not a worktree). No background jobs.
+- **Carry:** w32/fu-138-fix3 parked by name (dd5d743, board entry fu-138-fix3, dec_71792a0d; kept, not merged); w16-fix-check parked (check/w16-fix-check 31b368d kept); fu-97-a22-wip parked (check/fu-97-a22-wip a0761d0 kept); w22/fu-95 1b9e57a kept; fu-108 parked (w35). Scratch, never merge: check/combined-dc10-fu117, check/dc10-old-templates, check/w25-all*, w29/walk. Branch deletes are the owner's call.
+- **Push:** the station pushes master after fast_forward. No wave branches are pushed.
+
 ## w33 gated; w26+w27 (inb_74069110), w28, w29, w30, w31 and w32 wait on the owner; w34 next, 2026-12-08. (older)
 
 - **Main: master = 1a425bc** (gate 9f9649d8 EXIT 0 at 94e6745, w25). Nothing of w26-w33 on master yet.
