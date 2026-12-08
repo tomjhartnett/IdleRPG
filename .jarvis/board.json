@@ -4224,7 +4224,7 @@
       "id": "fu-147",
       "waveId": "w34",
       "goalId": "g-backlog-dec",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-145"
@@ -4246,7 +4246,7 @@
         "tests"
       ],
       "estimateMin": 50,
-      "notes": "Merged 89a98b5 (Tab cycle skip link + card buttons, Enter left to controls, data-testid, w33 review specs). Review finding rev_d2931b9c9c4f-1 (major): below 900px styles.css hides the overlay but the Tab trap still runs; fix round on w34/fu-147-fix (skip the trap when the card is not visibly rendered, spec). dec_a39996f4, dec_8abb3794."
+      "notes": "Merged 89a98b5 and review fix d365956 (rev_d2931b9c9c4f-1: no Tab trap while the card is hidden below 900px; Main menu reachable at 800). Tab cycles skip link + card buttons; Enter left to controls; data-testid; w33 review specs. Karma 67/67, bite proofs, lint, Chrome 800/1366/1920 (PM). dec_a39996f4, dec_8abb3794."
     },
     {
       "id": "fu-148",
