@@ -287,7 +287,7 @@ describe('TutorialOverlayComponent step flow', () => {
       let added: HTMLElement[] = [];
       afterEach(() => { added.forEach(n => n.remove()); added = []; });
 
-      const setup = (cardTopFor: (tipTop: number, tipH: number) => number) => {
+      const setup = (cardTopFor: (tipTop: number, tipH: number) => number, tipScale = 1) => {
         const header = document.createElement('app-header');
         header.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:60px;display:block';
         const btn = document.createElement('button');
@@ -303,6 +303,7 @@ describe('TutorialOverlayComponent step flow', () => {
         // The step-flow harness has no template, so give the component a real sized card to measure.
         const tipBox = document.createElement('div');
         tipBox.style.cssText = 'position:fixed;top:0;left:0;width:400px;height:200px;visibility:hidden';
+        if (tipScale !== 1) tipBox.style.transform = 'scale(' + tipScale + ')';
         document.body.appendChild(header);
         document.body.appendChild(list);
         document.body.appendChild(tipBox);
@@ -326,6 +327,13 @@ describe('TutorialOverlayComponent step flow', () => {
         const cardTop = s.card.getBoundingClientRect().top;
         expect(cmp.tooltipPosition.top + s.tipH).toBeLessThanOrEqual(cardTop - 1);
         expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(s.btnBottom + 6);
+      }));
+
+      it('places by layout size, so a card mid scale-in lands where the settled card does', fakeAsync(() => {
+        const run = (scale: number) => { const s = setup(() => 240, scale); const top = cmp.tooltipPosition.top; s.header.remove(); return top; };
+        const settled = run(1);
+        const midAnimation = run(0.9);
+        expect(midAnimation).toBe(settled);
       }));
 
       it('never tucks closer than 6px to the button, even if the row is nearer', fakeAsync(() => {

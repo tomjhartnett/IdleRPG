@@ -284,7 +284,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   private calculateTooltipPosition(): void {
     const vp = { width: window.innerWidth, height: window.innerHeight };
-    const measured = this.tooltipEl?.getBoundingClientRect();
+    // fu-138 round 4: layout size (offset*), not getBoundingClientRect, which shrinks while the card scales in.
+    const measured = this.tooltipEl ? { width: this.tooltipEl.offsetWidth, height: this.tooltipEl.offsetHeight } : null;
     const tip = measured && measured.width > 0
       ? { width: measured.width, height: measured.height }
       : { width: Math.min(420, vp.width - 16), height: 260 };
