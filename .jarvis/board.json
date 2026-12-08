@@ -3398,8 +3398,7 @@
       "waveId": "w27",
       "title": "Place tutorial tooltips beside their target instead of over page text",
       "owns": [
-        "src/app/components/tutorial-overlay/",
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
+        "src/app/components/tutorial-overlay/"
       ],
       "status": "running",
       "proposedBy": "pm",
