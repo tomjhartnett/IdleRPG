@@ -4019,11 +4019,13 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "docs/handoffs/fu-138.md",
-        "docs/audit/2026-12/shots/fu138-*"
+        "docs/audit/2026-12/shots/fu138-*",
+        "docs/handoffs/w32-ui-walk.md",
+        "docs/audit/2026-12/shots/w32-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32. Approved dec_f4858419: reproduce first; if no repro, close with a handoff note and no code. Also (folded fu-142, rev_69099a864a6f-6): point the relics-2 tooltip arrow at the first card on wide rows. Also (w31 walk critique 3, Jarvis): relics step 1 tooltip clips the first row by 14px at 1920.",
+      "notes": "Merged 0ba1ccb. A: stale spotlight not reproduced by real clicks (backdrop blocks the header; Enter dismisses), no code. B: relics-2 arrow on the first card (673/673 at 1366, 692/692 at 1920). C: step 1 card clears the first row at 1920. Karma 67/67, lint (PM). Owns also the w32 walk doc/shots.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
