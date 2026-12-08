@@ -4023,9 +4023,9 @@
         "docs/handoffs/w32-ui-walk.md",
         "docs/audit/2026-12/shots/w32-*"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Branch w32/fu-138-fix3 (dd5d743) is parked, kept and not merged. Fix round 3: layout-size measure fixes the run-to-run flicker; the 8px gap at 1920 does not take (touching, -1px) and 2 new specs fail. Question to Jarvis: accept touching with only the layout-size fix, or an Opus round.",
+      "notes": "dec_71792a0d: fresh branch w32/fu-138-fix4 from wave/w32 keeps only the layout-size measure (offsetWidth/Height) + spec, no gap or slide; shots 1366/1920. At 1920 the step 1 card touches the first row (0px, nothing covered). w32/fu-138-fix3 stays parked (entry fu-138-fix3).",
       "estimateMin": 40,
       "gated": false,
       "tags": [
@@ -4169,6 +4169,23 @@
       "gated": false,
       "tags": [
         "ui",
+        "fix"
+      ]
+    },
+    {
+      "id": "fu-138-fix3",
+      "waveId": "w32",
+      "goalId": "g-backlog-dec",
+      "title": "Parked branch w32/fu-138-fix3 (8px gap + 3px slide attempt for relics step 1)",
+      "owns": [
+        "docs/handoffs/fu-138.md"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "notes": "Branch w32/fu-138-fix3 (dd5d743) is parked, kept and not merged. Its 8px gap did not take at 1920 and 2 specs fail; only its layout-size fix moves on in w32/fu-138-fix4 (dec_71792a0d).",
+      "estimateMin": 1,
+      "gated": false,
+      "tags": [
         "fix"
       ]
     }
