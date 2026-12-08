@@ -34,6 +34,14 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private retryTimer: any = null;
   private static readonly RETRY_MS = 100;
   private static readonly RETRY_MAX_MS = 3000;
+  /** fu-155: air between a header card's bottom edge and the first relic row (it was 1px). */
+  private static readonly RELIC_ROW_GAP = 12;
+  /**
+   * fu-155: false until the card was placed with its real (measured) size. The card and arrow are drawn invisible
+   * (class "placing") until then, so the first visible frame is already the final position: no visible frame at the
+   * guessed size and no slide when the real size re-places it. Set only outside change detection (open, placement).
+   */
+  tooltipReady = false;
 
   @ViewChild('tooltipBox') set tooltipBox(ref: ElementRef<HTMLElement> | undefined) {
     this.tooltipEl = ref?.nativeElement ?? null;
@@ -60,7 +68,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       this.currentStepIndex = stepIndex;
 
       if (tutorial) {
-        if (opening) this.resetFocusStart();
+        if (opening) { this.tooltipReady = false; this.resetFocusStart(); }
         this.totalSteps = tutorial.steps.length;
         this.currentStep = tutorial.steps[stepIndex];
         this.updateHighlight();
@@ -390,7 +398,9 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       if (row) {
         const rowTop = row.getBoundingClientRect().top;
         const minTop = this.highlightRect.top + this.highlightRect.height + 6;
-        if (p.top + tip.height > rowTop - 1) p.top = Math.max(minTop, Math.min(p.top, rowTop - 1 - tip.height));
+        // fu-155: keep RELIC_ROW_GAP between the card bottom and the row top while the card can still clear the tab.
+        const gap = TutorialOverlayComponent.RELIC_ROW_GAP;
+        if (p.top + tip.height > rowTop - gap) p.top = Math.max(minTop, Math.min(p.top, rowTop - gap - tip.height));
       }
     }
     this.tooltipPosition = { top: p.top, left: p.left };
@@ -420,6 +430,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
     // The card's real size is only known after it renders: re-place once with it.
     this.placedWithDefaultSize = !measured || measured.width === 0;
+    // fu-155: only a placement made with the card's real size may be shown.
+    this.tooltipReady = !this.placedWithDefaultSize;
     // fu-154: a card that exists but has no width is hidden (host display:none below 900px): re-place once, not in a
     // loop; the window resize that shows it again places it.
     if (!measured || (measured.width === 0 && !this.replacing)) this.scheduleMeasure();

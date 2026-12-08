@@ -16,6 +16,7 @@
     @if (spotlightRect && placedSide) {
       <div
         class="pointer-arrow"
+        [class.placing]="!tooltipReady"
         [class.arrow-top]="placedSide === 'bottom'"
         [class.arrow-bottom]="placedSide === 'top'"
         [class.arrow-left]="placedSide === 'right'"
@@ -27,6 +28,7 @@
     }
     <!-- Tooltip box -->
     <div class="tutorial-tooltip" #tooltipBox
+      [class.placing]="!tooltipReady"
       [style.top.px]="tooltipPosition.top"
       [style.left.px]="tooltipPosition.left">
       <!-- Header -->
