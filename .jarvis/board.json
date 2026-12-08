@@ -4025,7 +4025,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged 0ba1ccb (A no repro; B arrow on first card; C step 1 clears the row). Review-fix round (rev_bb453c6f7238-3 major): spec for the header-tooltip tuck above the relic row incl. the 6px minimum. Branch w32/fu-138-fix. Owns also the w32 walk doc/shots.",
+      "notes": "Merged 0ba1ccb (A no repro; B arrow on first card; C step 1 clears the row). Review-fix round (rev_bb453c6f7238-3 major): spec for the header-tooltip tuck above the relic row incl. the 6px minimum. Branch w32/fu-138-fix. Owns also the w32 walk doc/shots. Also fu-143 folded (dec_d9638fbb): stale comment + dead arrow clamp (rev_bb453c6f7238-4).",
       "estimateMin": 40,
       "gated": false,
       "tags": [
@@ -4115,16 +4115,15 @@
     },
     {
       "id": "fu-143",
-      "waveId": "w33",
+      "waveId": "w32",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w32 review: stale comment and dead arrow clamp in the relics tooltip placement",
       "owns": [
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "docs/handoffs/fu-143.md"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "notes": "rev_bb453c6f7238-4 (minor). Suggested: fold into the fu-138 review-fix round (same file).",
+      "notes": "Folded into the fu-138 review-fix round (dec_d9638fbb): rev_bb453c6f7238-4, fix the stale comment and the dead arrow clamp.",
       "estimateMin": 5,
       "gated": false,
       "tags": [
