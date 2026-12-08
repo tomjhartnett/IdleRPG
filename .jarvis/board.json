@@ -4023,9 +4023,9 @@
         "docs/handoffs/w32-ui-walk.md",
         "docs/audit/2026-12/shots/w32-*"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "pm",
-      "notes": "Merged 0ba1ccb, 0e22d04, 0bf5d7d (stale spotlight fixed). w32 walk: relics step 1 at 1920 covers the first card row by 14px in 1 of 2 runs (w32-relics-s1-1920; tooltip y 59 vs 73). Fix round 3 on w32/fu-138-fix3: deterministic placement with a fixed gap.",
+      "notes": "Branch w32/fu-138-fix3 (dd5d743) is parked, kept and not merged. Fix round 3: layout-size measure fixes the run-to-run flicker; the 8px gap at 1920 does not take (touching, -1px) and 2 new specs fail. Question to Jarvis: accept touching with only the layout-size fix, or an Opus round.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
@@ -4085,9 +4085,9 @@
         "docs/handoffs/fu-141.md",
         "docs/audit/2026-12/shots/fu141-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Merged ee205ff, d5d68ed. w32 walk FAIL (w32-log-boss-1366, w32-log-zone-1366): zone/boss banners wrap to 2-3 lines at 1366 and cover the newest visible log line 7-14px. Fix round 3 on w32/fu-141-fix3: keep zone/boss banners single-line or gap the log to the banner bottom +4px.",
+      "notes": "Merged ee205ff, d5d68ed, 5971455 (fix 3: zone/boss banners max 220px at 769-1440px, log gap 56px; 1366 11px clear, 1024 23px, 1920 51px; names clear). Karma 9/9, lint clean (PM).",
       "estimateMin": 30,
       "gated": false,
       "tags": [
