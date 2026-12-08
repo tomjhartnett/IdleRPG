@@ -321,7 +321,7 @@
       "id": "w31",
       "goalId": "g-backlog-dec",
       "index": 32,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w32",
@@ -3951,7 +3951,7 @@
         "src/app/app.component.spec.ts",
         "docs/handoffs/fu-135.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "rev_db1f07d0aa86-3 (minor). Start a real tutorial in app.component.spec.ts and check the first focusable element is still the skip link. Approved dec_32b9ea72 into w31 (no other w31 task owns the spec).",
       "estimateMin": 15,
@@ -3971,7 +3971,7 @@
         "docs/handoffs/fu-136.md",
         "docs/audit/2026-12/shots/fu136-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "w30 walk critique 1 (shot w30-toast-1024). Approved dec_f86930df: move the toast top-right under the header at 900-1100px (not shrink); shots at 900, 1024, 1100.",
       "estimateMin": 30,
@@ -3992,7 +3992,7 @@
         "docs/handoffs/fu-137.md",
         "docs/audit/2026-12/shots/fu137-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "w30 walk critique 2 (shot w30-relics-tut-s1-1366): tooltip hides cards 2-4. Approved dec_f86930df: tooltip below the card row; spec plus shots at 1366 and 1920.",
       "estimateMin": 30,
@@ -4036,7 +4036,7 @@
         "docs/handoffs/fu-139.md",
         "docs/audit/2026-12/shots/fu139-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "Seen in the w30 walk (w30-skip-notut-enter-1366). Banner place from fu-129 (w28). Shots at 1366/1920 with and without the gate banner. Approved dec_f4858419.",
       "estimateMin": 30,
@@ -4055,7 +4055,7 @@
         "karma.conf.js",
         "docs/handoffs/fu-140.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "rev_3af14f2ecaf6-3 (minor). One named constant for the 700 s BALANCE_REPORT timeouts; normal runs unchanged. Other w30 minors are fu-135 and fu-136. Approved dec_b99899c7.",
       "estimateMin": 10,
