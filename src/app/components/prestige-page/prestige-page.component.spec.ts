@@ -127,4 +127,57 @@ describe('PrestigePageComponent', () => {
       });
     });
   });
+
+  describe('keyboard on option cards', () => {
+    const press = (el: Element, key: string) => {
+      const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      el.dispatchEvent(ev);
+      fixture.detectChanges();
+      return ev;
+    };
+    const open = () => {
+      const p = path({ tiers: [[{ id: 'o1', name: 'O1', description: '' }, { id: 'o2', name: 'O2', description: '' }], [], []] });
+      mockPrestigeService.getPaths.and.returnValue([p] as any);
+      mockPrestigeService.getCurrentPath.and.returnValue(p as any);
+      fixture.detectChanges();
+      return Array.from(fixture.nativeElement.querySelectorAll('.option')) as HTMLElement[];
+    };
+
+    it('renders each option card as a focusable button', () => {
+      const cards = open();
+      expect(cards.length).toBe(2);
+      cards.forEach(c => {
+        expect(c.getAttribute('role')).toBe('button');
+        expect(c.tabIndex).toBe(0);
+      });
+    });
+
+    [['Enter', 'Enter'], [' ', 'Space']].forEach(([key, name]) => {
+      it(name + ' on each option card chooses it, same as a click', () => {
+        const cards = open();
+        cards[0].click();
+        expect(mockPrestigeService.chooseOption.calls.allArgs()).toEqual([['a', 0, 'o1']]);
+        mockPrestigeService.chooseOption.calls.reset();
+        press(cards[0], key);
+        press(cards[1], key);
+        expect(mockPrestigeService.chooseOption.calls.allArgs()).toEqual([['a', 0, 'o1'], ['a', 0, 'o2']]);
+      });
+
+      it(name + ' fires once per key press and only Space is default-prevented', () => {
+        const cards = open();
+        const ev = press(cards[0], key);
+        expect(mockPrestigeService.chooseOption).toHaveBeenCalledTimes(1);
+        expect(ev.defaultPrevented).toBe(key === ' ');
+      });
+    });
+
+    it('other keys do nothing', () => {
+      const cards = open();
+      ['a', 'Tab', 'Escape', 'ArrowDown', 'Shift'].forEach(k => {
+        const ev = press(cards[0], k);
+        expect(ev.defaultPrevented).toBeFalse();
+      });
+      expect(mockPrestigeService.chooseOption).not.toHaveBeenCalled();
+    });
+  });
 });
