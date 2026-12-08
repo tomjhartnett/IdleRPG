@@ -3802,9 +3802,9 @@
         "src/app/components/rebirth-preview/rebirth-preview.component.html",
         "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "w28 walk critique 1. Approved dec_58ac1674: spec per dialog state; shots 1366 and 1920. Relic hover moved to fu-130.",
+      "notes": "w28 walk critique 1. Approved dec_58ac1674: spec per dialog state; shots 1366 and 1920. Relic hover moved to fu-130. Merged 6c3ff54: no bug (w28 saw a one-button state); 3 per-state specs, 15/15, bite 4 fail.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
