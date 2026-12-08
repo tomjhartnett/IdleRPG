@@ -4023,7 +4023,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32. Approved dec_f4858419: reproduce first; if no repro, close with a handoff note and no code. Also (folded fu-142, rev_69099a864a6f-6): point the relics-2 tooltip arrow at the first card on wide rows.",
+      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32. Approved dec_f4858419: reproduce first; if no repro, close with a handoff note and no code. Also (folded fu-142, rev_69099a864a6f-6): point the relics-2 tooltip arrow at the first card on wide rows. Also (w31 walk critique 3, Jarvis): relics step 1 tooltip clips the first row by 14px at 1920.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
