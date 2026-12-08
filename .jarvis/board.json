@@ -345,7 +345,7 @@
       "id": "w35",
       "goalId": "g-backlog-dec",
       "index": 36,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4304,7 +4304,7 @@
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "rev_5c7fff4897b1-1/-2 (minor, w34 review pass, score 83). Approved dec_c99367a8 into w35 (no owns overlap; needs no quiet machine). Lane w35/fu-150 from wave/w34, merged into wave/w35 when it is cut."
+      "notes": "rev_5c7fff4897b1-1/-2 (minor, w34 review pass, score 83). Approved dec_c99367a8 into w35 (no owns overlap; needs no quiet machine). Lane w35/fu-150 from wave/w35 (cut from the w34 resume 760d71c), slot-5."
     }
   ]
 }
