@@ -74,13 +74,22 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * fu-145: Tab continues from wherever focus last was, so a tutorial opened after a click on the page put the
-   * overlay's buttons (not the page's "Skip to content" link) first. Release focus and move the sequential
-   * focus start to the top of the document, so the skip link is the first Tab stop again.
+   * fu-145: Tab continues from Chrome's "sequential focus navigation starting point", which a mouse click on the
+   * page sets to the clicked node (blur and selection collapse do not move it). So a tutorial opened after a click
+   * put the next Tab on the page control after the click, not the "Skip to content" link. Release focus, then focus
+   * a throwaway zero-size sentinel at the very start of <body> and remove it: the starting point stays at the top of
+   * the document, so the skip link (the first tabbable) is the first Tab stop again. Nothing is shown.
    */
   private resetFocusStart(): void {
     const active = document.activeElement as HTMLElement | null;
     if (active && active !== document.body) active.blur();
+    const sentinel = document.createElement('span');
+    sentinel.tabIndex = -1;
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;outline:none;';
+    document.body.insertBefore(sentinel, document.body.firstChild);
+    sentinel.focus({ preventScroll: true });
+    sentinel.remove();
     document.getSelection()?.collapse(document.body, 0);
   }
 
