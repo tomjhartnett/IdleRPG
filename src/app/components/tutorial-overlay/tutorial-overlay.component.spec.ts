@@ -253,6 +253,9 @@ describe('TutorialOverlayComponent step flow', () => {
     }));
 
     describe('header tooltip tuck above the first relic row (fu-138)', () => {
+      let added: HTMLElement[] = [];
+      afterEach(() => { added.forEach(n => n.remove()); added = []; });
+
       const setup = (cardTopFor: (tipTop: number, tipH: number) => number) => {
         const header = document.createElement('app-header');
         header.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:60px;display:block';
@@ -266,8 +269,14 @@ describe('TutorialOverlayComponent step flow', () => {
         const list = document.createElement('div');
         list.className = 'relic-list';
         list.appendChild(card);
+        // The step-flow harness has no template, so give the component a real sized card to measure.
+        const tipBox = document.createElement('div');
+        tipBox.style.cssText = 'position:fixed;top:0;left:0;width:400px;height:200px;visibility:hidden';
         document.body.appendChild(header);
         document.body.appendChild(list);
+        document.body.appendChild(tipBox);
+        added.push(header, list, tipBox);
+        (cmp as any).tooltipEl = tipBox;
         const t = makeTutorial();
         t.steps[0].targetElement = '#hdr-tuck-fu138';
         tutorial$.next(t);
@@ -282,25 +291,15 @@ describe('TutorialOverlayComponent step flow', () => {
 
       it('tucks the card above the first relic card so it covers none of it', fakeAsync(() => {
         const s = setup((top, h) => top + h - 10);
-        try {
-          expect(cmp.placedSide).toBe('bottom');
-          const cardTop = s.card.getBoundingClientRect().top;
-          expect(cmp.tooltipPosition.top + s.tipH).toBeLessThanOrEqual(cardTop - 1);
-          expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(s.btnBottom + 6);
-        } finally {
-          s.header.remove();
-          s.list.remove();
-        }
+        expect(cmp.placedSide).toBe('bottom');
+        const cardTop = s.card.getBoundingClientRect().top;
+        expect(cmp.tooltipPosition.top + s.tipH).toBeLessThanOrEqual(cardTop - 1);
+        expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(s.btnBottom + 6);
       }));
 
       it('never tucks closer than 6px to the button, even if the row is nearer', fakeAsync(() => {
         const s = setup(() => 60);
-        try {
-          expect(cmp.tooltipPosition.top).toBe(s.btnBottom + 6);
-        } finally {
-          s.header.remove();
-          s.list.remove();
-        }
+        expect(cmp.tooltipPosition.top).toBe(s.btnBottom + 6);
       }));
     });
 
