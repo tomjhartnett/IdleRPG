@@ -3864,11 +3864,12 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/services/tutorial.service.ts",
         "docs/handoffs/fu-134.md",
-        "docs/audit/2026-12/shots/fu134-*"
+        "docs/audit/2026-12/shots/fu134-*",
+        "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "w29 walk critique 1-3. Approved dec_5f632c66 into w30 (no overlap with fu-133, fu-118). Tests via app.component.spec.ts only. Browser check 1366 and 1920.",
+      "notes": "Branch w30/fu-134 (3611576): fix round adds .relic-list .relic-card to the tutorial.service.spec allow-list (owns + spec, dec_9496e10a), then merge.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
@@ -3878,7 +3879,7 @@
       ]
     },
     {
-      "id": "combined-dc10-fu117-check",
+      "id": "combined-dc10-fu117",
       "waveId": "w29",
       "title": "Scratch check branch check/combined-dc10-fu117 (parked, kept, not merged)",
       "owns": [
@@ -3886,7 +3887,7 @@
       ],
       "status": "parked",
       "proposedBy": "pm",
-      "notes": "Scratch merge of dc-10 and fu-117 used only for a combined check in w26. Its work reached wave/w26 through the dc-10 and fu-117 lanes. Kept, not deleted: deleting needs the owner.",
+      "notes": "Branch check/combined-dc10-fu117 (42241be) is parked, kept and not merged. Scratch merge of dc-10 and fu-117 used only for a combined check in w26. Its work reached wave/w26 through the dc-10 and fu-117 lanes. Kept, not deleted: deleting needs the owner.",
       "goalId": "g-backlog-dec",
       "estimateMin": 1,
       "gated": false,
@@ -3895,7 +3896,7 @@
       ]
     },
     {
-      "id": "dc10-old-templates-check",
+      "id": "dc10-old-templates",
       "waveId": "w29",
       "title": "Scratch check branch check/dc10-old-templates (parked, kept, not merged)",
       "owns": [
@@ -3903,7 +3904,7 @@
       ],
       "status": "parked",
       "proposedBy": "pm",
-      "notes": "Scratch: dc-10 specs on the pre-fix templates, for an optional bite-proof gate that was dropped. Never merge. Kept, not deleted: deleting needs the owner.",
+      "notes": "Branch check/dc10-old-templates (4d09d37) is parked, kept and not merged. Scratch: dc-10 specs on the pre-fix templates, for an optional bite-proof gate that was dropped. Never merge. Kept, not deleted: deleting needs the owner.",
       "goalId": "g-backlog-dec",
       "estimateMin": 1,
       "gated": false,
@@ -3912,7 +3913,7 @@
       ]
     },
     {
-      "id": "w29-walk-branch",
+      "id": "walk",
       "waveId": "w29",
       "title": "Walk branch w29/walk (parked, kept, not merged)",
       "owns": [
@@ -3920,7 +3921,7 @@
       ],
       "status": "parked",
       "proposedBy": "pm",
-      "notes": "Its one commit 9ff4203 (w29 walk doc + shots) is on wave/w29 as the cherry-pick 5e3b52f, so it holds no unmerged work. Kept, not deleted: deleting needs the owner.",
+      "notes": "Branch w29/walk (9ff4203) is parked, kept and not merged. Its one commit 9ff4203 (w29 walk doc + shots) is on wave/w29 as the cherry-pick 5e3b52f, so it holds no unmerged work. Kept, not deleted: deleting needs the owner.",
       "goalId": "g-backlog-dec",
       "estimateMin": 1,
       "gated": false,
