@@ -4224,7 +4224,7 @@
       "id": "fu-147",
       "waveId": "w34",
       "goalId": "g-backlog-dec",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-145"
@@ -4246,7 +4246,7 @@
         "tests"
       ],
       "estimateMin": 50,
-      "notes": "w33 walk critique 2 and 3 (fu-145 handoff): Tab reached the Auto-discard checkbox behind the overlay and Enter there closed the tutorial; the key probe could not read the step counter. Approved dec_a39996f4 with fu-148 folded in; w34 after w33. Plus dec_8abb3794: rev_9f505859e5b5-5 (spec tall/narrow gated rows), -6 (spec Relics steps set rowGroup), -7 (spec spacing)."
+      "notes": "Merged 89a98b5: Tab/Shift+Tab cycle only the skip link and the card buttons while a tutorial is open; Enter on any control is left to it (a single-step tutorial closed on a checkbox Enter); data-testid on the step counter; specs for rev_9f505859e5b5-5/-6/-7. Karma 80/84, two bite proofs, lint, Chrome 1366/1920 (PM). dec_a39996f4, dec_8abb3794."
     },
     {
       "id": "fu-148",
