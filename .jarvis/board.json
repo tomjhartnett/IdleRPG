@@ -3761,9 +3761,9 @@
         "src/app/app.component.ts",
         "src/app/app.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "w27 walk critique points 2, 4-7, 9 (docs/handoffs/w27-ui-walk.md). After fu-127, fu-128 (owns overlap). Approved dec_cd80c462: one lane, shots 1366+1920 per fix, WCAG AA (4.5:1 text, 3:1 controls). + relic card hover (dec_58ac1674). Fixes 1-6 f4579ba; owns + app.component.ts/spec for skip link (Jarvis).",
+      "notes": "w27 walk critique points 2, 4-7, 9 (docs/handoffs/w27-ui-walk.md). After fu-127, fu-128 (owns overlap). Approved dec_cd80c462: one lane, shots 1366+1920 per fix, WCAG AA (4.5:1 text, 3:1 controls). + relic card hover (dec_58ac1674). Fixes 1-6 f4579ba; owns + app.component.ts/spec for skip link (Jarvis). Merged 6ce05e7 (lint, 122/122 + app 16/16; skip-link bite unproven: Karma hung).",
       "goalId": "g-backlog-dec",
       "estimateMin": 60,
       "gated": false,
@@ -3783,9 +3783,9 @@
         "src/app/components/combat-display/combat-display.component.css",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "review findings rev_6e0b66ed9c75-6..8 (minor). Approved dec_03a97518: stack gate + level-up banners when both show; shots 1366 and 1920.",
+      "notes": "review findings rev_6e0b66ed9c75-6..8 (minor). Approved dec_03a97518: stack gate + level-up banners when both show; shots 1366 and 1920. Merged bb31532 (lint, 34/34; stacked, no overlap 1366/1920).",
       "goalId": "g-backlog-dec",
       "estimateMin": 25,
       "gated": false,
@@ -3802,7 +3802,7 @@
         "src/app/components/rebirth-preview/rebirth-preview.component.html",
         "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "notes": "w28 walk critique 1. Approved dec_58ac1674: spec per dialog state; shots 1366 and 1920. Relic hover moved to fu-130.",
       "goalId": "g-backlog-dec",
