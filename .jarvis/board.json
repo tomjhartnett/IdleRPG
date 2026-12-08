@@ -3832,6 +3832,28 @@
       "tags": [
         "tech-debt"
       ]
+    },
+    {
+      "id": "fu-134",
+      "waveId": "w30",
+      "title": "Skip link works while a tutorial is open and is the first Tab stop; Relics tutorial step 2 spotlight narrower",
+      "owns": [
+        "src/app/app.component.ts",
+        "src/app/app.component.html",
+        "src/app/app.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/services/tutorial.service.ts"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "w29 walk critique 1-3. Approved dec_5f632c66 into w30 (no overlap with fu-133, fu-118). Tests via app.component.spec.ts only. Browser check 1366 and 1920.",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 45,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
+      ]
     }
   ]
 }
