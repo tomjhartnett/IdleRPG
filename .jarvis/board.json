@@ -3757,11 +3757,13 @@
         "src/app/components/set-conversion/set-conversion.component.css",
         "src/app/app.component.html",
         "src/app/app.component.css",
-        "src/styles.css"
+        "src/styles.css",
+        "src/app/app.component.ts",
+        "src/app/app.component.spec.ts"
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "w27 walk critique points 2, 4-7, 9 (docs/handoffs/w27-ui-walk.md). After fu-127, fu-128 (owns overlap). Approved dec_cd80c462: one lane, shots 1366+1920 per fix, WCAG AA (4.5:1 text, 3:1 controls). + relic card hover (dec_58ac1674).",
+      "notes": "w27 walk critique points 2, 4-7, 9 (docs/handoffs/w27-ui-walk.md). After fu-127, fu-128 (owns overlap). Approved dec_cd80c462: one lane, shots 1366+1920 per fix, WCAG AA (4.5:1 text, 3:1 controls). + relic card hover (dec_58ac1674). Fixes 1-6 f4579ba; owns + app.component.ts/spec for skip link (Jarvis).",
       "goalId": "g-backlog-dec",
       "estimateMin": 60,
       "gated": false,
