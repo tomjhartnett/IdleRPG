@@ -3951,9 +3951,9 @@
         "src/app/app.component.spec.ts",
         "docs/handoffs/fu-135.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "rev_db1f07d0aa86-3 (minor). Start a real tutorial in app.component.spec.ts and check the first focusable element is still the skip link. Approved dec_32b9ea72 into w31 (no other w31 task owns the spec).",
+      "notes": "Merged 7b195a3: skip-link spec opens a real tutorial (real TutorialService + overlay) and checks the skip link stays first. Approved dec_32b9ea72 (rev_db1f07d0aa86-3 / rev_3af14f2ecaf6-2).",
       "estimateMin": 15,
       "gated": false,
       "tags": [
@@ -3992,9 +3992,9 @@
         "docs/handoffs/fu-137.md",
         "docs/audit/2026-12/shots/fu137-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "w30 walk critique 2 (shot w30-relics-tut-s1-1366): tooltip hides cards 2-4. Approved dec_f86930df: tooltip below the card row; spec plus shots at 1366 and 1920.",
+      "notes": "Merged 7b195a3: relics-2 tooltip goes below the first card row (overlay relicRowBox, bottom placement); measured 0 overlap with 4 cards at 1366 and 7 at 1920, tooltip in viewport; spec. Approved dec_f86930df.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
@@ -4055,9 +4055,9 @@
         "karma.conf.js",
         "docs/handoffs/fu-140.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "rev_3af14f2ecaf6-3 (minor). One named constant for the 700 s BALANCE_REPORT timeouts; normal runs unchanged. Other w30 minors are fu-135 and fu-136. Approved dec_b99899c7.",
+      "notes": "Merged 7b195a3: one balanceReport flag and BALANCE_TIMEOUT_MS constant in karma.conf.js; normal 300000/60000/120000 unchanged. Approved dec_b99899c7 (rev_3af14f2ecaf6-3).",
       "estimateMin": 10,
       "gated": false,
       "tags": [
