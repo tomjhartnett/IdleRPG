@@ -43,7 +43,7 @@
         <p>{{ currentStep.description }}</p>
       </div>
       <!-- Actions -->
-      <div class="tooltip-actions">
+      <div class="tooltip-actions" [class.confirming]="confirmingSkipAll">
         @if (canGoPrevious) {
           <button
             class="btn-secondary"

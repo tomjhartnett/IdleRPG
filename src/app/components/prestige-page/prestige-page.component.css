@@ -44,7 +44,9 @@
 }
 
 .path-select { cursor: pointer; }
-.path-select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* fu-130: white ring, 12.5:1 on the card #283544 (the old --primary ring was about 1.5:1) */
+.path-select:focus-visible,
+.option:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* Hover effect only while the pointer is over the interactive inner element */
 .path-card:has(.path-select:hover) {

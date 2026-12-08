@@ -86,7 +86,11 @@
   border-radius: var(--border-radius);
   box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--primary-rgb), 0.5);
   padding: var(--spacing-md);
-  max-width: min(420px, calc(100vw - 16px));
+  /* fu-130: one fixed width for every step. The placement code measures the previous card's width when a
+     step changes, so a card that grew (4 buttons) was placed with a stale width and overlapped its target. */
+  width: min(460px, calc(100vw - 16px));
+  box-sizing: border-box;
+  max-width: min(460px, calc(100vw - 16px));
   min-width: min(300px, calc(100vw - 16px));
   max-height: calc(100vh - 16px);
   overflow-y: auto;
@@ -159,12 +163,17 @@
   display: flex;
   gap: var(--spacing-sm);
   justify-content: flex-end;
-  flex-wrap: wrap;
+  /* fu-130: one line, primary last (right). Wrap only while the Skip All confirmation is showing. */
+  flex-wrap: nowrap;
   margin-bottom: var(--spacing-xs);
 }
 
+.tooltip-actions.confirming {
+  flex-wrap: wrap;
+}
+
 .tooltip-actions button {
-  padding: var(--spacing-xs) var(--spacing-md);
+  padding: var(--spacing-xs) 10px;
   border: none;
   border-radius: var(--border-radius-sm);
   font-size: 14px;

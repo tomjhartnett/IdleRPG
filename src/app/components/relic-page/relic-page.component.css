@@ -45,7 +45,16 @@
 /* Only the inner select control is interactive, so only it shows the pointer */
 .relic-select { cursor: pointer; }
 .relic-card.ascended .relic-select { cursor: default; }
-.relic-select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* fu-130: white ring, 15.9:1 on the card #222 */
+.relic-select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* fu-130: hover feedback like prestige, driven by the interactive inner element (not on ascended cards) */
+.relic-card { transition: border-color 0.2s, transform 0.2s, background 0.2s, box-shadow 0.2s; }
+.relic-card:not(.ascended):has(.relic-select:hover) {
+  transform: translateY(-3px);
+  background: #2f3b4c;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+.relic-card:not(.ascended):not(.equipped):has(.relic-select:hover) { border-color: #9ca3af; }
 .relic-card.equipped { border-color: #4fc75d; }
 .relic-card.ascended { opacity: 0.75; cursor: default; border-color: gold; }
 .relic-card.idle { border-style: dashed; }

@@ -143,6 +143,52 @@ describe('AppComponent banners and saves', () => {
   });
 });
 
+describe('AppComponent skip link', () => {
+  let fixture: ComponentFixture<AppComponent>;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [RouterTestingModule],
+      declarations: [AppComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        { provide: PlayerManagementService, useValue: { setVault: { mastery: {} } } },
+        { provide: CombatManagerService, useValue: { setSpeed: () => {}, showPercents: false } },
+        { provide: GameSaveService, useValue: { saveError$: new Subject(), conflict$: new Subject() } },
+        { provide: SaveSlotManagerService, useValue: {
+          requestSaveCurrentSlot: () => {}, flushCurrentSlot: () => {}, getCurrentSlotValue: () => 1,
+          getSettingsValue: () => ({ showPercents: false, fastModeOn: false }),
+          getSettings: () => of({ showPercents: false, fastModeOn: false }) } },
+        { provide: TutorialService, useValue: { getPageNavigation: () => new Subject(), stopActiveTutorial: () => {} } },
+        { provide: OfflineProgressService, useValue: { stop: () => {}, start: () => {}, claim: () => null } }
+      ]
+    });
+    fixture = TestBed.createComponent(AppComponent);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    // ngOnInit routes to the menu (inGame false); enter the game afterwards.
+    fixture.componentInstance.inGame = true;
+    fixture.detectChanges();
+  });
+
+  afterEach(() => { fixture.nativeElement.remove(); fixture.destroy(); });
+
+  it('is the first focusable element', () => {
+    const first = fixture.nativeElement.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])');
+    expect(first.getAttribute('data-test')).toBe('skip-link');
+  });
+
+  it('click focuses main and leaves the hash unchanged', () => {
+    const before = location.hash;
+    const link = fixture.nativeElement.querySelector('[data-test=skip-link]') as HTMLElement;
+    const ev = new MouseEvent('click', { bubbles: true, cancelable: true });
+    link.dispatchEvent(ev);
+    expect(ev.defaultPrevented).toBeTrue();
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#main-content'));
+    expect(location.hash).toBe(before);
+  });
+});
+
 describe('AppComponent tooltip safety net', () => {
   let fixture: ComponentFixture<AppComponent>;
   let comp: AppComponent;
