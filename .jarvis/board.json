@@ -4112,6 +4112,24 @@
         "tech-debt",
         "ui"
       ]
+    },
+    {
+      "id": "fu-143",
+      "waveId": "w33",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w32 review: stale comment and dead arrow clamp in the relics tooltip placement",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "docs/handoffs/fu-143.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "rev_bb453c6f7238-4 (minor). Suggested: fold into the fu-138 review-fix round (same file).",
+      "estimateMin": 5,
+      "gated": false,
+      "tags": [
+        "tech-debt"
+      ]
     }
   ]
 }
