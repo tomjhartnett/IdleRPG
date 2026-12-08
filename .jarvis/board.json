@@ -3990,7 +3990,9 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "docs/handoffs/fu-137.md",
-        "docs/audit/2026-12/shots/fu137-*"
+        "docs/audit/2026-12/shots/fu137-*",
+        "docs/handoffs/w31-ui-walk.md",
+        "docs/audit/2026-12/shots/w31-*"
       ],
       "status": "done",
       "proposedBy": "pm",
