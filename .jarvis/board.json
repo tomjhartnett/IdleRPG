@@ -4023,9 +4023,9 @@
         "docs/handoffs/w32-ui-walk.md",
         "docs/audit/2026-12/shots/w32-*"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged 0ba1ccb, 0e22d04, 0bf5d7d. Stale spotlight reproduced (Tab + Space on a header button) and fixed: a MutationObserver while a tutorial is open recomputes or hides the spotlight when the target changes (rev_4225754a087b-1). Relics arrow and step 1 fixes; tuck specs. Karma 70/70 twice, bite-proven, lint clean.",
+      "notes": "Merged 0ba1ccb, 0e22d04, 0bf5d7d (stale spotlight fixed). w32 walk: relics step 1 at 1920 covers the first card row by 14px in 1 of 2 runs (w32-relics-s1-1920; tooltip y 59 vs 73). Fix round 3 on w32/fu-138-fix3: deterministic placement with a fixed gap.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
@@ -4085,9 +4085,9 @@
         "docs/handoffs/fu-141.md",
         "docs/audit/2026-12/shots/fu141-*"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged ee205ff and d5d68ed (review fix rev_bb453c6f7238-1/-2: gated rows 280/112, 318/150 at min-height 900, auto at max-width 1100). Verified: no panel/filter overlap, filter height unchanged by the gate at 1366/1920/1024, names clear 9-45px. Karma 9/9, lint clean.",
+      "notes": "Merged ee205ff, d5d68ed. w32 walk FAIL (w32-log-boss-1366, w32-log-zone-1366): zone/boss banners wrap to 2-3 lines at 1366 and cover the newest visible log line 7-14px. Fix round 3 on w32/fu-141-fix3: keep zone/boss banners single-line or gap the log to the banner bottom +4px.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
@@ -4148,6 +4148,28 @@
       "tags": [
         "tech-debt",
         "tests"
+      ]
+    },
+    {
+      "id": "fu-145",
+      "waveId": "w33",
+      "goalId": "g-backlog-dec",
+      "title": "Skip link is not the first Tab stop while a tutorial is open",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "docs/handoffs/fu-145.md",
+        "docs/audit/2026-12/shots/fu145-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "w32 walk critique 3 (w32-skip-tut-focus-1366/1920): with a tutorial open the first Tab lands on Skip Tutorial; Enter ends the tutorial.",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
       ]
     }
   ]
