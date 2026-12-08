@@ -4142,7 +4142,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "rev_4225754a087b-2/-3 (minor). Approved dec_c83a4e10 into w33; starts once w32 is gated.",
+      "notes": "rev_4225754a087b-2/-3 (minor). Approved dec_c83a4e10 into w33; starts once w32 is gated. Plus dec_db811ff0: rev_c3704090907b-1 (fix the 32px comment: 50px banner, 56px gap) and -2 (spec for gated row heights and per-banner log gaps).",
       "estimateMin": 20,
       "gated": false,
       "tags": [
@@ -4164,7 +4164,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "w32 walk critique 3 (w32-skip-tut-focus-1366/1920): with a tutorial open the first Tab lands on Skip Tutorial; Enter ends the tutorial. Approved dec_e81f71de into w33: prefer making the page skip link reachable first over a second skip stop in the card, unless the cause makes that wrong (say which in the handoff).",
+      "notes": "w32 walk critique 3 (w32-skip-tut-focus-1366/1920): with a tutorial open the first Tab lands on Skip Tutorial; Enter ends the tutorial. Approved dec_e81f71de into w33: prefer making the page skip link reachable first over a second skip stop in the card, unless the cause makes that wrong (say which in the handoff). Plus dec_db811ff0: rev_c3704090907b-3 (relic-list selector moves into the Relics step config).",
       "estimateMin": 30,
       "gated": false,
       "tags": [
@@ -4195,25 +4195,17 @@
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w32 review: stale banner comment, gated-row test, relic selector out of the generic overlay",
       "owns": [
-        "src/app/components/combat-display/combat-display.component.css",
-        "src/app/components/combat-display/combat-display.component.spec.ts",
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "docs/handoffs/fu-146.md"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "after": [
-        "fu-144",
-        "fu-145"
-      ],
       "tags": [
         "tech-debt",
         "tests"
       ],
       "estimateMin": 30,
       "gated": true,
-      "notes": "rev_c3704090907b-1/-2/-3 (minor, w32 review pass, score 77). Owns overlap fu-144 and fu-145, so it runs after them."
+      "notes": "Folded by Jarvis (dec_db811ff0): rev_c3704090907b-1/-2 into fu-144, rev_c3704090907b-3 into fu-145; no owns change."
     }
   ]
 }
