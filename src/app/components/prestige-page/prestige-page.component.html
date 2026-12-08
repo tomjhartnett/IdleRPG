@@ -48,7 +48,11 @@
   @if (!current) {
     <div class="path-selection">
       @for (p of paths; track trackById($index, p)) {
-        <div class="path-card" role="button" tabindex="0" (click)="selectPath(p.id)" (keydown.enter)="$event.target === $event.currentTarget ? selectPath(p.id) : null; true" (keydown.space)="$event.target === $event.currentTarget ? $event.preventDefault() : null; $event.target === $event.currentTarget ? selectPath(p.id) : null; true">
+        <div class="path-card">
+          <div class="path-select" role="button" tabindex="0"
+            (click)="selectPath(p.id)"
+            (keydown.enter)="selectPath(p.id)"
+            (keydown.space)="$event.preventDefault(); selectPath(p.id)">
           <h3>{{ p.name }}</h3>
           <p>{{ p.description }}</p>
           <div class="path-progress">
@@ -67,12 +71,13 @@
               }
             </div>
           }
-          <button class="unlock-btn" (click)="unlockTier(p.id); $event.stopPropagation()"
+          </div>
+          </div>
+          <button class="unlock-btn" (click)="unlockTier(p.id)"
             [disabled]="p.tierIndex >= 3 || availableXP < p.xpToNext">
             {{ p.tierIndex >= 3 ? 'Maxed' : 'Unlock Next (' + (p.xpToNext | compactNumber:1:true) + ' XP)' }}
           </button>
         </div>
-      </div>
     }
   </div>
 }
