@@ -178,6 +178,13 @@ describe('AppComponent skip link', () => {
     expect(first.getAttribute('data-test')).toBe('skip-link');
   });
 
+  it('is still first when a tutorial overlay with focusable controls is open', () => {
+    const overlay = fixture.nativeElement.querySelector('app-tutorial-overlay') as HTMLElement;
+    overlay.innerHTML = '<button type="button">Next</button><button type="button">Skip</button>';
+    const first = fixture.nativeElement.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])');
+    expect(first.getAttribute('data-test')).toBe('skip-link');
+  });
+
   it('click focuses main and leaves the hash unchanged', () => {
     const before = location.hash;
     const link = fixture.nativeElement.querySelector('[data-test=skip-link]') as HTMLElement;

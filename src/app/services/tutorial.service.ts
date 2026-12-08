@@ -132,7 +132,7 @@ export class TutorialService implements OnDestroy {
           id: 'relics-2',
           title: 'Equip a Relic',
           description: 'Only ONE relic can be equipped at a time. Choose wisely!',
-          targetElement: '.relic-list'
+          targetElement: '.relic-list .relic-card'
         },
         {
           id: 'relics-3',

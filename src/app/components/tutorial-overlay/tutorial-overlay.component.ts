@@ -89,6 +89,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.enter', ['$event'])
   onEnterKey(event: Event): void {
+    // fu-134: Enter on the skip link (or any link) must activate it; preventDefault here cancelled the click.
+    if ((event.target as HTMLElement | null)?.closest?.('a[href]')) { return; }
     if (this.currentTutorial) {
       event.preventDefault();
       this.next();
