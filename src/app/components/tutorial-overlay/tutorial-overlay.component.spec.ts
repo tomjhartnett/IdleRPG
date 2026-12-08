@@ -345,6 +345,24 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    it('does not repeat the re-place timer while the card stays hidden (fu-154)', fakeAsync(() => {
+      const tipBox = document.createElement('div');
+      tipBox.style.cssText = 'display:none;width:460px;height:200px';
+      document.body.appendChild(tipBox);
+      try {
+        tutorial$.next(makeTutorial());
+        tick(1);
+        cmp.tooltipBox = { nativeElement: tipBox } as any;
+        const spy = spyOn<any>(cmp, 'calculateTooltipPosition').and.callThrough();
+        tick(1);
+        tick(50);
+        tick(500);
+        expect(spy.calls.count()).toBeLessThanOrEqual(1);
+      } finally {
+        tipBox.remove();
+      }
+    }));
+
     it('re-places a card that renders after the step was placed, keeping 12px from the spotlight (fu-153)', fakeAsync(() => {
       const target = document.createElement('div');
       // Right edge near the viewport edge, so the card goes to the left of the target.
@@ -580,6 +598,26 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     for (let i = 0; i < 6; i++) { expect(press('Tab').defaultPrevented).toBeTrue(); seen.push(focusedLabel()); }
     // fu-151: the primary button is the first card stop after the skip link; the rest follow in visual order.
     expect(seen).toEqual(['SKIP', 'Next →', 'Skip Tutorial', 'Skip All', 'SKIP', 'Next →']);
+  });
+
+  it('Escape, Shift+Escape and Enter stand down while another aria-modal dialog is open (fu-154)', () => {
+    open(2);
+    const dlg = document.createElement('div');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.style.cssText = 'position:fixed;top:0;left:0;width:100px;height:100px';
+    document.body.appendChild(dlg);
+    try {
+      press('Escape');
+      press('Escape', { shiftKey: true });
+      press('Enter');
+      expect(service.skipTutorial).not.toHaveBeenCalled();
+      expect(service.skipAllTutorials).not.toHaveBeenCalled();
+      expect(service.nextStep).not.toHaveBeenCalled();
+    } finally {
+      dlg.remove();
+    }
+    press('Enter');
+    expect(service.nextStep).toHaveBeenCalled();
   });
 
   it('Shift+Tab cycles backwards through the same stops', () => {
