@@ -609,7 +609,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     try {
       press('Escape');
       press('Escape', { shiftKey: true });
-      expect(cmp.confirmingSkipAll).toBeFalse();
+      expect(fx.componentInstance.confirmingSkipAll).toBeFalse();
       press('Escape', { shiftKey: true });
       press('Enter');
       expect(service.skipTutorial).not.toHaveBeenCalled();
