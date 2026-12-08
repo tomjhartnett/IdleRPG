@@ -4302,14 +4302,16 @@
         "docs/handoffs/fu-151.md",
         "docs/handoffs/fu-153.md",
         "docs/audit/2026-12/shots/fu151-*",
-        "docs/audit/2026-12/shots/fu153-*"
+        "docs/audit/2026-12/shots/fu153-*",
+        "src/app/components/tutorial-overlay/tutorial-placement.ts",
+        "src/app/components/tutorial-overlay/tutorial-placement.spec.ts"
       ],
       "tags": [
         "ui",
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "Part 1 merged bb2f48d (rev_5c7fff4897b1-1/-2: Tab trap stands down for another aria-modal dialog; dead fallback; Karma 68/68, bite, lint). Part 2 fu-151 (Got it/Next first in the Tab order) and fu-153 (12px gap beside a target) running on w35/fu-151-153 (dec_96158d50)."
+      "notes": "Part 1 merged bb2f48d (rev_5c7fff4897b1-1/-2: Tab trap stands down for another aria-modal dialog; dead fallback; Karma 68/68, bite, lint). Part 2 fu-151 (Got it/Next first in the Tab order) and fu-153 (12px gap beside a target) running on w35/fu-151-153 (dec_96158d50); owns + tutorial-placement.ts/.spec.ts (dec_8aecd77a)."
     },
     {
       "id": "fu-151",
