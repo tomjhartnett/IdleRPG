@@ -9,8 +9,8 @@
   min-width: 0;
 }
 
-/* Anchored to the container bottom (over the filter row) so it never reaches the name heads or the log at any card height */
-/* fu-82 (AUD-S2): sits above the filter row (over the log), so it hides neither the priority controls nor the name heads */
+/* Below 769px: anchored to the container bottom (fu-82, AUD-S2: sits above the filter row, over the log), so it hides neither the priority controls nor the name heads.
+   From 769px up the min-width: 769px block at the end moves it to the top of the panel row (and below the gate banner when that shows). */
 .fx-banner { position: absolute; bottom: 96px; left: 0; right: 0; z-index: 10; pointer-events: none; }
 
 .gate-banner {
@@ -201,4 +201,7 @@ app-floating-text { display: flex; justify-content: center; }
 /* fu-129: from 769px up the banner is anchored to the TOP of the panel row (grid row 1, so any row height works), centred and capped to about the log column width (1.3fr of 3.3fr). The log is column-reverse (newest lines at the bottom), so the top covers only the oldest faded lines; the log column has no name head, so names, bars, portraits and the filter row stay clear. */
 @media (min-width: 769px) {
   .fx-banner { grid-row: 1; grid-column: 1; top: 4px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 36%; }
+  /* fu-131: the gate banner (z-index 9) sits at the same top spot; when it shows, the level-up banner stacks just below it
+     (gate banner height = 24px icon + 2x4px padding + 2x1px border = 34px, from top 4px, plus a 4px gap). */
+  .combat-display-container:has(.gate-banner) .fx-banner { top: 42px; }
 }
