@@ -3528,11 +3528,12 @@
         "src/app/components/relic-page/relic-page.component.html",
         "src/app/services/save-load.service.ts",
         "src/app/services/save-load.service.spec.ts",
-        "src/app/components/relic-page/relic-page.component.spec.ts"
+        "src/app/components/relic-page/relic-page.component.spec.ts",
+        "src/app/components/prestige-page/prestige-page.component.spec.ts"
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27. + rev_92c840349e0e-1..9 (fu-123 folded in, dec_44a596a6).",
+      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27. + rev_92c840349e0e-1..9 (fu-123 folded in, dec_44a596a6). 04a4d65; owns + prestige spec for path-card split (dec_415d7285).",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
