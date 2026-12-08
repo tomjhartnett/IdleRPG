@@ -345,6 +345,33 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    it('re-places a card that renders after the step was placed, keeping 12px from the spotlight (fu-153)', fakeAsync(() => {
+      const target = document.createElement('div');
+      // Right edge near the viewport edge, so the card goes to the left of the target.
+      const left = 500;
+      target.style.cssText = `position:fixed;top:200px;left:${left}px;width:${window.innerWidth - left - 20}px;height:100px`;
+      const tipBox = document.createElement('div');
+      tipBox.style.cssText = 'position:fixed;top:0;left:0;width:460px;height:200px;visibility:hidden';
+      target.id = 'fu153-target';
+      document.body.appendChild(target);
+      document.body.appendChild(tipBox);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '#fu153-target';
+        tutorial$.next(t);
+        tick(1); // placed with the default 420px card: no card in the DOM yet
+        expect(cmp.placedSide).toBe('left');
+        // The card renders now (460px wide): the view query hands it to the component.
+        cmp.tooltipBox = { nativeElement: tipBox } as any;
+        tick(1);
+        const gap = target.getBoundingClientRect().left - (cmp.tooltipPosition.left + tipBox.offsetWidth);
+        expect(gap).toBeGreaterThanOrEqual(12);
+      } finally {
+        target.remove();
+        tipBox.remove();
+      }
+    }));
+
     describe('header tooltip tuck above the first relic row (fu-138)', () => {
       let added: HTMLElement[] = [];
       afterEach(() => { added.forEach(n => n.remove()); added = []; });

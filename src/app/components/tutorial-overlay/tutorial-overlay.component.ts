@@ -37,7 +37,12 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   @ViewChild('tooltipBox') set tooltipBox(ref: ElementRef<HTMLElement> | undefined) {
     this.tooltipEl = ref?.nativeElement ?? null;
+    // fu-153: the card can render after the step was placed (the placement ran with the default size, and the
+    // re-measure timer fired before the card existed, so it found no card and gave up). Place again now it exists.
+    if (this.tooltipEl && this.placedWithDefaultSize && this.currentStep) this.scheduleMeasure();
   }
+  /** True while the last placement used the guessed card size because the card was not rendered yet. */
+  private placedWithDefaultSize = false;
   private tooltipEl: HTMLElement | null = null;
   private previousHighlightElement: HTMLElement | null = null;
 
@@ -404,12 +409,15 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     }
 
     // The card's real size is only known after it renders: re-place once with it.
-    if (!measured || measured.width === 0) {
-      if (this.measureTimer) clearTimeout(this.measureTimer);
-      this.measureTimer = setTimeout(() => {
-        this.measureTimer = null;
-        if (this.tooltipEl && this.currentStep) this.calculateTooltipPosition();
-      }, 0);
-    }
+    this.placedWithDefaultSize = !measured || measured.width === 0;
+    if (this.placedWithDefaultSize) this.scheduleMeasure();
+  }
+
+  private scheduleMeasure(): void {
+    if (this.measureTimer) clearTimeout(this.measureTimer);
+    this.measureTimer = setTimeout(() => {
+      this.measureTimer = null;
+      if (this.tooltipEl && this.currentStep) this.calculateTooltipPosition();
+    }, 0);
   }
 }
