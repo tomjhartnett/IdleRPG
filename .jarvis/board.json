@@ -3707,9 +3707,9 @@
         "src/app/services/tutorial.service.ts",
         "src/app/services/item-filter.service.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "review findings rev_60715bcb090d-2, -5 (minor). -3,-4,-6 repeat fu-127. Approved dec_18933f07 into w28 (no owns overlap). Header targets keep below. Coded 209f26f; lint ok, 73/73; bite proof + shots pending (lag hold).",
+      "notes": "review findings rev_60715bcb090d-2, -5 (minor). -3,-4,-6 repeat fu-127. Approved dec_18933f07 into w28 (no owns overlap). Header targets keep below. Merged e750723: header targets below header, step.position removed, import order; lint, 73/73, header spec bites. Shots in the w28 walk.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
