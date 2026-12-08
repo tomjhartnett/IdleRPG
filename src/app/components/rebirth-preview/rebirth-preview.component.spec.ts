@@ -204,4 +204,61 @@ describe('RebirthPreviewComponent', () => {
     fx.detectChanges();
     expect(fx.componentInstance.preview).toBeNull();
   });
+
+  describe('focus trap per dialog state', () => {
+    const label = (e: Element | null) => (e?.textContent || '').trim();
+    /** Press Tab / Shift+Tab n times through the trap, recording the focused button label after each press. */
+    function order(c: RebirthPreviewComponent, shift: boolean, n: number): string[] {
+      const seen: string[] = [];
+      for (let i = 0; i < n; i++) {
+        const ev = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: shift, cancelable: true });
+        c.onKeydown(ev);
+        // When the trap leaves the event alone the browser moves focus natively; emulate that step.
+        if (!ev.defaultPrevented) {
+          const btns = Array.from(document.querySelectorAll<HTMLElement>('.rebirth-panel button:not([disabled])'));
+          const at = btns.indexOf(document.activeElement as HTMLElement);
+          btns[at + (shift ? -1 : 1)].focus();
+        }
+        seen.push(label(document.activeElement));
+      }
+      return seen;
+    }
+    async function openDialog(extra: any, unlocked: boolean) {
+      const { TestBed } = await import('@angular/core/testing');
+      TestBed.resetTestingModule();
+      const fx = await render(extra, unlocked);
+      document.body.appendChild(fx.nativeElement);
+      (fx.nativeElement as HTMLElement).querySelector<HTMLElement>('.btn-cancel')!.focus();
+      return fx;
+    }
+
+    it('available (Not yet + Reforge): Tab and Shift+Tab cycle both buttons', async () => {
+      const fx = await openDialog({ reforgeCapped: false }, true);
+      expect(label(document.activeElement)).toBe('Not yet');
+      expect(order(fx.componentInstance, false, 4)).toEqual(['Reforge', 'Not yet', 'Reforge', 'Not yet']);
+      expect(order(fx.componentInstance, true, 4)).toEqual(['Reforge', 'Not yet', 'Reforge', 'Not yet']);
+      fx.componentInstance.cancel();
+      fx.nativeElement.remove();
+    });
+
+    it('level-locked (only Close enabled): focus stays on Close both ways', async () => {
+      const fx = await openDialog({ reforgeCapped: false }, false);
+      const enabled = (fx.nativeElement as HTMLElement).querySelectorAll('.rebirth-panel button:not([disabled])');
+      expect(enabled.length).toBe(1);
+      expect(order(fx.componentInstance, false, 3)).toEqual(['Close', 'Close', 'Close']);
+      expect(order(fx.componentInstance, true, 3)).toEqual(['Close', 'Close', 'Close']);
+      fx.componentInstance.cancel();
+      fx.nativeElement.remove();
+    });
+
+    it('star-capped (only Close enabled): focus stays on Close both ways', async () => {
+      const fx = await openDialog({ reforgeCapped: true, ...mainHand(3) }, false);
+      const enabled = (fx.nativeElement as HTMLElement).querySelectorAll('.rebirth-panel button:not([disabled])');
+      expect(enabled.length).toBe(1);
+      expect(order(fx.componentInstance, false, 3)).toEqual(['Close', 'Close', 'Close']);
+      expect(order(fx.componentInstance, true, 3)).toEqual(['Close', 'Close', 'Close']);
+      fx.componentInstance.cancel();
+      fx.nativeElement.remove();
+    });
+  });
 });
