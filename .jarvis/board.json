@@ -4282,6 +4282,29 @@
       ],
       "estimateMin": 25,
       "notes": "Folded into fu-147 (dec_8abb3794): rev_9f505859e5b5-5/-6/-7."
+    },
+    {
+      "id": "fu-150",
+      "waveId": "w35",
+      "goalId": "g-backlog-dec",
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "fu-147"
+      ],
+      "gated": false,
+      "title": "Tutorial Tab trap stands down while another aria-modal dialog is open; dead tooltipEl fallback removed",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-150.md"
+      ],
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 25,
+      "notes": "rev_5c7fff4897b1-1/-2 (minor, w34 review pass, score 83). Approved dec_c99367a8 into w35 (no owns overlap; needs no quiet machine). Lane w35/fu-150 from wave/w34, merged into wave/w35 when it is cut."
     }
   ]
 }
