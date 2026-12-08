@@ -151,8 +151,10 @@ describe('TutorialOverlayComponent step flow', () => {
       const el = document.createElement('div');
       el.id = 'place-target-fu114';
       const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      el.style.cssText = 'position:fixed;width:100px;height:40px;top:' + Math.round(vh / 2 - 20) + 'px;left:' + targetLeft(vw) + 'px';
+      // Target where the step's own side has room (bottom: near the top; top: near the bottom), so the
+      // old step.position code would pick that side and only beside-first picks right/left.
+      const topPx = stepPosition === 'bottom' ? 20 : window.innerHeight - 60;
+      el.style.cssText = 'position:fixed;width:100px;height:40px;top:' + topPx + 'px;left:' + targetLeft(vw) + 'px';
       document.body.appendChild(el);
       try {
         const t = makeTutorial();
