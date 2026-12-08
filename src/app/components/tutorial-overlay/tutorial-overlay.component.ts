@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TutorialService, Tutorial, TutorialStep } from '../../services/tutorial.service';
-import { computePlacement, clampBoxToViewport, Side, Box } from './tutorial-placement';
+import { computePlacement, clampBoxToViewport, BESIDE_FIRST, Side, Box } from './tutorial-placement';
 import { Subject, takeUntil, combineLatest } from 'rxjs';
 
 @Component({
@@ -241,8 +241,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     const vis = this.highlightRect ? clampBoxToViewport(this.highlightRect, vp) : null;
     this.spotlightRect = vis && vis.width > 0 && vis.height > 0 ? vis : null;
 
-    const preferred: Side = this.currentStep?.position || 'bottom';
-    const p = computePlacement(this.highlightRect, preferred, tip, vp);
+    // Step.position is ignored: beside the target first (right, left, bottom, top), whichever has room.
+    const p = computePlacement(this.highlightRect, BESIDE_FIRST, tip, vp);
     this.tooltipPosition = { top: p.top, left: p.left };
     this.placedSide = p.side;
 

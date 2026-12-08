@@ -1,4 +1,4 @@
-import { computePlacement, clampBoxToViewport, Box, Size } from './tutorial-placement';
+import { computePlacement, clampBoxToViewport, BESIDE_FIRST, Box, Size } from './tutorial-placement';
 
 describe('tutorial placement', () => {
   const tip: Size = { width: 400, height: 220 };
@@ -43,6 +43,39 @@ describe('tutorial placement', () => {
   it('flips to the opposite side when the preferred one does not fit', () => {
     const p = computePlacement({ top: 100, left: 500, width: 200, height: 50 }, 'top', tip, sizes[0]);
     expect(p.side).toBe('bottom');
+  });
+
+  describe('beside-first order (fu-114)', () => {
+    const vp: Size = { width: 1920, height: 1080 };
+
+    it('puts the card to the right of the target when there is room', () => {
+      const t: Box = { top: 300, left: 200, width: 400, height: 300 };
+      const p = computePlacement(t, BESIDE_FIRST, tip, vp);
+      expect(p.side).toBe('right');
+      expect(p.left).toBe(200 + 400 + 20);
+      expect(p.top).toBe(300 + 150 - 110);
+    });
+
+    it('uses the left when the right is full', () => {
+      const t: Box = { top: 300, left: 1300, width: 500, height: 300 };
+      const p = computePlacement(t, BESIDE_FIRST, tip, vp);
+      expect(p.side).toBe('left');
+      expect(p.left + tip.width).toBeLessThanOrEqual(1300 - 20);
+    });
+
+    it('goes below, then above, when neither side has room', () => {
+      const wide: Box = { top: 100, left: 20, width: 1880, height: 200 };
+      expect(computePlacement(wide, BESIDE_FIRST, tip, vp).side).toBe('bottom');
+      const low: Box = { top: 800, left: 20, width: 1880, height: 200 };
+      expect(computePlacement(low, BESIDE_FIRST, tip, vp).side).toBe('top');
+    });
+
+    it('never overlaps the target when a side is chosen', () => {
+      const t: Box = { top: 300, left: 200, width: 400, height: 300 };
+      const p = computePlacement(t, BESIDE_FIRST, tip, vp);
+      const overlap = p.left < t.left + t.width && p.left + tip.width > t.left && p.top < t.top + t.height && p.top + tip.height > t.top;
+      expect(overlap).toBeFalse();
+    });
   });
 
   it('centres with no target', () => {
