@@ -120,6 +120,43 @@
   }
 }
 
+/* Laptop-size viewports (e.g. 1366x768): compact toast so it covers little panel content */
+@media (min-width: 769px) and (max-width: 1440px), (min-width: 769px) and (max-height: 800px) {
+  .unlock-notification {
+    bottom: 8px;
+    right: 8px;
+    animation: slideInRight 0.5s ease-out;
+  }
+
+  .unlock-content {
+    min-width: 0;
+    max-width: 260px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-width: 2px;
+  }
+
+  .unlock-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .unlock-icon mat-icon {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .unlock-name {
+    font-size: 15px;
+    margin-bottom: 0;
+  }
+
+  .unlock-description,
+  .unlock-location {
+    font-size: 12px;
+  }
+}
+
 /* Mobile */
 @media (max-width: 768px) {
   .unlock-notification {

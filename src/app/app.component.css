@@ -77,3 +77,10 @@ app-tooltip { position: fixed; z-index: var(--z-tooltip-fixed); pointer-events: 
 .narrow-menu { display: none; text-align: center; padding: 0 20px 20px; }
 .narrow-menu button { padding: 10px 24px; font-size: 16px; cursor: pointer; }
 @media (max-width: 899px) { .narrow-menu { display: block; } }
+
+/* Compact banners at laptop sizes so they do not cover the combat panels (fu-115). The unlock toast sits bottom-right, so the two never overlap. */
+@media (min-width: 769px) and (max-width: 1440px), (min-width: 769px) and (max-height: 800px) {
+  .banner-stack:not(.in-game) { top: 4px; gap: 2px; max-width: 60vw; }
+  .banner-stack:not(.in-game) .banner { gap: var(--spacing-xs); padding: 2px var(--spacing-sm); font-size: 0.8rem; }
+  .banner-stack:not(.in-game) .banner button { padding: 1px var(--spacing-xs); font-size: 0.75rem; }
+}
