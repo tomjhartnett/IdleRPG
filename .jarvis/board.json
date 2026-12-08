@@ -3864,11 +3864,12 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/services/tutorial.service.ts",
         "docs/handoffs/fu-134.md",
-        "docs/audit/2026-12/shots/fu134-*"
+        "docs/audit/2026-12/shots/fu134-*",
+        "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Branch w30/fu-134 (3611576) is parked, kept and not merged. 1 of 62 targeted specs fails: tutorial.service.spec allow-list lacks .relic-list .relic-card. Owns question to Jarvis; fix lane adds one row.",
+      "notes": "Branch w30/fu-134 (3611576): fix round adds .relic-list .relic-card to the tutorial.service.spec allow-list (owns + spec, dec_9496e10a), then merge.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
