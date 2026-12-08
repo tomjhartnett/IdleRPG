@@ -253,6 +253,8 @@
 
 .sets-tabs { display: flex; gap: 8px; }
 .set-toggle { cursor: pointer; }
+/* fu-130: white ring, 12.5:1 on the card */
+.set-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .help-box { background: rgba(59, 130, 246, 0.1); border-radius: var(--border-radius); border: 1px solid var(--primary); }
 .help-box summary { cursor: pointer; font-weight: bold; }
 .help-box ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-secondary); }
