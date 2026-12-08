@@ -3849,9 +3849,9 @@
         "docs/handoffs/fu-133.md",
         "docs/audit/2026-12/shots/fu133-*"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "review findings rev_fc3e303d0085-1, -3, -4 (minor). Approved dec_4ed3afc8 into w30 (no owns overlap); shots 800x900 and 1024x768. Merged 15e6a22 (lint, 47/47; at 1024 the toast covers the loot banner corner).",
+      "notes": "Review-fix round (dec_769ec9da): rev_db1f07d0aa86-1 (major), two overlay specs for the fu-134 Enter-on-link guard, test-only, branch w30/fu-133-fix. Earlier: rev_fc3e303d0085-1/-3/-4 merged 15e6a22.",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
