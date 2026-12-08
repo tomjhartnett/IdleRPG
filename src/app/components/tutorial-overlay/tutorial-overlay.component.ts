@@ -267,6 +267,22 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // so it goes below the whole row instead.
     const rowBox = this.relicRowBox();
     const p = computePlacement(rowBox ?? this.highlightRect, inHeader || rowBox ? 'bottom' : BESIDE_FIRST, tip, vp);
+    if (rowBox && p.side === 'bottom' && this.highlightRect) {
+      // fu-138: start the card just left of the first card's centre so the arrow lands on that card, not on the row middle.
+      const maxLeft = Math.max(8, vp.width - tip.width - 8);
+      const cardCx = this.highlightRect.left + this.highlightRect.width / 2;
+      p.left = Math.min(Math.max(cardCx - 48, 8), maxLeft);
+    }
+    if (inHeader && p.side === 'bottom' && this.highlightRect) {
+      // fu-138: a header card must not cover the first row of relic cards below the header; tuck it up
+      // (never closer than 6px to the button) so its bottom edge clears that row.
+      const row = document.querySelector('.relic-list .relic-card');
+      if (row) {
+        const rowTop = row.getBoundingClientRect().top;
+        const minTop = this.highlightRect.top + this.highlightRect.height + 6;
+        if (p.top + tip.height > rowTop - 1) p.top = Math.max(minTop, Math.min(p.top, rowTop - 1 - tip.height));
+      }
+    }
     this.tooltipPosition = { top: p.top, left: p.left };
     this.placedSide = p.side;
 

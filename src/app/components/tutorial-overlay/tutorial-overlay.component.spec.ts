@@ -244,9 +244,9 @@ describe('TutorialOverlayComponent step flow', () => {
         const r = cards[0].getBoundingClientRect();
         const firstCx = r.left + r.width / 2;
         const tipLeft = cmp.tooltipPosition.left;
-        // Clamped inside the tooltip (16px from its left edge), otherwise exactly the first card's centre.
-        expect(cmp.arrowPosition.left).toBeCloseTo(Math.max(firstCx, tipLeft + 16), 0);
-        expect(cmp.arrowPosition.left).toBeLessThan(500);
+        // The card starts just left of the first card's centre, so the arrow sits exactly on that centre.
+        expect(cmp.arrowPosition.left).toBeCloseTo(firstCx, 0);
+        expect(cmp.arrowPosition.left).toBeGreaterThanOrEqual(tipLeft + 16);
       } finally {
         list.remove();
       }
