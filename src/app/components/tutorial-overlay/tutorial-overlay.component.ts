@@ -43,6 +43,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
   /** True while the last placement used the guessed card size because the card was not rendered yet. */
   private placedWithDefaultSize = false;
+  /** True while the timer's re-place runs, so a still-hidden card does not schedule another. */
+  private replacing = false;
   private tooltipEl: HTMLElement | null = null;
   private previousHighlightElement: HTMLElement | null = null;
 
@@ -131,10 +133,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // Below 900px styles.css hides the overlay host (display:none) while the tutorial stays active: no card to trap in.
     if (!this.tooltipEl || this.tooltipEl.getClientRects().length === 0) return;
     // fu-150: another showing aria-modal dialog (welcome-back, rebirth) owns Tab; stand down so its buttons stay reachable.
+    if (this.otherModalOpen()) return;
     const card = this.tooltipEl;
-    const otherModal = Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]'))
-      .some(el => !card.contains(el) && !el.contains(card) && el.getClientRects().length > 0);
-    if (otherModal) return;
     const skip = document.querySelector<HTMLElement>('a[href="#main-content"]');
     const buttons = Array.from(card.querySelectorAll<HTMLElement>('button:not([disabled])'));
     // fu-151: the primary button (Next / Got it / Finish) is the first card stop after the skip link; the rest follow in visual order.
@@ -163,6 +163,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // their own click, and a page control must not end or advance the tutorial (a single-step tutorial closed on it).
     const target = event.target as HTMLElement | null;
     if (target?.closest?.('a[href], button, input, select, textarea, summary, [role="button"], [contenteditable=""], [contenteditable="true"]')) { return; }
+    if (this.otherModalOpen()) return;
     if (this.currentTutorial) {
       event.preventDefault();
       this.next();
@@ -171,6 +172,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape', ['$event'])
   onEscapeKey(event: Event): void {
+    if (this.otherModalOpen()) return;
     if (this.currentTutorial && this.currentTutorial.skippable) {
       event.preventDefault();
       this.skip();
@@ -179,10 +181,18 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.shift.escape', ['$event'])
   onShiftEscapeKey(event: Event): void {
+    if (this.otherModalOpen()) return;
     if (this.currentTutorial) {
       event.preventDefault();
       this.skipAll();
     }
+  }
+
+  /** fu-154: another showing aria-modal dialog (welcome-back, rebirth) owns Tab, Enter and Escape while it is open. */
+  private otherModalOpen(): boolean {
+    const card = this.tooltipEl;
+    return Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]'))
+      .some(el => !(card && (card.contains(el) || el.contains(card))) && el.getClientRects().length > 0);
   }
 
   next(): void {
@@ -410,14 +420,19 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
     // The card's real size is only known after it renders: re-place once with it.
     this.placedWithDefaultSize = !measured || measured.width === 0;
-    if (this.placedWithDefaultSize) this.scheduleMeasure();
+    // fu-154: a card that exists but has no width is hidden (host display:none below 900px): re-place once, not in a
+    // loop; the window resize that shows it again places it.
+    if (!measured || (measured.width === 0 && !this.replacing)) this.scheduleMeasure();
   }
 
   private scheduleMeasure(): void {
     if (this.measureTimer) clearTimeout(this.measureTimer);
     this.measureTimer = setTimeout(() => {
       this.measureTimer = null;
-      if (this.tooltipEl && this.currentStep) this.calculateTooltipPosition();
+      if (this.tooltipEl && this.currentStep) {
+        this.replacing = true;
+        try { this.calculateTooltipPosition(); } finally { this.replacing = false; }
+      }
     }, 0);
   }
 }
