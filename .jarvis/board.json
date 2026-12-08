@@ -3971,9 +3971,9 @@
         "docs/handoffs/fu-136.md",
         "docs/audit/2026-12/shots/fu136-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "w30 walk critique 1 (shot w30-toast-1024). Approved dec_f86930df: move the toast top-right under the header at 900-1100px (not shrink); shots at 900, 1024, 1100.",
+      "notes": "Merged a1b858d: toast top-right under the header at 900-1100px (boxes 592/716/792,72 to +300x118), 1366+ unchanged. Covers the enemy name while shown: owner decides the spot (inb_6501a27d); fix round only if an alternative is picked.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
@@ -4036,9 +4036,9 @@
         "docs/handoffs/fu-139.md",
         "docs/audit/2026-12/shots/fu139-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Seen in the w30 walk (w30-skip-notut-enter-1366). Banner place from fu-129 (w28). Shots at 1366/1920 with and without the gate banner. Approved dec_f4858419.",
+      "notes": "Merged a1b858d: log margin-top 34px (72px with the gate banner) while the level-up banner shows; measured 7-22px clear at 1366/1920 with and without the gate. Gate-only overlap is fu-141.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
@@ -4063,6 +4063,26 @@
       "tags": [
         "tech-debt",
         "tests"
+      ]
+    },
+    {
+      "id": "fu-141",
+      "waveId": "w32",
+      "goalId": "g-backlog-dec",
+      "title": "Boss-gate banner covers the top of a full combat log and the enemy name at 1366",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.css",
+        "docs/handoffs/fu-141.md",
+        "docs/audit/2026-12/shots/fu141-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "notes": "Seen in fu-139 shots (fu139-1366-gate). Same top gap whenever the gate banner shows; shots at 1366 and 1920.",
+      "estimateMin": 30,
+      "gated": false,
+      "tags": [
+        "ui",
+        "fix"
       ]
     }
   ]
