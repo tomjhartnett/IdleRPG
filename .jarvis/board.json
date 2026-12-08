@@ -4013,9 +4013,9 @@
         "docs/handoffs/fu-138.md",
         "docs/audit/2026-12/shots/fu138-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32.",
+      "notes": "Seen in the w30 walk (w30-research-1366, w30-rebirth-1920): Risk Policy spotlight frames unrelated content after a page switch. Confirm by clicking first. Same file as fu-137, so w32. Approved dec_f4858419: reproduce first; if no repro, close with a handoff note and no code.",
       "estimateMin": 40,
       "gated": false,
       "tags": [
@@ -4036,9 +4036,9 @@
         "docs/handoffs/fu-139.md",
         "docs/audit/2026-12/shots/fu139-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "Seen in the w30 walk (w30-skip-notut-enter-1366). Banner place from fu-129 (w28). Shots at 1366/1920 with and without the gate banner.",
+      "notes": "Seen in the w30 walk (w30-skip-notut-enter-1366). Banner place from fu-129 (w28). Shots at 1366/1920 with and without the gate banner. Approved dec_f4858419.",
       "estimateMin": 30,
       "gated": false,
       "tags": [
