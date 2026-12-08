@@ -4305,6 +4305,80 @@
       ],
       "estimateMin": 25,
       "notes": "rev_5c7fff4897b1-1/-2 (minor, w34 review pass, score 83). Approved dec_c99367a8 into w35 (no owns overlap; needs no quiet machine). Lane w35/fu-150 from wave/w35 (cut from the w34 resume 760d71c), slot-5."
+    },
+    {
+      "id": "fu-151",
+      "waveId": "w35",
+      "goalId": "g-backlog-dec",
+      "status": "proposed",
+      "proposedBy": "pm",
+      "gated": false,
+      "after": [
+        "fu-150"
+      ],
+      "title": "Tutorial card: Got it / Next first in the Tab order after the skip link",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "docs/handoffs/fu-151.md",
+        "docs/audit/2026-12/shots/fu151-*"
+      ],
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 25,
+      "notes": "w34 walk critique 2 (fu-147 handoff). Proposed after dec_23915cdb."
+    },
+    {
+      "id": "fu-152",
+      "waveId": "w35",
+      "goalId": "g-backlog-dec",
+      "status": "proposed",
+      "proposedBy": "pm",
+      "gated": false,
+      "after": [
+        "fu-151"
+      ],
+      "title": "Tutorial card shows \"this step is on the <page> page\" with Go back after a page switch",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "docs/handoffs/fu-152.md",
+        "docs/audit/2026-12/shots/fu152-*"
+      ],
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 45,
+      "notes": "w32-w34 walk critique 4 (fu-147 handoff). Proposed after dec_23915cdb."
+    },
+    {
+      "id": "fu-153",
+      "waveId": "w35",
+      "goalId": "g-backlog-dec",
+      "status": "proposed",
+      "proposedBy": "pm",
+      "gated": false,
+      "after": [
+        "fu-152"
+      ],
+      "title": "Beside-placed tutorial card keeps a 12px gap from the spotlight (Risk Policy overlaps 19px at 1366)",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-153.md",
+        "docs/audit/2026-12/shots/fu153-*"
+      ],
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 35,
+      "notes": "w34 walk critique 1 (fu-147 handoff), also at w32. Proposed after dec_23915cdb."
     }
   ]
 }
