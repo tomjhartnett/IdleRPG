@@ -4287,7 +4287,7 @@
       "id": "fu-150",
       "waveId": "w35",
       "goalId": "g-backlog-dec",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-147"
@@ -4311,7 +4311,7 @@
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "Part 1 merged bb2f48d (rev_5c7fff4897b1-1/-2: Tab trap stands down for another aria-modal dialog; dead fallback; Karma 68/68, bite, lint). Part 2 fu-151 (Got it/Next first in the Tab order) and fu-153 (12px gap beside a target) running on w35/fu-151-153 (dec_96158d50); owns + tutorial-placement.ts/.spec.ts (dec_8aecd77a)."
+      "notes": "Merged bb2f48d (Tab trap stands down for another aria-modal; dead fallback) and a1222fa: fu-151 Got it/Next first after the skip link; fu-153 card re-placed once rendered (Risk Policy 20px clear, was 19px overlap; relics s1 now 7px at 1366). Karma 69/69, bites, lint, Chrome (PM). dec_c99367a8, dec_96158d50, dec_8aecd77a."
     },
     {
       "id": "fu-151",
