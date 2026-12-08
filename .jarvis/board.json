@@ -304,6 +304,12 @@
       "goalId": "g-backlog-dec",
       "index": 29,
       "status": "planned"
+    },
+    {
+      "id": "w29",
+      "goalId": "g-backlog-dec",
+      "index": 30,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3728,6 +3734,37 @@
       "tags": [
         "ui",
         "tech-debt"
+      ]
+    },
+    {
+      "id": "fu-130",
+      "waveId": "w29",
+      "title": "UI polish from the w27 walk critique: toast placement + close contrast, Relics tutorial overlap, disabled contrast, tutorial footer wrap, focus rings, skip link",
+      "owns": [
+        "src/app/components/feature-unlock-notification/",
+        "src/app/services/tutorial.service.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.css",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "src/app/components/research-bank/research-bank.component.css",
+        "src/app/components/relic-page/relic-page.component.css",
+        "src/app/components/prestige-page/prestige-page.component.css",
+        "src/app/components/set-conversion/set-conversion.component.css",
+        "src/app/app.component.html",
+        "src/app/app.component.css",
+        "src/styles.css"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "notes": "w27 walk critique points 2, 4-7, 9 (docs/handoffs/w27-ui-walk.md). After fu-127, fu-128 (owns overlap). Approved dec_cd80c462: one lane, shots 1366+1920 per fix, WCAG AA (4.5:1 text, 3:1 controls).",
+      "goalId": "g-backlog-dec",
+      "estimateMin": 60,
+      "gated": false,
+      "tags": [
+        "ui"
+      ],
+      "after": [
+        "fu-127",
+        "fu-128"
       ]
     }
   ]
