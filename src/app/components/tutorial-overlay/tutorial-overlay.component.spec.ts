@@ -200,12 +200,12 @@ describe('TutorialOverlayComponent step flow', () => {
     it('puts the card below the whole row of relic cards (fu-137), covering none of them', fakeAsync(() => {
       const list = document.createElement('div');
       list.className = 'relic-list';
-      list.style.cssText = 'position:fixed;top:100px;left:20px;display:block';
+      list.style.cssText = 'position:fixed;top:0;left:20px;display:block';
       const cards: HTMLElement[] = [];
       for (let i = 0; i < 4; i++) {
         const c = document.createElement('div');
         c.className = 'relic-card';
-        c.style.cssText = 'position:absolute;top:0;width:120px;height:90px;left:' + (i * 130) + 'px';
+        c.style.cssText = 'position:absolute;top:0;width:120px;height:50px;left:' + (i * 130) + 'px';
         list.appendChild(c);
         cards.push(c);
       }
