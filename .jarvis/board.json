@@ -351,7 +351,7 @@
       "id": "w36",
       "goalId": "g-backlog-dec",
       "index": 37,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4381,7 +4381,7 @@
       "id": "fu-154",
       "waveId": "w36",
       "goalId": "g-backlog-dec",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-150"
@@ -4398,7 +4398,7 @@
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "rev_7e535d26372b-5/-6 (minor, w35 review). Approved dec_6d9ec52f into w36; fu-152 folds in if the owner approves inb_9983373b. Lane w36/fu-154 from wave/w35, merged into wave/w36 once it is cut."
+      "notes": "Merged 9d00b0e: re-place once while the card is hidden (no zero-delay loop); otherModalOpen() makes Tab, Enter, Esc and Shift+Esc stand down behind another dialog. Karma 71/71, both bites, lint (PM). rev_7e535d26372b-5/-6, dec_6d9ec52f."
     }
   ]
 }
