@@ -3502,7 +3502,8 @@
       "waveId": "w30",
       "title": "Let long balance sims finish: longer Karma disconnect timeout for BALANCE_REPORT runs only",
       "owns": [
-        "karma.conf.js"
+        "karma.conf.js",
+        "docs/handoffs/fu-118.md"
       ],
       "status": "done",
       "proposedBy": "pm",
@@ -3941,11 +3942,12 @@
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w30 review: the fu-134 skip-link spec uses fake buttons, not a real open tutorial",
       "owns": [
-        "src/app/app.component.spec.ts"
+        "src/app/app.component.spec.ts",
+        "docs/handoffs/fu-135.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "rev_db1f07d0aa86-3 (minor). Start a real tutorial in app.component.spec.ts and check the first focusable element is still the skip link.",
+      "notes": "rev_db1f07d0aa86-3 (minor). Start a real tutorial in app.component.spec.ts and check the first focusable element is still the skip link. Approved dec_32b9ea72 into w31 (no other w31 task owns the spec).",
       "estimateMin": 15,
       "gated": false,
       "tags": [
