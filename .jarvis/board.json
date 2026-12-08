@@ -4083,9 +4083,9 @@
         "docs/handoffs/fu-141.md",
         "docs/audit/2026-12/shots/fu141-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Seen in fu-139 shots (fu139-1366-gate). Approved dec_4f7a9d47 into w32: same top gap as fu-139 whenever the gate banner shows; shots at 1366 and 1920, with and without the level-up banner. Also (folded fu-142, rev_69099a864a6f-7): size the log gap per banner type (level-up, zone, boss).",
+      "notes": "Merged ee205ff: gate banner moves the panel row down 38px; log gap per banner type and breakpoint (36/38px, 46/58px above 1440x800); 9-11px clear in every state at 1366/1920. Karma 9/9 (PM), lint clean. Approved dec_4f7a9d47, fu-142 folded (dec_2c10b407).",
       "estimateMin": 30,
       "gated": false,
       "tags": [
