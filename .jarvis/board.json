@@ -3074,7 +3074,7 @@
       ],
       "estimateMin": 30,
       "gated": true,
-      "notes": "Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); Jarvis: moved to w26 (before dc-9), resumes once a file-guard fix lets a lane restore and diff-count a lockfile; minimatch major stays out. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
+      "notes": "Waits for a quiet machine (dec_58ac1674). Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); Jarvis: moved to w26 (before dc-9), resumes once a file-guard fix lets a lane restore and diff-count a lockfile; minimatch major stays out. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
     },
     {
       "id": "dc-9",
