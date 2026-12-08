@@ -223,6 +223,35 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    it('points the arrow at the first relic card centre, not the row centre (fu-138)', fakeAsync(() => {
+      const list = document.createElement('div');
+      list.className = 'relic-list';
+      list.style.cssText = 'position:fixed;top:0;left:20px;display:block';
+      const cards: HTMLElement[] = [];
+      for (let i = 0; i < 7; i++) {
+        const c = document.createElement('div');
+        c.className = 'relic-card';
+        c.style.cssText = 'position:absolute;top:0;width:120px;height:50px;left:' + (i * 130) + 'px';
+        list.appendChild(c);
+        cards.push(c);
+      }
+      document.body.appendChild(list);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '.relic-list .relic-card';
+        tutorial$.next(t);
+        tick(1);
+        const r = cards[0].getBoundingClientRect();
+        const firstCx = r.left + r.width / 2;
+        const tipLeft = cmp.tooltipPosition.left;
+        // The card starts just left of the first card's centre, so the arrow sits exactly on that centre.
+        expect(cmp.arrowPosition.left).toBeCloseTo(firstCx, 0);
+        expect(cmp.arrowPosition.left).toBeGreaterThanOrEqual(tipLeft + 16);
+      } finally {
+        list.remove();
+      }
+    }));
+
     const place = (targetVertical: 'top' | 'bottom', targetLeft: (vw: number) => number) => {
       const el = document.createElement('div');
       el.id = 'place-target-fu114';

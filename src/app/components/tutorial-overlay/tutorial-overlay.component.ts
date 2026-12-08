@@ -267,6 +267,22 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // so it goes below the whole row instead.
     const rowBox = this.relicRowBox();
     const p = computePlacement(rowBox ?? this.highlightRect, inHeader || rowBox ? 'bottom' : BESIDE_FIRST, tip, vp);
+    if (rowBox && p.side === 'bottom' && this.highlightRect) {
+      // fu-138: start the card just left of the first card's centre so the arrow lands on that card, not on the row middle.
+      const maxLeft = Math.max(8, vp.width - tip.width - 8);
+      const cardCx = this.highlightRect.left + this.highlightRect.width / 2;
+      p.left = Math.min(Math.max(cardCx - 48, 8), maxLeft);
+    }
+    if (inHeader && p.side === 'bottom' && this.highlightRect) {
+      // fu-138: a header card must not cover the first row of relic cards below the header; tuck it up
+      // (never closer than 6px to the button) so its bottom edge clears that row.
+      const row = document.querySelector('.relic-list .relic-card');
+      if (row) {
+        const rowTop = row.getBoundingClientRect().top;
+        const minTop = this.highlightRect.top + this.highlightRect.height + 6;
+        if (p.top + tip.height > rowTop - 1) p.top = Math.max(minTop, Math.min(p.top, rowTop - 1 - tip.height));
+      }
+    }
     this.tooltipPosition = { top: p.top, left: p.left };
     this.placedSide = p.side;
 
@@ -276,7 +292,15 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       const cx = s.left + s.width / 2;
       const cy = s.top + s.height / 2;
       switch (p.side) {
-        case 'bottom': this.arrowPosition = { top: s.top + s.height + 4, left: cx }; break;
+        case 'bottom': {
+          // fu-138: under a row of cards the tooltip is centred on the row; the arrow still points at the first card.
+          const edge = 16;
+          const left = rowBox
+            ? Math.min(Math.max(cx, p.left + edge), p.left + tip.width - edge)
+            : cx;
+          this.arrowPosition = { top: s.top + s.height + 4, left };
+          break;
+        }
         case 'top': this.arrowPosition = { top: s.top - 4, left: cx }; break;
         case 'left': this.arrowPosition = { top: cy, left: s.left - 4 }; break;
         case 'right': this.arrowPosition = { top: cy, left: s.left + s.width + 4 }; break;
