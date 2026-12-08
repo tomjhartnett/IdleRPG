@@ -21,6 +21,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
     .banner-levelup { color: var(--accent-light, #fbbf24); text-transform: uppercase; }
     .banner-zone { border-color: var(--info, #3b82f6); }
     .banner-boss { border-color: var(--danger, #ef4444); color: var(--accent-light, #fbbf24); }
+    @media (min-width: 769px) and (max-width: 1440px), (max-height: 800px) { .banner { padding: 3px 12px; font-size: 15px; gap: 6px; } .banner img { width: 22px; height: 22px; } }
     @keyframes banner-in { from { opacity: 0; transform: scale(0.7) translateY(-12px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .banner { animation: none; } }
   `],
