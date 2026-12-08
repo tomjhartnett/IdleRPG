@@ -3092,7 +3092,7 @@
       ],
       "estimateMin": 30,
       "gated": true,
-      "notes": "waits for a quiet machine (dec_58ac1674). Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); Jarvis: moved to w26 (before dc-9), resumes once a file-guard fix lets a lane restore and diff-count a lockfile; minimatch major stays out. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
+      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); Jarvis: moved to w26 (before dc-9), resumes once a file-guard fix lets a lane restore and diff-count a lockfile; minimatch major stays out. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
     },
     {
       "id": "dc-9",
@@ -3110,7 +3110,7 @@
       ],
       "estimateMin": 20,
       "gated": true,
-      "notes": "waits for a quiet machine (dec_58ac1674). GATE change: adds a \"pretest\" script running ng lint so npm test (the gate) fails on a lint error. Owner approved inb_8a512710: \"Add lint to the gate (dc-9)\". In w26 after fu-108 (w25): both own package.json, so not one wave (Jarvis).",
+      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). GATE change: adds a \"pretest\" script running ng lint so npm test (the gate) fails on a lint error. Owner approved inb_8a512710: \"Add lint to the gate (dc-9)\". In w26 after fu-108 (w25): both own package.json, so not one wave (Jarvis).",
       "after": [
         "fu-108"
       ]
@@ -3340,7 +3340,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "waits for a quiet machine (dec_58ac1674). From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Also runs the current-policy baseline for the 24 missing dc-3 results (Jarvis). Moved to w28 (Jarvis): sims run when the machine is quiet; branch w28/fu-109 87571e3 (16 of 40, slow seeds did not finish).",
+      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Also runs the current-policy baseline for the 24 missing dc-3 results (Jarvis). Moved to w28 (Jarvis): sims run when the machine is quiet; branch w28/fu-109 87571e3 (16 of 40, slow seeds did not finish).",
       "after": [
         "dc-3",
         "fu-118"
@@ -3363,7 +3363,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "waits for a quiet machine (dec_58ac1674). From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
       "after": [
         "fu-109"
       ],
@@ -3385,7 +3385,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "waits for a quiet machine (dec_58ac1674). From dc-3 BALANCE.md (c): the sim has no set tokens or rolls. Feeds owner decisions 5-6. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). From dc-3 BALANCE.md (c): the sim has no set tokens or rolls. Feeds owner decisions 5-6. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
       "after": [
         "fu-110"
       ],
@@ -4236,7 +4236,9 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
         "docs/handoffs/fu-147.md",
-        "docs/audit/2026-12/shots/fu147-*"
+        "docs/audit/2026-12/shots/fu147-*",
+        "src/app/components/combat-display/combat-display.component.spec.ts",
+        "src/app/services/tutorial.service.spec.ts"
       ],
       "tags": [
         "ui",
@@ -4244,7 +4246,7 @@
         "tests"
       ],
       "estimateMin": 50,
-      "notes": "w33 walk critique 2 and 3 (fu-145 handoff): Tab reached the Auto-discard checkbox behind the overlay and Enter there closed the tutorial; the key probe could not read the step counter. Approved dec_a39996f4 with fu-148 folded in; w34 after w33."
+      "notes": "w33 walk critique 2 and 3 (fu-145 handoff): Tab reached the Auto-discard checkbox behind the overlay and Enter there closed the tutorial; the key probe could not read the step counter. Approved dec_a39996f4 with fu-148 folded in; w34 after w33. Plus dec_8abb3794: rev_9f505859e5b5-5 (spec tall/narrow gated rows), -6 (spec Relics steps set rowGroup), -7 (spec spacing)."
     },
     {
       "id": "fu-148",
@@ -4267,17 +4269,11 @@
       "id": "fu-149",
       "waveId": "w34",
       "goalId": "g-backlog-dec",
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "after": [
-        "fu-147"
-      ],
       "gated": false,
       "title": "Tech debt from the w33 review: specs for the tall/narrow gated rows and the Relics rowGroup, one spec format fix",
       "owns": [
-        "src/app/components/combat-display/combat-display.component.spec.ts",
-        "src/app/services/tutorial.service.spec.ts",
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "docs/handoffs/fu-149.md"
       ],
       "tags": [
@@ -4285,7 +4281,7 @@
         "tests"
       ],
       "estimateMin": 25,
-      "notes": "rev_9f505859e5b5-5/-6/-7 (minor, w33 review pass, score 56). Shares the overlay spec with fu-147, so after it."
+      "notes": "Folded into fu-147 (dec_8abb3794): rev_9f505859e5b5-5/-6/-7."
     }
   ]
 }
