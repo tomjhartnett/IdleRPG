@@ -551,21 +551,22 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     box.focus();
     const seen: string[] = [];
     for (let i = 0; i < 6; i++) { expect(press('Tab').defaultPrevented).toBeTrue(); seen.push(focusedLabel()); }
-    expect(seen).toEqual(['SKIP', 'Skip Tutorial', 'Skip All', 'Next →', 'SKIP', 'Skip Tutorial']);
+    // fu-151: the primary button is the first card stop after the skip link; the rest follow in visual order.
+    expect(seen).toEqual(['SKIP', 'Next →', 'Skip Tutorial', 'Skip All', 'SKIP', 'Next →']);
   });
 
   it('Shift+Tab cycles backwards through the same stops', () => {
     open(2);
     const seen: string[] = [];
     for (let i = 0; i < 4; i++) { press('Tab', { shiftKey: true }); seen.push(focusedLabel()); }
-    expect(seen).toEqual(['Next →', 'Skip All', 'Skip Tutorial', 'SKIP']);
+    expect(seen).toEqual(['Skip All', 'Skip Tutorial', 'Next →', 'SKIP']);
   });
 
   it('after the skip link moved focus to MAIN, the next Tab goes to the first card button and the tutorial stays open', () => {
     open(2);
     main.focus();
     press('Tab');
-    expect(focusedLabel()).toBe('Skip Tutorial');
+    expect(focusedLabel()).toBe('Next →');
     main.focus();
     press('Tab', { shiftKey: true });
     expect(focusedLabel()).toBe('SKIP');

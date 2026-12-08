@@ -132,7 +132,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     if (otherModal) return;
     const skip = document.querySelector<HTMLElement>('a[href="#main-content"]');
     const buttons = Array.from(card.querySelectorAll<HTMLElement>('button:not([disabled])'));
-    const stops = skip ? [skip, ...buttons] : buttons;
+    // fu-151: the primary button (Next / Got it / Finish) is the first card stop after the skip link; the rest follow in visual order.
+    const primary = buttons.find(b => b.classList.contains('btn-primary'));
+    const ordered = primary ? [primary, ...buttons.filter(b => b !== primary)] : buttons;
+    const stops = skip ? [skip, ...ordered] : ordered;
     if (!stops.length) return;
     event.preventDefault();
     const active = document.activeElement as HTMLElement | null;
