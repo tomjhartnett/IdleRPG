@@ -585,6 +585,25 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     expect(document.activeElement).toBe(box);
   });
 
+  it('Tab is left alone while another visible aria-modal dialog is open (rev_5c7fff4897b1-1)', () => {
+    open(2);
+    const dlg = document.createElement('div');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.textContent = 'Welcome back';
+    const cont = document.createElement('button');
+    cont.textContent = 'Continue';
+    dlg.appendChild(cont);
+    document.body.appendChild(dlg);
+    try {
+      cont.focus();
+      const e = press('Tab');
+      expect(e.defaultPrevented).toBeFalse();
+      expect(document.activeElement).toBe(cont);
+    } finally {
+      dlg.remove();
+    }
+  });
+
   it('Tab is left alone when no tutorial is open', () => {
     expect(press('Tab').defaultPrevented).toBeFalse();
   });
