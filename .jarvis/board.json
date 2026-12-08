@@ -4397,14 +4397,37 @@
       "owns": [
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
-        "docs/handoffs/fu-154.md"
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.css",
+        "src/app/components/tutorial-overlay/tutorial-placement.ts",
+        "src/app/components/tutorial-overlay/tutorial-placement.spec.ts",
+        "docs/handoffs/fu-154.md",
+        "docs/handoffs/fu-155.md",
+        "docs/audit/2026-12/shots/fu155-*"
       ],
       "tags": [
         "tech-debt",
         "fix"
       ],
       "estimateMin": 25,
-      "notes": "Merged 9d00b0e (re-place once while hidden; Tab/Enter/Esc/Shift+Esc stand down behind another dialog). Review finding rev_b92ba1cbbe6d-1 (major): the Shift+Escape spec passes without the guard; fix round on w36/fu-154-fix (assert confirmingSkipAll stays false). dec_6d9ec52f."
+      "notes": "Merged 9d00b0e (re-place once while hidden; keys stand down behind another dialog). Fix round for rev_b92ba1cbbe6d-1 on w36/fu-154-fix. Then fu-155 (dec_7f48a711): card at its final place from the first frame, 12px above the relic row at 1366. dec_6d9ec52f."
+    },
+    {
+      "id": "fu-155",
+      "waveId": "w36",
+      "goalId": "g-backlog-dec",
+      "status": "dropped",
+      "proposedBy": "pm",
+      "gated": false,
+      "title": "Tutorial card at its final place from the first frame; 12px above the relic row at 1366",
+      "owns": [
+        "docs/handoffs/fu-155-folded.md"
+      ],
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 40,
+      "notes": "Folded into fu-154 (dec_7f48a711). w35 walk critique 2 and 1."
     }
   ]
 }
