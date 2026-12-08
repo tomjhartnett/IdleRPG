@@ -272,7 +272,7 @@ describe('TutorialOverlayComponent step flow', () => {
         t.steps[0].targetElement = '#hdr-tuck-fu138';
         tutorial$.next(t);
         tick(1);
-        const tipH = cmp.tooltipEl!.getBoundingClientRect().height;
+        const tipH = ((cmp as any).tooltipEl as HTMLElement).getBoundingClientRect().height;
         const tipTop = cmp.tooltipPosition.top;
         card.style.top = cardTopFor(tipTop, tipH) + 'px';
         (cmp as any).calculateTooltipPosition();
