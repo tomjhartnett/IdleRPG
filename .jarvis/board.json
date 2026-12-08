@@ -4140,9 +4140,9 @@
         "src/app/components/combat-display/combat-display.component.spec.ts",
         "docs/handoffs/fu-144.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "rev_4225754a087b-2/-3 (minor). Approved dec_c83a4e10 into w33; starts once w32 is gated. Plus dec_db811ff0: rev_c3704090907b-1 (fix the 32px comment: 50px banner, 56px gap) and -2 (spec for gated row heights and per-banner log gaps).",
+      "notes": "Merged caa86d9: stale CSS comments fixed (incl. 50px banner, 56px gap); 8 specs (4 stylesheet, 4 computed that skip under 769px). Karma 13/17 (4 pending), bite 3 failed, lint clean (PM). Covers rev_4225754a087b-2/-3, rev_c3704090907b-1/-2.",
       "estimateMin": 20,
       "gated": false,
       "tags": [
