@@ -3880,9 +3880,9 @@
         "docs/audit/2026-12/shots/fu134-*",
         "src/app/services/tutorial.service.spec.ts"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Merged 43ee72c into wave/w30: Enter on a link is no longer swallowed by the tutorial overlay; skip link stays first Tab stop (spec); relics-2 spotlights the first relic card; allow-list row added (dec_9496e10a). Targeted specs 62/62, lint clean.",
+      "notes": "Merged 43ee72c (skip link Enter guard, relics-2 first card, allow-list row dec_9496e10a). Review-fix round rev_0dfb16b64351-1 (major): expect relics-2 targetElement in tutorial.service.spec.ts, branch w30/fu-134-fix. Minors -2/-3 are fu-135/fu-136.",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
