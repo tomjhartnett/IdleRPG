@@ -15,6 +15,7 @@ const KNOWN_SELECTORS: Record<string, string> = {
   'app-player-stats': 'app.component',
   '.smithing-page': 'smithing',
   '.relic-list': 'relic-page',
+  '.relic-list .relic-card': 'relic-page',
   '.summary-section': 'set-conversion',
   '.set-bonuses': 'set-conversion',
   '.pieces-grid': 'set-conversion',
