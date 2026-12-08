@@ -334,6 +334,12 @@
       "goalId": "g-backlog-dec",
       "index": 34,
       "status": "running"
+    },
+    {
+      "id": "w34",
+      "goalId": "g-backlog-dec",
+      "index": 35,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -4207,6 +4213,49 @@
       "estimateMin": 30,
       "gated": true,
       "notes": "Folded by Jarvis (dec_db811ff0): rev_c3704090907b-1/-2 into fu-144, rev_c3704090907b-3 into fu-145; no owns change."
+    },
+    {
+      "id": "fu-147",
+      "waveId": "w34",
+      "goalId": "g-backlog-dec",
+      "status": "approved",
+      "proposedBy": "pm",
+      "after": [
+        "fu-145"
+      ],
+      "gated": false,
+      "title": "Tab stays between the skip link and the tutorial card while a tutorial is open (Enter on a page control no longer closes it); data-testid on the step counter",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "docs/handoffs/fu-147.md",
+        "docs/audit/2026-12/shots/fu147-*"
+      ],
+      "tags": [
+        "ui",
+        "fix",
+        "tests"
+      ],
+      "estimateMin": 50,
+      "notes": "w33 walk critique 2 and 3 (fu-145 handoff): Tab reached the Auto-discard checkbox behind the overlay and Enter there closed the tutorial; the key probe could not read the step counter. Approved dec_a39996f4 with fu-148 folded in; w34 after w33."
+    },
+    {
+      "id": "fu-148",
+      "waveId": "w34",
+      "goalId": "g-backlog-dec",
+      "status": "dropped",
+      "proposedBy": "pm",
+      "gated": false,
+      "title": "Stable test hook (data-testid) on the tutorial step counter",
+      "owns": [
+        "docs/handoffs/fu-148.md"
+      ],
+      "tags": [
+        "tests"
+      ],
+      "estimateMin": 15,
+      "notes": "Folded into fu-147 (dec_a39996f4, owns = union)."
     }
   ]
 }
