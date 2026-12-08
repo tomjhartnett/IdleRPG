@@ -3398,11 +3398,12 @@
       "waveId": "w27",
       "title": "Place tutorial tooltips beside their target instead of over page text",
       "owns": [
-        "src/app/components/tutorial-overlay/"
+        "src/app/components/tutorial-overlay/",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Stops and asks if the overlay lives outside tutorial-overlay/. On w27/fu-113 (6b304ab); checked with fu-113: lint clean, specs pass. Merged dcab012.",
+      "notes": "From the fu-106 UI walk: 420 px box covers the text it explains at 1920. Approved by Jarvis dec_5114e2b9 into w27 (dc-10 in w26 owns src/app/**/*.html). UI wave: merge card needs a real-browser walk at 1366x768 and 1920x1080 plus a UI/UX critique. Stops and asks if the overlay lives outside tutorial-overlay/. On w27/fu-113 (6b304ab); checked with fu-113: lint clean, specs pass. Merged dcab012. Fix round: rev_d3657d883338-2 (dec_ff5a0e48).",
       "goalId": "g-backlog-dec",
       "estimateMin": 45,
       "gated": false,
@@ -3529,11 +3530,12 @@
         "src/app/services/save-load.service.ts",
         "src/app/services/save-load.service.spec.ts",
         "src/app/components/relic-page/relic-page.component.spec.ts",
-        "src/app/components/prestige-page/prestige-page.component.spec.ts"
+        "src/app/components/prestige-page/prestige-page.component.spec.ts",
+        "src/app/services/storage-keys.ts"
       ],
-      "status": "done",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27. + rev_92c840349e0e-1..9 (fu-123 folded in, dec_44a596a6). 04a4d65; owns + prestige spec for path-card split (dec_415d7285). Merged f83d158.",
+      "notes": "review findings rev_5fb62d737bf8-4..8 and rev_8fe12df3a4e1-2..7 (minor; fu-122 folded in, dec_9082882c). Approved by Jarvis dec_0794c581 into w27. + rev_92c840349e0e-1..9 (fu-123 folded in, dec_44a596a6). 04a4d65; owns + prestige spec for path-card split (dec_415d7285). Merged f83d158. Fix round: rev_d3657d883338-1,-3 (dec_ff5a0e48).",
       "goalId": "g-backlog-dec",
       "estimateMin": 40,
       "gated": false,
@@ -3622,9 +3624,9 @@
         "src/app/services/item-filter.service.ts",
         "src/app/services/save-load.service.ts"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "notes": "review finding rev_d3657d883338-1 (major).",
+      "notes": "folded into fu-120 (dec_ff5a0e48). rev_d3657d883338-1.",
       "goalId": "g-backlog-dec",
       "estimateMin": 20,
       "gated": false,
@@ -3639,9 +3641,9 @@
       "owns": [
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "notes": "review finding rev_d3657d883338-2 (major).",
+      "notes": "folded into fu-114 (dec_ff5a0e48). rev_d3657d883338-2.",
       "goalId": "g-backlog-dec",
       "estimateMin": 20,
       "gated": false,
@@ -3656,9 +3658,9 @@
       "owns": [
         "src/app/components/prestige-page/prestige-page.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
-      "notes": "review finding rev_d3657d883338-3 (major).",
+      "notes": "folded into fu-120 (dec_ff5a0e48). rev_d3657d883338-3.",
       "goalId": "g-backlog-dec",
       "estimateMin": 15,
       "gated": false,
@@ -3668,7 +3670,7 @@
     },
     {
       "id": "fu-127",
-      "waveId": "w27",
+      "waveId": "w28",
       "title": "Tech debt from the w27 review: 3 minor findings (card pointer, dead backdrop keys, header page logic)",
       "owns": [
         "src/app/components/relic-page/relic-page.component.css",
@@ -3678,9 +3680,9 @@
         "src/app/components/header/header.component.ts",
         "src/app/components/header/header.component.spec.ts"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
-      "notes": "review findings rev_d3657d883338-4..6 (minor).",
+      "notes": "review findings rev_d3657d883338-4..6 (minor). Approved dec_ff5a0e48; w28 (no owns overlap).",
       "goalId": "g-backlog-dec",
       "estimateMin": 30,
       "gated": false,
