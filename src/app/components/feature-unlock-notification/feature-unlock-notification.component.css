@@ -70,13 +70,26 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
+/* fu-130: solid white square with a dark glyph (glyph #111827 on #fff 17.7:1; white vs toast blue #1e40af 8.7:1) */
 .dismiss-button {
   flex-shrink: 0;
-  color: white;
+  background: #fff;
+  color: #111827;
+  --mdc-icon-button-icon-color: #111827;
+  border-radius: 6px;
+}
+
+.dismiss-button mat-icon {
+  color: #111827;
 }
 
 .dismiss-button:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: #e5e7eb;
+}
+
+.dismiss-button:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
 }
 
 @keyframes slideInRight {
@@ -123,14 +136,17 @@
 /* Laptop-size viewports (e.g. 1366x768): compact toast so it covers little panel content */
 @media (min-width: 769px) and (max-width: 1440px), (min-width: 769px) and (max-height: 800px) {
   .unlock-notification {
+    /* fu-130: sit in the empty lower part of the middle column (the stats and inventory columns are fixed
+       width, so it starts at x ~520 on every laptop size), clear of the combat and risk panel text */
     bottom: 8px;
-    right: 8px;
+    left: 528px;
+    right: auto;
     animation: slideInRight 0.5s ease-out;
   }
 
   .unlock-content {
     min-width: 0;
-    max-width: 260px;
+    max-width: 300px;
     padding: var(--spacing-xs) var(--spacing-sm);
     border-width: 2px;
   }
