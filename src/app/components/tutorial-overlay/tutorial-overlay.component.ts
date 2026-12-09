@@ -83,6 +83,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         }
         this.cancelRetry();
         this.currentStep = null;
+        this.offPage = null;
+        this.foundForStep = null;
         this.highlightElement = null;
         this.highlightRect = null;
       }
@@ -219,6 +221,16 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       .some(el => !(card && (card.contains(el) || el.contains(card))) && el.getClientRects().length > 0);
   }
 
+  /** fu-152: set while the step's target is gone after a page switch and the tutorial has a page; shows the Go back card. */
+  offPage: { id: string; label: string } | null = null;
+  /** The step whose target was last found (so a later miss is a page switch, not a slow first render). */
+  private foundForStep: TutorialStep | null = null;
+
+  /** fu-152: return to the tutorial's page; the fu-138 watcher then finds the target and brings the highlight back. */
+  goBack(): void {
+    this.tutorialService.navigateToTutorialPage();
+  }
+
   next(): void {
     if (this.currentStep?.action) {
       this.currentStep.action();
@@ -329,6 +341,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     }
 
     if (!this.currentStep?.targetElement) {
+      this.offPage = null;
       this.highlightElement = null;
       this.highlightRect = null;
       this.calculateTooltipPosition();
@@ -338,6 +351,9 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // Find the target element
     const element = document.querySelector(this.currentStep.targetElement) as HTMLElement;
     if (!element) {
+      // fu-152: a target that was there for this step and is now gone means the player switched page.
+      this.offPage = this.foundForStep === this.currentStep
+        ? (this.tutorialService.getCurrentTutorialPage?.() ?? null) : null;
       this.highlightElement = null;
       this.highlightRect = null;
       this.calculateTooltipPosition();
@@ -345,6 +361,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       return;
     }
 
+    this.offPage = null;
+    this.foundForStep = this.currentStep;
     this.highlightElement = element;
     this.revealTarget(element);
     this.highlightRect = element.getBoundingClientRect();

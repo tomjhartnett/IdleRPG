@@ -561,6 +561,39 @@ export class TutorialService implements OnDestroy {
     }
   }
 
+  /** Page each page-specific tutorial belongs to (tutorial id to page id). */
+  private readonly pageNavigationMap: Readonly<Record<string, string>> = {
+    'smithing-unlock': 'smithing',
+    'relics-unlock': 'relics',
+    'research-unlock': 'research',
+    'awakening-unlock': 'relics',
+    'bestiary-intro': 'bestiary',
+    'set-items-first': 'sets',
+    'prestige-unlock': 'prestige',
+    'risk-speed': 'home',
+    'boss-gate': 'home',
+    'reforge-intro': 'home'
+  };
+
+  private static readonly PAGE_LABELS: Readonly<Record<string, string>> = {
+    home: 'Combat', skills: 'Skills', bestiary: 'Bestiary', sets: 'Item Sets', research: 'Research Bank',
+    loadouts: 'Loadouts', smithing: 'Smithing', relics: 'Relics', journal: 'Journal', prestige: 'Prestige'
+  };
+
+  /** fu-152: the page (id and display label) the current tutorial belongs to, or null when it has none mapped. */
+  getCurrentTutorialPage(): { id: string; label: string } | null {
+    const tutorial = this.currentTutorialSubject.value;
+    const id = tutorial ? this.pageNavigationMap[tutorial.id] : undefined;
+    if (!id) return null;
+    return { id, label: TutorialService.PAGE_LABELS[id] ?? id };
+  }
+
+  /** fu-152: switch the app back to the current tutorial's page (re-emits the page navigation). */
+  navigateToTutorialPage(): void {
+    const page = this.getCurrentTutorialPage();
+    if (page) this.pageNavigationSubject.next(page.id);
+  }
+
   startTutorial(tutorialId: string): void {
     const tutorial = this.TUTORIALS.find(t => t.id === tutorialId);
     if (!tutorial) return;
@@ -570,20 +603,7 @@ export class TutorialService implements OnDestroy {
     // getCurrentTutorial(). Keeping that dependency one-way avoids a circular import.
 
     // Emit page navigation for page-specific tutorials
-    const pageNavigationMap: Record<string, string> = {
-      'smithing-unlock': 'smithing',
-      'relics-unlock': 'relics',
-      'research-unlock': 'research',
-      'awakening-unlock': 'relics',
-      'bestiary-intro': 'bestiary',
-      'set-items-first': 'sets',
-      'prestige-unlock': 'prestige',
-      'risk-speed': 'home',
-      'boss-gate': 'home',
-      'reforge-intro': 'home'
-    };
-
-    const targetPage = pageNavigationMap[tutorialId];
+    const targetPage = this.pageNavigationMap[tutorialId];
     if (targetPage) {
       // Navigate first, then show tutorial after a short delay
       console.log(`🔀 Tutorial navigating to page: ${targetPage}`);

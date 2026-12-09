@@ -231,6 +231,32 @@ describe('TutorialService', () => {
     expect(service.exportProgress().firstTimeFlags.firstCombat).toBeTrue();
   });
 
+  it('getCurrentTutorialPage gives the id and label of the current tutorial page, null when unmapped or none (fu-152)', fakeAsync(() => {
+    expect(service.getCurrentTutorialPage()).toBeNull();
+    service.startTutorial('relics-unlock');
+    tick(800);
+    expect(service.getCurrentTutorialPage()).toEqual({ id: 'relics', label: 'Relics' });
+    service.stopActiveTutorial();
+    service.startTutorial('set-items-first');
+    tick(800);
+    expect(service.getCurrentTutorialPage()).toEqual({ id: 'sets', label: 'Item Sets' });
+    service.stopActiveTutorial();
+    service.startTutorial('combat-basics');
+    expect(service.getCurrentTutorialPage()).toBeNull();
+  }));
+
+  it('navigateToTutorialPage re-emits the page navigation for the current tutorial (fu-152)', fakeAsync(() => {
+    const pages: string[] = [];
+    service.getPageNavigation().subscribe(p => pages.push(p));
+    service.navigateToTutorialPage();
+    expect(pages).toEqual([]);
+    service.startTutorial('smithing-unlock');
+    tick(800);
+    expect(pages).toEqual(['smithing']);
+    service.navigateToTutorialPage();
+    expect(pages).toEqual(['smithing', 'smithing']);
+  }));
+
   it('does not queue Combat Basics for a high-level kill or once it has run', () => {
     events.emit({ type: 'kill', monsterLevel: 40, rarity: 'common', tier: null, affixes: [], zoneId: 'z', isBoss: false });
     expect(seen()).not.toContain('combat-basics');

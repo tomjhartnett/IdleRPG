@@ -43,7 +43,11 @@
       </div>
       <!-- Content -->
       <div class="tooltip-content">
-        <p>{{ currentStep.description }}</p>
+        @if (offPage) {
+          <p data-testid="tutorial-off-page">This step is on the {{ offPage.label }} page</p>
+        } @else {
+          <p>{{ currentStep.description }}</p>
+        }
       </div>
       <!-- Actions -->
       <div class="tooltip-actions" [class.confirming]="confirmingSkipAll">
@@ -73,14 +77,21 @@
             Cancel
           </button>
         }
-        @if (!isLastStep) {
+        @if (offPage) {
+          <button
+            class="btn-primary"
+            data-testid="tutorial-go-back"
+            (click)="goBack()">
+            Go back
+          </button>
+        } @else if (!isLastStep) {
           <button
             class="btn-primary"
             (click)="next()">
             Next →
           </button>
         }
-        @if (isLastStep) {
+        @if (isLastStep && !offPage) {
           <button
             class="btn-primary"
             (click)="next()">

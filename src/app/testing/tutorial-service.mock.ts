@@ -28,6 +28,8 @@ export function createTutorialServiceMock() {
     markFirstTime: jasmine.createSpy('markFirstTime'),
     resetTutorials: jasmine.createSpy('resetTutorials'),
     stopActiveTutorial: jasmine.createSpy('stopActiveTutorial'),
+    navigateToTutorialPage: jasmine.createSpy('navigateToTutorialPage'),
+    getCurrentTutorialPage: jasmine.createSpy('getCurrentTutorialPage').and.returnValue(null),
     setShowTips: jasmine.createSpy('setShowTips'),
     importProgress: jasmine.createSpy('importProgress'),
 

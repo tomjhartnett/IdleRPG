@@ -660,7 +660,9 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       getCurrentStepIndex: () => index$.asObservable(),
       nextStep: jasmine.createSpy('nextStep'), previousStep: jasmine.createSpy('previousStep'),
       skipTutorial: jasmine.createSpy('skipTutorial'), skipAllTutorials: jasmine.createSpy('skipAllTutorials'),
-      warnMissingTarget: () => {}
+      warnMissingTarget: () => {},
+      getCurrentTutorialPage: jasmine.createSpy('getCurrentTutorialPage').and.returnValue({ id: 'relics', label: 'Relics' }),
+      navigateToTutorialPage: jasmine.createSpy('navigateToTutorialPage')
     };
     skip = document.createElement('a');
     skip.setAttribute('href', '#main-content');
@@ -688,6 +690,70 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     fx.destroy();
     skip.remove();
     main.remove();
+  });
+
+  describe('page-switch card with Go back (fu-152)', () => {
+    const settle = (ms = 30) => new Promise<void>(r => setTimeout(r, ms));
+    let target: HTMLElement;
+    const makeTarget = () => {
+      target = document.createElement('div');
+      target.id = 'fu152-target';
+      target.style.cssText = 'position:fixed;top:100px;left:300px;width:100px;height:40px';
+      document.body.appendChild(target);
+    };
+    const openWithTarget = async () => {
+      const t = tutorialOf(2);
+      t.steps[0].targetElement = '#fu152-target';
+      tutorial$.next(t);
+      fx.componentInstance.tooltipReady = true;
+      fx.detectChanges();
+      await settle();
+    };
+    const text = () => (fx.nativeElement.querySelector('.tooltip-content') as HTMLElement).textContent!.trim();
+    afterEach(() => target?.remove());
+
+    it('shows "This step is on the <page> page" with Go back once a page switch removes the target', async () => {
+      makeTarget();
+      await openWithTarget();
+      expect(text()).toBe('d0');
+      expect(labels()).not.toContain('Go back');
+      target.remove();
+      await settle();
+      fx.detectChanges();
+      expect(text()).toBe('This step is on the Relics page');
+      expect(labels()).toContain('Go back');
+    });
+
+    it('Go back calls the service, is in the Tab cycle, and the step card returns once the target exists again', async () => {
+      makeTarget();
+      await openWithTarget();
+      target.remove();
+      await settle();
+      fx.detectChanges();
+      const goBack = fx.nativeElement.querySelector('[data-testid="tutorial-go-back"]') as HTMLButtonElement;
+      goBack.click();
+      expect(service.navigateToTutorialPage).toHaveBeenCalledTimes(1);
+      const seen: string[] = [];
+      for (let i = 0; i < 4; i++) { press('Tab'); seen.push(focusedLabel()); }
+      expect(seen).toContain('Go back');
+      makeTarget(); // the page loaded again
+      await settle(250);
+      fx.detectChanges();
+      expect(text()).toBe('d0');
+      expect(labels()).not.toContain('Go back');
+      expect(fx.componentInstance.spotlightRect?.top).toBe(100);
+    });
+
+    it('keeps today\'s behaviour (no Go back card) for a tutorial with no mapped page', async () => {
+      service.getCurrentTutorialPage.and.returnValue(null);
+      makeTarget();
+      await openWithTarget();
+      target.remove();
+      await settle();
+      fx.detectChanges();
+      expect(text()).toBe('d0');
+      expect(labels()).not.toContain('Go back');
+    });
   });
 
   it('Tab cycles only through the skip link and the card buttons, never the page controls', () => {
