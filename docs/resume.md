@@ -3,34 +3,15 @@
 Read this first. Project: IdleRPG (Angular 22 on master since w23). Main branch: `master`; the main checkout stays on it (owner, 21 Oct).
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun), run only via run_gate in a slot worktree whose node_modules match the commit (gate does not install).
 
-## wave/w38 gated (40069908 EXIT 0 at 5920776), waits behind w33..w36 for its card; fu-108 lane running; 2026-12-08. START HERE
+## wave/w37 gated (dd710a77 EXIT 0 at 5753a79), ready-to-merge sent; w39 fu-158 checks next; 2026-12-09. START HERE
 
-- **Main: master = b5665ce** (w32 fast_forward, pushed by the station). Gate e9c18f27 EXIT 0 at 4ace08c (b5665ce adds only board and resume).
-- **Merge queue, in order (on "merge approved for <w>": fast_forward, report wave-done, then report ready-to-merge for the next):** w33 ready-to-merge SENT, waits on the owner (inb_ffa8ce14, reviewed tip eaf29d4; gate 4b4bdc48 EXIT 0 at 2f7c5f9; review rev_9f505859e5b5 pass 56). Then w34 (c5c903c2 EXIT 0 at 38a9755, head 760d71c); w35 (71c0ed0f EXIT 0 at dbf5f61, card tip dc6d89b); w36 (5448b878 EXIT 0 at 502139d, head df1cfad); then **w38** (this block). The details for each card are in docs/resume-archive.md (the w33..w36 blocks). Make no commits on wave/w33..w36, and none on wave/w38 after its card is filed.
-- **wave/w38 (cut from the w36 resume df1cfad; slot-1 is its merge/board slot): GATED.** fu-156 (folds fu-157 and fu-152) is merged at 00ffbe3 (w38/fu-156-r2, fast-forward). The fu-152 Enter fix is in 00ffbe3: off-page, Enter goes back and the hint says "Go back" (Karma 88/88 overlay + service, bite 1 failed, lint 0). Review rev_2bc2a9a231e3 passed with score 82. Its 3 minors became fu-159; Jarvis approved finding 2 only (dec_91f5276b), folded into fu-158 in w39. Board 5920776. **Gate 40069908 EXIT 0 at 5920776** (slot-4, detached). Prod `ng build` at 5920776 is OK, with 1.33 MB of js+css (all chunks, raw). Walk + critique at 1366/1920 are in docs/handoffs/fu-156.md (shots docs/audit/2026-12/shots/fu156-*, fu152-*), done before the Enter-only fix. Only this resume commit comes after the gate.
-- **ready-to-merge w38:** file it only once w36 is on master. Range main..wave/w38 (or wave/w36..wave/w38 until then). Tasks: fu-156 (with fu-157, fu-152). Review rev_2bc2a9a231e3: score 82. Shots: fu156-*/fu152-* .review.png.
-- **w37 (Jarvis 2026-12-08: split).** fu-108 is unparked: lane w37/fu-108 in slot-6, cut from wave/w38 5920776, running `npm audit fix` with no majors (minimatch 10->11 stays out). When it is done and merged, report and wait. Where it merges: cut wave/w37 from the wave/w38 tip and merge w37/fu-108 there, then review, gate and report. fu-109, dc-9, fu-110 and fu-111 (the sims) stay held until Jarvis says the machine is quiet. slot-3 still holds the old uncommitted audit-fix lockfile on w28/fu-108 (Angular 14 base, stale); it is untouched and not used. Ask the owner before discarding it.
-- **w39 (planned):** fu-158 (dec_dbd10322: off-page card shows only Go back + skip options, docked by the header; Relics step 1 gap at 1920; not the first-Tab item) + fu-159 folded (finding 2: fold the recordModal capture listener into the one otherModalOpen path; owns + docs/handoffs/fu-159.md). Branch w39/fu-158. Cut wave/w39 from the w38 tip (this resume commit); make the fold board edit on wave/w39.
-- **Rules from Jarvis:**
-  - Walk commits start with the task id.
-  - A folded task's branch is named after its host.
-  - UI waves need a walk + critique before the gate; browsers are muted.
-  - Status reports go only at ready-to-merge, wave-done or a real question.
-  - New task ids go to Jarvis via propose_followup before a lane starts.
-  - A task's owns list its docs/handoffs/<id>.md and its shot globs.
-  - Make no board or resume commits on master while a wave waits for its fast-forward.
-- **Slots:**
-  - slot-1: wave/w38 (merge/board).
-  - slot-2: wave/w32 (frozen; stale Angular 14 node_modules, never gate there).
-  - slot-3: w28/fu-108, dirty by design (stale).
-  - slot-4: detached 5920776 (the w38 gate).
-  - slot-5: w38/fu-156-r2 (merged, clean).
-  - slot-6: w37/fu-108 lane.
-- **Carry:**
-  - Parked, kept, not merged: w32/fu-138-fix3 (dd5d743, dec_71792a0d); check/w16-fix-check (31b368d); check/fu-97-a22-wip (a0761d0); w22/fu-95 (1b9e57a, kept); w38/fu-156 (19e49a5, round 1, superseded).
-  - fu-108 is now running (above).
-  - Approved, not started: dc-9, fu-109..fu-111 (w37, quiet machine); fu-158 (+fu-159, w39).
-  - Scratch, never merge: check/combined-dc10-fu117, check/dc10-old-templates, check/w25-all*, w29/walk.
-  - Branch deletes are the owner's call.
+- **w37 card:** gate dd710a771d8ec986c1d1fef2d8442575 EXIT 0 at 5753a79 (slot-6, station). Review rev_dfdbb950d3ea pass, score 77 (minors: the override, covered by parked fu-160; bookkeeping files, no work). Only this resume commit comes after the gate. On "merge approved for w37": fast_forward, report wave-done, then merge wave/w37 into wave/w39 before its gate.
+
+- **Main: master = edd13ce** (w38 tip; w33, w34, w35, w36, w38 are all on master, fast-forwarded before the 9 Dec station crash). w38 gate 40069908 EXIT 0 at 5920776 (edd13ce adds only the resume). Board on wave/w37 marks w28..w36 and w38 done.
+- **wave/w37 (slot-6; cut from edd13ce):** fu-108 merged at 9d9d322 (lane w37/fu-108, 6a95c01): npm audit fix without majors, 30 -> 23 advisories, prod 0, one package.json `overrides` (@typescript-eslint/utils 8.72.2) so minimatch stays 10. ng build and lint OK in the lane; Karma by the gate. Review rev_d016f45c2dae blocked (score 31) only because the held tasks sat in w37: dc-9, fu-109, fu-110, fu-111 now move to a new planned wave w40 (still held until Jarvis says the machine is quiet). fu-160 (minor 5, the override; dec_a7ae279d) is parked in w40: "waits on owner OK for major upgrades (minimatch 11)". Next: review again, run_gate in slot-6, ready-to-merge.
+- **wave/w39 (slot-1; cut from edd13ce, not from w37):** fu-158 with fu-159 folded (dec_dbd10322, dec_91f5276b). Lane branch w39/fu-158 (slot-5) at 75ab4c9: code + specs written. First check run (lane held by the lag hold): overlay + service specs 93/94, 1 failure not yet named. A fresh checks + bites lane runs next; the walk + critique at 1366/1920 follows in a separate lane, before the gate. Before the w39 gate: merge wave/w37 into wave/w39 (merge, never rebase) once w37 has gated, so w39 fast-forwards after w37; the w39 gate slot then needs node_modules installed for the fu-108 lockfile.
+- **Rules from Jarvis:** walk commits start with the task id; a folded task's branch is named after its host; UI waves need a walk + critique before the gate, browsers muted; status reports only at ready-to-merge, wave-done or a real question; new task ids via propose_followup first; owns list docs/handoffs/<id>.md and shot globs; no commits on a wave after its card is filed; no board or resume commits on master while a wave waits for its fast-forward.
+- **Slots:** slot-1 wave/w39 (merge/board); slot-2 wave/w32 (frozen, stale Angular 14 node_modules, never gate there); slot-3 w28/fu-108, dirty by design (stale audit-fix lockfile, Angular 14 base; ask the owner before discarding); slot-4 detached 5920776 (old w38 gate); slot-5 w39/fu-158 lane; slot-6 wave/w37.
+- **Carry:** parked, kept, not merged: w32/fu-138-fix3 (dd5d743, dec_71792a0d); check/w16-fix-check (31b368d); check/fu-97-a22-wip (a0761d0); w22/fu-95 (1b9e57a); w38/fu-156 (19e49a5, round 1, superseded). Scratch, never merge: check/combined-dc10-fu117 (42241be), check/dc10-old-templates (4d09d37), check/w25-all*, w29/walk (9ff4203; its commit is on wave/w29 as 5e3b52f). Approved, not started: dc-9, fu-109..fu-111 (w40, quiet machine). Parked: fu-160 (w40, owner OK for majors). Branch deletes are the owner's call.
 - **Owner answers:** inb_6501a27d toast stays top-right (fu-136); inb_9983373b fu-152 "Card says 'This step is on the <page> page' with a Go back button that returns there and brings the highlight back".
 - **Push:** the station pushes master after fast_forward. No wave branches are pushed.
