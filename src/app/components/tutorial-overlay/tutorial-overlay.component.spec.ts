@@ -744,6 +744,29 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       expect(fx.componentInstance.spotlightRect?.top).toBe(100);
     });
 
+    it('Enter on the page body while off-page goes back (not next); on-page it advances; the hint follows', async () => {
+      makeTarget();
+      await openWithTarget();
+      const hint = () => (fx.nativeElement.querySelector('.keyboard-hints') as HTMLElement).textContent!;
+      expect(hint()).toContain('Enter Next');
+      target.remove();
+      await settle();
+      fx.detectChanges();
+      expect(hint()).toContain('Enter Go back');
+      const e = press('Enter', {}, document.body);
+      expect(e.defaultPrevented).toBeTrue();
+      expect(service.navigateToTutorialPage).toHaveBeenCalledTimes(1);
+      expect(service.nextStep).not.toHaveBeenCalled();
+      expect(service.skipTutorial).not.toHaveBeenCalled();
+      makeTarget(); // back on the page
+      await settle(250);
+      fx.detectChanges();
+      expect(hint()).toContain('Enter Next');
+      press('Enter', {}, document.body);
+      expect(service.nextStep).toHaveBeenCalledTimes(1);
+      expect(service.navigateToTutorialPage).toHaveBeenCalledTimes(1);
+    });
+
     it('keeps today\'s behaviour (no Go back card) for a tutorial with no mapped page', async () => {
       service.getCurrentTutorialPage.and.returnValue(null);
       makeTarget();

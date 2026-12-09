@@ -179,6 +179,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     if (this.otherModalOpen(event)) return;
     if (this.currentTutorial) {
       event.preventDefault();
+      // fu-152: off the tutorial page Enter does what the card offers (Go back), never advance or end.
+      if (this.offPage) { this.goBack(); return; }
       this.next();
     }
   }

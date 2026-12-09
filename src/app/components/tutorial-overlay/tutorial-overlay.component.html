@@ -101,7 +101,7 @@
       </div>
       <!-- Keyboard hints -->
       <div class="keyboard-hints">
-        <span><kbd>Enter</kbd> Next</span>
+        <span><kbd>Enter</kbd> {{ offPage ? 'Go back' : 'Next' }}</span>
         @if (currentTutorial.skippable) {
           <span><kbd>Esc</kbd> Skip</span>
         }
