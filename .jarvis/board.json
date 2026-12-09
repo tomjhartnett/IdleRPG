@@ -303,73 +303,79 @@
       "id": "w28",
       "goalId": "g-backlog-dec",
       "index": 29,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w29",
       "goalId": "g-backlog-dec",
       "index": 30,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w30",
       "goalId": "g-backlog-dec",
       "index": 31,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w31",
       "goalId": "g-backlog-dec",
       "index": 32,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w32",
       "goalId": "g-backlog-dec",
       "index": 33,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w33",
       "goalId": "g-backlog-dec",
       "index": 34,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w34",
       "goalId": "g-backlog-dec",
       "index": 35,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w35",
       "goalId": "g-backlog-dec",
       "index": 36,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w36",
       "goalId": "g-backlog-dec",
       "index": 37,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w37",
       "goalId": "g-backlog-dec",
       "index": 38,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w38",
       "goalId": "g-backlog-dec",
       "index": 39,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w39",
       "goalId": "g-backlog-dec",
       "index": 40,
       "status": "running"
+    },
+    {
+      "id": "w40",
+      "goalId": "g-backlog-dec",
+      "index": 41,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3107,20 +3113,21 @@
       "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
       "owns": [
         "package-lock.json",
-        "package.json"
+        "package.json",
+        "docs/handoffs/fu-108.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "security"
       ],
       "estimateMin": 30,
       "gated": true,
-      "notes": "Owner approved inb_20e1bf04 (no majors). Jarvis 2026-12-08: unparked, not timing-sensitive; w38 gate first on a heavy slot. Fresh lane w37/fu-108 in slot-6 from the w38 tip: npm audit fix without the minimatch 10->11 major (@typescript-eslint stays at its minor). slot-3 keeps the old stale audit-fix lockfile on w28/fu-108 (Angular 14 base), untouched."
+      "notes": "Owner inb_20e1bf04 (no majors). Merged 9d9d322 (w37/fu-108, slot-6). Advisories 30 -> 23, prod 0; typescript-eslint held at 8.72.2 + overrides @typescript-eslint/utils 8.72.2 (angular-eslint pulled 8.75 -> minimatch 11). Build, lint OK. docs/handoffs/fu-108.md."
     },
     {
       "id": "dc-9",
-      "waveId": "w37",
+      "waveId": "w40",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3354,7 +3361,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w37",
+      "waveId": "w40",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3379,7 +3386,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w37",
+      "waveId": "w40",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3401,7 +3408,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w37",
+      "waveId": "w40",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -4537,6 +4544,25 @@
         "fu-158"
       ],
       "notes": "Approved dec_91f5276b, finding 2 only (recordModal capture listener: fold into the one otherModalOpen path); folded into fu-158 in w39 (lane w39/fu-158). Findings 1 and 3: no work."
+    },
+    {
+      "id": "fu-160",
+      "waveId": "w40",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
+      "owns": [
+        "package.json",
+        "package-lock.json",
+        "docs/handoffs/fu-160.md"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "waits on owner OK for major upgrades (minimatch 11). Approved as backlog dec_a7ae279d. Review rev_d016f45c2dae finding 5; finding 6 (bookkeeping files in diff) needs no work."
     }
   ]
 }
