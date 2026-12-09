@@ -369,7 +369,7 @@
       "id": "w39",
       "goalId": "g-backlog-dec",
       "index": 40,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4493,7 +4493,7 @@
       "id": "fu-158",
       "waveId": "w39",
       "goalId": "g-backlog-dec",
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-156"
@@ -4508,14 +4508,15 @@
         "src/app/components/tutorial-overlay/tutorial-placement.ts",
         "src/app/components/tutorial-overlay/tutorial-placement.spec.ts",
         "docs/handoffs/fu-158.md",
-        "docs/audit/2026-12/shots/fu158-*"
+        "docs/audit/2026-12/shots/fu158-*",
+        "docs/handoffs/fu-159.md"
       ],
       "tags": [
         "ui",
         "fix"
       ],
       "estimateMin": 45,
-      "notes": "Approved dec_dbd10322: w38 walk critique items 1-3 (docs/handoffs/fu-156.md \"UI walk + critique (w38)\"). Not the first-Tab item: fu-145 keeps the skip link as the first Tab stop."
+      "notes": "Approved dec_dbd10322: w38 walk critique items 1-3 (docs/handoffs/fu-156.md). Not the first-Tab item (fu-145 keeps the skip link first). Folds fu-159 (dec_91f5276b: review finding rev_2bc2a9a231e3-2 only). Lane w39/fu-158 in slot-5."
     },
     {
       "id": "fu-159",
@@ -4523,11 +4524,9 @@
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w38 review: 3 minor findings (fu-156 keydown capture listener, off-page buttons, bookkeeping files in diff)",
       "owns": [
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
-        "docs/handoffs/fu-159.md"
+        "docs/handoffs/fu-159-folded.md"
       ],
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
@@ -4537,7 +4536,7 @@
       "after": [
         "fu-158"
       ],
-      "notes": "rev_2bc2a9a231e3 minors: -2 recordModal capture listener second path to otherModalOpen (fold in); -1 is fu-158; -3 bookkeeping, no change."
+      "notes": "Approved dec_91f5276b, finding 2 only (recordModal capture listener: fold into the one otherModalOpen path); folded into fu-158 in w39 (lane w39/fu-158). Findings 1 and 3: no work."
     }
   ]
 }
