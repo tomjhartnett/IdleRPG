@@ -297,6 +297,11 @@ describe('TutorialOverlayComponent step flow', () => {
         cards.push(c);
       }
       document.body.appendChild(list);
+      // The step-flow harness has no template, so give the component a real sized card to measure.
+      const tip = document.createElement('div');
+      tip.style.cssText = 'position:fixed;top:0;left:0;width:400px;height:200px;visibility:hidden';
+      document.body.appendChild(tip);
+      (cmp as any).tooltipEl = tip;
       try {
         const t = makeTutorial();
         t.steps[0].targetElement = '.relic-list .relic-card';
@@ -305,7 +310,6 @@ describe('TutorialOverlayComponent step flow', () => {
         tick(1);
         expect(cmp.placedSide).toBe('left');
         tick(50);
-        const tip = document.querySelector('.tutorial-tooltip') as HTMLElement;
         const box = { left: cmp.tooltipPosition.left, right: cmp.tooltipPosition.left + tip.offsetWidth,
           top: cmp.tooltipPosition.top, bottom: cmp.tooltipPosition.top + tip.offsetHeight };
         for (const c of cards) {
@@ -317,6 +321,7 @@ describe('TutorialOverlayComponent step flow', () => {
         expect(cmp.arrowPosition.left).toBe(696); // first card left edge - 4
       } finally {
         list.remove();
+        tip.remove();
       }
     }));
 
