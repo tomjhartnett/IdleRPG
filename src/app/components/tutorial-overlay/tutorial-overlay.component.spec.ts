@@ -939,7 +939,8 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     dlg.setAttribute('aria-modal', 'true');
     dlg.style.cssText = 'position:fixed;top:0;left:0;width:100px;height:100px';
     document.body.appendChild(dlg);
-    await new Promise<void>(r => setTimeout(r, 5)); // the DOM watcher sees the dialog open (fu-159)
+    // A new task, as a real keypress is: under zone.js the awaited microtask can run before the native MutationObserver delivers, so one microtask is not enough.
+    await new Promise<void>(r => setTimeout(r, 0));
     // Capture phase on document runs before the overlay's bubble listener: the dialog is already gone when the overlay looks.
     const selfClose = (e: KeyboardEvent) => { if (e.key === 'Escape') dlg.remove(); };
     document.addEventListener('keydown', selfClose, true);
