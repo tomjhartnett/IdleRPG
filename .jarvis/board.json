@@ -4493,13 +4493,13 @@
       "id": "fu-158",
       "waveId": "w39",
       "goalId": "g-backlog-dec",
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "after": [
         "fu-156"
       ],
       "gated": false,
-      "title": "Tutorial card polish from the w38 walk: off-page card shows only Go back and Skip, docks by the header; relics step 1 gap at 1920; first Tab on the card",
+      "title": "Tutorial card polish from the w38 walk: off-page card shows only Go back and skip options, docked by the header; relics step 1 gap at 1920",
       "owns": [
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
@@ -4515,7 +4515,7 @@
         "fix"
       ],
       "estimateMin": 45,
-      "notes": "w38 walk critique items 1-4 (docs/handoffs/fu-156.md \"UI walk + critique (w38)\"). Proposed via propose_followup; not blocking w38."
+      "notes": "Approved dec_dbd10322: w38 walk critique items 1-3 (docs/handoffs/fu-156.md \"UI walk + critique (w38)\"). Not the first-Tab item: fu-145 keeps the skip link as the first Tab stop."
     }
   ]
 }
