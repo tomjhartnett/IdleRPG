@@ -4454,20 +4454,21 @@
         "docs/handoffs/fu-156.md",
         "src/app/components/tutorial-overlay/tutorial-placement.ts",
         "src/app/components/tutorial-overlay/tutorial-placement.spec.ts",
-        "docs/audit/2026-12/shots/fu156-*"
+        "docs/audit/2026-12/shots/fu156-*",
+        "docs/audit/2026-12/shots/fu157-*"
       ],
       "tags": [
         "tech-debt",
         "fix"
       ],
       "estimateMin": 30,
-      "notes": "rev_1387dd450ab9-1/-2/-3 (dec_68d575c1). On w38/fu-156 (908efbf, 19e49a5): Karma 76/77, one spec to fix. fu-157 (step 2 card hides relic rows 2 and 3) proposed to fold in, next round on w38/fu-156-r2."
+      "notes": "rev_1387dd450ab9-1/-2/-3 (dec_68d575c1). On w38/fu-156 (908efbf, 19e49a5): Karma 76/77, one spec to fix. Plus fu-157 (step 2 card hides relic rows 2 and 3), folded by dec_ee669583: round w38/fu-156-r2."
     },
     {
       "id": "fu-157",
       "waveId": "w38",
       "goalId": "g-backlog-dec",
-      "status": "proposed",
+      "status": "dropped",
       "proposedBy": "pm",
       "gated": false,
       "title": "Relics tutorial step 2 card no longer hides relic rows 2 and 3",
@@ -4479,7 +4480,7 @@
         "fix"
       ],
       "estimateMin": 40,
-      "notes": "w32-w36 walk critique 3. Proposed to fold into fu-156 (same overlay files), per Jarvis dec_44dc509d."
+      "notes": "Folded into fu-156 (dec_ee669583). w32-w36 walk critique 3."
     }
   ]
 }
