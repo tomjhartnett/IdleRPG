@@ -1,5 +1,20 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w36 gated; w26+w27 (inb_74069110) through w35 wait on the owner; w38 next, 2026-12-08. (older)
+
+- **Main: master = 1a425bc** (gate 9f9649d8 EXIT 0 at 94e6745, w25). Nothing of w26-w36 on master yet.
+- **Waiting, in order:** wave/w26 (gate 9ec67ffb EXIT 0 at 72cc67d) + wave/w27 (a7119d9d EXIT 0 at 4d7af88), one card inb_74069110; wave/w28 (4433cab1 EXIT 0 at aaa4684); wave/w29 (02c679fa EXIT 0 at 320da94); wave/w30 (c51791af EXIT 0 at 9c3b735); wave/w31 (1b58faae EXIT 0 at f92cb72); wave/w32 (e9c18f27 EXIT 0 at 4ace08c, head b5665ce); wave/w33 (4b4bdc48 EXIT 0 at 2f7c5f9, head eaf29d4); wave/w34 (c5c903c2 EXIT 0 at 38a9755, head 760d71c); wave/w35 (71c0ed0f EXIT 0 at dbf5f61, card tip dc6d89b, dec_bc14f512). Builds 1.18 MB each. No commits on wave/w26..w35.
+- **wave/w36 (cut from the w35 resume 001c43f, merged the w35 card tip dc6d89b in b6a434e; slot-1 is its merge/board slot): gate 5448b878 EXIT 0 at 502139d** (slot-4 detached). Reviews: rev_b92ba1cbbe6d block 86 (major: Shift+Esc spec did not bite; fixed 0905367), rev_1387dd450ab9 pass 83 (3 minors -> fu-156, dec_68d575c1, w38). Task fu-154 (re-place once while hidden; Tab/Enter/Esc/Shift+Esc stand down behind another dialog; fu-155 folded: card hidden until placed at its real size, no slide; 12px above the relic row at 1366). Commits after 502139d are board and resume only.
+- **Walk:** docs/handoffs/fu-155.md ("PM checks and w36 walk"), shots fu155-*.
+- **w37 (planned, quiet machine, dec_58ac1674, dec_8abb3794, dec_bc14f512):** fu-108 (parked, slot-3 held), dc-9, fu-109 -> fu-110 -> fu-111. fu-152 parked in w35 for the owner (inb_9983373b); if approved it moves to the next open wave's lane on that wave's board.
+- **w38 (cut from the w36 tip after this commit):** fu-156 (card inert while placing; spec on the placing class; Esc behind a self-closing dialog) on w38/fu-156 in slot-5 (908efbf, 19e49a5): Karma 76/77, 1 spec still failing; find and fix it, then the three bites, lint, merge into wave/w38, review, gate.
+- **Next:** as above; fast-forward w26+w27 .. w36 in order as each is approved; record each gate for master; board, wave-done. Report w36 against wave/w35 until the earlier waves are on master.
+- **Slots:** slot-1 wave/w36 (merge/board); slot-2 wave/w32 (frozen; stale Angular 14 node_modules, never gate); slot-3 w28/fu-108 dirty by design; slot-4 detached 502139d (w36 gate); slot-5 w38/fu-156; slot-6 w33/fu-144 (merged, clean). Angular 22 in 4, 5, 6.
+- **Lane notes:** lanes write only inside their slot with Edit/Write; scripts in <slot>/tmp/. Start the dev server first, alone. Under lag holds lanes take up to 3 tries and never commit placeholders; the PM often runs checks itself (Chrome probes in slot-5 tmp/: probe147, probe153b, probe155, probe155tab, walk155). Run lint on its own and check its exit code. Verify every hand-back with git log and git status (lanes have handed back uncommitted work and specs naming undefined variables). Board edits with a script file in tmp/. Walk commits start with the task id. The station reads an old board copy, so owns warnings for new tasks are expected.
+- **Leftovers:** stray `.claude/worktrees/handoff-hv-1.md` (not a worktree). No background jobs.
+- **Carry:** w32/fu-138-fix3 parked by name (dd5d743, board entry fu-138-fix3, dec_71792a0d; kept, not merged); w16-fix-check parked (check/w16-fix-check 31b368d kept); fu-97-a22-wip parked (check/fu-97-a22-wip a0761d0 kept); w22/fu-95 1b9e57a kept; fu-108 parked (w37); fu-152 parked (w35, inb_9983373b). Scratch, never merge: check/combined-dc10-fu117, check/dc10-old-templates, check/w25-all*, w29/walk. Branch deletes are the owner's call.
+- **Push:** the station pushes master after fast_forward. No wave branches are pushed.
+
 ## w35 gated; w26+w27 (inb_74069110) through w34 wait on the owner; w36 next, 2026-12-08. (older)
 
 - **Main: master = 1a425bc** (gate 9f9649d8 EXIT 0 at 94e6745, w25). Nothing of w26-w35 on master yet.
