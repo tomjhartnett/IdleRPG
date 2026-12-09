@@ -364,6 +364,12 @@
       "goalId": "g-backlog-dec",
       "index": 39,
       "status": "running"
+    },
+    {
+      "id": "w39",
+      "goalId": "g-backlog-dec",
+      "index": 40,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -4482,6 +4488,34 @@
       ],
       "estimateMin": 40,
       "notes": "Folded into fu-156 (dec_ee669583). w32-w36 walk critique 3."
+    },
+    {
+      "id": "fu-158",
+      "waveId": "w39",
+      "goalId": "g-backlog-dec",
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-156"
+      ],
+      "gated": false,
+      "title": "Tutorial card polish from the w38 walk: off-page card shows only Go back and Skip, docks by the header; relics step 1 gap at 1920; first Tab on the card",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.css",
+        "src/app/components/tutorial-overlay/tutorial-placement.ts",
+        "src/app/components/tutorial-overlay/tutorial-placement.spec.ts",
+        "docs/handoffs/fu-158.md",
+        "docs/audit/2026-12/shots/fu158-*"
+      ],
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 45,
+      "notes": "w38 walk critique items 1-4 (docs/handoffs/fu-156.md \"UI walk + critique (w38)\"). Proposed via propose_followup; not blocking w38."
     }
   ]
 }
