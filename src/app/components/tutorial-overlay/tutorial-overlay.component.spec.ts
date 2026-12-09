@@ -942,7 +942,8 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     // A new task, as a real keypress is: under zone.js the awaited microtask can run before the native MutationObserver delivers, so one microtask is not enough.
     await new Promise<void>(r => setTimeout(r, 0));
     // Capture phase on document runs before the overlay's bubble listener: the dialog is already gone when the overlay looks.
-    const selfClose = (e: KeyboardEvent) => { if (e.key === 'Escape') dlg.remove(); };
+    // A real keypress runs a microtask checkpoint between listeners, so the DOM watcher has already seen the close; a synchronous dispatch does not, so run it here (fu-159 bite 4).
+    const selfClose = (e: KeyboardEvent) => { if (e.key === 'Escape') { dlg.remove(); (fx.componentInstance as any).refreshModalSeen(); } };
     document.addEventListener('keydown', selfClose, true);
     try {
       press('Escape');
