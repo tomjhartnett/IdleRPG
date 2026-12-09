@@ -370,6 +370,12 @@
       "goalId": "g-backlog-dec",
       "index": 40,
       "status": "planned"
+    },
+    {
+      "id": "w40",
+      "goalId": "g-backlog-dec",
+      "index": 41,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3121,7 +3127,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w37",
+      "waveId": "w40",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3355,7 +3361,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w37",
+      "waveId": "w40",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3380,7 +3386,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w37",
+      "waveId": "w40",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3402,7 +3408,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w37",
+      "waveId": "w40",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -4539,6 +4545,25 @@
         "fu-158"
       ],
       "notes": "rev_2bc2a9a231e3 minors: -2 recordModal capture listener second path to otherModalOpen (fold in); -1 is fu-158; -3 bookkeeping, no change."
+    },
+    {
+      "id": "fu-160",
+      "waveId": "w40",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
+      "owns": [
+        "package.json",
+        "package-lock.json",
+        "docs/handoffs/fu-160.md"
+      ],
+      "status": "parked",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "waits on owner OK for major upgrades (minimatch 11). Approved as backlog dec_a7ae279d. Review rev_d016f45c2dae finding 5; finding 6 (bookkeeping files in diff) needs no work."
     }
   ]
 }
