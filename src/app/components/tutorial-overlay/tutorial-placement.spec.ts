@@ -1,4 +1,4 @@
-import { computePlacement, clampBoxToViewport, BESIDE_FIRST, Box, Size } from './tutorial-placement';
+import { computePlacement, computeBesideGroup, clampBoxToViewport, BESIDE_FIRST, Box, Size } from './tutorial-placement';
 
 describe('tutorial placement', () => {
   const tip: Size = { width: 400, height: 220 };
@@ -80,6 +80,39 @@ describe('tutorial placement', () => {
 
   it('centres with no target', () => {
     expect(computePlacement(null, 'bottom', tip, sizes[0]).side).toBeNull();
+  });
+
+  describe('beside a card group (fu-157)', () => {
+    const card: Size = { width: 460, height: 190 };
+    const vp1366: Size = { width: 1366, height: 768 };
+    // Relic list: three rows of three cards, first card on the group's left edge.
+    const group: Box = { top: 260, left: 560, width: 760, height: 420 };
+    const first: Box = { top: 260, left: 560, width: 240, height: 130 };
+
+    it('goes left of the group, 20px away, centred on the first card, covering no card', () => {
+      const p = computeBesideGroup(group, first, card, vp1366)!;
+      expect(p.side).toBe('left');
+      expect(p.left + card.width).toBe(group.left - 20);
+      expect(p.top).toBe(first.top + first.height / 2 - card.height / 2);
+    });
+
+    it('uses the right side when the left has no room and the first card is at the right edge', () => {
+      const col: Box = { top: 100, left: 100, width: 240, height: 500 };
+      const p = computeBesideGroup(col, { ...col, height: 130 }, card, vp1366);
+      expect(p).not.toBeNull();
+      expect(p!.side).toBe('right');
+      expect(p!.left).toBe(col.left + col.width + 20);
+    });
+
+    it('returns null when neither side has room, so the caller keeps the below-the-row placement', () => {
+      const wide: Box = { top: 260, left: 200, width: 960, height: 420 };
+      expect(computeBesideGroup(wide, { ...first, left: 200 }, card, vp1366)).toBeNull();
+    });
+
+    it('keeps the card inside the viewport vertically when the first card is near the bottom', () => {
+      const p = computeBesideGroup(group, { ...first, top: 700, height: 60 }, card, vp1366)!;
+      expect(p.top + card.height).toBeLessThanOrEqual(vp1366.height - 8);
+    });
   });
 
   it('clamps a target box to the viewport', () => {

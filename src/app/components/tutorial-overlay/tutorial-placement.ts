@@ -57,6 +57,27 @@ function isVisible(target: Box, vp: Size): boolean {
   return v.width > 0 && v.height > 0;
 }
 
+/**
+ * fu-157: a card that points at the first of several grouped cards (relics) goes beside the whole group when
+ * there is room, so it covers none of them: left of the group when the first card is on its left edge, right of it
+ * when the first card is on its right edge (single column). Vertically centred on the first card, kept inside the
+ * viewport. Null when neither side has room: the caller keeps its below-the-row placement.
+ */
+export function computeBesideGroup(group: Box, first: Box, tip: Size, vp: Size): Placement | null {
+  const m = VIEWPORT_MARGIN;
+  const maxTop = Math.max(m, vp.height - tip.height - m);
+  const top = clamp(first.top + first.height / 2 - tip.height / 2, m, maxTop);
+  const edgeTolerance = 4;
+  const left = group.left - TOOLTIP_GAP - tip.width;
+  if (Math.abs(first.left - group.left) <= edgeTolerance && left >= m) return { top, left, side: 'left' };
+  const groupRight = group.left + group.width;
+  const right = groupRight + TOOLTIP_GAP;
+  if (Math.abs(first.left + first.width - groupRight) <= edgeTolerance && right + tip.width <= vp.width - m) {
+    return { top, left: right, side: 'right' };
+  }
+  return null;
+}
+
 export function computePlacement(target: Box | null, preferred: Side, tip: Size, vp: Size): Placement {
   const m = VIEWPORT_MARGIN;
   const maxTop = Math.max(m, vp.height - tip.height - m);

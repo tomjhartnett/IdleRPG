@@ -284,6 +284,42 @@ describe('TutorialOverlayComponent step flow', () => {
       }
     }));
 
+    it('puts the card left of the relic list when there is room, covering no relic card, arrow on the first card (fu-157)', fakeAsync(() => {
+      const list = document.createElement('div');
+      list.className = 'relic-list';
+      list.style.cssText = 'position:fixed;top:100px;left:700px;display:block';
+      const cards: HTMLElement[] = [];
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('div');
+        c.className = 'relic-card';
+        c.style.cssText = 'position:absolute;width:120px;height:50px;top:' + (Math.floor(i / 3) * 70) + 'px;left:' + ((i % 3) * 130) + 'px';
+        list.appendChild(c);
+        cards.push(c);
+      }
+      document.body.appendChild(list);
+      try {
+        const t = makeTutorial();
+        t.steps[0].targetElement = '.relic-list .relic-card';
+        t.steps[0].rowGroup = '.relic-list .relic-card';
+        tutorial$.next(t);
+        tick(1);
+        expect(cmp.placedSide).toBe('left');
+        tick(50);
+        const tip = document.querySelector('.tutorial-tooltip') as HTMLElement;
+        const box = { left: cmp.tooltipPosition.left, right: cmp.tooltipPosition.left + tip.offsetWidth,
+          top: cmp.tooltipPosition.top, bottom: cmp.tooltipPosition.top + tip.offsetHeight };
+        for (const c of cards) {
+          const r = c.getBoundingClientRect();
+          const overlaps = box.left < r.right && box.right > r.left && box.top < r.bottom && box.bottom > r.top;
+          expect(overlaps).withContext('relic card at ' + r.left + ',' + r.top).toBeFalse();
+        }
+        expect(700 - box.right).toBe(20);
+        expect(cmp.arrowPosition.left).toBe(696); // first card left edge - 4
+      } finally {
+        list.remove();
+      }
+    }));
+
     it('hides the spotlight when a page switch removes the target, and re-places it when a new one arrives (fu-138)', async () => {
       const make = (top: number) => {
         const el = document.createElement('div');
@@ -726,7 +762,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     fx.componentInstance.tooltipReady = true;
     fx.detectChanges();
     expect(card.hasAttribute('inert')).toBeFalse();
-    press('Tab');
+    // Focus is still on the skip link (the inert button never took it), so one Tab reaches the primary button.
     press('Tab');
     expect(focusedLabel()).toBe('Next →');
   });

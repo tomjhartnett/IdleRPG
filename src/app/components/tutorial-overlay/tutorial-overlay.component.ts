@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TutorialService, Tutorial, TutorialStep } from '../../services/tutorial.service';
-import { computePlacement, clampBoxToViewport, BESIDE_FIRST, Side, Box } from './tutorial-placement';
+import { computePlacement, computeBesideGroup, clampBoxToViewport, BESIDE_FIRST, Side, Box } from './tutorial-placement';
 import { Subject, takeUntil, combineLatest } from 'rxjs';
 
 @Component({
@@ -383,6 +383,21 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     return { top: first.top, left, width: right - left, height: bottom - first.top };
   }
 
+  /** Box around every card (all rows) of the step's rowGroup when the highlighted element is one of them, else null. */
+  private groupBox(): Box | null {
+    const el = this.highlightElement;
+    const group = this.currentStep?.rowGroup;
+    if (!el || !group || !el.matches(group) || !this.highlightRect) return null;
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    document.querySelectorAll(group).forEach(card => {
+      const r = card.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) return;
+      left = Math.min(left, r.left); top = Math.min(top, r.top);
+      right = Math.max(right, r.right); bottom = Math.max(bottom, r.bottom);
+    });
+    return right > left ? { top, left, width: right - left, height: bottom - top } : null;
+  }
+
   private calculateTooltipPosition(): void {
     const vp = { width: window.innerWidth, height: window.innerHeight };
     // fu-138 round 4: layout size (offset*), not getBoundingClientRect, which shrinks while the card scales in.
@@ -399,8 +414,11 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // fu-137: a relic card sits in a row of cards; beside it the card would hide the rest of the row,
     // so it goes below the whole row instead.
     const rowBox = this.rowGroupBox();
-    const p = computePlacement(rowBox ?? this.highlightRect, inHeader || rowBox ? 'bottom' : BESIDE_FIRST, tip, vp);
-    if (rowBox && p.side === 'bottom' && this.highlightRect) {
+    // fu-157: beside the whole group (all rows) when there is room, so no relic card is covered; else below the first row.
+    const groupBox = rowBox && !inHeader ? this.groupBox() : null;
+    const beside = groupBox && this.highlightRect ? computeBesideGroup(groupBox, this.highlightRect, tip, vp) : null;
+    const p = beside ?? computePlacement(rowBox ?? this.highlightRect, inHeader || rowBox ? 'bottom' : BESIDE_FIRST, tip, vp);
+    if (!beside && rowBox && p.side === 'bottom' && this.highlightRect) {
       // fu-138: start the card just left of the first card's centre so the arrow lands on that card, not on the row middle.
       const maxLeft = Math.max(8, vp.width - tip.width - 8);
       const cardCx = this.highlightRect.left + this.highlightRect.width / 2;
