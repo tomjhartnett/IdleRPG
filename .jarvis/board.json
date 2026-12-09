@@ -3109,14 +3109,14 @@
         "package-lock.json",
         "package.json"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "security"
       ],
       "estimateMin": 30,
       "gated": true,
-      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). Owner approved inb_20e1bf04 (no majors). Plain npm audit fix: 34 versions, prod 0, dev 30 to 11, but minimatch 10 to 11 via @typescript-eslint 8.72 to 8.74, so not taken. Parked: the narrowed update and its no-major check were refused by the file guard (no lockfile reads by lanes or PM); Jarvis: moved to w26 (before dc-9), resumes once a file-guard fix lets a lane restore and diff-count a lockfile; minimatch major stays out. slot-3 holds the uncommitted audit-fix lockfile on w25/fu-108."
+      "notes": "Owner approved inb_20e1bf04 (no majors). Jarvis 2026-12-08: unparked, not timing-sensitive; w38 gate first on a heavy slot. Fresh lane w37/fu-108 in slot-6 from the w38 tip: npm audit fix without the minimatch 10->11 major (@typescript-eslint stays at its minor). slot-3 keeps the old stale audit-fix lockfile on w28/fu-108 (Angular 14 base), untouched."
     },
     {
       "id": "dc-9",
@@ -4442,7 +4442,7 @@
       "id": "fu-156",
       "waveId": "w38",
       "goalId": "g-backlog-dec",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-154"
@@ -4469,7 +4469,7 @@
         "fix"
       ],
       "estimateMin": 30,
-      "notes": "rev_1387dd450ab9 minors + fu-157 (dec_ee669583) + fu-152 (owner inb_9983373b: card says \"This step is on the <page> page\" with Go back). Owns + tutorial.service(.spec).ts and testing mock (dec_22eb611b: readonly page map + two public methods, specs). w38/fu-156-r2 at 57ee8e7: Karma rerun, bites, lint, fu-152, walk to do."
+      "notes": "rev_1387dd450ab9 minors + fu-157 (dec_ee669583) + fu-152 (owner inb_9983373b: off-page card with Go back; Enter goes back). Merged 00ffbe3 (w38/fu-156-r2). Review rev_2bc2a9a231e3 pass 82; 3 minors to fu-159 (item 1 is fu-158)."
     },
     {
       "id": "fu-157",
@@ -4516,6 +4516,28 @@
       ],
       "estimateMin": 45,
       "notes": "Approved dec_dbd10322: w38 walk critique items 1-3 (docs/handoffs/fu-156.md \"UI walk + critique (w38)\"). Not the first-Tab item: fu-145 keeps the skip link as the first Tab stop."
+    },
+    {
+      "id": "fu-159",
+      "waveId": "w39",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w38 review: 3 minor findings (fu-156 keydown capture listener, off-page buttons, bookkeeping files in diff)",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-159.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "after": [
+        "fu-158"
+      ],
+      "notes": "rev_2bc2a9a231e3 minors: -2 recordModal capture listener second path to otherModalOpen (fold in); -1 is fu-158; -3 bookkeeping, no change."
     }
   ]
 }
