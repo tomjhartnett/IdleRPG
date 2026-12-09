@@ -357,7 +357,7 @@
       "id": "w37",
       "goalId": "g-backlog-dec",
       "index": 38,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w38",
@@ -3107,16 +3107,17 @@
       "title": "Refresh the dev-tool lockfile with npm audit fix (24 dev-only advisories, no majors) - DEPENDENCY change",
       "owns": [
         "package-lock.json",
-        "package.json"
+        "package.json",
+        "docs/handoffs/fu-108.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "security"
       ],
       "estimateMin": 30,
       "gated": true,
-      "notes": "Owner approved inb_20e1bf04 (no majors). Jarvis 2026-12-08: unparked, not timing-sensitive; w38 gate first on a heavy slot. Fresh lane w37/fu-108 in slot-6 from the w38 tip: npm audit fix without the minimatch 10->11 major (@typescript-eslint stays at its minor). slot-3 keeps the old stale audit-fix lockfile on w28/fu-108 (Angular 14 base), untouched."
+      "notes": "Owner inb_20e1bf04 (no majors). Merged 9d9d322 (w37/fu-108, slot-6). Advisories 30 -> 23, prod 0; typescript-eslint held at 8.72.2 + overrides @typescript-eslint/utils 8.72.2 (angular-eslint pulled 8.75 -> minimatch 11). Build, lint OK. docs/handoffs/fu-108.md."
     },
     {
       "id": "dc-9",
