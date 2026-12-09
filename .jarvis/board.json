@@ -363,7 +363,7 @@
       "id": "w38",
       "goalId": "g-backlog-dec",
       "index": 39,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4451,14 +4451,35 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
-        "docs/handoffs/fu-156.md"
+        "docs/handoffs/fu-156.md",
+        "src/app/components/tutorial-overlay/tutorial-placement.ts",
+        "src/app/components/tutorial-overlay/tutorial-placement.spec.ts",
+        "docs/audit/2026-12/shots/fu156-*"
       ],
       "tags": [
         "tech-debt",
         "fix"
       ],
       "estimateMin": 30,
-      "notes": "rev_1387dd450ab9-1/-2/-3 (minor, w36 review pass, score 83). Approved dec_68d575c1 into new wave w38; fu-152 folds in if the owner approves inb_9983373b first. Lane w38/fu-156 from wave/w36."
+      "notes": "rev_1387dd450ab9-1/-2/-3 (dec_68d575c1). On w38/fu-156 (908efbf, 19e49a5): Karma 76/77, one spec to fix. fu-157 (step 2 card hides relic rows 2 and 3) proposed to fold in, next round on w38/fu-156-r2."
+    },
+    {
+      "id": "fu-157",
+      "waveId": "w38",
+      "goalId": "g-backlog-dec",
+      "status": "proposed",
+      "proposedBy": "pm",
+      "gated": false,
+      "title": "Relics tutorial step 2 card no longer hides relic rows 2 and 3",
+      "owns": [
+        "docs/handoffs/fu-157-folded.md"
+      ],
+      "tags": [
+        "ui",
+        "fix"
+      ],
+      "estimateMin": 40,
+      "notes": "w32-w36 walk critique 3. Proposed to fold into fu-156 (same overlay files), per Jarvis dec_44dc509d."
     }
   ]
 }
