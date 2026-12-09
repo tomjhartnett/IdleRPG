@@ -291,13 +291,13 @@
       "id": "w26",
       "goalId": "g-backlog-dec",
       "index": 27,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w27",
       "goalId": "g-backlog-dec",
       "index": 28,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w28",
@@ -4009,7 +4009,7 @@
       ],
       "status": "done",
       "proposedBy": "pm",
-      "notes": "Merged a1b858d: toast top-right under the header at 900-1100px (boxes 592/716/792,72 to +300x118), 1366+ unchanged. Covers the enemy name while shown: owner decides the spot (inb_6501a27d); fix round only if an alternative is picked.",
+      "notes": "Merged a1b858d: toast top-right under the header at 900-1100px (boxes 592/716/792,72 to +300x118), 1366+ unchanged. Covers the enemy name while shown: owner decides the spot (inb_6501a27d); fix round only if an alternative is picked. Owner inb_6501a27d: \"Keep it top-right as merged\".",
       "estimateMin": 30,
       "gated": false,
       "tags": [
@@ -4351,25 +4351,21 @@
     },
     {
       "id": "fu-152",
-      "waveId": "w35",
+      "waveId": "w38",
       "goalId": "g-backlog-dec",
-      "status": "parked",
+      "status": "dropped",
       "proposedBy": "pm",
       "gated": false,
       "title": "Tutorial card shows \"this step is on the <page> page\" with Go back after a page switch",
       "owns": [
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
-        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
-        "docs/handoffs/fu-152.md",
-        "docs/audit/2026-12/shots/fu152-*"
+        "docs/handoffs/fu-152-folded.md"
       ],
       "tags": [
         "ui",
         "fix"
       ],
       "estimateMin": 45,
-      "notes": "Owner UX call inb_9983373b (dec_96158d50); parked until the answer. w32-w34 walk critique 4."
+      "notes": "Owner approved inb_9983373b (\"Card says This step is on the <page> page with a Go back button that returns there and brings the highlight back\"); folded into fu-156 in w38."
     },
     {
       "id": "fu-153",
@@ -4455,14 +4451,16 @@
         "src/app/components/tutorial-overlay/tutorial-placement.ts",
         "src/app/components/tutorial-overlay/tutorial-placement.spec.ts",
         "docs/audit/2026-12/shots/fu156-*",
-        "docs/audit/2026-12/shots/fu157-*"
+        "docs/audit/2026-12/shots/fu157-*",
+        "docs/handoffs/fu-152.md",
+        "docs/audit/2026-12/shots/fu152-*"
       ],
       "tags": [
         "tech-debt",
         "fix"
       ],
       "estimateMin": 30,
-      "notes": "rev_1387dd450ab9-1/-2/-3 (dec_68d575c1). On w38/fu-156 (908efbf, 19e49a5): Karma 76/77, one spec to fix. Plus fu-157 (step 2 card hides relic rows 2 and 3), folded by dec_ee669583: round w38/fu-156-r2."
+      "notes": "rev_1387dd450ab9 minors + fu-157 (dec_ee669583) + fu-152 (owner inb_9983373b: card says \"This step is on the <page> page\" with Go back). On w38/fu-156-r2 57ee8e7: Karma 81/82 before the last spec fix; rerun, bites, lint, walk and fu-152 still to do."
     },
     {
       "id": "fu-157",
