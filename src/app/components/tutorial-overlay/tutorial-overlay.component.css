@@ -102,6 +102,15 @@
 /* fu-155: until the card was measured and placed with its real size it is drawn invisible (still laid out and
    focusable, so Tab works); the fade starts when this class goes, at the final position. No transform on the
    card, so the reveal cannot look like a slide. */
+/* fu-158: a header card above the relic row that would otherwise touch the row (1920 wide) is drawn tighter. */
+.tutorial-tooltip.compact {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+.tutorial-tooltip.compact .progress-bar,
+.tutorial-tooltip.compact .tooltip-content {
+  margin-bottom: var(--spacing-sm);
+}
+
 .tutorial-tooltip.placing {
   opacity: 0;
   animation: none;

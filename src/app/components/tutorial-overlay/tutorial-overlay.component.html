@@ -29,6 +29,8 @@
     <!-- Tooltip box -->
     <div class="tutorial-tooltip" #tooltipBox
       [class.placing]="!tooltipReady"
+      [class.docked]="!!offPage"
+      [class.compact]="compact"
       [attr.inert]="tooltipReady ? null : ''"
       [style.top.px]="tooltipPosition.top"
       [style.left.px]="tooltipPosition.left">
@@ -51,7 +53,7 @@
       </div>
       <!-- Actions -->
       <div class="tooltip-actions" [class.confirming]="confirmingSkipAll">
-        @if (canGoPrevious) {
+        @if (canGoPrevious && !offPage) {
           <button
             class="btn-secondary"
             (click)="previous()">

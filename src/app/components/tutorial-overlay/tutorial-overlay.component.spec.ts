@@ -541,6 +541,23 @@ describe('TutorialOverlayComponent step flow', () => {
         expect(cmp.tooltipPosition.top).toBeGreaterThanOrEqual(s.btnBottom + 6);
       }));
 
+      it('uses the compact card, then keeps 12px above the row, when the card cannot otherwise clear it (fu-158)', fakeAsync(() => {
+        // Button bottom 50, row at 200, card 200 tall: room for 200 - 12 - 56 = 132, so the card goes compact.
+        const s = setup(() => 200);
+        expect(cmp.compact).toBeTrue();
+        const box = (cmp as any).tooltipEl as HTMLElement;
+        box.style.height = '120px'; // what the tighter padding does to the real card
+        (cmp as any).calculateTooltipPosition();
+        tick(1);
+        expect(200 - (cmp.tooltipPosition.top + 120)).toBe(12);
+        expect(s.btnBottom).toBeLessThan(cmp.tooltipPosition.top);
+      }));
+
+      it('stays at the normal size when the card already clears the row with the gap (fu-158)', fakeAsync(() => {
+        setup(() => 400);
+        expect(cmp.compact).toBeFalse();
+      }));
+
       it('never tucks closer than 6px to the button, even if the row is nearer', fakeAsync(() => {
         const s = setup(() => 60);
         expect(cmp.tooltipPosition.top).toBe(s.btnBottom + 6);
@@ -767,6 +784,38 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       expect(service.navigateToTutorialPage).toHaveBeenCalledTimes(1);
     });
 
+    it('off-page card on step 2 shows only Go back, Skip Tutorial and Skip All: no Previous, no Next (fu-158)', async () => {
+      makeTarget();
+      const t = tutorialOf(3);
+      t.steps[1].targetElement = '#fu152-target';
+      index$.next(1);
+      tutorial$.next(t);
+      fx.componentInstance.tooltipReady = true;
+      fx.detectChanges();
+      await settle();
+      expect(labels()).toContain('← Previous');
+      target.remove();
+      await settle();
+      fx.detectChanges();
+      expect(labels()).toEqual(['Skip Tutorial', 'Skip All', 'Go back']);
+    });
+
+    it('off-page card is docked at a fixed spot under the header, centred, with the docked class and no arrow (fu-158)', async () => {
+      makeTarget();
+      await openWithTarget();
+      const card = () => fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
+      expect(card().classList.contains('docked')).toBeFalse();
+      target.remove();
+      await settle();
+      fx.detectChanges();
+      expect(card().classList.contains('docked')).toBeTrue();
+      // No app-header in the fixture: the 56px fallback plus the 12px gap.
+      expect(fx.componentInstance.tooltipPosition.top).toBe(68);
+      expect(fx.componentInstance.tooltipPosition.left).toBe(Math.max(8, (window.innerWidth - card().offsetWidth) / 2));
+      expect(fx.componentInstance.placedSide).toBeNull();
+      expect(fx.nativeElement.querySelector('.overlay-backdrop')).not.toBeNull();
+    });
+
     it('keeps today\'s behaviour (no Go back card) for a tutorial with no mapped page', async () => {
       service.getCurrentTutorialPage.and.returnValue(null);
       makeTarget();
@@ -861,12 +910,36 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     expect(focusedLabel()).toBe('Next →');
   });
 
-  it('Escape is not taken for the tutorial when a dialog closes itself on that same keydown first (fu-156)', () => {
+  it('registers no keydown listener on window (the one otherModalOpen path watches the DOM instead) (fu-159)', () => {
+    const add = spyOn(window, 'addEventListener').and.callThrough();
+    const other = TestBed.createComponent(TutorialOverlayComponent);
+    other.detectChanges();
+    tutorial$.next(tutorialOf(2));
+    other.detectChanges();
+    expect(add.calls.allArgs().filter(a => a[0] === 'keydown').length).toBe(0);
+    other.destroy();
+  });
+
+  it('a dialog that already closed (seen by the watcher) does not block a later Escape (fu-159)', async () => {
     open(2);
     const dlg = document.createElement('div');
     dlg.setAttribute('aria-modal', 'true');
     dlg.style.cssText = 'position:fixed;top:0;left:0;width:100px;height:100px';
     document.body.appendChild(dlg);
+    await Promise.resolve();
+    dlg.remove();
+    await new Promise<void>(r => setTimeout(r, 5));
+    press('Escape');
+    expect(service.skipTutorial).toHaveBeenCalledTimes(1);
+  });
+
+  it('Escape is not taken for the tutorial when a dialog closes itself on that same keydown first (fu-156)', async () => {
+    open(2);
+    const dlg = document.createElement('div');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.style.cssText = 'position:fixed;top:0;left:0;width:100px;height:100px';
+    document.body.appendChild(dlg);
+    await Promise.resolve(); // the DOM watcher sees the dialog open (fu-159)
     // Capture phase on document runs before the overlay's bubble listener: the dialog is already gone when the overlay looks.
     const selfClose = (e: KeyboardEvent) => { if (e.key === 'Escape') dlg.remove(); };
     document.addEventListener('keydown', selfClose, true);

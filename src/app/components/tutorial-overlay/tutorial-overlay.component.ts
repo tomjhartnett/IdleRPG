@@ -36,6 +36,11 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private static readonly RETRY_MAX_MS = 3000;
   /** fu-155: air between a header card's bottom edge and the first relic row (it was 1px). */
   private static readonly RELIC_ROW_GAP = 12;
+  /** fu-158: header bottom assumed for the docked off-page card when no header is on the page. */
+  private static readonly DOCK_FALLBACK_TOP = 56;
+  /** fu-158: the card is drawn tighter when a header card cannot otherwise leave a gap above the relic row. */
+  compact = false;
+  private lastStepIndex = -1;
   /**
    * fu-155: false until the card was placed with its real (measured) size. The card and arrow are drawn invisible
    * (class "placing") until then, so the first visible frame is already the final position: no visible frame at the
@@ -59,7 +64,6 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   constructor(private tutorialService: TutorialService) {}
 
   ngOnInit(): void {
-    window.addEventListener('keydown', this.recordModal, true);
     combineLatest([
       this.tutorialService.getCurrentTutorial(),
       this.tutorialService.getCurrentStepIndex()
@@ -69,6 +73,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       this.currentStepIndex = stepIndex;
 
       if (tutorial) {
+        if (opening || stepIndex !== this.lastStepIndex) this.compact = false;
+        this.lastStepIndex = stepIndex;
         if (opening) { this.tooltipReady = false; this.resetFocusStart(); }
         this.totalSteps = tutorial.steps.length;
         this.currentStep = tutorial.steps[stepIndex];
@@ -112,7 +118,6 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    window.removeEventListener('keydown', this.recordModal, true);
     this.unwatchDom();
     this.cancelRetry();
     if (this.measureTimer) { clearTimeout(this.measureTimer); this.measureTimer = null; }
@@ -205,17 +210,21 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   /** fu-154: another showing aria-modal dialog (welcome-back, rebirth) owns Tab, Enter and Escape while it is open. */
   private otherModalOpen(event?: Event): boolean {
-    // fu-156: a dialog that closes itself on this same keydown may already be gone when this listener runs; the window
-    // capture listener below saw it open before any document listener ran.
-    if (event && this.modalAtCapture?.event === event && this.modalAtCapture.open) return true;
+    // fu-156/fu-159: a dialog that closes itself on this same keydown may already be gone when this listener runs.
+    // The DOM watcher tracks it: still open per its last look, or closed at or after this event was created.
+    if (this.modalOpenSeen) return true;
+    if (event && this.modalClosedAt >= event.timeStamp) return true;
     return this.anotherModalShowing();
   }
 
-  /** fu-156: records, for each keydown, whether another dialog was showing before any listener could close it. */
-  private modalAtCapture: { event: Event; open: boolean } | null = null;
-  private readonly recordModal = (event: Event): void => {
-    this.modalAtCapture = { event, open: this.currentTutorial ? this.anotherModalShowing() : false };
-  };
+  /** fu-159: whether the DOM watcher last saw another dialog showing, and when (performance.now) it last saw one close. */
+  private modalOpenSeen = false;
+  private modalClosedAt = -1;
+  private refreshModalSeen(): void {
+    const open = this.anotherModalShowing();
+    if (this.modalOpenSeen && !open) this.modalClosedAt = performance.now();
+    this.modalOpenSeen = open;
+  }
 
   private anotherModalShowing(): boolean {
     const card = this.tooltipEl;
@@ -293,13 +302,16 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private watchDom(): void {
     if (this.domObserver || typeof MutationObserver === 'undefined') return;
     // childList only: updateHighlight toggles a class (an attribute change), which must not retrigger this.
-    this.domObserver = new MutationObserver(() => this.syncWithDom());
+    this.domObserver = new MutationObserver(() => { this.refreshModalSeen(); this.syncWithDom(); });
+    this.refreshModalSeen();
     this.domObserver.observe(document.body, { childList: true, subtree: true });
   }
 
   private unwatchDom(): void {
     this.domObserver?.disconnect();
     this.domObserver = null;
+    this.modalOpenSeen = false;
+    this.modalClosedAt = -1;
   }
 
   /**
@@ -428,6 +440,16 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     const vis = this.highlightRect ? clampBoxToViewport(this.highlightRect, vp) : null;
     this.spotlightRect = vis && vis.width > 0 && vis.height > 0 ? vis : null;
 
+    // fu-158: off the tutorial page the card docks at a fixed spot just under the header (centred), never over content.
+    if (this.offPage) {
+      const header = document.querySelector('app-header');
+      const top = (header ? header.getBoundingClientRect().bottom : TutorialOverlayComponent.DOCK_FALLBACK_TOP) + TutorialOverlayComponent.RELIC_ROW_GAP;
+      this.tooltipPosition = { top, left: Math.max(8, (vp.width - tip.width) / 2) };
+      this.placedSide = null;
+      this.finishPlacement(measured);
+      return;
+    }
+
     // Beside the target first (right, left, bottom, top), whichever has room. A header nav button goes
     // below the header instead, so the card covers none of its neighbouring buttons.
     const inHeader = !!this.highlightElement?.closest('app-header');
@@ -454,6 +476,14 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         const minTop = this.highlightRect.top + this.highlightRect.height + 6;
         // fu-155: keep RELIC_ROW_GAP between the card bottom and the row top while the card can still clear the tab.
         const gap = TutorialOverlayComponent.RELIC_ROW_GAP;
+        // fu-158: when even the highest spot leaves no gap (1920 wide), switch to the compact card (less padding) and re-place.
+        if (measured && !this.compact && tip.height > rowTop - gap - minTop) {
+          this.compact = true;
+          this.placedWithDefaultSize = true;
+          this.tooltipReady = false;
+          this.scheduleMeasure();
+          return;
+        }
         if (p.top + tip.height > rowTop - gap) p.top = Math.max(minTop, Math.min(p.top, rowTop - gap - tip.height));
       }
     }
@@ -482,6 +512,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       }
     }
 
+    this.finishPlacement(measured);
+  }
+
+  private finishPlacement(measured: { width: number; height: number } | null): void {
     // The card's real size is only known after it renders: re-place once with it.
     this.placedWithDefaultSize = !measured || measured.width === 0;
     // fu-155: only a placement made with the card's real size may be shown.
