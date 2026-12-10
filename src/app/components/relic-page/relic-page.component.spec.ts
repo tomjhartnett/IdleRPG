@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectorRef, NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { RelicPageComponent } from './relic-page.component';
 import { RelicManagerService } from '../../services/relic-manager.service';
@@ -11,10 +11,13 @@ describe('RelicPageComponent', () => {
   let component: RelicPageComponent;
   let fixture: ComponentFixture<RelicPageComponent>;
   let mockRelicService: jasmine.SpyObj<RelicManagerService>;
+  let relicsSubject: BehaviorSubject<any[]>;
+  let equippedSubject: BehaviorSubject<string | null>;
+  let plainDetect: (c?: boolean) => void;
 
   beforeEach(async () => {
-    const relicsSubject = new BehaviorSubject<any[]>([]);
-    const equippedSubject = new BehaviorSubject<string | null>(null);
+    relicsSubject = new BehaviorSubject<any[]>([]);
+    equippedSubject = new BehaviorSubject<string | null>(null);
     const ascendedSubject = new Subject<any>();
 
     mockRelicService = createRelicManagerServiceMock(
@@ -41,10 +44,57 @@ describe('RelicPageComponent', () => {
     fixture = TestBed.createComponent(RelicPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    // The component is OnPush: specs that poke fields directly mark it dirty first; the OnPush specs use plainDetect.
+    plainDetect = fixture.detectChanges.bind(fixture);
+    fixture.detectChanges = (c?: boolean) => {
+      fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
+      plainDetect(c);
+    };
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  describe('OnPush updates', () => {
+    const relic = (o: any = {}) => ({ id: 'r1', name: 'Totem of Precision', level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: 'x', ascended: false, ...o } as any);
+    const cardText = () => fixture.nativeElement.textContent as string;
+
+    it('shows relics pushed by the service', () => {
+      relicsSubject.next([relic({ name: 'Orb of Testing' })]);
+      plainDetect();
+      expect(cardText()).toContain('Orb of Testing');
+    });
+
+    it('shows a relic ascending when the service pushes the change', () => {
+      relicsSubject.next([relic()]);
+      plainDetect();
+      expect(cardText()).not.toContain('Ascended (always active)');
+      relicsSubject.next([relic({ ascended: true })]);
+      plainDetect();
+      expect(cardText()).toContain('Ascended (always active)');
+    });
+
+    it('shows the equipped slot pushed by the service', () => {
+      relicsSubject.next([relic()]);
+      equippedSubject.next(null);
+      plainDetect();
+      expect(cardText()).not.toContain('Equipped, slot 1');
+      equippedSubject.next('r1');
+      plainDetect();
+      expect(fixture.nativeElement.innerHTML).toContain('Equipped, slot 1');
+    });
+
+    it('shows materials that change without a stream', () => {
+      relicsSubject.next([relic({ ascended: true })]);
+      (mockRelicService as any).awakeningUnlocked = true;
+      (mockRelicService as any).relicMaterials = 11;
+      plainDetect();
+      expect(cardText()).toContain('11');
+      (mockRelicService as any).relicMaterials = 4321;
+      plainDetect();
+      expect(cardText()).toContain('4321');
+    });
   });
 
   it("renders an icon for each known relic", () => {
