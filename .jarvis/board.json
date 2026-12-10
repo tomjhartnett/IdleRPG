@@ -4697,7 +4697,7 @@
         "fu-164"
       ],
       "tags": [
-        "bug",
+        "fix",
         "ui"
       ],
       "estimateMin": 20,
@@ -4741,7 +4741,7 @@
       ],
       "tags": [
         "tech-debt",
-        "test"
+        "tests"
       ],
       "estimateMin": 10,
       "gated": false,
