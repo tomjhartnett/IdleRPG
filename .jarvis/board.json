@@ -405,7 +405,7 @@
       "id": "w45",
       "goalId": "g-backlog-dec",
       "index": 46,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4784,6 +4784,28 @@
       "estimateMin": 10,
       "gated": false,
       "notes": "Review rev_819da021ed0e findings 1-2 (minor). Approved by Jarvis (Haiku low). Done 48d34cf: pregate and pretest:coverage run ng lint; fu-167 handoff records its checks. ng lint passes."
+    },
+    {
+      "id": "fu-169",
+      "waveId": "w45",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w44 review: finish the fu-109 handoff checks line and fix a stale comment on the default smithing policy",
+      "owns": [
+        "docs/handoffs/fu-109.md",
+        "src/app/simulation/sim-engine.ts"
+      ],
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "fu-109"
+      ],
+      "tags": [
+        "tech-debt",
+        "docs"
+      ],
+      "estimateMin": 10,
+      "gated": false,
+      "notes": "Review rev_ba64f45d0cd7 findings 1-2 (minor). Approved dec_b8af9aee (Haiku low). Lane w45/fu-169 in slot-5."
     }
   ]
 }
