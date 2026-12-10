@@ -93,11 +93,13 @@ describe('SmithingComponent', () => {
     it('recomputes when gold changes', () => {
       mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
       component.selectedSlot = 'Head';
-      mockPlayerService.gold = 0;
+      // The mock's gold is a getter-only property (already a spy), so drive that getter.
+      let gold = 0;
+      (Object.getOwnPropertyDescriptor(mockPlayerService, 'gold')!.get as jasmine.Spy).and.callFake(() => gold);
       const poor = component.preview!;
       expect(poor.affordableMax).toBe(0);
       expect(poor.reason1).toContain('more gold');
-      mockPlayerService.gold = 1e12;
+      gold = 1e12;
       const rich = component.preview!;
       expect(rich).not.toBe(poor);
       expect(rich.affordableMax).toBeGreaterThan(0);
