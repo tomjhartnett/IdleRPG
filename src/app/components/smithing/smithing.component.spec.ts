@@ -67,4 +67,46 @@ describe('SmithingComponent', () => {
     component.buy(1);
     expect(audio.cue).toHaveBeenCalledWith('purchase');
   });
+
+  describe('preview view model', () => {
+    const makeItem = (slot: string, reinforceLevel = 0) => ({ name: slot, slot, level: 5, reinforceLevel, stats: [] }) as any;
+
+    beforeEach(() => {
+      spyOn(component, 'getDpsIncrease').and.returnValue(0);
+      spyOn(component, 'getEhpIncrease').and.returnValue(0);
+    });
+
+    it('computes once per selection and recomputes when selection changes', () => {
+      mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
+      mockPlayerService.playerSet.slots.set('Neck', makeItem('Neck', 4));
+      const cost = spyOn(component, 'getUpgradeCost').and.callThrough();
+      component.selectedSlot = 'Head';
+      const a = component.preview!;
+      component.preview; component.preview;
+      expect(cost).toHaveBeenCalledTimes(1);
+      component.selectedSlot = 'Neck';
+      const b = component.preview!;
+      expect(cost).toHaveBeenCalledTimes(2);
+      expect(b.cost).toBeGreaterThan(a.cost);
+    });
+
+    it('recomputes when gold changes', () => {
+      mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
+      component.selectedSlot = 'Head';
+      mockPlayerService.gold = 0;
+      const poor = component.preview!;
+      expect(poor.affordableMax).toBe(0);
+      expect(poor.reason1).toContain('more gold');
+      mockPlayerService.gold = 1e12;
+      const rich = component.preview!;
+      expect(rich).not.toBe(poor);
+      expect(rich.affordableMax).toBeGreaterThan(0);
+      expect(rich.reason1).toBe('');
+    });
+
+    it('is undefined with no selection', () => {
+      component.selectedSlot = undefined;
+      expect(component.preview).toBeUndefined();
+    });
+  });
 });
