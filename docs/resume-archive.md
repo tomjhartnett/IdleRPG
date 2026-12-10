@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w43 on master (5065acf); wave/w44 running (fu-168 merged, fu-109 sim lane); 2026-12-10. (older)
+
+- **Main: master = 5065acf** (w43 fast_forward, pushed by the station). Gate 28f18fa0b542f6261c2fc49569a5afb8 EXIT 0 at 5538eeb (5065acf adds only the resume commit). w42: gate 4e5385a7 EXIT 0 at b3e4e3b.
+- **wave/w43:** fu-167 merged 69502fe (overlay specs 84/84, eslint clean); dc-9 merged 7b99d43 (`"pretest": "ng lint"`, ~19 s; bite caught; lane full run 1602). Review rev_819da021ed0e pass, score 93 (2 minor, filed as fu-168). Merged to master (owner card inb_34cd5e4a).
+- **wave/w44 then:** fu-109 sim lane running in slot-6; fu-168 done (48d34cf); fu-110, fu-111 after fu-109; fu-160 parked.
+
 ## w42 on master (b67bb08); wave/w43 running (fu-167 lane done, checks pending); 2026-12-10. (older)
 
 - **Main: master = b67bb08** (w42 fast_forward, pushed by the station; wave-done sent). Gate 4e5385a7fbcec2b6785a8b819c8a2c5f EXIT 0 at b3e4e3b (b67bb08 adds only board/resume commits). w41: gate 57ae9a4d EXIT 0 at 0d5b837.

@@ -400,6 +400,12 @@
       "goalId": "g-backlog-dec",
       "index": 45,
       "status": "running"
+    },
+    {
+      "id": "w45",
+      "goalId": "g-backlog-dec",
+      "index": 46,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -3414,7 +3420,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w44",
+      "waveId": "w45",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3423,7 +3429,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Lane w44/fu-110 in slot-6.",
+      "notes": "Sim to L250: does Research pay (owner decisions 3-4). Approved dec_01d5ef35. Moved to w45 (dec_d901e025): sims wait for an IdleRPG quiet window. Branch w45/fu-110 (14a3df5 + handoff): spec committed, skips without BALANCE_REPORT; 12 runs (seeds 1-6 x 2) pending. Lane w45/fu-110 in slot-6, runs as the pool allows (Jarvis).",
       "after": [
         "fu-109"
       ],
@@ -3437,7 +3443,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w44",
+      "waveId": "w45",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -4576,7 +4582,7 @@
     },
     {
       "id": "fu-160",
-      "waveId": "w44",
+      "waveId": "w45",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
       "owns": [
@@ -4778,6 +4784,28 @@
       "estimateMin": 10,
       "gated": false,
       "notes": "Review rev_819da021ed0e findings 1-2 (minor). Approved by Jarvis (Haiku low). Done 48d34cf: pregate and pretest:coverage run ng lint; fu-167 handoff records its checks. ng lint passes."
+    },
+    {
+      "id": "fu-169",
+      "waveId": "w45",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w44 review: finish the fu-109 handoff checks line and fix a stale comment on the default smithing policy",
+      "owns": [
+        "docs/handoffs/fu-109.md",
+        "src/app/simulation/sim-engine.ts"
+      ],
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "fu-109"
+      ],
+      "tags": [
+        "tech-debt",
+        "docs"
+      ],
+      "estimateMin": 10,
+      "gated": false,
+      "notes": "Review rev_ba64f45d0cd7 findings 1-2 (minor). Approved dec_b8af9aee (Haiku low). Lane w45/fu-169 in slot-5."
     }
   ]
 }
