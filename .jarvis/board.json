@@ -4891,7 +4891,7 @@
         "docs/handoffs/fu-173.md",
         "docs/audit/2026-12/shots/fu-173-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -4899,7 +4899,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Stop and report if the fix needs anything outside the tutorial service."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Stop and report if the fix needs anything outside the tutorial service. Lane w46/fu-173 in slot-6."
     },
     {
       "id": "fu-174",
