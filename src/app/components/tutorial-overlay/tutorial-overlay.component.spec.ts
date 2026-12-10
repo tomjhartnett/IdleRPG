@@ -593,7 +593,7 @@ describe('TutorialOverlayComponent step flow', () => {
         const c = cmp.connector!;
         expect(c).not.toBeNull();
         expect(c.left).toBe(cmp.arrowPosition.left);
-        expect(c.top).toBe(cmp.arrowPosition.top + 32);
+        expect(c.top).toBe(cmp.arrowPosition.top + cmp.arrowSize);
         expect(c.top + c.height).toBe(cmp.tooltipPosition.top);
       }));
 
