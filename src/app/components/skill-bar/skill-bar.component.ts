@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck } from '@angular/core';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { AbilitySpec } from '../../engine/fight-engine';
@@ -32,11 +32,20 @@ const CAST_FLASH_MS = 450;
     selector: 'app-skill-bar',
     templateUrl: './skill-bar.component.html',
     styleUrls: ['./skill-bar.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class SkillBarComponent implements OnInit, OnDestroy {
-  constructor(private combat: CombatManagerService, private players: PlayerManagementService) {}
+export class SkillBarComponent implements OnInit, OnDestroy, DoCheck {
+  constructor(private combat: CombatManagerService, private players: PlayerManagementService, private cdr?: ChangeDetectorRef) {}
+
+  // Cooldowns, mana and cast flashes live in the engine with no stream: compare a signature on every check
+  // and mark the view dirty when it moves.
+  private sig = '';
+  ngDoCheck(): void {
+    const sig = this.slots.map(s => `${s.id}:${Math.round(s.remaining * 2)}:${Math.round(s.sweep * 360)}:${s.affordable}:${s.justCast}`).join('|')
+      + (this.players.skillsUnlocked ? '+' : '-');
+    if (sig !== this.sig) { this.sig = sig; this.cdr?.markForCheck(); }
+  }
 
   private readonly clear = () => { this.tip = null; };
 
