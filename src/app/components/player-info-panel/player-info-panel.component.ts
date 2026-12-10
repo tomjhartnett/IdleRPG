@@ -1,14 +1,29 @@
 import { trackByName, stableList } from '../track-by';
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener, HostBinding, ChangeDetectionStrategy } from '@angular/core';
-import { DefensiveItem, Item, Weapon } from '../../models/item.model';
+import { Item } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
 
-/** Armor value of any defensive item (armor pieces and shields); 0 for anything else. */
-const armorOf = (i: Item | null | undefined): number => (i instanceof DefensiveItem ? i.armor : 0) || 0;
-/** Damage range of a weapon; 0-0 for anything else. */
-const damageOf = (i: Item | null | undefined): { min: number, max: number } =>
-  i instanceof Weapon ? { min: i.minDamage || 0, max: i.maxDamage || 0 } : { min: 0, max: 0 };
+const num = (v: unknown): v is number => typeof v === 'number' && !isNaN(v);
+/**
+ * Armor value of any defensive item (armor pieces and shields); 0 for anything else. Field-based, not
+ * instanceof: an item loaded from a save can be a plain object with only the raw fields.
+ */
+const armorOf = (i: Item | null | undefined): number => {
+  const a = i as any;
+  if (!a) return 0;
+  if (num(a.armor)) return a.armor;
+  return num(a._armor) ? Math.ceil(a._armor * (num(a.powerMultiplier) ? a.powerMultiplier : 1)) : 0;
+};
+/** Damage range of a weapon (getters or raw fields); 0-0 for anything else. */
+const damageOf = (i: Item | null | undefined): { min: number, max: number } => {
+  const a = i as any;
+  if (!a) return { min: 0, max: 0 };
+  const m = num(a.powerMultiplier) ? a.powerMultiplier : 1;
+  const min = num(a.minDamage) ? a.minDamage : num(a._minDamage) ? Math.ceil(a._minDamage * m) : 0;
+  const max = num(a.maxDamage) ? a.maxDamage : num(a._maxDamage) ? Math.ceil(a._maxDamage * m) : 0;
+  return { min, max };
+};
 
 @Component({
     selector: 'app-player-info-panel',

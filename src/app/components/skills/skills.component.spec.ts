@@ -36,16 +36,33 @@ describe('SkillsComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Unlocks at level 30');
   });
 
-  it('shows a service-side change under OnPush without a manual refresh', fakeAsync(() => {
-    // Fresh fixture inside fakeAsync so the component's refresh timer is virtual; no detectChanges after the first.
+  it('keeps the header available and spent points live on the next change-detection pass', () => {
+    // A plain change-detection pass (no manual markForCheck, no timer) must pick up service-side changes.
     fixture = TestBed.createComponent(SkillsComponent);
     fixture.detectChanges();
+    const strongs = () => Array.from(fixture.nativeElement.querySelectorAll('.skill-header strong') as NodeListOf<HTMLElement>).map(e => e.textContent);
     pms.player.skillPoints = 0;
-    tick(300);
-    expect(fixture.nativeElement.querySelector('.skill-header strong').textContent).toBe('0');
+    fixture.detectChanges();
+    expect(strongs()[0]).toBe('0');
     pms.player.skillPoints += 3;
+    fixture.detectChanges();
+    expect(strongs()[0]).toBe('3');
+    const spent = pms.spentSkillPoints();
+    const first = fixture.componentInstance.skills.find(r => r.canAdd)!;
+    pms.player.skillLevels[first.def.id] = first.rank + 1;
+    fixture.detectChanges();
+    expect(strongs()[1]).toBe(String(pms.spentSkillPoints()));
+    expect(pms.spentSkillPoints()).toBeGreaterThan(spent);
+  });
+
+  it('redraws the header from the 250ms timer with no change-detection pass (routed component case)', fakeAsync(() => {
+    fixture = TestBed.createComponent(SkillsComponent);
+    fixture.detectChanges();
+    const first = () => (fixture.nativeElement.querySelector('.skill-header strong') as HTMLElement).textContent;
+    pms.player.skillPoints = 7;
     tick(300);
-    expect(fixture.nativeElement.querySelector('.skill-header strong').textContent).toBe('3');
+    expect(first()).toBe('7');
+    fixture.destroy();
     discardPeriodicTasks();
   }));
 

@@ -135,6 +135,29 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
     });
   });
 
+  describe('plain-object items as loaded from a save (fu-181)', () => {
+    const plain = (i: Item) => JSON.parse(JSON.stringify(i)) as Item;
+
+    it('shows the real armor of a plain-object armor piece', () => {
+      const real = a as DefensiveItem;
+      const p = plain(a);
+      expect(p instanceof DefensiveItem).toBeFalse();
+      expect(real.armor).toBeGreaterThan(0);
+      c.rewardItem = p;
+      c.rewardEquivalent = null;
+      expect(c.getNewArmor()).toBe(real.armor);
+    });
+
+    it('shows the real damage of a plain-object weapon', () => {
+      const w = TestBed.inject(ItemGeneratorService).generateItem(9, 'Common', 'Main Hand') as Weapon;
+      const p = plain(w);
+      expect(p instanceof Weapon).toBeFalse();
+      c.rewardItem = p;
+      expect(c.getNewDamage()).toBe(`${w.minDamage}-${w.maxDamage}`);
+      expect(w.maxDamage).toBeGreaterThan(0);
+    });
+  });
+
   describe('focus and pointer (fu-77)', () => {
     const focusBox = () => {
       fixture.debugElement.query(By.css('.item-box')).triggerEventHandler('focusin', { target: { matches: () => true } });

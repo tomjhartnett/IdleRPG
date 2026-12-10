@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, DoCheck,ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { interval, Subscription } from 'rxjs';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {Skill} from "../../models/skill.model";
@@ -34,9 +34,9 @@ export class SkillsComponent implements OnInit, OnDestroy, DoCheck {
   constructor(private playerManagementService: PlayerManagementService, private cdr: ChangeDetectorRef) { }
 
   /**
-   * PlayerManagementService has no skill stream, and ngDoCheck is not reliably
-   * called for a routed component, so a short timer compares a signature of
-   * everything the template shows and redraws the view when it changes.
+   * PlayerManagementService has no skill stream, and ngDoCheck is not reliably called for a
+   * routed component (browser check, fu-181 r2: the header stayed stale without a timer), so a
+   * short timer compares a signature of everything the template shows and redraws when it moves.
    */
   ngOnInit(): void {
     this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged());

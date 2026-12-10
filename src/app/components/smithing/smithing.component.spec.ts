@@ -106,6 +106,19 @@ describe('SmithingComponent', () => {
       expect(rich.reason1).toBe('');
     });
 
+    it('recomputes when a stat missing from the old key changes (fu-181)', () => {
+      mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
+      component.selectedSlot = 'Head';
+      (mockPlayerService as any).player = { level: 5, strength: 10, stamina: 10, agility: 10, critChance: 1 };
+      const a = component.preview!;
+      expect(component.preview).toBe(a);
+      (mockPlayerService as any).player.stamina = 50;
+      const b = component.preview!;
+      expect(b).not.toBe(a);
+      (mockPlayerService as any).player.critChance = 9;
+      expect(component.preview).not.toBe(b);
+    });
+
     it('is undefined with no selection', () => {
       component.selectedSlot = undefined;
       expect(component.preview).toBeUndefined();
