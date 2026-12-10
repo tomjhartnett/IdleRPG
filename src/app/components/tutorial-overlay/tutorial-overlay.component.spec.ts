@@ -553,6 +553,20 @@ describe('TutorialOverlayComponent step flow', () => {
         expect(s.btnBottom).toBeLessThan(cmp.tooltipPosition.top);
       }));
 
+      it('drops the compact class at once on the next step, so it is not placed with the compact height (fu-158)', fakeAsync(() => {
+        setup(() => 200);
+        expect(cmp.compact).toBeTrue();
+        const box = (cmp as any).tooltipEl as HTMLElement;
+        box.classList.add('compact'); // what the [class.compact] binding has done by now
+        const t = makeTutorial();
+        t.steps.push({ ...t.steps[0] });
+        tutorial$.next(t);
+        index$.next(1);
+        expect(cmp.compact).toBeFalse();
+        expect(box.classList.contains('compact')).toBeFalse();
+        tick(1);
+      }));
+
       it('stays at the normal size when the card already clears the row with the gap (fu-158)', fakeAsync(() => {
         setup(() => 400);
         expect(cmp.compact).toBeFalse();

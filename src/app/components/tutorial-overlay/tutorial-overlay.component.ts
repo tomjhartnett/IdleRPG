@@ -73,7 +73,12 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       this.currentStepIndex = stepIndex;
 
       if (tutorial) {
-        if (opening || stepIndex !== this.lastStepIndex) this.compact = false;
+        if (opening || stepIndex !== this.lastStepIndex) {
+          // fu-158: the card still wears the compact class until change detection runs; drop it now so this step is placed
+          // with its real (full) height, not the compact one measured on the previous step.
+          if (this.compact) this.tooltipEl?.classList.remove('compact');
+          this.compact = false;
+        }
         this.lastStepIndex = stepIndex;
         if (opening) { this.tooltipReady = false; this.resetFocusStart(); }
         this.totalSteps = tutorial.steps.length;
