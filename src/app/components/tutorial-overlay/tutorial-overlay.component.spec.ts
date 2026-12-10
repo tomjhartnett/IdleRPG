@@ -823,8 +823,8 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       await settle();
       fx.detectChanges();
       expect(card().classList.contains('docked')).toBeTrue();
-      // No app-header in the fixture: the 56px fallback plus the 12px gap.
-      expect(fx.componentInstance.tooltipPosition.top).toBe(68);
+      // fu-162: no app-header in the fixture: the same bottom-centre dock.
+      expect(fx.componentInstance.tooltipPosition.top).toBe(window.innerHeight - card().offsetHeight - 16);
       expect(fx.componentInstance.tooltipPosition.left).toBe(Math.max(8, (window.innerWidth - card().offsetWidth) / 2));
       expect(fx.componentInstance.placedSide).toBeNull();
       expect(fx.nativeElement.querySelector('.overlay-backdrop')).not.toBeNull();
@@ -849,7 +849,6 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
         await settle();
         fx.detectChanges();
       };
-      const maxLeftFor = (card: HTMLElement) => window.innerWidth - card.offsetWidth - 8;
       const ringed = () =>navBtn.classList.contains('tutorial-nav-hint');
 
       it('rings the step page\'s header button while off-page, and removes it when the target returns', async () => {
@@ -881,19 +880,16 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
         expect(ringed()).toBeTrue();
       };
 
-      it('anchors the card under the ringed button with the arrow on it, 12px under the header, inside the viewport', async () => {
+      it('docks the card at the bottom centre of the viewport with no arrow (fu-162)', async () => {
         await goOffPage();
         const card = fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
-        const cx = 200 + 40;
-        expect(maxLeftFor(card)).toBeGreaterThan(cx - 48); // the clamp must not hide the offset
-        const maxLeft = window.innerWidth - card.offsetWidth - 8;
-        const expectedLeft = Math.min(Math.max(cx - 48, 8), Math.max(8, maxLeft));
         const cmp2 = fx.componentInstance;
-        expect(cmp2.tooltipPosition.top).toBe(64 + 12);
-        expect(cmp2.tooltipPosition.left).toBe(expectedLeft);
-        expect(cmp2.placedSide).toBe('bottom');
-        expect(cmp2.arrowPosition.top).toBe(navBtn.getBoundingClientRect().bottom + 4);
-        expect(fx.nativeElement.querySelector('.pointer-arrow')).not.toBeNull();
+        expect(cmp2.tooltipPosition.top).toBe(window.innerHeight - card.offsetHeight - 16);
+        expect(cmp2.tooltipPosition.left).toBe(Math.max(8, (window.innerWidth - card.offsetWidth) / 2));
+        expect(cmp2.placedSide).toBeNull();
+        expect(cmp2.navArrow).toBeFalse();
+        expect(fx.nativeElement.querySelector('.pointer-arrow')).toBeNull();
+        expect(ringed()).toBeTrue();
         expect(labels()).not.toContain('← Previous');
       });
     });

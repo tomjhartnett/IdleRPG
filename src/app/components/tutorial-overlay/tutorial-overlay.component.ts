@@ -476,24 +476,10 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     // fu-158: off the tutorial page the card docks at a fixed spot just under the header (centred), never over content.
     this.navArrow = false;
     if (this.offPage) {
-      const header = document.querySelector('app-header');
-      const top = (header ? header.getBoundingClientRect().bottom : TutorialOverlayComponent.DOCK_FALLBACK_TOP) + TutorialOverlayComponent.RELIC_ROW_GAP;
-      const nav = this.navHintElement?.isConnected ? this.navHintElement.getBoundingClientRect() : null;
-      if (nav && nav.width > 0) {
-        // fu-162: under the ringed nav button, starting just left of its centre (so the card extends away from the page
-        // title at the left), clamped into the viewport; the arrow points up at the button.
-        const maxLeft = Math.max(8, vp.width - tip.width - 8);
-        const cx = nav.left + nav.width / 2;
-        const left = Math.min(Math.max(cx - 48, 8), maxLeft);
-        this.tooltipPosition = { top, left };
-        this.placedSide = 'bottom';
-        this.navArrow = true;
-        const edge = 16;
-        this.arrowPosition = { top: nav.bottom + 4, left: Math.min(Math.max(cx, left + edge), left + tip.width - edge) };
-      } else {
-        this.tooltipPosition = { top, left: Math.max(8, (vp.width - tip.width) / 2) };
-        this.placedSide = null;
-      }
+      // fu-162 (walk finding): bottom centre of the viewport, so the page title and description stay uncovered;
+      // the ringed header nav button is the pointer back. No arrow.
+      this.tooltipPosition = { top: vp.height - tip.height - 16, left: Math.max(8, (vp.width - tip.width) / 2) };
+      this.placedSide = null;
       this.finishPlacement(measured);
       return;
     }
