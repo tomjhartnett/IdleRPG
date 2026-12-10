@@ -4649,6 +4649,32 @@
       "estimateMin": 30,
       "gated": false,
       "notes": "Review rev_d76c207aabc8 findings 1-2 + w40 walk minor. Done b3f89eb (compact relics card moves below the description; arrow stays on the button). Suite 1599/0; walk docs/handoffs/fu-163.md."
+    },
+    {
+      "id": "fu-164",
+      "waveId": "w42",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w41 review and walk: 2 minor review findings (doc comment above the wrong method, repeated spec setup) and 2 walk minors (relics arrow apart from its card at 1920; card covers the page title start at 1366)",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.css",
+        "docs/handoffs/fu-164.md",
+        "docs/audit/2026-12/shots/fu-164-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-163"
+      ],
+      "tags": [
+        "tech-debt",
+        "ui"
+      ],
+      "estimateMin": 40,
+      "gated": false,
+      "notes": "Review rev_796b1ba68314 findings 1-2 (minor) plus w41 walk critique points 1 and 3 (docs/handoffs/fu-163.md). Needs a short walk at 1366/1920."
     }
   ]
 }
