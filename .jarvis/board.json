@@ -4500,7 +4500,7 @@
       "id": "fu-158",
       "waveId": "w39",
       "goalId": "g-backlog-dec",
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-156"
@@ -4523,7 +4523,7 @@
         "fix"
       ],
       "estimateMin": 45,
-      "notes": "Approved dec_dbd10322: w38 walk critique items 1-3 (docs/handoffs/fu-156.md). Not the first-Tab item (fu-145 keeps the skip link first). Folds fu-159 (dec_91f5276b: review finding rev_2bc2a9a231e3-2 only). Lane w39/fu-158 in slot-5."
+      "notes": "Approved dec_dbd10322: w38 walk critique items 1-3 (docs/handoffs/fu-156.md). Not the first-Tab item (fu-145 keeps the skip link first). Folds fu-159 (dec_91f5276b: review finding rev_2bc2a9a231e3-2 only). Merged 4ad2ad1 (ff into wave/w39): checks 95/95 targeted, bites caught, full 1589 SUCCESS at 2399c06; walk + s2 1920 fix in docs/handoffs/fu-158.md."
     },
     {
       "id": "fu-159",
