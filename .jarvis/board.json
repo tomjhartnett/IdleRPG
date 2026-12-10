@@ -4949,14 +4949,14 @@
         "docs/handoffs/fu-176.md",
         "docs/audit/2026-12/shots/fu-176-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Lane w46/fu-176 in slot-5."
     },
     {
       "id": "fu-177",
@@ -4968,14 +4968,14 @@
         "docs/handoffs/fu-177.md",
         "docs/audit/2026-12/shots/fu-177-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Lane w46/fu-176 in slot-5 (bundled)."
     },
     {
       "id": "fu-178",
