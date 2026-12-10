@@ -388,6 +388,12 @@
       "goalId": "g-backlog-dec",
       "index": 43,
       "status": "running"
+    },
+    {
+      "id": "w43",
+      "goalId": "g-backlog-dec",
+      "index": 44,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3139,7 +3145,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w42",
+      "waveId": "w43",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3373,7 +3379,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w42",
+      "waveId": "w43",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3398,7 +3404,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w42",
+      "waveId": "w43",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3420,7 +3426,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w42",
+      "waveId": "w43",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -4559,7 +4565,7 @@
     },
     {
       "id": "fu-160",
-      "waveId": "w42",
+      "waveId": "w43",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
       "owns": [
@@ -4663,7 +4669,7 @@
         "docs/handoffs/fu-164.md",
         "docs/audit/2026-12/shots/fu-164-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-163"
@@ -4674,7 +4680,7 @@
       ],
       "estimateMin": 40,
       "gated": false,
-      "notes": "Approved by Jarvis (Sonnet medium). Review rev_796b1ba68314 findings 1-2 (minor) plus w41 walk critique points 1 and 3 (docs/handoffs/fu-163.md). Lane w42/fu-164 in slot-5."
+      "notes": "Review rev_796b1ba68314 findings 1-2 + w41 walk points 1, 3. Done 1f50bd9: card below the description at all widths, connector to the arrow. Suite 1600; walk docs/handoffs/fu-164.md."
     }
   ]
 }
