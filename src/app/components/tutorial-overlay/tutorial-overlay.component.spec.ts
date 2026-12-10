@@ -553,6 +553,35 @@ describe('TutorialOverlayComponent step flow', () => {
         expect(s.btnBottom).toBeLessThan(cmp.tooltipPosition.top);
       }));
 
+      it('slides the compact card left so it ends 12px before the start of the page description (fu-163)', fakeAsync(() => {
+        const s = setup(() => 400);
+        const desc = document.createElement('p');
+        desc.setAttribute('data-tutorial', 'relic-awaken-info');
+        desc.style.cssText = 'position:fixed;top:300px;left:700px;margin:0;width:300px';
+        desc.textContent = 'Equip a Relic to level it';
+        document.body.appendChild(desc);
+        added.push(desc);
+        s.card.style.left = '400px'; // card centre 460, so the tooltip would start at 412 and cover x 700
+        cmp.compact = true;
+        (cmp as any).calculateTooltipPosition();
+        tick(1);
+        expect(cmp.tooltipPosition.left + 400 + 12).toBe(700);
+      }));
+
+      it('leaves the card where it is when it is not compact, even over the description (fu-163)', fakeAsync(() => {
+        const s = setup(() => 400);
+        const desc = document.createElement('p');
+        desc.setAttribute('data-tutorial', 'relic-awaken-info');
+        desc.style.cssText = 'position:fixed;top:300px;left:700px;margin:0;width:300px';
+        desc.textContent = 'Equip a Relic to level it';
+        document.body.appendChild(desc);
+        added.push(desc);
+        s.card.style.left = '400px';
+        (cmp as any).calculateTooltipPosition();
+        tick(1);
+        expect(cmp.tooltipPosition.left).toBe(412);
+      }));
+
       it('drops the compact class at once on the next step, so it is not placed with the compact height (fu-158)', fakeAsync(() => {
         setup(() => 200);
         expect(cmp.compact).toBeTrue();
@@ -849,7 +878,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
         await settle();
         fx.detectChanges();
       };
-      const ringed = () =>navBtn.classList.contains('tutorial-nav-hint');
+      const ringed = () => navBtn.classList.contains('tutorial-nav-hint');
 
       it('rings the step page\'s header button while off-page, and removes it when the target returns', async () => {
         await goOffPage();
@@ -859,26 +888,23 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
         expect(ringed()).toBeFalse();
       });
 
-      it('removes the ring on Go back, on skip (tutorial ends) and on destroy', async () => {
+      it('removes the ring on Go back', async () => {
         await goOffPage();
         fx.componentInstance.goBack();
         expect(ringed()).toBeFalse();
-        await goOffPage2();
+      });
+
+      it('removes the ring when the tutorial ends (skip)', async () => {
+        await goOffPage();
         tutorial$.next(null);
         expect(ringed()).toBeFalse();
-        await goOffPage2();
+      });
+
+      it('removes the ring on destroy', async () => {
+        await goOffPage();
         fx.destroy();
         expect(ringed()).toBeFalse();
       });
-      const goOffPage2 = async () => {
-        makeTarget();
-        tutorial$.next(null);
-        await openWithTarget();
-        target.remove();
-        await settle();
-        fx.detectChanges();
-        expect(ringed()).toBeTrue();
-      };
 
       it('docks the card at the bottom centre of the viewport with no arrow (fu-162)', async () => {
         await goOffPage();
@@ -887,7 +913,6 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
         expect(cmp2.tooltipPosition.top).toBe(window.innerHeight - card.offsetHeight - 16);
         expect(cmp2.tooltipPosition.left).toBe(Math.max(8, (window.innerWidth - card.offsetWidth) / 2));
         expect(cmp2.placedSide).toBeNull();
-        expect(cmp2.navArrow).toBeFalse();
         expect(fx.nativeElement.querySelector('.pointer-arrow')).toBeNull();
         expect(ringed()).toBeTrue();
         expect(labels()).not.toContain('← Previous');

@@ -62,8 +62,6 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private previousHighlightElement: HTMLElement | null = null;
   /** fu-162: the header nav button of the step's page, ringed while the card is off-page (the way back). */
   private navHintElement: HTMLElement | null = null;
-  /** fu-162: true while the off-page card is anchored under the nav button and its arrow points at it. */
-  navArrow = false;
   /** fu-162: header buttons whose aria-label differs from the page label. */
   private static readonly NAV_ARIA: Readonly<Record<string, string>> = { sets: 'Item Sets and Set Item Vault' };
 
@@ -432,6 +430,16 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   /** Box around the whole first row of the step's rowGroup cards when the highlighted element is one of them, else null. */
+  /** fu-163: left edge of the first rendered line of the page description (relic page), or null when there is none. */
+  private descriptionTextStart(): number | null {
+    const el = document.querySelector('[data-tutorial="relic-awaken-info"]');
+    if (!el) return null;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const first = range.getClientRects()[0];
+    return first && first.width > 0 ? first.left : null;
+  }
+
   private rowGroupBox(): Box | null {
     const el = this.highlightElement;
     const group = this.currentStep?.rowGroup;
@@ -474,7 +482,6 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     this.spotlightRect = vis && vis.width > 0 && vis.height > 0 ? vis : null;
 
     // fu-158: off the tutorial page the card docks at a fixed spot just under the header (centred), never over content.
-    this.navArrow = false;
     if (this.offPage) {
       // fu-162 (walk finding): bottom centre of the viewport, so the page title and description stay uncovered;
       // the ringed header nav button is the pointer back. No arrow.
@@ -519,6 +526,14 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
           return;
         }
         if (p.top + tip.height > rowTop - gap) p.top = Math.max(minTop, Math.min(p.top, rowTop - gap - tip.height));
+        // fu-163: the compact (1920) card sits over the page description; start of its first line would be cut at the
+        // card's left edge, so slide the card left until it ends before that text start.
+        if (this.compact) {
+          const textStart = this.descriptionTextStart();
+          if (textStart !== null && p.left < textStart && p.left + tip.width > textStart) {
+            p.left = Math.max(8, textStart - TutorialOverlayComponent.RELIC_ROW_GAP - tip.width);
+          }
+        }
       }
     }
     this.tooltipPosition = { top: p.top, left: p.left };

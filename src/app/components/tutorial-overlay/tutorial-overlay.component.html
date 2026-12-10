@@ -13,7 +13,7 @@
       </div>
     }
     <!-- Animated arrow on the target edge facing the card, pointing at the target -->
-    @if ((spotlightRect || navArrow) && placedSide) {
+    @if (spotlightRect && placedSide) {
       <div
         class="pointer-arrow"
         [class.placing]="!tooltipReady"
