@@ -26,6 +26,12 @@ const argList = (name: string): string[] | null => {
 const seedSubset = argList('late-seeds')?.map(Number).filter(n => Number.isFinite(n));
 const LATE_SEEDS = seedSubset?.length ? seedSubset : ALL_SEEDS;
 const variantSubset = argList('late-variants');
+// LATE_POLICY env -> --late-policy=spread|weapon-first. Unset keeps the sim default (spread).
+const policyArg = argList('late-policy')?.[0];
+if (policyArg !== undefined && policyArg !== 'spread' && policyArg !== 'weapon-first') {
+  throw new Error(`Unknown LATE_POLICY '${policyArg}'. Valid: spread, weapon-first`);
+}
+const LATE_POLICY: 'spread' | 'weapon-first' = (policyArg as 'spread' | 'weapon-first' | undefined) ?? 'spread';
 
 const ALL_VARIANTS: Array<[string, Partial<SimConfig>]> = [
   ['both on', {}],
@@ -55,7 +61,7 @@ const lv = (v: number | null) => (v === null ? '-' : String(v));
   const all: Record<string, SimResult[]> = {};
 
   beforeAll(() => {
-    line(`target L${LATE_TARGET}, seeds ${LATE_SEEDS.join(',')}, maxFights ${LATE_MAX_FIGHTS}`);
+    line(`target L${LATE_TARGET}, seeds ${LATE_SEEDS.join(',')}, maxFights ${LATE_MAX_FIGHTS}, smithPolicy ${LATE_POLICY}`);
   });
 
   // One it per variant x seed: each finishes on its own so Karma hears from the browser between units
@@ -64,7 +70,7 @@ const lv = (v: number | null) => (v === null ? '-' : String(v));
     for (const seed of LATE_SEEDS) {
       it(`${label} seed ${seed} to L${LATE_TARGET}`, () => {
         const r = runSimulation({
-          targetLevel: LATE_TARGET, maxFights: LATE_MAX_FIGHTS, sampleEveryFights: 0, seed, ...overrides
+          targetLevel: LATE_TARGET, maxFights: LATE_MAX_FIGHTS, sampleEveryFights: 0, seed, smithPolicy: LATE_POLICY, ...overrides
         });
         (all[label] ??= []).push(r);
         line(

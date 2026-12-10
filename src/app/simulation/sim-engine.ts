@@ -59,6 +59,34 @@ import {
  */
 export const REBIRTH_AFTER_DEATHS = 6;
 
+/**
+ * Smithing spend order. 'spread' (old) reinforces the equipped item with the fewest +N, spreading gold over
+ * every slot. 'weapon-first' puts gold into the Main Hand until it reaches +WEAPON_FIRST_TARGET, then
+ * falls back to spread over the set pieces. Select per run with config.smithPolicy.
+ */
+export type SmithPolicy = 'spread' | 'weapon-first';
+export const WEAPON_FIRST_TARGET = 10;
+/** Default policy when a config sets none (the late-game spec cannot pass one). */
+export const DEFAULT_SMITH_POLICY: SmithPolicy = 'spread';
+
+export function pickSmithTarget(
+  slots: { forEach(cb: (item: any) => void): void; get(key: any): any },
+  policy: SmithPolicy
+): { item: Item; level: number } | null {
+  const lvl = (i: Item) => (i as any).reinforceLevel ?? 0;
+  if (policy === 'weapon-first') {
+    const w = slots.get('Main Hand') as Item | undefined;
+    if (w && lvl(w) < WEAPON_FIRST_TARGET) return { item: w, level: lvl(w) };
+  }
+  let best: Item | undefined;
+  let lowest = Infinity;
+  slots.forEach((item: Item | undefined) => {
+    if (!item) return;
+    if (lvl(item) < lowest) { lowest = lvl(item); best = item; }
+  });
+  return best ? { item: best, level: lowest } : null;
+}
+
 /** Smithing unlock level, read from the real service so the sim cannot drift from the game. */
 const SMITHING_LEVEL = new FeatureUnlockService().getUnlockLevel('smithing');
 
@@ -71,7 +99,7 @@ export class SimulationEngine {
   private tutorial!: TutorialService;
   private players!: PlayerManagementService;
 
-  private config!: SimConfig;
+  private config!: SimConfig & { smithPolicy?: SmithPolicy };
 
   // Counters
   private fights = 0;
@@ -122,7 +150,7 @@ export class SimulationEngine {
    * Run a simulation. Pure with respect to global state: Math.random is restored
    * on the way out, and no Angular injector or DOM is touched.
    */
-  run(overrides: Partial<SimConfig> = {}): SimResult {
+  run(overrides: Partial<SimConfig> & { smithPolicy?: SmithPolicy } = {}): SimResult {
     this.config = { ...DEFAULT_SIM_CONFIG, ...overrides };
     const startedAt = Date.now();
 
@@ -578,19 +606,10 @@ export class SimulationEngine {
    */
   private spendGoldOnSmithing(): void {
     const player = this.players.player;
-    let target: Item | undefined;
-    let lowest = Infinity;
-
-    player.inventorySet.slots.forEach(item => {
-      if (!item) return;
-      const level = (item as any).reinforceLevel ?? 0;
-      if (level < lowest) {
-        lowest = level;
-        target = item;
-      }
-    });
-
-    if (!target) return;
+    const picked = pickSmithTarget(player.inventorySet.slots, this.config.smithPolicy ?? DEFAULT_SMITH_POLICY);
+    if (!picked) return;
+    const target = picked.item;
+    const lowest = picked.level;
 
     const cost = reinforceCost(target, lowest, this.prestige.smithCostMultiplier);
     if (this.players.gold < cost) return;
@@ -763,7 +782,7 @@ export class SimulationEngine {
 }
 
 /** Convenience wrapper for one-off runs. */
-export function runSimulation(config: Partial<SimConfig> = {}): SimResult {
+export function runSimulation(config: Partial<SimConfig> & { smithPolicy?: SmithPolicy } = {}): SimResult {
   return new SimulationEngine().run(config);
 }
 

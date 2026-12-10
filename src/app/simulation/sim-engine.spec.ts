@@ -1,5 +1,5 @@
 import { FeatureUnlockService } from '../services/feature-unlock.service';
-import { SimulationEngine, classParity, reforgeLoop, runSimulation } from './sim-engine';
+import { SimulationEngine, classParity, reforgeLoop, runSimulation, pickSmithTarget, WEAPON_FIRST_TARGET } from './sim-engine';
 import { DEFAULT_SIM_CONFIG, SimConfig } from './sim-types';
 import { withSeededRandom, rollAttack } from '../utils/combat-math';
 
@@ -121,6 +121,37 @@ describe('SimulationEngine', () => {
       const times = result.samples.map(s => s.timeSeconds);
       for (let i = 1; i < times.length; i++) {
         expect(times[i]).toBeGreaterThanOrEqual(times[i - 1]);
+      }
+    });
+  });
+
+  describe('Smithing spend order', () => {
+    const slotsOf = (entries: Array<[string, number]>) => {
+      const m = new Map<string, any>(entries.map(([k, l]) => [k, { level: 10, reinforceLevel: l, key: k }]));
+      return m;
+    };
+
+    it('weapon-first targets the Main Hand while it is below the weapon target', () => {
+      const t = pickSmithTarget(slotsOf([['Main Hand', 3], ['Head', 0], ['Chest', 0]]), 'weapon-first');
+      expect((t?.item as any).key).toBe('Main Hand');
+      expect(t?.level).toBe(3);
+    });
+
+    it('weapon-first falls back to the lowest set piece once the weapon target is met', () => {
+      const t = pickSmithTarget(slotsOf([['Main Hand', WEAPON_FIRST_TARGET], ['Head', 4], ['Chest', 2]]), 'weapon-first');
+      expect((t?.item as any).key).toBe('Chest');
+      expect(t?.level).toBe(2);
+    });
+
+    it('spread keeps the old policy: the lowest-reinforced piece, weapon or not', () => {
+      const t = pickSmithTarget(slotsOf([['Main Hand', 3], ['Head', 0], ['Chest', 5]]), 'spread');
+      expect((t?.item as any).key).toBe('Head');
+    });
+
+    it('both policies run end to end', () => {
+      for (const smithPolicy of ['spread', 'weapon-first'] as const) {
+        const r = runSimulation({ ...FAST, seed: 4, smithPolicy });
+        expect(r.finalLevel).toBeGreaterThan(0);
       }
     });
   });
