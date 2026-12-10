@@ -4681,6 +4681,51 @@
       "estimateMin": 40,
       "gated": false,
       "notes": "Review rev_796b1ba68314 findings 1-2 + w41 walk points 1, 3. Done 1f50bd9: card below the description at all widths, connector to the arrow. Suite 1600; walk docs/handoffs/fu-164.md."
+    },
+    {
+      "id": "fu-165",
+      "waveId": "w42",
+      "goalId": "g-backlog-dec",
+      "title": "Review fix for w42: clear the relics connector line when the tutorial card docks off-page or the step changes, with a spec",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-165.md"
+      ],
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "fu-164"
+      ],
+      "tags": [
+        "bug",
+        "ui"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "review finding rev_35a5f51d569a-1 and -2 (major): offPage early return keeps connector; no spec. Approved under the review-fix rule. Lane w42/fu-165 in slot-5."
+    },
+    {
+      "id": "fu-166",
+      "waveId": "w43",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w42 review: ARROW_SIZE repeats the CSS arrow font size (finding 3); finding 4 is bookkeeping, no change",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.css",
+        "docs/handoffs/fu-166.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-165"
+      ],
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 15,
+      "gated": false,
+      "notes": "Review rev_35a5f51d569a findings 3-4 (minor)."
     }
   ]
 }
