@@ -4836,6 +4836,195 @@
       "estimateMin": 20,
       "gated": false,
       "notes": "Review rev_b371f3b44431 findings 1-2 (minor). Approved dec_ac4f2807. Lane w46/fu-170 in slot-6."
+    },
+    {
+      "id": "fu-171",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "Progress panel shows DPS twice the real figure (missing /2 in player-stats dps())",
+      "owns": [
+        "src/app/components/player-stats/player-stats.component.ts",
+        "src/app/components/player-stats/player-stats.component.spec.ts",
+        "docs/handoffs/fu-171.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "fix",
+        "ui"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-172",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "Header flash and new dot never show when a page unlocks on level-up (unlock checked before the diff that fires unlock$)",
+      "owns": [
+        "src/app/services/combat-manager.service.ts",
+        "src/app/services/combat-manager.service.spec.ts",
+        "docs/handoffs/fu-172.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "fix",
+        "ui"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-173",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "You Got an Item! tutorial step never seen on a clean save: e2e check and safety-net trigger in the tutorial service",
+      "owns": [
+        "e2e/tutorial-first-item.spec.ts",
+        "src/app/services/tutorial.service.ts",
+        "src/app/services/tutorial.service.spec.ts",
+        "docs/handoffs/fu-173.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "fix",
+        "tests"
+      ],
+      "estimateMin": 60,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-174",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "OnPush change detection for the relic page (perf plan batch A)",
+      "owns": [
+        "src/app/components/relic-page/",
+        "docs/handoffs/fu-174.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "perf"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-175",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "OnPush change detection for the skill bar (perf plan batch A)",
+      "owns": [
+        "src/app/components/skill-bar/",
+        "docs/handoffs/fu-175.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "perf"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-176",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "OnPush change detection for the item filter (perf plan batch A)",
+      "owns": [
+        "src/app/components/item-filter/",
+        "docs/handoffs/fu-176.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "perf"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-177",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "OnPush change detection for the skills page (perf plan batch A)",
+      "owns": [
+        "src/app/components/skills/",
+        "docs/handoffs/fu-177.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "perf"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-178",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "Smithing template repeats method calls: compute once per selection",
+      "owns": [
+        "src/app/components/smithing/",
+        "docs/handoffs/fu-178.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "perf",
+        "tech-debt"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-179",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "Remove the 12 as-any casts in the prize compare (player-info-panel) with Armor/Weapon type guards",
+      "owns": [
+        "src/app/components/player-info-panel/",
+        "docs/handoffs/fu-179.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 25,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+    },
+    {
+      "id": "fu-180",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "Type the prestige save data (getSaveData/loadSaveData use any)",
+      "owns": [
+        "src/app/services/prestige.service.ts",
+        "src/app/services/prestige.service.spec.ts",
+        "docs/handoffs/fu-180.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 25,
+      "gated": false,
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
     }
   ]
 }
