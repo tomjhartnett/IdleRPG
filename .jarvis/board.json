@@ -424,6 +424,12 @@
       "goalId": "g-backlog-dec",
       "index": 49,
       "status": "running"
+    },
+    {
+      "id": "w49",
+      "goalId": "g-backlog-dec",
+      "index": 50,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5277,6 +5283,112 @@
       "estimateMin": 20,
       "gated": false,
       "notes": "Approved dec_7808a28d (Sonnet medium). Plain-object specs from fu-181 keep guarding behaviour."
+    },
+    {
+      "id": "fu-191", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for research-bank (markForCheck on bank/inventory change)",
+      "owns": ["src/app/components/research-bank/research-bank.component.ts", "src/app/components/research-bank/research-bank.component.html", "src/app/components/research-bank/research-bank.component.spec.ts", "docs/handoffs/fu-191.md", "docs/audit/2026-12/shots/fu-191-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Stale spec + real-browser check (routed OnPush pages can go stale only in the browser, see fu-181)."
+    },
+    {
+      "id": "fu-192", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for inventory (markForCheck in the inventory subscriber; getters stay live)",
+      "owns": ["src/app/components/inventory/inventory.component.ts", "src/app/components/inventory/inventory.component.html", "src/app/components/inventory/inventory.component.spec.ts", "docs/handoffs/fu-192.md", "docs/audit/2026-12/shots/fu-192-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Spec: a new drop appears; browser check with loot during combat."
+    },
+    {
+      "id": "fu-193", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for tooltip (refresh on equipment change for the compare-vs-equipped lines)",
+      "owns": ["src/app/components/tooltip/tooltip.component.ts", "src/app/components/tooltip/tooltip.component.html", "src/app/components/tooltip/tooltip.component.spec.ts", "docs/handoffs/fu-193.md", "docs/audit/2026-12/shots/fu-193-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Spec: comparison updates after an equip; browser hover check."
+    },
+    {
+      "id": "fu-194", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for player-info-panel (after fu-190)",
+      "owns": ["src/app/components/player-info-panel/player-info-panel.component.ts", "src/app/components/player-info-panel/player-info-panel.component.html", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "docs/handoffs/fu-194.md", "docs/audit/2026-12/shots/fu-194-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 35, "gated": false, "after": ["fu-190"],
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Same file as fu-190 (w48)."
+    },
+    {
+      "id": "fu-195", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for encounter-panel (throttled tick refresh; after fu-189's specs)",
+      "owns": ["src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.html", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "docs/handoffs/fu-195.md", "docs/audit/2026-12/shots/fu-195-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 45, "gated": false, "after": ["fu-189"],
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Leave the unused encounter-panel .scss alone (a delete needs the owner)."
+    },
+    {
+      "id": "fu-196", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for player-bestiary (refresh on kill events)",
+      "owns": ["src/app/components/player-bestiary/player-bestiary.component.ts", "src/app/components/player-bestiary/player-bestiary.component.html", "src/app/components/player-bestiary/player-bestiary.component.spec.ts", "docs/handoffs/fu-196.md", "docs/audit/2026-12/shots/fu-196-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Browser check on the Bestiary during combat."
+    },
+    {
+      "id": "fu-197", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for loadout-manager (refresh on loadout change)",
+      "owns": ["src/app/components/loadout-manager/loadout-manager.component.ts", "src/app/components/loadout-manager/loadout-manager.component.html", "src/app/components/loadout-manager/loadout-manager.component.spec.ts", "docs/handoffs/fu-197.md", "docs/audit/2026-12/shots/fu-197-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 35, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med."
+    },
+    {
+      "id": "fu-198", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for smithing (after fu-183; view model already cached)",
+      "owns": ["src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-198.md", "docs/audit/2026-12/shots/fu-198-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false, "after": ["fu-183"],
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Its console call goes too (fu-204 leaves it)."
+    },
+    {
+      "id": "fu-199", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for set-conversion (refresh on conversion and inventory changes)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-199.md", "docs/audit/2026-12/shots/fu-199-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Its console call goes too (fu-204 leaves it)."
+    },
+    {
+      "id": "fu-200", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for prestige-page (after fu-183)",
+      "owns": ["src/app/components/prestige-page/prestige-page.component.ts", "src/app/components/prestige-page/prestige-page.component.html", "src/app/components/prestige-page/prestige-page.component.spec.ts", "docs/handoffs/fu-200.md", "docs/audit/2026-12/shots/fu-200-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false, "after": ["fu-183"],
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med."
+    },
+    {
+      "id": "fu-201", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for rebirth-preview (refresh on run-state change)",
+      "owns": ["src/app/components/rebirth-preview/rebirth-preview.component.ts", "src/app/components/rebirth-preview/rebirth-preview.component.html", "src/app/components/rebirth-preview/rebirth-preview.component.spec.ts", "docs/handoffs/fu-201.md", "docs/audit/2026-12/shots/fu-201-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med."
+    },
+    {
+      "id": "fu-202", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "OnPush for journal (refresh on achievement, bounty and record streams)",
+      "owns": ["src/app/components/journal/journal.component.ts", "src/app/components/journal/journal.component.html", "src/app/components/journal/journal.component.spec.ts", "docs/handoffs/fu-202.md", "docs/audit/2026-12/shots/fu-202-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Achievement toast not touched."
+    },
+    {
+      "id": "fu-203", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "Combat panel: 'Defeated by ... Resuming in Ns' overlay sits on faded log text and is hard to read",
+      "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-203.md", "docs/audit/2026-12/shots/fu-203-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-183"],
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Seen in fu-182-1b-filter-gate-banner-1920. Shots 1366+1920, hidden, muted."
+    },
+    {
+      "id": "fu-204", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "Console noise: route the console.log/warn calls in services and models through one dev-only logger; keep real error warnings",
+      "owns": ["src/app/services/dev-log.ts", "src/app/services/dev-log.spec.ts", "src/app/app.component.ts", "src/app/models/class.model.ts", "src/app/models/set-vault.model.ts", "src/app/services/combat-manager.service.ts", "src/app/services/feature-unlock.service.ts", "src/app/services/game-save.service.ts", "src/app/services/item-filter.service.ts", "src/app/services/item-generator.service.ts", "src/app/services/player-management.service.ts", "src/app/services/save-load.service.ts", "src/app/services/tutorial.service.ts", "docs/handoffs/fu-204.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Hot service files: one writer per wave. relic-page/set-conversion/smithing calls left to their own tasks."
+    },
+    {
+      "id": "fu-205", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "Turn on the OnPush lint rule as a warning once the batch above has merged",
+      "owns": ["eslint.config.js", "docs/handoffs/fu-205.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf", "gate"], "estimateMin": 20, "gated": false,
+      "after": ["fu-187", "fu-188", "fu-191", "fu-192", "fu-193", "fu-194", "fu-195", "fu-196", "fu-197", "fu-198", "fu-199", "fu-200", "fu-201", "fu-202"],
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Config only: components still Eager on purpose are listed in eslint.config.js. Warn, not error."
     }
   ]
 }
