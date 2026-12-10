@@ -15,3 +15,7 @@ NOTE: seeds 3,4 with "no smithing,neither" ended with no result lines; full pair
 [LATE] neither      seeds 3,4 pair: DISCONNECTED after 3m28s (Executed 0 of 2), no result lines
 [LATE] neither      seed 3    did not finish: DISCONNECTED after 3m33s (Executed 0 of 1) (stall)
 [LATE] neither      seed 4    pending (lag hold refused the launch)
+[LATE] no smithing  seed 3   reached=false peak=75 fights=600000 rebirths=0 gold=68143556 dps=2788 reinf=- research=- ms=173026
+[LATE] no smithing  seed 4   reached=false peak=100 fights=600000 rebirths=0 gold=109734304 dps=3829 reinf=- research=- ms=206990
+[LATE] neither      seed 3   reached=false peak=75 fights=600000 rebirths=0 gold=68143556 dps=2788 reinf=- research=- ms=233881
+NOTE (fu-109, 2026-12-10): seeds 3,4 without smithing hit the 600000-fight cap (no disconnect with BALANCE_REPORT=1, single seed, 3-4 min each). Pending: neither seed 4; seeds 5-10 all four configs; new weapon-first runs.
