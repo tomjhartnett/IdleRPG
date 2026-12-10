@@ -4631,7 +4631,7 @@
         "docs/handoffs/fu-163.md",
         "docs/audit/2026-12/shots/fu-163-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "after": [
         "fu-162"
@@ -4642,7 +4642,7 @@
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "Review rev_d76c207aabc8 findings 1-2 (minor) plus the w40 walk minor (docs/handoffs/fu-162.md). Waits for approval."
+      "notes": "Review rev_d76c207aabc8 findings 1-2 (minor) plus the w40 walk minor (docs/handoffs/fu-162.md). Approved dec_932eb1b5 (Sonnet medium); short walk + critique at 1366/1920 before the w41 gate, walk commits start fu-163:."
     }
   ]
 }
