@@ -1,5 +1,12 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w45 gated, ready to merge (fu-169, fu-110, fu-111); w44 still waits on the owner; w46 next (fu-170); 2026-12-10. (older)
+
+- **Main: master = 5065acf** (w43). Gate 28f18fa0 EXIT 0 at 5538eeb.
+- **wave/w44:** fu-168 + fu-109, gate b68937f71e2ed11972e3f23c6804fe32 EXIT 0 at 435d6ab, head f83b543 (resume). Merge waits on the owner (inb_43ec2aea).
+- **wave/w45:** cut from wave/w44 at f83b543. fu-169 merged 4aa9ffd; fu-110 merged 5e528a1 (Research L150-250 helps a little, not clearly: median 13,934 vs 15,196 fights; docs/balance/2026-12/research-250.md); fu-111 merged dbccb21 (random set rolls never complete a set, pity pick completes one in 6 rolls; docs/balance/2026-12/set-tokens.md). Review rev_b371f3b44431 pass, score 89 (2 minor, filed as fu-170). Gate 0de587f2f7b74f768dc4ba182604349b EXIT 0 at b011998; head de97e4b (resume). Merge after w44.
+- **w46 then:** fu-170 (dec_ac4f2807); fu-160 parked (dec_a7ae279d).
+
 ## wave/w44 gated, ready to merge (fu-168, fu-109); w45 next; 2026-12-10. (older)
 
 - **Main: master = 5065acf** (w43). Gate 28f18fa0 EXIT 0 at 5538eeb.
