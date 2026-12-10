@@ -66,7 +66,7 @@ export const REBIRTH_AFTER_DEATHS = 6;
  */
 export type SmithPolicy = 'spread' | 'weapon-first';
 export const WEAPON_FIRST_TARGET = 10;
-/** Default policy when a config sets none (the late-game spec cannot pass one). */
+/** Default policy when a config sets none; late-game.spec picks another via LATE_POLICY (karma --late-policy). */
 export const DEFAULT_SMITH_POLICY: SmithPolicy = 'spread';
 
 export function pickSmithTarget(
