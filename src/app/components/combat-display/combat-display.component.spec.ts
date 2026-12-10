@@ -123,13 +123,13 @@ describe('CombatDisplayComponent', () => {
     const gate = () => { c.isBossGated = true; c.gateBossName = 'Gnarlfang'; c.gateLevel = 25; };
 
     it('gate banner: rows are 280px 112px and the panel row moves down 38px (stylesheet)', () => {
-      expect(base(gateRows, 'grid-template-rows')).toBe('280px 112px');
+      expect(base(gateRows, 'grid-template-rows')).toBe('280px minmax(112px, auto)');
       expect(base(gateRows + ' .combat-container', 'margin-top')).toBe('38px');
     });
 
     it('gate banner: the tall (min-height 900px) rows are 318px 150px and the narrow (max-width 1100px) rows are auto auto (stylesheet, fu-147)', () => {
       const rowsUnder = (media: string) => rules(gateRows).filter(r => r.media === media).map(r => r.style.getPropertyValue('grid-template-rows')).pop();
-      expect(rowsUnder('(min-width: 769px) (min-height: 900px)')).toBe('318px 150px');
+      expect(rowsUnder('(min-width: 769px) (min-height: 900px)')).toBe('318px minmax(150px, auto)');
       expect(rowsUnder('(min-width: 769px) (max-width: 1100px)')).toBe('auto auto');
     });
 
