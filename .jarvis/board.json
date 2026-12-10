@@ -4763,7 +4763,7 @@
         "docs/handoffs/fu-167.md",
         "package.json"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "dc-9"
@@ -4773,7 +4773,7 @@
       ],
       "estimateMin": 10,
       "gated": false,
-      "notes": "Review rev_819da021ed0e findings 1-2 (minor). Approved by Jarvis (Haiku low). Lane w44/fu-168 in slot-5."
+      "notes": "Review rev_819da021ed0e findings 1-2 (minor). Approved by Jarvis (Haiku low). Done 48d34cf: pregate and pretest:coverage run ng lint; fu-167 handoff records its checks. ng lint passes."
     }
   ]
 }
