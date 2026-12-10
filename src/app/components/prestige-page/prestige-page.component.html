@@ -101,6 +101,9 @@
         [disabled]="current.tierIndex >= 3 || availableXP < current.xpToNext">
         {{ current.tierIndex >= 3 ? 'All Tiers Unlocked!' : 'Unlock Tier ' + (current.tierIndex + 1) + ' (' + (current.xpToNext | compactNumber:1:true) + ' XP)' }}
       </button>
+      @if (current.tierIndex < 3 && availableXP < current.xpToNext) {
+        <p class="xp-need">Need {{ current.xpToNext - availableXP | compactNumber:1:true }} more XP</p>
+      }
     </div>
     <div class="tiers">
       @for (tier of current.tiers; track trackByIndex(i, tier); let i = $index) {

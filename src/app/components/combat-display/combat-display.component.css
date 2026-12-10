@@ -177,7 +177,8 @@ app-floating-text { flex: none; margin-top: 4px; }
 
 /* Tall screens (1080p): a taller card and log, like master's 1920 layout; portraits stay 100x100 */
 @media (min-height: 900px) {
-  .combat-display-container { grid-template-rows: 280px minmax(150px, auto); }
+  /* fu-183: row 2 min 112px like the base band (150px left ~80px empty under the filter at 1920); the gate-banner tall rows keep 150px */
+  .combat-display-container { grid-template-rows: 280px minmax(112px, auto); }
   .combat-container { height: 280px; }
 }
 
