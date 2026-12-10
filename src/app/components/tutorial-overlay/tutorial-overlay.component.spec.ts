@@ -830,6 +830,100 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       expect(fx.nativeElement.querySelector('.overlay-backdrop')).not.toBeNull();
     });
 
+    describe('nav button ring and anchored card (fu-162)', () => {
+      let header: HTMLElement;
+      let navBtn: HTMLElement;
+      beforeEach(() => {
+        header = document.createElement('app-header');
+        header.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:64px;display:block';
+        header.innerHTML = '<nav><button aria-label="Relics" style="position:absolute;left:600px;top:8px;width:80px;height:48px">Relics</button></nav>';
+        document.body.appendChild(header);
+        navBtn = header.querySelector('button') as HTMLElement;
+      });
+      afterEach(() => header.remove());
+      const goOffPage = async () => {
+        makeTarget();
+        await openWithTarget();
+        expect(navBtn.classList.contains('tutorial-nav-hint')).toBeFalse();
+        target.remove();
+        await settle();
+        fx.detectChanges();
+      };
+      const ringed = () => navBtn.classList.contains('tutorial-nav-hint');
+
+      it('rings the step page\'s header button while off-page, and removes it when the target returns', async () => {
+        await goOffPage();
+        expect(ringed()).toBeTrue();
+        makeTarget();
+        await settle(250);
+        expect(ringed()).toBeFalse();
+      });
+
+      it('removes the ring on Go back, on skip (tutorial ends) and on destroy', async () => {
+        await goOffPage();
+        fx.componentInstance.goBack();
+        expect(ringed()).toBeFalse();
+        await goOffPage2();
+        tutorial$.next(null);
+        expect(ringed()).toBeFalse();
+        await goOffPage2();
+        fx.destroy();
+        expect(ringed()).toBeFalse();
+      });
+      const goOffPage2 = async () => {
+        makeTarget();
+        tutorial$.next(null);
+        await openWithTarget();
+        target.remove();
+        await settle();
+        fx.detectChanges();
+        expect(ringed()).toBeTrue();
+      };
+
+      it('anchors the card under the ringed button with the arrow on it, 12px under the header, inside the viewport', async () => {
+        await goOffPage();
+        const card = fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
+        const cx = 600 + 40;
+        const maxLeft = window.innerWidth - card.offsetWidth - 8;
+        const expectedLeft = Math.min(Math.max(cx - 48, 8), Math.max(8, maxLeft));
+        const cmp2 = fx.componentInstance;
+        expect(cmp2.tooltipPosition.top).toBe(64 + 12);
+        expect(cmp2.tooltipPosition.left).toBe(expectedLeft);
+        expect(cmp2.placedSide).toBe('bottom');
+        expect(cmp2.arrowPosition.top).toBe(navBtn.getBoundingClientRect().bottom + 4);
+        expect(fx.nativeElement.querySelector('.pointer-arrow')).not.toBeNull();
+        expect(labels()).not.toContain('← Previous');
+      });
+    });
+
+    it('Skip Tutorial and Skip All share one style, with text contrast of at least 4.5:1 on the card (fu-162)', async () => {
+      makeTarget();
+      await openWithTarget();
+      const btn = (t: string) => Array.from(fx.nativeElement.querySelectorAll('button') as NodeListOf<HTMLElement>).find(b => b.textContent!.trim() === t)!;
+      const card = fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
+      const a = getComputedStyle(btn('Skip Tutorial'));
+      const b = getComputedStyle(btn('Skip All'));
+      expect(b.color).toBe(a.color);
+      expect(b.borderTopStyle).toBe(a.borderTopStyle);
+      expect(b.backgroundColor).toBe(a.backgroundColor);
+      const rgb = (s: string) => (s.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+      const lum = (c: number[]) => { const [r, g, bl] = c.map(v => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+      const l1 = lum(rgb(a.color)), l2 = lum(rgb(getComputedStyle(card).backgroundColor));
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      expect(ratio).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it('the compact card relaxes its spacing to 10px padding and 12px gaps (fu-162)', async () => {
+      makeTarget();
+      await openWithTarget();
+      fx.componentInstance.compact = true;
+      fx.detectChanges();
+      const card = fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
+      expect(getComputedStyle(card).paddingTop).toBe('10px');
+      expect(getComputedStyle(card.querySelector('.progress-bar') as HTMLElement).marginBottom).toBe('12px');
+      expect(getComputedStyle(card.querySelector('.tooltip-content') as HTMLElement).marginBottom).toBe('12px');
+    });
+
     it('keeps today\'s behaviour (no Go back card) for a tutorial with no mapped page', async () => {
       service.getCurrentTutorialPage.and.returnValue(null);
       makeTarget();
@@ -956,8 +1050,8 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     // A new task, as a real keypress is: under zone.js the awaited microtask can run before the native MutationObserver delivers, so one microtask is not enough.
     await new Promise<void>(r => setTimeout(r, 0));
     // Capture phase on document runs before the overlay's bubble listener: the dialog is already gone when the overlay looks.
-    // A real keypress runs a microtask checkpoint between listeners, so the DOM watcher has already seen the close; a synchronous dispatch does not, so run it here (fu-159 bite 4).
-    const selfClose = (e: KeyboardEvent) => { if (e.key === 'Escape') { dlg.remove(); (fx.componentInstance as any).refreshModalSeen(); } };
+    // A synchronous dispatch runs no microtask checkpoint, so the observer has not delivered the close; otherModalOpen drains it itself (fu-161).
+    const selfClose = (e: KeyboardEvent) => { if (e.key === 'Escape') dlg.remove(); };
     document.addEventListener('keydown', selfClose, true);
     try {
       press('Escape');

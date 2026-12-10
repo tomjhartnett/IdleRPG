@@ -60,6 +60,12 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private replacing = false;
   private tooltipEl: HTMLElement | null = null;
   private previousHighlightElement: HTMLElement | null = null;
+  /** fu-162: the header nav button of the step's page, ringed while the card is off-page (the way back). */
+  private navHintElement: HTMLElement | null = null;
+  /** fu-162: true while the off-page card is anchored under the nav button and its arrow points at it. */
+  navArrow = false;
+  /** fu-162: header buttons whose aria-label differs from the page label. */
+  private static readonly NAV_ARIA: Readonly<Record<string, string>> = { sets: 'Item Sets and Set Item Vault' };
 
   constructor(private tutorialService: TutorialService) {}
 
@@ -87,6 +93,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         this.watchDom();
       } else {
         this.unwatchDom();
+        this.clearNavHint();
         // Tutorial ended - clean up highlight
         if (this.previousHighlightElement) {
           this.previousHighlightElement.classList.remove('tutorial-highlight');
@@ -123,6 +130,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearNavHint();
     this.unwatchDom();
     this.cancelRetry();
     if (this.measureTimer) { clearTimeout(this.measureTimer); this.measureTimer = null; }
@@ -217,6 +225,9 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private otherModalOpen(event?: Event): boolean {
     // fu-156/fu-159: a dialog that closes itself on this same keydown may already be gone when this listener runs.
     // The DOM watcher tracks it: still open per its last look, or closed at or after this event was created.
+    // Drain pending observer records first, so a dialog that closed itself on this keydown is seen without a microtask checkpoint.
+    const recs = this.domObserver?.takeRecords();
+    if (recs?.length) this.refreshModalSeen();
     if (this.modalOpenSeen) return true;
     if (event && this.modalClosedAt >= event.timeStamp) return true;
     return this.anotherModalShowing();
@@ -244,6 +255,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
 
   /** fu-152: return to the tutorial's page; the fu-138 watcher then finds the target and brings the highlight back. */
   goBack(): void {
+    this.clearNavHint();
     this.tutorialService.navigateToTutorialPage();
   }
 
@@ -351,8 +363,23 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     }, TutorialOverlayComponent.RETRY_MS);
   }
 
+  /** fu-162: ring the header nav button of the page the off-page step belongs to. */
+  private showNavHint(page: { id: string; label: string }): void {
+    const want = TutorialOverlayComponent.NAV_ARIA[page.id] ?? page.label;
+    const btn = Array.from(document.querySelectorAll<HTMLElement>('app-header nav button'))
+      .find(b => b.getAttribute('aria-label') === want) ?? null;
+    btn?.classList.add('tutorial-nav-hint');
+    this.navHintElement = btn;
+  }
+
+  private clearNavHint(): void {
+    this.navHintElement?.classList.remove('tutorial-nav-hint');
+    this.navHintElement = null;
+  }
+
   private updateHighlight(): void {
     this.cancelRetry();
+    this.clearNavHint();
     // Remove highlight from previous element
     if (this.previousHighlightElement) {
       this.previousHighlightElement.classList.remove('tutorial-highlight');
@@ -375,6 +402,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         ? (this.tutorialService.getCurrentTutorialPage?.() ?? null) : null;
       this.highlightElement = null;
       this.highlightRect = null;
+      if (this.offPage) this.showNavHint(this.offPage);
       this.calculateTooltipPosition();
       this.retryLookup(this.currentStep, 0);
       return;
@@ -446,11 +474,26 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     this.spotlightRect = vis && vis.width > 0 && vis.height > 0 ? vis : null;
 
     // fu-158: off the tutorial page the card docks at a fixed spot just under the header (centred), never over content.
+    this.navArrow = false;
     if (this.offPage) {
       const header = document.querySelector('app-header');
       const top = (header ? header.getBoundingClientRect().bottom : TutorialOverlayComponent.DOCK_FALLBACK_TOP) + TutorialOverlayComponent.RELIC_ROW_GAP;
-      this.tooltipPosition = { top, left: Math.max(8, (vp.width - tip.width) / 2) };
-      this.placedSide = null;
+      const nav = this.navHintElement?.isConnected ? this.navHintElement.getBoundingClientRect() : null;
+      if (nav && nav.width > 0) {
+        // fu-162: under the ringed nav button, starting just left of its centre (so the card extends away from the page
+        // title at the left), clamped into the viewport; the arrow points up at the button.
+        const maxLeft = Math.max(8, vp.width - tip.width - 8);
+        const cx = nav.left + nav.width / 2;
+        const left = Math.min(Math.max(cx - 48, 8), maxLeft);
+        this.tooltipPosition = { top, left };
+        this.placedSide = 'bottom';
+        this.navArrow = true;
+        const edge = 16;
+        this.arrowPosition = { top: nav.bottom + 4, left: Math.min(Math.max(cx, left + edge), left + tip.width - edge) };
+      } else {
+        this.tooltipPosition = { top, left: Math.max(8, (vp.width - tip.width) / 2) };
+        this.placedSide = null;
+      }
       this.finishPlacement(measured);
       return;
     }

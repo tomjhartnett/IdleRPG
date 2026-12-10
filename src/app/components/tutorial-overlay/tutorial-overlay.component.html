@@ -13,7 +13,7 @@
       </div>
     }
     <!-- Animated arrow on the target edge facing the card, pointing at the target -->
-    @if (spotlightRect && placedSide) {
+    @if ((spotlightRect || navArrow) && placedSide) {
       <div
         class="pointer-arrow"
         [class.placing]="!tooltipReady"
@@ -68,7 +68,7 @@
           </button>
         }
         <button
-          class="btn-skip btn-skip-all"
+          class="btn-skip"
           (click)="skipAll()">
           {{ confirmingSkipAll ? 'Turn off all tutorials? Click again' : 'Skip All' }}
         </button>

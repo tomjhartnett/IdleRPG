@@ -54,6 +54,15 @@
   }
 }
 
+/* fu-162: ring on the header nav button of the step's page while the card is off-page (class set from the overlay). */
+::ng-deep .tutorial-nav-hint {
+  outline: 3px solid rgba(59, 130, 246, 0.95) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.5) !important;
+  position: relative !important;
+  z-index: var(--z-tutorial) !important;
+}
+
 .pointer-arrow {
   position: fixed;
   font-size: 32px;
@@ -99,18 +108,19 @@
   animation: fadeInTooltip 0.15s ease-out;
 }
 
-/* fu-155: until the card was measured and placed with its real size it is drawn invisible (still laid out and
-   focusable, so Tab works); the fade starts when this class goes, at the final position. No transform on the
-   card, so the reveal cannot look like a slide. */
-/* fu-158: a header card above the relic row that would otherwise touch the row (1920 wide) is drawn tighter. */
+/* fu-158/fu-162: a header card above the relic row that would otherwise touch the row (1920 wide) is drawn tighter
+   than the normal card, but less tight than before: 10px padding and 12px gaps keep it at most 177px tall. */
 .tutorial-tooltip.compact {
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: 10px var(--spacing-md);
 }
 .tutorial-tooltip.compact .progress-bar,
 .tutorial-tooltip.compact .tooltip-content {
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: 12px;
 }
 
+/* fu-155: until the card was measured and placed with its real size it is drawn invisible (still laid out and
+   focusable, so Tab works); the fade starts when this class goes, at the final position. No transform on the
+   card, so the reveal cannot look like a slide. */
 .tutorial-tooltip.placing {
   opacity: 0;
   animation: none;
@@ -222,6 +232,7 @@
 
 .btn-skip {
   background: transparent;
+  /* fu-162: Skip Tutorial and Skip All share this style; --text-secondary on the card background is well above 4.5:1. */
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
 }
@@ -229,11 +240,6 @@
 .btn-skip:hover {
   background: var(--bg-secondary);
   color: var(--text-primary);
-}
-
-.btn-skip-all {
-  color: var(--text-muted);
-  border-style: dashed;
 }
 
 .keyboard-hints {
