@@ -73,6 +73,7 @@
 
 /* fu-130: solid white square with a dark glyph (glyph #111827 on #fff 17.7:1; white vs toast blue #1e40af 8.7:1) */
 .dismiss-button {
+  pointer-events: auto;
   flex-shrink: 0;
   background: #fff;
   color: #111827;

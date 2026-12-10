@@ -210,7 +210,7 @@ app-floating-text { display: flex; justify-content: center; }
   .combat-display-container:has(.gate-banner) { grid-template-rows: 280px minmax(112px, auto); }
   .combat-display-container:has(.gate-banner) .combat-container { margin-top: 38px; }
   /* fu-141 review fix: each breakpoint keeps its own row 2; tall screens 280 + 38 / 150; narrow (auto rows) lets the margin make room */
-  @media (min-height: 900px) { .combat-display-container:has(.gate-banner) { grid-template-rows: 318px 150px; } }
+  @media (min-height: 900px) { .combat-display-container:has(.gate-banner) { grid-template-rows: 318px minmax(150px, auto); } }
   @media (max-width: 1100px) { .combat-display-container:has(.gate-banner) { grid-template-rows: auto auto; } }
   /* fu-141: while a banner shows, the log gets a top gap = banner top (4px) + banner height + 2px clear. With the gate banner the banner starts
      at 42px but the panel row has moved down 38px, so the same gap applies. Banner heights (measured): level-up 30px small / 40px large;
