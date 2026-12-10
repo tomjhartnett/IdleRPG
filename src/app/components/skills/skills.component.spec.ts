@@ -36,6 +36,15 @@ describe('SkillsComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Unlocks at level 30');
   });
 
+  it('shows a service-side change under OnPush without a manual refresh', () => {
+    pms.player.skillPoints = 0;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.skill-header strong').textContent).toBe('0');
+    pms.player.skillPoints = 7;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.skill-header strong').textContent).toBe('7');
+  });
+
   it('spends a point to raise a skill', () => {
     pms.player.skillPoints = 2;
     fixture.detectChanges();

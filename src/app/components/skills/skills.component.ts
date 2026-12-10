@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {Skill} from "../../models/skill.model";
 import {AbilityDef, abilitiesForClass, manaCostFor} from "../../engine/abilities";
@@ -23,12 +23,29 @@ export interface SkillRow {
     selector: 'app-skills',
     templateUrl: './skills.component.html',
     styleUrls: ['./skills.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class SkillsComponent {
+export class SkillsComponent implements DoCheck {
+  private lastSignature = '';
 
-  constructor(private playerManagementService: PlayerManagementService) { }
+  constructor(private playerManagementService: PlayerManagementService, private cdr: ChangeDetectorRef) { }
+
+  /**
+   * PlayerManagementService has no skill stream, so under OnPush we compare a
+   * signature of everything the template shows on each check and mark the view
+   * dirty when it changes.
+   */
+  ngDoCheck(): void {
+    const pms = this.playerManagementService;
+    const sig = [pms.player.classId, pms.player.skillPoints, pms.spentSkillPoints(), pms.skillRespecCost,
+      pms.gold >= pms.skillRespecCost,
+      this.skills.map(r => [r.def.id, r.rank, r.locked, r.manaCost, r.canAdd, r.cost].join(':')).join(',')].join('|');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      this.cdr.markForCheck();
+    }
+  }
 
   get availableSkillPoints(): number {
     return this.playerManagementService.player.skillPoints;
