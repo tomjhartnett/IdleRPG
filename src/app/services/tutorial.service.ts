@@ -397,6 +397,9 @@ export class TutorialService implements OnDestroy {
         this.ensureCombatBasics(e.monsterLevel);
         if (this.hasClaimableBounty()) this.triggerByEvent('bounty', this.lastLevel);
         break;
+      case 'loot':
+        this.ensureFirstItem(e.outcome);
+        break;
     }
   }
 
@@ -408,6 +411,17 @@ export class TutorialService implements OnDestroy {
   private ensureCombatBasics(monsterLevel: number): void {
     if (monsterLevel > 3 || this.progressSubject.value.firstTimeFlags.firstCombat) return;
     this.checkAndTriggerTutorial(1, 'firstCombat');
+  }
+
+  /**
+   * Safety net for audit #51: the combat-manager triggers 'You Got an Item!' once, from a timer on the
+   * first kill, and that timer can be lost (new game) or hit while Combat Basics is showing. The first
+   * early prize waiting for a decision queues it here instead; checkAndTriggerTutorial queues behind an
+   * active step and the flag/completed checks keep it from ever showing twice.
+   */
+  private ensureFirstItem(outcome: string): void {
+    if (outcome !== 'pending' || this.lastLevel > 2 || this.progressSubject.value.firstTimeFlags.firstItemEquip) return;
+    this.checkAndTriggerTutorial(this.lastLevel, 'firstItemEquip');
   }
 
   private hasClaimableBounty(): boolean {
