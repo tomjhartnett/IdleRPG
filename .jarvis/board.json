@@ -3151,7 +3151,7 @@
       "owns": [
         "package.json"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "owner",
       "tags": [
         "gate",
@@ -3159,7 +3159,7 @@
       ],
       "estimateMin": 20,
       "gated": true,
-      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). GATE change: adds a \"pretest\" script running ng lint so npm test (the gate) fails on a lint error. Owner approved inb_8a512710: \"Add lint to the gate (dc-9)\". In w26 after fu-108 (w25): both own package.json, so not one wave (Jarvis).",
+      "notes": "GATE change (owner inb_8a512710): pretest runs ng lint so npm test (the gate) fails on a lint error. Started in IdleRPG quiet window (Jarvis, 2026-12-10). Lane w43/dc-9 in slot-5. Proof: bite + full gate.",
       "after": [
         "fu-108"
       ]
@@ -3387,9 +3387,9 @@
         "docs/balance/2026-12/sim-weapon-first.md",
         "docs/balance/2026-12/late-game-2026-12.log"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "waits for a quiet machine (dec_58ac1674); w35 (dec_8abb3794). From dc-3 BALANCE.md (a): sim policy spreads gold over 14 slots, understating smithing. Feeds owner decisions 1-2. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Also runs the current-policy baseline for the 24 missing dc-3 results (Jarvis). Moved to w28 (Jarvis): sims run when the machine is quiet; branch w28/fu-109 87571e3 (16 of 40, slow seeds did not finish).",
+      "notes": "Sim: weapon-first smithing policy, re-run late-game + balance report; also the 24 missing dc-3 baselines (Jarvis). Seeds 1-10, one sim at a time. Earlier partial branch w28/fu-109 (87571e3, log only). Lane w43/fu-109 in slot-6, quiet window 2026-12-10.",
       "after": [
         "dc-3",
         "fu-118"
