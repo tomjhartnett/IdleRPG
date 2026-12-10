@@ -3397,9 +3397,9 @@
         "karma.conf.js",
         "docs/handoffs/fu-109.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Owns + late-game.spec.ts, karma.conf.js (env pass-through only), handoff (dec_7da98646). LATE_POLICY env, default unchanged. Trimmed set first: seeds 1-6, both on vs no smithing, new policy + missing baselines; full set only if unclear. Lane w44/fu-109 in slot-6 (resumed from 690d700).",
+      "notes": "Done 97ff613 (dec_7da98646 owns): smithPolicy spread|weapon-first, LATE_POLICY env (default spread). Trimmed set seeds 1-6: weapon-first does not change whether smithing pays (both on 6/6, median fights 2711 vs 2252; no smithing 4/6). docs/balance/2026-12/sim-weapon-first.md.",
       "after": [
         "dc-3",
         "fu-118"
@@ -3418,11 +3418,12 @@
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
-        "docs/balance/2026-12/research-250.md"
+        "docs/balance/2026-12/research-250.md",
+        "docs/handoffs/fu-110.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). From dc-3 BALANCE.md (b): research unlocks at 150, the late-game target, so the sim cannot see it. Feeds owner decisions 3-4. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions). Lane w44/fu-110 in slot-6.",
       "after": [
         "fu-109"
       ],
