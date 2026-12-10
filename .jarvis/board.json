@@ -3394,9 +3394,9 @@
         "docs/balance/2026-12/sim-weapon-first.md",
         "docs/balance/2026-12/late-game-2026-12.log"
       ],
-      "status": "running",
+      "status": "parked",
       "proposedBy": "pm",
-      "notes": "Sim: weapon-first smithing policy, re-run late-game + balance report; also the 24 missing dc-3 baselines (Jarvis). Seeds 1-10, one sim at a time. Earlier partial branch w28/fu-109 (87571e3, log only). Lane w44/fu-109 in slot-6, quiet window 2026-12-10.",
+      "notes": "Parked: waits on Jarvis (owns: late-game.spec.ts to select policy). w44/fu-109 690d700: smithPolicy option + spec 45/45, 3 more baselines. Pending: 25 baseline + 40 new-policy runs (~2-3 h quiet machine). Handoff docs/handoffs/fu-109.md.",
       "after": [
         "dc-3",
         "fu-118"
