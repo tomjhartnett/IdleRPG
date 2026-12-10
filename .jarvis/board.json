@@ -4911,14 +4911,14 @@
         "docs/handoffs/fu-174.md",
         "docs/audit/2026-12/shots/fu-174-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Lane w46/fu-174 in slot-5."
+      "notes": "Approved dec_81618607. Done 5c89a48 (fix round w46/fu-174-r2): relic page OnPush (markForCheck + no-stream signature). Specs 33/33 with fu-175; no-stream bite fails its spec. Shot: relic XP moves."
     },
     {
       "id": "fu-175",
@@ -4930,14 +4930,14 @@
         "docs/handoffs/fu-175.md",
         "docs/audit/2026-12/shots/fu-175-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Lane w46/fu-174 in slot-5 (bundled)."
+      "notes": "Approved dec_81618607. Done 5c89a48 (bundled with fu-174): skill bar OnPush with engine signature. Bite fails 2 specs. Shot: cooldowns move."
     },
     {
       "id": "fu-176",
@@ -4986,7 +4986,7 @@
         "src/app/components/smithing/",
         "docs/handoffs/fu-178.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "perf",
@@ -4994,7 +4994,7 @@
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Lane w46/fu-178 in slot-6."
+      "notes": "Approved dec_81618607. Done 6e96656 (fix round w46/fu-178-r2): smithing preview view model once per selection/gold change; spec drives the gold getter. Specs 25/25 with fu-180; bite fails; eslint clean."
     },
     {
       "id": "fu-179",
@@ -5024,14 +5024,14 @@
         "src/app/services/prestige.service.spec.ts",
         "docs/handoffs/fu-180.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. A spec loads an old-format save. Lane w46/fu-178 in slot-6 (bundled)."
+      "notes": "Approved dec_81618607. Done 6e96656 (bundled with fu-178): typed prestige save data; old-format load spec; bite fails 2 specs."
     }
   ]
 }
