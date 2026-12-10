@@ -1,5 +1,12 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w41 on master (74f4abd); wave/w42 running with fu-164 (lane in slot-5); 2026-12-10. (older)
+
+- **Main: master = 74f4abd** (w41 fast_forward, pushed by the station; wave-done sent). Gate 57ae9a4d0fe9bb098fb19d4addc9db02 EXIT 0 at 0d5b837 (74f4abd adds only board/resume commits). w40: gate ab954415 EXIT 0 at f5b4b28.
+- **wave/w41 (slot-1, merge/board slot):** cut from wave/w40 at cc3ae5c; fu-163 merged at b3f89eb (ff), board c0a51d8. Review rev_796b1ba68314 pass, score 81 (2 minor, filed with walk points as fu-164). **Gate 57ae9a4d0fe9bb098fb19d4addc9db02 EXIT 0 at 0d5b837** (slot-5 detached, station). After it only board/resume commits (ad882eb fu-164 approved, this resume). Merged to master (owner card inb_3b37ec00).
+- **fu-163 result:** dead navArrow removed, ring spec split; at 1920 the compact relics step-1 card moves down 12px below the page description (top 190), arrow stays on the Relics button, clear of the Progress panel. Bite caught, targeted 104/104, eslint clean, full suite 1599 pass / 0 fail / 51 skipped. Walk + critique in docs/handoffs/fu-163.md; shots docs/audit/2026-12/shots/fu-163-*-{1366,1920}.review.png (before: fu-163-before-*-1920).
+- **wave/w42 (slot-6, merge/board slot; cut from wave/w41 at 74f4abd):** fu-164 lane running in slot-5 on w42/fu-164. dc-9, fu-109..fu-111 held; fu-160 parked.
+
 ## Stopped (redeploy 825f261, graceful): w40 on master (cc3ae5c); wave/w41 running, fu-163 lane paused (code committed, untested); 2026-12-10. (older)
 
 - **Main: master = cc3ae5c** (w40 fast_forward, pushed by the station; wave-done sent). Gate ab954415ae6807ba914750cef73e32ba EXIT 0 at f5b4b28 (cc3ae5c adds only board/resume commits). w39: gate 7db14338 EXIT 0 at dc605bd.
