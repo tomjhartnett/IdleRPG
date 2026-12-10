@@ -3399,7 +3399,7 @@
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "Owns + late-game.spec.ts, karma.conf.js (env pass-through only), handoff (Jarvis). LATE_POLICY env, default unchanged. Trimmed set first: seeds 1-6, both on vs no smithing, new policy + missing baselines; full set only if unclear. Lane w44/fu-109-r2 in slot-6 (from 690d700).",
+      "notes": "Owns + late-game.spec.ts, karma.conf.js (env pass-through only), handoff (dec_7da98646). LATE_POLICY env, default unchanged. Trimmed set first: seeds 1-6, both on vs no smithing, new policy + missing baselines; full set only if unclear. Lane w44/fu-109 in slot-6 (resumed from 690d700).",
       "after": [
         "dc-3",
         "fu-118"
