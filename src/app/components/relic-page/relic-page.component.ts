@@ -1,6 +1,6 @@
 import { trackByIndex } from '../track-by';
 import { AudioService } from '../../services/audio.service';
-import {Component, OnDestroy, OnInit, Optional, ChangeDetectionStrategy} from '@angular/core';
+import {Component, OnDestroy, OnInit, Optional, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck} from '@angular/core';
 import {Relic, RelicManagerService, SECOND_SLOT_REFORGE_RANK, AWAKEN_BONUS_PER_LEVEL} from "../../services/relic-manager.service";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {Subscription} from "rxjs";
@@ -10,10 +10,10 @@ import {relicIconPath, assetUrl} from "../../data/art";
     selector: 'app-relic-page',
     templateUrl: './relic-page.component.html',
     styleUrls: ['./relic-page.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class RelicPageComponent implements OnInit, OnDestroy {
+export class RelicPageComponent implements OnInit, OnDestroy, DoCheck {
   readonly trackByIndex = trackByIndex;
   relics: Relic[] = [];
   equippedId: string | null = null;
@@ -22,7 +22,14 @@ export class RelicPageComponent implements OnInit, OnDestroy {
   readonly awakenPct = AWAKEN_BONUS_PER_LEVEL * 100;
   private subs = new Subscription();
 
-  constructor(private relicService: RelicManagerService, @Optional() private playerService?: PlayerManagementService, @Optional() private audio?: AudioService) {}
+  constructor(private relicService: RelicManagerService, @Optional() private playerService?: PlayerManagementService, @Optional() private audio?: AudioService, private cdr?: ChangeDetectorRef) {}
+
+  // Service values read by getters with no stream (materials, unlocks, peak level): mark dirty when the signature moves.
+  private sig = '';
+  ngDoCheck(): void {
+    const sig = [this.materials, this.secondSlotUnlocked, this.awakeningUnlocked, this.awakeningUnlockLevel, this.peakLevel].join('|');
+    if (sig !== this.sig) { this.sig = sig; this.cdr?.markForCheck(); }
+  }
 
   get allAscended(): boolean { return this.relics.length > 0 && this.relics.every(r => r.ascended); }
   get peakLevel(): number {
@@ -32,14 +39,15 @@ export class RelicPageComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.subs.add(
-      this.relicService.getRelics().subscribe(r => (this.relics = r))
+      this.relicService.getRelics().subscribe(r => { this.relics = r; this.cdr?.markForCheck(); })
     );
     this.subs.add(
-      this.relicService.getEquipped().subscribe(id => (this.equippedId = id))
+      this.relicService.getEquipped().subscribe(id => { this.equippedId = id; this.cdr?.markForCheck(); })
     );
     this.subs.add(
-      this.relicService.getEquipped2?.().subscribe(id => (this.equippedId2 = id))
+      this.relicService.getEquipped2?.().subscribe(id => { this.equippedId2 = id; this.cdr?.markForCheck(); })
     );
+    this.subs.add(this.relicService.changed$?.subscribe(() => this.cdr?.markForCheck()));
     // Example: flash header on ascension
     this.subs.add(
       this.relicService.ascended$.subscribe(r => {

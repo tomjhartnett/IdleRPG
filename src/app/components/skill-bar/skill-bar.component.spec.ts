@@ -1,3 +1,7 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CommonModule } from '@angular/common';
+import { CombatManagerService } from '../../services/combat-manager.service';
+import { PlayerManagementService } from '../../services/player-management.service';
 import { fixedClock, FIXED_NOW } from '../../testing/fixed-clock';
 import { SkillBarComponent, SkillSlot } from './skill-bar.component';
 
@@ -74,6 +78,41 @@ describe('SkillBarComponent', () => {
       b.onSlotFocus(slot, evFor(true));
       expect(b.tip).not.toBeNull();
     });
+  });
+});
+
+describe('SkillBarComponent OnPush', () => {
+  const spec = { id: 'fireball', name: 'Fireball', manaCost: 8, cooldownSeconds: 6, effects: [{ kind: 'damage', amount: 1 }] };
+  let engine: any;
+  let fixture: ComponentFixture<SkillBarComponent>;
+
+  beforeEach(async () => {
+    engine = { elapsed: 10, mana: 20, abilities: [spec], abilityReadyAt: { fireball: 16 } };
+    const combat: any = { engine, recentAbilityEvents: [] };
+    const players: any = { skillsUnlocked: true, fightAbilitySetup: () => ({ abilities: [] }) };
+    await TestBed.configureTestingModule({
+      declarations: [SkillBarComponent],
+      imports: [CommonModule],
+      providers: [{ provide: CombatManagerService, useValue: combat }, { provide: PlayerManagementService, useValue: players }]
+    }).compileComponents();
+    fixture = TestBed.createComponent(SkillBarComponent);
+    fixture.detectChanges();
+  });
+
+  it('shows the cooldown countdown as engine time advances', () => {
+    const cd = () => fixture.nativeElement.querySelector('.cd')?.textContent?.trim();
+    expect(cd()).toBe('6');
+    engine.elapsed = 13;
+    fixture.detectChanges();
+    expect(cd()).toBe('3');
+  });
+
+  it('shows the dim state when mana runs short', () => {
+    const skill = () => fixture.nativeElement.querySelector('.skill') as HTMLElement;
+    expect(skill().classList.contains('no-mana')).toBeFalse();
+    engine.mana = 1;
+    fixture.detectChanges();
+    expect(skill().classList.contains('no-mana')).toBeTrue();
   });
 });
 

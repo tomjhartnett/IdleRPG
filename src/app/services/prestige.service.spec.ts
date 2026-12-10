@@ -156,4 +156,29 @@ describe('PrestigeService', () => {
     expect(service.paragonPoints).toBe(0);
     expect(service.getAvailableXP()).toBe(250);
   });
+
+  it('round trip save -> load -> save gives identical data', () => {
+    maxAllTiers();
+    service.addXp(paragonCost(0) + 7);
+    service.spendParagonPoint('Strength');
+    const first = JSON.parse(JSON.stringify(service.getSaveData()));
+    service.resetAll();
+    service.loadSaveData(first);
+    expect(JSON.parse(JSON.stringify(service.getSaveData()))).toEqual(first);
+  });
+
+  it('loads an old-format save (partial path entries, no paragon, no forfeited, extra fields) without error', () => {
+    const id = service.getSaveData().paths[0].id;
+    const old = { totalPrestigeXP: 400, paths: [{ id }, { id: 'removed-path', tierIndex: 3 }], legacyField: true } as any;
+    expect(() => service.loadSaveData(old)).not.toThrow();
+    const p = service.getSaveData().paths.find(x => x.id === id)!;
+    expect(p.xpSpent).toBe(0);
+    expect(p.xpToNext).toBe(100);
+    expect(p.tierIndex).toBe(0);
+    expect(p.selectedOptions).toEqual([]);
+    expect(service.getSaveData().xpForfeited).toBe(0);
+    expect(service.paragonLevel).toBe(0);
+    expect(() => service.loadSaveData(null)).not.toThrow();
+    expect(() => service.loadSaveData(undefined)).not.toThrow();
+  });
 });
