@@ -5189,7 +5189,7 @@
         "docs/handoffs/fu-186.md",
         "docs/audit/2026-12/shots/fu-186-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "ui"
@@ -5210,7 +5210,7 @@
         "docs/handoffs/fu-187.md",
         "docs/audit/2026-12/shots/fu-187-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "perf"
@@ -5269,7 +5269,7 @@
         "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
         "docs/handoffs/fu-190.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
