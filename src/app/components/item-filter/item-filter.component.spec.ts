@@ -121,7 +121,8 @@ describe('ItemFilterComponent', () => {
 
   it('shows a service-side change under OnPush without a manual refresh', () => {
     expect(fixture.nativeElement.querySelector('.presets')).toBeNull();
-    (filterService as any).isFiltering = true;
+    // The mock's props are getter-only, so change the value through the getter spy.
+    (Object.getOwnPropertyDescriptor(filterService, 'isFiltering')!.get as jasmine.Spy).and.returnValue(true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.presets')).not.toBeNull();
   });
