@@ -393,7 +393,7 @@
       "id": "w43",
       "goalId": "g-backlog-dec",
       "index": 44,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4734,7 +4734,7 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "docs/handoffs/fu-167.md"
       ],
-      "status": "proposed",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-164"
@@ -4745,7 +4745,7 @@
       ],
       "estimateMin": 10,
       "gated": false,
-      "notes": "Review rev_0b472c4e1dd0 finding 1 (minor)."
+      "notes": "Review rev_0b472c4e1dd0 finding 1 (minor). Approved by Jarvis (Haiku low). Lane w43/fu-167 in slot-5."
     }
   ]
 }
