@@ -5061,7 +5061,7 @@
         "src/app/components/relic-page/relic-page.component.spec.ts",
         "docs/handoffs/fu-181.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "tech-debt",
@@ -5091,7 +5091,7 @@
         "docs/handoffs/fu-182.md",
         "docs/audit/2026-12/shots/fu-182-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "ui"
