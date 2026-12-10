@@ -520,7 +520,7 @@ export class CombatManagerService implements OnDestroy {
   private onLevelUp(newLevel: number): void {
     this.gameEvents.emit({ type: 'levelUp', level: newLevel });
     try {
-      this.featureUnlockService.checkAndUnlock(Math.max(newLevel, this.playerManagementService.player.peakLevel));
+      this.playerManagementService.checkUnlocks();
     } catch (e) {
       console.warn('Could not check feature unlocks:', e);
     }
