@@ -5147,7 +5147,7 @@
         "docs/handoffs/fu-184.md",
         "docs/audit/2026-12/shots/fu-184-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "fix"
@@ -5167,7 +5167,7 @@
         "docs/handoffs/fu-185.md",
         "docs/audit/2026-12/shots/fu-185-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "ui"
