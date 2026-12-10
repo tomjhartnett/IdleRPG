@@ -5,7 +5,7 @@ import { PlayerInfoPanelComponent } from './player-info-panel.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { RarityColorPipe, RarityLabelPipe } from '../../pipes/rarity.pipes';
 import { ItemGeneratorService } from '../../services/item-generator.service';
-import { Item } from '../../models/item.model';
+import { DefensiveItem, Item, Weapon } from '../../models/item.model';
 
 @Component({
     selector: 'app-tooltip', template: '',
@@ -104,6 +104,35 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
     hover();
     change('playerCurrentHP' as any, 7);
     expect(tooltip()).toBeTruthy();
+  });
+
+  describe('prize compare (fu-179)', () => {
+    it('compares armor between two armor pieces', () => {
+      expect(a instanceof DefensiveItem).toBeTrue();
+      c.rewardItem = b;
+      c.rewardEquivalent = a;
+      const newArmor = (b as DefensiveItem).armor;
+      const curArmor = (a as DefensiveItem).armor;
+      expect(c.getNewArmor()).toBe(newArmor);
+      expect(c.getCurrentArmor()).toBe(curArmor);
+      expect(c.getArmorDiff()).toBe(newArmor - curArmor);
+      expect(c.getNewDamage()).toBe('0-0');
+    });
+
+    it('compares damage between two weapons', () => {
+      const gen = TestBed.inject(ItemGeneratorService);
+      const w1 = gen.generateItem(5, 'Common', 'Main Hand');
+      const w2 = gen.generateItem(9, 'Common', 'Main Hand');
+      expect(w1 instanceof Weapon).toBeTrue();
+      const x = w1 as Weapon;
+      const y = w2 as Weapon;
+      c.rewardItem = y;
+      c.rewardEquivalent = x;
+      expect(c.getNewDamage()).toBe(`${y.minDamage}-${y.maxDamage}`);
+      expect(c.getCurrentDamage()).toBe(`${x.minDamage}-${x.maxDamage}`);
+      expect(c.getDamageDiff()).toBe(Math.round((y.minDamage + y.maxDamage) / 2 - (x.minDamage + x.maxDamage) / 2));
+      expect(c.getNewArmor()).toBe(0);
+    });
   });
 
   describe('focus and pointer (fu-77)', () => {

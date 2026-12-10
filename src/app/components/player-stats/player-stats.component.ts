@@ -3,6 +3,7 @@ import { Component, DoCheck, OnDestroy, ViewChild, ChangeDetectionStrategy } fro
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {compactNumber} from "../../pipes/compact-number.pipe";
+import {attacksDps} from "../../engine/fight-engine";
 import {OfflineProgressService} from "../../services/offline-progress.service";
 import {RebirthPreviewComponent} from "../rebirth-preview/rebirth-preview.component";
 
@@ -214,7 +215,7 @@ export class PlayerStatsComponent implements DoCheck, OnDestroy {
   }
   dps(a: { minDmg: number, maxDmg: number, attSpd: number }): string {
     if (!(a.attSpd > 0) || !isFinite(a.attSpd)) return '—';
-    const v = (a.minDmg + a.maxDmg) / a.attSpd;
+    const v = attacksDps([a]);
     return isFinite(v) ? compactNumber(Math.round(v * 100) / 100, 2) : '—';
   }
 
