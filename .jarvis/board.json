@@ -375,7 +375,7 @@
       "id": "w40",
       "goalId": "g-backlog-dec",
       "index": 41,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4598,7 +4598,7 @@
         "docs/handoffs/fu-162.md",
         "docs/audit/2026-12/shots/fu-162-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-158"
@@ -4610,7 +4610,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Approved dec_63d2b97d: w39 walk critique items 2-5 (docs/handoffs/fu-158.md) plus folded fu-161 (rev_53bb648638c1 findings 1-2). Branch w40/fu-162. Walk + UI/UX critique at 1366 and 1920 before the w40 gate."
+      "notes": "Approved dec_63d2b97d: w39 walk critique items 2-5 (docs/handoffs/fu-158.md) plus folded fu-161 (rev_53bb648638c1 findings 1-2). Branch w40/fu-162. Walk + UI/UX critique at 1366 and 1920 before the w40 gate. Lane in slot-5."
     }
   ]
 }
