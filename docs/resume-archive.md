@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w46 gated, ready to merge (fu-170..fu-180); w44 and w45 still wait on their merges; w47 next (fu-181, fu-182); 2026-12-10. (older)
+
+- **Main: master = 5065acf** (w43). w44 head f83b543 (gate b68937f7 EXIT 0 at 435d6ab); w45 head de97e4b (gate 0de587f2 EXIT 0 at b011998).
+- **wave/w46:** cut from wave/w45 at de97e4b. fu-171+179 86daffe, fu-173 ebe3ab9, fu-176+177 f3e02a1, fu-174+175 5c89a48, fu-178+180 6e96656, fu-170 c8e19fd, fu-172 29deb77; walk 806a599 (docs/handoffs/fu-171.md, shots fu-171-walk-*). Review rev_4d582e36d4c9 pass, score 90 (5 minor -> fu-181). Gate cf346f4dfdc4c6450bb5b104816e5ff6 EXIT 0 at 806a599. Head e6cc2c5 (resume 980d842 + board owns fix for folded tasks, dec_5ebae76c). Passes check_wave_done at e6cc2c5.
+- **w47 then:** fu-181, fu-182 (dec_39a87343).
+
 ## wave/w45 gated, ready to merge (fu-169, fu-110, fu-111); w44 still waits on the owner; w46 next (fu-170); 2026-12-10. (older)
 
 - **Main: master = 5065acf** (w43). Gate 28f18fa0 EXIT 0 at 5538eeb.
