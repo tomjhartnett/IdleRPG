@@ -119,6 +119,14 @@ describe('ItemFilterComponent', () => {
     expect(typeof autoUpgrade).toBe('boolean');
   });
 
+  it('shows a service-side change under OnPush without a manual refresh', () => {
+    expect(fixture.nativeElement.querySelector('.presets')).toBeNull();
+    // The mock's props are getter-only, so change the value through the getter spy.
+    (Object.getOwnPropertyDescriptor(filterService, 'isFiltering')!.get as jasmine.Spy).and.returnValue(true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.presets')).not.toBeNull();
+  });
+
   it('should save settings when toggling options', () => {
     component.autoEquip();
     expect(saveSlotService.updateItemFilter).toHaveBeenCalled();

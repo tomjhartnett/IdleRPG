@@ -172,6 +172,23 @@ describe('TutorialService', () => {
     expect(seen()).toContain('reforge-intro');
   });
 
+  it('first pending prize queues You Got an Item behind an active step, and only once', fakeAsync(() => {
+    const loot: GameEvent = { type: 'loot', item: { name: 'Sword', rarity: 'common', level: 1, slot: 'weapon', iconPath: '' }, outcome: 'pending' };
+    events.emit({ type: 'kill', monsterLevel: 1, rarity: 'common', tier: null, affixes: [], zoneId: 'z', isBoss: false });
+    expect(service.getQueueStatus().current).toBe('combat-basics');
+    events.emit(loot);
+    expect(service.getQueueStatus().queue).toEqual(['items-and-inventory']);
+    events.emit(loot);
+    expect(service.getQueueStatus().queue).toEqual(['items-and-inventory']);
+    service.completeTutorial();
+    tick(5000);
+    expect(service.getQueueStatus().current).toBe('items-and-inventory');
+    service.completeTutorial();
+    tick(5000);
+    events.emit(loot);
+    expect(seen()).toEqual([]);
+  }));
+
   it('journal triggers when a bounty is claimable after a kill', () => {
     const kill: GameEvent = { type: 'kill', monsterLevel: 1, rarity: 'common', tier: null, affixes: [], zoneId: 'z', isBoss: false };
     events.emit(kill);
