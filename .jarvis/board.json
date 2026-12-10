@@ -3427,9 +3427,9 @@
         "docs/balance/2026-12/research-250.md",
         "docs/handoffs/fu-110.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Sim to L250: does Research pay (owner decisions 3-4). Approved dec_01d5ef35. Moved to w45 (dec_d901e025): sims wait for an IdleRPG quiet window. Branch w45/fu-110 (14a3df5 + handoff): spec committed, skips without BALANCE_REPORT; 12 runs (seeds 1-6 x 2) pending; doc stub.",
+      "notes": "Sim to L250: does Research pay (owner decisions 3-4). Approved dec_01d5ef35. Moved to w45 (dec_d901e025): sims wait for an IdleRPG quiet window. Branch w45/fu-110 (14a3df5 + handoff): spec committed, skips without BALANCE_REPORT; 12 runs (seeds 1-6 x 2) pending. Lane w45/fu-110 in slot-6, runs as the pool allows (Jarvis).",
       "after": [
         "fu-109"
       ],
