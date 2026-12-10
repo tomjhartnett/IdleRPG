@@ -4845,9 +4845,10 @@
       "owns": [
         "src/app/components/player-stats/player-stats.component.ts",
         "src/app/components/player-stats/player-stats.component.spec.ts",
-        "docs/handoffs/fu-171.md"
+        "docs/handoffs/fu-171.md",
+        "docs/audit/2026-12/shots/fu-171-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -4855,7 +4856,7 @@
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
     },
     {
       "id": "fu-172",
@@ -4865,9 +4866,10 @@
       "owns": [
         "src/app/services/combat-manager.service.ts",
         "src/app/services/combat-manager.service.spec.ts",
-        "docs/handoffs/fu-172.md"
+        "docs/handoffs/fu-172.md",
+        "docs/audit/2026-12/shots/fu-172-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -4875,7 +4877,7 @@
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Stop and report if the fix needs player-management.service.ts."
     },
     {
       "id": "fu-173",
@@ -4886,9 +4888,10 @@
         "e2e/tutorial-first-item.spec.ts",
         "src/app/services/tutorial.service.ts",
         "src/app/services/tutorial.service.spec.ts",
-        "docs/handoffs/fu-173.md"
+        "docs/handoffs/fu-173.md",
+        "docs/audit/2026-12/shots/fu-173-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -4896,7 +4899,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Stop and report if the fix needs anything outside the tutorial service."
     },
     {
       "id": "fu-174",
@@ -4905,16 +4908,17 @@
       "title": "OnPush change detection for the relic page (perf plan batch A)",
       "owns": [
         "src/app/components/relic-page/",
-        "docs/handoffs/fu-174.md"
+        "docs/handoffs/fu-174.md",
+        "docs/audit/2026-12/shots/fu-174-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
     },
     {
       "id": "fu-175",
@@ -4923,16 +4927,17 @@
       "title": "OnPush change detection for the skill bar (perf plan batch A)",
       "owns": [
         "src/app/components/skill-bar/",
-        "docs/handoffs/fu-175.md"
+        "docs/handoffs/fu-175.md",
+        "docs/audit/2026-12/shots/fu-175-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
     },
     {
       "id": "fu-176",
@@ -4941,16 +4946,17 @@
       "title": "OnPush change detection for the item filter (perf plan batch A)",
       "owns": [
         "src/app/components/item-filter/",
-        "docs/handoffs/fu-176.md"
+        "docs/handoffs/fu-176.md",
+        "docs/audit/2026-12/shots/fu-176-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
     },
     {
       "id": "fu-177",
@@ -4959,16 +4965,17 @@
       "title": "OnPush change detection for the skills page (perf plan batch A)",
       "owns": [
         "src/app/components/skills/",
-        "docs/handoffs/fu-177.md"
+        "docs/handoffs/fu-177.md",
+        "docs/audit/2026-12/shots/fu-177-*"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "perf"
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
     },
     {
       "id": "fu-178",
@@ -4979,7 +4986,7 @@
         "src/app/components/smithing/",
         "docs/handoffs/fu-178.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "perf",
@@ -4987,7 +4994,7 @@
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
     },
     {
       "id": "fu-179",
@@ -4998,14 +5005,14 @@
         "src/app/components/player-info-panel/",
         "docs/handoffs/fu-179.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607."
     },
     {
       "id": "fu-180",
@@ -5017,14 +5024,14 @@
         "src/app/services/prestige.service.spec.ts",
         "docs/handoffs/fu-180.md"
       ],
-      "status": "proposed",
+      "status": "approved",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
       ],
       "estimateMin": 25,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Proposed to Jarvis."
+      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. A spec loads an old-format save."
     }
   ]
 }
