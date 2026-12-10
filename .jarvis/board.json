@@ -5231,7 +5231,7 @@
         "docs/handoffs/fu-188.md",
         "docs/audit/2026-12/shots/fu-188-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "perf"
@@ -5250,7 +5250,7 @@
         "src/app/components/encounter-panel/encounter-panel.component.spec.ts",
         "docs/handoffs/fu-189.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "tags": [
         "tests"
