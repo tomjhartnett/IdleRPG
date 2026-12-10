@@ -258,6 +258,17 @@ export class RelicManagerService {
     this.changedSubject.next();
   }
 
+  /** Clear the relic from whichever slot holds it. XP is kept; an id that is not equipped is a no-op. */
+  unequipRelic(id: string) {
+    let changed = false;
+    if (this.equippedId === id) { this.equippedId = null; changed = true; }
+    if (this.equippedId2 === id) { this.equippedId2 = null; changed = true; }
+    if (!changed) return;
+    this.equipped$.next(this.equippedId);
+    this.equipped2$.next(this.equippedId2);
+    this.changedSubject.next();
+  }
+
   /** Relics whose bonus is live: every ascended one plus those in the equip slots. */
   getActiveRelics(): Relic[] {
     return this.relics.filter(r => r.ascended || r.id === this.equippedId || r.id === this.equippedId2);
