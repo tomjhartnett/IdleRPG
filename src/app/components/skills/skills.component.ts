@@ -1,4 +1,5 @@
-import { Component, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {Skill} from "../../models/skill.model";
 import {AbilityDef, abilitiesForClass, manaCostFor} from "../../engine/abilities";
@@ -26,28 +27,41 @@ export interface SkillRow {
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class SkillsComponent implements DoCheck {
+export class SkillsComponent implements OnInit, OnDestroy, DoCheck {
   private lastSignature = '';
+  private refreshSub?: Subscription;
 
   constructor(private playerManagementService: PlayerManagementService, private cdr: ChangeDetectorRef) { }
 
   /**
-   * PlayerManagementService has no skill stream, so every change-detection pass (zone events,
-   * the combat loop) compares a signature of everything the template shows and marks the view
-   * dirty when it moved. No timer needed.
+   * PlayerManagementService has no skill stream, and ngDoCheck is not reliably called for a
+   * routed component (browser check, fu-181 r2: the header stayed stale without a timer), so a
+   * short timer compares a signature of everything the template shows and redraws when it moves.
    */
-  ngDoCheck(): void {
-    this.refreshIfChanged();
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged());
   }
 
-  private refreshIfChanged(): void {
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow = true): void {
     const pms = this.playerManagementService;
     const sig = [pms.player.classId, pms.player.skillPoints, pms.spentSkillPoints(), pms.skillRespecCost,
       pms.gold >= pms.skillRespecCost,
       this.skills.map(r => [r.def.id, r.rank, r.locked, r.manaCost, r.canAdd, r.cost].join(':')).join(',')].join('|');
     if (sig !== this.lastSignature) {
       this.lastSignature = sig;
-      this.cdr.markForCheck();
+      if (redrawNow) {
+        this.cdr.detectChanges();
+      } else {
+        this.cdr.markForCheck();
+      }
     }
   }
 
