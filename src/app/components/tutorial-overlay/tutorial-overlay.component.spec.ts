@@ -553,36 +553,48 @@ describe('TutorialOverlayComponent step flow', () => {
         expect(s.btnBottom).toBeLessThan(cmp.tooltipPosition.top);
       }));
 
-      it('moves the compact card down to 12px below the page description, keeping its left (fu-163)', fakeAsync(() => {
-        const s = setup(() => 400);
+      /** A page description at the top of the page, under the header, where the card would land. */
+      const addDescription = () => {
         const desc = document.createElement('p');
         desc.setAttribute('data-tutorial', 'relic-awaken-info');
         desc.style.cssText = 'position:fixed;top:60px;left:50px;margin:0;width:300px';
         desc.textContent = 'Equip a Relic to level it';
         document.body.appendChild(desc);
         added.push(desc);
+        return desc;
+      };
+      const place = () => { (cmp as any).calculateTooltipPosition(); tick(1); };
+
+      it('moves the compact card down to 12px below the page description, keeping its left (fu-163)', fakeAsync(() => {
+        setup(() => 400);
+        const desc = addDescription();
         const left = cmp.tooltipPosition.left;
-        expect(s.card).toBeTruthy();
         cmp.compact = true;
-        (cmp as any).calculateTooltipPosition();
-        tick(1);
+        place();
         expect(cmp.tooltipPosition.left).toBe(left);
         expect(cmp.tooltipPosition.top).toBe(desc.getBoundingClientRect().bottom + 12);
       }));
 
-      it('leaves the card where it is when it is not compact, even over the description (fu-163)', fakeAsync(() => {
-        const s = setup(() => 400);
-        const desc = document.createElement('p');
-        desc.setAttribute('data-tutorial', 'relic-awaken-info');
-        desc.style.cssText = 'position:fixed;top:60px;left:50px;margin:0;width:300px';
-        desc.textContent = 'Equip a Relic to level it';
-        document.body.appendChild(desc);
-        added.push(desc);
-        const before = { ...cmp.tooltipPosition };
-        expect(s.card).toBeTruthy();
-        (cmp as any).calculateTooltipPosition();
-        tick(1);
-        expect(cmp.tooltipPosition).toEqual(before);
+      it('moves the normal (1366) card below the description too, so the title and its start stay readable (fu-164)', fakeAsync(() => {
+        setup(() => 400);
+        const desc = addDescription();
+        const left = cmp.tooltipPosition.left;
+        expect(cmp.compact).toBeFalse();
+        place();
+        expect(cmp.tooltipPosition.left).toBe(left);
+        expect(cmp.tooltipPosition.top).toBe(desc.getBoundingClientRect().bottom + 12);
+      }));
+
+      it('joins the arrow to a card that sits below it with a connector, and has none when they touch (fu-164)', fakeAsync(() => {
+        setup(() => 400);
+        expect(cmp.connector).toBeNull(); // no description: the card is right under the arrow
+        addDescription();
+        place();
+        const c = cmp.connector!;
+        expect(c).not.toBeNull();
+        expect(c.left).toBe(cmp.arrowPosition.left);
+        expect(c.top).toBe(cmp.arrowPosition.top + 32);
+        expect(c.top + c.height).toBe(cmp.tooltipPosition.top);
       }));
 
       it('drops the compact class at once on the next step, so it is not placed with the compact height (fu-158)', fakeAsync(() => {
