@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { TutorialService, Tutorial, TutorialStep } from '../../services/tutorial.service';
 import { computePlacement, computeBesideGroup, clampBoxToViewport, BESIDE_FIRST, Side, Box } from './tutorial-placement';
 import { Subject, takeUntil, combineLatest } from 'rxjs';
@@ -7,7 +7,7 @@ import { Subject, takeUntil, combineLatest } from 'rxjs';
     selector: 'app-tutorial-overlay',
     templateUrl: './tutorial-overlay.component.html',
     styleUrls: ['./tutorial-overlay.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class TutorialOverlayComponent implements OnInit, OnDestroy {
@@ -69,7 +69,11 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   /** fu-162: header buttons whose aria-label differs from the page label. */
   private static readonly NAV_ARIA: Readonly<Record<string, string>> = { sets: 'Item Sets and Set Item Vault' };
 
-  constructor(private tutorialService: TutorialService) {}
+  /** fu-187 (OnPush): cdr is optional only so specs may build the class directly; Angular always injects it. */
+  constructor(private tutorialService: TutorialService, private cdr?: ChangeDetectorRef) {}
+
+  /** fu-187: every state change that did not come from a template event (stream, timer, observer, resize) marks the view dirty. */
+  private mark(): void { this.cdr?.markForCheck(); }
 
   ngOnInit(): void {
     combineLatest([
@@ -108,6 +112,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         this.highlightElement = null;
         this.highlightRect = null;
       }
+      this.mark();
     });
   }
 
@@ -151,6 +156,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     if (this.currentStep) {
       this.updateHighlight();
     }
+    this.mark();
   }
 
   /**
@@ -259,6 +265,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   goBack(): void {
     this.clearNavHint();
     this.tutorialService.navigateToTutorialPage();
+    this.mark();
   }
 
   next(): void {
@@ -266,16 +273,19 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       this.currentStep.action();
     }
     this.tutorialService.nextStep();
+    this.mark();
   }
 
   previous(): void {
     this.tutorialService.previousStep();
+    this.mark();
   }
 
   /** Skipping one tutorial is harmless (later ones still show), so it needs no confirmation. */
   skip(): void {
     this.confirmingSkipAll = false;
     this.tutorialService.skipTutorial();
+    this.mark();
   }
 
   /**
@@ -287,14 +297,17 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   skipAll(): void {
     if (!this.confirmingSkipAll) {
       this.confirmingSkipAll = true;
+      this.mark();
       return;
     }
     this.confirmingSkipAll = false;
     this.tutorialService.skipAllTutorials();
+    this.mark();
   }
 
   cancelSkipAll(): void {
     this.confirmingSkipAll = false;
+    this.mark();
   }
 
   get canGoPrevious(): boolean {
@@ -321,7 +334,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private watchDom(): void {
     if (this.domObserver || typeof MutationObserver === 'undefined') return;
     // childList only: updateHighlight toggles a class (an attribute change), which must not retrigger this.
-    this.domObserver = new MutationObserver(() => { this.refreshModalSeen(); this.syncWithDom(); });
+    this.domObserver = new MutationObserver(() => { this.refreshModalSeen(); this.syncWithDom(); this.mark(); });
     this.refreshModalSeen();
     this.domObserver.observe(document.body, { childList: true, subtree: true });
   }
@@ -362,7 +375,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       const el = step.targetElement ? document.querySelector(step.targetElement) : null;
       if (el) this.updateHighlight();
       else this.retryLookup(step, waited + TutorialOverlayComponent.RETRY_MS);
-    }, TutorialOverlayComponent.RETRY_MS);
+      this.mark();
+    },TutorialOverlayComponent.RETRY_MS);
   }
 
   /** fu-162: ring the header nav button of the page the off-page step belongs to. */
@@ -475,6 +489,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private calculateTooltipPosition(): void {
     // fu-164 (review): only the one path below that sets it draws a connector; every other path (off-page dock, early return) has none.
     this.connector = null;
+    this.mark();
     const vp = { width: window.innerWidth, height: window.innerHeight };
     // fu-138 round 4: layout size (offset*), not getBoundingClientRect, which shrinks while the card scales in.
     const measured = this.tooltipEl ? { width: this.tooltipEl.offsetWidth, height: this.tooltipEl.offsetHeight } : null;
@@ -589,6 +604,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       if (this.tooltipEl && this.currentStep) {
         this.replacing = true;
         try { this.calculateTooltipPosition(); } finally { this.replacing = false; }
+        this.mark();
       }
     }, 0);
   }
