@@ -88,12 +88,13 @@ describe('RelicPageComponent', () => {
     it('shows materials that change without a stream', () => {
       relicsSubject.next([relic({ ascended: true })]);
       (mockRelicService as any).awakeningUnlocked = true;
+      Object.assign(mockRelicService as any, { canAwaken: () => false, nextAwakenCost: () => 10000 });
       (mockRelicService as any).relicMaterials = 11;
       plainDetect();
       expect(cardText()).toContain('11');
       (mockRelicService as any).relicMaterials = 4321;
       plainDetect();
-      expect(cardText()).toContain('4321');
+      expect(cardText()).toContain('4,321');
     });
   });
 
