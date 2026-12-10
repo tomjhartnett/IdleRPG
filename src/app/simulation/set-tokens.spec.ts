@@ -123,7 +123,8 @@ describe('Set token helpers', () => {
     // reforge back to level 1, then pass the same boss again: repeat payout
     const two = replay([sample(1, 1), sample(10, boss), sample(20, 1), sample(30, boss)]);
     expect(two.total).toBe(first + repeat);
-    expect(two.tokens).toEqual([first, first + repeat]);
+    // a zero payout adds no timeline entry, so a repeat that pays 0 leaves one entry
+    expect(two.tokens).toEqual(repeat > 0 ? [first, first + repeat] : [first]);
     expect(two.lastFight).toBe(30);
     // no boss level passed: nothing paid
     expect(replay([sample(1, 1), sample(5, boss - 1)]).total).toBe(0);
