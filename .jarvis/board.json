@@ -3427,9 +3427,9 @@
         "docs/balance/2026-12/research-250.md",
         "docs/handoffs/fu-110.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
-      "notes": "Sim to L250: does Research pay (owner decisions 3-4). Approved dec_01d5ef35. Moved to w45 (dec_d901e025): sims wait for an IdleRPG quiet window. Branch w45/fu-110 (14a3df5 + handoff): spec committed, skips without BALANCE_REPORT; 12 runs (seeds 1-6 x 2) pending. Lane w45/fu-110 in slot-6, runs as the pool allows (Jarvis).",
+      "notes": "Done 5e528a1: late-game-250.spec.ts (skips without BALANCE_REPORT). Seeds 1-10: Research helps a little, not clearly: median fights to L250 13,934 on vs 15,196 off, faster on 6/10 seeds; gold ~30% more at median; dps about equal. docs/balance/2026-12/research-250.md.",
       "after": [
         "fu-109"
       ],
@@ -3447,11 +3447,12 @@
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
-        "docs/balance/2026-12/set-tokens.md"
+        "docs/balance/2026-12/set-tokens.md",
+        "docs/handoffs/fu-111.md"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "waits for a quiet machine (dec_58ac1674); in w35 of its own (dec_8abb3794). From dc-3 BALANCE.md (c): the sim has no set tokens or rolls. Feeds owner decisions 5-6. Approved by Jarvis dec_01d5ef35. Seeds 1-10, one sim at a time; a run that may pass 600 s goes via hidden-launch.mjs --wait --timeout 580. Results doc leads with a plain summary (feeds the owner decisions).",
+      "notes": "Sim: set tokens and rolls to the first complete set (owner decisions 5-6). Approved dec_01d5ef35. Seeds 1-10 one at a time; runs >600 s via hidden-launch --wait --timeout 580; results doc leads with a plain summary. Lane w45/fu-111 in slot-6.",
       "after": [
         "fu-110"
       ],
