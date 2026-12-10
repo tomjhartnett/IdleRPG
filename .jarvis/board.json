@@ -3429,7 +3429,7 @@
       ],
       "status": "approved",
       "proposedBy": "pm",
-      "notes": "Sim to L250: does Research pay (owner decisions 3-4). Approved dec_01d5ef35. Moved to w45 (Jarvis): sims wait for an IdleRPG quiet window. Branch w45/fu-110 (14a3df5 + handoff): spec committed, skips without BALANCE_REPORT; 12 runs (seeds 1-6 x 2) pending; doc stub.",
+      "notes": "Sim to L250: does Research pay (owner decisions 3-4). Approved dec_01d5ef35. Moved to w45 (dec_d901e025): sims wait for an IdleRPG quiet window. Branch w45/fu-110 (14a3df5 + handoff): spec committed, skips without BALANCE_REPORT; 12 runs (seeds 1-6 x 2) pending; doc stub.",
       "after": [
         "fu-109"
       ],
