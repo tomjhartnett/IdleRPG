@@ -387,7 +387,7 @@
       "id": "w42",
       "goalId": "g-backlog-dec",
       "index": 43,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4663,7 +4663,7 @@
         "docs/handoffs/fu-164.md",
         "docs/audit/2026-12/shots/fu-164-*"
       ],
-      "status": "approved",
+      "status": "running",
       "proposedBy": "pm",
       "after": [
         "fu-163"
@@ -4674,7 +4674,7 @@
       ],
       "estimateMin": 40,
       "gated": false,
-      "notes": "Approved by Jarvis (Sonnet medium). Review rev_796b1ba68314 findings 1-2 (minor) plus w41 walk critique points 1 and 3 (docs/handoffs/fu-163.md). Needs a short walk at 1366/1920."
+      "notes": "Approved by Jarvis (Sonnet medium). Review rev_796b1ba68314 findings 1-2 (minor) plus w41 walk critique points 1 and 3 (docs/handoffs/fu-163.md). Lane w42/fu-164 in slot-5."
     }
   ]
 }
