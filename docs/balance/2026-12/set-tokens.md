@@ -1,7 +1,7 @@
 # Set tokens: fights and rolls to the first complete set (fu-111, seeds 1-6)
 
 **Summary for the owner.**
-- By level 250 the sim earns only 84 tokens (96 on the one seed with a rebirth), 4-8 per 1,000 fights: 5 rolls at cost 15, 10 rolls at cost 8. The first roll is affordable after 125-175 fights (L25 boss).
+- By level 250 the sim earns only 84 tokens (85 on the one seed with a rebirth; the replay gives 96 there because it overstates repeat-clear income), 4-8 per 1,000 fights: 5 rolls at cost 15, 10 rolls at cost 8. The first roll is affordable after 125-175 fights (L25 boss).
 - With purely random rolls a complete set needs 22-28 rolls (330-420 tokens at 15). Far beyond the run: about 65,000-308,000 fights (extrapolated, so rough), against 10,000-19,000 fights to reach L250. Random rolls effectively never finish a set in play.
 - Cost 8 roughly halves this (31,000-136,000 fights) but still needs 22-28 rolls, so it is still out of reach.
 - Pity pick (decision 6) is the lever that matters: 6 rolls complete a set on every seed. At cost 8 that is 48 tokens, reached at fight 1,270-5,535 (about L100-150); at cost 15 it is 90 tokens, about 13,000-25,000 fights (end of the L250 run).

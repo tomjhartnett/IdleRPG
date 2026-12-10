@@ -43,21 +43,29 @@ function mulberry32(start: number): () => number {
   };
 }
 
+function ownedCount(owned: Set<string>, id: string): number {
+  return ITEM_SETS.find(s => s.id === id)!.slots.filter(sl => owned.has(`${id}|${sl}`)).length;
+}
+
+/** One roll: random unowned piece, or (pity) random unowned piece from the set with most pieces owned. */
+function pickPiece(owned: Set<string>, pity: boolean, rng: () => number): { id: string; slot: string } {
+  let pool = ITEM_SETS.flatMap(s => s.slots.map(slot => ({ id: s.id, slot })))
+    .filter(p => !owned.has(`${p.id}|${p.slot}`));
+  if (pity) {
+    const best = Math.max(...pool.map(p => ownedCount(owned, p.id)));
+    pool = pool.filter(p => ownedCount(owned, p.id) === best);
+  }
+  return pool[Math.floor(rng() * pool.length)];
+}
+
 /** Rolls needed until some set has all its slots owned. */
 function rollsToFirstSet(seed: number, pity: boolean): number {
   const rng = mulberry32(seed * 7919 + (pity ? 1 : 0));
   const owned = new Set<string>();
-  const count = (id: string): number => ITEM_SETS.find(s => s.id === id)!.slots.filter(sl => owned.has(`${id}|${sl}`)).length;
   let n = 0;
   for (;;) {
     n++;
-    let pool = ITEM_SETS.flatMap(s => s.slots.map(slot => ({ id: s.id, slot })))
-      .filter(p => !owned.has(`${p.id}|${p.slot}`));
-    if (pity) {
-      const best = Math.max(...pool.map(p => count(p.id)));
-      pool = pool.filter(p => count(p.id) === best);
-    }
-    const p = pool[Math.floor(rng() * pool.length)];
+    const p = pickPiece(owned, pity, rng);
     owned.add(`${p.id}|${p.slot}`);
     if (ITEM_SETS.some(s => s.slots.every(sl => owned.has(`${s.id}|${sl}`)))) return n;
   }
@@ -95,6 +103,64 @@ function fightFor(t: Timeline, need: number): { fight: number; extrap: boolean }
   return { fight: rate > 0 ? Math.round(t.lastFight + (need - t.total) / rate) : -1, extrap: true };
 }
 
+/** Fights to roll n: first index where cumulative tokens >= n x cost (extrapolated past the run). */
+function fightsToRoll(t: Timeline, n: number, cost: number): { fight: number; extrap: boolean } {
+  return fightFor(t, n * cost);
+}
+
+describe('Set token helpers', () => {
+  const sample = (fight: number, level: number): SimSample => ({ fight, level } as SimSample);
+  const boss = [25, 50, 75, 100].find(l => bossPayout(l, true).setTokens > 0)!;
+
+  it('replay pays bossPayout at each boss level passed, first clear then repeat', () => {
+    const first = bossPayout(boss, true).setTokens;
+    const repeat = bossPayout(boss, false).setTokens;
+    expect(first).toBeGreaterThan(repeat);
+    const one = replay([sample(1, 1), sample(10, boss)]);
+    expect(one.total).toBe(first);
+    expect(one.bosses).toBe(1);
+    expect(one.fights).toEqual([10]);
+    // reforge back to level 1, then pass the same boss again: repeat payout
+    const two = replay([sample(1, 1), sample(10, boss), sample(20, 1), sample(30, boss)]);
+    expect(two.total).toBe(first + repeat);
+    expect(two.tokens).toEqual([first, first + repeat]);
+    expect(two.lastFight).toBe(30);
+    // no boss level passed: nothing paid
+    expect(replay([sample(1, 1), sample(5, boss - 1)]).total).toBe(0);
+  });
+
+  it('random roll never picks an owned piece', () => {
+    const rng = mulberry32(42);
+    const owned = new Set<string>();
+    const total = ITEM_SETS.reduce((n, s) => n + s.slots.length, 0);
+    for (let i = 0; i < total; i++) {
+      const p = pickPiece(owned, false, rng);
+      const key = `${p.id}|${p.slot}`;
+      expect(owned.has(key)).toBeFalse();
+      owned.add(key);
+    }
+    expect(owned.size).toBe(total);
+  });
+
+  it('pity roll picks from the set with most pieces owned', () => {
+    const target = ITEM_SETS[1];
+    const other = ITEM_SETS[0];
+    const owned = new Set<string>([`${target.id}|${target.slots[0]}`, `${target.id}|${target.slots[1]}`, `${other.id}|${other.slots[0]}`]);
+    for (let i = 0; i < 20; i++) {
+      expect(pickPiece(owned, true, mulberry32(i)).id).toBe(target.id);
+    }
+  });
+
+  it('fights to roll n is the first index where cumulative tokens >= n x cost', () => {
+    const t: Timeline = { fights: [100, 200, 300], tokens: [5, 12, 20], bosses: 3, total: 20, lastFight: 400 };
+    expect(fightsToRoll(t, 1, 5)).toEqual({ fight: 100, extrap: false });
+    expect(fightsToRoll(t, 1, 6)).toEqual({ fight: 200, extrap: false });
+    expect(fightsToRoll(t, 2, 6)).toEqual({ fight: 200, extrap: false });
+    expect(fightsToRoll(t, 2, 10)).toEqual({ fight: 300, extrap: false });
+    expect(fightsToRoll(t, 3, 10).extrap).toBeTrue();
+  });
+});
+
 (ENABLED ? describe : xdescribe)('Set tokens and rolls to the first complete set', () => {
   beforeAll(() => line(`target L${SET_TARGET}, seeds ${SEEDS.join(',')}, costs ${COSTS.join(',')}, ${ITEM_SETS.length} sets`));
 
@@ -114,6 +180,7 @@ function fightFor(t: Timeline, need: number): { fight: number; extrap: boolean }
           out += ` ${pity ? 'pity' : 'rand'}Rolls=${rolls} setFight=${f.fight}${f.extrap ? '(extrap)' : ''}`;
         }
       }
+      if (t.total !== r.setTokens) out += ` MISMATCH(replay ${t.total} vs sim ${r.setTokens})`;
       line(out);
       expect(r.highestLevel).toBeGreaterThan(0);
     }, 600_000);
