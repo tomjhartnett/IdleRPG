@@ -375,13 +375,19 @@
       "id": "w40",
       "goalId": "g-backlog-dec",
       "index": 41,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w41",
       "goalId": "g-backlog-dec",
       "index": 42,
       "status": "running"
+    },
+    {
+      "id": "w42",
+      "goalId": "g-backlog-dec",
+      "index": 43,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -3133,7 +3139,7 @@
     },
     {
       "id": "dc-9",
-      "waveId": "w40",
+      "waveId": "w42",
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
@@ -3367,7 +3373,7 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w40",
+      "waveId": "w42",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
@@ -3392,7 +3398,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w40",
+      "waveId": "w42",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3414,7 +3420,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w40",
+      "waveId": "w42",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -4553,7 +4559,7 @@
     },
     {
       "id": "fu-160",
-      "waveId": "w40",
+      "waveId": "w42",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
       "owns": [
