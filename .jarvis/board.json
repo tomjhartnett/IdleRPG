@@ -4563,6 +4563,54 @@
       "estimateMin": 20,
       "gated": false,
       "notes": "waits on owner OK for major upgrades (minimatch 11). Approved as backlog dec_a7ae279d. Review rev_d016f45c2dae finding 5; finding 6 (bookkeeping files in diff) needs no work."
+    },
+    {
+      "id": "fu-161",
+      "waveId": "w40",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w39 review: 2 minor findings (a CSS comment now sits above the wrong rule in fu-158; the fu-156 self-close spec calls a private method by hand)",
+      "owns": [
+        "docs/handoffs/fu-161.md"
+      ],
+      "status": "dropped",
+      "proposedBy": "pm",
+      "after": [
+        "fu-158"
+      ],
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "Approved dec_63d2b97d; folded into fu-162 (shared overlay CSS and spec), lane w40/fu-162. Review rev_53bb648638c1 findings 1-2; finding 3 (bookkeeping files in diff): no work."
+    },
+    {
+      "id": "fu-162",
+      "waveId": "w40",
+      "goalId": "g-backlog-dec",
+      "title": "Tutorial card polish, round 2 (w39 walk critique minors): highlight the page button when the card is off-page, keep the off-page card off the page title at 1366, stronger skip-button contrast",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.css",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-161.md",
+        "docs/handoffs/fu-162.md",
+        "docs/audit/2026-12/shots/fu-162-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "after": [
+        "fu-158"
+      ],
+      "tags": [
+        "ui",
+        "fix",
+        "tech-debt"
+      ],
+      "estimateMin": 60,
+      "gated": false,
+      "notes": "Approved dec_63d2b97d: w39 walk critique items 2-5 (docs/handoffs/fu-158.md) plus folded fu-161 (rev_53bb648638c1 findings 1-2). Branch w40/fu-162. Walk + UI/UX critique at 1366 and 1920 before the w40 gate."
     }
   ]
 }
