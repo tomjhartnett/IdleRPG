@@ -406,6 +406,12 @@
       "goalId": "g-backlog-dec",
       "index": 46,
       "status": "running"
+    },
+    {
+      "id": "w46",
+      "goalId": "g-backlog-dec",
+      "index": 47,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4583,7 +4589,7 @@
     },
     {
       "id": "fu-160",
-      "waveId": "w45",
+      "waveId": "w46",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
       "owns": [
@@ -4807,6 +4813,29 @@
       "estimateMin": 10,
       "gated": false,
       "notes": "Review rev_ba64f45d0cd7 findings 1-2 (minor). Approved dec_b8af9aee (Haiku low). Done 4aa9ffd: fu-109 handoff checks line; DEFAULT_SMITH_POLICY comment. eslint clean."
+    },
+    {
+      "id": "fu-170",
+      "waveId": "w46",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w45 review: set-tokens doc quotes the replay 96 tokens instead of the sim 85 on the rebirth seed; set-tokens spec helpers have no checks",
+      "owns": [
+        "docs/balance/2026-12/set-tokens.md",
+        "src/app/simulation/set-tokens.spec.ts",
+        "docs/handoffs/fu-170.md"
+      ],
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "fu-111"
+      ],
+      "tags": [
+        "tech-debt",
+        "tests"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "Review rev_b371f3b44431 findings 1-2 (minor). Approved dec_ac4f2807. Lane w46/fu-170 in slot-6."
     }
   ]
 }
