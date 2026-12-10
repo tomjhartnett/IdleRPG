@@ -3392,11 +3392,14 @@
         "src/app/simulation/sim-engine.ts",
         "src/app/simulation/sim-engine.spec.ts",
         "docs/balance/2026-12/sim-weapon-first.md",
-        "docs/balance/2026-12/late-game-2026-12.log"
+        "docs/balance/2026-12/late-game-2026-12.log",
+        "src/app/simulation/late-game.spec.ts",
+        "karma.conf.js",
+        "docs/handoffs/fu-109.md"
       ],
-      "status": "parked",
+      "status": "running",
       "proposedBy": "pm",
-      "notes": "Parked: waits on Jarvis (owns: late-game.spec.ts to select policy). w44/fu-109 690d700: smithPolicy option + spec 45/45, 3 more baselines. Pending: 25 baseline + 40 new-policy runs (~2-3 h quiet machine). Handoff docs/handoffs/fu-109.md.",
+      "notes": "Owns + late-game.spec.ts, karma.conf.js (env pass-through only), handoff (Jarvis). LATE_POLICY env, default unchanged. Trimmed set first: seeds 1-6, both on vs no smithing, new policy + missing baselines; full set only if unclear. Lane w44/fu-109-r2 in slot-6 (from 690d700).",
       "after": [
         "dc-3",
         "fu-118"
