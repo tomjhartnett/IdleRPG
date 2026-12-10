@@ -418,6 +418,12 @@
       "goalId": "g-backlog-dec",
       "index": 48,
       "status": "running"
+    },
+    {
+      "id": "w48",
+      "goalId": "g-backlog-dec",
+      "index": 49,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4595,7 +4601,7 @@
     },
     {
       "id": "fu-160",
-      "waveId": "w47",
+      "waveId": "w48",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
       "owns": [
@@ -5101,6 +5107,176 @@
       "estimateMin": 60,
       "gated": false,
       "notes": "Approved dec_39a87343 (Sonnet medium). From the w46 walk (docs/handoffs/fu-171.md). Done ffda9b7 (w47/fu-182-r4): filter row grows, toasts click-through + dismissable, x10 reason, chip wraps, prestige contrast + XP shortfall. Specs 76/76, lint clean, shots fu-182-*. Spec owns dec_4dd62f51."
+    },
+    {
+      "id": "fu-183",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt and UI minors from the w47 review and walk: specs for the new reason lines, XP shortfall on Unlock Tier, chip still cut at 1366, small layout nits",
+      "owns": [
+        "src/app/components/smithing/smithing.component.spec.ts",
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/prestige-page/prestige-page.component.css",
+        "src/app/components/prestige-page/prestige-page.component.spec.ts",
+        "src/app/components/next-goal/next-goal.component.ts",
+        "src/app/components/next-goal/next-goal.component.spec.ts",
+        "src/app/components/combat-display/combat-display.component.css",
+        "docs/handoffs/fu-183.md",
+        "docs/audit/2026-12/shots/fu-183-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "ui",
+        "tests"
+      ],
+      "estimateMin": 50,
+      "gated": false,
+      "notes": "Approved dec_4b5d8fcd (Sonnet medium). Review rev_98a0440afa51 findings 3-4 + w47 walk minors (docs/handoffs/fu-182.md). Shots 1366+1920, Chromium hidden, muted. Files outside owns come back first."
+    },
+    {
+      "id": "fu-184",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "Relic page: clicking an equipped relic says 'unequipped' but nothing happens (RelicManagerService has no unequipRelic)",
+      "owns": [
+        "src/app/services/relic-manager.service.ts",
+        "src/app/services/relic-manager.service.spec.ts",
+        "src/app/components/relic-page/relic-page.component.ts",
+        "src/app/components/relic-page/relic-page.component.spec.ts",
+        "docs/handoffs/fu-184.md",
+        "docs/audit/2026-12/shots/fu-184-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "fix"
+      ],
+      "estimateMin": 35,
+      "gated": false,
+      "notes": "Approved dec_7808a28d (Sonnet medium). Shares relic-page/ with fu-185 but no files. Files outside owns come back first."
+    },
+    {
+      "id": "fu-185",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "Relic page at 1366: long intro pushes the grid down (2 rows visible), 'Slot 2: unlocks at reforge rank 3' line easy to miss",
+      "owns": [
+        "src/app/components/relic-page/relic-page.component.html",
+        "src/app/components/relic-page/relic-page.component.css",
+        "docs/handoffs/fu-185.md",
+        "docs/audit/2026-12/shots/fu-185-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "ui"
+      ],
+      "estimateMin": 35,
+      "gated": false,
+      "notes": "Approved dec_7808a28d (Sonnet medium). Shares relic-page/ with fu-184 but no files. Shots 1366+1920, hidden, muted."
+    },
+    {
+      "id": "fu-186",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "Header 'Loot waiting' badge clipped at the top at 1366; the 'Undo: restore ...' bar crowds the stats panel's last row",
+      "owns": [
+        "src/app/components/header/header.component.css",
+        "src/app/components/header/header.component.html",
+        "src/app/components/player-stats/player-stats.component.css",
+        "src/app/components/player-stats/player-stats.component.html",
+        "docs/handoffs/fu-186.md",
+        "docs/audit/2026-12/shots/fu-186-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "ui"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "Approved dec_7808a28d (Sonnet medium). From the w47 walk. Shots 1366+1920, hidden, muted."
+    },
+    {
+      "id": "fu-187",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "OnPush for tutorial-overlay (last batch A component of docs/perf/ONPUSH-PLAN.md)",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-187.md",
+        "docs/audit/2026-12/shots/fu-187-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "perf"
+      ],
+      "estimateMin": 35,
+      "gated": false,
+      "notes": "Approved dec_7808a28d (Sonnet medium). Stale-card spec + one shot of a tutorial step."
+    },
+    {
+      "id": "fu-188",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "OnPush for main-menu (save-slot list refreshes after slot actions)",
+      "owns": [
+        "src/app/components/main-menu/main-menu.component.ts",
+        "src/app/components/main-menu/main-menu.component.html",
+        "src/app/components/main-menu/main-menu.component.spec.ts",
+        "docs/handoffs/fu-188.md",
+        "docs/audit/2026-12/shots/fu-188-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "perf"
+      ],
+      "estimateMin": 35,
+      "gated": false,
+      "notes": "Approved dec_7808a28d (Sonnet medium). Specs fail if a slot action leaves the list stale; one menu shot."
+    },
+    {
+      "id": "fu-189",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "Specs for the two components with none: fx-banner and encounter-panel",
+      "owns": [
+        "src/app/components/combat-fx/fx-banner/fx-banner.component.spec.ts",
+        "src/app/components/encounter-panel/encounter-panel.component.spec.ts",
+        "docs/handoffs/fu-189.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "tests"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "Approved dec_7808a28d (Sonnet medium). Spec files only; leave the unused encounter-panel .scss alone (a delete needs the owner)."
+    },
+    {
+      "id": "fu-190",
+      "waveId": "w48",
+      "goalId": "g-backlog-dec",
+      "title": "Type the raw item fields in player-info-panel instead of 'as any' (armorOf/damageOf)",
+      "owns": [
+        "src/app/components/player-info-panel/player-info-panel.component.ts",
+        "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
+        "docs/handoffs/fu-190.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 20,
+      "gated": false,
+      "notes": "Approved dec_7808a28d (Sonnet medium). Plain-object specs from fu-181 keep guarding behaviour."
     }
   ]
 }
