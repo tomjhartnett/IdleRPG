@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SkillsComponent } from './skills.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
@@ -36,14 +36,18 @@ describe('SkillsComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Unlocks at level 30');
   });
 
-  it('shows a service-side change under OnPush without a manual refresh', () => {
+  it('shows a service-side change under OnPush without a manual refresh', fakeAsync(() => {
+    // Fresh fixture inside fakeAsync so the component's refresh timer is virtual; no detectChanges after the first.
+    fixture = TestBed.createComponent(SkillsComponent);
+    fixture.detectChanges();
     pms.player.skillPoints = 0;
-    fixture.detectChanges();
+    tick(300);
     expect(fixture.nativeElement.querySelector('.skill-header strong').textContent).toBe('0');
-    pms.player.skillPoints = 7;
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.skill-header strong').textContent).toBe('7');
-  });
+    pms.player.skillPoints += 3;
+    tick(300);
+    expect(fixture.nativeElement.querySelector('.skill-header strong').textContent).toBe('3');
+    discardPeriodicTasks();
+  }));
 
   it('spends a point to raise a skill', () => {
     pms.player.skillPoints = 2;
