@@ -376,6 +376,12 @@
       "goalId": "g-backlog-dec",
       "index": 41,
       "status": "running"
+    },
+    {
+      "id": "w41",
+      "goalId": "g-backlog-dec",
+      "index": 42,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -4611,6 +4617,32 @@
       "estimateMin": 60,
       "gated": false,
       "notes": "Approved dec_63d2b97d: w39 walk critique items 2-5 (docs/handoffs/fu-158.md) plus folded fu-161 (rev_53bb648638c1 findings 1-2). Branch w40/fu-162. Walk + UI/UX critique at 1366 and 1920 before the w40 gate. Merged c50ca46 (ff into wave/w40); full suite 1595 SUCCESS; walk moved the off-page card to the bottom centre (docs/handoffs/fu-162.md)."
+    },
+    {
+      "id": "fu-163",
+      "waveId": "w41",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w40 review and walk: 2 minor review findings (a dead arrow flag, a confusing spec helper) and 1 walk minor (relics step 1 card at 1920 hides the start of the page description)",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.html",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.css",
+        "docs/handoffs/fu-163.md",
+        "docs/audit/2026-12/shots/fu-163-*"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-162"
+      ],
+      "tags": [
+        "tech-debt",
+        "ui"
+      ],
+      "estimateMin": 30,
+      "gated": false,
+      "notes": "Review rev_d76c207aabc8 findings 1-2 (minor) plus the w40 walk minor (docs/handoffs/fu-162.md). Waits for approval."
     }
   ]
 }
