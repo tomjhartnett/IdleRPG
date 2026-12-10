@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w42 on master (b67bb08); wave/w43 running (fu-167 lane done, checks pending); 2026-12-10. (older)
+
+- **Main: master = b67bb08** (w42 fast_forward, pushed by the station; wave-done sent). Gate 4e5385a7fbcec2b6785a8b819c8a2c5f EXIT 0 at b3e4e3b (b67bb08 adds only board/resume commits). w41: gate 57ae9a4d EXIT 0 at 0d5b837.
+- **wave/w42 (slot-6, merge/board slot):** cut from wave/w41 at 74f4abd. fu-164 merged 1f50bd9; review rev_35a5f51d569a blocked (score 70: 2 major, stale connector + no spec); fix round w42/fu-164-r2 (folds fu-165, fu-166 per Jarvis) merged aade75d; re-review rev_0b472c4e1dd0 pass, score 89 (1 minor, filed as fu-167). Gate 4e5385a7fbcec2b6785a8b819c8a2c5f EXIT 0 at b3e4e3b. Tags fixed b67bb08. Merged to master (owner card inb_c20bf0c5).
+- **fu-164 result:** relics step-1 card sits below the page description at all widths, with a connector from the arrow to the card; connector reset on every non-drawing path; arrowSize single source. Targeted 107/107, eslint clean, full suite 1602. Walk + critique in docs/handoffs/fu-164.md.
+
 ## w41 on master (74f4abd); wave/w42 running with fu-164 (lane in slot-5); 2026-12-10. (older)
 
 - **Main: master = 74f4abd** (w41 fast_forward, pushed by the station; wave-done sent). Gate 57ae9a4d0fe9bb098fb19d4addc9db02 EXIT 0 at 0d5b837 (74f4abd adds only board/resume commits). w40: gate ab954415 EXIT 0 at f5b4b28.
