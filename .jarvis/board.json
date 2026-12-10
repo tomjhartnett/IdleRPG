@@ -5059,9 +5059,10 @@
         "src/app/components/player-info-panel/player-info-panel.component.ts",
         "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
         "src/app/components/relic-page/relic-page.component.spec.ts",
-        "docs/handoffs/fu-181.md"
+        "docs/handoffs/fu-181.md",
+        "docs/audit/2026-12/shots/fu-181-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tech-debt",
@@ -5069,7 +5070,7 @@
       ],
       "estimateMin": 45,
       "gated": false,
-      "notes": "Approved dec_39a87343 (Sonnet medium). Review findings rev_4d582e36d4c9-1..5. Branch w47/fu-181."
+      "notes": "Approved dec_39a87343 (Sonnet medium). Done 85062ce (w47/fu-181-r2): findings 2-5 fixed; skills 250ms timer stays (browser showed stale header without it; spec guards it); e2e finding 1 not fixable in owns. Shot owns dec_e6e02952."
     },
     {
       "id": "fu-182",
@@ -5092,14 +5093,14 @@
         "docs/audit/2026-12/shots/fu-182-*",
         "src/app/components/combat-display/combat-display.component.spec.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "ui"
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Approved dec_39a87343 (Sonnet medium). From the w46 walk (docs/handoffs/fu-171.md). Ask Jarvis before smithing.component.ts (fu-181) or any file outside owns. Shots 1366+1920, Chromium hidden, muted. Owns + combat-display spec (dec_4dd62f51): only the 2 fu-144 row asserts move to minmax. Branch w47/fu-182-r3."
+      "notes": "Approved dec_39a87343 (Sonnet medium). From the w46 walk (docs/handoffs/fu-171.md). Done ffda9b7 (w47/fu-182-r4): filter row grows, toasts click-through + dismissable, x10 reason, chip wraps, prestige contrast + XP shortfall. Specs 76/76, lint clean, shots fu-182-*. Spec owns dec_4dd62f51."
     }
   ]
 }
