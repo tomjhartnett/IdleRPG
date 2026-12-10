@@ -4794,7 +4794,7 @@
         "docs/handoffs/fu-109.md",
         "src/app/simulation/sim-engine.ts"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-109"
@@ -4805,7 +4805,7 @@
       ],
       "estimateMin": 10,
       "gated": false,
-      "notes": "Review rev_ba64f45d0cd7 findings 1-2 (minor). Approved dec_b8af9aee (Haiku low). Lane w45/fu-169 in slot-5."
+      "notes": "Review rev_ba64f45d0cd7 findings 1-2 (minor). Approved dec_b8af9aee (Haiku low). Done 4aa9ffd: fu-109 handoff checks line; DEFAULT_SMITH_POLICY comment. eslint clean."
     }
   ]
 }
