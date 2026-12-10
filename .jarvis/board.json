@@ -4753,6 +4753,27 @@
       "estimateMin": 10,
       "gated": false,
       "notes": "Review rev_0b472c4e1dd0 finding 1 (minor). Approved by Jarvis (Haiku low). Done 69502fe; overlay specs 84/84, eslint clean."
+    },
+    {
+      "id": "fu-168",
+      "waveId": "w44",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w43 review: fix the fu-167 handoff (checks did pass) and lint first in the gate and test:coverage scripts",
+      "owns": [
+        "docs/handoffs/fu-167.md",
+        "package.json"
+      ],
+      "status": "running",
+      "proposedBy": "pm",
+      "after": [
+        "dc-9"
+      ],
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 10,
+      "gated": false,
+      "notes": "Review rev_819da021ed0e findings 1-2 (minor). Approved by Jarvis (Haiku low). Lane w44/fu-168 in slot-5."
     }
   ]
 }
