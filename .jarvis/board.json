@@ -5089,7 +5089,8 @@
         "src/app/components/prestige-page/prestige-page.component.html",
         "src/app/components/prestige-page/prestige-page.component.css",
         "docs/handoffs/fu-182.md",
-        "docs/audit/2026-12/shots/fu-182-*"
+        "docs/audit/2026-12/shots/fu-182-*",
+        "src/app/components/combat-display/combat-display.component.spec.ts"
       ],
       "status": "running",
       "proposedBy": "pm",
@@ -5098,7 +5099,7 @@
       ],
       "estimateMin": 60,
       "gated": false,
-      "notes": "Approved dec_39a87343 (Sonnet medium). From the w46 walk (docs/handoffs/fu-171.md). Ask Jarvis before smithing.component.ts (fu-181) or any file outside owns. Shots 1366+1920, Chromium hidden, muted. Branch w47/fu-182."
+      "notes": "Approved dec_39a87343 (Sonnet medium). From the w46 walk (docs/handoffs/fu-171.md). Ask Jarvis before smithing.component.ts (fu-181) or any file outside owns. Shots 1366+1920, Chromium hidden, muted. Owns + combat-display spec (dec_4dd62f51): only the 2 fu-144 row asserts move to minmax. Branch w47/fu-182-r3."
     }
   ]
 }
