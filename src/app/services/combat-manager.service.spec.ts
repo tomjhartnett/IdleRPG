@@ -136,6 +136,18 @@ describe('CombatManagerService (fight loop)', () => {
     expect(service.phase).toBe('idle');
   });
 
+  it('emits unlock$ exactly once when a level-up crosses an unlock level', () => {
+    const seen: string[] = [];
+    players.unlock$.subscribe(k => seen.push(k));
+    players.player.level = 9;
+    players.player.xp = players.player.xpToNextLevel - 1;
+    service.generateMonster(9, 'Common');
+    service._currentMonster.currentHp = 0;
+    service.endCombat();
+    expect(players.player.level).toBeGreaterThanOrEqual(10);
+    expect(seen).toEqual(['bestiary']);
+  });
+
   describe('boss gate', () => {
     function reachLevel(level: number) {
       players.player.level = level;
