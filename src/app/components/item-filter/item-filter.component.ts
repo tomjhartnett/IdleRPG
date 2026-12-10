@@ -1,5 +1,5 @@
 import { trackByValue, trackByIndex } from '../track-by';
-import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, OnInit, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
 import {ItemFilterService, Stat} from "../../services/item-filter.service";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 
@@ -16,10 +16,11 @@ export const FILTER_PRESETS: Record<FilterPreset, Partial<Record<string, number>
     selector: 'app-item-filter',
     templateUrl: './item-filter.component.html',
     styleUrls: ['./item-filter.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class ItemFilterComponent implements OnInit {
+export class ItemFilterComponent implements OnInit, DoCheck {
+  private lastSignature = '';
   readonly trackByValue = trackByValue;
   readonly trackByIndex = trackByIndex;
   title = 'Item Filter Settings';
@@ -40,8 +41,23 @@ export class ItemFilterComponent implements OnInit {
 
   constructor(
     private itemFilterService: ItemFilterService,
-    private saveSlotManager: SaveSlotManagerService
+    private saveSlotManager: SaveSlotManagerService,
+    private cdr: ChangeDetectorRef
   ) { }
+
+  /**
+   * The services expose plain fields, no streams, so under OnPush we compare a
+   * signature of everything the template shows on each check and mark the view
+   * dirty when it changes.
+   */
+  ngDoCheck(): void {
+    const sig = [this.autoFilterItems, this.autoEquipItems, this.autoUpgradeSetItems,
+      this.itemFilterService._weights.map(w => w.stat + '=' + w.weight).join(',')].join('|');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      this.cdr.markForCheck();
+    }
+  }
 
   ngOnInit(): void {
     this.weights = this.itemFilterService._weights;

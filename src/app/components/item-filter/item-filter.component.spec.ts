@@ -119,6 +119,13 @@ describe('ItemFilterComponent', () => {
     expect(typeof autoUpgrade).toBe('boolean');
   });
 
+  it('shows a service-side change under OnPush without a manual refresh', () => {
+    expect(fixture.nativeElement.querySelector('.presets')).toBeNull();
+    (filterService as any).isFiltering = true;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.presets')).not.toBeNull();
+  });
+
   it('should save settings when toggling options', () => {
     component.autoEquip();
     expect(saveSlotService.updateItemFilter).toHaveBeenCalled();
