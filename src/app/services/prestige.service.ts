@@ -40,6 +40,28 @@ export interface PrestigePath {
   tiers: [PrestigeTier, PrestigeTier, PrestigeTier];
 }
 
+export interface PrestigePathSave {
+  id: string;
+  xpSpent: number;
+  xpToNext: number;
+  tierIndex: number;
+  selectedOptions: string[];
+}
+
+export interface PrestigeSaveData {
+  totalPrestigeXP: number;
+  xpForfeited: number;
+  paths: PrestigePathSave[];
+  currentPathId: string | undefined;
+  paragon: { level: number; xp: number; spent: Partial<Record<ParagonStat, number>> };
+}
+
+/** What the loader tolerates: older saves lack newer fields. */
+export type PartialPrestigeSaveData = Partial<Omit<PrestigeSaveData, 'paths' | 'paragon'>> & {
+  paths?: (Partial<PrestigePathSave> & { id: string })[];
+  paragon?: Partial<PrestigeSaveData['paragon']>;
+};
+
 export type PrestigeTotals = Required<Omit<PrestigeEffect, 'stats'>>;
 
 /** Share of spent XP returned when a path is respecced. */
@@ -398,7 +420,7 @@ export class PrestigeService {
   }
 
   /** Save/Load support */
-  getSaveData(): any {
+  getSaveData(): PrestigeSaveData {
     return {
       totalPrestigeXP: this.totalPrestigeXP,
       xpForfeited: this.xpForfeited,
@@ -414,14 +436,15 @@ export class PrestigeService {
     };
   }
 
-  loadSaveData(data: any): void {
+  /** Accepts old saves: every field is optional and extra fields are ignored. */
+  loadSaveData(data: PartialPrestigeSaveData | null | undefined): void {
     if (!data) return;
 
     this.totalPrestigeXP = data.totalPrestigeXP || 0;
     this.xpForfeited = data.xpForfeited || 0;
 
     if (data.paths) {
-      data.paths.forEach((savedPath: any) => {
+      data.paths.forEach((savedPath: Partial<PrestigePathSave> & { id: string }) => {
         const p = this.paths.find(x => x.id === savedPath.id);
         if (p) {
           p.xpSpent = savedPath.xpSpent || 0;

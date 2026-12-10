@@ -6,6 +6,12 @@ import { AudioService } from '../../services/audio.service';
 import {PrestigeService} from "../../services/prestige.service";
 import {reinforceCost} from "../../engine/economy";
 
+export interface SmithPreview {
+  cost: number; bulk10Cost: number; reason1: string; reason10: string;
+  affordable10: number; affordableMax: number;
+  dpsIncrease: number; ehpIncrease: number;
+}
+
 @Component({
     selector: 'app-smithing',
     templateUrl: './smithing.component.html',
@@ -24,6 +30,36 @@ export class SmithingComponent {
   get selectedItem(): Item | undefined {
     return this.selectedSlot ? this.playerService.playerSet.slots.get(this.selectedSlot) : undefined;
   }
+  private previewKey: unknown[] = [];
+  private previewCache?: SmithPreview;
+
+  /**
+   * Everything the upgrade panel shows, computed once per selection / gold / stat change instead
+   * of once per template call (the combat loop runs change detection every 100ms).
+   */
+  get preview(): SmithPreview | undefined {
+    const item = this.selectedItem;
+    if (!item) { this.previewCache = undefined; this.previewKey = []; return undefined; }
+    const p = this.playerService.player;
+    const key = [item, item.reinforceLevel || 0, this.gold, this.prestige.smithCostMultiplier,
+      item.level, p?.strength, p?.percentDmgUp, p?.totalArmor, p?.maxHp, p?.dodgeChance, p?.DR, p?.level];
+    if (this.previewCache && key.length === this.previewKey.length && key.every((v, i) => v === this.previewKey[i])) {
+      return this.previewCache;
+    }
+    this.previewKey = key;
+    this.previewCache = {
+      cost: this.getUpgradeCost(item),
+      bulk10Cost: this.getBulkCost(item, 10),
+      reason1: this.disabledReason(item, 1),
+      reason10: this.disabledReason(item, 10),
+      affordable10: this.affordableLevels(item, 10),
+      affordableMax: this.affordableLevels(item),
+      dpsIncrease: this.getDpsIncrease(item),
+      ehpIncrease: this.getEhpIncrease(item),
+    };
+    return this.previewCache;
+  }
+
   slotOrder = ["Head", "Neck", "Shoulders", "Back", "Chest", "Wrists", "Hands", "Waist", "Legs", "Feet", "Finger", "Trinket", "Main Hand", "Off Hand"];
 
   get gold(): number {

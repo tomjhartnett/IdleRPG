@@ -38,6 +38,7 @@
     </div>
 
     @if (selectedItem) {
+      @let pv = preview!;
       <div class="smithing-details">
         @if (feedback) {
           <div class="smithing-feedback" role="status" aria-live="polite">{{ feedback }}</div>
@@ -45,35 +46,35 @@
         <h3>Upgrade Preview: {{ selectedItem.name }} (+{{ selectedItem.reinforceLevel || 0 }})</h3>
         <div class="upgrade-cost">
           Upgrade to +{{ selectedItem.reinforceLevel + 1 }}
-          (Cost: {{ getUpgradeCost(selectedItem) | compactNumber:1:true }} Gold)
+          (Cost: {{ pv.cost | compactNumber:1:true }} Gold)
         </div>
         @for (stat of getBoostedStats(selectedItem); track trackByName($index, stat)) {
           <div class="stat-preview">
             +{{ stat.amount | compactNumber:1:true }} {{ stat.name }}
           </div>
         }
-        @if (getDpsIncrease(selectedItem) > 0) {
-          <div>+{{ getDpsIncrease(selectedItem) | compactNumber:1:true }} DPS</div>
+        @if (pv.dpsIncrease > 0) {
+          <div>+{{ pv.dpsIncrease | compactNumber:1:true }} DPS</div>
         }
-        @if (getEhpIncrease(selectedItem) > 0) {
-          <div>+{{ getEhpIncrease(selectedItem) | compactNumber:1:true }} EHP</div>
+        @if (pv.ehpIncrease > 0) {
+          <div>+{{ pv.ehpIncrease | compactNumber:1:true }} EHP</div>
         }
         <button
           class="upgrade-btn"
-          [disabled]="gold < getUpgradeCost(selectedItem)"
+          [disabled]="gold < pv.cost"
           (click)="buy(1)"
-          [title]="disabledReason(selectedItem, 1)"
+          [title]="pv.reason1"
           >
-          <img class="cur-icon" src="/assets/gen/relics/cur_reforge.webp" alt="Anvil" width="20" height="20"> Upgrade ({{ getUpgradeCost(selectedItem) | compactNumber:1:true }} Gold)
+          <img class="cur-icon" src="/assets/gen/relics/cur_reforge.webp" alt="Anvil" width="20" height="20"> Upgrade ({{ pv.cost | compactNumber:1:true }} Gold)
         </button>
-        <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem, 10) < 10" [title]="disabledReason(selectedItem, 10)" (click)="buy(10)">
-          x10 ({{ getBulkCost(selectedItem, 10) | compactNumber:1:true }} Gold)
+        <button class="upgrade-btn" [disabled]="pv.affordable10 < 10" [title]="pv.reason10" (click)="buy(10)">
+          x10 ({{ pv.bulk10Cost | compactNumber:1:true }} Gold)
         </button>
-        <button class="upgrade-btn" [disabled]="affordableLevels(selectedItem) < 1" [title]="affordableLevels(selectedItem) < 1 ? disabledReason(selectedItem, 1) : ''" (click)="buy('max')">
-          Max ({{ affordableLevels(selectedItem) }} {{ affordableLevels(selectedItem) === 1 ? 'level' : 'levels' }})
+        <button class="upgrade-btn" [disabled]="pv.affordableMax < 1" [title]="pv.affordableMax < 1 ? pv.reason1 : ''" (click)="buy('max')">
+          Max ({{ pv.affordableMax }} {{ pv.affordableMax === 1 ? 'level' : 'levels' }})
         </button>
-        @if (disabledReason(selectedItem, 1)) {
-          <p class="reason">{{ disabledReason(selectedItem, 1) }}</p>
+        @if (pv.reason1) {
+          <p class="reason">{{ pv.reason1 }}</p>
         }
         <p class="carry-note">Reinforcement stays with the item. A replacement keeps its own level.</p>
       </div>
