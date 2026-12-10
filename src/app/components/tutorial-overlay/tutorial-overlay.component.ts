@@ -430,14 +430,11 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   /** Box around the whole first row of the step's rowGroup cards when the highlighted element is one of them, else null. */
-  /** fu-163: left edge of the first rendered line of the page description (relic page), or null when there is none. */
-  private descriptionTextStart(): number | null {
+  /** fu-163: box of the page description (relic page), or null when there is none. */
+  private descriptionBox(): DOMRect | null {
     const el = document.querySelector('[data-tutorial="relic-awaken-info"]');
-    if (!el) return null;
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const first = range.getClientRects()[0];
-    return first && first.width > 0 ? first.left : null;
+    const r = el?.getBoundingClientRect();
+    return r && r.width > 0 && r.height > 0 ? r : null;
   }
 
   private rowGroupBox(): Box | null {
@@ -526,12 +523,12 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
           return;
         }
         if (p.top + tip.height > rowTop - gap) p.top = Math.max(minTop, Math.min(p.top, rowTop - gap - tip.height));
-        // fu-163: the compact (1920) card sits over the page description; start of its first line would be cut at the
-        // card's left edge, so slide the card left until it ends before that text start.
+        // fu-163: the compact (1920) card sits over the page description and would cut its first line; keep the
+        // horizontal anchor (the arrow keeps pointing at the button) and move the card down, 12px below the description.
         if (this.compact) {
-          const textStart = this.descriptionTextStart();
-          if (textStart !== null && p.left < textStart && p.left + tip.width > textStart) {
-            p.left = Math.max(8, textStart - TutorialOverlayComponent.RELIC_ROW_GAP - tip.width);
+          const d = this.descriptionBox();
+          if (d && p.left < d.right && p.left + tip.width > d.left && p.top < d.bottom && p.top + tip.height > d.top) {
+            p.top = Math.min(d.bottom + TutorialOverlayComponent.RELIC_ROW_GAP, vp.height - tip.height - 8);
           }
         }
       }
