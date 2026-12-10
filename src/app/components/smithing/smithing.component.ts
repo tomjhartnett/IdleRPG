@@ -41,8 +41,12 @@ export class SmithingComponent {
     const item = this.selectedItem;
     if (!item) { this.previewCache = undefined; this.previewKey = []; return undefined; }
     const p = this.playerService.player;
-    const key = [item, item.reinforceLevel || 0, this.gold, this.prestige.smithCostMultiplier,
-      item.level, p?.strength, p?.percentDmgUp, p?.totalArmor, p?.maxHp, p?.dodgeChance, p?.DR, p?.level];
+    const it = item as any;
+    // Every player stat the DPS/EHP preview (or a bonus feeding it) can read, plus the item's raw fields.
+    const key = [item, item.reinforceLevel || 0, this.gold, this.prestige.smithCostMultiplier, item.level,
+      it._armor, it._minDamage, it._maxDamage, it._attackSpeed, item.stats?.map(s => s.amount).join(','),
+      p?.level, p?.strength, p?.stamina, p?.agility, p?.intellect, p?.spirit, p?.percentDmgUp, p?.totalArmor,
+      p?.maxHp, p?.critChance, p?.dodgeChance, p?.DR, p?.EHP];
     if (this.previewCache && key.length === this.previewKey.length && key.every((v, i) => v === this.previewKey[i])) {
       return this.previewCache;
     }

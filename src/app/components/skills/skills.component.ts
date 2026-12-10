@@ -1,5 +1,4 @@
-import { Component, OnInit, OnDestroy, DoCheck,ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { interval, Subscription } from 'rxjs';
+import { Component, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {Skill} from "../../models/skill.model";
 import {AbilityDef, abilitiesForClass, manaCostFor} from "../../engine/abilities";
@@ -27,41 +26,28 @@ export interface SkillRow {
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class SkillsComponent implements OnInit, OnDestroy, DoCheck {
+export class SkillsComponent implements DoCheck {
   private lastSignature = '';
-  private refreshSub?: Subscription;
 
   constructor(private playerManagementService: PlayerManagementService, private cdr: ChangeDetectorRef) { }
 
   /**
-   * PlayerManagementService has no skill stream, and ngDoCheck is not reliably
-   * called for a routed component, so a short timer compares a signature of
-   * everything the template shows and redraws the view when it changes.
+   * PlayerManagementService has no skill stream, so every change-detection pass (zone events,
+   * the combat loop) compares a signature of everything the template shows and marks the view
+   * dirty when it moved. No timer needed.
    */
-  ngOnInit(): void {
-    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged());
-  }
-
-  ngOnDestroy(): void {
-    this.refreshSub?.unsubscribe();
-  }
-
   ngDoCheck(): void {
-    this.refreshIfChanged(false);
+    this.refreshIfChanged();
   }
 
-  private refreshIfChanged(redrawNow = true): void {
+  private refreshIfChanged(): void {
     const pms = this.playerManagementService;
     const sig = [pms.player.classId, pms.player.skillPoints, pms.spentSkillPoints(), pms.skillRespecCost,
       pms.gold >= pms.skillRespecCost,
       this.skills.map(r => [r.def.id, r.rank, r.locked, r.manaCost, r.canAdd, r.cost].join(':')).join(',')].join('|');
     if (sig !== this.lastSignature) {
       this.lastSignature = sig;
-      if (redrawNow) {
-        this.cdr.detectChanges();
-      } else {
-        this.cdr.markForCheck();
-      }
+      this.cdr.markForCheck();
     }
   }
 

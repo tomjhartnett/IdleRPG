@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChangeDetectorRef, NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { RelicPageComponent } from './relic-page.component';
 import { RelicManagerService } from '../../services/relic-manager.service';
@@ -13,7 +13,6 @@ describe('RelicPageComponent', () => {
   let mockRelicService: jasmine.SpyObj<RelicManagerService>;
   let relicsSubject: BehaviorSubject<any[]>;
   let equippedSubject: BehaviorSubject<string | null>;
-  let plainDetect: (c?: boolean) => void;
 
   beforeEach(async () => {
     relicsSubject = new BehaviorSubject<any[]>([]);
@@ -44,12 +43,6 @@ describe('RelicPageComponent', () => {
     fixture = TestBed.createComponent(RelicPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
-    // The component is OnPush: specs that poke fields directly mark it dirty first; the OnPush specs use plainDetect.
-    plainDetect = fixture.detectChanges.bind(fixture);
-    fixture.detectChanges = (c?: boolean) => {
-      fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
-      plainDetect(c);
-    };
   });
 
   it('should create', () => {
@@ -62,26 +55,26 @@ describe('RelicPageComponent', () => {
 
     it('shows relics pushed by the service', () => {
       relicsSubject.next([relic({ name: 'Orb of Testing' })]);
-      plainDetect();
+      fixture.detectChanges();
       expect(cardText()).toContain('Orb of Testing');
     });
 
     it('shows a relic ascending when the service pushes the change', () => {
       relicsSubject.next([relic()]);
-      plainDetect();
+      fixture.detectChanges();
       expect(cardText()).not.toContain('Ascended (always active)');
       relicsSubject.next([relic({ ascended: true })]);
-      plainDetect();
+      fixture.detectChanges();
       expect(cardText()).toContain('Ascended (always active)');
     });
 
     it('shows the equipped slot pushed by the service', () => {
       relicsSubject.next([relic()]);
       equippedSubject.next(null);
-      plainDetect();
+      fixture.detectChanges();
       expect(cardText()).not.toContain('Equipped, slot 1');
       equippedSubject.next('r1');
-      plainDetect();
+      fixture.detectChanges();
       expect(fixture.nativeElement.innerHTML).toContain('Equipped, slot 1');
     });
 
@@ -90,17 +83,17 @@ describe('RelicPageComponent', () => {
       (mockRelicService as any).awakeningUnlocked = true;
       Object.assign(mockRelicService as any, { canAwaken: () => false, nextAwakenCost: () => 10000 });
       (mockRelicService as any).relicMaterials = 11;
-      plainDetect();
+      fixture.detectChanges();
       expect(cardText()).toContain('11');
       (mockRelicService as any).relicMaterials = 4321;
-      plainDetect();
+      fixture.detectChanges();
       expect(cardText()).toContain('4,321');
     });
   });
 
   it("renders an icon for each known relic", () => {
     (mockRelicService.getRelics() as any);
-    component.relics = [{id: "r1", name: "Totem of Precision", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended: false} as any];
+    relicsSubject.next([{id: "r1", name: "Totem of Precision", level: 1, xp: 0, xpToNext: 10, perLevel: 1, effectLabel: "x", ascended: false} as any]);
     fixture.detectChanges();
     const img: HTMLImageElement = fixture.nativeElement.querySelector("img.relic-icon");
     expect(img).toBeTruthy();
@@ -116,7 +109,7 @@ describe('RelicPageComponent', () => {
     it("shows with all-ascended wording when locked", () => {
       (mockRelicService as any).awakeningUnlocked = false;
       (mockRelicService as any).awakeningUnlockLevel = 400;
-      component.relics = [relic(true)];
+      relicsSubject.next([relic(true)]);
       fixture.detectChanges();
       expect(q("awaken-locked-card")).toBeTruthy();
       expect(q("awaken-locked").textContent).toContain("All relics ascended.");
@@ -127,14 +120,14 @@ describe('RelicPageComponent', () => {
     it("uses the short line when not all are ascended", () => {
       (mockRelicService as any).awakeningUnlocked = false;
       (mockRelicService as any).awakeningUnlockLevel = 400;
-      component.relics = [relic(false)];
+      relicsSubject.next([relic(false)]);
       fixture.detectChanges();
       expect(q("awaken-locked").textContent).not.toContain("All relics ascended");
     });
 
     it("is hidden when unlocked", () => {
       (mockRelicService as any).awakeningUnlocked = true;
-      component.relics = [relic(false)];
+      relicsSubject.next([relic(false)]);
       fixture.detectChanges();
       expect(q("awaken-locked-card")).toBeNull();
     });
@@ -159,7 +152,7 @@ describe('RelicPageComponent', () => {
 
     it("unequips an equipped relic on click", () => {
       (mockRelicService as any).unequipRelic = jasmine.createSpy("unequipRelic");
-      component.equippedId = "r1";
+      equippedSubject.next("r1");
       component.onEquip(relic());
       expect((mockRelicService as any).unequipRelic).toHaveBeenCalledWith("r1");
       expect(component.notice).toContain("keeps its XP");
@@ -172,7 +165,7 @@ describe('RelicPageComponent', () => {
     });
 
     it("shows a state label per card", () => {
-      component.equippedId = "r1";
+      equippedSubject.next("r1");
       expect(component.stateLabel(relic())).toContain("Equipped");
       expect(component.stateLabel(relic({id: "r2"}))).toContain("Idle");
       expect(component.stateLabel(relic({ascended: true}))).toContain("Ascended");
@@ -185,7 +178,7 @@ describe('RelicPageComponent', () => {
         nextAwakenCost: () => 10, canAwaken: () => false
       });
       const r = relic({ascended: true});
-      component.relics = [r];
+      relicsSubject.next([r]);
       fixture.detectChanges();
       expect(q("awaken-reason").textContent).toContain("Need 5 more");
       (mockRelicService as any).canAwaken = () => true;
@@ -211,7 +204,7 @@ describe('RelicPageComponent', () => {
       const name = key === " " ? "Space" : key;
 
       it(name + " on the card equips the relic", () => {
-        component.relics = [relic()];
+        relicsSubject.next([relic()]);
         fixture.detectChanges();
         const ev = press(fixture.nativeElement.querySelector(".relic-select"), key);
         expect(mockRelicService.equipRelic).toHaveBeenCalledWith("r1");
@@ -221,7 +214,7 @@ describe('RelicPageComponent', () => {
 
       it(name + " card keeps no interactive control nested in a role=button", () => {
         Object.assign(mockRelicService as any, { secondSlotUnlocked: true });
-        component.relics = [relic()];
+        relicsSubject.next([relic()]);
         fixture.detectChanges();
         expect(fixture.nativeElement.querySelector("[role=button] button")).toBeNull();
       });
@@ -232,7 +225,7 @@ describe('RelicPageComponent', () => {
           awakeningUnlocked: true, relicMaterials: 50, awaken,
           nextAwakenCost: () => 10, canAwaken: () => true
         });
-        component.relics = [relic({ascended: true})];
+        relicsSubject.next([relic({ascended: true})]);
         fixture.detectChanges();
         const btn = () => fixture.nativeElement.querySelector(".awaken-btn") as HTMLElement;
         const onEquip = spyOn(component, "onEquip").and.callThrough();
@@ -250,7 +243,7 @@ describe('RelicPageComponent', () => {
 
       it(name + " on the Slot 2 button changes only slot 2", () => {
         Object.assign(mockRelicService as any, { secondSlotUnlocked: true });
-        component.relics = [relic()];
+        relicsSubject.next([relic()]);
         fixture.detectChanges();
         const btn = fixture.nativeElement.querySelector(".slot2-btn") as HTMLElement;
         const ev = press(btn, key);
