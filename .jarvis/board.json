@@ -393,6 +393,12 @@
       "id": "w43",
       "goalId": "g-backlog-dec",
       "index": 44,
+      "status": "done"
+    },
+    {
+      "id": "w44",
+      "goalId": "g-backlog-dec",
+      "index": 45,
       "status": "running"
     }
   ],
@@ -3149,9 +3155,10 @@
       "goalId": "g-backlog-dec",
       "title": "Make the gate run lint too (GATE change, owner call)",
       "owns": [
-        "package.json"
+        "package.json",
+        "docs/handoffs/dc-9.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "owner",
       "tags": [
         "gate",
@@ -3159,7 +3166,7 @@
       ],
       "estimateMin": 20,
       "gated": true,
-      "notes": "GATE change (owner inb_8a512710): pretest runs ng lint so npm test (the gate) fails on a lint error. Started in IdleRPG quiet window (Jarvis, 2026-12-10). Lane w43/dc-9 in slot-5. Proof: bite + full gate.",
+      "notes": "GATE change (owner inb_8a512710): pretest runs ng lint (adds ~19 s) so npm test (the gate) fails on a lint error. Done 7b99d43. Bite: pretest exit 1 stopped npm test before Karma. Full run 1602 SUCCESS. Proof: the w43 gate.",
       "after": [
         "fu-108"
       ]
@@ -3379,17 +3386,20 @@
     },
     {
       "id": "fu-109",
-      "waveId": "w43",
+      "waveId": "w44",
       "title": "Sim: smithing spends weapon-first, then set pieces; re-run late-game and balance report",
       "owns": [
         "src/app/simulation/sim-engine.ts",
         "src/app/simulation/sim-engine.spec.ts",
         "docs/balance/2026-12/sim-weapon-first.md",
-        "docs/balance/2026-12/late-game-2026-12.log"
+        "docs/balance/2026-12/late-game-2026-12.log",
+        "src/app/simulation/late-game.spec.ts",
+        "karma.conf.js",
+        "docs/handoffs/fu-109.md"
       ],
       "status": "running",
       "proposedBy": "pm",
-      "notes": "Sim: weapon-first smithing policy, re-run late-game + balance report; also the 24 missing dc-3 baselines (Jarvis). Seeds 1-10, one sim at a time. Earlier partial branch w28/fu-109 (87571e3, log only). Lane w43/fu-109 in slot-6, quiet window 2026-12-10.",
+      "notes": "Owns + late-game.spec.ts, karma.conf.js (env pass-through only), handoff (Jarvis). LATE_POLICY env, default unchanged. Trimmed set first: seeds 1-6, both on vs no smithing, new policy + missing baselines; full set only if unclear. Lane w44/fu-109-r2 in slot-6 (from 690d700).",
       "after": [
         "dc-3",
         "fu-118"
@@ -3404,7 +3414,7 @@
     },
     {
       "id": "fu-110",
-      "waveId": "w43",
+      "waveId": "w44",
       "title": "Sim: late-game run to level 250 to measure whether Research pays",
       "owns": [
         "src/app/simulation/late-game-250.spec.ts",
@@ -3426,7 +3436,7 @@
     },
     {
       "id": "fu-111",
-      "waveId": "w43",
+      "waveId": "w44",
       "title": "Sim: count set tokens and rolls to the first complete set",
       "owns": [
         "src/app/simulation/set-tokens.spec.ts",
@@ -4565,7 +4575,7 @@
     },
     {
       "id": "fu-160",
-      "waveId": "w43",
+      "waveId": "w44",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
       "owns": [
@@ -4734,7 +4744,7 @@
         "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
         "docs/handoffs/fu-167.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-164"
@@ -4745,7 +4755,28 @@
       ],
       "estimateMin": 10,
       "gated": false,
-      "notes": "Review rev_0b472c4e1dd0 finding 1 (minor). Approved by Jarvis (Haiku low). Lane w43/fu-167 in slot-5."
+      "notes": "Review rev_0b472c4e1dd0 finding 1 (minor). Approved by Jarvis (Haiku low). Done 69502fe; overlay specs 84/84, eslint clean."
+    },
+    {
+      "id": "fu-168",
+      "waveId": "w44",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w43 review: fix the fu-167 handoff (checks did pass) and lint first in the gate and test:coverage scripts",
+      "owns": [
+        "docs/handoffs/fu-167.md",
+        "package.json"
+      ],
+      "status": "done",
+      "proposedBy": "pm",
+      "after": [
+        "dc-9"
+      ],
+      "tags": [
+        "tech-debt"
+      ],
+      "estimateMin": 10,
+      "gated": false,
+      "notes": "Review rev_819da021ed0e findings 1-2 (minor). Approved by Jarvis (Haiku low). Done 48d34cf: pregate and pretest:coverage run ng lint; fu-167 handoff records its checks. ng lint passes."
     }
   ]
 }
