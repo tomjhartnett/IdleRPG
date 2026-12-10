@@ -73,6 +73,17 @@
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
 }
 
+/* fu-164: joins the arrow to a card that sits further below it (centred on the arrow's x). */
+.pointer-connector {
+  position: fixed;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--primary);
+  z-index: var(--z-tutorial-popup);
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
 /* The wrapper sits on the target edge facing the card; the glyph points right and is rotated toward the target. */
 .pointer-arrow span {
   display: block;

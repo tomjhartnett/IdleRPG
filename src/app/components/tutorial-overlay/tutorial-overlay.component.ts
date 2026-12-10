@@ -27,6 +27,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   /** Side of the target the card sits on (null = docked / no target); drives the arrow. */
   placedSide: Side | null = null;
   arrowPosition: { top: number; left: number } = { top: 0, left: 0 };
+  /** fu-164: line from the arrow down to the card when the card sits below the arrow, else null. */
+  connector: { top: number; left: number; height: number } | null = null;
   private measureTimer: any = null;
   /** fu-138: watches the DOM while a tutorial is open so a page switch cannot leave the spotlight at the old rect. */
   private domObserver: MutationObserver | null = null;
@@ -36,6 +38,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private static readonly RETRY_MAX_MS = 3000;
   /** fu-155: air between a header card's bottom edge and the first relic row (it was 1px). */
   private static readonly RELIC_ROW_GAP = 12;
+  /** Glyph size of the pointer arrow (.pointer-arrow font-size). */
+  private static readonly ARROW_SIZE = 32;
   /** fu-158: header bottom assumed for the docked off-page card when no header is on the page. */
   private static readonly DOCK_FALLBACK_TOP = 56;
   /** fu-158: the card is drawn tighter when a header card cannot otherwise leave a gap above the relic row. */
@@ -429,7 +433,6 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     element.scrollIntoView?.({ block: r.height > vh ? 'start' : 'center', inline: 'nearest' });
   }
 
-  /** Box around the whole first row of the step's rowGroup cards when the highlighted element is one of them, else null. */
   /** fu-163: box of the page description (relic page), or null when there is none. */
   private descriptionBox(): DOMRect | null {
     const el = document.querySelector('[data-tutorial="relic-awaken-info"]');
@@ -437,6 +440,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     return r && r.width > 0 && r.height > 0 ? r : null;
   }
 
+  /** Box around the whole first row of the step's rowGroup cards when the highlighted element is one of them, else null. */
   private rowGroupBox(): Box | null {
     const el = this.highlightElement;
     const group = this.currentStep?.rowGroup;
@@ -523,13 +527,12 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
           return;
         }
         if (p.top + tip.height > rowTop - gap) p.top = Math.max(minTop, Math.min(p.top, rowTop - gap - tip.height));
-        // fu-163: the compact (1920) card sits over the page description and would cut its first line; keep the
-        // horizontal anchor (the arrow keeps pointing at the button) and move the card down, 12px below the description.
-        if (this.compact) {
-          const d = this.descriptionBox();
-          if (d && p.left < d.right && p.left + tip.width > d.left && p.top < d.bottom && p.top + tip.height > d.top) {
-            p.top = Math.min(d.bottom + TutorialOverlayComponent.RELIC_ROW_GAP, vp.height - tip.height - 8);
-          }
+        // fu-163/fu-164: a card over the page description would cut its first line (1920) or the title and the start
+        // of the description (1366); keep the horizontal anchor (the arrow keeps pointing at the button) and move the
+        // card down, 12px below the description. The connector then joins the arrow to the card.
+        const d = this.descriptionBox();
+        if (d && p.left < d.right && p.left + tip.width > d.left && p.top < d.bottom && p.top + tip.height > d.top) {
+          p.top = Math.min(d.bottom + TutorialOverlayComponent.RELIC_ROW_GAP, vp.height - tip.height - 8);
         }
       }
     }
@@ -556,6 +559,13 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         case 'left': this.arrowPosition = { top: cy, left: s.left - 4 }; break;
         case 'right': this.arrowPosition = { top: cy, left: s.left + s.width + 4 }; break;
       }
+    }
+
+    // fu-164: a card pushed below its arrow (the description sits between) gets a line from the arrow down to its top edge.
+    this.connector = null;
+    if (s && p.side === 'bottom') {
+      const top = this.arrowPosition.top + TutorialOverlayComponent.ARROW_SIZE;
+      if (p.top - top > 4) this.connector = { top, left: this.arrowPosition.left, height: p.top - top };
     }
 
     this.finishPlacement(measured);

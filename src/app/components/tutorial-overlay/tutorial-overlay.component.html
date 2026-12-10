@@ -26,6 +26,12 @@
         <span>▶</span>
       </div>
     }
+    @if (connector && tooltipReady) {
+      <div class="pointer-connector"
+        [style.top.px]="connector.top"
+        [style.left.px]="connector.left"
+        [style.height.px]="connector.height"></div>
+    }
     <!-- Tooltip box -->
     <div class="tutorial-tooltip" #tooltipBox
       [class.placing]="!tooltipReady"
