@@ -412,6 +412,12 @@
       "goalId": "g-backlog-dec",
       "index": 47,
       "status": "running"
+    },
+    {
+      "id": "w47",
+      "goalId": "g-backlog-dec",
+      "index": 48,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -4589,7 +4595,7 @@
     },
     {
       "id": "fu-160",
-      "waveId": "w46",
+      "waveId": "w47",
       "goalId": "g-backlog-dec",
       "title": "Tech debt from the w37 review: drop the @typescript-eslint/utils override once minimatch 11 is allowed",
       "owns": [
@@ -5032,6 +5038,61 @@
       "estimateMin": 25,
       "gated": false,
       "notes": "Approved dec_81618607. Done 6e96656 (bundled with fu-178): typed prestige save data; old-format load spec; bite fails 2 specs."
+    },
+    {
+      "id": "fu-181",
+      "waveId": "w47",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w46 review: 5 minor findings (fu-173 e2e does not guard the fix, skills polling + import spacing, smithing preview cache key, instanceof on saved items, relic spec forces markForCheck)",
+      "owns": [
+        "e2e/tutorial-first-item.spec.ts",
+        "src/app/components/skills/skills.component.ts",
+        "src/app/components/skills/skills.component.spec.ts",
+        "src/app/components/smithing/smithing.component.ts",
+        "src/app/components/smithing/smithing.component.spec.ts",
+        "src/app/components/player-info-panel/player-info-panel.component.ts",
+        "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
+        "src/app/components/relic-page/relic-page.component.spec.ts",
+        "docs/handoffs/fu-181.md"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "tech-debt",
+        "tests"
+      ],
+      "estimateMin": 45,
+      "gated": false,
+      "notes": "Approved dec_39a87343 (Sonnet medium). Review findings rev_4d582e36d4c9-1..5. Branch w47/fu-181."
+    },
+    {
+      "id": "fu-182",
+      "waveId": "w47",
+      "goalId": "g-backlog-dec",
+      "title": "UI polish from the w46 walk: filter weights clip at 1366, toasts overlap content, disabled smithing x10 gives no reason, hint chip text cut at 1366, Prestige Unlock Next low contrast",
+      "owns": [
+        "src/app/components/combat-display/combat-display.component.html",
+        "src/app/components/combat-display/combat-display.component.css",
+        "src/app/components/item-filter/item-filter.component.css",
+        "src/app/components/item-filter/item-filter.component.html",
+        "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css",
+        "src/app/components/journal/achievement-toast.component.ts",
+        "src/app/components/smithing/smithing.component.html",
+        "src/app/components/smithing/smithing.component.css",
+        "src/app/components/next-goal/next-goal.component.ts",
+        "src/app/components/prestige-page/prestige-page.component.html",
+        "src/app/components/prestige-page/prestige-page.component.css",
+        "docs/handoffs/fu-182.md",
+        "docs/audit/2026-12/shots/fu-182-*"
+      ],
+      "status": "approved",
+      "proposedBy": "pm",
+      "tags": [
+        "ui"
+      ],
+      "estimateMin": 60,
+      "gated": false,
+      "notes": "Approved dec_39a87343 (Sonnet medium). From the w46 walk (docs/handoffs/fu-171.md). Ask Jarvis before smithing.component.ts (fu-181) or any file outside owns. Shots 1366+1920, Chromium hidden, muted. Branch w47/fu-182."
     }
   ]
 }
