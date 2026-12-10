@@ -1,11 +1,10 @@
 # Does Research pay between L150 and L250? (fu-110)
 
-Summary: Mildly, and not clearly. Over seeds 1-6 every run reached L250. Fights to L250: research on averages 13,670
-(median 12,961), no research averages 19,087 (median 16,445); research was faster on 4 of 6 paired seeds, but seeds 1
-and 4 went the other way and one no-research seed (46,840) skews the mean. Dps at L250: 900k on vs 812k off (+11%).
-Gold: 8.84M on vs 8.80M off (no difference). Research does not cost extra fights on average (seed 1 alone suggested it
-did) and ends slightly stronger. Seed spread is large (7k to 47k fights), so seeds 1-6 lean towards "helps a little"
-but do not settle it; seeds 7-10 would firm it up (not run).
+Summary (seeds 1-10, all 20 runs reached L250): Research helps a little, but not clearly. Fights to L250: research on
+averages 14,152 (median 13,934), no research averages 17,262 (median 15,196); research was faster on 6 of 10 paired
+seeds. The no-research mean is pulled up by one 46,840-fight seed, so the median is the fairer headline (about 8% fewer
+fights). At L250, dps is 833k on vs 784k off (median 726k vs 751k, so no real difference) and gold is 9.30M vs 7.50M
+(median 8.72M vs 6.71M, about 30% more). Verdict: mildly helps (gold clearly, fights slightly), no big effect either way.
 
 Setup: target L250, smithing on, default smith policy, max-fights cap 600,000. Every run took 4-16 s, so the cap is fine.
 
@@ -23,8 +22,14 @@ Setup: target L250, smithing on, default smith policy, max-fights cap 600,000. E
 | 5 | no research | yes | 250 | 19248 | 0 | 8047229 | 752396 | - |
 | 6 | research on | yes | 250 | 12572 | 0 | 7316972 | 616886 | 150 |
 | 6 | no research | yes | 250 | 46840 | 0 | 22982207 | 710198 | - |
-
-Seeds 1-6 lean towards Research helping slightly but do not settle it (high variance). Seeds 7-10 not run.
+| 7 | research on | yes | 250 | 14659 | 0 | 11739192 | 554690 | 150 |
+| 7 | no research | yes | 250 | 14811 | 0 | 6443566 | 843927 | - |
+| 8 | research on | yes | 250 | 14518 | 0 | 11527684 | 836223 | 150 |
+| 8 | no research | yes | 250 | 11355 | 0 | 4938882 | 845288 | - |
+| 9 | research on | yes | 250 | 9867 | 1 | 4839483 | 840632 | 150 |
+| 9 | no research | yes | 250 | 8291 | 1 | 2716036 | 749345 | - |
+| 10 | research on | yes | 250 | 20455 | 0 | 11876284 | 696506 | 150 |
+| 10 | no research | yes | 250 | 23648 | 0 | 8100347 | 532069 | - |
 
 ## Appendix: raw result lines
 
@@ -41,4 +46,12 @@ Seeds 1-6 lean towards Research helping slightly but do not settle it (high vari
 [LATE250] no research  seed 4   reached=true peak=250 fights=8491 rebirths=0 gold=4006791 dps=857133 research=- ms=6141
 [LATE250] no research  seed 5   reached=true peak=250 fights=19248 rebirths=0 gold=8047229 dps=752396 research=- ms=14864
 [LATE250] no research  seed 6   reached=true peak=250 fights=46840 rebirths=0 gold=22982207 dps=710198 research=- ms=14990
+[LATE250] research on  seed 7   reached=true peak=250 fights=14659 rebirths=0 gold=11739192 dps=554690 research=150 ms=9866
+[LATE250] no research  seed 7   reached=true peak=250 fights=14811 rebirths=0 gold=6443566 dps=843927 research=- ms=10559
+[LATE250] research on  seed 8   reached=true peak=250 fights=14518 rebirths=0 gold=11527684 dps=836223 research=150 ms=3588
+[LATE250] no research  seed 8   reached=true peak=250 fights=11355 rebirths=0 gold=4938882 dps=845288 research=- ms=4740
+[LATE250] research on  seed 9   reached=true peak=250 fights=9867 rebirths=1 gold=4839483 dps=840632 research=150 ms=7876
+[LATE250] no research  seed 9   reached=true peak=250 fights=8291 rebirths=1 gold=2716036 dps=749345 research=- ms=6962
+[LATE250] research on  seed 10  reached=true peak=250 fights=20455 rebirths=0 gold=11876284 dps=696506 research=150 ms=11510
+[LATE250] no research  seed 10  reached=true peak=250 fights=23648 rebirths=0 gold=8100347 dps=532069 research=- ms=10974
 ```
