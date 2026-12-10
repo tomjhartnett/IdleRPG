@@ -4824,7 +4824,7 @@
         "src/app/simulation/set-tokens.spec.ts",
         "docs/handoffs/fu-170.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "after": [
         "fu-111"
@@ -4835,7 +4835,7 @@
       ],
       "estimateMin": 20,
       "gated": false,
-      "notes": "Review rev_b371f3b44431 findings 1-2 (minor). Approved dec_ac4f2807. Lane w46/fu-170 in slot-6."
+      "notes": "Review rev_b371f3b44431 findings 1-2. Approved dec_ac4f2807. Done c8e19fd (fix round w46/fu-170-r2): doc quotes the sim 85; helper checks (repeat clear pays 0 tokens); MISMATCH marker. Specs 4/4; bite fails; eslint clean."
     },
     {
       "id": "fu-171",
@@ -4869,7 +4869,7 @@
         "docs/handoffs/fu-172.md",
         "docs/audit/2026-12/shots/fu-172-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "fix",
@@ -4877,7 +4877,7 @@
       ],
       "estimateMin": 30,
       "gated": false,
-      "notes": "From the w46 backlog sweep (docs/audit/2026-12/VERIFY.md, docs/perf/ONPUSH-PLAN.md, code check at de97e4b). Approved dec_81618607. Stop and report if the fix needs player-management.service.ts. Lane w46/fu-172 in slot-4."
+      "notes": "Approved dec_81618607. Done 29deb77: onLevelUp routes through checkUnlocks so unlock$ fires. Specs 136/136; bite fails the new spec; eslint clean. Shot: Bestiary new-dot + toast at L10."
     },
     {
       "id": "fu-173",
