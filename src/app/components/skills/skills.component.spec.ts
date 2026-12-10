@@ -55,6 +55,17 @@ describe('SkillsComponent', () => {
     expect(pms.spentSkillPoints()).toBeGreaterThan(spent);
   });
 
+  it('redraws the header from the 250ms timer with no change-detection pass (routed component case)', fakeAsync(() => {
+    fixture = TestBed.createComponent(SkillsComponent);
+    fixture.detectChanges();
+    const first = () => (fixture.nativeElement.querySelector('.skill-header strong') as HTMLElement).textContent;
+    pms.player.skillPoints = 7;
+    tick(300);
+    expect(first()).toBe('7');
+    fixture.destroy();
+    discardPeriodicTasks();
+  }));
+
   it('spends a point to raise a skill', () => {
     pms.player.skillPoints = 2;
     fixture.detectChanges();
