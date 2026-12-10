@@ -11,7 +11,7 @@ test('You Got an Item tutorial shows after the first prize on a clean save', asy
   // Close Combat Basics (Next through its steps until the item step or nothing is left).
   const item = tip.getByText('You Got an Item!');
   for (let i = 0; i < 6 && !(await item.isVisible()); i++) {
-    const next = page.getByRole('button', { name: /^\s*(Next|Got it!?|Finish|Done)\s*$/i }).first();
+    const next = page.getByRole('button', { name: /^\s*(Next|Got it!?|Finish|Done)\b/i }).first();
     if (await next.isVisible().catch(() => false)) await next.click();
     await page.waitForTimeout(1000);
   }
