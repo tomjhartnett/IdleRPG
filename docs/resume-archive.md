@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w44 gated, ready to merge (fu-168, fu-109); w45 next; 2026-12-10. (older)
+
+- **Main: master = 5065acf** (w43). Gate 28f18fa0 EXIT 0 at 5538eeb.
+- **wave/w44:** fu-168 merged 48d34cf (pregate + pretest:coverage run ng lint); fu-109 merged 97ff613 (smithPolicy, LATE_POLICY; weapon-first does not change whether smithing pays). Closed early (dec_d901e025). Review rev_ba64f45d0cd7 pass, score 91 (2 minor, fu-169). Gate b68937f71e2ed11972e3f23c6804fe32 EXIT 0 at 435d6ab. Card inb_43ec2aea.
+- **w45 then:** fu-169 (dec_b8af9aee), fu-110 and fu-111 sims (moved from w44), fu-160 parked.
+
 ## w43 on master (5065acf); wave/w44 running (fu-168 merged, fu-109 sim lane); 2026-12-10. (older)
 
 - **Main: master = 5065acf** (w43 fast_forward, pushed by the station). Gate 28f18fa0b542f6261c2fc49569a5afb8 EXIT 0 at 5538eeb (5065acf adds only the resume commit). w42: gate 4e5385a7 EXIT 0 at b3e4e3b.
