@@ -56,13 +56,13 @@ export function pickNextGoal(c: GoalContext, rotation = 0): NextGoal | null {
       </button>
     }`,
     styles: [`
-    .next-goal { display: inline-flex; align-items: center; gap: var(--spacing-xs); max-width: min(560px, 100%); min-width: 0; box-sizing: border-box; height: 32px;
+    .next-goal { display: inline-flex; align-items: center; gap: var(--spacing-xs); max-width: min(560px, 100%); min-width: 0; box-sizing: border-box; min-height: 32px;
       background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color);
       border-radius: var(--border-radius-sm); padding: 2px var(--spacing-sm); cursor: pointer; font-size: 13px; line-height: 1.2; }
     .next-goal:hover { background: var(--bg-hover); }
     .next-goal mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .next-goal mat-icon { flex: 0 0 16px; }
-    .goal-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`],
+    .goal-text { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; text-align: left; }`],
     standalone: false
 })
 export class NextGoalComponent implements OnInit, OnDestroy {

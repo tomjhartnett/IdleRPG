@@ -5,7 +5,7 @@
 .combat-display-container {
   position: relative;
   display: grid;
-  grid-template-rows: 242px 112px;
+  grid-template-rows: 242px minmax(112px, auto);
   gap: var(--spacing-sm);
   min-width: 0;
 }
@@ -177,7 +177,7 @@ app-floating-text { flex: none; margin-top: 4px; }
 
 /* Tall screens (1080p): a taller card and log, like master's 1920 layout; portraits stay 100x100 */
 @media (min-height: 900px) {
-  .combat-display-container { grid-template-rows: 280px 150px; }
+  .combat-display-container { grid-template-rows: 280px minmax(150px, auto); }
   .combat-container { height: 280px; }
 }
 
@@ -207,7 +207,7 @@ app-floating-text { display: flex; justify-content: center; }
   .combat-display-container:has(.gate-banner) .fx-banner { top: 42px; }
   /* fu-141: the gate banner is wider than the log column (442px at 1366) and covered both name heads and the top of the log, so while it shows
      the panel row moves down by 38px (34px banner + 4px gap): row 1 grows from 242px to 280px, the panel keeps its 242px. */
-  .combat-display-container:has(.gate-banner) { grid-template-rows: 280px 112px; }
+  .combat-display-container:has(.gate-banner) { grid-template-rows: 280px minmax(112px, auto); }
   .combat-display-container:has(.gate-banner) .combat-container { margin-top: 38px; }
   /* fu-141 review fix: each breakpoint keeps its own row 2; tall screens 280 + 38 / 150; narrow (auto rows) lets the margin make room */
   @media (min-height: 900px) { .combat-display-container:has(.gate-banner) { grid-template-rows: 318px 150px; } }

@@ -224,6 +224,11 @@
   border-color: var(--border-color);
 }
 
+/* fu-182: disabled unlock buttons keep AA text contrast and say how much XP is missing */
+.unlock-btn:disabled,
+.unlock-tier-btn:disabled { opacity: 1; color: var(--text-secondary); }
+.xp-need { margin: 4px 0 0; font-size: 12px; color: var(--text-secondary); text-align: center; }
+
 .path-xp-bar {
   background: var(--bg-secondary);
   padding: var(--spacing-md);

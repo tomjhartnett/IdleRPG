@@ -73,6 +73,9 @@
         <button class="upgrade-btn" [disabled]="pv.affordableMax < 1" [title]="pv.affordableMax < 1 ? pv.reason1 : ''" (click)="buy('max')">
           Max ({{ pv.affordableMax }} {{ pv.affordableMax === 1 ? 'level' : 'levels' }})
         </button>
+        @if (pv.affordable10 < 10 && pv.reason10 && pv.reason10 !== pv.reason1) {
+          <p class="reason">x10: {{ pv.reason10 }}</p>
+        }
         @if (pv.reason1) {
           <p class="reason">{{ pv.reason1 }}</p>
         }

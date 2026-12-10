@@ -77,6 +77,9 @@
             [disabled]="p.tierIndex >= 3 || availableXP < p.xpToNext">
             {{ p.tierIndex >= 3 ? 'Maxed' : 'Unlock Next (' + (p.xpToNext | compactNumber:1:true) + ' XP)' }}
           </button>
+          @if (p.tierIndex < 3 && availableXP < p.xpToNext) {
+            <p class="xp-need">Need {{ p.xpToNext - availableXP | compactNumber:1:true }} more XP</p>
+          }
         </div>
     }
   </div>

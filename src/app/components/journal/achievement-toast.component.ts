@@ -20,9 +20,9 @@ import { Achievement } from '../../models/achievement.model';
       }
     </div>`,
     styles: [`
-    .toast-stack { position: fixed; bottom: 12px; left: 530px; width: 300px; max-width: calc(100vw - 24px); z-index: 10000; display: flex; flex-direction: column; gap: 4px; }
+    .toast-stack { pointer-events: none; position: fixed; bottom: 12px; left: 530px; width: 300px; max-width: calc(100vw - 24px); z-index: 10000; display: flex; flex-direction: column; gap: 4px; }
     @media (max-width: 1100px) { .toast-stack { left: auto; right: 12px; width: 260px; } }
-    .toast { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border: 2px solid var(--legendary);
+    .toast { pointer-events: none; opacity: 0.94; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border: 2px solid var(--legendary);
       border-radius: var(--border-radius); padding: 4px var(--spacing-md); width: 100%; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--text-primary); }
     .t-head { color: var(--legendary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .t-name { font-weight: 700; } .t-sub { font-size: 12px; color: var(--text-secondary); }`],
