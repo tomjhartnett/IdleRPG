@@ -1,8 +1,14 @@
 import { trackByName, stableList } from '../track-by';
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener, HostBinding, ChangeDetectionStrategy } from '@angular/core';
-import { Item } from '../../models/item.model';
+import { DefensiveItem, Item, Weapon } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
+
+/** Armor value of any defensive item (armor pieces and shields); 0 for anything else. */
+const armorOf = (i: Item | null | undefined): number => (i instanceof DefensiveItem ? i.armor : 0) || 0;
+/** Damage range of a weapon; 0-0 for anything else. */
+const damageOf = (i: Item | null | undefined): { min: number, max: number } =>
+  i instanceof Weapon ? { min: i.minDamage || 0, max: i.maxDamage || 0 } : { min: 0, max: 0 };
 
 @Component({
     selector: 'app-player-info-panel',
@@ -118,26 +124,24 @@ export class PlayerInfoPanelComponent implements OnChanges {
 
   getArmorDiff(): number | null {
     if (!this.rewardItem || !this.rewardEquivalent) return null;
-    const newArmor = (this.rewardItem as any).armor || 0;
-    const currentArmor = (this.rewardEquivalent as any).armor || 0;
+    const newArmor = armorOf(this.rewardItem);
+    const currentArmor = armorOf(this.rewardEquivalent);
     if (newArmor === 0 && currentArmor === 0) return null;
     return newArmor - currentArmor;
   }
 
   getNewArmor(): number {
-    return (this.rewardItem as any)?.armor || 0;
+    return armorOf(this.rewardItem);
   }
 
   getCurrentArmor(): number {
-    return (this.rewardEquivalent as any)?.armor || 0;
+    return armorOf(this.rewardEquivalent);
   }
 
   getDamageDiff(): number | null {
     if (!this.rewardItem || !this.rewardEquivalent) return null;
-    const newMin = (this.rewardItem as any).minDamage || 0;
-    const newMax = (this.rewardItem as any).maxDamage || 0;
-    const currentMin = (this.rewardEquivalent as any).minDamage || 0;
-    const currentMax = (this.rewardEquivalent as any).maxDamage || 0;
+    const { min: newMin, max: newMax } = damageOf(this.rewardItem);
+    const { min: currentMin, max: currentMax } = damageOf(this.rewardEquivalent);
     if (newMin === 0 && newMax === 0 && currentMin === 0 && currentMax === 0) return null;
     const newAvg = (newMin + newMax) / 2;
     const currentAvg = (currentMin + currentMax) / 2;
@@ -146,15 +150,13 @@ export class PlayerInfoPanelComponent implements OnChanges {
 
   getNewDamage(): string {
     if (!this.rewardItem) return '0';
-    const min = (this.rewardItem as any).minDamage || 0;
-    const max = (this.rewardItem as any).maxDamage || 0;
+    const { min, max } = damageOf(this.rewardItem);
     return `${min}-${max}`;
   }
 
   getCurrentDamage(): string {
     if (!this.rewardEquivalent) return '0';
-    const min = (this.rewardEquivalent as any).minDamage || 0;
-    const max = (this.rewardEquivalent as any).maxDamage || 0;
+    const { min, max } = damageOf(this.rewardEquivalent);
     return `${min}-${max}`;
   }
 

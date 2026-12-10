@@ -97,6 +97,16 @@ describe('PlayerStatsComponent', () => {
     expect(component.skillNote).toBe('+1 skill point');
   });
 
+  describe('dps (fu-171)', () => {
+    it('uses the average hit over the attack speed, like the engine', () => {
+      // (9 + 18) / 2 / 0.87 = 15.517...
+      expect(component.dps({ minDmg: 9, maxDmg: 18, attSpd: 0.87 })).toBe('15.52');
+    });
+    it('shows a dash for a zero attack speed', () => {
+      expect(component.dps({ minDmg: 9, maxDmg: 18, attSpd: 0 })).toBe('—');
+    });
+  });
+
   describe('reforge bar visibility', () => {
     it('is hidden at a low level with no stars, even when the weapon could be upgraded', () => {
       mockPlayer.level = 3;
