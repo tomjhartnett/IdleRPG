@@ -4852,7 +4852,8 @@
         "src/app/components/player-stats/player-stats.component.ts",
         "src/app/components/player-stats/player-stats.component.spec.ts",
         "docs/handoffs/fu-171.md",
-        "docs/audit/2026-12/shots/fu-171-*"
+        "docs/audit/2026-12/shots/fu-171-*",
+        "docs/handoffs/fu-179.md"
       ],
       "status": "done",
       "proposedBy": "pm",
@@ -4915,7 +4916,9 @@
       "owns": [
         "src/app/components/relic-page/",
         "docs/handoffs/fu-174.md",
-        "docs/audit/2026-12/shots/fu-174-*"
+        "docs/audit/2026-12/shots/fu-174-*",
+        "docs/handoffs/fu-175.md",
+        "docs/audit/2026-12/shots/fu-175-*"
       ],
       "status": "done",
       "proposedBy": "pm",
@@ -4953,7 +4956,9 @@
       "owns": [
         "src/app/components/item-filter/",
         "docs/handoffs/fu-176.md",
-        "docs/audit/2026-12/shots/fu-176-*"
+        "docs/audit/2026-12/shots/fu-176-*",
+        "docs/handoffs/fu-177.md",
+        "docs/audit/2026-12/shots/fu-177-*"
       ],
       "status": "done",
       "proposedBy": "pm",
@@ -4990,7 +4995,8 @@
       "title": "Smithing template repeats method calls: compute once per selection",
       "owns": [
         "src/app/components/smithing/",
-        "docs/handoffs/fu-178.md"
+        "docs/handoffs/fu-178.md",
+        "docs/handoffs/fu-180.md"
       ],
       "status": "done",
       "proposedBy": "pm",
