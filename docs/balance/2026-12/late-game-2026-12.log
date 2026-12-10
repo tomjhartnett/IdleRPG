@@ -18,4 +18,17 @@ NOTE: seeds 3,4 with "no smithing,neither" ended with no result lines; full pair
 [LATE] no smithing  seed 3   reached=false peak=75 fights=600000 rebirths=0 gold=68143556 dps=2788 reinf=- research=- ms=173026
 [LATE] no smithing  seed 4   reached=false peak=100 fights=600000 rebirths=0 gold=109734304 dps=3829 reinf=- research=- ms=206990
 [LATE] neither      seed 3   reached=false peak=75 fights=600000 rebirths=0 gold=68143556 dps=2788 reinf=- research=- ms=233881
-NOTE (fu-109, 2026-12-10): seeds 3,4 without smithing hit the 600000-fight cap (no disconnect with BALANCE_REPORT=1, single seed, 3-4 min each). Pending: neither seed 4; seeds 5-10 all four configs; new weapon-first runs.
+NOTE (fu-109, 2026-12-10): seeds 3,4 without smithing hit the 600000-fight cap (no disconnect with BALANCE_REPORT=1, single seed, 3-4 min each). Pending: neither seed 4; seeds 5-10 all four configs; new weapon-first runs
+NOTE (fu-109 trimmed set, LATE_POLICY env added): lines below name the smith policy. Spread = old default.
+[LATE][spread] both on      seed 5   reached=true peak=150 fights=2711 rebirths=0 gold=657606 dps=43962 reinf=50 research=150 ms=1242
+[LATE][spread] both on      seed 6   reached=true peak=150 fights=4667 rebirths=0 gold=1174822 dps=25997 reinf=50 research=150 ms=2958
+[LATE][spread] no smithing  seed 5   reached=true peak=150 fights=1307 rebirths=0 gold=330098 dps=8465 reinf=- research=150 ms=1852
+[LATE][spread] no smithing  seed 6   reached=true peak=150 fights=22019 rebirths=0 gold=5749611 dps=15871 reinf=- research=150 ms=12044
+[LATE][weapon-first] both on      seed 1   reached=true peak=150 fights=4158 rebirths=0 gold=500225 dps=54231 reinf=50 research=150 ms=2112
+[LATE][weapon-first] both on      seed 2   reached=true peak=150 fights=7543 rebirths=0 gold=1432236 dps=70744 reinf=50 research=150 ms=4222
+[LATE][weapon-first] both on      seed 3   reached=true peak=150 fights=631 rebirths=0 gold=158942 dps=47877 reinf=50 research=150 ms=633
+[LATE][weapon-first] both on      seed 4   reached=true peak=150 fights=2252 rebirths=0 gold=465246 dps=38752 reinf=50 research=150 ms=2044
+[LATE][weapon-first] both on      seed 5   reached=true peak=150 fights=2018 rebirths=0 gold=304121 dps=13446 reinf=50 research=150 ms=1997
+[LATE][weapon-first] both on      seed 6   reached=true peak=150 fights=2141 rebirths=0 gold=446286 dps=33391 reinf=50 research=150 ms=1635
+[LATE][weapon-first] no smithing  seed 2   reached=true peak=150 fights=2108 rebirths=0 gold=300283 dps=27123 reinf=- research=150 ms=2118
+NOTE: weapon-first no smithing seeds 1,3-6 NOT run: the policy only acts when smithing is spent, so no-smithing is identical to spread (seed 2 check matches the spread line exactly)..

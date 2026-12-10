@@ -34,7 +34,8 @@ module.exports = function (config) {
       args: [
         ...(balanceReport ? ["--balance-report"] : []),
         ...(process.env.LATE_SEEDS ? ["--late-seeds=" + process.env.LATE_SEEDS] : []),
-        ...(process.env.LATE_VARIANTS ? ["--late-variants=" + process.env.LATE_VARIANTS] : [])
+        ...(process.env.LATE_VARIANTS ? ["--late-variants=" + process.env.LATE_VARIANTS] : []),
+        ...(process.env.LATE_POLICY ? ["--late-policy=" + process.env.LATE_POLICY] : [])
       ],
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },
