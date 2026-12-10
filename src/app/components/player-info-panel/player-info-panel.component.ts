@@ -4,20 +4,27 @@ import { Item } from '../../models/item.model';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
 
+/** Raw item fields that a save-loaded plain object may carry instead of the class getters. */
+interface RawItemFields {
+  armor?: unknown; _armor?: unknown;
+  minDamage?: unknown; maxDamage?: unknown; _minDamage?: unknown; _maxDamage?: unknown;
+  powerMultiplier?: unknown;
+}
+const rawOf = (i: Item | null | undefined): RawItemFields | null => (i ? (i as unknown as RawItemFields) : null);
 const num = (v: unknown): v is number => typeof v === 'number' && !isNaN(v);
 /**
  * Armor value of any defensive item (armor pieces and shields); 0 for anything else. Field-based, not
  * instanceof: an item loaded from a save can be a plain object with only the raw fields.
  */
 const armorOf = (i: Item | null | undefined): number => {
-  const a = i as any;
+  const a = rawOf(i);
   if (!a) return 0;
   if (num(a.armor)) return a.armor;
   return num(a._armor) ? Math.ceil(a._armor * (num(a.powerMultiplier) ? a.powerMultiplier : 1)) : 0;
 };
 /** Damage range of a weapon (getters or raw fields); 0-0 for anything else. */
 const damageOf = (i: Item | null | undefined): { min: number, max: number } => {
-  const a = i as any;
+  const a = rawOf(i);
   if (!a) return { min: 0, max: 0 };
   const m = num(a.powerMultiplier) ? a.powerMultiplier : 1;
   const min = num(a.minDamage) ? a.minDamage : num(a._minDamage) ? Math.ceil(a._minDamage * m) : 0;
