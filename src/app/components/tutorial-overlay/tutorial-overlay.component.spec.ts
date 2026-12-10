@@ -597,6 +597,29 @@ describe('TutorialOverlayComponent step flow', () => {
         expect(c.top + c.height).toBe(cmp.tooltipPosition.top);
       }));
 
+      it('clears the connector when the card docks off-page (fu-164 review)', fakeAsync(() => {
+        setup(() => 400);
+        addDescription();
+        place();
+        expect(cmp.connector).not.toBeNull();
+        (cmp as any).offPage = { id: 'other', label: 'Other' };
+        place();
+        expect(cmp.connector).toBeNull();
+      }));
+
+      it('clears the connector when the step changes to one with no target (fu-164 review)', fakeAsync(() => {
+        setup(() => 400);
+        addDescription();
+        place();
+        expect(cmp.connector).not.toBeNull();
+        const t = makeTutorial();
+        t.steps.push({ ...t.steps[0], targetElement: undefined } as any);
+        tutorial$.next(t);
+        index$.next(1);
+        tick(1);
+        expect(cmp.connector).toBeNull();
+      }));
+
       it('drops the compact class at once on the next step, so it is not placed with the compact height (fu-158)', fakeAsync(() => {
         setup(() => 200);
         expect(cmp.compact).toBeTrue();

@@ -65,7 +65,7 @@
 
 .pointer-arrow {
   position: fixed;
-  font-size: 32px;
+  /* font-size is bound from the component's arrowSize (one source, shared with the connector maths) */
   color: var(--primary);
   z-index: var(--z-tutorial-popup);
   animation: bounce 1s ease-in-out infinite;

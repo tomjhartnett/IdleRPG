@@ -38,8 +38,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private static readonly RETRY_MAX_MS = 3000;
   /** fu-155: air between a header card's bottom edge and the first relic row (it was 1px). */
   private static readonly RELIC_ROW_GAP = 12;
-  /** Glyph size of the pointer arrow (.pointer-arrow font-size). */
-  private static readonly ARROW_SIZE = 32;
+  /** Glyph size of the pointer arrow: the single source, bound to the arrow's font-size in the template. */
+  readonly arrowSize = 32;
   /** fu-158: header bottom assumed for the docked off-page card when no header is on the page. */
   private static readonly DOCK_FALLBACK_TOP = 56;
   /** fu-158: the card is drawn tighter when a header card cannot otherwise leave a gap above the relic row. */
@@ -473,6 +473,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   }
 
   private calculateTooltipPosition(): void {
+    // fu-164 (review): only the one path below that sets it draws a connector; every other path (off-page dock, early return) has none.
+    this.connector = null;
     const vp = { width: window.innerWidth, height: window.innerHeight };
     // fu-138 round 4: layout size (offset*), not getBoundingClientRect, which shrinks while the card scales in.
     const measured = this.tooltipEl ? { width: this.tooltipEl.offsetWidth, height: this.tooltipEl.offsetHeight } : null;
@@ -562,9 +564,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     }
 
     // fu-164: a card pushed below its arrow (the description sits between) gets a line from the arrow down to its top edge.
-    this.connector = null;
     if (s && p.side === 'bottom') {
-      const top = this.arrowPosition.top + TutorialOverlayComponent.ARROW_SIZE;
+      const top = this.arrowPosition.top + this.arrowSize;
       if (p.top - top > 4) this.connector = { top, left: this.arrowPosition.left, height: p.top - top };
     }
 
