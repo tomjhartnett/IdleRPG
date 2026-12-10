@@ -4724,6 +4724,28 @@
       "estimateMin": 15,
       "gated": false,
       "notes": "Folded into fu-164 as its fix round (Jarvis; branch w42/fu-164-r2). Review rev_35a5f51d569a finding 3 (minor); finding 4 needs no change."
+    },
+    {
+      "id": "fu-167",
+      "waveId": "w43",
+      "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w42 re-review: a tutorial overlay spec hard-codes the arrow size (32) instead of reading arrowSize",
+      "owns": [
+        "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts",
+        "docs/handoffs/fu-167.md"
+      ],
+      "status": "proposed",
+      "proposedBy": "pm",
+      "after": [
+        "fu-164"
+      ],
+      "tags": [
+        "tech-debt",
+        "test"
+      ],
+      "estimateMin": 10,
+      "gated": false,
+      "notes": "Review rev_0b472c4e1dd0 finding 1 (minor)."
     }
   ]
 }
