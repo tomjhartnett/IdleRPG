@@ -836,7 +836,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       beforeEach(() => {
         header = document.createElement('app-header');
         header.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:64px;display:block';
-        header.innerHTML = '<nav><button aria-label="Relics" style="position:absolute;left:600px;top:8px;width:80px;height:48px">Relics</button></nav>';
+        header.innerHTML = '<nav><button aria-label="Relics" style="position:absolute;left:200px;top:8px;width:80px;height:48px">Relics</button></nav>';
         document.body.appendChild(header);
         navBtn = header.querySelector('button') as HTMLElement;
       });
@@ -849,7 +849,8 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
         await settle();
         fx.detectChanges();
       };
-      const ringed = () => navBtn.classList.contains('tutorial-nav-hint');
+      const maxLeftFor = (card: HTMLElement) => window.innerWidth - card.offsetWidth - 8;
+      const ringed = () =>navBtn.classList.contains('tutorial-nav-hint');
 
       it('rings the step page\'s header button while off-page, and removes it when the target returns', async () => {
         await goOffPage();
@@ -883,7 +884,8 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       it('anchors the card under the ringed button with the arrow on it, 12px under the header, inside the viewport', async () => {
         await goOffPage();
         const card = fx.nativeElement.querySelector('.tutorial-tooltip') as HTMLElement;
-        const cx = 600 + 40;
+        const cx = 200 + 40;
+        expect(maxLeftFor(card)).toBeGreaterThan(cx - 48); // the clamp must not hide the offset
         const maxLeft = window.innerWidth - card.offsetWidth - 8;
         const expectedLeft = Math.min(Math.max(cx - 48, 8), Math.max(8, maxLeft));
         const cmp2 = fx.componentInstance;
@@ -946,7 +948,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     expect(seen).toEqual(['SKIP', 'Next →', 'Skip Tutorial', 'Skip All', 'SKIP', 'Next →']);
   });
 
-  it('Escape, Shift+Escape and Enter stand down while another aria-modal dialog is open (fu-154)', () => {
+  it('Escape, Shift+Escape and Enter stand down while another aria-modal dialog is open (fu-154)', async () => {
     open(2);
     const dlg = document.createElement('div');
     dlg.setAttribute('aria-modal', 'true');
@@ -964,6 +966,8 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     } finally {
       dlg.remove();
     }
+    // The watcher stamps the close; a keydown made after that stamp is the page's own, not the dialog's.
+    await new Promise(r => setTimeout(r, 20));
     press('Enter');
     expect(service.nextStep).toHaveBeenCalled();
   });
