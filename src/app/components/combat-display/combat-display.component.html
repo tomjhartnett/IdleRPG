@@ -31,7 +31,7 @@
       <div class="skill-slot"><app-skill-bar></app-skill-bar></div>
     </div>
 
-    <div class="combat-section log-section">
+    <div class="combat-section log-section" [class.defeated]="recovering">
       @if (recovering) {
         <div class="recovering-overlay">
           <img src="assets/gen/ui/ui_rest.webp" alt="" width="48" height="48">

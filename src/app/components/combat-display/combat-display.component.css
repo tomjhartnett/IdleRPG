@@ -143,8 +143,8 @@ app-floating-text { flex: none; margin-top: 4px; }
   color: #f1f5f9;
   font-weight: 700;
 }
-/* The log sits after the overlay in the DOM; hide it while the overlay covers it. */
-.recovering-overlay ~ .combat-log { visibility: hidden; }
+/* Hide the log while the overlay covers it; keyed on a class so DOM order does not matter. */
+.log-section.defeated .combat-log { visibility: hidden; }
 .recovering-overlay img { width: 48px; height: 48px; object-fit: contain; }
 .countdown { font-size: 28px; color: var(--accent-light); }
 

@@ -159,4 +159,43 @@ describe('CombatDisplayComponent', () => {
       });
     }
   });
+
+  describe('defeat overlay backdrop', () => {
+    const attached = (fn: () => void) => {
+      document.body.appendChild(el());
+      try { fn(); } finally { el().remove(); }
+    };
+
+    it('defeated: overlay has a solid backdrop and the log is hidden', () => {
+      c.phase = 'recovering'; c.recoveryRemaining = 2;
+      fixture.detectChanges();
+      attached(() => {
+        const overlay = el().querySelector('.recovering-overlay') as HTMLElement;
+        expect(overlay).not.toBeNull();
+        expect(getComputedStyle(overlay).backgroundColor).toBe('rgb(15, 23, 42)');
+        expect(el().querySelector('.log-section')!.classList).toContain('defeated');
+        expect(getComputedStyle(el().querySelector('.combat-log')!).visibility).toBe('hidden');
+      });
+    });
+
+    it('defeated: the log is hidden even when it precedes the overlay in the DOM', () => {
+      c.phase = 'recovering'; c.recoveryRemaining = 2;
+      fixture.detectChanges();
+      const section = el().querySelector('.log-section')!;
+      section.appendChild(el().querySelector('.recovering-overlay')!);
+      attached(() => {
+        expect(getComputedStyle(el().querySelector('.combat-log')!).visibility).toBe('hidden');
+      });
+    });
+
+    it('normal: no overlay and the log is visible', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      attached(() => {
+        expect(el().querySelector('.recovering-overlay')).toBeNull();
+        expect(el().querySelector('.log-section')!.classList).not.toContain('defeated');
+        expect(getComputedStyle(el().querySelector('.combat-log')!).visibility).toBe('visible');
+      });
+    });
+  });
 });
