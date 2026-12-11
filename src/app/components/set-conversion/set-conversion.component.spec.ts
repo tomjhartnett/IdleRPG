@@ -174,6 +174,24 @@ describe('SetConversionComponent', () => {
     });
   });
 
+  describe('collected pieces count', () => {
+    it('is computed once per set per redraw and the rendered counts match', () => {
+      const hostFixture = TestBed.createComponent(StaleCheckHostComponent);
+      const spy = spyOn(SetConversionComponent.prototype, 'getCollectedPiecesCount').and.returnValue(1);
+      hostFixture.detectChanges();
+      const el: HTMLElement = hostFixture.nativeElement;
+      const sets = component.getSets();
+      expect(spy.calls.count()).toBe(sets.length);
+      const sections = Array.from(el.querySelectorAll('.set-section'));
+      expect(sections.length).toBe(sets.length);
+      sections.forEach((sec, i) => {
+        expect(sec.querySelectorAll('.pip.on').length).toBe(1);
+        expect(sec.querySelector('.pips')!.getAttribute('aria-label')).toBe('1 of ' + sets[i].slots.length + ' pieces collected');
+        expect(sec.textContent).toContain('Collected: 1 / ' + sets[i].slots.length);
+      });
+    });
+  });
+
   describe('keyboard on set headers', () => {
     ['Enter', ' '].forEach(key => {
       it((key === ' ' ? 'Space' : key) + ' on a set header toggles it', () => {

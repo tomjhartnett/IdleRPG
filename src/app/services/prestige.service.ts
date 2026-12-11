@@ -204,7 +204,9 @@ function createPaths(): PrestigePath[] {
 export class PrestigeService {
   /** Feature gate. Outside Angular DI (plain `new` in specs) there is no gate, so the feature counts as unlocked. */
   private readonly featureUnlock: FeatureUnlockService | null = (() => {
-    try { return inject(FeatureUnlockService); } catch { return null; }
+    // Only "no injection context" (plain `new`) is expected; any other error is real and propagates.
+    try { return inject(FeatureUnlockService, { optional: true }); }
+    catch (e) { if (/NG0203/.test(String(e))) return null; throw e; }
   })();
   get paragonUnlocked(): boolean { return !this.featureUnlock || this.featureUnlock.isUnlocked('paragon'); }
   get paragonUnlockLevel(): number { return this.featureUnlock?.getUnlockLevel('paragon') ?? 0; }
