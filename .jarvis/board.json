@@ -5604,22 +5604,22 @@
       "id": "fu-224", "waveId": "w55", "goalId": "g-backlog-dec",
       "title": "UI polish from the w53 walk (2 MEDs): advice card body clipped by its 180px cap, and long monster names cut off at 1366",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-224.md", "docs/audit/2026-12/shots/fu-224-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-222", "fu-221"],
-      "notes": "Approved dec_f0f6223e (w55). CSS only (wrap or resize, no tooltip markup). Folded: fu-226 (dec_4a57d1ba, floats over HP text 74%), fu-229 (dec_6346b16f, defeat Recent drops 886px one-row box). Walk: portraits, names, HP text at speed 2; no large blank in Recent drops on defeat; Risk Policy in view; 1366/1920."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-222", "fu-221"],
+      "notes": "Approved dec_f0f6223e (w55). CSS only (wrap or resize, no tooltip markup). Folded: fu-226 (dec_4a57d1ba, floats over HP text 74%), fu-229 (dec_6346b16f, defeat Recent drops 886px one-row box). Walk: portraits, names, HP text at speed 2; no large blank in Recent drops on defeat; Risk Policy in view; 1366/1920. Merged 06eff10 (7ce7adf): advice two columns, 199px, no clip; names wrap; floats HP text 125/160->0 (now cross mana bar and Level line); defeat drops 886->60px; 51/51; lint."
     },
     {
       "id": "fu-227", "waveId": "w55", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w54 review: 3 minor findings (no spec for the fu-222 defeat-panel rules; fu-223 handoff still says NOT run; fu-222 shots show the recovered frame)",
       "owns": ["src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-223.md", "docs/handoffs/fu-227.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-222", "fu-223"],
-      "notes": "Approved dec_f842fad2 (w55). rev_d24915fb7a00 -2 (spec for the fu-222 :has rules, with bite) and -3 (fu-223 handoff stale); -1 covered by the w54 walk defeat shots."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-222", "fu-223"],
+      "notes": "Approved dec_f842fad2 (w55). rev_d24915fb7a00 -2 (spec for the fu-222 :has rules, with bite) and -3 (fu-223 handoff stale); -1 covered by the w54 walk defeat shots. Merged 9d5cd33 (d9c6f67): bite 1 FAILED; 12/12; lint."
     },
     {
       "id": "fu-228", "waveId": "w55", "goalId": "g-backlog-dec",
       "title": "Bug from the w54 walk (MED): the loot feed can crash on an item with no rarity (36 console errors in one 1920 run)",
       "owns": ["src/app/components/loot-feed/loot-feed.component.ts", "src/app/components/loot-feed/loot-feed.component.spec.ts", "docs/handoffs/fu-228.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "tests"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_6346b16f (w55). Guard the rarity lookup (loot-feed.component.ts:50) with a spec that fails without it; if the cause of a missing rarity lies outside owns (save data, generator), report it, do not widen. Pre-existing (untouched since fu-97)."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "tests"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_6346b16f (w55). Guard the rarity lookup (loot-feed.component.ts:50) with a spec that fails without it; if the cause of a missing rarity lies outside owns (save data, generator), report it, do not widen. Pre-existing (untouched since fu-97). Merged 99aa4d1: rarity falls back to Common; bite 1 FAILED; 8/8; lint. Root cause not found (generator and loot-router read)."
     },
     {
       "id": "fu-229", "waveId": "w55", "goalId": "g-backlog-dec",
