@@ -5130,7 +5130,7 @@
         "docs/handoffs/fu-183.md",
         "docs/audit/2026-12/shots/fu-183-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "ui",
@@ -5153,7 +5153,7 @@
         "docs/handoffs/fu-184.md",
         "docs/audit/2026-12/shots/fu-184-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "fix"
@@ -5173,7 +5173,7 @@
         "docs/handoffs/fu-185.md",
         "docs/audit/2026-12/shots/fu-185-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "ui"
@@ -5195,7 +5195,7 @@
         "docs/handoffs/fu-186.md",
         "docs/audit/2026-12/shots/fu-186-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "ui"
@@ -5216,7 +5216,7 @@
         "docs/handoffs/fu-187.md",
         "docs/audit/2026-12/shots/fu-187-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "perf"
@@ -5237,7 +5237,7 @@
         "docs/handoffs/fu-188.md",
         "docs/audit/2026-12/shots/fu-188-*"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "perf"
@@ -5256,7 +5256,7 @@
         "src/app/components/encounter-panel/encounter-panel.component.spec.ts",
         "docs/handoffs/fu-189.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tests"
@@ -5275,7 +5275,7 @@
         "src/app/components/player-info-panel/player-info-panel.component.spec.ts",
         "docs/handoffs/fu-190.md"
       ],
-      "status": "running",
+      "status": "done",
       "proposedBy": "pm",
       "tags": [
         "tech-debt"
