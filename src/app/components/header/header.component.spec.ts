@@ -270,6 +270,8 @@ describe('HeaderComponent', () => {
     let right = '';
     const walk = (rules: CSSRuleList) => {
       Array.from(rules).forEach(r => {
+        // Skip @media blocks: Karma's narrow window must not let a media rule stand in for the base desktop rule.
+        if (r instanceof CSSMediaRule) { return; }
         const sr = r as CSSStyleRule;
         // Emulated encapsulation adds [_ngcontent-xxx] to each compound selector: strip it, and keep the LAST rule that sets top.
         const sel = (sr.selectorText || '').replace(/\[_ng[a-z]+-[a-z0-9-]+\]/g, '').trim();

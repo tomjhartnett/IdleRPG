@@ -199,6 +199,42 @@ describe('CombatDisplayComponent', () => {
     });
   });
 
+  describe('floating numbers (fu-221 r2)', () => {
+    // Reads the stylesheet rules (Karma's viewport is narrow): numbers start under the portrait and drift down.
+    it('the float rule starts at top 100% with the fu221-float-down animation, whose keyframes end translated downward', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      let top = '';
+      let anim = '';
+      let keyframesTo = '';
+      const strip = (s: string) => s.replace(/\[_ng[a-z]+-[a-z0-9-]+\]/g, '').replace(/\s+/g, ' ').trim();
+      const walk = (rules: CSSRuleList) => {
+        Array.from(rules).forEach(r => {
+          if (r instanceof CSSKeyframesRule) {
+            if (r.name === 'fu221-float-down') {
+              const to = Array.from(r.cssRules).find(k => (k as CSSKeyframeRule).keyText === '100%' || (k as CSSKeyframeRule).keyText === 'to') as CSSKeyframeRule | undefined;
+              keyframesTo = to ? to.style.transform : '';
+            }
+            return;
+          }
+          const sr = r as CSSStyleRule;
+          if (sr.selectorText && strip(sr.selectorText).endsWith('app-floating-text .fx-wrap .float') && sr.style.top) {
+            top = sr.style.top;
+            anim = sr.style.animationName;
+          }
+          const nested = (r as CSSGroupingRule).cssRules;
+          if (nested) { walk(nested); }
+        });
+      };
+      Array.from(document.styleSheets).forEach(s => { try { walk(s.cssRules); } catch { /* cross-origin sheet */ } });
+      expect(top).withContext('float rule found').toBe('100%');
+      expect(anim).toBe('fu221-float-down');
+      const m = /translate\(\s*-50%\s*,\s*([\d.]+)px\s*\)/.exec(keyframesTo);
+      expect(m).withContext('keyframes end transform ' + keyframesTo).not.toBeNull();
+      expect(parseFloat(m![1])).toBeGreaterThan(0);
+    });
+  });
+
   describe('layout rows (fu-216)', () => {
     // Reads the stylesheet rules, not computed style: the Karma viewport (<= 1100px wide) always picks the
     // `auto auto` media rule, so computed style never sees the base or min-height: 900px rules under test.
