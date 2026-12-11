@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, discardPeriodicTasks } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { SmithingComponent } from './smithing.component';
@@ -169,7 +169,9 @@ describe('SmithingComponent', () => {
     const lines = () => Array.from(fixture.nativeElement.querySelectorAll('p.reason') as NodeListOf<HTMLElement>).map(e => e.textContent!.trim());
     expect(lines().some(l => l.includes('more gold'))).toBeTrue();
     gold = 1e12;
-    tick(250);
+    // The fixture was created in beforeEach outside fakeAsync, so the interval runs on real time and tick()
+    // cannot fire it. Drive the ngDoCheck path instead: a change-detection pass notices the new gold.
+    fixture.detectChanges();
     expect(lines().some(l => l.includes('more gold'))).toBeFalse();
     fixture.destroy();
     discardPeriodicTasks();
