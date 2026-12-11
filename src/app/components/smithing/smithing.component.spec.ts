@@ -68,8 +68,9 @@ describe('SmithingComponent', () => {
     expect(audio.cue).toHaveBeenCalledWith('purchase');
   });
 
+  const makeItem = (slot: string, reinforceLevel = 0) => ({ name: slot, slot, level: 5, reinforceLevel, stats: [] }) as any;
+
   describe('preview view model', () => {
-    const makeItem = (slot: string, reinforceLevel = 0) => ({ name: slot, slot, level: 5, reinforceLevel, stats: [] }) as any;
 
     beforeEach(() => {
       spyOn(component, 'getDpsIncrease').and.returnValue(0);
