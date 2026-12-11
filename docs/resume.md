@@ -3,7 +3,12 @@
 Read this first. Project: IdleRPG (Angular 22 on master since w23). Main branch: `master`; the main checkout stays on it (owner, 21 Oct).
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun; since dc-9 its `pretest` runs `ng lint` first), run only via run_gate in a slot worktree whose node_modules match the commit (gate does not install).
 
-## w55 gated (044249a7 EXIT 0 at bce688c), re-walked, ready-to-merge; merge order w51 (inb_4881e2eb, owner) -> w52 -> w53 -> w54 -> w55. 2026-12-11. START HERE
+## w56 gated (e02414fa EXIT 0 at 627ec15), walk pending; merge order w51 (inb_4881e2eb, owner) -> w52 -> w53 -> w54 -> w55 -> w56; w57 next. 2026-12-11. START HERE
+
+- **wave/w56 (slot-1, board slot):** cut from wave/w55 bb643f1. Merged: fu-231 9da9720 (newest float only per portrait; encounter panel height auto at 1920; item filter 82->64 px at 1366; keeps re-measured, no regression; lint; 52/52, result in fu-231.md). Review rev_e3efba76e958 pass 77 (minors -> fu-232, w57, dec_5c2f819b). **Gate: e02414faa27eb88f174c615dc909d592 EXIT 0 at 627ec15.** Walk (parked w56/fu-231-walk, slot-4) not yet run (lag holds); it also measures whether the encounter panel jumps in height between fight states (fixed box before fu-231); report jump numbers to Jarvis if found.
+- **w57 (cut from this commit):** fu-232 (specs for the fu-231 rules with bites + the stale encounter-panel comment in combat-page css, comment only; dec_5c2f819b).
+
+## Earlier in this session (w55)
 
 - **wave/w55 (slot-1, board slot), tip = this resume commit:** cut from wave/w54 aff553b. Merged: fu-228 99aa4d1 (loot-feed rarity fallback; bite 1 FAILED; 8/8; root cause not found), fu-227 9d5cd33 (defeat-panel spec; bite 1 FAILED; 12/12; fu-223 handoff fixed), fu-224 06eff10 + r3 7b87015 (advice two columns, cap 200, cause lines fit 199/199 incl. a 2-ability monster; names wrap; defeat drops 60px; floats fade in 0.3 s in a 24 px gap: 0% on portraits, names, HP, mana, Level; 52/52), notes lane 9e3b5de (check results in fu-224/227/228 handoffs, dec_59700725). Lint clean. Review rev_0d5da5f8dad5 pass 81 (stale-notes minors, fixed by the notes lane; fu-230 dropped). **Gate: 044249a7b4e17af1fbc74779b610219b EXIT 0 at bce688c.** Report against wave/w54..wave/w55.
 - **w55 walk (parked): w55/fu-224-walk** 43901d2 (walk: HIGH 2 -> fu-224 r3) and 8dc82a9 (re-walk after r3: HIGH 0, MED 2 = floats can stack at speed 2, Risk panel blank at 1920; LOW 2; 0 console errors in all runs). Untracked scratch shots of r3 sit in slot-4/tmp/r3-scratch-shots.
