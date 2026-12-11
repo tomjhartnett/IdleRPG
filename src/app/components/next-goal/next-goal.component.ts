@@ -108,13 +108,9 @@ export class NextGoalComponent implements OnInit, OnDestroy {
     const open = this.bounty.all.filter(b => readyTiers(b) < 1);
     const closest = open.sort((a, b) => tierProgress(b) / nextTierGoal(b) - tierProgress(a) / nextTierGoal(a))[0] ?? null;
     return {
-      level, claimable: this.bounty.claimable[0] ?? null, canReforge: this.safeCanReforge() && this.features.isUnlocked('smithing'),
+      level, claimable: this.bounty.claimable[0] ?? null, canReforge: this.player.canUpgradeWeapon && this.features.isUnlocked('smithing'),
       researchAffordable: researchAffordable && this.features.isUnlocked('research'), nextUnlock, closestBounty: closest,
     };
-  }
-
-  private safeCanReforge(): boolean {
-    try { return this.player.canUpgradeWeapon; } catch { return false; }
   }
 
   refresh(): void { this.goal = pickNextGoal(this.context(), this.rotation); this.cdr.markForCheck(); }
