@@ -384,7 +384,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       if (el) this.updateHighlight();
       else this.retryLookup(step, waited + TutorialOverlayComponent.RETRY_MS);
       this.mark();
-    },TutorialOverlayComponent.RETRY_MS);
+    }, TutorialOverlayComponent.RETRY_MS);
   }
 
   /** fu-162: ring the header nav button of the page the off-page step belongs to. */

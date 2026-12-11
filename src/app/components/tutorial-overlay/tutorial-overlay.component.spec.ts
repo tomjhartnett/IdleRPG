@@ -685,7 +685,6 @@ describe('TutorialOverlayComponent step flow', () => {
   });
 });
 
-/** Template check: the footer gets the `confirming` class (lets it wrap) only while Skip All is awaiting confirmation. */
 /** fu-187: the component is OnPush; state changes that arrive through the service streams must still redraw the card. */
 describe('TutorialOverlayComponent OnPush refresh (fu-187)', () => {
   it('redraws the card text when the service changes step, closes and reopens', () => {
@@ -730,6 +729,7 @@ describe('TutorialOverlayComponent OnPush refresh (fu-187)', () => {
   });
 });
 
+/** Template check: the footer gets the `confirming` class (lets it wrap) only while Skip All is awaiting confirmation. */
 describe('TutorialOverlayComponent skip-all confirming class', () => {
   it('sets the class when Skip All confirmation starts and removes it when it ends', () => {
     const tutorial: Tutorial = {

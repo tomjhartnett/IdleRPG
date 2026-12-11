@@ -151,10 +151,11 @@ describe('RelicPageComponent', () => {
     });
 
     it("unequips an equipped relic on click", () => {
-      (mockRelicService as any).unequipRelic = jasmine.createSpy("unequipRelic");
       equippedSubject.next("r1");
       component.onEquip(relic());
-      expect((mockRelicService as any).unequipRelic).toHaveBeenCalledWith("r1");
+      expect(mockRelicService.unequipRelic).toHaveBeenCalledWith("r1");
+      expect(mockRelicService.equipRelic).not.toHaveBeenCalled();
+      expect(component.notice).toContain("unequipped");
       expect(component.notice).toContain("keeps its XP");
     });
 
