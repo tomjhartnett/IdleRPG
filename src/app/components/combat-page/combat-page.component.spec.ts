@@ -159,3 +159,63 @@ describe('CombatPageComponent advisor placement (fu-215)', () => {
     }
   });
 });
+
+describe('CombatPageComponent stylesheet rules (fu-220)', () => {
+  // Reads the stylesheet rules, not computed style: the Karma viewport is <= 1100px wide, so the narrow-screen media rule
+  // (`max-height: none`) always wins computed style and the desktop rules under test never apply.
+  let fixture: ComponentFixture<CombatPageComponent>;
+  beforeEach(async () => {
+    const mockCombat = createCombatManagerServiceMock(['nextMonster'], {
+      _currentMonster: new Monster(1, 'Common', 0, 1),
+      combatActive: true,
+      recentAttacks: []
+    });
+    const mockPlayers = createPlayerManagementServiceMock([], { player: new Player(new InventorySet(), 1) });
+    await TestBed.configureTestingModule({
+      declarations: [CombatPageComponent],
+      providers: [
+        { provide: CombatManagerService, useValue: mockCombat },
+        { provide: PlayerManagementService, useValue: mockPlayers }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+    fixture = TestBed.createComponent(CombatPageComponent);
+    fixture.detectChanges();
+  });
+
+  // Rules outside any @media block whose selector passes `match`.
+  const rules = (match: (sel: string) => boolean): CSSStyleRule[] => {
+    const found: CSSStyleRule[] = [];
+    const walk = (list: CSSRuleList, media: boolean) => {
+      Array.from(list).forEach(r => {
+        const sr = r as CSSStyleRule;
+        if (sr.selectorText && !media && match(sr.selectorText)) { found.push(sr); }
+        const nested = (r as CSSGroupingRule).cssRules;
+        if (nested) { walk(nested, media || r instanceof CSSMediaRule); }
+      });
+    };
+    Array.from(document.styleSheets).forEach(s => { try { walk(s.cssRules, false); } catch { /* cross-origin sheet */ } });
+    return found;
+  };
+
+  it('caps the advice card and keeps its option buttons pinned in view (desktop rules)', () => {
+    const cap = rules(s => /\.advisor-overlay$/.test(s.trim().replace(/\[_ng[a-z0-9-]*\]/g, ''))).filter(r => r.style.maxHeight);
+    expect(cap.length).withContext('advisor-overlay cap rule').toBeGreaterThan(0);
+    const last = cap[cap.length - 1];
+    expect(parseFloat(last.style.maxHeight)).withContext('cap leaves room for the Risk Policy panel').toBeLessThanOrEqual(200);
+    expect(last.style.overflowY).toBe('auto');
+    const opts = rules(s => s.includes('.advisor-overlay') && s.includes('.options'));
+    expect(opts.length).withContext('options rule').toBeGreaterThan(0);
+    expect(opts.some(r => r.style.position === 'sticky' && r.style.bottom === '0px')).withContext('options sticky at bottom').toBeTrue();
+  });
+
+  it('centres the defeat line in the prize column (desktop rule)', () => {
+    const r = rules(s => s.includes('.loss-message:only-child'));
+    expect(r.length).withContext('defeat centring rule').toBeGreaterThan(0);
+    const st = r[0].style;
+    expect(st.display).toBe('flex');
+    expect(st.alignItems).toBe('center');
+    expect(st.justifyContent).toBe('center');
+    expect(st.height).toBe('100%');
+  });
+});
