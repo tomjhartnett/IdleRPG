@@ -49,8 +49,16 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
    * fu-155: false until the card was placed with its real (measured) size. The card and arrow are drawn invisible
    * (class "placing") until then, so the first visible frame is already the final position: no visible frame at the
    * guessed size and no slide when the real size re-places it. Set only outside change detection (open, placement).
+   * fu-187 r3 (OnPush): an accessor, so every write marks the view, including writes from outside the component
+   * (a plain field write does not dirty an OnPush view, and the next detectChanges skipped it: placing never cleared).
    */
-  tooltipReady = false;
+  get tooltipReady(): boolean { return this.ready; }
+  set tooltipReady(value: boolean) {
+    if (value === this.ready) return;
+    this.ready = value;
+    this.mark();
+  }
+  private ready = false;
 
   @ViewChild('tooltipBox') set tooltipBox(ref: ElementRef<HTMLElement> | undefined) {
     this.tooltipEl = ref?.nativeElement ?? null;
