@@ -28,7 +28,7 @@ export class SmithingComponent implements OnInit, OnDestroy, DoCheck {
    */
   private _selectedSlot?: string;
   get selectedSlot(): string | undefined { return this._selectedSlot; }
-  set selectedSlot(v: string | undefined) { this._selectedSlot = v; this.cdr.markForCheck(); }
+  set selectedSlot(v: string | undefined) { this._selectedSlot = v; this.cdr?.markForCheck(); }
 
   get selectedItem(): Item | undefined {
     return this.selectedSlot ? this.playerService.playerSet.slots.get(this.selectedSlot) : undefined;
@@ -79,7 +79,7 @@ export class SmithingComponent implements OnInit, OnDestroy, DoCheck {
     return [allItems.slice(0, 7), allItems.slice(7, 14)];
   }
 
-  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService, private cdr: ChangeDetectorRef, @Optional() private audio?: AudioService) {}
+  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService, @Optional() private audio?: AudioService, private cdr?: ChangeDetectorRef) {}
 
   private lastSignature = '';
   private refreshSub?: Subscription;
@@ -112,7 +112,7 @@ export class SmithingComponent implements OnInit, OnDestroy, DoCheck {
       pv.affordable10, pv.affordableMax, pv.dpsIncrease, pv.ehpIncrease].join(':') : ''].join('|');
     if (sig !== this.lastSignature) {
       this.lastSignature = sig;
-      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+      if (redrawNow) this.cdr?.detectChanges(); else this.cdr?.markForCheck();
     }
   }
 
@@ -293,7 +293,7 @@ export class SmithingComponent implements OnInit, OnDestroy, DoCheck {
   // Feedback line for the last upgrade (Q-13: toast-level feedback for buys).
   private _feedback = '';
   get feedback(): string { return this._feedback; }
-  set feedback(v: string) { this._feedback = v; this.cdr.markForCheck(); }
+  set feedback(v: string) { this._feedback = v; this.cdr?.markForCheck(); }
   private feedbackTimer?: ReturnType<typeof setTimeout>;
 
   // Buy levels and report what happened in the feedback line.
