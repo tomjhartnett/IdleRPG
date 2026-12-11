@@ -5451,6 +5451,13 @@
       "owns": ["src/app/components/player-info-panel/player-info-panel.component.html", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.html", "src/app/components/tutorial-overlay/tutorial-overlay.component.css", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "docs/handoffs/fu-208.md", "docs/audit/2026-12/shots/fu-208-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_e94e91f1 (w50, UI wave: walk + critique before ready-to-merge). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk). Shots 1366+1920, hidden, muted."
+    },
+    {
+      "id": "fu-209", "waveId": "w50", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w49 review: 1 minor finding (fu-203 defeat-overlay backdrop has no spec, and the log-hiding sibling selector depends on DOM order)",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-209.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_18a8f512 (w50). Review rev_0f4a570aec5b-1 (minor; w49 review pass, score 88)."
     }
   ]
 }
