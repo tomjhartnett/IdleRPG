@@ -5664,8 +5664,8 @@
       "id": "fu-231", "waveId": "w56", "goalId": "g-backlog-dec",
       "title": "UI polish from the w55 walks (MEDs): damage numbers can stack in one spot at speed 2; Risk Policy panel blank below its content at 1920; advice card hides the Risk panel title while open; item filter block crowds the 1366 fight area",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-231.md", "docs/audit/2026-12/shots/fu-231-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-224"],
-      "notes": "Approved dec_1c6b0d4c (w56). CSS only. Walk re-measures every earlier keep (numbers off portraits, names, HP, mana, Level; Risk picker in view; advice buttons + cause lines; defeat drops compact; names wrap); a regression is fixed in the same round. Check results in fu-231.md before the gate."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-224"],
+      "notes": "Approved dec_1c6b0d4c (w56). CSS only. Walk re-measures every earlier keep (numbers off portraits, names, HP, mana, Level; Risk picker in view; advice buttons + cause lines; defeat drops compact; names wrap); a regression is fixed in the same round. Check results in fu-231.md before the gate. Merged 9da9720: newest float only, Risk panel hugs content, filter 82->64px at 1366; keeps re-measured, no regression; lint; 52/52."
     },
     {
       "id": "fu-230", "waveId": "w55", "goalId": "g-backlog-dec",
