@@ -140,7 +140,7 @@ app-floating-text { flex: none; margin-top: 4px; }
   text-align: left; font-size: 13px; line-height: 1.35;
 }
 .combat-log li { padding: 1px 0; color: var(--text-primary); overflow-wrap: break-word; flex: none; }
-.combat-log li.old { opacity: 0.8; } /* fu-233: was 0.55 (older lines read as low-contrast grey on dark); still dimmer than the newest line */
+.combat-log li.old { opacity: 0.8; } /* fu-233: was 0.55 (about 4.6:1 on the card); now about 7.7:1, still dimmer than the newest line */
 .combat-log li.empty { color: var(--text-muted); font-style: italic; margin: auto 0; text-align: center; }
 
 .recovering-overlay {
@@ -206,6 +206,9 @@ app-floating-text { flex: none; margin-top: 4px; }
   /* fu-183: row 2 min 112px like the base band (150px left ~80px empty under the filter at 1920); the gate-banner tall rows keep 150px */
   .combat-display-container { grid-template-rows: 280px auto; } /* fu-216: was minmax(112px, auto) */
   .combat-container { height: 280px; }
+  /* fu-233: larger log text on tall screens, so a short log fills more of the box (8 lines left a 106px blank top at 1920); newest stays at the bottom */
+  .combat-log { font-size: 15px; line-height: 1.5; }
+  .combat-log li { padding: 2px 0; }
 }
 
 @media (max-width: 1100px) {
