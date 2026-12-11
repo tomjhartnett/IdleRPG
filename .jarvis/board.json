@@ -5694,14 +5694,14 @@
       "id": "fu-234", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Enemy level tooltip: describe each tier by strength, not by outcome",
       "owns": ["src/app/models/encounter.model.ts", "src/app/models/encounter.model.spec.ts", "docs/handoffs/fu-234.md", "docs/audit/2026-12/shots/fu-234-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #22: tier copy ('Almost always a win.') contradicts the Your odds chip. Copy only, no odds change. Light walk."
     },
     {
       "id": "fu-235", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Research Bank title: replace the emoji with the image icon the other pages use",
       "owns": ["src/app/components/research-bank/research-bank.component.html", "src/app/components/research-bank/research-bank.component.css", "src/app/components/research-bank/research-bank.component.spec.ts", "docs/handoffs/fu-235.md", "docs/audit/2026-12/shots/fu-235-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #126. Existing icon asset only, no new art. Walk."
     },
     {
@@ -5757,7 +5757,7 @@
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush batch D: player-stats with a shared tick signal",
       "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-243.md", "docs/audit/2026-12/shots/fu-243-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. docs/perf/ONPUSH-PLAN.md batch D. Walk of the stats panel (stale values)."
     },
     {
