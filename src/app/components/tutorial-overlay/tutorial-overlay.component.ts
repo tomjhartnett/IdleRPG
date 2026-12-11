@@ -592,6 +592,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     this.placedWithDefaultSize = !measured || measured.width === 0;
     // fu-155: only a placement made with the card's real size may be shown.
     this.tooltipReady = !this.placedWithDefaultSize;
+    this.mark();
     // fu-154: a card that exists but has no width is hidden (host display:none below 900px): re-place once, not in a
     // loop; the window resize that shows it again places it.
     if (!measured || (measured.width === 0 && !this.replacing)) this.scheduleMeasure();
