@@ -508,6 +508,12 @@
       "goalId": "g-backlog-dec",
       "index": 58,
       "status": "running"
+    },
+    {
+      "id": "w58",
+      "goalId": "g-backlog-dec",
+      "index": 59,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5677,6 +5683,13 @@
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-231.md", "docs/audit/2026-12/shots/fu-231-*"],
       "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-224"],
       "notes": "Approved dec_1c6b0d4c (w56). CSS only. Walk re-measures every earlier keep (numbers off portraits, names, HP, mana, Level; Risk picker in view; advice buttons + cause lines; defeat drops compact; names wrap); a regression is fixed in the same round. Check results in fu-231.md before the gate. Merged 9da9720: newest float only, Risk panel hugs content, filter 82->64px at 1366; keeps re-measured, no regression; lint; 52/52."
+    },
+    {
+      "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w56 walk (2 MEDs): large empty area under the Risk panel at 1920; combat log older lines low contrast and bottom-anchored with a blank top",
+      "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-233.md", "docs/audit/2026-12/shots/fu-233-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
+      "notes": "Approved dec_85b1f822 (w58, after fu-232: shares combat-page css). w56 walk MED 1 and MED 3 (parked w56/fu-231-walk f5d3118). CSS only; keep every w51-w56 fix. Flow walk at 1920 plus UI/UX critique; check results in fu-233.md before merge."
     },
     {
       "id": "fu-232", "waveId": "w57", "goalId": "g-backlog-dec",
