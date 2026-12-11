@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { CommonModule } from '@angular/common';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { EncounterPanelComponent } from './encounter-panel.component';
@@ -88,4 +88,16 @@ describe('EncounterPanelComponent', () => {
     buttons.find(b => b.textContent!.trim() === 'Safe')!.click();
     expect(encounter.setPolicy).toHaveBeenCalledWith('Safe');
   });
+
+  it('redraws when the combat state changes (OnPush stale check)', fakeAsync(() => {
+    fixture.detectChanges();
+    expect(text('.monster-name')).toBe('Banshee');
+    combat._currentMonster = { name: 'Wraith', level: 20, rarity: 'Epic' };
+    combat.currentEncounter = { tier: 'Nemesis', danger: 'Dangerous', lootMultiplier: 2, affixes: [] };
+    tick(250);
+    expect(text('.monster-name')).toBe('Wraith');
+    expect(text('.danger-chip')).toBe('Dangerous');
+    fixture.destroy();
+    discardPeriodicTasks();
+  }));
 });
