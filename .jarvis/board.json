@@ -5392,7 +5392,7 @@
       "id": "fu-205", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "Turn on the OnPush lint rule as a warning once the batch above has merged",
       "owns": ["eslint.config.js", "docs/handoffs/fu-205.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf", "gate"], "estimateMin": 20, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["perf", "gate"], "estimateMin": 20, "gated": false,
       "after": ["fu-187", "fu-188", "fu-191", "fu-192", "fu-193", "fu-194", "fu-195", "fu-196", "fu-197", "fu-198", "fu-199", "fu-200", "fu-201", "fu-202"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Config only: components still Eager on purpose are listed in eslint.config.js. Warn, not error."
     },
