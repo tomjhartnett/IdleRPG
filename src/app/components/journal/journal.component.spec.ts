@@ -2,7 +2,7 @@ import { AudioService } from '../../services/audio.service';
 import { createAudioServiceMock } from '../../testing/mock-services';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { JournalComponent } from './journal.component';
 import { BountyService } from '../../services/bounty.service';
 import { AchievementService } from '../../services/achievement.service';
@@ -59,6 +59,21 @@ describe('JournalComponent records and titles', () => {
     expect(t).toContain('1h 02m 05s');
     expect(t).toContain('Level 10 boss');
     expect(t).toContain('45s');
+  });
+
+  it('redraws the Records tab when a record changes through the service (OnPush stale check)', () => {
+    const changed$ = new Subject<void>();
+    records.changed$ = changed$;
+    const fx = TestBed.createComponent(JournalComponent);
+    fx.componentInstance.tab = 'records';
+    fx.detectChanges();
+    const text = () => (fx.nativeElement as HTMLElement).querySelector('[data-test="records"]')!.textContent!;
+    expect(text()).toContain('1h 02m 05s');
+    records.playSeconds = 7325;
+    changed$.next();
+    fx.detectChanges();
+    expect(text()).toContain('2h 02m 05s');
+    fx.destroy();
   });
 
   it('title picker lists titles and sets the choice', () => {
