@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PrestigePageComponent } from './prestige-page.component';
 import { createCombatManagerServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
@@ -7,6 +7,13 @@ import { buildPrestigeStub, PrestigeStub } from '../../testing/builders';
 import { PrestigeService } from '../../services/prestige.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
+
+@Component({
+  template: `<app-prestige-page></app-prestige-page>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class StaleCheckHostComponent {}
 
 describe('PrestigePageComponent', () => {
   let component: PrestigePageComponent;
@@ -36,7 +43,7 @@ describe('PrestigePageComponent', () => {
     mockPlayerService = createPlayerManagementServiceMock(['applyPrestigeBonuses']);
 
     await TestBed.configureTestingModule({
-      declarations: [ PrestigePageComponent, CompactNumberPipe ],
+      declarations: [ PrestigePageComponent, CompactNumberPipe, StaleCheckHostComponent ],
       providers: [
         { provide: PrestigeService, useValue: mockPrestigeService },
         { provide: CombatManagerService, useValue: mockCombatService },
@@ -103,16 +110,17 @@ describe('PrestigePageComponent', () => {
   it('redraws the Need N more XP line and tier button when prestige XP changes (OnPush stale check)', () => {
     mockPrestigeService.getPaths.and.returnValue([path({ tierIndex: 0, xpSpent: 0, xpToNext: 200 })] as any);
     mockPrestigeService.getAvailableXP.and.returnValue(50);
-    fixture.detectChanges();
-    const need = () => fixture.nativeElement.querySelector('.xp-need') as HTMLElement | null;
+    const hostFixture = TestBed.createComponent(StaleCheckHostComponent);
+    hostFixture.detectChanges();
+    const need = () => hostFixture.nativeElement.querySelector('.xp-need') as HTMLElement | null;
     expect(need()!.textContent).toContain('Need 150 more XP');
     mockPrestigeService.getAvailableXP.and.returnValue(120);
-    fixture.detectChanges();
+    hostFixture.detectChanges();
     expect(need()!.textContent).toContain('Need 80 more XP');
     mockPrestigeService.getAvailableXP.and.returnValue(500);
-    fixture.detectChanges();
+    hostFixture.detectChanges();
     expect(need()).toBeNull();
-    expect((fixture.nativeElement.querySelector('.unlock-btn') as HTMLButtonElement).disabled).toBeFalse();
+    expect((hostFixture.nativeElement.querySelector('.unlock-btn') as HTMLButtonElement).disabled).toBeFalse();
   });
 
   it('opens the path after unlocking a tier so the option can be chosen', () => {
