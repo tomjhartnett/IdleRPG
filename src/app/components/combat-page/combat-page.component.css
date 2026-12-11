@@ -45,13 +45,12 @@
 
 app-combat-display { display: block; min-width: 0; }
 
-.encounter-region { position: relative; min-height: 0; min-width: 0; overflow-y: auto; }
+.encounter-region { position: relative; min-height: 0; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; }
 /* Fixed box (height, not min-height) so the panel never follows its content; the region scrolls overflow. */
-.encounter-region app-encounter-panel { display: block; height: 100%; }
-/* The wall advisor floats over the encounter region; it never pushes layout. */
-/* It docks to the right and stops short of full width, so the Risk policy buttons it recommends stay visible beside it (RWD-10a). */
-.advisor-overlay { position: absolute; top: 0; right: 0; bottom: 0; width: min(100%, 460px); z-index: 20; overflow-y: auto; pointer-events: none; }
-.advisor-overlay ::ng-deep .advisor { pointer-events: auto; box-shadow: var(--shadow-lg); }
+.encounter-region app-encounter-panel { display: block; height: 100%; flex: none; }
+/* fu-210 r2: the wall advisor is a normal flex item ordered ABOVE the encounter panel, so it is the first thing in the
+   scrolling region (visible without scrolling) and never overlays the Risk Policy / Enemy Level panel. */
+.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; }
 
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {
@@ -62,7 +61,6 @@ app-combat-display { display: block; min-width: 0; }
   .left-panel app-loot-feed { flex: none; height: auto; }
   .right-panel { order: 1; grid-template-rows: auto auto auto; height: auto; }
   .encounter-region { min-height: 200px; }
-  .advisor-overlay { position: static; width: auto; }
 }
 
 /* New-reward reveal: overlays the top of the prize column; absolute so it never moves layout or covers the log */
