@@ -5449,7 +5449,7 @@
       "id": "fu-208", "waveId": "w50", "goalId": "g-backlog-dec",
       "title": "UI polish from the w48 walk critique (remaining MEDs): defeat banner text vs auto-resume, tutorial card covering the prize area at 1366, equal Skip Tutorial / Skip All links",
       "owns": ["src/app/components/player-info-panel/player-info-panel.component.html", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.html", "src/app/components/tutorial-overlay/tutorial-overlay.component.css", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "docs/handoffs/fu-208.md", "docs/audit/2026-12/shots/fu-208-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_e94e91f1 (w50, UI wave: walk + critique before ready-to-merge). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk). Shots 1366+1920, hidden, muted."
     },
     {
