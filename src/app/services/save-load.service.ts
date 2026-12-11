@@ -338,14 +338,18 @@ export class SaveLoadService {
   /** Read and validate (parse, shape, checksum) one storage key. */
   private readKey(key: string): ReadResult {
     let text: string | null;
-    try { text = localStorage.getItem(key); } catch { return { ok: false, missing: false }; }
+    try { text = localStorage.getItem(key); } catch (error) {
+      console.warn(`Save read: could not read storage key ${key}`, error);
+      return { ok: false, missing: false };
+    }
     if (!text) return { ok: false, missing: true };
     try {
       const raw: unknown = JSON.parse(text);
       if (validateSaveShape(raw) !== null) return { ok: false, missing: false };
       if (!validateChecksum(raw as SaveData)) return { ok: false, missing: false };
       return { ok: true, raw, text };
-    } catch {
+    } catch (error) {
+      console.warn(`Save read: could not parse storage key ${key}`, error);
       return { ok: false, missing: false };
     }
   }
@@ -421,10 +425,15 @@ export class SaveLoadService {
     if (backup.ok) {
       try {
         const migrated = migrateSave(backup.raw);
-        try { localStorage.setItem(this.key(slot), backup.text); } catch { /* use the backup in memory */ }
+        try { localStorage.setItem(this.key(slot), backup.text); } catch (error) {
+          console.warn(`Save load: could not write restored backup to slot ${slot}; using it in memory`, error);
+          this.saveError$.next('Could not write the restored backup to browser storage; using it in memory.');
+        }
         this.setCorrupt(slot, false);
         return migrated;
-      } catch { /* fall through to corrupt */ }
+      } catch (error) {
+        console.warn(`Save load: backup for slot ${slot} could not be migrated`, error);
+      }
     }
     this.setCorrupt(slot, true);
     return null;
@@ -475,7 +484,8 @@ export class SaveLoadService {
     try {
       const parsed = JSON.parse(metadataJson);
       return Array.isArray(parsed) ? parsed : [];
-    } catch {
+    } catch (error) {
+      console.warn('Save metadata: stored metadata is not valid JSON', error);
       return [];
     }
   }
@@ -503,7 +513,9 @@ export class SaveLoadService {
       if (!!all[idx].corrupt === corrupt) return;
       all[idx] = { ...all[idx], corrupt: corrupt || undefined };
     }
-    try { localStorage.setItem(METADATA_KEY, JSON.stringify(all)); } catch { /* ignore */ }
+    try { localStorage.setItem(METADATA_KEY, JSON.stringify(all)); } catch (error) {
+      console.warn(`Save metadata: could not write corrupt flag for slot ${slot}`, error);
+    }
   }
 
   /**
@@ -581,7 +593,8 @@ export class SaveLoadService {
     let migrated: SaveData;
     try {
       migrated = migrateSave(data);
-    } catch {
+    } catch (error) {
+      console.warn('Save import: migration failed', error);
       return { ok: false, error: 'The save could not be upgraded to the current version.' };
     }
     if (!this.writeSlot(slot, migrated)) {
