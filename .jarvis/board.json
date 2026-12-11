@@ -5618,7 +5618,7 @@
       "id": "fu-228", "waveId": "w55", "goalId": "g-backlog-dec",
       "title": "Bug from the w54 walk (MED): the loot feed can crash on an item with no rarity (36 console errors in one 1920 run)",
       "owns": ["src/app/components/loot-feed/loot-feed.component.ts", "src/app/components/loot-feed/loot-feed.component.spec.ts", "docs/handoffs/fu-228.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["bug", "tests"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "tests"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_6346b16f (w55). Guard the rarity lookup (loot-feed.component.ts:50) with a spec that fails without it; if the cause of a missing rarity lies outside owns (save data, generator), report it, do not widen. Pre-existing (untouched since fu-97)."
     },
     {
