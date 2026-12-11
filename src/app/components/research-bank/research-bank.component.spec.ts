@@ -1,8 +1,16 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ResearchBankComponent } from './research-bank.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { createAudioServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
+
+@Component({
+  template: `<app-research-bank></app-research-bank>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class ResearchBankHostComponent {}
 
 describe('ResearchBankComponent', () => {
   let component: ResearchBankComponent;
@@ -27,7 +35,7 @@ describe('ResearchBankComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      declarations: [ ResearchBankComponent, CompactNumberPipe ],
+      declarations: [ ResearchBankComponent, CompactNumberPipe, ResearchBankHostComponent ],
       providers: [
         { provide: PlayerManagementService, useValue: playerSpy }
       ]
@@ -94,13 +102,15 @@ describe('ResearchBankComponent', () => {
   });
 
   it('re-renders under OnPush when levels change through the service', () => {
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Level: 1 / 10');
+    // The OnPush component sits under an Eager host, so host.detectChanges() only redraws it if it was marked.
+    const host = TestBed.createComponent(ResearchBankHostComponent);
+    host.detectChanges();
+    expect(host.nativeElement.textContent).toContain('Level: 1 / 10');
     // createSpyObj properties are getter spies whose setter does not store, so plain assignment never
     // reaches the view; change what the getter returns, as the real service's field would.
     const current = (playerService as any).researchUpgrades;
     (Object.getOwnPropertyDescriptor(playerService, 'researchUpgrades')!.get as jasmine.Spy).and.returnValue({ ...current, combatMastery: 4 });
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Level: 4 / 10');
+    host.detectChanges();
+    expect(host.nativeElement.textContent).toContain('Level: 4 / 10');
   });
 });
