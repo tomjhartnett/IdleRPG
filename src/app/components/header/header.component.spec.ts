@@ -271,7 +271,9 @@ describe('HeaderComponent', () => {
     const walk = (rules: CSSRuleList) => {
       Array.from(rules).forEach(r => {
         const sr = r as CSSStyleRule;
-        if (sr.selectorText === '.header-container .loot-badge' && sr.style.top) { top = sr.style.top; right = sr.style.right; }
+        // Emulated encapsulation adds [_ngcontent-xxx] to each compound selector: strip it, and keep the LAST rule that sets top.
+        const sel = (sr.selectorText || '').replace(/\[_ng[a-z]+-[a-z0-9-]+\]/g, '').trim();
+        if (sel === '.header-container .loot-badge' && sr.style.top) { top = sr.style.top; right = sr.style.right; }
         const nested = (r as CSSGroupingRule).cssRules;
         if (nested) { walk(nested); }
       });
