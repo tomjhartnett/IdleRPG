@@ -1,9 +1,20 @@
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Item } from '../../models/item.model';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TooltipComponent } from './tooltip.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { computeTooltipPosition } from './tooltip.component';
 import { ItemGeneratorService } from '../../services/item-generator.service';
+
+@Component({
+  template: `<app-tooltip [item]="item"></app-tooltip>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class HostComponent {
+  item!: Item;
+}
 
 describe('TooltipComponent', () => {
   let component: TooltipComponent;
@@ -11,7 +22,7 @@ describe('TooltipComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TooltipComponent, CompactNumberPipe ]
+      declarations: [ TooltipComponent, CompactNumberPipe, HostComponent ]
     })
     .compileComponents();
   });
@@ -53,13 +64,15 @@ describe('TooltipComponent', () => {
     const worn = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
     const other = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
     players.playerSet.slots.delete(other.slot);
-    component.item = other;
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Slot is empty');
+    // Host-wrapped: the OnPush child redraws only if it was marked for check.
+    const host = TestBed.createComponent(HostComponent);
+    host.componentInstance.item = other;
+    host.detectChanges();
+    expect(host.nativeElement.textContent).toContain('Slot is empty');
     players.playerSet.slots.set(other.slot, worn);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('vs equipped: ' + worn.name);
-    expect(fixture.nativeElement.textContent).not.toContain('Slot is empty');
+    host.detectChanges();
+    expect(host.nativeElement.textContent).toContain('vs equipped: ' + worn.name);
+    expect(host.nativeElement.textContent).not.toContain('Slot is empty');
   });
 
   describe('computeTooltipPosition', () => {
