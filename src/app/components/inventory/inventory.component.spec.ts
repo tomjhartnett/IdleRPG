@@ -1,12 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { InventoryComponent } from './inventory.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemFilterService } from '../../services/item-filter.service';
 import { BehaviorSubject } from 'rxjs';
 import { Item } from '../../models/item.model';
 import { createItemFilterServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
+
+@Component({
+  template: `<app-inventory></app-inventory>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class HostComponent {}
 
 describe('InventoryComponent', () => {
   let component: InventoryComponent;
@@ -37,7 +44,7 @@ describe('InventoryComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [FormsModule],
-      declarations: [ InventoryComponent ],
+      declarations: [ InventoryComponent, HostComponent ],
       providers: [
         { provide: PlayerManagementService, useValue: mockPlayerService },
         { provide: ItemFilterService, useValue: mockItemFilterService }
@@ -143,6 +150,18 @@ describe('InventoryComponent', () => {
     component.onUserInput();
     component.onSlotFocus(helm, 'Head', evt);
     expect(mockPlayerService.showTooltip).toBeTrue();
+  });
+
+  it('re-renders under OnPush when an equip arrives through the service', () => {
+    // Host-wrapped: the OnPush component is a child, so it redraws only if it was marked for check.
+    const host = TestBed.createComponent(HostComponent);
+    host.detectChanges();
+    const toastEl = () => (host.nativeElement as HTMLElement).querySelector('.equip-toast')!.textContent;
+    expect(toastEl()).toBe('');
+    mockPlayerService.playerSet.slots.set('Head', { name: 'Iron Helm' } as Item);
+    mockPlayerService.playerSet.updateObservable.next(true);
+    host.detectChanges();
+    expect(toastEl()).toContain('Equipped Iron Helm (Head)');
   });
 
   it('clears the global tooltip on destroy', () => {
