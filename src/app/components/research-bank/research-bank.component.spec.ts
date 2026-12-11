@@ -75,6 +75,16 @@ describe('ResearchBankComponent', () => {
     expect(component.getNextBonus('treasureHunter')).toBe(10);
   });
 
+  it('title shows the research image icon and no emoji', () => {
+    const header: HTMLElement = fixture.nativeElement.querySelector('.card-header');
+    const img = header.querySelector('img') as HTMLImageElement;
+    expect(img).toBeTruthy();
+    expect(img.getAttribute('src')).toMatch(/cur_research\.webp$/);
+    expect(img.getAttribute('alt')).toBe('');
+    expect(header.textContent).toContain('Research Bank');
+    expect(header.textContent).not.toContain('\u{1F52C}');
+  });
+
   it('purchase cue fires only on success', () => {
     const audio = createAudioServiceMock(['cue']);
     (component as any).audio = audio;

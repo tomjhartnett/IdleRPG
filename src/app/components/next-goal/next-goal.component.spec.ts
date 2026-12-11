@@ -79,3 +79,21 @@ describe('NextGoalComponent chip clamp (fu-213)', () => {
     });
   });
 });
+
+describe('NextGoalComponent errors (fu-249)', () => {
+  it('does not swallow an error thrown by canUpgradeWeapon', () => {
+    const player: any = { player: { level: 1 } };
+    Object.defineProperty(player, 'canUpgradeWeapon', { get: () => { throw new Error('boom'); } });
+    TestBed.configureTestingModule({
+      declarations: [NextGoalComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        { provide: BountyService, useValue: { changed$: new Subject<void>(), all: [], claimable: [] } },
+        { provide: PlayerManagementService, useValue: player },
+        { provide: FeatureUnlockService, useValue: { getUnlocks: () => of(null), isUnlocked: () => true } },
+      ],
+    });
+    const comp = TestBed.createComponent(NextGoalComponent).componentInstance;
+    expect(() => comp.context()).toThrowError('boom');
+  });
+});
