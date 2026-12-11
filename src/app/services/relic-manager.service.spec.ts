@@ -3,6 +3,19 @@ import { RelicManagerService, awakenCost } from './relic-manager.service';
 import { FeatureUnlockService } from './feature-unlock.service';
 import { take, skip } from 'rxjs';
 
+describe('RelicManagerService optional feature gate', () => {
+  it('outside Angular DI there is no gate: awakening counts as unlocked', () => {
+    const s = new RelicManagerService();
+    expect(s.awakeningUnlocked).toBeTrue();
+    expect(s.awakeningUnlockLevel).toBe(0);
+  });
+
+  it('a real error from FeatureUnlockService is not swallowed', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: FeatureUnlockService, useFactory: () => { throw new Error('boom'); } }] });
+    expect(() => TestBed.runInInjectionContext(() => new RelicManagerService())).toThrowError(/boom/);
+  });
+});
+
 describe('RelicManagerService', () => {
   let service: RelicManagerService;
 
