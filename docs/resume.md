@@ -3,7 +3,13 @@
 Read this first. Project: IdleRPG (Angular 22 on master since w23). Main branch: `master`; the main checkout stays on it (owner, 21 Oct).
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun; since dc-9 its `pretest` runs `ng lint` first), run only via run_gate in a slot worktree whose node_modules match the commit (gate does not install).
 
-## w53 gated (8739842a EXIT 0 at 64a8d38), re-walked, ready-to-merge; w51 waits on the owner (inb_4881e2eb), w52 card follows w51; w54 next. 2026-12-11. START HERE
+## w54 gated (40b2db24 EXIT 0 at 789e8e5), walked, ready-to-merge; w51 waits on the owner (inb_4881e2eb), then w52, w53 cards; w55 next. 2026-12-11. START HERE
+
+- **wave/w54 (slot-1, board slot), tip = this resume commit:** cut from wave/w53 0e8329b. Merged: fu-222 e7eb002 (defeat prize panel shrinks to content, 423->90 px at 1366, 735->90 at 1920; recent drops take the height; lint, 29 SUCCESS), fu-223 7f2b7a5 (float spec + header @media skip, bites 1 FAILED each; 51/51; lint; fu-220/fu-221 handoffs fixed). Review rev_d24915fb7a00 pass 81 (minors -> fu-227, w55, dec_f842fad2). **Gate: 40b2db2435f979cc27628c6eea65d13e EXIT 0 at 789e8e5.** Report against wave/w53..wave/w54.
+- **w54 walk (parked): w54/fu-222-walk 98fb592** (docs/handoffs/fu-222.md, shots fu-222-walk-*): defeat frame VERIFIED both widths; floats 0 on portraits/names (HP text 70-76%, fu-224); advice + picker, filter band, badge VERIFIED; console: 1366 0, 1920 first run 36 (LootFeedComponent.color `rarity.toLowerCase` of undefined, after a 'map' of undefined), rerun 0: pre-existing (loot-feed untouched since fu-97), filed as a follow-up. Counts HIGH 0, MED 3 (M1 loot-feed crash, M2 freed height gives an 886px drops box with one row at 1920, M3 risk card cut with advice open = fu-224), LOW 4.
+- **w55 (to cut from this commit):** fu-224 (dec_f0f6223e, fu-226 folded), fu-227 (w54 review minors, dec_f842fad2). Board entries for fu-227 go on the w55 branch.
+
+## Earlier in this session (w53)
 
 - **Main: master = 2083b3a** (w50). Gate for master: 1bf923ee255bc468fd4134c0d0bb9553 EXIT 0 at a19e1b9. wave/w49 is already on master.
 - **wave/w51 (tip 3e1ed10), card inb_4881e2eb:** gate c261132d EXIT 0 at aafe8f9, review pass 86. Nothing more on it.
