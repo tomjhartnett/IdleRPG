@@ -5820,8 +5820,8 @@
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "UI polish from the w56 walk (2 MEDs): large empty area under the Risk panel at 1920; combat log older lines low contrast and bottom-anchored with a blank top",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-233.md", "docs/audit/2026-12/shots/fu-233-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
-      "notes": "Approved dec_85b1f822 (w58, after fu-232: shares combat-page css). w56 walk MED 1 and MED 3 (parked w56/fu-231-walk f5d3118). CSS only; keep every w51-w56 fix. Flow walk at 1920 plus UI/UX critique; check results in fu-233.md before merge."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
+      "notes": "Approved dec_85b1f822. Merged 325313a: MED 3 fixed (older log lines 0.8 opacity, larger log text >=900px tall; lint clean, 55 SUCCESS). MED 1 (346px empty at 1920) needs card growth: owner decides inb_7be64feb. Wave walk + critique pending."
     },
     {
       "id": "fu-232", "waveId": "w57", "goalId": "g-backlog-dec",
