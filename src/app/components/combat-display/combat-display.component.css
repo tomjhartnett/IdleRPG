@@ -140,7 +140,7 @@ app-floating-text { flex: none; margin-top: 4px; }
   text-align: left; font-size: 13px; line-height: 1.35;
 }
 .combat-log li { padding: 1px 0; color: var(--text-primary); overflow-wrap: break-word; flex: none; }
-.combat-log li.old { opacity: 0.55; }
+.combat-log li.old { opacity: 0.8; } /* fu-233: was 0.55 (older lines read as low-contrast grey on dark); still dimmer than the newest line */
 .combat-log li.empty { color: var(--text-muted); font-style: italic; margin: auto 0; text-align: center; }
 
 .recovering-overlay {
