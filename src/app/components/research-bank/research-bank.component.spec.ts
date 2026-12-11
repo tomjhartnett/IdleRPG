@@ -99,7 +99,7 @@ describe('ResearchBankComponent', () => {
     // createSpyObj properties are getter spies whose setter does not store, so plain assignment never
     // reaches the view; change what the getter returns, as the real service's field would.
     const current = (playerService as any).researchUpgrades;
-    spyOnProperty(playerService as any, 'researchUpgrades', 'get').and.returnValue({ ...current, combatMastery: 4 });
+    (Object.getOwnPropertyDescriptor(playerService, 'researchUpgrades')!.get as jasmine.Spy).and.returnValue({ ...current, combatMastery: 4 });
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Level: 4 / 10');
   });
