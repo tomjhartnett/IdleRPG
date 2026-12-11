@@ -5560,8 +5560,8 @@
       "id": "fu-220", "waveId": "w53", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w52 review: 4 minor findings (no spec for the fu-219 advice-card cap and centred defeat line; advice card buttons clipped by the 180px cap; fu-218 header spec simulates the desktop layout; board bookkeeping note)",
       "owns": ["src/app/components/combat-page/combat-page.component.spec.ts", "src/app/components/combat-page/combat-page.component.css", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-220.md", "docs/audit/2026-12/shots/fu-220-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests", "ui"], "estimateMin": 40, "gated": false,
-      "notes": "Approved by Jarvis dec_55e2571b (w53). w52 review rev_83821b663ee3 findings -1..-4 (-4 board bookkeeping: note only). Keep: Risk Policy panel in view and advice card buttons visible at 1366/1920. UI: walk + critique before ready-to-merge."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests", "ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved by Jarvis dec_55e2571b (w53). w52 review rev_83821b663ee3 findings -1..-4 (-4 board bookkeeping: note only). Keep: Risk Policy panel in view and advice card buttons visible at 1366/1920. UI: walk + critique before ready-to-merge. Merged c429998 (dd49689): card options sticky, buttons inside 180px card, picker in view at 1366/1920; bites 3 FAILED; 50/50 (PM run); lint clean."
     },
     {
       "id": "fu-221", "waveId": "w53", "goalId": "g-backlog-dec",
