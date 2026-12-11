@@ -1,5 +1,6 @@
 import { trackByIndex, trackByValue, stableList } from '../track-by';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { Item } from '../../models/item.model';
@@ -10,19 +11,61 @@ import { ITEM_SETS, ItemSet, getActiveSetBonuses } from '../../models/item-set.m
     selector: 'app-loadout-manager',
     templateUrl: './loadout-manager.component.html',
     styleUrls: ['./loadout-manager.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class LoadoutManagerComponent {
+export class LoadoutManagerComponent implements OnInit, OnDestroy, DoCheck {
   readonly trackByIndex = trackByIndex;
   readonly trackByValue = trackByValue;
   slots = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Off Hand'];
   availableSets: ItemSet[] = ITEM_SETS;
   Math = Math; // Expose Math for template
   /** Feedback line after a swap. */
-  swapMessage = "";
+  private _swapMessage = "";
+  get swapMessage(): string { return this._swapMessage; }
+  set swapMessage(v: string) { this._swapMessage = v; this.cdr.markForCheck(); }
   /** Sort vaulted pieces per slot by level (true) or by set name (false). */
-  sortByLevel = false;
+  private _sortByLevel = false;
+  get sortByLevel(): boolean { return this._sortByLevel; }
+  set sortByLevel(v: boolean) { this._sortByLevel = v; this.cdr.markForCheck(); }
+
+  private lastSignature = '';
+  private refreshSub?: Subscription;
+
+  /**
+   * The vault and equipped slots are mutated by services (loot upgrades vaulted pieces, equip changes
+   * from the inventory) with no stream, so a 250 ms timer and ngDoCheck compare a signature of what
+   * the template shows and redraw when it moves.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const parts: string[] = [];
+    const sets = this.vault?.sets ?? {};
+    for (const setId of Object.keys(sets)) {
+      for (const slot of Object.keys(sets[setId])) {
+        const it = sets[setId][slot] as Item | null | undefined;
+        parts.push(`${setId}:${slot}:${it?.name}:${it?.level}`);
+      }
+    }
+    const equipped: string[] = [];
+    this.playerService.player?.inventorySet?.slots?.forEach((item, slot) => equipped.push(`${slot}=${item?.name}:${item?.level}:${item?.setId}`));
+    const sig = parts.join(',') + '#' + equipped.join(',');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+    }
+  }
 
   /** Slots holding at least one vaulted piece. */
   filledSlots(): string[] { return this.slots.filter(s => this.getVaultedItemsForSlot(s).length > 0); }
@@ -33,7 +76,8 @@ export class LoadoutManagerComponent {
 
   constructor(
     public playerService: PlayerManagementService,
-    private relicService: RelicManagerService
+    private relicService: RelicManagerService,
+    private cdr: ChangeDetectorRef
   ) { }
 
 

@@ -118,3 +118,27 @@ describe('LoadoutManagerComponent - Set Vault Integration', () => {
   });
 });
 
+describe('LoadoutManagerComponent - OnPush refresh', () => {
+  it('redraws when the vault changes through the service', () => {
+    TestBed.configureTestingModule({
+      declarations: [LoadoutManagerComponent],
+      providers: [PlayerManagementService, RelicManagerService, ItemGeneratorService, GameSaveService,
+        CombatManagerService, PrestigeService, ItemFilterService]
+    });
+    const fixture = TestBed.createComponent(LoadoutManagerComponent);
+    const playerService = TestBed.inject(PlayerManagementService);
+    const itemGenerator = TestBed.inject(ItemGeneratorService);
+    fixture.detectChanges();
+    const before = fixture.nativeElement.textContent as string;
+    expect(before).not.toContain('Stale Check Set');
+
+    const item = itemGenerator.generateItem(12, 'Epic', 'Main Hand');
+    item.setId = 'stale_set';
+    item.setName = 'Stale Check Set';
+    addOrUpgradeSetItem(playerService.setVault, item);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain(item.name);
+  });
+});
+
