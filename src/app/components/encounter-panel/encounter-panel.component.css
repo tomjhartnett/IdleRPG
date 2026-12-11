@@ -196,3 +196,15 @@
 .risk-section { margin-top: 0; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); border-top: none; }
 
 .field-label { font-size: 11px; color: var(--text-secondary, #94a3b8); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+
+/* fu-214: compact rows on short viewports so the affix rows are not cut at 1366x768 */
+@media (max-height: 820px) {
+  .encounter-panel { padding: 6px 12px; }
+  .risk-section { margin-bottom: 4px; padding-bottom: 4px; }
+  .risk-label { margin-bottom: 4px; }
+  .risk-hint { margin-top: 4px; min-height: 0; }
+  .recovery-notice { margin-top: 6px; padding: 4px 10px; }
+  .affix-list { margin-top: 6px; gap: 2px; }
+  .affix { line-height: 1.2; }
+  .affix-icon { width: 20px; height: 20px; }
+}

@@ -330,3 +330,9 @@
 .path-xp-bar .unlock-tier-btn { width: auto; padding: 2px var(--spacing-md); }
 .tiers { gap: var(--spacing-sm); }
 .tier h4 { margin: 0 0 var(--spacing-xs); font-size: 1rem; }
+
+/* fu-214: an unchosen option in an unlocked tier looks unchosen (dashed, neutral), not selected; the hint line is quiet */
+.option.needs-choice { border-style: dashed; border-color: var(--border-color); }
+.option.needs-choice:hover:not(.locked) { border-color: var(--primary); }
+.option .option-state { font-size: 0.75rem; color: var(--text-muted, #94a3b8); }
+.option.selected .option-state { color: inherit; }

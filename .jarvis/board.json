@@ -435,7 +435,7 @@
       "id": "w50",
       "goalId": "g-backlog-dec",
       "index": 51,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w51",
@@ -5497,15 +5497,22 @@
       "id": "fu-214", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "UI polish from the w50 walk critique (4 MEDs): risk panel cut at 1366, empty band at 1920, relic cards hard to tell apart, prestige 'Not chosen yet' on every card",
       "owns": ["src/app/components/encounter-panel/encounter-panel.component.css", "src/app/components/relic-page/relic-page.component.css", "src/app/components/prestige-page/prestige-page.component.html", "src/app/components/prestige-page/prestige-page.component.css", "docs/handoffs/fu-214.md", "docs/audit/2026-12/shots/fu-214-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false, "after": ["fu-207", "fu-210"],
-      "notes": "Approved dec_c9e9a509 (w51, not w50: overlaps fu-207 relic/prestige css). From docs/handoffs/fu-207-walk.md (parked w50/fu-207-walk). Drop item (2) if fu-210 r2 closes it. UI wave: walk + critique before ready-to-merge."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false, "after": ["fu-207", "fu-210"],
+      "notes": "Approved dec_c9e9a509 (w51). Merged 9e2c496 (items 1, 3, 4 fixed; lint clean, 58/58; shots fu-214-*); item 2 (empty band) -> fu-216. Hosts the w51 walk on parked branch w51/fu-214-walk (section in fu-214.md, shots fu-214-walk-*). From docs/handoffs/fu-207-walk.md (parked w50/fu-207-walk)."
+    },
+    {
+      "id": "fu-216", "waveId": "w51", "goalId": "g-backlog-dec",
+      "title": "UI polish left from the w50 walk: the empty band under the item-filter row on the combat page at 1920 (combat-page layout)",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-216.md", "docs/audit/2026-12/shots/fu-216-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-214"],
+      "notes": "Approved by Jarvis (w51). Owns switched to combat-display.component.css (+spec) by Jarvis: the band is its grid row minmax(112px,auto). Before shots on w51/fu-216. fu-214 item 2: .encounter-region starts ~75px below the filter row at 1920 (combat-page layout). Before/after shots 1366+1920; covered by the w51 walk + critique."
     },
     {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w50 review: 2 minor findings (wall-advisor spec leaves its host in the page; the advisor's place above the encounter panel has no spec)",
       "owns": ["src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-215.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-210"],
-      "notes": "Approved by Jarvis (w51, test-only, one Sonnet lane with bite check). From w50 review rev_9c70b86f4189 pass, score 86): findings -1 (spec appends host to document.body, never removed) and -2 (flex/order:-1 placement in combat-page.component.css has no spec)."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-210"],
+      "notes": "Approved by Jarvis (w51). Merged 4813ed7: host removed after the wall-advisor test; combat-page placement spec (bite: old overlay rule -> 1 FAILED; green 18/18; lint clean). From w50 review rev_9c70b86f4189 pass, score 86): findings -1 (spec appends host to document.body, never removed) and -2 (flex/order:-1 placement in combat-page.component.css has no spec)."
     },
     {
       "id": "w50-all-check", "waveId": "w50", "goalId": "g-backlog-dec",

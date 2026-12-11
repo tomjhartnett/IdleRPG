@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { CombatPageComponent } from './combat-page.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -114,5 +114,48 @@ describe('CombatPageComponent', () => {
       await component.equip();
       expect(cue).not.toHaveBeenCalled();
     });
+  });
+});
+
+@Component({ selector: 'app-wall-advisor', standalone: false, template: '<div data-test="advisor" style="height:80px">advice</div>' })
+class StubWallAdvisorComponent {}
+
+@Component({ selector: 'app-encounter-panel', standalone: false, template: '<div style="height:100px">panel</div>' })
+class StubEncounterPanelComponent {}
+
+describe('CombatPageComponent advisor placement (fu-215)', () => {
+  it('places the advisor in flow, above the encounter panel, never overlaying it', async () => {
+    const mockCombat = createCombatManagerServiceMock(['nextMonster'], {
+      _currentMonster: new Monster(1, 'Common', 0, 1),
+      combatActive: true,
+      recentAttacks: []
+    });
+    const mockPlayers = createPlayerManagementServiceMock([], { player: new Player(new InventorySet(), 1) });
+    await TestBed.configureTestingModule({
+      declarations: [CombatPageComponent, StubWallAdvisorComponent, StubEncounterPanelComponent],
+      providers: [
+        { provide: CombatManagerService, useValue: mockCombat },
+        { provide: PlayerManagementService, useValue: mockPlayers }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CombatPageComponent);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    document.body.appendChild(host);
+    try {
+      const advisor = host.querySelector('.encounter-region app-wall-advisor') as HTMLElement;
+      const panel = host.querySelector('.encounter-region app-encounter-panel') as HTMLElement;
+      expect(advisor).not.toBeNull();
+      expect(panel).not.toBeNull();
+      expect(['absolute', 'fixed']).not.toContain(getComputedStyle(advisor).position);
+      const a = advisor.getBoundingClientRect();
+      const p = panel.getBoundingClientRect();
+      expect(a.height).toBeGreaterThan(0);
+      expect(p.height).toBeGreaterThan(0);
+      expect(a.bottom).toBeLessThanOrEqual(p.top);
+    } finally {
+      host.remove();
+    }
   });
 });
