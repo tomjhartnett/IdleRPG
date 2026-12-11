@@ -159,6 +159,35 @@ describe('RelicPageComponent', () => {
       expect(component.notice).toContain("keeps its XP");
     });
 
+    describe("unequip hint", () => {
+      const hint = () => fixture.nativeElement.querySelector('.unequip-hint') as HTMLElement | null;
+      const select = () => fixture.nativeElement.querySelector('.relic-select') as HTMLElement;
+
+      it("shows 'Click to unequip' on an equipped card only", () => {
+        relicsSubject.next([relic()]);
+        equippedSubject.next(null);
+        fixture.detectChanges();
+        expect(hint()).toBeNull();
+        equippedSubject.next("r1");
+        fixture.detectChanges();
+        expect(hint()?.textContent).toContain('Click to unequip');
+      });
+
+      it("clicking the equipped card unequips it, leaves the slot and drops the hint", () => {
+        mockRelicService.unequipRelic.and.callFake(() => { equippedSubject.next(null); });
+        relicsSubject.next([relic()]);
+        equippedSubject.next("r1");
+        fixture.detectChanges();
+        expect(hint()).not.toBeNull();
+        select().click();
+        fixture.detectChanges();
+        expect(mockRelicService.unequipRelic).toHaveBeenCalledWith("r1");
+        expect(mockRelicService.equipRelic).not.toHaveBeenCalled();
+        expect(hint()).toBeNull();
+        expect(fixture.nativeElement.innerHTML).not.toContain('Equipped, slot 1');
+      });
+    });
+
     it("explains why ascended cards ignore clicks", () => {
       component.onEquip(relic({ascended: true}));
       expect(mockRelicService.equipRelic).not.toHaveBeenCalled();
