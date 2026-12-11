@@ -25,7 +25,7 @@
     {
       "name": "w53/fu-220-walk",
       "status": "parked",
-      "reason": "w53 flow walk + expert UI/UX critique (c900dbc; section in docs/handoffs/fu-220.md, shots fu-220-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+      "reason": "w53 flow walk + expert UI/UX critique (c900dbc) and re-walk after fu-221 r2 (8d40f6d); sections in docs/handoffs/fu-220.md, shots fu-220-walk-*. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
