@@ -441,7 +441,7 @@
       "id": "w51",
       "goalId": "g-backlog-dec",
       "index": 52,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5490,21 +5490,21 @@
       "id": "fu-213", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w50 review: 2 minor findings (next-goal 3-line chip unverified in the 64px header; defeat-message text in player-info-panel has no spec)",
       "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/next-goal/next-goal.component.spec.ts", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "docs/handoffs/fu-213.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-207", "fu-208"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-207", "fu-208"],
       "notes": "Approved dec_b36b7541 (w51, not w50: owns overlap fu-207/fu-208; minors do not block). rev_62ede91d96fc-3 and -4. Start only after w50 is ready-to-merge."
     },
     {
       "id": "fu-214", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "UI polish from the w50 walk critique (4 MEDs): risk panel cut at 1366, empty band at 1920, relic cards hard to tell apart, prestige 'Not chosen yet' on every card",
       "owns": ["src/app/components/encounter-panel/encounter-panel.component.css", "src/app/components/relic-page/relic-page.component.css", "src/app/components/prestige-page/prestige-page.component.html", "src/app/components/prestige-page/prestige-page.component.css", "docs/handoffs/fu-214.md", "docs/audit/2026-12/shots/fu-214-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false, "after": ["fu-207", "fu-210"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false, "after": ["fu-207", "fu-210"],
       "notes": "Approved dec_c9e9a509 (w51, not w50: overlaps fu-207 relic/prestige css). From docs/handoffs/fu-207-walk.md (parked w50/fu-207-walk). Drop item (2) if fu-210 r2 closes it. UI wave: walk + critique before ready-to-merge."
     },
     {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w50 review: 2 minor findings (wall-advisor spec leaves its host in the page; the advisor's place above the encounter panel has no spec)",
       "owns": ["src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-215.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-210"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-210"],
       "notes": "Approved by Jarvis (w51, test-only, one Sonnet lane with bite check). From w50 review rev_9c70b86f4189 pass, score 86): findings -1 (spec appends host to document.body, never removed) and -2 (flex/order:-1 placement in combat-page.component.css has no spec)."
     },
     {
