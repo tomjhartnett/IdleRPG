@@ -114,9 +114,13 @@ describe('WallAdvisorComponent', () => {
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
     document.body.appendChild(host);
-    const hostPos = getComputedStyle(host).position;
-    const cardPos = getComputedStyle(host.querySelector('[data-test="advisor"]') as HTMLElement).position;
-    expect(['absolute', 'fixed']).not.toContain(hostPos);
-    expect(['absolute', 'fixed']).not.toContain(cardPos);
+    try {
+      const hostPos = getComputedStyle(host).position;
+      const cardPos = getComputedStyle(host.querySelector('[data-test="advisor"]') as HTMLElement).position;
+      expect(['absolute', 'fixed']).not.toContain(hostPos);
+      expect(['absolute', 'fixed']).not.toContain(cardPos);
+    } finally {
+      host.remove();
+    }
   });
 });
