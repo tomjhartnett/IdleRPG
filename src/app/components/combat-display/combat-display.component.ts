@@ -1,5 +1,5 @@
 import { trackByIndex } from '../track-by';
-import { Component, DoCheck, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DoCheck, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
 import { Item } from '../../models/item.model';
 import { creatureImageUrl, heroImageUrl } from '../../data/creature-art';
 import { FxEvent, LOG_CAP, NewEventTracker, logLine } from '../combat-fx/combat-log';
@@ -18,11 +18,12 @@ const RARITY_VAR: Record<string, string> = {
     selector: 'app-combat-display',
     templateUrl: './combat-display.component.html',
     styleUrls: ['./combat-display.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;
+  private cdr = inject(ChangeDetectorRef);
   @Input() playerName: string = '';
   /** Selected achievement title, shown under the name. */
   @Input() title: string | null = null;
@@ -123,6 +124,10 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   ngDoCheck(): void {
     const fresh = this.tracker.take(this.events);
     if (!fresh.length) return;
+    // OnPush: the parent mutates `events` in place (same array reference), so no input change marks this view.
+    // ngDoCheck runs whenever the parent is checked; mark dirty only when new events arrived (the log and the
+    // floating-text children read them).
+    this.cdr.markForCheck();
     for (const e of fresh) {
       const line = logLine(e, this.monsterName || 'Monster');
       if (line) this.log.push(line);
@@ -133,7 +138,7 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   private show(b: Banner): void {
     this.banner = b;
     clearTimeout(this.bannerTimer);
-    this.bannerTimer = setTimeout(() => (this.banner = null), 2600);
+    this.bannerTimer = setTimeout(() => { this.banner = null; this.cdr.markForCheck(); }, 2600);
   }
 
   ngOnDestroy(): void {

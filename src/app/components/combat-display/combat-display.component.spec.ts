@@ -1,7 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA, SimpleChange } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, SimpleChange } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CombatDisplayComponent } from './combat-display.component';
+import { FxEvent } from '../combat-fx/combat-log';
 import { FloatingTextComponent } from '../combat-fx/floating-text/floating-text.component';
 import { FxBannerComponent } from '../combat-fx/fx-banner/fx-banner.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
@@ -300,4 +301,77 @@ describe('CombatDisplayComponent', () => {
       });
     });
   });
+});
+
+// The component is OnPush. A root fixture's detectChanges always redraws it, so it is wrapped in an Eager
+// (Default CD) host: only an input change or a markForCheck inside the component redraws it here.
+@Component({
+  selector: 'app-onpush-host',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<app-combat-display [monsterName]="monsterName" [playerMaxHP]="100" [playerCurrentHP]="hp"
+    [events]="events" [phase]="phase" [recoveryRemaining]="remaining" [playerLevel]="level"></app-combat-display>`
+})
+class OnPushHostComponent {
+  monsterName = 'Banshee';
+  hp = 50;
+  events: FxEvent[] = [];
+  phase = 'fighting';
+  remaining = 3;
+  level = 1;
+}
+
+describe('CombatDisplayComponent OnPush refresh (fu-244)', () => {
+  let fixture: ComponentFixture<OnPushHostComponent>;
+  let host: OnPushHostComponent;
+  const el = () => fixture.nativeElement as HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CommonModule],
+      declarations: [CombatDisplayComponent, OnPushHostComponent, FloatingTextComponent, FxBannerComponent, CompactNumberPipe],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+    fixture = TestBed.createComponent(OnPushHostComponent);
+    host = fixture.componentInstance;
+  });
+
+  it('redraws the HP bar text and the recovering countdown when the parent changes the inputs', () => {
+    fixture.detectChanges();
+    expect(el().querySelector('.player-section .bar-text')!.textContent).toContain('50');
+    host.hp = 20;
+    fixture.detectChanges();
+    expect(el().querySelector('.player-section .bar-text')!.textContent).toContain('20 / 100');
+    host.phase = 'recovering';
+    fixture.detectChanges();
+    expect(el().querySelector('.recovering-overlay')!.textContent).toContain('3s');
+    host.remaining = 1;
+    fixture.detectChanges();
+    expect(el().querySelector('.recovering-overlay')!.textContent).toContain('1s');
+  });
+
+  it('shows a new combat event pushed in place (same array reference) in the log', () => {
+    fixture.detectChanges();
+    expect(el().querySelector('.combat-log li.empty')).not.toBeNull();
+    const before = host.events;
+    host.events.push({ source: 'monster', damage: 7, wasCrit: false });
+    expect(host.events).toBe(before);
+    fixture.detectChanges();
+    const lines = Array.from(el().querySelectorAll('.combat-log li:not(.empty)')).map(li => li.textContent!.trim());
+    expect(lines).toEqual(['You hit Banshee for 7']);
+    host.events.push({ source: 'player', damage: 3, wasCrit: false });
+    fixture.detectChanges();
+    expect(el().querySelectorAll('.combat-log li:not(.empty)').length).toBe(2);
+  });
+
+  it('clears the level-up banner when its timer fires, without any parent change', fakeAsync(() => {
+    fixture.detectChanges();
+    host.level = 2;
+    fixture.detectChanges();
+    expect(el().querySelector('app-fx-banner')!.textContent).toContain('Level 2!');
+    tick(2600);
+    fixture.detectChanges();
+    expect(el().querySelector('app-fx-banner')!.textContent).not.toContain('Level 2!');
+    flush();
+  }));
 });

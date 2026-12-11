@@ -1,4 +1,5 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import { RecordsService, PaceComparison } from "../../services/records.service";
 import { AchievementService } from "../../services/achievement.service";
 import {PlayerManagementService} from "../../services/player-management.service";
@@ -13,10 +14,10 @@ import {AudioService} from "../../services/audio.service";
     selector: 'app-combat-page',
     templateUrl: './combat-page.component.html',
     styleUrls: ['./combat-page.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class CombatPageComponent {
+export class CombatPageComponent implements OnInit, DoCheck, OnDestroy {
   @Input() mouseX: number = 0;
   @Input() mouseY: number = 0;
 
@@ -150,8 +151,55 @@ export class CombatPageComponent {
     private saveSlotManager: SaveSlotManagerService,
     private records: RecordsService,
     private achievements: AchievementService,
-    private audio: AudioService
+    private audio: AudioService,
+    private cdr: ChangeDetectorRef
   ) { }
+
+  private lastSnapshot: readonly unknown[] = [];
+  private refreshSub?: Subscription;
+
+  /**
+   * Every value on this page is a getter over combat/player service state with no stream behind it. Under
+   * OnPush a short timer (and ngDoCheck, which runs each frame the app is checked after a combat tick) compares
+   * a snapshot of what the template binds and redraws only when it moved. Same pattern as encounter-panel.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  /** Every value the template (and the inputs it passes to combat-display and player-info-panel) reads. */
+  private snapshot(): readonly unknown[] {
+    const attacks = this.recentAttacks;
+    const vs = this.vsBest;
+    return [
+      this.phase, this.recoveryRemaining, this.isBossGated, this.playerLevel, this.gateBossName, this.zoneName,
+      this.lastBossClear, this.combatActive, this.showPercents, this.playerName, this.playerCurrentHP,
+      this.playerMaxHP, this.playerCurrentMana, this.playerMaxMana, this.monsterName, this.monsterLevel,
+      this.monsterImage, this.monsterCurrentHP, this.monsterMaxHP, this.monsterBorderColor, this.monsterRarity,
+      this.heroClassId, this.selectedTitle, this.playerStatuses, this.monsterStatuses, this.rewardItem,
+      this.rewardEquivalent, vs?.level, vs ? this.vsBestText(vs) : '',
+      // recentAttacks is pushed to in place, so its reference alone does not move
+      attacks, attacks?.length, attacks?.[attacks.length - 1]
+    ];
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const snap = this.snapshot();
+    const last = this.lastSnapshot;
+    let same = snap.length === last.length;
+    for (let i = 0; same && i < snap.length; i++) same = snap[i] === last[i];
+    if (same) return;
+    this.lastSnapshot = snap;
+    if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+  }
 
 
   async equip() {
