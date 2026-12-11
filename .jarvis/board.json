@@ -5288,21 +5288,21 @@
       "id": "fu-191", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "OnPush for research-bank (markForCheck on bank/inventory change)",
       "owns": ["src/app/components/research-bank/research-bank.component.ts", "src/app/components/research-bank/research-bank.component.html", "src/app/components/research-bank/research-bank.component.spec.ts", "docs/handoffs/fu-191.md", "docs/audit/2026-12/shots/fu-191-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Stale spec + real-browser check (routed OnPush pages can go stale only in the browser, see fu-181)."
     },
     {
       "id": "fu-192", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "OnPush for inventory (markForCheck in the inventory subscriber; getters stay live)",
       "owns": ["src/app/components/inventory/inventory.component.ts", "src/app/components/inventory/inventory.component.html", "src/app/components/inventory/inventory.component.spec.ts", "docs/handoffs/fu-192.md", "docs/audit/2026-12/shots/fu-192-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Spec: a new drop appears; browser check with loot during combat."
     },
     {
       "id": "fu-193", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "OnPush for tooltip (refresh on equipment change for the compare-vs-equipped lines)",
       "owns": ["src/app/components/tooltip/tooltip.component.ts", "src/app/components/tooltip/tooltip.component.html", "src/app/components/tooltip/tooltip.component.spec.ts", "docs/handoffs/fu-193.md", "docs/audit/2026-12/shots/fu-193-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Spec: comparison updates after an equip; browser hover check."
     },
     {
