@@ -426,11 +426,7 @@ export class TutorialService implements OnDestroy {
   }
 
   private hasClaimableBounty(): boolean {
-    try {
-      return this.injector!.get(BountyService).claimableCount > 0;
-    } catch {
-      return false;
-    }
+    return (this.injector?.get(BountyService, null)?.claimableCount ?? 0) > 0;
   }
 
   /** Minimum player level for the level-up driven tutorials. */

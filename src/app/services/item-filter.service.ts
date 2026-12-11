@@ -53,8 +53,7 @@ export class ItemFilterService {
       }
       const active = saves?.getActiveSlot();
       if (active !== undefined && active !== this.slot) this.setActiveSlot(active);
-    } catch { /* services not ready: keep the current slot */ }
-    finally { this.following = false; }
+    } finally { this.following = false; }
   }
 
   /** Active save slot; null until a slot is opened (weights then use the legacy global key). */

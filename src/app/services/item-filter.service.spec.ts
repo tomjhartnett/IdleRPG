@@ -5,6 +5,17 @@ import { ItemGeneratorService } from './item-generator.service';
 import { GameSaveService } from './game-save.service';
 import { Weapon } from '../models/item.model';
 
+describe('ItemFilterService optional save lookup', () => {
+  it('save service missing: keeps the current slot without throwing', () => {
+    const svc = new ItemFilterService({ get: () => null } as any);
+    expect(() => svc.setActiveSlot(null)).not.toThrow();
+  });
+
+  it('a real error from the save lookup is not swallowed', () => {
+    expect(() => new ItemFilterService({ get: () => { throw new Error('boom'); } } as any)).toThrowError(/boom/);
+  });
+});
+
 describe('ItemFilterService', () => {
   let service: ItemFilterService;
 
