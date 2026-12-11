@@ -198,4 +198,24 @@ describe('CombatDisplayComponent', () => {
       });
     });
   });
+
+  describe('layout rows (fu-216)', () => {
+    it('row 2 sizes to its content: the filter row has no empty band under it', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      const filter = el().querySelector('.filter-area') as HTMLElement;
+      const probe = document.createElement('div');
+      probe.style.height = '30px';
+      filter.appendChild(probe);
+      document.body.appendChild(el());
+      try {
+        const container = el().querySelector('.combat-display-container') as HTMLElement;
+        const rows = getComputedStyle(container).gridTemplateRows.split(' ');
+        expect(rows.length).toBe(2);
+        const row2 = parseFloat(rows[1]);
+        expect(row2).toBeCloseTo(filter.getBoundingClientRect().height, 0);
+        expect(row2).toBeLessThan(112);
+      } finally { el().remove(); }
+    });
+  });
 });
