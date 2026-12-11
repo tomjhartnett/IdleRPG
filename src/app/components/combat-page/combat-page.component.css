@@ -47,7 +47,7 @@ app-combat-display { display: block; min-width: 0; }
 
 .encounter-region { position: relative; min-height: 0; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; }
 /* Fixed box (height, not min-height) so the panel never follows its content; the region scrolls overflow. */
-.encounter-region app-encounter-panel { display: block; height: 100%; flex: none; }
+.encounter-region app-encounter-panel { display: block; height: auto; flex: none; } /* fu-231: was 100% (a 600px box with content in its top 250px at 1920); the panel hugs its content, the region still scrolls */
 /* fu-210 r2: the wall advisor is a normal flex item ordered ABOVE the encounter panel, so it is the first thing in the
    scrolling region (visible without scrolling) and never overlays the Risk Policy / Enemy Level panel. */
 /* fu-219: the card is capped at 180px and scrolls inside, so at 1366x768 (region 294px high) the Risk Policy panel starts at about 190px
