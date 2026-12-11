@@ -145,6 +145,15 @@ describe('InventoryComponent', () => {
     expect(mockPlayerService.showTooltip).toBeTrue();
   });
 
+  it('re-renders under OnPush when an equip arrives through the service', () => {
+    const toastEl = () => (fixture.nativeElement as HTMLElement).querySelector('.equip-toast')!.textContent;
+    expect(toastEl()).toBe('');
+    mockPlayerService.playerSet.slots.set('Head', { name: 'Iron Helm' } as Item);
+    mockPlayerService.playerSet.updateObservable.next(true);
+    fixture.detectChanges();
+    expect(toastEl()).toContain('Equipped Iron Helm (Head)');
+  });
+
   it('clears the global tooltip on destroy', () => {
     component.setHoverItem({ name: 'Helm' } as Item, 'Head');
     expect(mockPlayerService.showTooltip).toBeTrue();
