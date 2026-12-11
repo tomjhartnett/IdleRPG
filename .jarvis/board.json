@@ -5572,8 +5572,8 @@
       "id": "fu-221", "waveId": "w53", "goalId": "g-backlog-dec",
       "title": "UI polish from the w52 walk (2 MEDs): floating damage numbers cover the fighter portraits, and the defeat log column is a tall empty box with one line",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "docs/handoffs/fu-221.md", "docs/audit/2026-12/shots/fu-221-*"],
-      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false,
-      "notes": "Approved by Jarvis dec_9fb1cf12 (w53). Keep: damage numbers readable, only moved off the portraits. From the w52 walk (parked w52/fu-218-walk, docs/handoffs/fu-218.md), critique MED 2 and MED 3, shots fu-218-walk-06-defeat-1366/1920. Not the advice card or Risk panel (fu-220). MED 3 split to fu-222 (dec_ed5a407f): fu-221 closes with MED 2 only. Merged 82b7e3e (0fe1d4f): numbers rise above the portrait, 0 overlaps (was 6/6 at 1366, 8/8 at 1920); speed-2 numbers cross the monster name ~0.8s (walk rates it); lint clean; 50/50 (PM run)."
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved by Jarvis dec_9fb1cf12 (w53). Keep: damage numbers readable, only moved off the portraits. From the w52 walk (parked w52/fu-218-walk, docs/handoffs/fu-218.md), critique MED 2 and MED 3, shots fu-218-walk-06-defeat-1366/1920. Not the advice card or Risk panel (fu-220). MED 3 split to fu-222 (dec_ed5a407f): fu-221 closes with MED 2 only. Merged 82b7e3e (0fe1d4f): numbers rise above the portrait, 0 overlaps (was 6/6 at 1366, 8/8 at 1920); speed-2 numbers cross the monster name ~0.8s (walk rates it); lint clean; 50/50 (PM run). w53 walk HIGH: numbers over the monster name 71% at 1366 -> round 2 on w53/fu-221-r2 (dec_ef72672e)."
     },
     {
       "id": "fu-222", "waveId": "w54", "goalId": "g-backlog-dec",
