@@ -1,9 +1,16 @@
-import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, discardPeriodicTasks } from '@angular/core/testing';
 import { CommonModule } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { EncounterPanelComponent } from './encounter-panel.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { EncounterService } from '../../services/encounter.service';
+
+@Component({
+  template: `<app-encounter-panel></app-encounter-panel>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class EncounterPanelHostComponent {}
 
 describe('EncounterPanelComponent', () => {
   let fixture: ComponentFixture<EncounterPanelComponent>;
@@ -27,7 +34,7 @@ describe('EncounterPanelComponent', () => {
     };
     await TestBed.configureTestingModule({
       imports: [CommonModule],
-      declarations: [EncounterPanelComponent],
+      declarations: [EncounterPanelComponent, EncounterPanelHostComponent],
       providers: [
         { provide: CombatManagerService, useValue: combat },
         { provide: EncounterService, useValue: encounter }
@@ -90,14 +97,18 @@ describe('EncounterPanelComponent', () => {
   });
 
   it('redraws when the combat state changes (OnPush stale check)', fakeAsync(() => {
-    fixture.detectChanges();
-    expect(text('.monster-name')).toBe('Banshee');
+    // The OnPush panel sits under an Eager host, so host.detectChanges() only redraws it if it was marked.
+    const host = TestBed.createComponent(EncounterPanelHostComponent);
+    const hostText = (sel: string) => (host.nativeElement.querySelector(sel)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    host.detectChanges();
+    expect(hostText('.monster-name')).toBe('Banshee');
     combat._currentMonster = { name: 'Wraith', level: 20, rarity: 'Epic' };
     combat.currentEncounter = { tier: 'Nemesis', danger: 'Dangerous', lootMultiplier: 2, affixes: [] };
-    tick(250);
-    expect(text('.monster-name')).toBe('Wraith');
-    expect(text('.danger-chip')).toBe('Dangerous');
-    fixture.destroy();
+    // Drive the ngDoCheck path: the host pass runs the panel's ngDoCheck, which marks it, so it redraws.
+    host.detectChanges();
+    expect(hostText('.monster-name')).toBe('Wraith');
+    expect(hostText('.danger-chip')).toBe('Dangerous');
+    host.destroy();
     discardPeriodicTasks();
   }));
 });
