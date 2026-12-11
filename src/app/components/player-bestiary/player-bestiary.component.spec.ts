@@ -7,9 +7,11 @@ import { ALL_ZONES } from '../../engine/zones';
 
 describe('PlayerBestiaryComponent', () => {
   let fixture: ComponentFixture<PlayerBestiaryComponent>;
+  let pmsRef: any;
 
   function setup(level: number, firstClears: number[] = [], kills: Record<string, number> = { 'Timber Wolf': 3 }) {
     const pms: any = { bestiary: {}, bestiaryKillCount: 0, highestMonsterLevelKilled: 0, player: { level }, getCreatureKills: (n: string) => kills[n] ?? 0 };
+    pmsRef = pms;
     const cms: any = { bossFirstClears: firstClears, bossesClearedThisRun: [] };
     TestBed.configureTestingModule({
       declarations: [PlayerBestiaryComponent],
@@ -76,6 +78,17 @@ describe('PlayerBestiaryComponent', () => {
     c.zoneFilter = 'mirefen';
     fixture.detectChanges();
     expect(root().querySelectorAll('.zone').length).toBe(1);
+  });
+
+  it('redraws when kills change through the service (OnPush stale check)', () => {
+    const kills: Record<string, number> = { 'Timber Wolf': 3 };
+    setup(1, [], kills);
+    pmsRef.creatureKills = kills;
+    fixture.detectChanges();
+    expect(root().querySelector('[data-creature="Timber Wolf"]')!.textContent).toContain('3 kills');
+    kills['Timber Wolf'] = 7;
+    fixture.detectChanges();
+    expect(root().querySelector('[data-creature="Timber Wolf"]')!.textContent).toContain('7 kills');
   });
 
   it('opens a detail panel and gives portraits alt text', () => {
