@@ -1,5 +1,6 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, Optional, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Optional, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import {Armor, Item, Shield, Weapon} from "../../models/item.model";
 import {PlayerManagementService} from "../../services/player-management.service";
 import { AudioService } from '../../services/audio.service';
@@ -16,16 +17,18 @@ export interface SmithPreview {
     selector: 'app-smithing',
     templateUrl: './smithing.component.html',
     styleUrls: ['./smithing.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class SmithingComponent {
+export class SmithingComponent implements OnInit, OnDestroy, DoCheck {
   readonly trackByName = trackByName;
   /**
    * The selected SLOT, not the item object: set pieces are re-made on level-up and auto-equip
    * swaps gear, so a remembered object goes stale and upgrades spent gold on an unequipped copy.
    */
-  selectedSlot?: string;
+  private _selectedSlot?: string;
+  get selectedSlot(): string | undefined { return this._selectedSlot; }
+  set selectedSlot(v: string | undefined) { this._selectedSlot = v; this.cdr.markForCheck(); }
 
   get selectedItem(): Item | undefined {
     return this.selectedSlot ? this.playerService.playerSet.slots.get(this.selectedSlot) : undefined;
@@ -76,7 +79,42 @@ export class SmithingComponent {
     return [allItems.slice(0, 7), allItems.slice(7, 14)];
   }
 
-  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService, @Optional() private audio?: AudioService) {}
+  constructor(public playerService: PlayerManagementService, private prestige: PrestigeService, private cdr: ChangeDetectorRef, @Optional() private audio?: AudioService) {}
+
+  private lastSignature = '';
+  private refreshSub?: Subscription;
+
+  /**
+   * Gold, inventory and equipment have no stream here, so a short timer (and ngDoCheck) compares a
+   * signature of what the panel shows (gold, every slot's piece and +N, the cached preview, which holds the
+   * x10 reason line) and redraws only when it moves.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+    if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const slots = this.slotOrder.map(slot => {
+      const i = this.playerService.playerSet.slots.get(slot);
+      return i ? i.name + ':' + (i.reinforceLevel || 0) + ':' + i.level : '-';
+    }).join(',');
+    const pv = this.preview;
+    const sig = [this.gold, this.selectedSlot, slots, pv ? [pv.cost, pv.bulk10Cost, pv.reason1, pv.reason10,
+      pv.affordable10, pv.affordableMax, pv.dpsIncrease, pv.ehpIncrease].join(':') : ''].join('|');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+    }
+  }
 
 
   /**
@@ -220,8 +258,6 @@ export class SmithingComponent {
     const nextSpd = parseFloat((item._attackSpeed / nextMult).toFixed(2));
     const nextDps = (nextMin + nextMax) / nextSpd;
 
-    // console.log(dmgMult, currDps, nextDps)
-
     return parseFloat((nextDps - currDps).toFixed(2));
   }
 
@@ -255,7 +291,9 @@ export class SmithingComponent {
   }
 
   // Feedback line for the last upgrade (Q-13: toast-level feedback for buys).
-  feedback = '';
+  private _feedback = '';
+  get feedback(): string { return this._feedback; }
+  set feedback(v: string) { this._feedback = v; this.cdr.markForCheck(); }
   private feedbackTimer?: ReturnType<typeof setTimeout>;
 
   // Buy levels and report what happened in the feedback line.

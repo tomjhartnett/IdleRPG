@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { SmithingComponent } from './smithing.component';
@@ -156,4 +156,19 @@ describe('SmithingComponent', () => {
       });
     });
   });
+
+  it('redraws the x10 reason line as gold changes on its own (OnPush stale check)', fakeAsync(() => {
+    mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
+    component.selectedSlot = 'Head';
+    let gold = 0;
+    (Object.getOwnPropertyDescriptor(mockPlayerService, 'gold')!.get as jasmine.Spy).and.callFake(() => gold);
+    fixture.detectChanges();
+    const lines = () => Array.from(fixture.nativeElement.querySelectorAll('p.reason') as NodeListOf<HTMLElement>).map(e => e.textContent!.trim());
+    expect(lines().some(l => l.includes('more gold'))).toBeTrue();
+    gold = 1e12;
+    tick(250);
+    expect(lines().some(l => l.includes('more gold'))).toBeFalse();
+    fixture.destroy();
+    discardPeriodicTasks();
+  }));
 });
