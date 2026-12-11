@@ -5751,7 +5751,7 @@
       "title": "Silent-catch audit: list every empty catch and say whether it hides errors",
       "owns": ["docs/audit/2026-12/CATCH.md", "docs/handoffs/fu-242.md"],
       "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 20, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. DEV_REVIEW section 5. Docs only; fixes come back as proposals. Lane: slot-4, branch w58/fu-242 from wave/w57."
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. DEV_REVIEW section 5. Docs only; fixes come back as proposals. Lane done: w58/fu-242 at f916c0b (CATCH.md: 7 hide errors, 10 unclear); proposals fu-247..fu-250. Merge into wave/w58 once cut."
     },
     {
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5780,6 +5780,34 @@
       "owns": ["docs/perf/PERF-5X-2026-12.md", "docs/handoffs/fu-246.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245"],
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
+    },
+    {
+      "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Save pipeline: log the errors the save and load code swallows today",
+      "owns": ["src/app/services/save-load.service.ts", "src/app/services/save-load.service.spec.ts", "src/app/services/game-save.service.ts", "src/app/services/game-save.service.spec.ts", "docs/handoffs/fu-247.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 45, "gated": false, "after": ["fu-239"],
+      "notes": "From the fu-242 audit (CATCH.md proposal 1). After fu-239 (it owns game-save spec in w58)."
+    },
+    {
+      "id": "fu-248", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Optional services: use Angular's optional lookup instead of try/catch that hides real errors",
+      "owns": ["src/app/services/prestige.service.ts", "src/app/services/prestige.service.spec.ts", "src/app/services/relic-manager.service.ts", "src/app/services/relic-manager.service.spec.ts", "src/app/services/set-mastery.service.ts", "src/app/services/set-mastery.service.spec.ts", "src/app/services/item-filter.service.ts", "src/app/services/item-filter.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "docs/handoffs/fu-248.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 40, "gated": false,
+      "notes": "From the fu-242 audit (CATCH.md proposal 2): prestige:207, relic-manager:59, set-mastery:50, item-filter:56, tutorial:431."
+    },
+    {
+      "id": "fu-249", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Skill bar and next-goal: stop hiding errors from their getters",
+      "owns": ["src/app/components/skill-bar/skill-bar.component.ts", "src/app/components/next-goal/next-goal.component.ts", "src/app/components/next-goal/next-goal.component.spec.ts", "docs/handoffs/fu-249.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-239"],
+      "notes": "From the fu-242 audit (CATCH.md proposal 3): skill-bar:95, next-goal:117. After fu-239 (skill-bar spec)."
+    },
+    {
+      "id": "fu-250", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Audio: log broken sound playback in dev builds (optional)",
+      "owns": ["src/app/services/audio.service.ts", "docs/handoffs/fu-250.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
+      "notes": "From the fu-242 audit (CATCH.md proposal 4, optional): audio.service.ts:173. After fu-237 (same file)."
     },
     {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
