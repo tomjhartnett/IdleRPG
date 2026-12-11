@@ -5396,6 +5396,20 @@
       "owns": ["src/app/components/tutorial-overlay/tutorial-overlay.component.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "src/app/components/relic-page/relic-page.component.spec.ts", "docs/handoffs/fu-206.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_9752a8e7. Review rev_38ab6c450508 findings 1-3."
+    },
+    {
+      "id": "w48-all-check", "waveId": "w48", "goalId": "g-backlog-dec",
+      "title": "Scratch check branch check/w48-all (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 1, "gated": false,
+      "notes": "Branch check/w48-all (033a030) is parked, kept and not merged: a scratch merge of the w48 lane branches used only for the combined spec run (316/316) and bites. Every lane it holds is merged into wave/w48 on its own, so it has no work to merge. Deleting it needs the owner."
+    },
+    {
+      "id": "w48-walk", "waveId": "w48", "goalId": "g-backlog-dec",
+      "title": "Walk branch w48/fu-183-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w48/fu-183-walk is parked, kept and not merged (Jarvis: walk docs off the gated tip). It holds only the w48 flow walk + UI/UX critique (docs/handoffs/fu-183-walk.md) and shots docs/audit/2026-12/shots/fu-183-walk-*. Deleting it needs the owner."
     }
   ]
 }
