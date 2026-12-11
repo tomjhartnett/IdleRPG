@@ -5832,9 +5832,9 @@
     {
       "id": "fu-255", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Production build: combat-display CSS is also over the 8 kB style budget (by about 609 bytes)",
-      "owns": ["src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-255.md", "docs/audit/2026-12/shots/fu-255-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
-      "notes": "Approved (w59; code now, merge into wave/w59). Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.filter.css", "src/app/components/combat-display/combat-display.component.ts", "docs/handoffs/fu-255.md", "docs/audit/2026-12/shots/fu-255-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false, "after": ["fu-244"],
+      "notes": "Approved (w59). Jarvis: split filter rules into combat-display.filter.css (.ts styleUrls line only, after fu-244); no budget raise. Round 1 trim w59/fu-255 4fd4bc7 (~8.4 kB). Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
     },
     {
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
