@@ -1,4 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
+import { devLog } from './dev-log';
 import { GameSaveService } from './game-save.service';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 
@@ -221,7 +222,7 @@ export class ItemFilterService {
     }));
 
     setItem.level = newItem.level;
-    console.log(`Upgraded set item ${setItem.name} from level ${oldLevel} to ${newItem.level}`);
+    devLog(`Upgraded set item ${setItem.name} from level ${oldLevel} to ${newItem.level}`);
   }
 }
 

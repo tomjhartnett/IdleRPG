@@ -1,3 +1,4 @@
+import { devLog } from './dev-log';
 import type { ClassState, PlayerManagementService } from './player-management.service';
 import type { TutorialService } from './tutorial.service';
 import type { FeatureUnlockService } from './feature-unlock.service';
@@ -313,7 +314,7 @@ export function migrateSave(data: unknown): SaveData {
   try {
     for (let v = start; v < CURRENT_VERSION; v++) {
       const fn = MIGRATIONS.get(v);
-      if (fn) console.log(`Running migration v${v} → v${v + 1}`);
+      if (fn) devLog(`Running migration v${v} → v${v + 1}`);
       current = fn ? fn(current) : { ...current, version: v + 1 };
     }
     return current as unknown as SaveData;
