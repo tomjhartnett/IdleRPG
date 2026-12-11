@@ -93,7 +93,7 @@ describe('EncounterPanelComponent', () => {
     fixture.detectChanges();
     expect(text('.monster-name')).toBe('Banshee');
     combat._currentMonster = { name: 'Wraith', level: 20, rarity: 'Epic' };
-    combat.currentEncounter = { tier: 'Boss', danger: 'Dangerous', lootMultiplier: 2, affixes: [] };
+    combat.currentEncounter = { tier: 'Nemesis', danger: 'Dangerous', lootMultiplier: 2, affixes: [] };
     tick(250);
     expect(text('.monster-name')).toBe('Wraith');
     expect(text('.danger-chip')).toBe('Dangerous');
