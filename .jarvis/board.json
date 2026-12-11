@@ -5824,6 +5824,13 @@
       "notes": "Approved dec_a32dbe34 (w58). Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
     },
     {
+      "id": "fu-254", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Gate script: lint + Karma + production build (ng build)",
+      "owns": ["package.json", "docs/handoffs/fu-254.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253"],
+      "notes": "Owner inb_4e2a2ca6: add ng build to the gate. New npm script gate = ng lint && ng test --watch=false && ng build; owner then sets gate command to npm run gate. After fu-253 (build must pass)."
+    },
+    {
       "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
