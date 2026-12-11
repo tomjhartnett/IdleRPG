@@ -98,6 +98,9 @@ app-floating-text { flex: none; margin-top: 4px; }
   background: var(--bg-tertiary);
 }
 .player-section .portrait { border-color: var(--primary-light); }
+/* fu-221: floating damage numbers rise from just above the portrait frame (over the name head for under a second) instead of from 45% down it. The gutters beside a portrait are only ~22px at 1366 so beside is not an option; sizes drop to 18/22px so "946.7K!" stays inside the 144px card. */
+:host ::ng-deep app-floating-text .fx-wrap .float { top: -26px; font-size: 18px; }
+:host ::ng-deep app-floating-text .fx-wrap .float.float-crit { font-size: 22px; }
 
 .bar-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; width: 100%; flex: none; }
 .mana-bar, .health-bar {
