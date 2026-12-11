@@ -5827,8 +5827,8 @@
       "id": "fu-254", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253"],
-      "notes": "Owner inb_4e2a2ca6: add ng build to the gate. New npm script gate = ng lint && ng test --watch=false && ng build; owner then sets gate command to npm run gate. After fu-253 (build must pass)."
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253"],
+      "notes": "Approved (w58, after fu-253). Owner inb_4e2a2ca6: ng build in the gate. npm script gate = ng lint && ng test --watch=false && ng build. Jarvis sets gate command to npm run gate once w58 is on master: say so in wave-done."
     },
     {
       "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
