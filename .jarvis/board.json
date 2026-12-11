@@ -5522,8 +5522,8 @@
       "id": "fu-217", "waveId": "w52", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w51 review: 2 minor findings (combat-display row 2 has no layout spec; prestige option hint text has no spec)",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/prestige-page/prestige-page.component.spec.ts", "docs/handoffs/fu-217.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-214", "fu-216"],
-      "notes": "Approved by Jarvis (w52, test-only with the bite check; cut w52 from wave/w51 once w51 is gated). w51 review rev_62d244943a8a pass, score 86: findings -1 (combat-display row 2 auto, no layout spec) and -2 (prestige hint text, no spec)."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-214", "fu-216"],
+      "notes": "Approved by Jarvis (w52, test-only). Merged c9a4c22 (36d8efe): row-2 spec reads stylesheet rules, bite FAILED (minmax); prestige hint bite FAILED; 47/47; lint clean. w51 review rev_62d244943a8a pass, score 86: findings -1 (combat-display row 2 auto, no layout spec) and -2 (prestige hint text, no spec)."
     },
     {
       "id": "fu-218", "waveId": "w52", "goalId": "g-backlog-dec",
