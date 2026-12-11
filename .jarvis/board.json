@@ -5585,8 +5585,8 @@
       "id": "fu-222", "waveId": "w54", "goalId": "g-backlog-dec",
       "title": "UI polish from the w52 walk (MED 3): the defeat column is a tall empty box holding one \"You lose\" line",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-222.md", "docs/audit/2026-12/shots/fu-222-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-220"],
-      "notes": "Approved by Jarvis dec_a08c6e1f (w54, after fu-220; split from fu-221 by dec_ed5a407f). Layout only: shrink the column or share the space; no new defeat summary or new text. Walk + critique at 1366/1920."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-220"],
+      "notes": "Approved by Jarvis dec_a08c6e1f (w54, after fu-220; split from fu-221 by dec_ed5a407f). Layout only: shrink the column or share the space; no new defeat summary or new text. Walk + critique at 1366/1920. Merged e7eb002: while defeated the prize panel shrinks (423->90 at 1366, 735->90 at 1920), recent drops take the height; lint clean; 29 SUCCESS (4 skipped). Shots caught the recovered frame: the w54 walk shoots the defeat frame."
     },
     {
       "id": "fu-223", "waveId": "w54", "goalId": "g-backlog-dec",
