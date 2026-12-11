@@ -209,6 +209,12 @@ describe('CombatPageComponent stylesheet rules (fu-220)', () => {
     expect(opts.some(r => r.style.position === 'sticky' && r.style.bottom === '0px')).withContext('options sticky at bottom').toBeTrue();
   });
 
+  it('lets the encounter panel fit its content (fu-231: height auto, not 100%)', () => {
+    const r = rules(s => s.replace(/\[_ng[a-z0-9-]*\]/g, '').replace(/\s+/g, ' ').trim().endsWith('.encounter-region app-encounter-panel'));
+    expect(r.length).withContext('encounter panel rule').toBeGreaterThan(0);
+    expect(r[r.length - 1].style.height).toBe('auto');
+  });
+
   it('centres the defeat line in the prize column (desktop rule)', () => {
     const r = rules(s => s.includes('.loss-message:only-child'));
     expect(r.length).withContext('defeat centring rule').toBeGreaterThan(0);
