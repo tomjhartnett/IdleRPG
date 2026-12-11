@@ -5378,14 +5378,14 @@
       "id": "fu-203", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "Combat panel: 'Defeated by ... Resuming in Ns' overlay sits on faded log text and is hard to read",
       "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-203.md", "docs/audit/2026-12/shots/fu-203-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-183"],
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-183"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Seen in fu-182-1b-filter-gate-banner-1920. Shots 1366+1920, hidden, muted."
     },
     {
       "id": "fu-204", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "Console noise: route the console.log/warn calls in services and models through one dev-only logger; keep real error warnings",
       "owns": ["src/app/services/dev-log.ts", "src/app/services/dev-log.spec.ts", "src/app/app.component.ts", "src/app/models/class.model.ts", "src/app/models/set-vault.model.ts", "src/app/services/combat-manager.service.ts", "src/app/services/feature-unlock.service.ts", "src/app/services/game-save.service.ts", "src/app/services/item-filter.service.ts", "src/app/services/item-generator.service.ts", "src/app/services/player-management.service.ts", "src/app/services/save-load.service.ts", "src/app/services/tutorial.service.ts", "docs/handoffs/fu-204.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 40, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Hot service files: one writer per wave. relic-page/set-conversion/smithing calls left to their own tasks."
     },
     {
@@ -5400,7 +5400,7 @@
       "id": "fu-206", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w48 review: 3 minor findings (tutorial-overlay comma spacing, relic-page spec for unequip, a misplaced doc comment in the tutorial-overlay spec)",
       "owns": ["src/app/components/tutorial-overlay/tutorial-overlay.component.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "src/app/components/relic-page/relic-page.component.spec.ts", "docs/handoffs/fu-206.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_9752a8e7. Review rev_38ab6c450508 findings 1-3."
     },
     {
@@ -5422,7 +5422,14 @@
       "title": "UI polish from the w48 walk critique (MED findings): chip still cut at 1366, cramped loot badge, relic grid and Paragon clipped at 1366, unequip hint, menu caption",
       "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/relic-page/relic-page.component.html", "src/app/components/relic-page/relic-page.component.css", "src/app/components/prestige-page/prestige-page.component.css", "src/app/components/main-menu/main-menu.component.css", "docs/handoffs/fu-207.md", "docs/audit/2026-12/shots/fu-207-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false,
-      "notes": "Approved dec_446d70e4 (w50). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk): HIGH 0, MED 14, LOW 19. Shots 1366+1920, hidden, muted. Second MED follow-up (defeat banner, tutorial card, Skip links) to propose once fu-203 and fu-206 merge."
+      "notes": "Approved dec_446d70e4 (w50). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk): HIGH 0, MED 14, LOW 19. Shots 1366+1920, hidden, muted. Second MED follow-up (defeat banner, tutorial card, Skip links) proposed as fu-208."
+    },
+    {
+      "id": "fu-208", "waveId": "w50", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w48 walk critique (remaining MEDs): defeat banner text vs auto-resume, tutorial card covering the prize area at 1366, equal Skip Tutorial / Skip All links",
+      "owns": ["src/app/components/player-info-panel/player-info-panel.component.html", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.html", "src/app/components/tutorial-overlay/tutorial-overlay.component.css", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "docs/handoffs/fu-208.md", "docs/audit/2026-12/shots/fu-208-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_e94e91f1 (w50, UI wave: walk + critique before ready-to-merge). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk). Shots 1366+1920, hidden, muted."
     }
   ]
 }
