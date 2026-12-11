@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LoadoutManagerComponent } from './loadout-manager.component';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -118,14 +119,21 @@ describe('LoadoutManagerComponent - Set Vault Integration', () => {
   });
 });
 
+@Component({
+  template: `<app-loadout-manager></app-loadout-manager>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class StaleCheckHostComponent {}
+
 describe('LoadoutManagerComponent - OnPush refresh', () => {
   it('redraws when the vault changes through the service', () => {
     TestBed.configureTestingModule({
-      declarations: [LoadoutManagerComponent],
+      declarations: [LoadoutManagerComponent, StaleCheckHostComponent],
       providers: [PlayerManagementService, RelicManagerService, ItemGeneratorService, GameSaveService,
         CombatManagerService, PrestigeService, ItemFilterService]
     });
-    const fixture = TestBed.createComponent(LoadoutManagerComponent);
+    const fixture = TestBed.createComponent(StaleCheckHostComponent);
     const playerService = TestBed.inject(PlayerManagementService);
     const itemGenerator = TestBed.inject(ItemGeneratorService);
     fixture.detectChanges();
