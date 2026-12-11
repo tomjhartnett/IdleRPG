@@ -159,6 +159,8 @@ describe('SmithingComponent', () => {
   });
 
   it('redraws the x10 reason line as gold changes on its own (OnPush stale check)', fakeAsync(() => {
+    spyOn(component, 'getDpsIncrease').and.returnValue(0);
+    spyOn(component, 'getEhpIncrease').and.returnValue(0);
     mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
     component.selectedSlot = 'Head';
     let gold = 0;
