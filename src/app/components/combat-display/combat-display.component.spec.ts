@@ -198,4 +198,30 @@ describe('CombatDisplayComponent', () => {
       });
     });
   });
+
+  describe('layout rows (fu-216)', () => {
+    // Reads the stylesheet rules, not computed style: the Karma viewport (<= 1100px wide) always picks the
+    // `auto auto` media rule, so computed style never sees the base or min-height: 900px rules under test.
+    it('row 2 sizes to its content (plain auto, no minmax floor) in the base and tall-screen rules', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      const found: { text: string; rows: string }[] = [];
+      const walk = (rules: CSSRuleList) => {
+        Array.from(rules).forEach(r => {
+          const sr = r as CSSStyleRule;
+          if (sr.selectorText && sr.selectorText.startsWith('.combat-display-container') && !sr.selectorText.includes(':has(') && sr.style.gridTemplateRows) {
+            found.push({ text: sr.selectorText, rows: sr.style.gridTemplateRows });
+          }
+          const nested = (r as CSSGroupingRule).cssRules;
+          if (nested) { walk(nested); }
+        });
+      };
+      Array.from(document.styleSheets).forEach(s => { try { walk(s.cssRules); } catch { /* cross-origin sheet */ } });
+      expect(found.length).toBeGreaterThanOrEqual(3);
+      found.forEach(f => {
+        expect(f.rows).not.toContain('minmax');
+        expect(f.rows.trim().endsWith(' auto')).toBeTrue();
+      });
+    });
+  });
 });
