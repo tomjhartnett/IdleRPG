@@ -1,9 +1,17 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SetConversionComponent } from './set-conversion.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
 import { InventorySet } from '../../models/inventory-set.model';
 import { createPlayerManagementServiceMock } from '../../testing/mock-services';
+
+@Component({
+  template: `<app-set-conversion></app-set-conversion>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class StaleCheckHostComponent {}
 
 describe('SetConversionComponent', () => {
   let component: SetConversionComponent;
@@ -41,7 +49,7 @@ describe('SetConversionComponent', () => {
     const itemGenSpy = jasmine.createSpyObj('ItemGeneratorService', ['generateItem', 'generateSetItem']);
 
     await TestBed.configureTestingModule({
-      declarations: [ SetConversionComponent ],
+      declarations: [ SetConversionComponent, StaleCheckHostComponent ],
       providers: [
         { provide: PlayerManagementService, useValue: playerSpy },
         { provide: ItemGeneratorService, useValue: itemGenSpy }
@@ -151,6 +159,18 @@ describe('SetConversionComponent', () => {
       expect(btns).toEqual(['Equip', 'Show in set']);
       component.jumpToSet('basic_warrior');
       expect(component.isExpanded('basic_warrior')).toBeTrue();
+    });
+  });
+
+  describe('OnPush refresh', () => {
+    it('redraws the token count when it changes through the service', () => {
+      const hostFixture = TestBed.createComponent(StaleCheckHostComponent);
+      hostFixture.detectChanges();
+      const el: HTMLElement = hostFixture.nativeElement;
+      expect(el.textContent).toContain('Tokens 100');
+      Object.defineProperty(playerService, 'setTokens', { get: () => 42, configurable: true });
+      hostFixture.detectChanges();
+      expect(el.textContent).toContain('Tokens 42');
     });
   });
 
