@@ -100,6 +100,21 @@ describe('PrestigePageComponent', () => {
     });
   });
 
+  it('redraws the Need N more XP line and tier button when prestige XP changes (OnPush stale check)', () => {
+    mockPrestigeService.getPaths.and.returnValue([path({ tierIndex: 0, xpSpent: 0, xpToNext: 200 })] as any);
+    mockPrestigeService.getAvailableXP.and.returnValue(50);
+    fixture.detectChanges();
+    const need = () => fixture.nativeElement.querySelector('.xp-need') as HTMLElement | null;
+    expect(need()!.textContent).toContain('Need 150 more XP');
+    mockPrestigeService.getAvailableXP.and.returnValue(120);
+    fixture.detectChanges();
+    expect(need()!.textContent).toContain('Need 80 more XP');
+    mockPrestigeService.getAvailableXP.and.returnValue(500);
+    fixture.detectChanges();
+    expect(need()).toBeNull();
+    expect((fixture.nativeElement.querySelector('.unlock-btn') as HTMLButtonElement).disabled).toBeFalse();
+  });
+
   it('opens the path after unlocking a tier so the option can be chosen', () => {
     const paths = [path({ tierIndex: 0, xpSpent: 0 })];
     mockPrestigeService.getPaths.and.callFake(() => paths as any);

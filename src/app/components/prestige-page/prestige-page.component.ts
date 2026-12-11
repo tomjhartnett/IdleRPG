@@ -1,15 +1,16 @@
 import { trackById, trackByIndex } from '../track-by';
-import {Component, ChangeDetectionStrategy} from '@angular/core';
+import {Component, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit} from '@angular/core';
+import {interval, Subscription} from 'rxjs';
 import {PARAGON_STATS, ParagonStat, PrestigeOption, PrestigePath, PrestigeService} from "../../services/prestige.service";
 
 @Component({
     selector: 'app-prestige-page',
     templateUrl: './prestige-page.component.html',
     styleUrls: ['./prestige-page.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class PrestigePageComponent {
+export class PrestigePageComponent implements OnInit, OnDestroy, DoCheck {
   readonly trackById = trackById;
   readonly trackByIndex = trackByIndex;
   readonly BASE_PRESTIGE_XP = 100;
@@ -30,7 +31,43 @@ export class PrestigePageComponent {
     return this.svc.getAvailableXP();
   }
 
-  constructor(private svc: PrestigeService) {}
+  constructor(private svc: PrestigeService, private cdr: ChangeDetectorRef) {}
+
+  private lastSignature = '';
+  private refreshSub?: Subscription;
+
+  /**
+   * PrestigeService has no change stream, so a 250 ms timer (and ngDoCheck) compares a signature of
+   * everything the page shows and redraws when it moves.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const paths = this.svc.getPaths() ?? [];
+    const sig = [
+      this.svc.getTotalPrestigeXP(),
+      this.svc.getAvailableXP(),
+      this.svc.getCurrentPath()?.id ?? '',
+      this.svc.getSelectedOptions()?.length ?? 0,
+      this.svc.paragonLevel, this.svc.paragonPoints, this.svc.paragonXp, this.svc.paragonXpToNext,
+      this.svc.allTiersBought, this.svc.paragonUnlocked,
+      paths.map(p => p.id + ':' + p.tierIndex + ':' + p.xpSpent + ':' + p.xpToNext + ':' + (p.selectedOptions ?? []).join(',')).join('|'),
+    ].join('#');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+    }
+  }
 
   get paragonUnlocked(): boolean { return this.svc.paragonUnlocked; }
   get paragonUnlockLevel(): number { return this.svc.paragonUnlockLevel; }
@@ -91,9 +128,16 @@ export class PrestigePageComponent {
     return n;
   }
 
-  paragonOpen = false;
-  confirmPathRespec = false;
-  confirmParagonRespec = false;
+  // Setters mark the view: specs write these directly, and OnPush would not redraw otherwise.
+  private _paragonOpen = false;
+  private _confirmPathRespec = false;
+  private _confirmParagonRespec = false;
+  get paragonOpen(): boolean { return this._paragonOpen; }
+  set paragonOpen(v: boolean) { this._paragonOpen = v; this.cdr.markForCheck(); }
+  get confirmPathRespec(): boolean { return this._confirmPathRespec; }
+  set confirmPathRespec(v: boolean) { this._confirmPathRespec = v; this.cdr.markForCheck(); }
+  get confirmParagonRespec(): boolean { return this._confirmParagonRespec; }
+  set confirmParagonRespec(v: boolean) { this._confirmParagonRespec = v; this.cdr.markForCheck(); }
 
   choose(path: string, tier: number, opt: PrestigeOption) {
     this.svc.chooseOption(path, tier, opt.id);
