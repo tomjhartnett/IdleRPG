@@ -50,7 +50,14 @@ app-combat-display { display: block; min-width: 0; }
 .encounter-region app-encounter-panel { display: block; height: 100%; flex: none; }
 /* fu-210 r2: the wall advisor is a normal flex item ordered ABOVE the encounter panel, so it is the first thing in the
    scrolling region (visible without scrolling) and never overlays the Risk Policy / Enemy Level panel. */
-.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; }
+/* fu-219: the card is capped at 180px and scrolls inside, so at 1366x768 (region 294px high) the Risk Policy panel starts at about 190px
+   and its picker is in view with the card open; the card is a separate flex item above the panel, so they never overlap. */
+.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; max-height: 180px; overflow-y: auto; }
+/* fu-219: while defeated the prize panel holds only the "You lose" line; centre it in the column instead of top-left of a tall blank area. */
+.left-panel app-player-info-panel ::ng-deep .comparison-container:has(> .loss-message:only-child) {
+  height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.left-panel app-player-info-panel ::ng-deep .loss-message { align-items: center; }
 
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {
@@ -60,7 +67,9 @@ app-combat-display { display: block; min-width: 0; }
   .left-panel app-player-info-panel { flex: none; height: auto; }
   .left-panel app-loot-feed { flex: none; height: auto; }
   .right-panel { order: 1; grid-template-rows: auto auto auto; height: auto; }
-  .encounter-region { min-height: 200px; }
+  .encounter-region { min-height: 200px; flex-direction: column; }
+  .encounter-region app-encounter-panel { flex: none; }
+  .advisor-overlay { flex: none; max-height: none; overflow-y: visible; }
 }
 
 /* New-reward reveal: overlays the top of the prize column; absolute so it never moves layout or covers the log */
