@@ -5377,9 +5377,9 @@
     {
       "id": "fu-203", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "Combat panel: 'Defeated by ... Resuming in Ns' overlay sits on faded log text and is hard to read",
-      "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-203.md", "docs/audit/2026-12/shots/fu-203-*"],
+      "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-203.md", "docs/handoffs/fu-203-walk.md", "docs/audit/2026-12/shots/fu-203-*"],
       "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-183"],
-      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Seen in fu-182-1b-filter-gate-banner-1920. Shots 1366+1920, hidden, muted."
+      "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Seen in fu-182-1b-filter-gate-banner-1920. Shots 1366+1920, hidden, muted. Hosts the w49 walk + critique on parked branch w49/fu-203-walk (fu-203-walk.md, shots fu-203-walk-*)."
     },
     {
       "id": "fu-204", "waveId": "w49", "goalId": "g-backlog-dec",
@@ -5430,6 +5430,13 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 1, "gated": false,
       "notes": "Branch check/w49-all2 (e511b59) is parked, kept and not merged. Same tree as the merged w49 lanes plus docs/handoffs/w49-bites.md: green 156 SUCCESS; all 12 stale checks fail when their redraw is disabled (32 FAILED); lint clean. Deleting it needs the owner."
+    },
+    {
+      "id": "w49-walk", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "Walk branch w49/fu-203-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w49/fu-203-walk is parked, kept and not merged (walk docs stay off the gated tip). It holds only the w49 flow walk + expert UI/UX critique (docs/handoffs/fu-203-walk.md) and shots docs/audit/2026-12/shots/fu-203-walk-*. Deleting it needs the owner."
     },
     {
       "id": "fu-207", "waveId": "w50", "goalId": "g-backlog-dec",
