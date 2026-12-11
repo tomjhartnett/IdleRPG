@@ -92,4 +92,15 @@ describe('ResearchBankComponent', () => {
     playerService.getResearchUpgradeCost.and.returnValue(150);
     expect(component.disabledReason('combatMastery')).toContain('50 more');
   });
+
+  it('re-renders under OnPush when levels change through the service', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Level: 1 / 10');
+    // createSpyObj properties are getter spies whose setter does not store, so plain assignment never
+    // reaches the view; change what the getter returns, as the real service's field would.
+    const current = (playerService as any).researchUpgrades;
+    (Object.getOwnPropertyDescriptor(playerService, 'researchUpgrades')!.get as jasmine.Spy).and.returnValue({ ...current, combatMastery: 4 });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Level: 4 / 10');
+  });
 });
