@@ -1,6 +1,6 @@
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { PlayerStatsComponent } from './player-stats.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
@@ -11,6 +11,15 @@ import { InventorySet } from '../../models/inventory-set.model';
 import { OfflineProgressService } from '../../services/offline-progress.service';
 import { createTutorialServiceMock } from '../../testing/tutorial-service.mock';
 import { createCombatManagerServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
+
+// The OnPush panel sits under an Eager host: a root-fixture detectChanges always redraws an OnPush
+// component, so only host.detectChanges() proves the panel marked itself dirty.
+@Component({
+  template: `<app-player-stats></app-player-stats>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class PlayerStatsHostComponent {}
 
 describe('PlayerStatsComponent', () => {
   let component: PlayerStatsComponent;
@@ -45,7 +54,7 @@ describe('PlayerStatsComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      declarations: [ PlayerStatsComponent, CompactNumberPipe ],
+      declarations: [ PlayerStatsComponent, PlayerStatsHostComponent, CompactNumberPipe ],
       providers: [
         { provide: PlayerManagementService, useValue: mockPlayerService },
         { provide: CombatManagerService, useValue: mockCombatService },
@@ -95,6 +104,86 @@ describe('PlayerStatsComponent', () => {
     const row = (fixture.nativeElement as HTMLElement).querySelector('.skill-points');
     expect(row?.textContent).toContain('Skill points: 1');
     expect(component.skillNote).toBe('+1 skill point');
+  });
+
+  describe('OnPush stale values (fu-243)', () => {
+    const text = (host: ComponentFixture<unknown>, sel: string) =>
+      (host.nativeElement.querySelector(sel)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const rows = (host: ComponentFixture<unknown>) =>
+      Array.from((host.nativeElement as HTMLElement).querySelectorAll('.stat-row')).map(r => (r.textContent ?? '').replace(/\s+/g, ' ').trim());
+
+    it('redraws gold, level, HP and the undo button when the host runs a pass (ngDoCheck path)', fakeAsync(() => {
+      const host = TestBed.createComponent(PlayerStatsHostComponent);
+      host.detectChanges();
+      expect(rows(host)).toContain('Gold: 100');
+      expect(rows(host)).toContain('Level: 1');
+      const undo = () => host.nativeElement.querySelector('.undo-equip') as HTMLButtonElement;
+      expect(undo().disabled).toBeTrue();
+
+      (mockPlayerService as any).gold = 2500;
+      mockPlayer.level = 7;
+      mockPlayer.currentHp = 5;
+      Object.defineProperty(mockPlayerService, 'lastReplacedItem', { get: () => ({ name: 'Old Sword' }), configurable: true });
+      host.detectChanges();
+
+      expect(rows(host)).toContain('Gold: 2500');
+      expect(rows(host)).toContain('Level: 7');
+      expect(rows(host).some(r => r.startsWith('HP: 5 /'))).toBeTrue();
+      expect(undo().disabled).toBeFalse();
+      expect(undo().textContent).toContain('Undo: restore Old Sword');
+      host.destroy();
+      discardPeriodicTasks();
+    }));
+
+    it('redraws on the 250 ms timer with no parent pass (timer path)', fakeAsync(() => {
+      const host = TestBed.createComponent(PlayerStatsHostComponent);
+      host.detectChanges();
+      expect(rows(host)).toContain('Gold: 100');
+
+      (mockPlayerService as any).gold = 4000;
+      const need = mockPlayer.xpToNextLevel;
+      mockPlayer.xp = Math.floor(need / 2);
+      // No host.detectChanges(): only the component's own timer can refresh the view.
+      tick(250);
+
+      expect(rows(host)).toContain('Gold: 4000');
+      expect(host.nativeElement.querySelector('.xp-fill').style.width).toBe(Math.floor((mockPlayer.xp / need) * 100) + '%');
+      host.destroy();
+      discardPeriodicTasks();
+    }));
+
+    it('shows the Reforge button as ready once the weapon can be upgraded (timer path)', fakeAsync(() => {
+      mockPlayer.level = 30;
+      mockPlayer.inventorySet.slots.set('Main Hand', { level: 20, reforgeRank: 0, rarity: 'Epic' } as any);
+      Object.defineProperty(mockPlayerService, 'canUpgradeWeapon', { get: () => false, configurable: true });
+      const host = TestBed.createComponent(PlayerStatsHostComponent);
+      host.detectChanges();
+      const btn = () => host.nativeElement.querySelector('.reforge-button') as HTMLElement;
+      expect(btn().classList).toContain('locked');
+
+      Object.defineProperty(mockPlayerService, 'canUpgradeWeapon', { get: () => true, configurable: true });
+      tick(250);
+
+      expect(btn().classList).toContain('ready');
+      expect(btn().classList).not.toContain('locked');
+      host.destroy();
+      discardPeriodicTasks();
+    }));
+
+    it('clears the skill-point note after its timeout without a parent pass', fakeAsync(() => {
+      mockPlayer.skillPoints = 0;
+      const host = TestBed.createComponent(PlayerStatsHostComponent);
+      host.detectChanges();
+      mockPlayer.skillPoints = 2;
+      host.detectChanges();
+      expect(text(host, '.skill-note')).toBe('+2 skill points');
+
+      tick(2750);
+
+      expect(text(host, '.skill-note')).toBe('');
+      host.destroy();
+      discardPeriodicTasks();
+    }));
   });
 
   describe('dps (fu-171)', () => {
