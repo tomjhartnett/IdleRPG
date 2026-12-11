@@ -5558,6 +5558,13 @@
       "notes": "Approved by Jarvis dec_55e2571b (w53). w52 review rev_83821b663ee3 findings -1..-4 (-4 board bookkeeping: note only). Keep: Risk Policy panel in view and advice card buttons visible at 1366/1920. UI: walk + critique before ready-to-merge."
     },
     {
+      "id": "fu-221", "waveId": "w53", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w52 walk (2 MEDs): floating damage numbers cover the fighter portraits, and the defeat log column is a tall empty box with one line",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "docs/handoffs/fu-221.md", "docs/audit/2026-12/shots/fu-221-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false,
+      "notes": "From the w52 walk (parked w52/fu-218-walk, docs/handoffs/fu-218.md), critique MED 2 and MED 3, shots fu-218-walk-06-defeat-1366/1920. Not the advice card or Risk panel (fu-220)."
+    },
+    {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w50 review: 2 minor findings (wall-advisor spec leaves its host in the page; the advisor's place above the encounter panel has no spec)",
       "owns": ["src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-215.md"],
