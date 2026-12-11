@@ -1001,7 +1001,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       });
     });
 
-    it('Skip Tutorial and Skip All share one style, with text contrast of at least 4.5:1 on the card (fu-162)', async () => {
+    it('Skip All is drawn quieter than Skip Tutorial (no border, underlined, lighter), both with text contrast of at least 4.5:1 on the card (fu-162, fu-208)', async () => {
       makeTarget();
       await openWithTarget();
       const btn = (t: string) => Array.from(fx.nativeElement.querySelectorAll('button') as NodeListOf<HTMLElement>).find(b => b.textContent!.trim() === t)!;
@@ -1009,13 +1009,18 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       const a = getComputedStyle(btn('Skip Tutorial'));
       const b = getComputedStyle(btn('Skip All'));
       expect(b.color).toBe(a.color);
-      expect(b.borderTopStyle).toBe(a.borderTopStyle);
+      expect(a.textDecorationLine).not.toBe('underline');
+      expect(b.borderTopColor).toBe('rgba(0, 0, 0, 0)');
+      expect(b.textDecorationLine).toBe('underline');
+      expect(Number(b.fontWeight)).toBeLessThan(Number(a.fontWeight));
       expect(b.backgroundColor).toBe(a.backgroundColor);
       const rgb = (s: string) => (s.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
       const lum = (c: number[]) => { const [r, g, bl] = c.map(v => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
-      const l1 = lum(rgb(a.color)), l2 = lum(rgb(getComputedStyle(card).backgroundColor));
-      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-      expect(ratio).toBeGreaterThanOrEqual(4.5);
+      const l2 = lum(rgb(getComputedStyle(card).backgroundColor));
+      for (const st of [a, b]) {
+        const l1 = lum(rgb(st.color));
+        expect((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toBeGreaterThanOrEqual(4.5);
+      }
     });
 
     it('the compact card relaxes its spacing to 10px padding and 12px gaps (fu-162)', async () => {
