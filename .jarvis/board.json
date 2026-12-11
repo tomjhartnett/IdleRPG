@@ -5536,7 +5536,7 @@
       "id": "fu-219", "waveId": "w52", "goalId": "g-backlog-dec",
       "title": "UI polish from the w51 walk (2 MEDs): Risk Policy panel hidden below the fold when the advice card is open at 1366, and the lopsided defeat log column",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "docs/handoffs/fu-219.md", "docs/audit/2026-12/shots/fu-219-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
       "notes": "Approved by Jarvis (w52; fu-218 first). From docs/handoffs/fu-214.md w51 walk section (parked w51/fu-214-walk), shots fu-214-walk-02-combat-advice-1366, 01-combat-1366, 07-after-defeat-1920. Keep: advice card never covers the risk panel (fu-210). Shots 1366+1920."
     },
     {
