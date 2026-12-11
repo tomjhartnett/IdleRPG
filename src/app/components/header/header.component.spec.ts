@@ -256,4 +256,25 @@ describe('HeaderComponent', () => {
       expect(saveSlotService.toggleShowPercents).toHaveBeenCalled();
     });
   });
+
+  it('fu-218: the Loot waiting badge never covers a tab label', () => {
+    (combatService as any)._rewardItem = { name: 'x' };
+    component.currentPage = 'relics';
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const badge = root.querySelector('.loot-badge') as HTMLElement;
+    expect(badge).withContext('badge rendered').not.toBeNull();
+    // The Karma window is narrow, so the icon-only media rule would hide the labels: force the desktop layout.
+    root.querySelectorAll<HTMLElement>('.left-section .icon-buttons').forEach(el => { el.style.width = 'auto'; el.style.padding = '0 10px'; });
+    root.querySelectorAll<HTMLElement>('.nav-label').forEach(el => { el.style.display = 'inline'; });
+    const b = badge.getBoundingClientRect();
+    const labels = Array.from(root.querySelectorAll('.nav-label')) as HTMLElement[];
+    expect(labels[0].getBoundingClientRect().width).withContext('label laid out').toBeGreaterThan(10);
+    expect(labels.length).toBeGreaterThan(0);
+    for (const l of labels) {
+      const r = l.getBoundingClientRect();
+      const overlap = b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top;
+      expect(overlap).withContext('badge overlaps label ' + l.textContent).toBeFalse();
+    }
+  });
 });
