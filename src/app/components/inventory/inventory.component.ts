@@ -1,5 +1,5 @@
 import { trackByValue } from '../track-by';
-import {ChangeDetectorRef, Component, HostListener, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
+import {ChangeDetectorRef, Component, HostListener, OnDestroy, ChangeDetectionStrategy, DoCheck} from '@angular/core';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {BehaviorSubject, Subscription} from "rxjs";
 import {Item} from "../../models/item.model";
@@ -8,10 +8,10 @@ import {Item} from "../../models/item.model";
     selector: 'app-inventory',
     templateUrl: './inventory.component.html',
     styleUrls: ['./inventory.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class InventoryComponent implements OnDestroy {
+export class InventoryComponent implements OnDestroy, DoCheck {
   readonly trackByValue = trackByValue;
 
   inventoryObservable: BehaviorSubject<boolean>;
@@ -36,6 +36,17 @@ export class InventoryComponent implements OnDestroy {
     this.activeSlot = all[n];
     const root = (ev.currentTarget as HTMLElement).closest('.main');
     setTimeout(() => root?.querySelectorAll<HTMLElement>('.slot')[n]?.focus());
+  }
+
+  // OnPush: equips arrive through updateObservable (marks in the subscriber). If the whole slots map is replaced
+  // (e.g. a save load) without a notification, the identity check below marks the view.
+  private lastSlotsRef: unknown;
+  ngDoCheck(): void {
+    const s = this.slots;
+    if (s !== this.lastSlotsRef) {
+      this.lastSlotsRef = s;
+      this._changeDetectorRef.markForCheck();
+    }
   }
 
   get slots() {
