@@ -102,3 +102,14 @@ details.description summary { cursor: pointer; }
 .awaken-locked-card { margin: 0 auto 12px; padding: 10px 14px; max-width: 100%; box-sizing: border-box; text-align: center; border: 1px dashed gold; border-radius: 8px; flex-shrink: 0; }
 .awaken-locked-card .title { font-weight: bold; color: gold; margin-bottom: 4px; }
 .awaken-locked-card .detail { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 0.9rem; }
+
+/* fu-214: ascended cards recede (muted gold, dimmer) so the equipped/equippable card stands out */
+.relic-card.ascended { opacity: 0.6; border-color: #8a7530; }
+.relic-card.equipped { opacity: 1; border-color: #4fc75d; background: #1d3a24; box-shadow: 0 0 14px rgba(79, 199, 93, 0.55); }
+.relic-card.equipped .name { font-size: 1.05rem; }
+.relic-card.equipped .level,
+.relic-card.equipped .xp,
+.relic-card.equipped .effect,
+.relic-card.equipped .per-level { font-size: 15px; }
+.relic-card.equipped .state-badge { font-size: 12px; font-weight: 700; }
+.relic-card.equipped .unequip-hint { font-size: 0.85rem; opacity: 1; }
