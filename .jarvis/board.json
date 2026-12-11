@@ -5490,8 +5490,8 @@
       "id": "fu-213", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w50 review: 2 minor findings (next-goal 3-line chip unverified in the 64px header; defeat-message text in player-info-panel has no spec)",
       "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/next-goal/next-goal.component.spec.ts", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "docs/handoffs/fu-213.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-207", "fu-208"],
-      "notes": "Approved dec_b36b7541 (w51, not w50: owns overlap fu-207/fu-208; minors do not block). rev_62ede91d96fc-3 and -4. Start only after w50 is ready-to-merge."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-207", "fu-208"],
+      "notes": "Approved dec_b36b7541 (w51). Merged 1757224: chip clamp spec (58 and 125 chars, 3 lines, within 64px) and defeat-text spec in an Eager host; bite 3 FAILED, green 23/23, lint clean. rev_62ede91d96fc-3 and -4. Start only after w50 is ready-to-merge."
     },
     {
       "id": "fu-214", "waveId": "w51", "goalId": "g-backlog-dec",
