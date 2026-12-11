@@ -236,6 +236,45 @@ describe('CombatDisplayComponent', () => {
     });
   });
 
+  describe('fu-231 stylesheet rules', () => {
+    const strip = (s: string) => s.replace(/\[_ng[a-z]+-[a-z0-9-]+\]/g, '').replace(/\s+/g, ' ').trim();
+    // Style rules whose stripped selector passes `match`, at top level (media null) or inside the given @media condition.
+    const find = (match: (sel: string) => boolean, media: string | null): CSSStyleRule[] => {
+      const found: CSSStyleRule[] = [];
+      const walk = (list: CSSRuleList, cur: string | null) => {
+        Array.from(list).forEach(r => {
+          if (r instanceof CSSKeyframesRule) { return; }
+          const sr = r as CSSStyleRule;
+          if (sr.selectorText && cur === media && match(strip(sr.selectorText))) { found.push(sr); }
+          const nested = (r as CSSGroupingRule).cssRules;
+          if (nested) { walk(nested, r instanceof CSSMediaRule ? r.conditionText : cur); }
+        });
+      };
+      Array.from(document.styleSheets).forEach(s => { try { walk(s.cssRules, null); } catch { /* cross-origin sheet */ } });
+      return found;
+    };
+
+    it('hides every float but the newest', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      const r = find(s => s.endsWith('app-floating-text .fx-wrap .float:not(:last-child)'), null);
+      expect(r.length).withContext('older-floats rule').toBeGreaterThan(0);
+      expect(r[r.length - 1].style.visibility).toBe('hidden');
+    });
+
+    it('compacts the item filter container inside @media (max-height: 820px)', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      const r = find(s => s.endsWith('.filter-area app-item-filter .container'), '(max-height: 820px)');
+      expect(r.length).withContext('compact container rule in the media block').toBeGreaterThan(0);
+      const st = r[r.length - 1].style;
+      expect(st.paddingTop).toBe('2px');
+      expect(st.paddingLeft).toBe('6px');
+      expect(st.columnGap).toBe('4px');
+      expect(st.rowGap).toBe('1px');
+    });
+  });
+
   describe('layout rows (fu-216)', () => {
     // Reads the stylesheet rules, not computed style: the Karma viewport (<= 1100px wide) always picks the
     // `auto auto` media rule, so computed style never sees the base or min-height: 900px rules under test.
