@@ -453,6 +453,12 @@
       "goalId": "g-backlog-dec",
       "index": 53,
       "status": "running"
+    },
+    {
+      "id": "w53",
+      "goalId": "g-backlog-dec",
+      "index": 54,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5538,6 +5544,13 @@
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "docs/handoffs/fu-219.md", "docs/audit/2026-12/shots/fu-219-*"],
       "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
       "notes": "Approved by Jarvis (w52; fu-218 first). From docs/handoffs/fu-214.md w51 walk section (parked w51/fu-214-walk), shots fu-214-walk-02-combat-advice-1366, 01-combat-1366, 07-after-defeat-1920. Keep: advice card never covers the risk panel (fu-210). Shots 1366+1920. Merged e4b9d6d (46824b1): advice card max 180px scrolls inside, risk panel in view at 1366, defeat line centred; lint clean; 27/27 (PM run). Walk on parked w52/fu-218-walk."
+    },
+    {
+      "id": "fu-220", "waveId": "w53", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w52 review: 4 minor findings (no spec for the fu-219 advice-card cap and centred defeat line; advice card buttons clipped by the 180px cap; fu-218 header spec simulates the desktop layout; board bookkeeping note)",
+      "owns": ["src/app/components/combat-page/combat-page.component.spec.ts", "src/app/components/combat-page/combat-page.component.css", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-220.md", "docs/audit/2026-12/shots/fu-220-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests", "ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved by Jarvis dec_55e2571b (w53). w52 review rev_83821b663ee3 findings -1..-4 (-4 board bookkeeping: note only). Keep: Risk Policy panel in view and advice card buttons visible at 1366/1920. UI: walk + critique before ready-to-merge."
     },
     {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
