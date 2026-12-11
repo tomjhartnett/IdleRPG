@@ -52,13 +52,18 @@ app-combat-display { display: block; min-width: 0; }
    scrolling region (visible without scrolling) and never overlays the Risk Policy / Enemy Level panel. */
 /* fu-219: the card is capped at 180px and scrolls inside, so at 1366x768 (region 294px high) the Risk Policy panel starts at about 190px
    and its picker is in view with the card open; the card is a separate flex item above the panel, so they never overlap. */
-.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; max-height: 180px; overflow-y: auto; }
+.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; max-height: 200px; overflow-y: auto; }
 /* fu-220: the cap used to clip the action buttons. The option rows stay pinned to the bottom of the scrolling card (sticky), the
    cause text scrolls above them, and the card spacing is tighter, so the buttons are visible without scrolling. */
 .advisor-overlay ::ng-deep .advisor { padding-top: 4px; padding-bottom: 0; margin-bottom: 0; }
 .advisor-overlay ::ng-deep .adv-sub { margin-bottom: 0; }
 .advisor-overlay ::ng-deep .options { position: sticky; bottom: 0; z-index: 1; margin-top: 4px; padding: 4px 0; gap: 2px; background: var(--bg-card); }
-.advisor-overlay ::ng-deep .opt-detail { flex-basis: 140px; }
+.advisor-overlay ::ng-deep .opt-detail { flex-basis: 90px; font-size: 11px; line-height: 1.2; }
+/* fu-224: two columns (cause left, options right) so "What beat you" and its text are readable without scrolling; head and sub-line span both. */
+.advisor-overlay ::ng-deep .advisor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: var(--spacing-md); align-items: start; }
+.advisor-overlay ::ng-deep .adv-head, .advisor-overlay ::ng-deep .adv-sub, .advisor-overlay ::ng-deep .none { grid-column: 1 / -1; }
+.advisor-overlay ::ng-deep .cause { grid-column: 1; grid-row: 3; padding-bottom: 4px; }
+.advisor-overlay ::ng-deep .options { grid-column: 2; grid-row: 3; margin-top: 0; }
 /* fu-219: while defeated the prize panel holds only the "You lose" line; centre it in the column instead of top-left of a tall blank area. */
 .left-panel app-player-info-panel ::ng-deep .comparison-container:has(> .loss-message:only-child) {
   height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
@@ -67,7 +72,9 @@ app-combat-display { display: block; min-width: 0; }
 /* fu-222: while defeated the prize panel shrinks to its content and the recent drops take the freed height. */
 .left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) { flex: 0 0 auto !important; height: auto; } /* beats the panel host rule flex: 1000 1 0 !important */
 .left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) ::ng-deep .comparison-container:has(> .loss-message:only-child) { height: auto; padding: var(--spacing-sm) 0; }
-.left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) + app-loot-feed { flex: 1 1 0; }
+.left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) + app-loot-feed { flex: 0 1 auto !important; max-height: 240px; } /* fu-224: was flex 1 1 0 (an 886px box with one row at 1920); the loot feed host sets flex !important, so this needs it too: the box is as tall as its rows, capped at the normal 240px */
+
+.left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) + app-loot-feed ::ng-deep .feed-list { flex: 0 1 auto; } /* fu-224: the box is content-sized, so the list sizes to its rows (flex-basis 0 collapsed it) */
 
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {

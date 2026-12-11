@@ -72,6 +72,8 @@
 }
 .hero-title { font-size: 12px; line-height: 1.2; color: var(--accent-light); font-style: italic; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player-section .section-head .name { -webkit-line-clamp: 1; }
+/* fu-224: long monster names ("Frostbitten Crystal Golem of Light") were cut with an ellipsis after two lines at 1366; 13px on a 13px line fits three lines in the 40px head, so the full name shows and the portrait stays put. */
+.monster-section .section-head .name { font-size: 13px; line-height: 13px; -webkit-line-clamp: 3; }
 
 .boss-plate {
   display: inline-flex; align-items: center; gap: 4px;
@@ -100,7 +102,7 @@ app-floating-text { flex: none; margin-top: 4px; }
 .player-section .portrait { border-color: var(--primary-light); }
 /* fu-221: floating damage numbers no longer start 45% down the portrait. The gutters beside a portrait are only ~22px at 1366 so beside is not an option; sizes drop to 18/22px so "946.7K!" stays inside the 144px card.
    fu-221 r2 (round 1 rose above the frame and covered the name): the numbers start just under the portrait frame (over the HP bar) and drift down, so they never cross a portrait or a name above it. */
-:host ::ng-deep app-floating-text .fx-wrap .float { top: 100%; margin-top: 2px; font-size: 18px; animation-name: fu221-float-down; }
+:host ::ng-deep app-floating-text .fx-wrap .float { top: 100%; margin-top: 26px; font-size: 18px; animation-name: fu221-float-down; }
 :host ::ng-deep app-floating-text .fx-wrap .float.float-crit { font-size: 22px; }
 @keyframes fu221-float-down { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, 14px); } }
 
