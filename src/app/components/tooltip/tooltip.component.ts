@@ -1,5 +1,5 @@
 import { trackByIndex, trackByValue } from '../track-by';
-import {AfterViewChecked, Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewChecked, Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck} from '@angular/core';
 import {Item} from "../../models/item.model";
 import {rarityColor, rarityLabel} from "../../pipes/rarity";
 import {assetUrl} from "../../data/art";
@@ -29,16 +29,18 @@ export function computeTooltipPosition(mouseX: number, mouseY: number, width: nu
     selector: 'app-tooltip',
     templateUrl: './tooltip.component.html',
     styleUrls: ['./tooltip.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class TooltipComponent implements AfterViewChecked {
+export class TooltipComponent implements AfterViewChecked, DoCheck {
   readonly trackByIndex = trackByIndex;
   readonly trackByValue = trackByValue;
 
   @ViewChild('box') box?: ElementRef<HTMLElement>;
   /** Compare against the equipped piece (off for tooltips that already show the equipped item). */
-  @Input() compare = true;
+  private _compare = true;
+  @Input() set compare(v: boolean) { this._compare = v; this.cdr.markForCheck(); }
+  get compare(): boolean { return this._compare; }
 
   /** Stat deltas of the hovered item versus the item worn in the same slot (empty when it is the worn item). */
   /** The item worn in the hovered item's slot, when a comparison applies (undefined for the worn item itself). */
@@ -73,11 +75,36 @@ export class TooltipComponent implements AfterViewChecked {
   }
 
 
-  @Input() item!: Item;
-  @Input() showPercents = false;
-  @Input() equippedSetPieces?: number; // How many pieces of this set are equipped
-  @Input() mouseX?: number;
-  @Input() mouseY?: number;
+  // OnPush: these are written by the parent binding and also directly by specs/other code, so each is a setter
+  // that marks the view (same pattern as tutorial-overlay).
+  private _item!: Item;
+  private _showPercents = false;
+  private _equippedSetPieces?: number;
+  private _mouseX?: number;
+  private _mouseY?: number;
+  @Input() set item(v: Item) { this._item = v; this.cdr.markForCheck(); }
+  get item(): Item { return this._item; }
+  @Input() set showPercents(v: boolean) { this._showPercents = v; this.cdr.markForCheck(); }
+  get showPercents(): boolean { return this._showPercents; }
+  @Input() set equippedSetPieces(v: number | undefined) { this._equippedSetPieces = v; this.cdr.markForCheck(); } // How many pieces of this set are equipped
+  get equippedSetPieces(): number | undefined { return this._equippedSetPieces; }
+  @Input() set mouseX(v: number | undefined) { this._mouseX = v; this.cdr.markForCheck(); }
+  get mouseX(): number | undefined { return this._mouseX; }
+  @Input() set mouseY(v: number | undefined) { this._mouseY = v; this.cdr.markForCheck(); }
+  get mouseY(): number | undefined { return this._mouseY; }
+
+  private lastWorn: unknown;
+  private lastSetCount = -1;
+  /** The comparison and set count read live equipment, so mark when the worn item or the count changes. */
+  ngDoCheck(): void {
+    const worn = this.item ? this.playerService?.playerSet?.slots.get(this.item.slot) : undefined;
+    const count = this.item ? this.setEquippedCount : 0;
+    if (worn !== this.lastWorn || count !== this.lastSetCount) {
+      this.lastWorn = worn;
+      this.lastSetCount = count;
+      this.cdr.markForCheck();
+    }
+  }
 
   /** Set when the icon fails to load, so the broken image is hidden. */
   iconFailed = false;
@@ -122,6 +149,6 @@ export class TooltipComponent implements AfterViewChecked {
     return count;
   }
 
-  constructor(private playerService: PlayerManagementService) { }
+  constructor(private playerService: PlayerManagementService, private cdr: ChangeDetectorRef) { }
 
 }
