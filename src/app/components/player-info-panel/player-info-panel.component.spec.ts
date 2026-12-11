@@ -15,6 +15,13 @@ import { DefensiveItem, Item, Weapon } from '../../models/item.model';
 })
 class StubTooltipComponent { @Input() item: any; @Input() showPercents: any; @Input() mouseX: any; @Input() mouseY: any; }
 
+@Component({
+    template: '<app-player-info-panel [rewardItem]="item" [rewardEquivalent]="null" [combatActive]="false" [playerCurrentHP]="10"></app-player-info-panel>',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
+})
+class HostComponent { item: Item | null = null; }
+
 describe('PlayerInfoPanelComponent hover tooltip', () => {
   let fixture: ComponentFixture<PlayerInfoPanelComponent>;
   let c: PlayerInfoPanelComponent;
@@ -23,7 +30,7 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PlayerInfoPanelComponent, StubTooltipComponent, CompactNumberPipe, RarityColorPipe, RarityLabelPipe],
+      declarations: [PlayerInfoPanelComponent, StubTooltipComponent, HostComponent, CompactNumberPipe, RarityColorPipe, RarityLabelPipe],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
     const gen = TestBed.inject(ItemGeneratorService);
@@ -195,11 +202,15 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
 
   describe('OnPush redraw (fu-194)', () => {
     it('redraws when the loot feed settles the prize (auto-handled label)', () => {
-      expect(fixture.nativeElement.textContent).not.toContain('Auto-handled');
+      // Host-wrapped: the OnPush panel is a child, so it redraws only if it was marked for check.
+      const host = TestBed.createComponent(HostComponent);
+      host.componentInstance.item = a;
+      host.detectChanges();
+      expect(host.nativeElement.textContent).not.toContain('Auto-handled');
       const feed = TestBed.inject(LootFeedService) as any;
       feed.entries.next([{ item: { name: a.name, level: a.level, rarity: 'Common' }, outcome: 'equipped', jackpot: false, at: 0 }]);
-      fixture.detectChanges();
-      expect(fixture.nativeElement.textContent).toContain('Auto-handled');
+      host.detectChanges();
+      expect(host.nativeElement.textContent).toContain('Auto-handled');
     });
   });
 });
