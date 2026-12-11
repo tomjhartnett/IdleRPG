@@ -5351,7 +5351,7 @@
       "id": "fu-200", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "OnPush for prestige-page (after fu-183)",
       "owns": ["src/app/components/prestige-page/prestige-page.component.ts", "src/app/components/prestige-page/prestige-page.component.html", "src/app/components/prestige-page/prestige-page.component.spec.ts", "docs/handoffs/fu-200.md", "docs/audit/2026-12/shots/fu-200-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false, "after": ["fu-183"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false, "after": ["fu-183"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med."
     },
     {
@@ -5372,7 +5372,7 @@
       "id": "fu-203", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "Combat panel: 'Defeated by ... Resuming in Ns' overlay sits on faded log text and is hard to read",
       "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-203.md", "docs/audit/2026-12/shots/fu-203-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-183"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-183"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Seen in fu-182-1b-filter-gate-banner-1920. Shots 1366+1920, hidden, muted."
     },
     {
