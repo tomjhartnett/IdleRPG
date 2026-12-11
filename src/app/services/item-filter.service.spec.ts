@@ -12,7 +12,9 @@ describe('ItemFilterService optional save lookup', () => {
   });
 
   it('a real error from the save lookup is not swallowed', () => {
-    expect(() => new ItemFilterService({ get: () => { throw new Error('boom'); } } as any)).toThrowError(/boom/);
+    const svc = new ItemFilterService({ get: () => { throw new Error('boom'); } } as any);
+    // the save lookup is lazy (not in the constructor): reading the weights triggers it
+    expect(() => svc._weights).toThrowError(/boom/);
   });
 });
 
