@@ -1,4 +1,10 @@
-import { GoalContext, pickNextGoal } from './next-goal.component';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { Subject, of } from 'rxjs';
+import { GoalContext, NextGoalComponent, pickNextGoal } from './next-goal.component';
+import { BountyService } from '../../services/bounty.service';
+import { PlayerManagementService } from '../../services/player-management.service';
+import { FeatureUnlockService } from '../../services/feature-unlock.service';
 import { generateBounty } from '../../models/bounty.model';
 
 describe('pickNextGoal priority', () => {
@@ -25,5 +31,51 @@ describe('pickNextGoal priority', () => {
     expect(pickNextGoal(base)!.text).toContain('Smithing');
     expect(pickNextGoal({ ...base, nextUnlock: null })!.page).toBe('journal');
     expect(pickNextGoal({ ...base, nextUnlock: null, closestBounty: null })).toBeNull();
+  });
+});
+
+describe('NextGoalComponent chip clamp (fu-213)', () => {
+  const HEADER_PX = 64;
+  const texts = [
+    'Claim bounty (99 ready): Win 5 Strong or harder encounters',
+    'Claim bounty (99 ready): Win 5 Strong or harder encounters without taking damage from any boss in a single run of the dungeon',
+  ];
+
+  const render = (text: string) => {
+    TestBed.configureTestingModule({
+      declarations: [NextGoalComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        { provide: BountyService, useValue: { changed$: new Subject<void>(), all: [], claimable: [] } },
+        { provide: PlayerManagementService, useValue: { player: { level: 1 } } },
+        { provide: FeatureUnlockService, useValue: { getUnlocks: () => of(null) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(NextGoalComponent);
+    fixture.componentInstance.refresh = () => {};
+    fixture.componentInstance.goal = { text, page: 'journal', icon: 'emoji_events' };
+    // narrow slot like a small header: forces wrapping
+    const slot = document.createElement('div');
+    slot.style.cssText = `width: 260px; height: ${HEADER_PX}px;`;
+    slot.appendChild(fixture.nativeElement);
+    document.body.appendChild(slot);
+    fixture.detectChanges();
+    return { fixture, slot };
+  };
+
+  texts.forEach(text => {
+    it(`clamps to 3 lines and stays inside the 64px header: ${text.length} chars`, () => {
+      const { fixture, slot } = render(text);
+      try {
+        const chip = fixture.nativeElement.querySelector('.next-goal') as HTMLElement;
+        const label = fixture.nativeElement.querySelector('.goal-text') as HTMLElement;
+        expect(getComputedStyle(label).getPropertyValue('-webkit-line-clamp')).toBe('3');
+        expect(chip.getBoundingClientRect().height).toBeLessThanOrEqual(HEADER_PX);
+        if (text.length > 100) expect(label.scrollHeight).toBeGreaterThan(label.clientHeight); // really cut
+      } finally {
+        fixture.destroy();
+        slot.remove();
+      }
+    });
   });
 });
