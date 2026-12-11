@@ -5694,8 +5694,8 @@
       "id": "fu-234", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Enemy level tooltip: describe each tier by strength, not by outcome",
       "owns": ["src/app/models/encounter.model.ts", "src/app/models/encounter.model.spec.ts", "docs/handoffs/fu-234.md", "docs/audit/2026-12/shots/fu-234-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #22: tier copy ('Almost always a win.') contradicts the Your odds chip. Copy only, no odds change. Light walk."
+      "status": "parked", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #22. Parked: owner picks wording (inb_0d92e595): base already has level wording, no outcome text; lane branch w58/fu-234 69e8227 has strength wording + pinning spec. Unchecked."
     },
     {
       "id": "fu-235", "waveId": "w58", "goalId": "g-backlog-dec",
