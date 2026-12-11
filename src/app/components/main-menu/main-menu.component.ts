@@ -21,8 +21,13 @@ export class MainMenuComponent implements OnInit, OnDestroy {
   readonly trackByIndex = trackByIndex;
   readonly trackById = trackById;
   saveSlots: SaveSlot[] = [];
-  showClassSelection = false;
-  selectedSlot: number | null = null;
+  /** fu-188 r2 (OnPush): accessors, so a write from outside the component also marks the view. */
+  get showClassSelection(): boolean { return this._showClassSelection; }
+  set showClassSelection(v: boolean) { if (v !== this._showClassSelection) { this._showClassSelection = v; this.cdr.markForCheck(); } }
+  private _showClassSelection = false;
+  get selectedSlot(): number | null { return this._selectedSlot; }
+  set selectedSlot(v: number | null) { if (v !== this._selectedSlot) { this._selectedSlot = v; this.cdr.markForCheck(); } }
+  private _selectedSlot: number | null = null;
   availableClasses = CLASSES;
   /** Emits the chosen class id when a new game starts (D7). */
   @Output() classSelected = new EventEmitter<ClassId>();
