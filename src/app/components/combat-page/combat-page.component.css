@@ -52,7 +52,7 @@ app-combat-display { display: block; min-width: 0; }
    scrolling region (visible without scrolling) and never overlays the Risk Policy / Enemy Level panel. */
 /* fu-219: the card is capped at 180px and scrolls inside, so at 1366x768 (region 294px high) the Risk Policy panel starts at about 190px
    and its picker is in view with the card open; the card is a separate flex item above the panel, so they never overlap. */
-.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; max-height: 204px; overflow-y: auto; }
+.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; max-height: 200px; overflow-y: auto; }
 /* fu-220: the cap used to clip the action buttons. The option rows stay pinned to the bottom of the scrolling card (sticky), the
    cause text scrolls above them, and the card spacing is tighter, so the buttons are visible without scrolling. */
 .advisor-overlay ::ng-deep .advisor { padding-top: 4px; padding-bottom: 0; margin-bottom: 0; }
