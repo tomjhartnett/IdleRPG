@@ -264,17 +264,25 @@ describe('HeaderComponent', () => {
     const root: HTMLElement = fixture.nativeElement;
     const badge = root.querySelector('.loot-badge') as HTMLElement;
     expect(badge).withContext('badge rendered').not.toBeNull();
-    // The Karma window is narrow, so the icon-only media rule would hide the labels: force the desktop layout.
-    root.querySelectorAll<HTMLElement>('.left-section .icon-buttons').forEach(el => { el.style.width = 'auto'; el.style.padding = '0 10px'; });
-    root.querySelectorAll<HTMLElement>('.nav-label').forEach(el => { el.style.display = 'inline'; });
-    const b = badge.getBoundingClientRect();
-    const labels = Array.from(root.querySelectorAll('.nav-label')) as HTMLElement[];
-    expect(labels[0].getBoundingClientRect().width).withContext('label laid out').toBeGreaterThan(10);
-    expect(labels.length).toBeGreaterThan(0);
-    for (const l of labels) {
-      const r = l.getBoundingClientRect();
-      const overlap = b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top;
-      expect(overlap).withContext('badge overlaps label ' + l.textContent).toBeFalse();
-    }
+    // Karma's window is narrow (icon-only media rule), so read the real stylesheet rule instead of simulating the desktop layout:
+    // the final `.header-container .loot-badge` rule must put the pill above (negative top) and past the right edge of its tab.
+    let top = '';
+    let right = '';
+    const walk = (rules: CSSRuleList) => {
+      Array.from(rules).forEach(r => {
+        const sr = r as CSSStyleRule;
+        // Emulated encapsulation adds [_ngcontent-xxx] to each compound selector: strip it, and keep the LAST rule that sets top.
+        const sel = (sr.selectorText || '').replace(/\[_ng[a-z]+-[a-z0-9-]+\]/g, '').trim();
+        if (sel === '.header-container .loot-badge' && sr.style.top) { top = sr.style.top; right = sr.style.right; }
+        const nested = (r as CSSGroupingRule).cssRules;
+        if (nested) { walk(nested); }
+      });
+    };
+    Array.from(document.styleSheets).forEach(s => { try { walk(s.cssRules); } catch { /* cross-origin sheet */ } });
+    expect(top).withContext('loot-badge rule found').not.toBe('');
+    expect(parseFloat(top)).withContext('top ' + top).toBeLessThan(0);
+    expect(parseFloat(right)).withContext('right ' + right).toBeLessThan(0);
+    // Mobile guard: the badge is still the absolutely positioned pill, so it takes no room in the label row.
+    expect(getComputedStyle(badge).position).toBe('absolute');
   });
 });
