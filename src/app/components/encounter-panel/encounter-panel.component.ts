@@ -1,5 +1,6 @@
 import { trackByIndex } from '../track-by';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { EncounterService } from '../../services/encounter.service';
 import {
@@ -23,17 +24,47 @@ import { MONSTER_AFFIXES, AffixId } from '../../models/monster-affix.model';
     selector: 'app-encounter-panel',
     templateUrl: './encounter-panel.component.html',
     styleUrls: ['./encounter-panel.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class EncounterPanelComponent {
+export class EncounterPanelComponent implements OnInit, OnDestroy, DoCheck {
   readonly trackByIndex = trackByIndex;
   readonly policies = Object.values(RISK_POLICIES);
 
   constructor(
     private combatService: CombatManagerService,
-    private encounterService: EncounterService
+    private encounterService: EncounterService,
+    private cdr: ChangeDetectorRef
   ) {}
+
+  private lastSignature = '';
+  private refreshSub?: Subscription;
+
+  /**
+   * Every value shown is a read of combat state with no stream behind it, so a short timer (and
+   * ngDoCheck) compares a signature of what the template shows and redraws only when it moves.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const sig = [this.policy, this.isRecovering, this.deathStreak, this.monsterName, this.monsterLevel,
+      this.monsterRarity, this.rareSpawn, this.goblinSecondsLeft, this.tier, this.danger, this.lootMultiplier,
+      this.affixes.map(a => a.name).join(',')].join('|');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+    }
+  }
 
   get policy(): RiskPolicy {
     return this.encounterService.policy;
@@ -41,6 +72,7 @@ export class EncounterPanelComponent {
 
   setPolicy(policy: RiskPolicy): void {
     this.encounterService.setPolicy(policy);
+    this.cdr.markForCheck();
   }
 
   get isRecovering(): boolean {
