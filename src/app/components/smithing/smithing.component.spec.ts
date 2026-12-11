@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { SmithingComponent } from './smithing.component';
@@ -68,8 +68,9 @@ describe('SmithingComponent', () => {
     expect(audio.cue).toHaveBeenCalledWith('purchase');
   });
 
+  const makeItem = (slot: string, reinforceLevel = 0) => ({ name: slot, slot, level: 5, reinforceLevel, stats: [] }) as any;
+
   describe('preview view model', () => {
-    const makeItem = (slot: string, reinforceLevel = 0) => ({ name: slot, slot, level: 5, reinforceLevel, stats: [] }) as any;
 
     beforeEach(() => {
       spyOn(component, 'getDpsIncrease').and.returnValue(0);
@@ -156,4 +157,21 @@ describe('SmithingComponent', () => {
       });
     });
   });
+
+  it('redraws the x10 reason line as gold changes on its own (OnPush stale check)', fakeAsync(() => {
+    spyOn(component, 'getDpsIncrease').and.returnValue(0);
+    spyOn(component, 'getEhpIncrease').and.returnValue(0);
+    mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
+    component.selectedSlot = 'Head';
+    let gold = 0;
+    (Object.getOwnPropertyDescriptor(mockPlayerService, 'gold')!.get as jasmine.Spy).and.callFake(() => gold);
+    fixture.detectChanges();
+    const lines = () => Array.from(fixture.nativeElement.querySelectorAll('p.reason') as NodeListOf<HTMLElement>).map(e => e.textContent!.trim());
+    expect(lines().some(l => l.includes('more gold'))).toBeTrue();
+    gold = 1e12;
+    tick(250);
+    expect(lines().some(l => l.includes('more gold'))).toBeFalse();
+    fixture.destroy();
+    discardPeriodicTasks();
+  }));
 });
