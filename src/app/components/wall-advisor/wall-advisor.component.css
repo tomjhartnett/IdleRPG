@@ -13,7 +13,5 @@
 .option:first-child .opt-btn { background: var(--accent); color: #1a1a1a; font-weight: 700; }
 .opt-detail { font-size: 12px; color: var(--text-muted); min-width: 0; flex: 1 1 180px; }
 .none { font-size: 12px; color: var(--text-muted); margin: var(--spacing-xs) 0 0; }
-/* fu-210: the parent docks this host absolutely over the right end of the Risk Policy / Enemy Level panel.
-   Flow it below the panel inside the scrolling encounter region instead, so it never covers the panel (1366 or 1920).
-   !important because the parent's .advisor-overlay rule is more specific than :host. */
-:host { position: static !important; width: auto !important; display: block; pointer-events: auto !important; margin-top: var(--spacing-sm); }
+/* fu-210 r2: flows in normal layout below the encounter panel (the parent no longer positions it). */
+:host { display: block; margin-top: var(--spacing-sm); max-width: 460px; }

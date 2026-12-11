@@ -108,4 +108,15 @@ describe('WallAdvisorComponent', () => {
     expect(txt).not.toContain('Crocolisk');
     expect(txt).toContain(c.gateBossName(ADVICE as any).length ? c.gateBossName({ ...ADVICE, gateLevel: 25 }) : '');
   });
+
+  it('is not absolutely or fixed positioned when shown (flows in layout, never overlays the panel)', () => {
+    advice$.next(ADVICE);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    document.body.appendChild(host);
+    const hostPos = getComputedStyle(host).position;
+    const cardPos = getComputedStyle(host.querySelector('[data-test="advisor"]') as HTMLElement).position;
+    expect(['absolute', 'fixed']).not.toContain(hostPos);
+    expect(['absolute', 'fixed']).not.toContain(cardPos);
+  });
 });
