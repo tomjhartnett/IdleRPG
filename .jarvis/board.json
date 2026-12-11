@@ -5694,14 +5694,14 @@
       "id": "fu-234", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Enemy level tooltip: describe each tier by strength, not by outcome",
       "owns": ["src/app/models/encounter.model.ts", "src/app/models/encounter.model.spec.ts", "docs/handoffs/fu-234.md", "docs/audit/2026-12/shots/fu-234-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #22: tier copy ('Almost always a win.') contradicts the Your odds chip. Copy only, no odds change. Light walk."
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #22 already fixed on base. Owner inb_0d92e595: keep level wording, merge only the spec pinning tier text + banning outcome words. Round 2 lane queued (w58/fu-234). No walk."
     },
     {
       "id": "fu-235", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Research Bank title: replace the emoji with the image icon the other pages use",
       "owns": ["src/app/components/research-bank/research-bank.component.html", "src/app/components/research-bank/research-bank.component.css", "src/app/components/research-bank/research-bank.component.spec.ts", "docs/handoffs/fu-235.md", "docs/audit/2026-12/shots/fu-235-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #126. Existing icon asset only, no new art. Walk."
     },
     {
@@ -5757,8 +5757,8 @@
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush batch D: player-stats with a shared tick signal",
       "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-243.md", "docs/audit/2026-12/shots/fu-243-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. docs/perf/ONPUSH-PLAN.md batch D. Walk of the stats panel (stale values)."
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch D. Code lane w58/fu-243 fb5e980 (local 250 ms interval, accepted dec_060d5f65; shared tick -> fu-251). Checks + walk of the stats panel pending."
     },
     {
       "id": "fu-244", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5778,7 +5778,7 @@
       "id": "fu-246", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Re-measure the 5x main-thread load after the OnPush batches",
       "owns": ["docs/perf/PERF-5X-2026-12.md", "docs/handoffs/fu-246.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245", "fu-251"],
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
     },
     {
@@ -5808,6 +5808,13 @@
       "owns": ["src/app/services/audio.service.ts", "docs/handoffs/fu-250.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
       "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 4, optional): audio.service.ts:173. After fu-237 (same file)."
+    },
+    {
+      "id": "fu-251", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Shared display tick: one timer for the timer-driven panels (encounter-panel, player-stats)",
+      "owns": ["src/app/services/display-tick.service.ts", "src/app/services/display-tick.service.spec.ts", "src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-251.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
+      "notes": "Approved dec_eda897cd (w59, after fu-243). From dec_060d5f65: ONPUSH-PLAN batch D shared tick; fu-243 kept its local interval."
     },
     {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
