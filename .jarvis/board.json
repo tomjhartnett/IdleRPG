@@ -5592,8 +5592,8 @@
       "id": "fu-223", "waveId": "w54", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w53 review: 3 minor findings (no spec for the fu-221 floating-number rules; header badge spec does not skip @media rules; fu-221 handoff stale)",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-221.md", "docs/handoffs/fu-223.md", "docs/handoffs/fu-220.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-221"],
-      "notes": "Approved by Jarvis dec_2e46a15e (w54). rev_ea1a0fa355a8 -1..-3 and rev_f55531d143ac -1..-3 (fu-225 folded in, dec_2f5f44f2: fu-220 handoff title). Float spec reads the stylesheet rule for the r2 position (top 100%, fu221-float-down) with a bite. Test and docs only."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-221"],
+      "notes": "Approved by Jarvis dec_2e46a15e (w54). rev_ea1a0fa355a8 -1..-3 and rev_f55531d143ac -1..-3 (fu-225 folded in, dec_2f5f44f2: fu-220 handoff title). Float spec reads the stylesheet rule for the r2 position (top 100%, fu221-float-down) with a bite. Test and docs only. Merged 7f2b7a5 (f39c84f): float spec + header @media skip, bites 1 FAILED each; 51/51; lint clean."
     },
     {
       "id": "fu-224", "waveId": "w55", "goalId": "g-backlog-dec",
