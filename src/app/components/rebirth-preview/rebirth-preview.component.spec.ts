@@ -285,12 +285,14 @@ describe('RebirthPreviewComponent', () => {
     fx.detectChanges();
     tick(250);
     const el = fx.nativeElement as HTMLElement;
-    expect(el.textContent).not.toContain('This weapon is at its star cap');
+    // The preview is unlocked, so the "at its star cap" lock text never shows here; the capped
+    // headline ("No change: star cap reached") is what the template draws once reforgeCapped is true.
+    expect(el.textContent).not.toContain('No change: star cap reached');
 
     player.reforgeCapped = true;
     player.inventorySet.slots.get('Main Hand').reforgeRank = 3;
     tick(250);
-    expect(el.textContent).toContain('This weapon is at its star cap');
+    expect(el.textContent).toContain('No change: star cap reached');
     fx.destroy();
   }));
 });
