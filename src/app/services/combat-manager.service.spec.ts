@@ -26,15 +26,6 @@ describe('CombatManagerService (fight loop)', () => {
 
   afterEach(() => service.destroy());
 
-  it('keeps the legacy flags compiling: Auto is always on, slow mode maps to speed', () => {
-    service.is_testing_mode = false;
-    expect(service.is_testing_mode).toBeTrue();
-    service.is_slow_test_mode = false;
-    expect(service.speed as number).toBe(5);
-    service.is_slow_test_mode = true;
-    expect(service.speed).toBe(1);
-  });
-
   it('clamps speed to 5 unless set from dev code', () => {
     service.speed = 1000 as any;
     expect(service.speed as number).toBe(5);

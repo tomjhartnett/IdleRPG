@@ -32,7 +32,7 @@ export class AudioService implements OnDestroy {
   private seen = new WeakSet<object>();
   private primed = false;
   private subs = new Subscription();
-  private timer: any = null;
+  private timer: ReturnType<typeof setInterval> | null = null;
   private gestureHandler = () => this.onGesture();
 
   constructor(
@@ -154,7 +154,7 @@ export class AudioService implements OnDestroy {
   private hitSound(kind: SoundKind): void { this.limited(kind); }
 
   private limited(kind: SoundKind): void {
-    const speed = (this.combat as any)?.speed ?? 1;
+    const speed = this.combat?.speed ?? 1;
     if (speed >= 1000) return;
     if (speed > 1) {
       const t = this.now();
@@ -177,8 +177,9 @@ export class AudioService implements OnDestroy {
     if (this.ctx) return this.ctx;
     if (!this.gestureSeen) return null;
     try {
-      const Ctor = typeof window !== 'undefined'
-        ? ((window as any).AudioContext || (window as any).webkitAudioContext) : null;
+      const w: (typeof window & { webkitAudioContext?: typeof AudioContext }) | null =
+        typeof window !== 'undefined' ? window : null;
+      const Ctor = w ? (w.AudioContext || w.webkitAudioContext) : null;
       if (!Ctor) return null;
       this.ctx = new Ctor() as AudioContext;
       this.master = this.ctx.createGain();

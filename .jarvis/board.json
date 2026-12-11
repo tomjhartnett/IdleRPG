@@ -5694,36 +5694,36 @@
       "id": "fu-234", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Enemy level tooltip: describe each tier by strength, not by outcome",
       "owns": ["src/app/models/encounter.model.ts", "src/app/models/encounter.model.spec.ts", "docs/handoffs/fu-234.md", "docs/audit/2026-12/shots/fu-234-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #22: tier copy ('Almost always a win.') contradicts the Your odds chip. Copy only, no odds change. Light walk."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. #22 already fixed on base; owner inb_0d92e595: level wording kept, spec only. Merged 1b90b97: lint clean, 32 SUCCESS; spec pins each tier with toBe (bite held by lag; exact-string pin). No walk."
     },
     {
       "id": "fu-235", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Research Bank title: replace the emoji with the image icon the other pages use",
       "owns": ["src/app/components/research-bank/research-bank.component.html", "src/app/components/research-bank/research-bank.component.css", "src/app/components/research-bank/research-bank.component.spec.ts", "docs/handoffs/fu-235.md", "docs/audit/2026-12/shots/fu-235-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #126. Existing icon asset only, no new art. Walk."
     },
     {
       "id": "fu-236", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Set conversion page: stop recomputing collected pieces four times per set on every redraw",
       "owns": ["src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-236.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #37: getCollectedPiecesCount x4 per set in the template (html:74-82); compute once into a view model."
+      "status": "done", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #37. Merged fd9b5bb: one @let per set instead of 4 calls; lint clean, 12 SUCCESS, bite bit."
     },
     {
       "id": "fu-237", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Audio service: remove the last 3 'any' types",
       "owns": ["src/app/services/audio.service.ts", "src/app/services/audio.service.spec.ts", "docs/handoffs/fu-237.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #79/#94 residue: audio.service.ts:35, :157, :181."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #79/#94 residue. Merged db72c05: 3 any types replaced, no behaviour change; lint clean, 11 SUCCESS."
     },
     {
       "id": "fu-238", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Remove deprecated combat-manager and entity shims that nothing calls",
       "owns": ["src/app/services/combat-manager.service.ts", "src/app/services/combat-manager.service.spec.ts", "src/app/models/entity.model.ts", "src/app/models/entity.model.spec.ts", "docs/handoffs/fu-238.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #96, DEV_REVIEW 5. Remove only @deprecated members with no callers outside their own specs; list the rest in the handoff."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #96. Merged 5fb8fe5: removed is_testing_mode, is_slow_test_mode, Entity.skills; lint clean, 92 SUCCESS; ng build fails only on pre-existing prestige css budget (fu-253)."
     },
     {
       "id": "fu-239", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5757,15 +5757,15 @@
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush batch D: player-stats with a shared tick signal",
       "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-243.md", "docs/audit/2026-12/shots/fu-243-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. docs/perf/ONPUSH-PLAN.md batch D. Walk of the stats panel (stale values)."
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch D. Code lane w58/fu-243 fb5e980 (local 250 ms interval, accepted dec_060d5f65; shared tick -> fu-251). Checks + walk of the stats panel pending."
     },
     {
       "id": "fu-244", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush batch E: combat-display and combat-page",
-      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-page/combat-page.component.ts", "src/app/components/combat-page/combat-page.component.html", "docs/handoffs/fu-244.md", "docs/audit/2026-12/shots/fu-244-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-232", "fu-233"],
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. ONPUSH-PLAN.md batch E. Combat walk."
+      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-page/combat-page.component.ts", "src/app/components/combat-page/combat-page.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-244.md", "docs/audit/2026-12/shots/fu-244-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-232", "fu-233"],
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch E. Owns + 2 specs (dec_2d2eb3da). Code-only lane (slot-6); checks with spec bites + combat walk later; floats never move."
     },
     {
       "id": "fu-245", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5778,7 +5778,7 @@
       "id": "fu-246", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Re-measure the 5x main-thread load after the OnPush batches",
       "owns": ["docs/perf/PERF-5X-2026-12.md", "docs/handoffs/fu-246.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245", "fu-251"],
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
     },
     {
@@ -5792,8 +5792,8 @@
       "id": "fu-248", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Optional services: use Angular's optional lookup instead of try/catch that hides real errors",
       "owns": ["src/app/services/prestige.service.ts", "src/app/services/prestige.service.spec.ts", "src/app/services/relic-manager.service.ts", "src/app/services/relic-manager.service.spec.ts", "src/app/services/set-mastery.service.ts", "src/app/services/set-mastery.service.spec.ts", "src/app/services/item-filter.service.ts", "src/app/services/item-filter.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "docs/handoffs/fu-248.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_bca21f14 (w58). Lane w58/fu-248 16dcd08 (lint clean; tests + bite pending a check lane). From the fu-242 audit (CATCH.md proposal 2): prestige:207, relic-manager:59, set-mastery:50, item-filter:56, tutorial:431."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_bca21f14 (w58). Merged 7fc5717: 130 SUCCESS x2, bite bit, callers 44 SUCCESS, lint clean (fix round: item-filter spec read the lazy lookup). From the fu-242 audit (CATCH.md proposal 2): prestige:207, relic-manager:59, set-mastery:50, item-filter:56, tutorial:431."
     },
     {
       "id": "fu-249", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5810,11 +5810,39 @@
       "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 4, optional): audio.service.ts:173. After fu-237 (same file)."
     },
     {
+      "id": "fu-251", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Shared display tick: one timer for the timer-driven panels (encounter-panel, player-stats)",
+      "owns": ["src/app/services/display-tick.service.ts", "src/app/services/display-tick.service.spec.ts", "src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-251.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
+      "notes": "Approved dec_eda897cd (w59, after fu-243). From dec_060d5f65: ONPUSH-PLAN batch D shared tick; fu-243 kept its local interval."
+    },
+    {
+      "id": "fu-253", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Production build fails: prestige-page CSS is over the 8 kB style budget",
+      "owns": ["src/app/components/prestige-page/prestige-page.component.css", "angular.json", "docs/handoffs/fu-253.md", "docs/audit/2026-12/shots/fu-253-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_a32dbe34 (w58). Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
+    },
+    {
+      "id": "fu-254", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Gate script: lint + Karma + production build (ng build)",
+      "owns": ["package.json", "docs/handoffs/fu-254.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253"],
+      "notes": "Approved (w58, after fu-253). Owner inb_4e2a2ca6: ng build in the gate. npm script gate = ng lint && ng test --watch=false && ng build. Jarvis sets gate command to npm run gate once w58 is on master: say so in wave-done."
+    },
+    {
+      "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-244"],
+      "notes": "Approved dec_0ab4f4e1 (w59). Owner inb_7be64feb (w56 MED 1). Tall screens only; 1366 unchanged. Walk 1920+1366 + UI/UX critique on a parked branch; record float positions, no jump mid-fight; checks in handoff before w59 gate."
+    },
+    {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "UI polish from the w56 walk (2 MEDs): large empty area under the Risk panel at 1920; combat log older lines low contrast and bottom-anchored with a blank top",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-233.md", "docs/audit/2026-12/shots/fu-233-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
-      "notes": "Approved dec_85b1f822 (w58, after fu-232: shares combat-page css). w56 walk MED 1 and MED 3 (parked w56/fu-231-walk f5d3118). CSS only; keep every w51-w56 fix. Flow walk at 1920 plus UI/UX critique; check results in fu-233.md before merge."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
+      "notes": "Approved dec_85b1f822. Merged 325313a: MED 3 fixed (older log lines 0.8 opacity, larger log text >=900px tall; lint clean, 55 SUCCESS). MED 1 (346px empty at 1920) needs card growth: owner decides inb_7be64feb. Wave walk + critique pending."
     },
     {
       "id": "fu-232", "waveId": "w57", "goalId": "g-backlog-dec",

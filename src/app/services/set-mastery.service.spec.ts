@@ -1,3 +1,5 @@
+import { TestBed } from '@angular/core/testing';
+import { FeatureUnlockService } from './feature-unlock.service';
 import { Armor } from '../models/item.model';
 import { ITEM_SETS, getActiveSetBonuses, setMasteryLevels } from '../models/item-set.model';
 import { createEmptyVault, serializeVault, deserializeVault, chooseSetRoll, makePieceAncient, addOrUpgradeSetItem } from '../models/set-vault.model';
@@ -12,6 +14,19 @@ const piece = (slot: string, setId = set.id) => {
   return a;
 };
 const fullMap = (setId = set.id) => new Map(ITEM_SETS.find(s => s.id === setId)!.slots.map(sl => [sl, piece(sl, setId)] as [string, Armor]));
+
+describe('set mastery optional feature gate', () => {
+  const pm: any = { setVault: createEmptyVault(), player: { inventorySet: { slots: new Map() } }, updateAllBonuses: () => {}, setMasteryUnlocked: false };
+
+  it('outside Angular DI the unlock level falls back to 0', () => {
+    expect(new SetMasteryService(pm, new GameEventsService()).unlockLevel).toBe(0);
+  });
+
+  it('a real error from FeatureUnlockService is not swallowed', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: FeatureUnlockService, useFactory: () => { throw new Error('boom'); } }] });
+    expect(() => TestBed.runInInjectionContext(() => new SetMasteryService(pm, new GameEventsService()))).toThrowError(/boom/);
+  });
+});
 
 describe('set mastery', () => {
   afterEach(() => setMasteryLevels({}));

@@ -58,20 +58,6 @@ const RECENT_ATTACKS_KEPT = 30;
   providedIn: 'root'
 })
 export class CombatManagerService implements OnDestroy {
-  /**
-   * @deprecated Continuing after death is always on (D3). Always reads true; writes are
-   * ignored. Kept because the header and saved settings still bind it.
-   */
-  get is_testing_mode(): boolean { return true; }
-  set is_testing_mode(_value: boolean) { /* always on */ }
-
-  /**
-   * @deprecated Use `speed`. True at 1x. Writing false selects 5x (the fastest
-   * player-facing speed); writing true selects 1x.
-   */
-  get is_slow_test_mode(): boolean { return this._speed === 1; }
-  set is_slow_test_mode(slow: boolean) { this.setSpeed(slow ? 1 : 5); }
-
   private _speed: CombatSpeed = 1;
 
   /** Game seconds per real second. Assigning clamps to 1, 2 or 5; 1000 needs setSpeed(1000, {dev: true}). */
