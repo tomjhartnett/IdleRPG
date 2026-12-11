@@ -64,6 +64,10 @@ app-combat-display { display: block; min-width: 0; }
   height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
 }
 .left-panel app-player-info-panel ::ng-deep .loss-message { align-items: center; }
+/* fu-222: while defeated the prize panel shrinks to its content and the recent drops take the freed height. */
+.left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) { flex: 0 0 auto; }
+.left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) ::ng-deep .comparison-container:has(> .loss-message:only-child) { height: auto; padding: var(--spacing-sm) 0; }
+.left-panel app-player-info-panel:has(::ng-deep .loss-message:only-child) + app-loot-feed { flex: 1 1 0; }
 
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {
