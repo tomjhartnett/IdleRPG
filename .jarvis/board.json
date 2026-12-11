@@ -507,7 +507,7 @@
       "id": "w57",
       "goalId": "g-backlog-dec",
       "index": 58,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w58",
@@ -5729,8 +5729,8 @@
       "id": "fu-239", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Make specs independent of the clock and randomness",
       "owns": ["src/app/components/main-menu/main-menu.component.spec.ts", "src/app/components/skill-bar/skill-bar.component.spec.ts", "src/app/services/bounty.service.spec.ts", "src/app/services/game-save.service.spec.ts", "src/app/services/offline-progress.service.spec.ts", "src/app/services/save-migration.spec.ts", "src/app/simulation/sim-engine.spec.ts", "src/app/utils/combat-math.spec.ts", "docs/handoffs/fu-239.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #58. Specs only. dev-page spec is in fu-245, encounter.model spec in fu-234."
+      "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #58. Merged 8c6b0b8: no spec edits needed, all 8 specs already pin clock (fixedClock) or seed randomness; #58 count stale. Lint clean; specs unchanged, so the wave gate covers them."
     },
     {
       "id": "fu-240", "waveId": "w58", "goalId": "g-backlog-dec",
