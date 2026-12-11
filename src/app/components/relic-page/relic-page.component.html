@@ -1,15 +1,19 @@
 <div class="relic-page">
   <h1 class="page-title">Relics</h1>
-  <p class="description" data-tutorial="relic-awaken-info">
-    Equip a Relic to level it (only equipped relics gain XP; click an equipped relic to unequip it, XP is kept); at Level 50 it <strong>ascends</strong> and stays active for good.
-    Ascended relics can be <strong>awakened</strong> with boss relic materials: +{{ awakenPct }}% bonus per star, each costing more.
-  </p>
+  <p class="intro-line">Equip a Relic to level it; at Level 50 it ascends for good.</p>
+  <details class="description" data-tutorial="relic-awaken-info">
+    <summary>How relics work</summary>
+    <p>
+      Equip a Relic to level it (only equipped relics gain XP; click an equipped relic to unequip it, XP is kept); at Level 50 it <strong>ascends</strong> and stays active for good.
+      Ascended relics can be <strong>awakened</strong> with boss relic materials: +{{ awakenPct }}% bonus per star, each costing more.
+    </p>
+  </details>
 
   <div class="slot-bar">
     <span class="materials">Relic materials: <strong>{{ materials | compactNumber:1:true }}</strong></span>
-    <span class="slot">Slot 1: {{ nameOf(equippedId) }}</span>
-    <span class="slot" [class.locked]="!secondSlotUnlocked">
-      Slot 2: {{ secondSlotUnlocked ? nameOf(equippedId2) : 'Unlocks at reforge rank ' + secondSlotRank }}
+    <span class="slot slot1"><span class="chip">Slot 1</span> {{ nameOf(equippedId) }}</span>
+    <span class="slot slot2" [class.locked]="!secondSlotUnlocked">
+      <span class="chip">Slot 2</span> {{ secondSlotUnlocked ? nameOf(equippedId2) : 'Unlocks at reforge rank ' + secondSlotRank }}
     </span>
   </div>
 
