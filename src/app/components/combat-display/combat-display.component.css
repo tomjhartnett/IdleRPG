@@ -98,8 +98,8 @@ app-floating-text { flex: none; margin-top: 4px; }
   background: var(--bg-tertiary);
 }
 .player-section .portrait { border-color: var(--primary-light); }
-/* fu-221: floating damage numbers rise from just above the portrait frame (over the name head for under a second) instead of from 45% down it. The gutters beside a portrait are only ~22px at 1366 so beside is not an option; sizes drop to 18/22px so "946.7K!" stays inside the 144px card. */
-/* fu-221 r2: the numbers start just under the portrait frame (over the HP bar) and drift down, so they never cross a portrait or a name above it. */
+/* fu-221: floating damage numbers no longer start 45% down the portrait. The gutters beside a portrait are only ~22px at 1366 so beside is not an option; sizes drop to 18/22px so "946.7K!" stays inside the 144px card.
+   fu-221 r2 (round 1 rose above the frame and covered the name): the numbers start just under the portrait frame (over the HP bar) and drift down, so they never cross a portrait or a name above it. */
 :host ::ng-deep app-floating-text .fx-wrap .float { top: 100%; margin-top: 2px; font-size: 18px; animation-name: fu221-float-down; }
 :host ::ng-deep app-floating-text .fx-wrap .float.float-crit { font-size: 22px; }
 @keyframes fu221-float-down { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, 14px); } }
