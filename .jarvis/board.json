@@ -491,6 +491,12 @@
       "goalId": "g-backlog-dec",
       "index": 56,
       "status": "running"
+    },
+    {
+      "id": "w56",
+      "goalId": "g-backlog-dec",
+      "index": 57,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5653,6 +5659,13 @@
       "owns": ["src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-215.md"],
       "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-210"],
       "notes": "Approved by Jarvis (w51). Merged 4813ed7: host removed after the wall-advisor test; combat-page placement spec (bite: old overlay rule -> 1 FAILED; green 18/18; lint clean). From w50 review rev_9c70b86f4189 pass, score 86): findings -1 (spec appends host to document.body, never removed) and -2 (flex/order:-1 placement in combat-page.component.css has no spec)."
+    },
+    {
+      "id": "fu-231", "waveId": "w56", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w55 walks (MEDs): damage numbers can stack in one spot at speed 2; Risk Policy panel blank below its content at 1920; advice card hides the Risk panel title while open; item filter block crowds the 1366 fight area",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-231.md", "docs/audit/2026-12/shots/fu-231-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-224"],
+      "notes": "Approved dec_1c6b0d4c (w56). CSS only. Walk re-measures every earlier keep (numbers off portraits, names, HP, mana, Level; Risk picker in view; advice buttons + cause lines; defeat drops compact; names wrap); a regression is fixed in the same round. Check results in fu-231.md before the gate."
     },
     {
       "id": "fu-230", "waveId": "w55", "goalId": "g-backlog-dec",
