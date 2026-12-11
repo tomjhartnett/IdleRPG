@@ -1,6 +1,6 @@
 import { trackByIndex } from '../track-by';
-import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Subject, takeUntil } from 'rxjs';
+import { Component, HostListener, OnDestroy, OnInit, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Subject, Subscription, takeUntil, interval } from 'rxjs';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { RunHistoryService, RecoveryComparison } from '../../services/run-history.service';
@@ -25,32 +25,62 @@ import { RebirthPreview, formatDuration } from '../../models/rebirth-preview.mod
     selector: 'app-rebirth-preview',
     templateUrl: './rebirth-preview.component.html',
     styleUrls: ['./rebirth-preview.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class RebirthPreviewComponent implements OnInit, OnDestroy {
+export class RebirthPreviewComponent implements OnInit, OnDestroy, DoCheck {
   readonly trackByIndex = trackByIndex;
   private destroy$ = new Subject<void>();
 
-  preview: RebirthPreview | null = null;
-  recovery: RecoveryComparison | null = null;
+  // Setters mark the view: handlers and specs write these directly, and OnPush would not redraw otherwise.
+  private _preview: RebirthPreview | null = null;
+  private _recovery: RecoveryComparison | null = null;
+  private _lastReforge: { tier: string; startingLevel: number } | null = null;
+  get preview(): RebirthPreview | null { return this._preview; }
+  set preview(v: RebirthPreview | null) { this._preview = v; this.cdr?.markForCheck(); }
+  get recovery(): RecoveryComparison | null { return this._recovery; }
+  set recovery(v: RecoveryComparison | null) { this._recovery = v; this.cdr?.markForCheck(); }
   private wasPaused = false;
   /** One-line summary of the last reforge, shown with the record banner (JRN-5). */
-  lastReforge: { tier: string; startingLevel: number } | null = null;
+  get lastReforge(): { tier: string; startingLevel: number } | null { return this._lastReforge; }
+  set lastReforge(v: { tier: string; startingLevel: number } | null) { this._lastReforge = v; this.cdr?.markForCheck(); }
+
+  private lastSignature = '';
+  private refreshSub?: Subscription;
 
   constructor(
     private playerService: PlayerManagementService,
     private combatService: CombatManagerService,
-    public runHistory: RunHistoryService
+    public runHistory: RunHistoryService,
+    private cdr?: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this.runHistory.getRecoveryComparison()
       .pipe(takeUntil(this.destroy$))
       .subscribe(recovery => this.recovery = recovery);
+    // Level, weapon and reforge rank have no stream: a short timer (and ngDoCheck) compares a
+    // signature of what the template shows and redraws when it moves.
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const svc: any = this.playerService;
+    const w: any = (svc.playerSet ?? svc.inventorySet)?.slots?.get('Main Hand');
+    const sig = [svc.player?.level, w?.level, w?.reforgeRank, this.canRebirth, this.reforgeCapped,
+      this.reforgeRankCap, this.runHistory.currentPeak].join('|');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr?.detectChanges(); else this.cdr?.markForCheck();
+    }
   }
 
   ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
     if (this.preview) this.resumeCombat();
     this.destroy$.next();
     this.destroy$.complete();
