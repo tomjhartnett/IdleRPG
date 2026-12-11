@@ -1,17 +1,29 @@
 import { AudioService } from '../../services/audio.service';
-import { Component, Optional, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Optional, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck } from '@angular/core';
 import { PlayerManagementService } from '../../services/player-management.service';
 
 @Component({
     selector: 'app-research-bank',
     templateUrl: './research-bank.component.html',
     styleUrls: ['./research-bank.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class ResearchBankComponent {
+export class ResearchBankComponent implements DoCheck {
 
-  constructor(public playerService: PlayerManagementService, @Optional() private audio?: AudioService) { }
+  constructor(public playerService: PlayerManagementService, @Optional() private audio?: AudioService, private cdr?: ChangeDetectorRef) { }
+
+  // OnPush: the service state is plain fields with no stream, so a cheap signature of what the template shows
+  // (credits + upgrade levels) is compared every check and the view is marked only when it changed.
+  private lastSig = '';
+  ngDoCheck(): void {
+    const u = this.upgrades || {};
+    const sig = this.researchCredits + '|' + Object.keys(u).map(k => k + ':' + u[k]).join(',');
+    if (sig !== this.lastSig) {
+      this.lastSig = sig;
+      this.cdr?.markForCheck();
+    }
+  }
 
 
   get researchCredits(): number {
@@ -55,8 +67,9 @@ export class ResearchBankComponent {
   private setFeedback(text: string, ok: boolean): void {
     this.feedback = text;
     this.feedbackOk = ok;
+    this.cdr?.markForCheck();
     if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
-    this.feedbackTimer = setTimeout(() => this.feedback = '', 4000);
+    this.feedbackTimer = setTimeout(() => { this.feedback = ''; this.cdr?.markForCheck(); }, 4000);
   }
 
   // Bonus percent at the next level, or the current one when maxed.
