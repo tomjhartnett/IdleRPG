@@ -211,7 +211,7 @@ describe('CombatDisplayComponent', () => {
       const walk = (rules: CSSRuleList) => {
         Array.from(rules).forEach(r => {
           if (r instanceof CSSKeyframesRule) {
-            if (r.name === 'fu221-float-down') {
+            if (r.name.endsWith('fu221-float-down')) {
               const to = Array.from(r.cssRules).find(k => (k as CSSKeyframeRule).keyText === '100%' || (k as CSSKeyframeRule).keyText === 'to') as CSSKeyframeRule | undefined;
               keyframesTo = to ? to.style.transform : '';
             }
@@ -228,7 +228,8 @@ describe('CombatDisplayComponent', () => {
       };
       Array.from(document.styleSheets).forEach(s => { try { walk(s.cssRules); } catch { /* cross-origin sheet */ } });
       expect(top).withContext('float rule found').toBe('100%');
-      expect(anim).toBe('fu221-float-down');
+      // Emulated encapsulation prefixes the animation name with `_ngcontent-<id>_`.
+      expect(anim.endsWith('fu221-float-down')).withContext('animation-name ' + anim).toBeTrue();
       const m = /translate\(\s*-50%\s*,\s*([\d.]+)px\s*\)/.exec(keyframesTo);
       expect(m).withContext('keyframes end transform ' + keyframesTo).not.toBeNull();
       expect(parseFloat(m![1])).toBeGreaterThan(0);
