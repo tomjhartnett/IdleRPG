@@ -174,7 +174,8 @@
 .header-container .icon-buttons.active, .header-container .icon-buttons.active:hover { transform: none; }
 .header-container .journal-badge, .header-container .loot-badge { position: absolute; pointer-events: none; top: -4px; right: -4px; }
 /* fu-186: the loot pill sits inside the tab (inset) so the header edge never clips it. */
-.header-container .loot-badge { top: 6px; right: 4px; font-size: 11px; padding: 1px 6px; line-height: 1.2; } /* fu-207 */
+/* fu-218: the loot pill rides the top-right corner above the label row so it never covers the tab label. */
+.header-container .loot-badge { top: -7px; right: -6px; font-size: 11px; padding: 1px 6px; line-height: 1.2; }
 .settings-popover { top: 52px; }
 /* Q-17: labels stay visible down to laptop widths (compact padding); icon-only only below 1100px. */
 @media (max-width: 1599px) {
