@@ -98,6 +98,11 @@ app-floating-text { flex: none; margin-top: 4px; }
   background: var(--bg-tertiary);
 }
 .player-section .portrait { border-color: var(--primary-light); }
+/* fu-221: floating damage numbers sit beside the portrait (player: left, monster: right), not on it; smaller so "946.7K!" fits the ~90px gutter inside the card. Unverified in a browser (lag hold). */
+:host ::ng-deep .player-section .float { left: -46px !important; top: 30%; font-size: 16px; }
+:host ::ng-deep .monster-section .float { left: calc(100% + 46px) !important; top: 30%; font-size: 16px; }
+:host ::ng-deep .player-section .float-crit,
+:host ::ng-deep .monster-section .float-crit { font-size: 20px; }
 
 .bar-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; width: 100%; flex: none; }
 .mana-bar, .health-bar {
