@@ -131,6 +131,44 @@ describe('RelicManagerService', () => {
     });
   });
 
+  describe('Unequip relic', () => {
+    it('clears slot 1 and emits', () => {
+      const id = 'r1';
+      service.equipRelic(id);
+      service.unequipRelic(id);
+      expect(service.getEquippedSync()).toBeNull();
+    });
+
+    it('clears slot 2 and leaves slot 1', () => {
+      (service as any).highestReforgeRank = 3;
+      service.equipRelic('r1');
+      service.equipRelic('r2', 2);
+      expect(service.getEquipped2Sync()).toBe('r2');
+      service.unequipRelic('r2');
+      expect(service.getEquipped2Sync()).toBeNull();
+      expect(service.getEquippedSync()).toBe('r1');
+    });
+
+    it('is a no-op for a relic that is not equipped', () => {
+      service.equipRelic('r1');
+      let changes = 0;
+      service.changed$.subscribe(() => changes++);
+      service.unequipRelic('r2');
+      expect(service.getEquippedSync()).toBe('r1');
+      expect(changes).toBe(0);
+    });
+
+    it('keeps the relic XP', (done) => {
+      service.equipRelic('r1');
+      service.addExp(1);
+      service.unequipRelic('r1');
+      service.getRelics().pipe(take(1)).subscribe(relics => {
+        expect(relics.find(r => r.id === 'r1')!.xp).toBe(1);
+        done();
+      });
+    });
+  });
+
   describe('Add XP', () => {
     it('should add XP to equipped relic', (done) => {
       service.getRelics().pipe(take(1)).subscribe(relics => {

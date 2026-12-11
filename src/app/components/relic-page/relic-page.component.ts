@@ -90,7 +90,7 @@ export class RelicPageComponent implements OnInit, OnDestroy, DoCheck {
       return;
     }
     if (this.isEquipped(r)) {
-      (this.relicService as any).unequipRelic?.(r.id);
+      this.relicService.unequipRelic(r.id);
       this.notice = r.name + ' unequipped. It keeps its XP but gains none while idle.';
     } else {
       this.relicService.equipRelic(r.id);
