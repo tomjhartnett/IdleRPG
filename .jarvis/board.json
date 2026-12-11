@@ -5708,22 +5708,22 @@
       "id": "fu-236", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Set conversion page: stop recomputing collected pieces four times per set on every redraw",
       "owns": ["src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-236.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #37: getCollectedPiecesCount x4 per set in the template (html:74-82); compute once into a view model."
+      "status": "done", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #37. Merged fd9b5bb: one @let per set instead of 4 calls; lint clean, 12 SUCCESS, bite bit."
     },
     {
       "id": "fu-237", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Audio service: remove the last 3 'any' types",
       "owns": ["src/app/services/audio.service.ts", "src/app/services/audio.service.spec.ts", "docs/handoffs/fu-237.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #79/#94 residue: audio.service.ts:35, :157, :181."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #79/#94 residue. Merged db72c05: 3 any types replaced, no behaviour change; lint clean, 11 SUCCESS."
     },
     {
       "id": "fu-238", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Remove deprecated combat-manager and entity shims that nothing calls",
       "owns": ["src/app/services/combat-manager.service.ts", "src/app/services/combat-manager.service.spec.ts", "src/app/models/entity.model.ts", "src/app/models/entity.model.spec.ts", "docs/handoffs/fu-238.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #96, DEV_REVIEW 5. Remove only @deprecated members with no callers outside their own specs; list the rest in the handoff."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #96. Merged 5fb8fe5: removed is_testing_mode, is_slow_test_mode, Entity.skills; lint clean, 92 SUCCESS; ng build fails only on pre-existing prestige css budget (fu-253)."
     },
     {
       "id": "fu-239", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5815,6 +5815,13 @@
       "owns": ["src/app/services/display-tick.service.ts", "src/app/services/display-tick.service.spec.ts", "src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-251.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
       "notes": "Approved dec_eda897cd (w59, after fu-243). From dec_060d5f65: ONPUSH-PLAN batch D shared tick; fu-243 kept its local interval."
+    },
+    {
+      "id": "fu-253", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Production build fails: prestige-page CSS is over the 8 kB style budget",
+      "owns": ["src/app/components/prestige-page/prestige-page.component.css", "angular.json", "docs/handoffs/fu-253.md", "docs/audit/2026-12/shots/fu-253-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_a32dbe34 (w58). Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
     },
     {
       "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
