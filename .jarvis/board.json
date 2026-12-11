@@ -5650,6 +5650,13 @@
       "notes": "Approved by Jarvis (w51). Merged 4813ed7: host removed after the wall-advisor test; combat-page placement spec (bite: old overlay rule -> 1 FAILED; green 18/18; lint clean). From w50 review rev_9c70b86f4189 pass, score 86): findings -1 (spec appends host to document.body, never removed) and -2 (flex/order:-1 placement in combat-page.component.css has no spec)."
     },
     {
+      "id": "fu-230", "waveId": "w55", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w55 review: stale handoffs (fu-224, fu-227, fu-228 notes still say checks were not run)",
+      "owns": ["docs/handoffs/fu-224.md", "docs/handoffs/fu-227.md", "docs/handoffs/fu-228.md"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 5, "gated": false,
+      "notes": "No new task (dec_59700725): the check results go into the three handoffs on wave/w55 under each task's own owns (lane w55/fu-224-notes)."
+    },
+    {
       "id": "w50-all-check", "waveId": "w50", "goalId": "g-backlog-dec",
       "title": "Scratch check branches check/w50-all and check/w50-all2 (parked, kept, not merged)",
       "owns": ["(none)"],
