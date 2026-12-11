@@ -50,7 +50,11 @@ app-combat-display { display: block; min-width: 0; }
 .encounter-region app-encounter-panel { display: block; height: 100%; flex: none; }
 /* fu-210 r2: the wall advisor is a normal flex item ordered ABOVE the encounter panel, so it is the first thing in the
    scrolling region (visible without scrolling) and never overlays the Risk Policy / Enemy Level panel. */
-.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; }
+/* fu-219: region is a row, so with the card open the card (left, scrolls inside if taller than the region) and the Risk Policy panel
+   (right) sit side by side and both fit the region height at 1366; they never overlap. Narrow screens stack (media block below). */
+.encounter-region { flex-direction: row; gap: var(--spacing-sm); }
+.encounter-region app-encounter-panel { flex: 1 1 0; min-width: 0; }
+.advisor-overlay { display: block; order: -1; flex: 0 1 420px; min-width: 0; max-width: 460px; max-height: 100%; overflow-y: auto; }
 
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {
@@ -60,7 +64,9 @@ app-combat-display { display: block; min-width: 0; }
   .left-panel app-player-info-panel { flex: none; height: auto; }
   .left-panel app-loot-feed { flex: none; height: auto; }
   .right-panel { order: 1; grid-template-rows: auto auto auto; height: auto; }
-  .encounter-region { min-height: 200px; }
+  .encounter-region { min-height: 200px; flex-direction: column; }
+  .encounter-region app-encounter-panel { flex: none; }
+  .advisor-overlay { flex: none; max-height: none; overflow-y: visible; }
 }
 
 /* New-reward reveal: overlays the top of the prize column; absolute so it never moves layout or covers the log */
