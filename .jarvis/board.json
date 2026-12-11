@@ -436,6 +436,12 @@
       "goalId": "g-backlog-dec",
       "index": 51,
       "status": "running"
+    },
+    {
+      "id": "w51",
+      "goalId": "g-backlog-dec",
+      "index": 52,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5441,8 +5447,8 @@
     {
       "id": "fu-207", "waveId": "w50", "goalId": "g-backlog-dec",
       "title": "UI polish from the w48 walk critique (MED findings): chip still cut at 1366, cramped loot badge, relic grid and Paragon clipped at 1366, unequip hint, menu caption",
-      "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/relic-page/relic-page.component.html", "src/app/components/relic-page/relic-page.component.css", "src/app/components/prestige-page/prestige-page.component.css", "src/app/components/main-menu/main-menu.component.css", "docs/handoffs/fu-207.md", "docs/handoffs/fu-207-walk.md", "docs/audit/2026-12/shots/fu-207-*"],
-      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false,
+      "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/relic-page/relic-page.component.html", "src/app/components/relic-page/relic-page.component.css", "src/app/components/prestige-page/prestige-page.component.css", "src/app/components/main-menu/main-menu.component.css", "docs/handoffs/fu-207.md", "docs/handoffs/fu-207-walk.md", "src/app/components/relic-page/relic-page.component.spec.ts", "src/app/components/relic-page/relic-page.component.ts", "docs/handoffs/fu-212.md", "docs/audit/2026-12/shots/fu-207-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false,
       "notes": "Approved dec_446d70e4 (w50). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk): HIGH 0, MED 14, LOW 19. Shots 1366+1920, hidden, muted. Second MED follow-up (defeat banner, tutorial card, Skip links) proposed as fu-208. Hosts the w50 walk + critique on parked branch w50/fu-207-walk (fu-207-walk.md, shots fu-207-walk-*)."
     },
     {
@@ -5462,9 +5468,30 @@
     {
       "id": "fu-210", "waveId": "w50", "goalId": "g-backlog-dec",
       "title": "UI polish from the w49 walk critique (MED): the \"Stuck on level N?\" advice card covers the right end of the Risk Policy / Enemy Level panel at 1920",
-      "owns": ["src/app/components/wall-advisor/wall-advisor.component.css", "src/app/components/wall-advisor/wall-advisor.component.html", "src/app/components/wall-advisor/wall-advisor.component.spec.ts", "docs/handoffs/fu-210.md", "docs/audit/2026-12/shots/fu-210-*"],
-      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "owns": ["src/app/components/wall-advisor/wall-advisor.component.css", "src/app/components/wall-advisor/wall-advisor.component.html", "src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-210.md", "docs/handoffs/fu-211.md", "docs/audit/2026-12/shots/fu-210-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_05e6fccc (w50). From docs/handoffs/fu-203-walk.md (parked w49/fu-203-walk), shot fu-203-walk-11-defeat-1920. Shots 1366+1920, hidden, muted."
+    },
+    {
+      "id": "fu-211", "waveId": "w50", "goalId": "g-backlog-dec",
+      "title": "Review fix (w50, rev_62ede91d96fc-1, major): wall-advisor placement done properly, with a spec, instead of !important :host overrides",
+      "owns": ["src/app/components/wall-advisor/wall-advisor.component.css", "src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-211.md"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 30, "gated": false, "after": ["fu-210"],
+      "notes": "Folded into fu-210 (Jarvis dec_f5340c04), lane w50/fu-210-r2. review finding rev_62ede91d96fc-1."
+    },
+    {
+      "id": "fu-212", "waveId": "w50", "goalId": "g-backlog-dec",
+      "title": "Review fix (w50, rev_62ede91d96fc-2, major): spec that clicking an equipped relic really unequips it, to back fu-207's 'Click to unequip' hint",
+      "owns": ["src/app/components/relic-page/relic-page.component.spec.ts", "src/app/components/relic-page/relic-page.component.ts", "docs/handoffs/fu-212.md"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["fix", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-207"],
+      "notes": "Folded into fu-207 (Jarvis dec_f5340c04), lane w50/fu-207-r2. review finding rev_62ede91d96fc-2."
+    },
+    {
+      "id": "fu-213", "waveId": "w51", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w50 review: 2 minor findings (next-goal 3-line chip unverified in the 64px header; defeat-message text in player-info-panel has no spec)",
+      "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/next-goal/next-goal.component.spec.ts", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "docs/handoffs/fu-213.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-207", "fu-208"],
+      "notes": "Approved dec_b36b7541 (w51, not w50: owns overlap fu-207/fu-208; minors do not block). rev_62ede91d96fc-3 and -4. Start only after w50 is ready-to-merge."
     },
     {
       "id": "w50-all-check", "waveId": "w50", "goalId": "g-backlog-dec",
