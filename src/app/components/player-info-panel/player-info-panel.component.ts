@@ -1,6 +1,7 @@
 import { trackByName, stableList } from '../track-by';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener, HostBinding, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, HostListener, HostBinding, ChangeDetectionStrategy, ChangeDetectorRef, OnDestroy, OnInit } from '@angular/core';
 import { Item } from '../../models/item.model';
+import { Subscription } from 'rxjs';
 import { LootFeedService } from '../../services/loot-feed.service';
 import { OUTCOME_LABELS } from '../loot-feed/loot-feed.component';
 
@@ -36,28 +37,56 @@ const damageOf = (i: Item | null | undefined): { min: number, max: number } => {
     selector: 'app-player-info-panel',
     templateUrl: './player-info-panel.component.html',
     styleUrls: ['./player-info-panel.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class PlayerInfoPanelComponent implements OnChanges {
+export class PlayerInfoPanelComponent implements OnChanges, OnInit, OnDestroy {
   readonly trackByName = trackByName;
   /** Collapsed state: no prize, no loss message. The host shrinks to one line so Recent drops gets the height. */
   @HostBinding('class.is-empty') get isEmpty(): boolean { return !this.shouldShowComparison && this.playerCurrentHP > 0; }
-  @Input() rewardItem: Item | null | undefined = null;
-  @Input() rewardEquivalent: Item | null | undefined = null;
-  @Input() combatActive: boolean = true;
-  @Input() playerCurrentHP: number = 0;
-  @Input() showPercents: boolean = false;
-  @Input() mouseX: number = 0;
-  @Input() mouseY: number = 0;
+  // Inputs are setters that mark the view: specs write them directly, and OnPush would not redraw otherwise.
+  private _rewardItem: Item | null | undefined = null;
+  @Input() get rewardItem(): Item | null | undefined { return this._rewardItem; }
+  set rewardItem(v: Item | null | undefined) { this._rewardItem = v; this.cdr.markForCheck(); }
+  private _rewardEquivalent: Item | null | undefined = null;
+  @Input() get rewardEquivalent(): Item | null | undefined { return this._rewardEquivalent; }
+  set rewardEquivalent(v: Item | null | undefined) { this._rewardEquivalent = v; this.cdr.markForCheck(); }
+  private _combatActive: boolean = true;
+  @Input() get combatActive(): boolean { return this._combatActive; }
+  set combatActive(v: boolean) { this._combatActive = v; this.cdr.markForCheck(); }
+  private _playerCurrentHP: number = 0;
+  @Input() get playerCurrentHP(): number { return this._playerCurrentHP; }
+  set playerCurrentHP(v: number) { this._playerCurrentHP = v; this.cdr.markForCheck(); }
+  private _showPercents: boolean = false;
+  @Input() get showPercents(): boolean { return this._showPercents; }
+  set showPercents(v: boolean) { this._showPercents = v; this.cdr.markForCheck(); }
+  private _mouseX: number = 0;
+  @Input() get mouseX(): number { return this._mouseX; }
+  set mouseX(v: number) { this._mouseX = v; this.cdr.markForCheck(); }
+  private _mouseY: number = 0;
+  @Input() get mouseY(): number { return this._mouseY; }
+  set mouseY(v: number) { this._mouseY = v; this.cdr.markForCheck(); }
 
   @Output() equipClicked = new EventEmitter<void>();
   @Output() discardClicked = new EventEmitter<void>();
   @Output() retryClicked = new EventEmitter<void>();
 
-  hoveredItem: Item | null | undefined = null;
+  private _hoveredItem: Item | null | undefined = null;
+  get hoveredItem(): Item | null | undefined { return this._hoveredItem; }
+  set hoveredItem(v: Item | null | undefined) { this._hoveredItem = v; this.cdr.markForCheck(); }
 
-  constructor(private lootFeed: LootFeedService) {}
+  private feedSub?: Subscription;
+
+  constructor(private lootFeed: LootFeedService, private cdr: ChangeDetectorRef) {}
+
+  /** The auto-handled outcome label reads the newest loot-feed entry, so a feed change redraws the panel. */
+  ngOnInit(): void {
+    this.feedSub = this.lootFeed.entries$.subscribe(() => this.cdr.markForCheck());
+  }
+
+  ngOnDestroy(): void {
+    this.feedSub?.unsubscribe();
+  }
 
   // The hovered box can leave the DOM under a still pointer (no mouseleave fires), so drop the hover when its inputs move.
   ngOnChanges(changes: SimpleChanges): void {
