@@ -430,6 +430,12 @@
       "goalId": "g-backlog-dec",
       "index": 50,
       "status": "running"
+    },
+    {
+      "id": "w50",
+      "goalId": "g-backlog-dec",
+      "index": 51,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5410,6 +5416,13 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
       "notes": "Branch w48/fu-183-walk is parked, kept and not merged (Jarvis: walk docs off the gated tip). It holds only the w48 flow walk + UI/UX critique (docs/handoffs/fu-183-walk.md) and shots docs/audit/2026-12/shots/fu-183-walk-*. Deleting it needs the owner."
+    },
+    {
+      "id": "fu-207", "waveId": "w50", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w48 walk critique (MED findings): chip still cut at 1366, cramped loot badge, relic grid and Paragon clipped at 1366, unequip hint, menu caption",
+      "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/relic-page/relic-page.component.html", "src/app/components/relic-page/relic-page.component.css", "src/app/components/prestige-page/prestige-page.component.css", "src/app/components/main-menu/main-menu.component.css", "docs/handoffs/fu-207.md", "docs/audit/2026-12/shots/fu-207-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false,
+      "notes": "Approved dec_446d70e4 (w50). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk): HIGH 0, MED 14, LOW 19. Shots 1366+1920, hidden, muted. Second MED follow-up (defeat banner, tutorial card, Skip links) to propose once fu-203 and fu-206 merge."
     }
   ]
 }
