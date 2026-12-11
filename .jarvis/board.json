@@ -5694,8 +5694,8 @@
       "id": "fu-234", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Enemy level tooltip: describe each tier by strength, not by outcome",
       "owns": ["src/app/models/encounter.model.ts", "src/app/models/encounter.model.spec.ts", "docs/handoffs/fu-234.md", "docs/audit/2026-12/shots/fu-234-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_88bc317e. VERIFY.md #22 already fixed on base. Owner inb_0d92e595: keep level wording, merge only the spec pinning tier text + banning outcome words. Round 2 lane queued (w58/fu-234). No walk."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. #22 already fixed on base; owner inb_0d92e595: level wording kept, spec only. Merged 1b90b97: lint clean, 32 SUCCESS; spec pins each tier with toBe (bite held by lag; exact-string pin). No walk."
     },
     {
       "id": "fu-235", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5822,6 +5822,13 @@
       "owns": ["src/app/components/prestige-page/prestige-page.component.css", "angular.json", "docs/handoffs/fu-253.md", "docs/audit/2026-12/shots/fu-253-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_a32dbe34 (w58). Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
+    },
+    {
+      "id": "fu-254", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Gate script: lint + Karma + production build (ng build)",
+      "owns": ["package.json", "docs/handoffs/fu-254.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253"],
+      "notes": "Approved (w58, after fu-253). Owner inb_4e2a2ca6: ng build in the gate. npm script gate = ng lint && ng test --watch=false && ng build. Jarvis sets gate command to npm run gate once w58 is on master: say so in wave-done."
     },
     {
       "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
