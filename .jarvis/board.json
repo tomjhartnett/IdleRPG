@@ -5820,8 +5820,8 @@
       "id": "fu-232", "waveId": "w57", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w56 review: 2 minor findings (stale comment on the encounter-panel rule; no spec for the fu-231 float, panel and filter rules)",
       "owns": ["src/app/components/combat-page/combat-page.component.spec.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-232.md", "src/app/components/combat-page/combat-page.component.css"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 30, "gated": false, "after": ["fu-231"],
-      "notes": "Approved dec_5c2f819b (w57). rev_e3efba76e958 -1 (stale comment in combat-page css: comment only, no rule change) and -2 (stylesheet specs with a bite each for newest-float-only, panel height auto, compact filter at max-height 820px). Check results in fu-232.md before merge."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 30, "gated": false, "after": ["fu-231"],
+      "notes": "Approved dec_5c2f819b (w57). rev_e3efba76e958 -1 (comment only) and -2 (stylesheet specs). Merged 4d9038c: lint clean, bites a/b/c each FAILED as expected, restored run 55 SUCCESS (fu-232.md)."
     },
     {
       "id": "fu-230", "waveId": "w55", "goalId": "g-backlog-dec",
