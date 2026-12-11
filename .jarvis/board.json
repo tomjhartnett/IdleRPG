@@ -5504,8 +5504,8 @@
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w50 review: 2 minor findings (wall-advisor spec leaves its host in the page; the advisor's place above the encounter panel has no spec)",
       "owns": ["src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-215.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-210"],
-      "notes": "Proposed (w50 review rev_9c70b86f4189 pass, score 86): findings -1 (spec appends host to document.body, never removed) and -2 (flex/order:-1 placement in combat-page.component.css has no spec)."
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-210"],
+      "notes": "Approved by Jarvis (w51, test-only, one Sonnet lane with bite check). From w50 review rev_9c70b86f4189 pass, score 86): findings -1 (spec appends host to document.body, never removed) and -2 (flex/order:-1 placement in combat-page.component.css has no spec)."
     },
     {
       "id": "w50-all-check", "waveId": "w50", "goalId": "g-backlog-dec",
