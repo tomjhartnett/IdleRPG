@@ -1,5 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, discardPeriodicTasks } from '@angular/core/testing';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, ViewChild } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { SmithingComponent } from './smithing.component';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -7,6 +7,15 @@ import { ItemGeneratorService } from '../../services/item-generator.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { createAudioServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 import { of } from 'rxjs';
+
+@Component({
+  template: `<app-smithing></app-smithing>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class SmithingHostComponent {
+  @ViewChild(SmithingComponent) child!: SmithingComponent;
+}
 
 describe('SmithingComponent', () => {
   let component: SmithingComponent;
@@ -24,7 +33,7 @@ describe('SmithingComponent', () => {
     );
 
     await TestBed.configureTestingModule({
-      declarations: [ SmithingComponent, CompactNumberPipe ],
+      declarations: [ SmithingComponent, CompactNumberPipe, SmithingHostComponent ],
       providers: [
         { provide: PlayerManagementService, useValue: mockPlayerService }
       ],
@@ -68,8 +77,9 @@ describe('SmithingComponent', () => {
     expect(audio.cue).toHaveBeenCalledWith('purchase');
   });
 
+  const makeItem = (slot: string, reinforceLevel = 0) => ({ name: slot, slot, level: 5, reinforceLevel, stats: [] }) as any;
+
   describe('preview view model', () => {
-    const makeItem = (slot: string, reinforceLevel = 0) => ({ name: slot, slot, level: 5, reinforceLevel, stats: [] }) as any;
 
     beforeEach(() => {
       spyOn(component, 'getDpsIncrease').and.returnValue(0);
@@ -156,4 +166,26 @@ describe('SmithingComponent', () => {
       });
     });
   });
+
+  it('redraws the x10 reason line as gold changes on its own (OnPush stale check)', fakeAsync(() => {
+    // The OnPush child sits under an Eager host, so host.detectChanges() only redraws it if it was marked.
+    const host = TestBed.createComponent(SmithingHostComponent);
+    host.detectChanges();
+    const child = host.componentInstance.child;
+    spyOn(child, 'getDpsIncrease').and.returnValue(0);
+    spyOn(child, 'getEhpIncrease').and.returnValue(0);
+    mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
+    child.selectedSlot = 'Head';
+    let gold = 0;
+    (Object.getOwnPropertyDescriptor(mockPlayerService, 'gold')!.get as jasmine.Spy).and.callFake(() => gold);
+    host.detectChanges();
+    const lines = () => Array.from(host.nativeElement.querySelectorAll('p.reason') as NodeListOf<HTMLElement>).map(e => e.textContent!.trim());
+    expect(lines().some(l => l.includes('more gold'))).toBeTrue();
+    gold = 1e12;
+    // Drive the ngDoCheck path: the host pass runs the child's ngDoCheck, which marks it, so it redraws.
+    host.detectChanges();
+    expect(lines().some(l => l.includes('more gold'))).toBeFalse();
+    host.destroy();
+    discardPeriodicTasks();
+  }));
 });
