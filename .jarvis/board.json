@@ -11,6 +11,11 @@
       "name": "scratch/w7-no-fu27",
       "status": "parked",
       "reason": "PM experiment 2026-10-16: wave/w7 at 0604474 plus a revert of the fu-27 merge (0c01346), used to show fu-27 caused the sim/combat failures. Not merged, kept (not deleted). The same revert is on wave/w7 as 58034d3."
+    },
+    {
+      "name": "w51/fu-214-walk",
+      "status": "parked",
+      "reason": "w51 flow walk + expert UI/UX critique (849cf7b; section in docs/handoffs/fu-214.md, shots fu-214-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
