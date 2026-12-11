@@ -686,6 +686,50 @@ describe('TutorialOverlayComponent step flow', () => {
 });
 
 /** Template check: the footer gets the `confirming` class (lets it wrap) only while Skip All is awaiting confirmation. */
+/** fu-187: the component is OnPush; state changes that arrive through the service streams must still redraw the card. */
+describe('TutorialOverlayComponent OnPush refresh (fu-187)', () => {
+  it('redraws the card text when the service changes step, closes and reopens', () => {
+    const tutorial: Tutorial = {
+      id: 't1', name: 'T', skippable: true,
+      steps: [
+        { id: 's1', title: 'First title', description: 'd1' },
+        { id: 's2', title: 'Second title', description: 'd2' }
+      ]
+    };
+    const tutorial$ = new BehaviorSubject<Tutorial | null>(null);
+    const index$ = new BehaviorSubject<number>(0);
+    const service: any = {
+      getCurrentTutorial: () => tutorial$.asObservable(),
+      getCurrentStepIndex: () => index$.asObservable(),
+      nextStep: () => {}, previousStep: () => {}, skipTutorial: () => {}, skipAllTutorials: () => {},
+      warnMissingTarget: () => {}
+    };
+    TestBed.configureTestingModule({
+      declarations: [TutorialOverlayComponent],
+      providers: [{ provide: TutorialService, useValue: service }],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    const fx = TestBed.createComponent(TutorialOverlayComponent);
+    fx.detectChanges();
+    const title = () => (fx.nativeElement.querySelector('.tooltip-title') as HTMLElement | null)?.textContent?.trim() ?? null;
+    expect(title()).toBeNull();
+
+    tutorial$.next(tutorial);
+    fx.detectChanges();
+    expect(title()).toBe('First title');
+
+    index$.next(1);
+    fx.detectChanges();
+    expect(title()).toBe('Second title');
+    expect(fx.nativeElement.querySelector('[data-testid="tutorial-step"]').textContent).toContain('Step 2 / 2');
+
+    tutorial$.next(null);
+    fx.detectChanges();
+    expect(title()).toBeNull();
+    fx.destroy();
+  });
+});
+
 describe('TutorialOverlayComponent skip-all confirming class', () => {
   it('sets the class when Skip All confirmation starts and removes it when it ends', () => {
     const tutorial: Tutorial = {

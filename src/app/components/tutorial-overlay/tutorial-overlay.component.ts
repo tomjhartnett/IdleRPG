@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { TutorialService, Tutorial, TutorialStep } from '../../services/tutorial.service';
 import { computePlacement, computeBesideGroup, clampBoxToViewport, BESIDE_FIRST, Side, Box } from './tutorial-placement';
 import { Subject, takeUntil, combineLatest } from 'rxjs';
@@ -7,7 +7,7 @@ import { Subject, takeUntil, combineLatest } from 'rxjs';
     selector: 'app-tutorial-overlay',
     templateUrl: './tutorial-overlay.component.html',
     styleUrls: ['./tutorial-overlay.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class TutorialOverlayComponent implements OnInit, OnDestroy {
@@ -49,8 +49,16 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
    * fu-155: false until the card was placed with its real (measured) size. The card and arrow are drawn invisible
    * (class "placing") until then, so the first visible frame is already the final position: no visible frame at the
    * guessed size and no slide when the real size re-places it. Set only outside change detection (open, placement).
+   * fu-187 r3 (OnPush): an accessor, so every write marks the view, including writes from outside the component
+   * (a plain field write does not dirty an OnPush view, and the next detectChanges skipped it: placing never cleared).
    */
-  tooltipReady = false;
+  get tooltipReady(): boolean { return this.ready; }
+  set tooltipReady(value: boolean) {
+    if (value === this.ready) return;
+    this.ready = value;
+    this.mark();
+  }
+  private ready = false;
 
   @ViewChild('tooltipBox') set tooltipBox(ref: ElementRef<HTMLElement> | undefined) {
     this.tooltipEl = ref?.nativeElement ?? null;
@@ -69,7 +77,11 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   /** fu-162: header buttons whose aria-label differs from the page label. */
   private static readonly NAV_ARIA: Readonly<Record<string, string>> = { sets: 'Item Sets and Set Item Vault' };
 
-  constructor(private tutorialService: TutorialService) {}
+  /** fu-187 (OnPush): cdr is optional only so specs may build the class directly; Angular always injects it. */
+  constructor(private tutorialService: TutorialService, private cdr?: ChangeDetectorRef) {}
+
+  /** fu-187: every state change that did not come from a template event (stream, timer, observer, resize) marks the view dirty. */
+  private mark(): void { this.cdr?.markForCheck(); }
 
   ngOnInit(): void {
     combineLatest([
@@ -108,6 +120,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
         this.highlightElement = null;
         this.highlightRect = null;
       }
+      this.mark();
     });
   }
 
@@ -151,6 +164,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     if (this.currentStep) {
       this.updateHighlight();
     }
+    this.mark();
   }
 
   /**
@@ -259,6 +273,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   goBack(): void {
     this.clearNavHint();
     this.tutorialService.navigateToTutorialPage();
+    this.mark();
   }
 
   next(): void {
@@ -266,16 +281,19 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       this.currentStep.action();
     }
     this.tutorialService.nextStep();
+    this.mark();
   }
 
   previous(): void {
     this.tutorialService.previousStep();
+    this.mark();
   }
 
   /** Skipping one tutorial is harmless (later ones still show), so it needs no confirmation. */
   skip(): void {
     this.confirmingSkipAll = false;
     this.tutorialService.skipTutorial();
+    this.mark();
   }
 
   /**
@@ -287,14 +305,17 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   skipAll(): void {
     if (!this.confirmingSkipAll) {
       this.confirmingSkipAll = true;
+      this.mark();
       return;
     }
     this.confirmingSkipAll = false;
     this.tutorialService.skipAllTutorials();
+    this.mark();
   }
 
   cancelSkipAll(): void {
     this.confirmingSkipAll = false;
+    this.mark();
   }
 
   get canGoPrevious(): boolean {
@@ -321,7 +342,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private watchDom(): void {
     if (this.domObserver || typeof MutationObserver === 'undefined') return;
     // childList only: updateHighlight toggles a class (an attribute change), which must not retrigger this.
-    this.domObserver = new MutationObserver(() => { this.refreshModalSeen(); this.syncWithDom(); });
+    this.domObserver = new MutationObserver(() => { this.refreshModalSeen(); this.syncWithDom(); this.mark(); });
     this.refreshModalSeen();
     this.domObserver.observe(document.body, { childList: true, subtree: true });
   }
@@ -362,7 +383,8 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       const el = step.targetElement ? document.querySelector(step.targetElement) : null;
       if (el) this.updateHighlight();
       else this.retryLookup(step, waited + TutorialOverlayComponent.RETRY_MS);
-    }, TutorialOverlayComponent.RETRY_MS);
+      this.mark();
+    },TutorialOverlayComponent.RETRY_MS);
   }
 
   /** fu-162: ring the header nav button of the page the off-page step belongs to. */
@@ -475,6 +497,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private calculateTooltipPosition(): void {
     // fu-164 (review): only the one path below that sets it draws a connector; every other path (off-page dock, early return) has none.
     this.connector = null;
+    this.mark();
     const vp = { width: window.innerWidth, height: window.innerHeight };
     // fu-138 round 4: layout size (offset*), not getBoundingClientRect, which shrinks while the card scales in.
     const measured = this.tooltipEl ? { width: this.tooltipEl.offsetWidth, height: this.tooltipEl.offsetHeight } : null;
@@ -577,6 +600,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
     this.placedWithDefaultSize = !measured || measured.width === 0;
     // fu-155: only a placement made with the card's real size may be shown.
     this.tooltipReady = !this.placedWithDefaultSize;
+    this.mark();
     // fu-154: a card that exists but has no width is hidden (host display:none below 900px): re-place once, not in a
     // loop; the window resize that shows it again places it.
     if (!measured || (measured.width === 0 && !this.replacing)) this.scheduleMeasure();
@@ -589,6 +613,7 @@ export class TutorialOverlayComponent implements OnInit, OnDestroy {
       if (this.tooltipEl && this.currentStep) {
         this.replacing = true;
         try { this.calculateTooltipPosition(); } finally { this.replacing = false; }
+        this.mark();
       }
     }, 0);
   }
