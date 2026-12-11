@@ -5575,7 +5575,7 @@
       "title": "UI polish from the w52 walk (MED 3): the defeat column is a tall empty box holding one \"You lose\" line",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-222.md", "docs/audit/2026-12/shots/fu-222-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-220"],
-      "notes": "Approved by Jarvis (w54, after fu-220; split from fu-221 by dec_ed5a407f). Layout only: shrink the column or share the space; no new defeat summary or new text. Walk + critique at 1366/1920."
+      "notes": "Approved by Jarvis dec_a08c6e1f (w54, after fu-220; split from fu-221 by dec_ed5a407f). Layout only: shrink the column or share the space; no new defeat summary or new text. Walk + critique at 1366/1920."
     },
     {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
