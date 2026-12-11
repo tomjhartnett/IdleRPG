@@ -47,6 +47,21 @@ describe('TooltipComponent', () => {
     expect(component.wornItem).toBeUndefined();
   });
 
+  it('re-renders under OnPush when the worn item changes through the service', () => {
+    const gen = TestBed.inject(ItemGeneratorService);
+    const players = TestBed.inject(PlayerManagementService);
+    const worn = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+    const other = gen.generateSetItem(5, 'berserker_rage', "Berserker's Rage", 'Head', 'Mythic');
+    players.playerSet.slots.delete(other.slot);
+    component.item = other;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Slot is empty');
+    players.playerSet.slots.set(other.slot, worn);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('vs equipped: ' + worn.name);
+    expect(fixture.nativeElement.textContent).not.toContain('Slot is empty');
+  });
+
   describe('computeTooltipPosition', () => {
     for (const [w, h] of [[1366, 768], [1280, 720], [400, 800]]) {
       it('keeps a 250x320 box inside ' + w + 'x' + h + ' at every corner', () => {
