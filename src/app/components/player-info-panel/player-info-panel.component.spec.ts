@@ -22,6 +22,13 @@ class StubTooltipComponent { @Input() item: any; @Input() showPercents: any; @In
 })
 class HostComponent { item: Item | null = null; }
 
+@Component({
+    template: '<app-player-info-panel [rewardItem]="null" [rewardEquivalent]="null" [combatActive]="false" [playerCurrentHP]="hp"></app-player-info-panel>',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
+})
+class HpHostComponent { hp = 10; }
+
 describe('PlayerInfoPanelComponent hover tooltip', () => {
   let fixture: ComponentFixture<PlayerInfoPanelComponent>;
   let c: PlayerInfoPanelComponent;
@@ -30,7 +37,7 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PlayerInfoPanelComponent, StubTooltipComponent, HostComponent, CompactNumberPipe, RarityColorPipe, RarityLabelPipe],
+      declarations: [PlayerInfoPanelComponent, StubTooltipComponent, HostComponent, HpHostComponent, CompactNumberPipe, RarityColorPipe, RarityLabelPipe],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
     const gen = TestBed.inject(ItemGeneratorService);
@@ -197,6 +204,19 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
       hover();
       moveMouse();
       expect(tooltip()).not.toBeNull();
+    });
+  });
+
+  describe('defeat message (fu-213)', () => {
+    it('shows the auto-restart text once HP drops to 0', () => {
+      const host = TestBed.createComponent(HpHostComponent);
+      host.componentInstance.hp = 10;
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('.loss-message')).toBeNull();
+      host.componentInstance.hp = 0;
+      host.detectChanges();
+      const msg = host.nativeElement.querySelector('.loss-message') as HTMLElement;
+      expect(msg.textContent!.trim()).toBe('You lose! The next fight starts on its own after a short recovery.');
     });
   });
 
