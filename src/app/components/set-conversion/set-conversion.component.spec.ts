@@ -154,6 +154,16 @@ describe('SetConversionComponent', () => {
     });
   });
 
+  describe('OnPush refresh', () => {
+    it('redraws the token count when it changes through the service', () => {
+      const el: HTMLElement = fixture.nativeElement;
+      expect(el.textContent).toContain('Tokens 100');
+      Object.defineProperty(playerService, 'setTokens', { get: () => 42, configurable: true });
+      fixture.detectChanges();
+      expect(el.textContent).toContain('Tokens 42');
+    });
+  });
+
   describe('keyboard on set headers', () => {
     ['Enter', ' '].forEach(key => {
       it((key === ' ' ? 'Space' : key) + ' on a set header toggles it', () => {

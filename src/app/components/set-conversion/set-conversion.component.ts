@@ -1,5 +1,6 @@
 import { trackById, trackByValue, trackByIndex, stableList } from '../track-by';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import { assetUrl } from '../../data/art';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
@@ -13,10 +14,10 @@ import { random } from '../../utils/rng';
     selector: 'app-set-conversion',
     templateUrl: './set-conversion.component.html',
     styleUrls: ['./set-conversion.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class SetConversionComponent {
+export class SetConversionComponent implements OnInit, OnDestroy, DoCheck {
   readonly trackById = trackById;
   readonly trackByValue = trackByValue;
   readonly trackByIndex = trackByIndex;
@@ -26,12 +27,55 @@ export class SetConversionComponent {
   constructor(
     public playerService: PlayerManagementService,
     private itemGenerator: ItemGeneratorService,
-    private mastery: SetMasteryService
+    private mastery: SetMasteryService,
+    private cdr: ChangeDetectorRef
   ) { }
 
+  private lastSignature = '';
+  private refreshSub?: Subscription;
+
+  /**
+   * Tokens, the vault, worn gear and set mastery are changed by services with no stream (boss drops,
+   * loot upgrades, the inventory), so a 250 ms timer and ngDoCheck compare a signature of what the
+   * template shows and redraw when it moves. Click actions here mark the view through the event.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const parts: string[] = [String(this.playerService.setTokens)];
+    const sets = this.playerService.setVault?.sets ?? {};
+    for (const setId of Object.keys(sets)) {
+      for (const slot of Object.keys(sets[setId])) {
+        const it = sets[setId][slot] as Item | null | undefined;
+        if (it) parts.push(`${setId}:${slot}:${it.name}:${it.level}`);
+      }
+    }
+    this.playerService.player?.inventorySet?.slots?.forEach((item, slot) => parts.push(`${slot}=${item?.name}:${item?.level}:${item?.setId}`));
+    for (const set of this.availableSets) {
+      const m = this.mastery?.get?.(set.id);
+      if (m) parts.push(`m${set.id}:${m.level}:${m.xp}`);
+    }
+    const sig = parts.join(',');
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+    }
+  }
 
   /** Page tab: the collection or the Set Item Vault (swap workflow). */
-  tab: 'collection' | 'vault' = 'collection';
+  private _tab: 'collection' | 'vault' = 'collection';
+  get tab(): 'collection' | 'vault' { return this._tab; }
+  set tab(v: 'collection' | 'vault') { this._tab = v; this.cdr.markForCheck(); }
   /** Set ids whose tiles are open; the rest show only their header. */
   private expanded = new Set<string>();
   readonly dropHint = 'Drops from set bosses (every 25 levels) or roll for it';
@@ -39,10 +83,11 @@ export class SetConversionComponent {
   isExpanded(setId: string): boolean { return this.expanded.has(setId); }
   toggleSet(setId: string): void {
     if (!this.expanded.delete(setId)) this.expanded.add(setId);
+    this.cdr.markForCheck();
   }
 
-  expandAll(): void { this.availableSets.forEach(s => this.expanded.add(s.id)); }
-  collapseAll(): void { this.expanded.clear(); }
+  expandAll(): void { this.availableSets.forEach(s => this.expanded.add(s.id)); this.cdr.markForCheck(); }
+  collapseAll(): void { this.expanded.clear(); this.cdr.markForCheck(); }
 
   /** First bonus tier not yet active for the set, or null when all are on. */
   nextBonus(setId: string): { description: string; isActive: boolean; pieces: number } | null {
@@ -55,6 +100,7 @@ export class SetConversionComponent {
   /** Open the rolled set and scroll to it. */
   jumpToSet(setId: string): void {
     this.expanded.add(setId);
+    this.cdr.markForCheck();
     setTimeout(() => document.getElementById('set-' + setId)?.scrollIntoView({ block: 'start' }));
   }
 
@@ -154,7 +200,9 @@ export class SetConversionComponent {
   /** Token cost of one roll (single constant in set-vault.model). */
   readonly rollCost = SET_ROLL_COST;
   /** What the last roll produced, shown as a result line. */
-  lastRoll: { setId: string; name: string; setName: string; slot: string; imagePath: string; ancient: boolean } | null = null;
+  private _lastRoll: { setId: string; name: string; setName: string; slot: string; imagePath: string; ancient: boolean } | null = null;
+  get lastRoll(): { setId: string; name: string; setName: string; slot: string; imagePath: string; ancient: boolean } | null { return this._lastRoll; }
+  set lastRoll(v: { setId: string; name: string; setName: string; slot: string; imagePath: string; ancient: boolean } | null) { this._lastRoll = v; this.cdr.markForCheck(); }
 
   /** Set pieces the player does not own yet (vault or worn). */
   getUnownedPieces(): UnownedSetPiece[] {
@@ -215,7 +263,7 @@ export class SetConversionComponent {
     if (itemToEquip) {
       this.playerService.player.inventorySet.addItem(itemToEquip);
       this.playerService.updateAllBonuses();
-      console.log(`⚔️ Equipped ${itemToEquip.name}`);
+      this.cdr.markForCheck();
     }
   }
 
