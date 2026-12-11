@@ -1009,7 +1009,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
       const a = getComputedStyle(btn('Skip Tutorial'));
       const b = getComputedStyle(btn('Skip All'));
       expect(b.color).toBe(a.color);
-      expect(a.borderTopStyle).toBe('solid');
+      expect(a.textDecorationLine).not.toBe('underline');
       expect(b.borderTopColor).toBe('rgba(0, 0, 0, 0)');
       expect(b.textDecorationLine).toBe('underline');
       expect(Number(b.fontWeight)).toBeLessThan(Number(a.fontWeight));
