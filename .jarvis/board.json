@@ -520,6 +520,12 @@
       "goalId": "g-backlog-dec",
       "index": 60,
       "status": "planned"
+    },
+    {
+      "id": "w60",
+      "goalId": "g-backlog-dec",
+      "index": 61,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5824,24 +5830,24 @@
       "notes": "Approved dec_a32dbe34 (w58). Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
     },
     {
-      "id": "fu-255", "waveId": "w58", "goalId": "g-backlog-dec",
+      "id": "fu-255", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Production build: combat-display CSS is also over the 8 kB style budget (by about 609 bytes)",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-255.md", "docs/audit/2026-12/shots/fu-255-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
-      "notes": "Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
+      "status": "approved", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved (w59; code now, merge into wave/w59). Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
     },
     {
-      "id": "fu-254", "waveId": "w58", "goalId": "g-backlog-dec",
+      "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255"],
       "notes": "Approved (w58, after fu-253). Owner inb_4e2a2ca6: ng build in the gate. npm script gate = ng lint && ng test --watch=false && ng build. Jarvis sets gate command to npm run gate once w58 is on master: say so in wave-done."
     },
     {
-      "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
+      "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-244"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
       "notes": "Approved dec_0ab4f4e1 (w59). Owner inb_7be64feb (w56 MED 1). Tall screens only; 1366 unchanged. Walk 1920+1366 + UI/UX critique on a parked branch; record float positions, no jump mid-fight; checks in handoff before w59 gate."
     },
     {
