@@ -513,7 +513,7 @@
       "id": "w58",
       "goalId": "g-backlog-dec",
       "index": 59,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w59",
@@ -5750,8 +5750,8 @@
       "id": "fu-242", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Silent-catch audit: list every empty catch and say whether it hides errors",
       "owns": ["docs/audit/2026-12/CATCH.md", "docs/handoffs/fu-242.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 20, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. DEV_REVIEW section 5. Docs only; fixes come back as proposals."
+      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. DEV_REVIEW section 5. Docs only; fixes come back as proposals. Lane: slot-4, branch w58/fu-242 from wave/w57."
     },
     {
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
