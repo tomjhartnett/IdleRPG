@@ -285,4 +285,22 @@ describe('PrestigePageComponent', () => {
       expect(mockPrestigeService.chooseOption).not.toHaveBeenCalled();
     });
   });
+
+  describe('option hint text (fu-214)', () => {
+    const hints = (selected: any[]) => {
+      const p = path({ tierIndex: 1, selectedOptions: selected, tiers: [[{ id: 'o1', name: 'O1', description: '' }, { id: 'o2', name: 'O2', description: '' }], [], []] });
+      mockPrestigeService.getPaths.and.returnValue([p] as any);
+      mockPrestigeService.getCurrentPath.and.returnValue(p as any);
+      fixture.detectChanges();
+      return Array.from(fixture.nativeElement.querySelectorAll('.option .option-state') as NodeListOf<HTMLElement>).map(e => e.textContent!.replace(/\s+/g, ' ').trim());
+    };
+
+    it('says "Click to choose" on every option while none is chosen', () => {
+      expect(hints([undefined])).toEqual(['Click to choose', 'Click to choose']);
+    });
+
+    it('says "Active" on the chosen option and "Not active. Click to switch" on the other', () => {
+      expect(hints(['o1'])).toEqual(['✓ Active', 'Not active. Click to switch']);
+    });
+  });
 });
