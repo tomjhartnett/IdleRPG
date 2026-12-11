@@ -45,11 +45,12 @@
 
 app-combat-display { display: block; min-width: 0; }
 
-.encounter-region { position: relative; min-height: 0; min-width: 0; overflow-y: auto; }
+.encounter-region { position: relative; min-height: 0; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; }
 /* Fixed box (height, not min-height) so the panel never follows its content; the region scrolls overflow. */
-.encounter-region app-encounter-panel { display: block; height: 100%; }
-/* fu-210 r2: the wall advisor flows below the encounter panel inside the scrolling region; it never overlays the panel. */
-.advisor-overlay { display: block; max-width: 460px; }
+.encounter-region app-encounter-panel { display: block; height: 100%; flex: none; }
+/* fu-210 r2: the wall advisor is a normal flex item ordered ABOVE the encounter panel, so it is the first thing in the
+   scrolling region (visible without scrolling) and never overlays the Risk Policy / Enemy Level panel. */
+.advisor-overlay { display: block; order: -1; flex: none; max-width: 460px; }
 
 /* Narrow screens: stack and let the page scroll */
 @media (max-width: 1100px) {
