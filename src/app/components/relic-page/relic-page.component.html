@@ -47,6 +47,7 @@
             (keydown.enter)="onEquip(relic)"
             (keydown.space)="$event.preventDefault(); onEquip(relic)">
           <div class="state-badge" data-testid="relic-state">{{ stateLabel(relic) }}</div>
+          @if (isEquipped(relic)) { <div class="unequip-hint">Click to unequip</div> }
           @if (iconFor(relic.id); as src) {
             <img class="relic-icon" [src]="src" [alt]="relic.name + ' icon'" width="48" height="48">
           }
