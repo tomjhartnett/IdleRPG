@@ -54,6 +54,14 @@ describe('LootFeedComponent', () => {
     expect(rows[0].querySelector('.feed-name').style.color).toContain('rarity-rare');
   });
 
+  it('falls back to the common colour for an entry with no rarity (fu-228)', () => {
+    const bad = entry({ item: { name: 'Ghost', level: 1, slot: 'Head', iconPath: '' } as any });
+    entries$.next([bad]);
+    expect(() => fixture.detectChanges()).not.toThrow();
+    expect(fixture.componentInstance.color(bad)).toBe('var(--rarity-common)');
+    expect(fixture.componentInstance.color(entry({ item: { ...entry().item, setId: 's1' } }))).toBe('var(--rarity-set)');
+  });
+
   it('labels every outcome', () => {
     const c = fixture.componentInstance;
     expect(['equipped', 'discarded', 'absorbed', 'vaulted', 'pending'].map(o => c.label(o as any)))

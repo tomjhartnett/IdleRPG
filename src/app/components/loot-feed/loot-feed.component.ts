@@ -47,7 +47,7 @@ export class LootFeedComponent implements OnDestroy {
     return OUTCOME_LABELS[o];
   }
   color(e: LootFeedEntry): string {
-    return e.item.setId ? 'var(--rarity-set)' : `var(--rarity-${e.item.rarity.toLowerCase()})`;
+    return e.item.setId ? 'var(--rarity-set)' : `var(--rarity-${(e.item.rarity || 'Common').toLowerCase()})`;
   }
   delta(e: LootFeedEntry): string {
     const d = e.upgradeDelta;
