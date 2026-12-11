@@ -5448,8 +5448,8 @@
       "id": "fu-207", "waveId": "w50", "goalId": "g-backlog-dec",
       "title": "UI polish from the w48 walk critique (MED findings): chip still cut at 1366, cramped loot badge, relic grid and Paragon clipped at 1366, unequip hint, menu caption",
       "owns": ["src/app/components/next-goal/next-goal.component.ts", "src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/relic-page/relic-page.component.html", "src/app/components/relic-page/relic-page.component.css", "src/app/components/prestige-page/prestige-page.component.css", "src/app/components/main-menu/main-menu.component.css", "docs/handoffs/fu-207.md", "docs/handoffs/fu-207-walk.md", "src/app/components/relic-page/relic-page.component.spec.ts", "src/app/components/relic-page/relic-page.component.ts", "docs/handoffs/fu-212.md", "docs/audit/2026-12/shots/fu-207-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false,
-      "notes": "Approved dec_446d70e4 (w50). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk): HIGH 0, MED 14, LOW 19. Shots 1366+1920, hidden, muted. Second MED follow-up (defeat banner, tutorial card, Skip links) proposed as fu-208. Hosts the w50 walk + critique on parked branch w50/fu-207-walk (fu-207-walk.md, shots fu-207-walk-*)."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 50, "gated": false,
+      "notes": "Approved dec_446d70e4 (w50). From docs/handoffs/fu-183-walk.md (parked w48/fu-183-walk). Shots 1366+1920, hidden, muted. Hosts the w50 walk + critique on parked branch w50/fu-207-walk (fu-207-walk.md, shots fu-207-walk-*). Merged 2754638; r2 (fu-212 folded, relic unequip specs) merged c17568d; check/w50-all2 lint clean, 42/42."
     },
     {
       "id": "fu-208", "waveId": "w50", "goalId": "g-backlog-dec",
@@ -5469,8 +5469,8 @@
       "id": "fu-210", "waveId": "w50", "goalId": "g-backlog-dec",
       "title": "UI polish from the w49 walk critique (MED): the \"Stuck on level N?\" advice card covers the right end of the Risk Policy / Enemy Level panel at 1920",
       "owns": ["src/app/components/wall-advisor/wall-advisor.component.css", "src/app/components/wall-advisor/wall-advisor.component.html", "src/app/components/wall-advisor/wall-advisor.component.spec.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-210.md", "docs/handoffs/fu-211.md", "docs/audit/2026-12/shots/fu-210-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_05e6fccc (w50). From docs/handoffs/fu-203-walk.md (parked w49/fu-203-walk), shot fu-203-walk-11-defeat-1920. Shots 1366+1920, hidden, muted."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_05e6fccc (w50). From docs/handoffs/fu-203-walk.md (parked w49/fu-203-walk). Merged ec112a8; r2 (fu-211 folded: overlay rules removed, advisor ordered above the panel) merged 4506dbe; look PASS at 1366 and 1920 (shots fu-210-r2-*); 42/42."
     },
     {
       "id": "fu-211", "waveId": "w50", "goalId": "g-backlog-dec",
@@ -5502,10 +5502,10 @@
     },
     {
       "id": "w50-all-check", "waveId": "w50", "goalId": "g-backlog-dec",
-      "title": "Scratch check branch check/w50-all (parked, kept, not merged)",
+      "title": "Scratch check branches check/w50-all and check/w50-all2 (parked, kept, not merged)",
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 1, "gated": false,
-      "notes": "Branch check/w50-all is parked, kept and not merged: a scratch merge of fu-207..fu-210 for one lint + spec run (lint clean; 1 FAILED / 223 SUCCESS, the fu-208 Skip-link spec, fixed in round 2). Deleting it needs the owner."
+      "notes": "Branch check/w50-all is parked, kept and not merged: a scratch merge of fu-207..fu-210 for one lint + spec run (lint clean; 1 FAILED / 223 SUCCESS, the fu-208 Skip-link spec, fixed in round 2). check/w50-all2 (d7eea7e), same rule: wave/w50 + both r2 lanes; lint clean, relic/wall-advisor/combat-page 42/42. Deleting either needs the owner."
     },
     {
       "id": "w50-walk", "waveId": "w50", "goalId": "g-backlog-dec",
