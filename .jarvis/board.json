@@ -5750,8 +5750,8 @@
       "id": "fu-242", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Silent-catch audit: list every empty catch and say whether it hides errors",
       "owns": ["docs/audit/2026-12/CATCH.md", "docs/handoffs/fu-242.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 20, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. DEV_REVIEW section 5. Docs only; fixes come back as proposals. Lane done: w58/fu-242 at f916c0b (CATCH.md: 7 hide errors, 10 unclear); proposals fu-247..fu-250. Merge into wave/w58 once cut."
+      "status": "done", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. DEV_REVIEW section 5. Docs only; fixes come back as proposals. Lane done: w58/fu-242 at f916c0b (CATCH.md: 7 hide errors, 10 unclear); proposals fu-247..fu-250. Merged into wave/w58 (95672bb)."
     },
     {
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5792,8 +5792,8 @@
       "id": "fu-248", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Optional services: use Angular's optional lookup instead of try/catch that hides real errors",
       "owns": ["src/app/services/prestige.service.ts", "src/app/services/prestige.service.spec.ts", "src/app/services/relic-manager.service.ts", "src/app/services/relic-manager.service.spec.ts", "src/app/services/set-mastery.service.ts", "src/app/services/set-mastery.service.spec.ts", "src/app/services/item-filter.service.ts", "src/app/services/item-filter.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "docs/handoffs/fu-248.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_bca21f14 (w58). From the fu-242 audit (CATCH.md proposal 2): prestige:207, relic-manager:59, set-mastery:50, item-filter:56, tutorial:431."
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_bca21f14 (w58). Lane w58/fu-248 16dcd08 (lint clean; tests + bite pending a check lane). From the fu-242 audit (CATCH.md proposal 2): prestige:207, relic-manager:59, set-mastery:50, item-filter:56, tutorial:431."
     },
     {
       "id": "fu-249", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5813,7 +5813,7 @@
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "UI polish from the w56 walk (2 MEDs): large empty area under the Risk panel at 1920; combat log older lines low contrast and bottom-anchored with a blank top",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-233.md", "docs/audit/2026-12/shots/fu-233-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
       "notes": "Approved dec_85b1f822 (w58, after fu-232: shares combat-page css). w56 walk MED 1 and MED 3 (parked w56/fu-231-walk f5d3118). CSS only; keep every w51-w56 fix. Flow walk at 1920 plus UI/UX critique; check results in fu-233.md before merge."
     },
     {
