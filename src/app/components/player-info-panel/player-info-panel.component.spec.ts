@@ -5,6 +5,7 @@ import { PlayerInfoPanelComponent } from './player-info-panel.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { RarityColorPipe, RarityLabelPipe } from '../../pipes/rarity.pipes';
 import { ItemGeneratorService } from '../../services/item-generator.service';
+import { LootFeedService } from '../../services/loot-feed.service';
 import { DefensiveItem, Item, Weapon } from '../../models/item.model';
 
 @Component({
@@ -189,6 +190,16 @@ describe('PlayerInfoPanelComponent hover tooltip', () => {
       hover();
       moveMouse();
       expect(tooltip()).not.toBeNull();
+    });
+  });
+
+  describe('OnPush redraw (fu-194)', () => {
+    it('redraws when the loot feed settles the prize (auto-handled label)', () => {
+      expect(fixture.nativeElement.textContent).not.toContain('Auto-handled');
+      const feed = TestBed.inject(LootFeedService) as any;
+      feed.entries.next([{ item: { name: a.name, level: a.level, rarity: 'Common' }, outcome: 'equipped', jackpot: false, at: 0 }]);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('Auto-handled');
     });
   });
 });
