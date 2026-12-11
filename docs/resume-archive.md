@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w44..w47 on master (f5b7175); wave/w48 running; 2026-12-10. (older)
+
+- **Main: master = f5b7175** after fast_forwards w44 f83b543 (gate b68937f7 EXIT 0 at 435d6ab), w45 de97e4b (gate 0de587f2 EXIT 0 at b011998), w46 e6cc2c5 (gate cf346f4d EXIT 0 at 806a599), w47 f5b7175 (gate c928fa23 EXIT 0 at 236b40d), all pushed by the station.
+- **wave/w47:** fu-182 ffda9b7 (filter rows, toasts, x10 reason, chip wrap, prestige contrast), fu-181 85062ce (skills 250 ms timer kept after a browser check; smithing preview key; plain-object items; relic spec), walk 236b40d. Review rev_98a0440afa51 pass, score 79 (findings 3-4 -> fu-183).
+- **wave/w48 then:** fu-183..fu-190 code committed on lane branches, combined in check/w48-all.
+
 ## wave/w46 gated, ready to merge (fu-170..fu-180); w44 and w45 still wait on their merges; w47 next (fu-181, fu-182); 2026-12-10. (older)
 
 - **Main: master = 5065acf** (w43). w44 head f83b543 (gate b68937f7 EXIT 0 at 435d6ab); w45 head de97e4b (gate 0de587f2 EXIT 0 at b011998).
