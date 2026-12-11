@@ -248,6 +248,14 @@
   border: 1px solid var(--border-color);
 }
 
+/* fu-208: Skip All turns off every tutorial, so it is drawn as a quiet underlined link: no border, lighter weight.
+   Colour stays --text-secondary (same contrast as Skip Tutorial, at least 4.5:1 on the card). */
+.tooltip-actions button.btn-skip-all {
+  border-color: transparent;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
 .btn-skip:hover {
   background: var(--bg-secondary);
   color: var(--text-primary);
@@ -278,6 +286,24 @@ kbd {
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* fu-208: at laptop widths the 460px card covered the prize area its step points at; a narrower, tighter card leaves it visible. */
+@media (min-width: 769px) and (max-width: 1500px) {
+  .tutorial-tooltip {
+    width: min(340px, calc(100vw - 16px));
+    max-width: min(340px, calc(100vw - 16px));
+    min-width: min(300px, calc(100vw - 16px));
+    padding: 10px var(--spacing-md);
+  }
+  .tutorial-tooltip .tooltip-content p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .tooltip-actions button {
+    padding: var(--spacing-xs) 8px;
+    font-size: 13px;
+  }
 }
 
 /* Mobile responsive */
