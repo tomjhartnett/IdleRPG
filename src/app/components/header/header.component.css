@@ -173,6 +173,8 @@
 .header-container .player-summary, .header-container .menu-button, .header-container .settings-wrap { flex: 0 0 auto; }
 .header-container .icon-buttons.active, .header-container .icon-buttons.active:hover { transform: none; }
 .header-container .journal-badge, .header-container .loot-badge { position: absolute; pointer-events: none; top: -4px; right: -4px; }
+/* fu-186: the loot pill sits inside the tab (inset) so the header edge never clips it. */
+.header-container .loot-badge { top: 2px; right: 2px; }
 .settings-popover { top: 52px; }
 /* Q-17: labels stay visible down to laptop widths (compact padding); icon-only only below 1100px. */
 @media (max-width: 1599px) {
