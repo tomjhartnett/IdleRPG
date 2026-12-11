@@ -1,9 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { PlayerBestiaryComponent } from './player-bestiary.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { ALL_ZONES } from '../../engine/zones';
+
+@Component({
+  selector: 'app-bestiary-host',
+  template: '<app-player-bestiary></app-player-bestiary>',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class HostComponent {}
 
 describe('PlayerBestiaryComponent', () => {
   let fixture: ComponentFixture<PlayerBestiaryComponent>;
@@ -81,14 +89,26 @@ describe('PlayerBestiaryComponent', () => {
   });
 
   it('redraws when kills change through the service (OnPush stale check)', () => {
+    // Eager host: host.detectChanges() refreshes only the host, so the OnPush child redraws
+    // only if its own ngDoCheck signature compare calls markForCheck.
     const kills: Record<string, number> = { 'Timber Wolf': 3 };
-    setup(1, [], kills);
-    pmsRef.creatureKills = kills;
-    fixture.detectChanges();
-    expect(root().querySelector('[data-creature="Timber Wolf"]')!.textContent).toContain('3 kills');
+    const pms: any = { bestiary: {}, bestiaryKillCount: 0, highestMonsterLevelKilled: 0, player: { level: 1 }, creatureKills: kills, getCreatureKills: (n: string) => kills[n] ?? 0 };
+    const cms: any = { bossFirstClears: [], bossesClearedThisRun: [] };
+    TestBed.configureTestingModule({
+      declarations: [PlayerBestiaryComponent, HostComponent],
+      providers: [
+        { provide: PlayerManagementService, useValue: pms },
+        { provide: CombatManagerService, useValue: cms }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    const host = TestBed.createComponent(HostComponent);
+    host.detectChanges();
+    const el = host.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-creature="Timber Wolf"]')!.textContent).toContain('3 kills');
     kills['Timber Wolf'] = 7;
-    fixture.detectChanges();
-    expect(root().querySelector('[data-creature="Timber Wolf"]')!.textContent).toContain('7 kills');
+    host.detectChanges();
+    expect(el.querySelector('[data-creature="Timber Wolf"]')!.textContent).toContain('7 kills');
   });
 
   it('opens a detail panel and gives portraits alt text', () => {
