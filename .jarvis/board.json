@@ -429,7 +429,7 @@
       "id": "w49",
       "goalId": "g-backlog-dec",
       "index": 50,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5389,6 +5389,13 @@
       "status": "approved", "proposedBy": "pm", "tags": ["perf", "gate"], "estimateMin": 20, "gated": false,
       "after": ["fu-187", "fu-188", "fu-191", "fu-192", "fu-193", "fu-194", "fu-195", "fu-196", "fu-197", "fu-198", "fu-199", "fu-200", "fu-201", "fu-202"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). Config only: components still Eager on purpose are listed in eslint.config.js. Warn, not error."
+    },
+    {
+      "id": "fu-206", "waveId": "w49", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w48 review: 3 minor findings (tutorial-overlay comma spacing, relic-page spec for unequip, a misplaced doc comment in the tutorial-overlay spec)",
+      "owns": ["src/app/components/tutorial-overlay/tutorial-overlay.component.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "src/app/components/relic-page/relic-page.component.spec.ts", "docs/handoffs/fu-206.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_9752a8e7. Review rev_38ab6c450508 findings 1-3."
     }
   ]
 }
