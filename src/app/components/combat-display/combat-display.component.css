@@ -1,17 +1,7 @@
-/* Compact combat card like master: player | log (middle) | monster, then the item filter.
-   Heights are fixed so nothing moves between fighting, won, awaitingLoot, recovering and idle: rows 242px (panel) + 112px (filter);
-   from 900px high 280px + 150px; auto rows up to 1100px wide. While the gate banner shows (769px up) row 1 grows by 38px and the panel moves down with it.
-   Banners, the loot reveal, the gate banner and the recovery overlay are absolute overlays. */
-.combat-display-container {
-  position: relative;
-  display: grid;
-  grid-template-rows: 242px auto; /* fu-216: row 2 fits the filter (was minmax(112px, auto), left an empty band under it) */
-  gap: var(--spacing-sm);
-  min-width: 0;
-}
+/* Combat card: player | log | monster, then the item filter. Heights are fixed (242+112, from 900px high 280+150) so nothing moves between phases; banners, loot reveal and recovery overlay are absolute. */
+.combat-display-container { position: relative; display: grid; grid-template-rows: 242px auto; gap: var(--spacing-sm); min-width: 0; } /* fu-216 */
 
-/* Below 769px: anchored to the container bottom (fu-82, AUD-S2: sits above the filter row, over the log), so it hides neither the priority controls nor the name heads.
-   From 769px up the min-width: 769px block at the end moves it to the top of the panel row (and below the gate banner when that shows). */
+/* fu-82: below 769px the banner sits above the filter row; from 769px see the block at the end. */
 .fx-banner { position: absolute; bottom: 96px; left: 0; right: 0; z-index: 10; pointer-events: none; }
 
 .gate-banner {
@@ -39,174 +29,116 @@
 }
 
 .combat-section {
-  position: relative;
-  min-width: 0;
-  box-sizing: border-box;
-  text-align: center;
+  position: relative; min-width: 0; box-sizing: border-box; text-align: center;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
   padding: var(--spacing-sm);
   box-shadow: var(--shadow-md);
 }
-/* Skill bar slot: always reserved (34px), so equipping skills (late features) never grows the card */
 .skill-slot { height: 34px; width: 100%; flex: none; overflow: hidden; }
-.player-section, .monster-section { overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.player-section, .monster-section, .section-head, .recovering-overlay, .loot-reveal { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.player-section, .monster-section, .section-head, .loot-reveal, .log-section { overflow: hidden; }
+.monster-section.boss { border: 2px solid var(--danger); box-shadow: 0 0 16px rgba(239, 68, 68, 0.5); }
 
-.monster-section.boss {
-  border: 2px solid var(--danger);
-  box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
-}
-
-/* Name block: always two lines tall so long names never move the portrait */
-.section-head {
-  height: 40px; width: 100%; flex: none;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  overflow: hidden;
-}
+.section-head { height: 40px; width: 100%; flex: none; }
 .name {
-  max-width: 100%;
-  font-size: 15px; line-height: 1.25; font-weight: bold;
-  color: var(--accent);
+  max-width: 100%; font-size: 15px; line-height: 1.25; font-weight: bold; color: var(--accent);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word;
 }
 .hero-title { font-size: 12px; line-height: 1.2; color: var(--accent-light); font-style: italic; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player-section .section-head .name { -webkit-line-clamp: 1; }
-/* fu-224: long monster names ("Frostbitten Crystal Golem of Light") were cut with an ellipsis after two lines at 1366; 13px on a 13px line fits three lines in the 40px head, so the full name shows and the portrait stays put. */
-.monster-section .section-head .name { font-size: 13px; line-height: 13px; -webkit-line-clamp: 3; }
+.monster-section .section-head .name { font-size: 13px; line-height: 13px; -webkit-line-clamp: 3; } /* fu-224: three lines fit the 40px head */
 
 .boss-plate {
-  display: inline-flex; align-items: center; gap: 4px;
-  max-width: 100%; box-sizing: border-box;
-  padding: 2px 8px;
-  font-size: 13px; line-height: 1.2; font-weight: 800;
-  color: #fff;
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%; box-sizing: border-box;
+  padding: 2px 8px; font-size: 13px; line-height: 1.2; font-weight: 800; color: #fff;
   background: linear-gradient(90deg, #7f1d1d, var(--danger), #7f1d1d);
   border-radius: var(--border-radius-sm);
   overflow: hidden;
 }
 .boss-plate img { width: 18px; height: 18px; flex: none; object-fit: contain; }
 
-/* Portraits: 100x100 like master, fully visible (contain), rarity frame around them */
-app-floating-text { flex: none; margin-top: 4px; }
+app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content: center; }
 .portrait {
-  display: block;
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  border: 3px solid var(--border-color);
-  border-radius: var(--border-radius);
-  box-sizing: border-box;
+  display: block; width: 100px; height: 100px; object-fit: contain;
+  border: 3px solid var(--border-color); border-radius: var(--border-radius); box-sizing: border-box;
   background: var(--bg-tertiary);
 }
 .player-section .portrait { border-color: var(--primary-light); }
-/* fu-221: floating damage numbers no longer start 45% down the portrait. The gutters beside a portrait are only ~22px at 1366 so beside is not an option; sizes drop to 18/22px so "946.7K!" stays inside the 144px card.
-   fu-221 r2 (round 1 rose above the frame and covered the name): the numbers start just under the portrait frame (over the HP bar) and drift down, so they never cross a portrait or a name above it. */
+/* fu-221: floats start under the portrait frame and drift down; fu-231: only the newest float per portrait shows. */
 :host ::ng-deep app-floating-text .fx-wrap .float { top: 100%; margin-top: 0; line-height: 1; font-size: 18px; animation-name: fu221-float-down; animation-duration: 0.3s; }
 :host ::ng-deep app-floating-text .fx-wrap .float.float-crit { font-size: 22px; }
-/* fu-231: at speed 2 two numbers shared the 24px gap; only the newest per portrait is shown, the older one is hidden at once so each number is readable. */
 :host ::ng-deep app-floating-text .fx-wrap .float:not(:last-child) { visibility: hidden; }
 @keyframes fu221-float-down { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, 2px); display: none; } }
 
-.bar-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; /* fu-224 r3: the floats live in this gap (18px) so they never cross bar text */ width: 100%; flex: none; }
+.bar-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; width: 100%; flex: none; } /* fu-224: floats live in the 24px gap */
 .mana-bar, .health-bar {
-  background: var(--bg-tertiary);
-  height: 18px;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--border-radius-sm);
-  border: 1px solid var(--border-color);
-  box-sizing: border-box;
+  background: var(--bg-tertiary); height: 18px; width: 100%; position: relative; overflow: hidden;
+  border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); box-sizing: border-box;
 }
 .red-bar, .blue-bar { height: 100%; width: 100%; transform-origin: left center; transition: transform 0.15s linear; will-change: transform; }
 .red-bar { background: var(--danger); }
 .blue-bar { background: var(--primary-light); }
 .status-row { height: 16px; display: flex; gap: 2px; overflow: hidden; margin-top: 2px; flex: none; }
 .status-icon { width: 16px; height: 16px; flex: none; object-fit: contain; }
-.bar-text {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000;
-}
+.bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; }
 .level-text { height: 18px; line-height: 18px; font-size: 13px; color: var(--text-secondary); }
 
-/* Combat log: fixed height, newest line pinned at the bottom, scrolls inside */
-.log-section { display: flex; flex-direction: column; overflow: hidden; }
+.log-section { display: flex; flex-direction: column; }
 .combat-log {
-  flex: 1 1 0; min-height: 0;
-  display: flex; flex-direction: column-reverse;
-  overflow-y: auto; overflow-x: hidden;
-  list-style: none; margin: 0; padding: 0;
+  flex: 1 1 0; min-height: 0; display: flex; flex-direction: column-reverse;
+  overflow-y: auto; overflow-x: hidden; list-style: none; margin: 0; padding: 0;
   text-align: left; font-size: 13px; line-height: 1.35;
 }
 .combat-log li { padding: 1px 0; color: var(--text-primary); overflow-wrap: break-word; flex: none; }
-.combat-log li.old { opacity: 0.8; } /* fu-233: was 0.55 (about 4.6:1 on the card); now about 7.7:1, still dimmer than the newest line */
+.combat-log li.old { opacity: 0.8; } /* fu-233 */
 .combat-log li.empty { color: var(--text-muted); font-style: italic; margin: auto 0; text-align: center; }
 
 .recovering-overlay {
   position: absolute; inset: 0; z-index: 5;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  /* Fully solid: the log lines behind it must not show through the text. */
-  background: #0f172a;
-  border-radius: var(--border-radius);
-  color: #f1f5f9;
-  font-weight: 700;
+  gap: 4px;
+  background: #0f172a; border-radius: var(--border-radius); color: #f1f5f9; font-weight: 700;
 }
-/* Hide the log while the overlay covers it; keyed on a class so DOM order does not matter. */
 .log-section.defeated .combat-log { visibility: hidden; }
 .recovering-overlay img { width: 48px; height: 48px; object-fit: contain; }
 .countdown { font-size: 28px; color: var(--accent-light); }
 
-/* Loot reveal floats over the top of the log column (oldest lines), never over the bars */
 .loot-reveal {
   position: absolute; top: 6px; z-index: 8;
   left: calc((100% - 16px) / 3.3 + 14px);
   width: calc((100% - 16px) * 1.3 / 3.3 - 12px);
   box-sizing: border-box;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-  padding: 3px var(--spacing-sm);
-  text-align: center;
+  padding: 3px var(--spacing-sm); text-align: center;
   background: var(--bg-card);
   border: 2px solid var(--glow, var(--border-color));
   border-radius: var(--border-radius);
   box-shadow: 0 0 18px var(--glow, transparent);
-  animation: loot-pop 0.45s ease-out;
-  pointer-events: none;
-  overflow: hidden;
+  animation: loot-pop 0.45s ease-out; pointer-events: none;
 }
 .loot-label { color: var(--text-muted); font-size: 12px; }
 .loot-name { max-width: 100%; font-size: 13px; line-height: 1.25; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+@keyframes loot-pop { 0% { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
 
-@keyframes loot-pop {
-  0% { opacity: 0; transform: scale(0.6); }
-  70% { transform: scale(1.08); }
-  100% { opacity: 1; transform: none; }
-}
-
-/* Item filter: fixed-height region under the card, scrolls inside */
 .filter-area { min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; }
 .filter-area app-item-filter { display: block; min-width: 0; max-width: 100%; }
 
-/* fu-231: on short screens (1366x768) the filter is three lines, not five: title and priority presets share the first line (order), the
-   toggles follow with tighter padding. Every control stays; "Advanced" opens full width as before. */
+/* fu-231: at 1366x768 the filter is three lines. */
 @media (max-height: 820px) {
   :host ::ng-deep .filter-area app-item-filter .container { gap: 1px 4px; padding: 2px 6px; }
-  :host ::ng-deep .filter-area app-item-filter .title { order: 0; margin-right: 2px; }
+  :host ::ng-deep .filter-area app-item-filter .title { order: 0; margin-right: 2px; font-size: 12px; }
   :host ::ng-deep .filter-area app-item-filter .presets { order: 1; gap: 2px; }
   :host ::ng-deep .filter-area app-item-filter .preset-button { padding: 0 5px; }
   :host ::ng-deep .filter-area app-item-filter .advanced:not([open]) summary { padding: 0 2px; }
-  :host ::ng-deep .filter-area app-item-filter .title { font-size: 12px; }
   :host ::ng-deep .filter-area app-item-filter .checkbox { order: 2; padding: 0 4px; line-height: 1.3; }
   :host ::ng-deep .filter-area app-item-filter .advanced { order: 1; }
   :host ::ng-deep .filter-area app-item-filter .advanced[open] { order: 3; }
 }
 
-/* Tall screens (1080p): a taller card and log, like master's 1920 layout; portraits stay 100x100 */
+/* Tall screens (1080p). fu-183, fu-216, fu-233. */
 @media (min-height: 900px) {
-  /* fu-183: row 2 min 112px like the base band (150px left ~80px empty under the filter at 1920); the gate-banner tall rows keep 150px */
-  .combat-display-container { grid-template-rows: 280px auto; } /* fu-216: was minmax(112px, auto) */
+  .combat-display-container { grid-template-rows: 280px auto; }
   .combat-container { height: 280px; }
-  /* fu-233: larger log text on tall screens, so a short log fills more of the box (8 lines left a 106px blank top at 1920); newest stays at the bottom */
   .combat-log { font-size: 15px; line-height: 1.5; }
   .combat-log li { padding: 2px 0; }
 }
@@ -219,39 +151,29 @@ app-floating-text { flex: none; margin-top: 4px; }
   .combat-container { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: auto; }
   .log-section { grid-column: 1 / -1; order: 3; height: 160px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .loot-reveal { animation: none; }
   .red-bar, .blue-bar { transition: none; }
 }
-app-floating-text { display: flex; justify-content: center; }
 
 .resume-line { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
 .skip-btn { padding: 2px 12px; font-size: 12px; cursor: pointer; }
 
-/* fu-129: from 769px up the banner is anchored to the TOP of the panel row (grid row 1, so any row height works), centred and capped to about the log column width (1.3fr of 3.3fr). The log is column-reverse (newest lines at the bottom), so the top covers only the oldest faded lines; the log column has no name head, so names, bars, portraits and the filter row stay clear. */
+/* fu-129: from 769px up the banner sits at the top of the panel row, capped to about the log column. */
 @media (min-width: 769px) {
   .fx-banner { grid-row: 1; grid-column: 1; top: 4px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 36%; }
-  /* fu-131: the gate banner (z-index 9) sits at the same top spot; when it shows, the level-up banner stacks just below it
-     (gate banner height = 24px icon + 2x4px padding + 2x1px border = 34px, from top 4px, plus a 4px gap). */
+  /* fu-131: with the gate banner (34px + 4px gap) the level-up banner stacks below it. fu-141: the panel row moves down 38px. */
   .combat-display-container:has(.gate-banner) .fx-banner { top: 42px; }
-  /* fu-141: the gate banner is wider than the log column (442px at 1366) and covered both name heads and the top of the log, so while it shows
-     the panel row moves down by 38px (34px banner + 4px gap): row 1 grows from 242px to 280px, the panel keeps its 242px. */
   .combat-display-container:has(.gate-banner) { grid-template-rows: 280px minmax(112px, auto); }
   .combat-display-container:has(.gate-banner) .combat-container { margin-top: 38px; }
-  /* fu-141 review fix: each breakpoint keeps its own row 2; tall screens 280 + 38 / 150; narrow (auto rows) lets the margin make room */
   @media (min-height: 900px) { .combat-display-container:has(.gate-banner) { grid-template-rows: 318px minmax(150px, auto); } }
   @media (max-width: 1100px) { .combat-display-container:has(.gate-banner) { grid-template-rows: auto auto; } }
-  /* fu-141: while a banner shows, the log gets a top gap = banner top (4px) + banner height + 2px clear. With the gate banner the banner starts
-     at 42px but the panel row has moved down 38px, so the same gap applies. Banner heights (measured): level-up 30px small / 40px large;
-     zone and boss (icon) 32px one line, 50px two lines at the small size (round 3 allows two lines: max-width 220px at 769-1440px; the 56px
-     gap = 4 + 50 + 2), 52px large (small = 769-1440px wide or up to 800px high). margin, not padding: a scrolled, overflowing log draws its lines
-     inside its own padding, under the banner. */
+  /* fu-141: log top gap under a banner (margin, not padding: scrolled lines draw inside padding). Zone/boss banners may wrap to two lines. */
   .combat-display-container:has(.fx-banner .banner) .combat-log { margin-top: 36px; }
   .combat-display-container:has(.fx-banner .banner-zone) .combat-log,
   .combat-display-container:has(.fx-banner .banner-boss) .combat-log { margin-top: 56px; }
 }
-/* fu-141 round 3: at 769-1440px the 36% cap (178px at 1366) wrapped long zone/boss texts to three lines (banner 70px) over the newest log line. Zone/boss banners get up to 220px (the free space between the name heads is 906-950 | 1214-1341 at 1366, so 111px each side of centre), so they wrap to at most two lines; the log gap is sized for those two lines. */
+/* fu-141 r3: at 769-1440px zone/boss banners get up to 220px so they wrap to at most two lines. */
 @media (min-width: 769px) and (max-width: 1440px) {
   .fx-banner:has(.banner-zone), .fx-banner:has(.banner-boss) { max-width: 220px; }
 }
