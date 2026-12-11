@@ -38,6 +38,22 @@ const KNOWN_SELECTORS: Record<string, string> = {
   '[data-tutorial="relic-awaken-info"]': 'relic-page',
 };
 
+describe('TutorialService optional bounty lookup', () => {
+  const probe = (injector: any): boolean => {
+    const s = TestBed.inject(TutorialService);
+    (s as any).injector = injector;
+    return (s as any).hasClaimableBounty();
+  };
+
+  it('bounty service missing: no claimable bounty', () => {
+    expect(probe({ get: () => null })).toBeFalse();
+  });
+
+  it('a real error from the bounty lookup is not swallowed', () => {
+    expect(() => probe({ get: () => { throw new Error('boom'); } })).toThrowError(/boom/);
+  });
+});
+
 describe('TutorialService', () => {
   let service: TutorialService;
   let events: GameEventsService;
