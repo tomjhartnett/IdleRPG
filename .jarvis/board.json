@@ -5708,21 +5708,21 @@
       "id": "fu-236", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Set conversion page: stop recomputing collected pieces four times per set on every redraw",
       "owns": ["src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-236.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 45, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #37: getCollectedPiecesCount x4 per set in the template (html:74-82); compute once into a view model."
     },
     {
       "id": "fu-237", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Audio service: remove the last 3 'any' types",
       "owns": ["src/app/services/audio.service.ts", "src/app/services/audio.service.spec.ts", "docs/handoffs/fu-237.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 25, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #79/#94 residue: audio.service.ts:35, :157, :181."
     },
     {
       "id": "fu-238", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Remove deprecated combat-manager and entity shims that nothing calls",
       "owns": ["src/app/services/combat-manager.service.ts", "src/app/services/combat-manager.service.spec.ts", "src/app/models/entity.model.ts", "src/app/models/entity.model.spec.ts", "docs/handoffs/fu-238.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #96, DEV_REVIEW 5. Remove only @deprecated members with no callers outside their own specs; list the rest in the handoff."
     },
     {
@@ -5799,7 +5799,7 @@
       "id": "fu-249", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Skill bar and next-goal: stop hiding errors from their getters",
       "owns": ["src/app/components/skill-bar/skill-bar.component.ts", "src/app/components/next-goal/next-goal.component.ts", "src/app/components/next-goal/next-goal.component.spec.ts", "docs/handoffs/fu-249.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_bca21f14 (w58). From the fu-242 audit (CATCH.md proposal 3): skill-bar:95, next-goal:117. No skill-bar spec change (that file is fu-239's)."
     },
     {
