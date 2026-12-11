@@ -5792,8 +5792,8 @@
       "id": "fu-248", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Optional services: use Angular's optional lookup instead of try/catch that hides real errors",
       "owns": ["src/app/services/prestige.service.ts", "src/app/services/prestige.service.spec.ts", "src/app/services/relic-manager.service.ts", "src/app/services/relic-manager.service.spec.ts", "src/app/services/set-mastery.service.ts", "src/app/services/set-mastery.service.spec.ts", "src/app/services/item-filter.service.ts", "src/app/services/item-filter.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "docs/handoffs/fu-248.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_bca21f14 (w58). Lane w58/fu-248 16dcd08 (lint clean; tests + bite pending a check lane). From the fu-242 audit (CATCH.md proposal 2): prestige:207, relic-manager:59, set-mastery:50, item-filter:56, tutorial:431."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_bca21f14 (w58). Merged 7fc5717: 130 SUCCESS x2, bite bit, callers 44 SUCCESS, lint clean (fix round: item-filter spec read the lazy lookup). From the fu-242 audit (CATCH.md proposal 2): prestige:207, relic-manager:59, set-mastery:50, item-filter:56, tutorial:431."
     },
     {
       "id": "fu-249", "waveId": "w58", "goalId": "g-backlog-dec",
