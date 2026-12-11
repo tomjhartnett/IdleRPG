@@ -47,7 +47,9 @@ export class SetMasteryService {
   }
 
   private readonly featureUnlock: FeatureUnlockService | null = (() => {
-    try { return inject(FeatureUnlockService); } catch { return null; }
+    // Only "no injection context" (plain `new`) is expected; any other error is real and propagates.
+    try { return inject(FeatureUnlockService, { optional: true }); }
+    catch (e) { if (/NG0203/.test(String(e))) return null; throw e; }
   })();
   /** Mastery kills only count once Set Mastery is unlocked; earned levels always apply. */
   get unlocked(): boolean { return this.player.setMasteryUnlocked; }
