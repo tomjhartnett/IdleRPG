@@ -200,22 +200,28 @@ describe('CombatDisplayComponent', () => {
   });
 
   describe('layout rows (fu-216)', () => {
-    it('row 2 sizes to its content: the filter row has no empty band under it', () => {
+    // Reads the stylesheet rules, not computed style: the Karma viewport (<= 1100px wide) always picks the
+    // `auto auto` media rule, so computed style never sees the base or min-height: 900px rules under test.
+    it('row 2 sizes to its content (plain auto, no minmax floor) in the base and tall-screen rules', () => {
       c.phase = 'fighting';
       fixture.detectChanges();
-      const filter = el().querySelector('.filter-area') as HTMLElement;
-      const probe = document.createElement('div');
-      probe.style.height = '30px';
-      filter.appendChild(probe);
-      document.body.appendChild(el());
-      try {
-        const container = el().querySelector('.combat-display-container') as HTMLElement;
-        const rows = getComputedStyle(container).gridTemplateRows.split(' ');
-        expect(rows.length).toBe(2);
-        const row2 = parseFloat(rows[1]);
-        expect(row2).toBeCloseTo(filter.getBoundingClientRect().height, 0);
-        expect(row2).toBeLessThan(112);
-      } finally { el().remove(); }
+      const found: { text: string; rows: string }[] = [];
+      const walk = (rules: CSSRuleList) => {
+        Array.from(rules).forEach(r => {
+          const sr = r as CSSStyleRule;
+          if (sr.selectorText && sr.selectorText.startsWith('.combat-display-container') && !sr.selectorText.includes(':has(') && sr.style.gridTemplateRows) {
+            found.push({ text: sr.selectorText, rows: sr.style.gridTemplateRows });
+          }
+          const nested = (r as CSSGroupingRule).cssRules;
+          if (nested) { walk(nested); }
+        });
+      };
+      Array.from(document.styleSheets).forEach(s => { try { walk(s.cssRules); } catch { /* cross-origin sheet */ } });
+      expect(found.length).toBeGreaterThanOrEqual(3);
+      found.forEach(f => {
+        expect(f.rows).not.toContain('minmax');
+        expect(f.rows.trim().endsWith(' auto')).toBeTrue();
+      });
     });
   });
 });
