@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy, HostListener, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { devLog } from './services/dev-log';
 import { HeaderComponent } from './components/header/header.component';
 import { Router, NavigationEnd, NavigationStart } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -198,7 +199,7 @@ export class AppComponent implements OnInit, OnDestroy {
       takeUntil(this.destroy$)
     ).subscribe(page => {
       if (!this.inGame) return;
-      console.log(`📄 Tutorial requested page change to: ${page}`);
+      devLog(`📄 Tutorial requested page change to: ${page}`);
       this.changePage(page);
     });
 

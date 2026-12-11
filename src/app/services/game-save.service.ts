@@ -1,4 +1,5 @@
 import { Injectable, OnDestroy } from '@angular/core';
+import { devLog } from './dev-log';
 import { SaveLoadService, SaveData, CURRENT_VERSION, SAVE_KEY_PREFIX, TAB_ID, validateSaveShape } from './save-load.service';
 import { PlayerManagementService } from './player-management.service';
 import { CombatManagerService } from './combat-manager.service';
@@ -168,7 +169,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     this.combatService.generateMonster();
     this.combatService.combatStart();
 
-    console.log('Game reset to fresh state with starter weapon and combat started');
+    devLog('Game reset to fresh state with starter weapon and combat started');
     return applied;
   }
 
@@ -487,7 +488,7 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
       player.currentMana = player.maxMana;
     }
 
-    console.log('Save data applied to game state');
+    devLog('Save data applied to game state');
   }
 
   /** Slot that requestSave()/flush() write to and that storage events are checked against. */

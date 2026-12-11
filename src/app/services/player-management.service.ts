@@ -1,5 +1,6 @@
 import { researchCost } from '../engine/economy';
 import { Injectable } from '@angular/core';
+import { devLog } from './dev-log';
 import {Item, Weapon, nextRarity, maxReforgeRank} from "../models/item.model";
 import {MONSTER_AFFIX_BONUSES, MonsterBonus, Player} from "../models/entity.model";
 import {InventorySet} from "../models/inventory-set.model";
@@ -746,7 +747,7 @@ export class PlayerManagementService {
     // Collector prestige options raise the token yield.
     amount = PlayerManagementService.stochasticRound(amount * (1 + this.prestigeService.getTotals().setTokens));
     this.setTokens += amount;
-    console.log(`+${amount} Set Tokens! Total: ${this.setTokens}`);
+    devLog(`+${amount} Set Tokens! Total: ${this.setTokens}`);
   }
 
   /**

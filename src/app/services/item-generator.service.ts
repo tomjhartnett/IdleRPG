@@ -1,4 +1,5 @@
 import {Injectable} from '@angular/core';
+import { devLog } from './dev-log';
 import {Armor, Item, Shield, Weapon} from "../models/item.model";
 import {pickItemIcon, pickArmorIcon, ARMOR_ICON_POOLS, ITEM_ICON_POOLS, ARMOR_SLOTS, ItemIcon} from "../data/art";
 import {RelicManagerService} from "./relic-manager.service";
@@ -738,8 +739,8 @@ export class ItemGeneratorService {
       maxStats.push({ stat, amount: maxAmount });
     });
 
-    console.log(`[SET ARMOR] Level ${level}, Slot ${slot}, Focused: ${focusedStat}`);
-    console.log(`[SET ARMOR] Stats:`, stats);
+    devLog(`[SET ARMOR] Level ${level}, Slot ${slot}, Focused: ${focusedStat}`);
+    devLog(`[SET ARMOR] Stats:`, stats);
 
     return { armor, maxArmor, stats, maxStats };
   }

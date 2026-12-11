@@ -2,6 +2,7 @@ import { Injectable, Injector, OnDestroy, isDevMode } from '@angular/core';
 import { GameEvent, GameEventsService } from './game-events.service';
 import { BountyService } from './bounty.service';
 import { BehaviorSubject, Observable, Subject, Subscription } from 'rxjs';
+import { devLog } from './dev-log';
 
 export interface TutorialProgress {
   completedTutorials: string[];
@@ -530,7 +531,7 @@ export class TutorialService implements OnDestroy {
     if (tutorial) {
       // Add to queue instead of starting immediately
       this.tutorialQueue.push(tutorial.id);
-      console.log(`📚 Tutorial queued: ${tutorial.name} (${this.tutorialQueue.length} in queue)`);
+      devLog(`📚 Tutorial queued: ${tutorial.name} (${this.tutorialQueue.length} in queue)`);
 
       // Mark first-time flag
       if (flag && tutorial.triggerFlag === flag) {
@@ -570,7 +571,7 @@ export class TutorialService implements OnDestroy {
     // Get next tutorial from queue
     const nextTutorialId = this.tutorialQueue.shift();
     if (nextTutorialId) {
-      console.log(`▶️ Starting tutorial from queue: ${nextTutorialId}`);
+      devLog(`▶️ Starting tutorial from queue: ${nextTutorialId}`);
       this.startTutorial(nextTutorialId);
     }
   }
@@ -620,13 +621,13 @@ export class TutorialService implements OnDestroy {
     const targetPage = this.pageNavigationMap[tutorialId];
     if (targetPage) {
       // Navigate first, then show tutorial after a short delay
-      console.log(`🔀 Tutorial navigating to page: ${targetPage}`);
+      devLog(`🔀 Tutorial navigating to page: ${targetPage}`);
       this.pageNavigationSubject.next(targetPage);
       this.pendingTutorial = tutorial;
       this.navTimeout = setTimeout(() => {
         this.navTimeout = null;
         this.pendingTutorial = null;
-        console.log(`✅ Tutorial starting after navigation: ${tutorial.name}`);
+        devLog(`✅ Tutorial starting after navigation: ${tutorial.name}`);
         this.currentTutorialSubject.next(tutorial);
         this.currentStepIndexSubject.next(0);
       }, 800); // Increased delay to let page fully render

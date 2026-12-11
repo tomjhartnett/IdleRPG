@@ -1,4 +1,5 @@
 import { Injectable, OnDestroy } from '@angular/core';
+import { devLog } from './dev-log';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 export interface FeatureUnlocks {
@@ -87,7 +88,7 @@ export class FeatureUnlockService implements OnDestroy {
 
     for (const unlock of this.UNLOCK_LEVELS) {
       if (!unlocks[unlock.feature] && currentLevel >= unlock.level) {
-        console.log(`Feature unlocked: ${unlock.name} at level ${currentLevel}`);
+        devLog(`Feature unlocked: ${unlock.name} at level ${currentLevel}`);
         unlocks[unlock.feature] = true;
         this.recentlyUnlockedSubject.next(unlock);
         anyUnlocked = true;
