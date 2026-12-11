@@ -31,6 +31,11 @@
       "name": "w54/fu-222-walk",
       "status": "parked",
       "reason": "w54 flow walk + expert UI/UX critique (98fb592; section in docs/handoffs/fu-222.md, shots fu-222-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w55/fu-224-walk",
+      "status": "parked",
+      "reason": "w55 flow walk + expert UI/UX critique (43901d2; section in docs/handoffs/fu-224.md, shots fu-224-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -5604,7 +5609,7 @@
       "id": "fu-224", "waveId": "w55", "goalId": "g-backlog-dec",
       "title": "UI polish from the w53 walk (2 MEDs): advice card body clipped by its 180px cap, and long monster names cut off at 1366",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-224.md", "docs/audit/2026-12/shots/fu-224-*"],
-      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-222", "fu-221"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-222", "fu-221"],
       "notes": "Approved dec_f0f6223e (w55). CSS only (wrap or resize, no tooltip markup). Folded: fu-226 (dec_4a57d1ba, floats over HP text 74%), fu-229 (dec_6346b16f, defeat Recent drops 886px one-row box). Walk: portraits, names, HP text at speed 2; no large blank in Recent drops on defeat; Risk Policy in view; 1366/1920. Merged 06eff10 (7ce7adf): advice two columns, 199px, no clip; names wrap; floats HP text 125/160->0 (now cross mana bar and Level line); defeat drops 886->60px; 51/51; lint."
     },
     {
