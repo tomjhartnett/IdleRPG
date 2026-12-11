@@ -3,6 +3,19 @@ import { TestBed } from '@angular/core/testing';
 import { FeatureUnlockService } from './feature-unlock.service';
 import { PARAGON_STATS, paragonCost, PrestigeService } from './prestige.service';
 
+describe('PrestigeService optional feature gate', () => {
+  it('outside Angular DI there is no gate: paragon counts as unlocked', () => {
+    const s = new PrestigeService();
+    expect(s.paragonUnlocked).toBeTrue();
+    expect(s.paragonUnlockLevel).toBe(0);
+  });
+
+  it('a real error from FeatureUnlockService is not swallowed', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: FeatureUnlockService, useFactory: () => { throw new Error('boom'); } }] });
+    expect(() => TestBed.runInInjectionContext(() => new PrestigeService())).toThrowError(/boom/);
+  });
+});
+
 describe('PrestigeService', () => {
   let service: PrestigeService;
 

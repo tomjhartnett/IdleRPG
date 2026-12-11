@@ -62,6 +62,7 @@
         <p class="text-secondary text-sm mb-sm" data-testid="drop-hint">{{dropHint}}</p>
         <div class="sets-container">
           @for (set of getSets(); track trackById($index, set)) {
+            @let collected = getCollectedPiecesCount(set.id);
             <div class="set-section" [id]="'set-' + set.id">
               <!-- Set Header -->
               <div class="set-header set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" (keydown.enter)="$event.target === $event.currentTarget && toggleSet(set.id)" (keydown.space)="$event.target === $event.currentTarget && $event.preventDefault(); $event.target === $event.currentTarget && toggleSet(set.id)" tabindex="0" role="button" [attr.aria-expanded]="isExpanded(set.id)">
@@ -71,15 +72,15 @@
                   @if (isSetComplete(set.id)) {
                     <span class="complete-badge">✓ Complete</span>
                   }
-                  <span class="pips" [attr.aria-label]="getCollectedPiecesCount(set.id) + ' of ' + set.slots.length + ' pieces collected'">
+                  <span class="pips" [attr.aria-label]="collected + ' of ' + set.slots.length + ' pieces collected'">
                     @for (s of set.slots; track trackByIndex(i, s); let i = $index) {
-                      <span class="pip" [class.on]="i < getCollectedPiecesCount(set.id)"></span>
+                      <span class="pip" [class.on]="i < collected"></span>
                     }
                   </span>
                 </div>
                 <p class="text-secondary text-sm mb-xs">{{set.description}}</p>
                 <p class="text-sm set-meta">
-                  <span class="text-primary">Collected: {{getCollectedPiecesCount(set.id)}} / {{set.slots.length}}</span>
+                  <span class="text-primary">Collected: {{collected}} / {{set.slots.length}}</span>
                   <span class="text-success">Equipped: {{getEquippedPiecesCount(set.id)}} / {{set.slots.length}}</span>
                   @if (nextBonus(set.id); as nb) {
                     <span class="text-warning" data-testid="next-bonus">Next: {{nb.description}}</span>
