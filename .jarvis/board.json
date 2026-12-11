@@ -5817,6 +5817,13 @@
       "notes": "Approved dec_eda897cd (w59, after fu-243). From dec_060d5f65: ONPUSH-PLAN batch D shared tick; fu-243 kept its local interval."
     },
     {
+      "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-244"],
+      "notes": "Approved dec_0ab4f4e1 (w59). Owner inb_7be64feb (w56 MED 1). Tall screens only; 1366 unchanged. Walk 1920+1366 + UI/UX critique on a parked branch; record float positions, no jump mid-fight; checks in handoff before w59 gate."
+    },
+    {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "UI polish from the w56 walk (2 MEDs): large empty area under the Risk panel at 1920; combat log older lines low contrast and bottom-anchored with a blank top",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-233.md", "docs/audit/2026-12/shots/fu-233-*"],
