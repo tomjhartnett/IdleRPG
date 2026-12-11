@@ -47,11 +47,11 @@ describe('Encounter tiers', () => {
 
   it('describes enemy strength relative to the player, not the outcome', () => {
     const expected: Record<string, string> = {
-      Weak: 'Much weaker than you.',
+      Weak: 'Well below your level.',
       Standard: 'About your level.',
-      Strong: 'Stronger than you.',
-      Elite: 'Much stronger than you.',
-      Nemesis: 'Far stronger than you.'
+      Strong: 'Above your level.',
+      Elite: 'Well above your level.',
+      Nemesis: 'Far above your level.'
     };
     for (const t of TIER_ORDER) {
       const text = ENCOUNTER_TIERS[t].description;

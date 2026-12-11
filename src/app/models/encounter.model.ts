@@ -45,7 +45,7 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
     lootMultiplier: 0.7,
     affixCount: 0,
     baseWeight: 30,
-    description: 'Much weaker than you.'
+    description: 'Well below your level.'
   },
   Standard: {
     tier: 'Standard',
@@ -65,7 +65,7 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
     lootMultiplier: 1.4,
     affixCount: 1,
     baseWeight: 17,
-    description: 'Stronger than you.'
+    description: 'Above your level.'
   },
   Elite: {
     tier: 'Elite',
@@ -75,7 +75,7 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
     lootMultiplier: 2.0,
     affixCount: 2,
     baseWeight: 6,
-    description: 'Much stronger than you.'
+    description: 'Well above your level.'
   },
   Nemesis: {
     tier: 'Nemesis',
@@ -85,7 +85,7 @@ export const ENCOUNTER_TIERS: Record<EncounterTier, EncounterTierDef> = {
     lootMultiplier: 3.0,
     affixCount: 3,
     baseWeight: 2,
-    description: 'Far stronger than you.'
+    description: 'Far above your level.'
   }
 };
 
