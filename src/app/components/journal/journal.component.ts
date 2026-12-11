@@ -1,5 +1,5 @@
 import { trackByValue, trackByIndex } from '../track-by';
-import { Component, OnDestroy, OnInit, Optional, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, Optional, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { AudioService } from '../../services/audio.service';
 import { Subscription, interval } from 'rxjs';
 import { BountyService } from '../../services/bounty.service';
@@ -13,23 +13,32 @@ import { Bounty, MAX_TIERS, nextTierGoal, readyTiers, rewardFor, tierProgress } 
     selector: 'app-journal',
     templateUrl: './journal.component.html',
     styleUrls: ['./journal.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class JournalComponent implements OnInit, OnDestroy {
   readonly trackByValue = trackByValue;
   readonly trackByIndex = trackByIndex;
-  tab: 'bounties' | 'achievements' | 'records' = 'bounties';
-  countdown = '';
+  // View fields are getter/setter pairs that markForCheck: handlers and specs write them directly, and OnPush would not redraw otherwise.
+  private _tab: 'bounties' | 'achievements' | 'records' = 'bounties';
+  private _countdown = '';
+  private _achFilter: 'all' | 'locked' | 'unlocked' = 'all';
+  private _feedback = '';
+  get tab(): 'bounties' | 'achievements' | 'records' { return this._tab; }
+  set tab(v: 'bounties' | 'achievements' | 'records') { this._tab = v; this.cdr.markForCheck(); }
+  get countdown(): string { return this._countdown; }
+  set countdown(v: string) { this._countdown = v; this.cdr.markForCheck(); }
   readonly maxTiers = MAX_TIERS;
   // Achievement list filter.
-  achFilter: 'all' | 'locked' | 'unlocked' = 'all';
+  get achFilter(): 'all' | 'locked' | 'unlocked' { return this._achFilter; }
+  set achFilter(v: 'all' | 'locked' | 'unlocked') { this._achFilter = v; this.cdr.markForCheck(); }
   // Last claim or reroll result, shown under the tabs for a few seconds.
-  feedback = '';
+  get feedback(): string { return this._feedback; }
+  set feedback(v: string) { this._feedback = v; this.cdr.markForCheck(); }
   private feedbackTimer: ReturnType<typeof setTimeout> | null = null;
   private subs = new Subscription();
 
-  constructor(public bounties: BountyService, public achievements: AchievementService, public records: RecordsService, @Optional() private audio?: AudioService) {}
+  constructor(public bounties: BountyService, public achievements: AchievementService, public records: RecordsService, private cdr: ChangeDetectorRef, @Optional() private audio?: AudioService) {}
 
   /** Fastest boss clears, by level ascending. */
   get bossTimes(): { level: number; seconds: number }[] {
@@ -49,7 +58,12 @@ export class JournalComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.tick();
-    this.subs.add(interval(1000).subscribe(() => this.tick()));
+    this.subs.add(interval(1000).subscribe(() => { this.tick(); this.cdr.markForCheck(); }));
+    // Unlocks, bounty progress and records each have a change stream. The 1 s tick above also marks,
+    // as a backstop for progress that moves without emitting. Mocks may omit a stream, hence `?.`.
+    for (const s of [this.achievements.changed$, this.bounties.changed$, this.records.changed$]) {
+      if (s) this.subs.add(s.subscribe(() => this.cdr.markForCheck()));
+    }
   }
   ngOnDestroy(): void {
     this.subs.unsubscribe();
