@@ -63,6 +63,43 @@ describe('PrestigePageComponent', () => {
     expect(fixture.nativeElement.querySelector('[data-testid=pending-banner]')).toBeTruthy();
   });
 
+  describe('Need N more XP line (fu-183)', () => {
+    const need = () => fixture.nativeElement.querySelector('.xp-need') as HTMLElement | null;
+
+    it('shows under a disabled Unlock Next', () => {
+      mockPrestigeService.getPaths.and.returnValue([path({ tierIndex: 0, xpSpent: 0, xpToNext: 200 })] as any);
+      mockPrestigeService.getAvailableXP.and.returnValue(50);
+      fixture.detectChanges();
+      expect((fixture.nativeElement.querySelector('.unlock-btn') as HTMLButtonElement).disabled).toBeTrue();
+      expect(need()!.textContent).toContain('Need 150 more XP');
+    });
+
+    it('is absent when affordable', () => {
+      mockPrestigeService.getPaths.and.returnValue([path({ tierIndex: 0, xpSpent: 0, xpToNext: 200 })] as any);
+      mockPrestigeService.getAvailableXP.and.returnValue(500);
+      fixture.detectChanges();
+      expect(need()).toBeNull();
+    });
+
+    it('is absent when maxed', () => {
+      mockPrestigeService.getPaths.and.returnValue([path({ tierIndex: 3, xpToNext: 0 })] as any);
+      mockPrestigeService.getAvailableXP.and.returnValue(0);
+      fixture.detectChanges();
+      expect(need()).toBeNull();
+    });
+
+    it('shows under a disabled Unlock Tier on the open path, absent when affordable', () => {
+      mockPrestigeService.getCurrentPath.and.returnValue(path({ tierIndex: 1, xpToNext: 200 }) as any);
+      mockPrestigeService.getAvailableXP.and.returnValue(50);
+      fixture.detectChanges();
+      expect((fixture.nativeElement.querySelector('.unlock-tier-btn') as HTMLButtonElement).disabled).toBeTrue();
+      expect(need()!.textContent).toContain('Need 150 more XP');
+      mockPrestigeService.getAvailableXP.and.returnValue(500);
+      fixture.detectChanges();
+      expect(need()).toBeNull();
+    });
+  });
+
   it('opens the path after unlocking a tier so the option can be chosen', () => {
     const paths = [path({ tierIndex: 0, xpSpent: 0 })];
     mockPrestigeService.getPaths.and.callFake(() => paths as any);

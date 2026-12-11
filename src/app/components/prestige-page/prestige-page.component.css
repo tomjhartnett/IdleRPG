@@ -227,6 +227,10 @@
 /* fu-182: disabled unlock buttons keep AA text contrast and say how much XP is missing */
 .unlock-btn:disabled,
 .unlock-tier-btn:disabled { opacity: 1; color: var(--text-secondary); }
+/* fu-183: the "Unlock Next (N XP)" label stays on one line at 1366 and 1920 */
+.unlock-btn { white-space: nowrap; font-size: 0.85rem; padding-left: var(--spacing-sm); padding-right: var(--spacing-sm); }
+.path-xp-bar .xp-need { margin: 0; white-space: nowrap; }
+.paragon { flex: 0 0 auto; margin-top: var(--spacing-md); }
 .xp-need { margin: 4px 0 0; font-size: 12px; color: var(--text-secondary); text-align: center; }
 
 .path-xp-bar {

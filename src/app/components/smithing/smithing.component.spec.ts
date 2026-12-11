@@ -123,5 +123,37 @@ describe('SmithingComponent', () => {
       component.selectedSlot = undefined;
       expect(component.preview).toBeUndefined();
     });
+
+    describe('x10 reason line (fu-183)', () => {
+      const lines = () => Array.from(fixture.nativeElement.querySelectorAll('p.reason') as NodeListOf<HTMLElement>).map(e => e.textContent!.trim());
+      const setup = (gold: () => number) => {
+        mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
+        component.selectedSlot = 'Head';
+        (Object.getOwnPropertyDescriptor(mockPlayerService, 'gold')!.get as jasmine.Spy).and.callFake(gold);
+      };
+
+      it('shows Need N more gold for x10 when one level is affordable but ten are not', () => {
+        let gold = 1e12;
+        setup(() => gold);
+        gold = component.preview!.cost;
+        fixture.detectChanges();
+        expect(component.preview!.reason1).toBe('');
+        expect(lines().some(l => l.startsWith('x10: Need ') && l.endsWith('more gold'))).toBeTrue();
+      });
+
+      it('shows the x10 line below the single-level line when neither is affordable and the needs differ', () => {
+        setup(() => 0);
+        fixture.detectChanges();
+        const pv = component.preview!;
+        expect(pv.reason10).not.toBe(pv.reason1);
+        expect(lines().some(l => l.startsWith('x10:'))).toBeTrue();
+      });
+
+      it('hides the x10 line when ten are affordable', () => {
+        setup(() => 1e12);
+        fixture.detectChanges();
+        expect(lines().some(l => l.startsWith('x10:'))).toBeFalse();
+      });
+    });
   });
 });
