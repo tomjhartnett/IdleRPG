@@ -5309,14 +5309,14 @@
       "id": "fu-194", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "OnPush for player-info-panel (after fu-190)",
       "owns": ["src/app/components/player-info-panel/player-info-panel.component.ts", "src/app/components/player-info-panel/player-info-panel.component.html", "src/app/components/player-info-panel/player-info-panel.component.spec.ts", "docs/handoffs/fu-194.md", "docs/audit/2026-12/shots/fu-194-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 35, "gated": false, "after": ["fu-190"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 35, "gated": false, "after": ["fu-190"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Same file as fu-190 (w48)."
     },
     {
       "id": "fu-195", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "OnPush for encounter-panel (throttled tick refresh; after fu-189's specs)",
       "owns": ["src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.html", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "docs/handoffs/fu-195.md", "docs/audit/2026-12/shots/fu-195-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 45, "gated": false, "after": ["fu-189"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 45, "gated": false, "after": ["fu-189"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Leave the unused encounter-panel .scss alone (a delete needs the owner)."
     },
     {
@@ -5337,7 +5337,7 @@
       "id": "fu-198", "waveId": "w49", "goalId": "g-backlog-dec",
       "title": "OnPush for smithing (after fu-183; view model already cached)",
       "owns": ["src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-198.md", "docs/audit/2026-12/shots/fu-198-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false, "after": ["fu-183"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 40, "gated": false, "after": ["fu-183"],
       "notes": "Approved dec_16c58653 (w49, cut from wave/w48 after its gate). ONPUSH-PLAN M/med. Its console call goes too (fu-204 leaves it)."
     },
     {
