@@ -1,9 +1,8 @@
 import {AffixId} from "./monster-affix.model";
 import {InventorySet} from "./inventory-set.model";
 import {Item} from "./item.model";
-import {Skill} from "./skill.model";
 import {rollCreature, zoneForLevel} from "../engine/zones";
-import {ClassId, ClassPassiveBonuses, abilitiesForClass, abilityRank, passiveBonuses} from "../engine/abilities";
+import {ClassId, ClassPassiveBonuses, abilityRank, passiveBonuses} from "../engine/abilities";
 import {CLASS_SPREADS, ClassSpread} from "./class.model";
 import {random} from "../utils/rng";
 
@@ -160,7 +159,6 @@ export class Player extends Entity {
   classId: ClassId = 'warrior';
   /** Points-raised skill ranks by ability id (see engine/abilities.ts abilityRank). */
   skillLevels: Record<string, number> = {};
-  private legacySkillView?: { key: string; skills: Skill[] };
   bestiaryBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
   relicBonuses:    Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
   prestigeBonuses: Partial<Record<MonsterBonus["stat"], { flat: number; percent: number }>> = {};
@@ -187,26 +185,6 @@ export class Player extends Entity {
   /** Class passives plus passive skills, as bonus channels. */
   get classPassives(): ClassPassiveBonuses {
     return passiveBonuses(this.classId, id => this.skillRank(id));
-  }
-
-  /**
-   * @deprecated Legacy view for game-save's old skills array. Each entry reads and
-   * writes this.skillLevels. Use skillLevels / skillRank instead.
-   */
-  get skills(): Skill[] {
-    const key = this.classId;
-    if (this.legacySkillView?.key === key) return this.legacySkillView.skills;
-    const skills = abilitiesForClass(this.classId).map(a => {
-      const view = new Skill(a.name, a.icon, a.maxLevel, a.description, true);
-      Object.defineProperty(view, 'level', {
-        get: () => this.skillLevels[a.id] ?? this.skillRank(a.id),
-        set: (v: number) => { this.skillLevels[a.id] = Math.max(1, Math.min(a.maxLevel, Math.floor(v))); },
-        enumerable: true, configurable: true
-      });
-      return view;
-    });
-    this.legacySkillView = { key, skills };
-    return skills;
   }
 
   get totalArmor(): number {
