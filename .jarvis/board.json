@@ -5524,15 +5524,15 @@
       "id": "fu-218", "waveId": "w52", "goalId": "g-backlog-dec",
       "title": "UI fix from the w51 walk (HIGH): the 'Loot waiting' badge covers the Combat tab label on every non-combat page",
       "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-218.md", "docs/audit/2026-12/shots/fu-218-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "From docs/handoffs/fu-214.md w51 walk section (parked w51/fu-214-walk), shot fu-214-walk-03-relics-lootbadge-1366. Pre-existing (badge older than w50). Shots 1366+1920, hidden, muted."
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved by Jarvis (w52; fu-218 first). From docs/handoffs/fu-214.md w51 walk section (parked w51/fu-214-walk), shot fu-214-walk-03-relics-lootbadge-1366. Pre-existing (badge older than w50). Shots 1366+1920, hidden, muted."
     },
     {
       "id": "fu-219", "waveId": "w52", "goalId": "g-backlog-dec",
       "title": "UI polish from the w51 walk (2 MEDs): Risk Policy panel hidden below the fold when the advice card is open at 1366, and the lopsided defeat log column",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "docs/handoffs/fu-219.md", "docs/audit/2026-12/shots/fu-219-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
-      "notes": "From docs/handoffs/fu-214.md w51 walk section (parked w51/fu-214-walk), shots fu-214-walk-02-combat-advice-1366, 01-combat-1366, 07-after-defeat-1920. Keep: advice card never covers the risk panel (fu-210). Shots 1366+1920."
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved by Jarvis (w52; fu-218 first). From docs/handoffs/fu-214.md w51 walk section (parked w51/fu-214-walk), shots fu-214-walk-02-combat-advice-1366, 01-combat-1366, 07-after-defeat-1920. Keep: advice card never covers the risk panel (fu-210). Shots 1366+1920."
     },
     {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
