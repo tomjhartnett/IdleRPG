@@ -248,6 +248,26 @@ describe('MainMenuComponent', () => {
       expect(component.notice?.text).toContain('previous save');
     });
 
+    it('OnPush: the rendered slot list updates after a delete', () => {
+      const before = el().textContent;
+      saveSlotService.getAllSlots.and.returnValue([
+        { slot: 0, exists: false, metadata: null },
+        { slot: 1, exists: false, metadata: null },
+        { slot: 2, exists: false, metadata: null }
+      ] as any);
+      component.confirmDelete(0);
+      fixture.detectChanges();
+      expect(component.visibleSlots.length).toBe(1);
+      expect(el().textContent).not.toBe(before);
+    });
+
+    it('OnPush: an export notice renders without a manual nudge', () => {
+      saveSlotService.exportSlot.and.returnValue(true);
+      component.onExport(0);
+      fixture.detectChanges();
+      expect(el().textContent).toContain('Save exported');
+    });
+
     it('ONB-6: Dev Tools is a corner link, not inline under the tagline', () => {
       const btn = el().querySelector('.btn-dev') as HTMLElement;
       expect(btn).toBeTruthy();

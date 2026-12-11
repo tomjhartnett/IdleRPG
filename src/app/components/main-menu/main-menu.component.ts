@@ -1,5 +1,5 @@
 import { trackByValue, trackByIndex, trackById } from '../track-by';
-import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { SaveSlotManagerService, SaveSlot } from '../../services/save-slot-manager.service';
 import { CLASSES, CLASS_INFO } from '../../models/class.model';
@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
     selector: 'app-main-menu',
     templateUrl: './main-menu.component.html',
     styleUrls: ['./main-menu.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class MainMenuComponent implements OnInit, OnDestroy {
@@ -21,8 +21,13 @@ export class MainMenuComponent implements OnInit, OnDestroy {
   readonly trackByIndex = trackByIndex;
   readonly trackById = trackById;
   saveSlots: SaveSlot[] = [];
-  showClassSelection = false;
-  selectedSlot: number | null = null;
+  /** fu-188 r2 (OnPush): accessors, so a write from outside the component also marks the view. */
+  get showClassSelection(): boolean { return this._showClassSelection; }
+  set showClassSelection(v: boolean) { if (v !== this._showClassSelection) { this._showClassSelection = v; this.cdr.markForCheck(); } }
+  private _showClassSelection = false;
+  get selectedSlot(): number | null { return this._selectedSlot; }
+  set selectedSlot(v: number | null) { if (v !== this._selectedSlot) { this._selectedSlot = v; this.cdr.markForCheck(); } }
+  private _selectedSlot: number | null = null;
   availableClasses = CLASSES;
   /** Emits the chosen class id when a new game starts (D7). */
   @Output() classSelected = new EventEmitter<ClassId>();
@@ -40,7 +45,8 @@ export class MainMenuComponent implements OnInit, OnDestroy {
 
   constructor(
     private saveSlotManager: SaveSlotManagerService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -97,13 +103,15 @@ export class MainMenuComponent implements OnInit, OnDestroy {
   private setNotice(slot: number, text: string, error: boolean, autoClear = true): void {
     if (this.noticeTimer) clearTimeout(this.noticeTimer);
     this.notice = { slot, text, error };
+    this.cdr.markForCheck();
     if (autoClear) {
-      this.noticeTimer = setTimeout(() => { this.notice = null; }, 6000);
+      this.noticeTimer = setTimeout(() => { this.notice = null; this.cdr.markForCheck(); }, 6000);
     }
   }
 
   loadSlots(): void {
     this.saveSlots = this.saveSlotManager.getAllSlots();
+    this.cdr.markForCheck();
   }
 
   onNewGame(slot: number): void {
@@ -173,6 +181,7 @@ export class MainMenuComponent implements OnInit, OnDestroy {
       // ONB-3: replacing a save needs a second click. AUD-S3: close a delete prompt first.
       this.confirmingDelete = null;
       this.pendingImport = { slot, file, input };
+      this.cdr.markForCheck();
       return;
     }
     return this.runImport(slot, file, input);
