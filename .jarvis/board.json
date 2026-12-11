@@ -5504,8 +5504,8 @@
       "id": "fu-216", "waveId": "w51", "goalId": "g-backlog-dec",
       "title": "UI polish left from the w50 walk: the empty band under the item-filter row on the combat page at 1920 (combat-page layout)",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-216.md", "docs/audit/2026-12/shots/fu-216-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-214"],
-      "notes": "Approved by Jarvis (w51). fu-214 item 2: .encounter-region starts ~75px below the filter row at 1920 (combat-page layout). Before/after shots 1366+1920; covered by the w51 walk + critique."
+      "status": "parked", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-214"],
+      "notes": "Approved by Jarvis (w51). PARKED: the band is in combat-display.component.css (grid row minmax(112px,auto)), not in owns; question to Jarvis to switch owns. Before shots on w51/fu-216. fu-214 item 2: .encounter-region starts ~75px below the filter row at 1920 (combat-page layout). Before/after shots 1366+1920; covered by the w51 walk + critique."
     },
     {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
