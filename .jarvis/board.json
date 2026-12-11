@@ -471,43 +471,55 @@
       "id": "w51",
       "goalId": "g-backlog-dec",
       "index": 52,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w52",
       "goalId": "g-backlog-dec",
       "index": 53,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w53",
       "goalId": "g-backlog-dec",
       "index": 54,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w54",
       "goalId": "g-backlog-dec",
       "index": 55,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w55",
       "goalId": "g-backlog-dec",
       "index": 56,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w56",
       "goalId": "g-backlog-dec",
       "index": 57,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w57",
       "goalId": "g-backlog-dec",
       "index": 58,
       "status": "running"
+    },
+    {
+      "id": "w58",
+      "goalId": "g-backlog-dec",
+      "index": 59,
+      "status": "planned"
+    },
+    {
+      "id": "w59",
+      "goalId": "g-backlog-dec",
+      "index": 60,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5677,6 +5689,104 @@
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-231.md", "docs/audit/2026-12/shots/fu-231-*"],
       "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-224"],
       "notes": "Approved dec_1c6b0d4c (w56). CSS only. Walk re-measures every earlier keep (numbers off portraits, names, HP, mana, Level; Risk picker in view; advice buttons + cause lines; defeat drops compact; names wrap); a regression is fixed in the same round. Check results in fu-231.md before the gate. Merged 9da9720: newest float only, Risk panel hugs content, filter 82->64px at 1366; keeps re-measured, no regression; lint; 52/52."
+    },
+    {
+      "id": "fu-234", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Enemy level tooltip: describe each tier by strength, not by outcome",
+      "owns": ["src/app/models/encounter.model.ts", "src/app/models/encounter.model.spec.ts", "docs/handoffs/fu-234.md", "docs/audit/2026-12/shots/fu-234-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #22: tier copy ('Almost always a win.') contradicts the Your odds chip. Copy only, no odds change. Light walk."
+    },
+    {
+      "id": "fu-235", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Research Bank title: replace the emoji with the image icon the other pages use",
+      "owns": ["src/app/components/research-bank/research-bank.component.html", "src/app/components/research-bank/research-bank.component.css", "src/app/components/research-bank/research-bank.component.spec.ts", "docs/handoffs/fu-235.md", "docs/audit/2026-12/shots/fu-235-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #126. Existing icon asset only, no new art. Walk."
+    },
+    {
+      "id": "fu-236", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Set conversion page: stop recomputing collected pieces four times per set on every redraw",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-236.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #37: getCollectedPiecesCount x4 per set in the template (html:74-82); compute once into a view model."
+    },
+    {
+      "id": "fu-237", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Audio service: remove the last 3 'any' types",
+      "owns": ["src/app/services/audio.service.ts", "src/app/services/audio.service.spec.ts", "docs/handoffs/fu-237.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #79/#94 residue: audio.service.ts:35, :157, :181."
+    },
+    {
+      "id": "fu-238", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Remove deprecated combat-manager and entity shims that nothing calls",
+      "owns": ["src/app/services/combat-manager.service.ts", "src/app/services/combat-manager.service.spec.ts", "src/app/models/entity.model.ts", "src/app/models/entity.model.spec.ts", "docs/handoffs/fu-238.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #96, DEV_REVIEW 5. Remove only @deprecated members with no callers outside their own specs; list the rest in the handoff."
+    },
+    {
+      "id": "fu-239", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Make specs independent of the clock and randomness",
+      "owns": ["src/app/components/main-menu/main-menu.component.spec.ts", "src/app/components/skill-bar/skill-bar.component.spec.ts", "src/app/services/bounty.service.spec.ts", "src/app/services/game-save.service.spec.ts", "src/app/services/offline-progress.service.spec.ts", "src/app/services/save-migration.spec.ts", "src/app/simulation/sim-engine.spec.ts", "src/app/utils/combat-math.spec.ts", "docs/handoffs/fu-239.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #58. Specs only. dev-page spec is in fu-245, encounter.model spec in fu-234."
+    },
+    {
+      "id": "fu-240", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Walk check: 'You Got an Item!' tutorial and the capped/locked reforge states",
+      "owns": ["docs/audit/2026-12/walk-fu-240.md", "docs/audit/2026-12/shots/fu-240-*", "docs/handoffs/fu-240.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md items 4, 5 not done. Headless walk, docs only; any bug comes back as a proposal."
+    },
+    {
+      "id": "fu-241", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Walk check: skill bar with 3 or more skills (clipping)",
+      "owns": ["docs/audit/2026-12/walk-fu-241.md", "docs/audit/2026-12/shots/fu-241-*", "docs/handoffs/fu-241.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 3 (#41). Headless walk at 1366 and 1920, docs only."
+    },
+    {
+      "id": "fu-242", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Silent-catch audit: list every empty catch and say whether it hides errors",
+      "owns": ["docs/audit/2026-12/CATCH.md", "docs/handoffs/fu-242.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. DEV_REVIEW section 5. Docs only; fixes come back as proposals."
+    },
+    {
+      "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "OnPush batch D: player-stats with a shared tick signal",
+      "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-243.md", "docs/audit/2026-12/shots/fu-243-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. docs/perf/ONPUSH-PLAN.md batch D. Walk of the stats panel (stale values)."
+    },
+    {
+      "id": "fu-244", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "OnPush batch E: combat-display and combat-page",
+      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-page/combat-page.component.ts", "src/app/components/combat-page/combat-page.component.html", "docs/handoffs/fu-244.md", "docs/audit/2026-12/shots/fu-244-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-232", "fu-233"],
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. ONPUSH-PLAN.md batch E. Combat walk."
+    },
+    {
+      "id": "fu-245", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "OnPush last batch: header, dev page and app shell",
+      "owns": ["src/app/components/header/header.component.ts", "src/app/components/dev-page/dev-page.component.ts", "src/app/components/dev-page/dev-page.component.spec.ts", "src/app/app.component.ts", "src/app/app.component.spec.ts", "eslint.config.js", "docs/handoffs/fu-245.md", "docs/audit/2026-12/shots/fu-245-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-243", "fu-244"],
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. ONPUSH-PLAN.md last batch. Walk of header badges and nav."
+    },
+    {
+      "id": "fu-246", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Re-measure the 5x main-thread load after the OnPush batches",
+      "owns": ["docs/perf/PERF-5X-2026-12.md", "docs/handoffs/fu-246.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245"],
+      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
+    },
+    {
+      "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w56 walk (2 MEDs): large empty area under the Risk panel at 1920; combat log older lines low contrast and bottom-anchored with a blank top",
+      "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-233.md", "docs/audit/2026-12/shots/fu-233-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-232"],
+      "notes": "Approved dec_85b1f822 (w58, after fu-232: shares combat-page css). w56 walk MED 1 and MED 3 (parked w56/fu-231-walk f5d3118). CSS only; keep every w51-w56 fix. Flow walk at 1920 plus UI/UX critique; check results in fu-233.md before merge."
     },
     {
       "id": "fu-232", "waveId": "w57", "goalId": "g-backlog-dec",
