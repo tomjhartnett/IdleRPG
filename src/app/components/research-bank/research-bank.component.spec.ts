@@ -92,4 +92,12 @@ describe('ResearchBankComponent', () => {
     playerService.getResearchUpgradeCost.and.returnValue(150);
     expect(component.disabledReason('combatMastery')).toContain('50 more');
   });
+
+  it('re-renders under OnPush when levels change through the service', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Level: 1 / 10');
+    (playerService as any).researchUpgrades = { ...(playerService as any).researchUpgrades, combatMastery: 4 };
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Level: 4 / 10');
+  });
 });
