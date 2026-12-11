@@ -117,10 +117,10 @@ describe('CombatPageComponent', () => {
   });
 });
 
-@Component({ selector: 'app-wall-advisor', template: '<div data-test="advisor" style="height:80px">advice</div>' })
+@Component({ selector: 'app-wall-advisor', standalone: false, template: '<div data-test="advisor" style="height:80px">advice</div>' })
 class StubWallAdvisorComponent {}
 
-@Component({ selector: 'app-encounter-panel', template: '<div style="height:100px">panel</div>' })
+@Component({ selector: 'app-encounter-panel', standalone: false, template: '<div style="height:100px">panel</div>' })
 class StubEncounterPanelComponent {}
 
 describe('CombatPageComponent advisor placement (fu-215)', () => {
