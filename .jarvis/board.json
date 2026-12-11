@@ -5824,6 +5824,13 @@
       "notes": "Approved dec_a32dbe34 (w58). Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
     },
     {
+      "id": "fu-255", "waveId": "w58", "goalId": "g-backlog-dec",
+      "title": "Production build: combat-display CSS is also over the 8 kB style budget (by about 609 bytes)",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-255.md", "docs/audit/2026-12/shots/fu-255-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
+      "notes": "Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
+    },
+    {
       "id": "fu-254", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
