@@ -474,6 +474,12 @@
       "id": "w54",
       "goalId": "g-backlog-dec",
       "index": 55,
+      "status": "running"
+    },
+    {
+      "id": "w55",
+      "goalId": "g-backlog-dec",
+      "index": 56,
       "status": "planned"
     }
   ],
@@ -5579,8 +5585,36 @@
       "id": "fu-222", "waveId": "w54", "goalId": "g-backlog-dec",
       "title": "UI polish from the w52 walk (MED 3): the defeat column is a tall empty box holding one \"You lose\" line",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-222.md", "docs/audit/2026-12/shots/fu-222-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-220"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-220"],
       "notes": "Approved by Jarvis dec_a08c6e1f (w54, after fu-220; split from fu-221 by dec_ed5a407f). Layout only: shrink the column or share the space; no new defeat summary or new text. Walk + critique at 1366/1920."
+    },
+    {
+      "id": "fu-223", "waveId": "w54", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w53 review: 3 minor findings (no spec for the fu-221 floating-number rules; header badge spec does not skip @media rules; fu-221 handoff stale)",
+      "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-221.md", "docs/handoffs/fu-223.md", "docs/handoffs/fu-220.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-221"],
+      "notes": "Approved by Jarvis dec_2e46a15e (w54). rev_ea1a0fa355a8 -1..-3 and rev_f55531d143ac -1..-3 (fu-225 folded in, dec_2f5f44f2: fu-220 handoff title). Float spec reads the stylesheet rule for the r2 position (top 100%, fu221-float-down) with a bite. Test and docs only."
+    },
+    {
+      "id": "fu-224", "waveId": "w55", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w53 walk (2 MEDs): advice card body clipped by its 180px cap, and long monster names cut off at 1366",
+      "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-224.md", "docs/audit/2026-12/shots/fu-224-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-222", "fu-221"],
+      "notes": "Approved by Jarvis dec_f0f6223e (w55). CSS only (wrap or resize, no tooltip markup). fu-226 folded in (dec_4a57d1ba): numbers over HP-bar text 74% at speed 2. Walk measures portraits, names, HP text at 1366/1920; keep Risk Policy in view."
+    },
+    {
+      "id": "fu-225", "waveId": "w54", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w53 re-review: fu-220 handoff title still says PARTIAL",
+      "owns": ["docs/handoffs/fu-220.md"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 5, "gated": false,
+      "notes": "Folded into fu-223 (dec_2f5f44f2); its file is in fu-223's owns."
+    },
+    {
+      "id": "fu-226", "waveId": "w55", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w53 re-walk (MED): floating damage numbers sit over the HP bar text most of a fast fight",
+      "owns": ["src/app/components/combat-display/combat-display.component.css"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 5, "gated": false,
+      "notes": "Folded into fu-224 (dec_4a57d1ba); notes and shots under fu-224."
     },
     {
       "id": "fu-215", "waveId": "w51", "goalId": "g-backlog-dec",
