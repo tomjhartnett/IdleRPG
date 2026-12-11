@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { MONSTER_AFFIX_BONUSES } from '../../models/entity.model';
@@ -46,20 +47,59 @@ export interface CreatureDetail {
     selector: 'app-player-bestiary',
     templateUrl: './player-bestiary.component.html',
     styleUrls: ['./player-bestiary.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class PlayerBestiaryComponent {
+export class PlayerBestiaryComponent implements OnInit, OnDestroy, DoCheck {
 
   // Name search, zone jump target and the card currently opened for detail.
-  search = '';
-  zoneFilter = 'all';
-  selected: CreatureDetail | null = null;
+  // Setters mark the view: specs and handlers write these directly, and OnPush would not redraw otherwise.
+  private _search = '';
+  private _zoneFilter = 'all';
+  private _selected: CreatureDetail | null = null;
+  get search(): string { return this._search; }
+  set search(v: string) { this._search = v; this.cdr.markForCheck(); }
+  get zoneFilter(): string { return this._zoneFilter; }
+  set zoneFilter(v: string) { this._zoneFilter = v; this.cdr.markForCheck(); }
+  get selected(): CreatureDetail | null { return this._selected; }
+  set selected(v: CreatureDetail | null) { this._selected = v; this.cdr.markForCheck(); }
+
+  private lastSignature = '';
+  private refreshSub?: Subscription;
 
   constructor(
     public playerManagementService: PlayerManagementService,
-    public combatManager: CombatManagerService
+    public combatManager: CombatManagerService,
+    private cdr: ChangeDetectorRef
   ) { }
+
+  /**
+   * Kills have no event stream, so a short timer (and ngDoCheck) compares a signature of the kill
+   * tables, boss clears and level, and redraws when it moves.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const pms = this.playerManagementService;
+    const affixes = pms.bestiary ?? {};
+    let affixTotal = 0;
+    for (const k in affixes) affixTotal += affixes[k];
+    const sig = (this.zoneStateKey() ?? 'none') + '#' + affixTotal + '#' + Object.keys(affixes).length;
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+    }
+  }
 
   get bestiaryLevel(): number {
     return this.playerManagementService.bestiaryKillCount;
