@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w48 on master (0ac5199); wave/w49 running; 2026-12-11. (older)
+
+- **Main: master = 0ac5199** (w48 fast_forward, pushed by the station). Gate for master: b28e4f797f2b345443f2f13779fb995f EXIT 0 at bbf486a.
+- **wave/w48:** fu-183 0ad9d30, fu-184 7756d87, fu-185 3816d25, fu-186 c1c7fef, fu-187 83d9a11 (r3), fu-188 6ea50c5 (r2, PM committed 85da715), fu-189 6608722, fu-190 6527b24. 316/316 combined; review rev_38ab6c450508 pass 85 (minors -> fu-206).
+- **w48 walk (parked): w48/fu-183-walk 0130e37**, critique HIGH 0, MED 14, LOW 19 (MEDs -> fu-207, fu-208).
+
 ## w44..w47 on master (f5b7175); wave/w48 running; 2026-12-10. (older)
 
 - **Main: master = f5b7175** after fast_forwards w44 f83b543 (gate b68937f7 EXIT 0 at 435d6ab), w45 de97e4b (gate 0de587f2 EXIT 0 at b011998), w46 e6cc2c5 (gate cf346f4d EXIT 0 at 806a599), w47 f5b7175 (gate c928fa23 EXIT 0 at 236b40d), all pushed by the station.
