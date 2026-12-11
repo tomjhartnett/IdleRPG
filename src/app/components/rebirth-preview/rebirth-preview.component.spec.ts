@@ -1,4 +1,9 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { PlayerManagementService } from '../../services/player-management.service';
+import { CombatManagerService } from '../../services/combat-manager.service';
+import { RunHistoryService } from '../../services/run-history.service';
+import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { RebirthPreviewComponent } from './rebirth-preview.component';
 import { BehaviorSubject } from 'rxjs';
 
@@ -258,4 +263,36 @@ describe('RebirthPreviewComponent', () => {
       fx.nativeElement.remove();
     });
   });
+
+  it('redraws when the weapon rank hits the cap through the service (OnPush stale check)', fakeAsync(() => {
+    const player: any = {
+      player: { level: 10 }, canUpgradeWeapon: true, reforgeCapped: false, reforgeRankCap: 3,
+      inventorySet: { slots: new Map([['Main Hand', { level: 10, reforgeRank: 2 }]]) },
+      buildRebirthPreview: () => ({ unlocked: true, currentWeaponTier: 'Mythic ★2', nextWeaponTier: 'Mythic ★3', currentWeaponLevel: 10, requiredLevel: 10, levelsRemaining: 0, retained: [], lost: [], currentStartingDps: 1, projectedStartingDps: 2, projectedStartingLevel: 1, bonusStartingLevels: 0, previousPeakLevel: 0, previousRunSeconds: null, estimatedRecoverySeconds: null })
+    };
+    TestBed.configureTestingModule({
+      declarations: [RebirthPreviewComponent, CompactNumberPipe],
+      providers: [
+        { provide: PlayerManagementService, useValue: player },
+        { provide: CombatManagerService, useValue: combat },
+        { provide: RunHistoryService, useValue: history }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    const fx = TestBed.createComponent(RebirthPreviewComponent);
+    fx.detectChanges();
+    fx.componentInstance.open();
+    fx.detectChanges();
+    tick(250);
+    const el = fx.nativeElement as HTMLElement;
+    // The preview is unlocked, so the "at its star cap" lock text never shows here; the capped
+    // headline ("No change: star cap reached") is what the template draws once reforgeCapped is true.
+    expect(el.textContent).not.toContain('No change: star cap reached');
+
+    player.reforgeCapped = true;
+    player.inventorySet.slots.get('Main Hand').reforgeRank = 3;
+    tick(250);
+    expect(el.textContent).toContain('No change: star cap reached');
+    fx.destroy();
+  }));
 });
