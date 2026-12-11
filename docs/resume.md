@@ -3,7 +3,7 @@
 Read this first. Project: IdleRPG (Angular 22 on master since w23). Main branch: `master`; the main checkout stays on it (owner, 21 Oct).
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun; since dc-9 its `pretest` runs `ng lint` first), run only via run_gate in a slot worktree whose node_modules match the commit (gate does not install).
 
-## w56 gated (e02414fa EXIT 0 at 627ec15), walk pending; merge order w51 (inb_4881e2eb, owner) -> w52 -> w53 -> w54 -> w55 -> w56; w57 next. 2026-12-11. START HERE
+## w56 gated (e02414fa EXIT 0 at 627ec15), walked (parked w56/fu-231-walk f5d3118: HIGH 0, MED 3, LOW 4; panel height changes up to 160 px with affix rows but nothing moves: LOW), ready-to-merge; merge order w51 (inb_4881e2eb, owner) -> w52 -> w53 -> w54 -> w55 -> w56; w57 next. 2026-12-11. START HERE
 
 - **wave/w56 (slot-1, board slot):** cut from wave/w55 bb643f1. Merged: fu-231 9da9720 (newest float only per portrait; encounter panel height auto at 1920; item filter 82->64 px at 1366; keeps re-measured, no regression; lint; 52/52, result in fu-231.md). Review rev_e3efba76e958 pass 77 (minors -> fu-232, w57, dec_5c2f819b). **Gate: e02414faa27eb88f174c615dc909d592 EXIT 0 at 627ec15.** Walk (parked w56/fu-231-walk, slot-4) not yet run (lag holds); it also measures whether the encounter panel jumps in height between fight states (fixed box before fu-231); report jump numbers to Jarvis if found.
 - **w57 (cut from this commit):** fu-232 (specs for the fu-231 rules with bites + the stale encounter-panel comment in combat-page css, comment only; dec_5c2f819b).
