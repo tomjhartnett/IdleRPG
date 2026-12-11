@@ -452,7 +452,7 @@
       "id": "w52",
       "goalId": "g-backlog-dec",
       "index": 53,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5522,14 +5522,14 @@
       "id": "fu-217", "waveId": "w52", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w51 review: 2 minor findings (combat-display row 2 has no layout spec; prestige option hint text has no spec)",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/prestige-page/prestige-page.component.spec.ts", "docs/handoffs/fu-217.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-214", "fu-216"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 25, "gated": false, "after": ["fu-214", "fu-216"],
       "notes": "Approved by Jarvis (w52, test-only with the bite check; cut w52 from wave/w51 once w51 is gated). w51 review rev_62d244943a8a pass, score 86: findings -1 (combat-display row 2 auto, no layout spec) and -2 (prestige hint text, no spec)."
     },
     {
       "id": "fu-218", "waveId": "w52", "goalId": "g-backlog-dec",
       "title": "UI fix from the w51 walk (HIGH): the 'Loot waiting' badge covers the Combat tab label on every non-combat page",
       "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-218.md", "docs/audit/2026-12/shots/fu-218-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "Approved by Jarvis (w52; fu-218 first). From docs/handoffs/fu-214.md w51 walk section (parked w51/fu-214-walk), shot fu-214-walk-03-relics-lootbadge-1366. Pre-existing (badge older than w50). Shots 1366+1920, hidden, muted."
     },
     {
