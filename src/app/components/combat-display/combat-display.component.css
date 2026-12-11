@@ -137,11 +137,14 @@ app-floating-text { flex: none; margin-top: 4px; }
 .recovering-overlay {
   position: absolute; inset: 0; z-index: 5;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  background: rgba(15, 23, 42, 0.9);
+  /* Fully solid: the log lines behind it must not show through the text. */
+  background: #0f172a;
   border-radius: var(--border-radius);
-  color: var(--text-primary);
+  color: #f1f5f9;
   font-weight: 700;
 }
+/* The log sits after the overlay in the DOM; hide it while the overlay covers it. */
+.recovering-overlay ~ .combat-log { visibility: hidden; }
 .recovering-overlay img { width: 48px; height: 48px; object-fit: contain; }
 .countdown { font-size: 28px; color: var(--accent-light); }
 
