@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, fakeAsync, discardPeriodicTasks } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, ViewChild } from '@angular/core';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 import { SmithingComponent } from './smithing.component';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -7,6 +7,15 @@ import { ItemGeneratorService } from '../../services/item-generator.service';
 import { RelicManagerService } from '../../services/relic-manager.service';
 import { createAudioServiceMock, createPlayerManagementServiceMock } from '../../testing/mock-services';
 import { of } from 'rxjs';
+
+@Component({
+  template: `<app-smithing></app-smithing>`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class SmithingHostComponent {
+  @ViewChild(SmithingComponent) child!: SmithingComponent;
+}
 
 describe('SmithingComponent', () => {
   let component: SmithingComponent;
@@ -24,7 +33,7 @@ describe('SmithingComponent', () => {
     );
 
     await TestBed.configureTestingModule({
-      declarations: [ SmithingComponent, CompactNumberPipe ],
+      declarations: [ SmithingComponent, CompactNumberPipe, SmithingHostComponent ],
       providers: [
         { provide: PlayerManagementService, useValue: mockPlayerService }
       ],
@@ -159,21 +168,24 @@ describe('SmithingComponent', () => {
   });
 
   it('redraws the x10 reason line as gold changes on its own (OnPush stale check)', fakeAsync(() => {
-    spyOn(component, 'getDpsIncrease').and.returnValue(0);
-    spyOn(component, 'getEhpIncrease').and.returnValue(0);
+    // The OnPush child sits under an Eager host, so host.detectChanges() only redraws it if it was marked.
+    const host = TestBed.createComponent(SmithingHostComponent);
+    host.detectChanges();
+    const child = host.componentInstance.child;
+    spyOn(child, 'getDpsIncrease').and.returnValue(0);
+    spyOn(child, 'getEhpIncrease').and.returnValue(0);
     mockPlayerService.playerSet.slots.set('Head', makeItem('Head'));
-    component.selectedSlot = 'Head';
+    child.selectedSlot = 'Head';
     let gold = 0;
     (Object.getOwnPropertyDescriptor(mockPlayerService, 'gold')!.get as jasmine.Spy).and.callFake(() => gold);
-    fixture.detectChanges();
-    const lines = () => Array.from(fixture.nativeElement.querySelectorAll('p.reason') as NodeListOf<HTMLElement>).map(e => e.textContent!.trim());
+    host.detectChanges();
+    const lines = () => Array.from(host.nativeElement.querySelectorAll('p.reason') as NodeListOf<HTMLElement>).map(e => e.textContent!.trim());
     expect(lines().some(l => l.includes('more gold'))).toBeTrue();
     gold = 1e12;
-    // The fixture was created in beforeEach outside fakeAsync, so the interval runs on real time and tick()
-    // cannot fire it. Drive the ngDoCheck path instead: a change-detection pass notices the new gold.
-    fixture.detectChanges();
+    // Drive the ngDoCheck path: the host pass runs the child's ngDoCheck, which marks it, so it redraws.
+    host.detectChanges();
     expect(lines().some(l => l.includes('more gold'))).toBeFalse();
-    fixture.destroy();
+    host.destroy();
     discardPeriodicTasks();
   }));
 });
