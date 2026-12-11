@@ -218,4 +218,19 @@ describe('CombatPageComponent stylesheet rules (fu-220)', () => {
     expect(st.justifyContent).toBe('center');
     expect(st.height).toBe('100%');
   });
+
+  it('shrinks the defeated prize panel to its content (fu-222 desktop rule)', () => {
+    const r = rules(s => {
+      const sel = s.replace(/\[_ng[a-z0-9-]*\]/g, '');
+      return sel.includes('app-player-info-panel:has(') && sel.includes('.loss-message:only-child')
+        && !sel.includes('comparison-container') && !sel.includes('app-loot-feed');
+    });
+    expect(r.length).withContext('defeated prize panel rule').toBeGreaterThan(0);
+    const st = r[0].style;
+    expect(st.flexGrow).toBe('0');
+    expect(st.flexShrink).toBe('0');
+    expect(st.flexBasis).toBe('auto');
+    expect(st.getPropertyPriority('flex-grow')).withContext('beats the host rule flex !important').toBe('important');
+    expect(st.height).toBe('auto');
+  });
 });
