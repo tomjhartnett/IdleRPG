@@ -5927,8 +5927,8 @@
       "id": "fu-263", "waveId": "w62", "goalId": "g-backlog-dec",
       "title": "UI polish from the w60 walk (4 MEDs): tall-screen combat card reads empty, empty space below Risk Policy, 1366 skill icons tell apart by colour only",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-page/combat-page.component.css", "src/app/components/skill-bar/skill-bar.component.css", "docs/handoffs/fu-263.md", "docs/audit/2026-12/shots/fu-263-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-256"],
-      "notes": "Approved dec_8336d7c9 (w62, after w61). Lane w62/fu-263 in slot-4. From the w60 walk (w60/fu-252-walk 5803863). Shots 1366/1920/2560, walk + critique off the gated tip; 1366 combat layout unchanged except skill icons; no rule change."
+      "status": "parked", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-256"],
+      "notes": "Approved dec_8336d7c9 (w62, after w61). Parked: question to Jarvis (log shows only 8 lines, the fix needs combat-display.component.ts in owns). w62/fu-263 0a32ee0, slot-4, checks pass. From the w60 walk (w60/fu-252-walk 5803863). Shots 1366/1920/2560, walk + critique off the gated tip; 1366 combat layout unchanged except skill icons; no rule change."
     },
     {
       "id": "fu-262", "waveId": "w60", "goalId": "g-backlog-dec",
