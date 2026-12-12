@@ -285,6 +285,28 @@ describe('CombatDisplayComponent', () => {
       expect(st.columnGap).toBe('4px');
       expect(st.rowGap).toBe('1px');
     });
+
+    // fu-268 (fu-271): the short card (1366x768) fits its content only with these rules (combat-display.log.css).
+    it('fits the short player card: 24px skill slot and 86px portraits under 1440x899', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      const media = '(max-width: 1440px) and (max-height: 899px)';
+      const slot = find(s => s.endsWith('.player-section .skill-slot'), media);
+      expect(slot.length).withContext('skill slot rule in the media block').toBeGreaterThan(0);
+      expect(slot[slot.length - 1].style.height).toBe('24px');
+      const pic = find(s => s.includes('.player-section .portrait') && s.includes('.monster-section .portrait'), media);
+      expect(pic.length).withContext('portrait rule in the media block').toBeGreaterThan(0);
+      expect(pic[pic.length - 1].style.width).toBe('86px');
+      expect(pic[pic.length - 1].style.height).toBe('86px');
+    });
+
+    it('lifts the monster float 6px clear of the HP bar at 1440px wide and under', () => {
+      c.phase = 'fighting';
+      fixture.detectChanges();
+      const r = find(s => s.endsWith('.monster-section app-floating-text .fx-wrap .float'), '(max-width: 1440px)');
+      expect(r.length).withContext('monster float rule in the media block').toBeGreaterThan(0);
+      expect(r[r.length - 1].style.marginTop).toBe('-6px');
+    });
   });
 
   describe('layout rows (fu-216)', () => {
