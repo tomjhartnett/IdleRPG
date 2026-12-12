@@ -107,19 +107,27 @@ describe('SkillBarComponent OnPush', () => {
     expect(cd()).toBe('3');
   });
 
-  it('keeps slots square and wraps instead of shrinking them in a narrow bar', () => {
+  it('keeps slots square in one row, shrinking with the space', () => {
+    engine.abilities = ['a', 'b', 'c', 'd', 'e', 'f'].map(id => ({ ...spec, id, name: id }));
+    fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
     host.style.display = 'block';
-    host.style.width = '40px';
-    const bar = getComputedStyle(host.querySelector('.skill-bar') as HTMLElement);
-    const skill = host.querySelector('.skill') as HTMLElement;
-    const cs = getComputedStyle(skill);
-    expect(bar.flexWrap).toBe('wrap');
-    expect(cs.flexShrink).toBe('0');
-    expect(cs.aspectRatio.replace(/\s/g, '')).toBe('1/1');
-    const r = skill.getBoundingClientRect();
-    expect(r.width).toBe(28);
-    expect(r.height).toBe(28);
+    const bar = host.querySelector('.skill-bar') as HTMLElement;
+    const skills = () => Array.from(host.querySelectorAll('.skill')) as HTMLElement[];
+    expect(skills().length).toBe(6);
+    host.style.width = '120px';
+    expect(getComputedStyle(bar).flexWrap).toBe('nowrap');
+    for (const s of skills()) {
+      const r = s.getBoundingClientRect();
+      expect(Math.abs(r.width - r.height)).toBeLessThan(0.5);
+      expect(r.width).toBeLessThan(28);
+    }
+    host.style.width = '400px';
+    for (const s of skills()) {
+      const r = s.getBoundingClientRect();
+      expect(r.width).toBe(28);
+      expect(r.height).toBe(28);
+    }
   });
 
   it('shows the dim state when mana runs short', () => {
