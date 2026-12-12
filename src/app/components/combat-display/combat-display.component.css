@@ -17,7 +17,8 @@
   pointer-events: none;
 }
 .gate-banner span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gate-banner img { width: 24px; height: 24px; flex: none; object-fit: contain; }
+.gate-banner img, .boss-plate img, .status-icon { flex: none; object-fit: contain; }
+.gate-banner img { width: 24px; height: 24px; }
 
 .combat-container {
   display: grid;
@@ -42,7 +43,7 @@
 .monster-section.boss { border: 2px solid var(--danger); box-shadow: 0 0 16px rgba(239, 68, 68, 0.5); }
 
 .section-head { height: 40px; width: 100%; flex: none; }
-.name {
+.name, .loot-name {
   max-width: 100%; font-size: 15px; line-height: 1.25; font-weight: bold; color: var(--accent);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word;
 }
@@ -57,7 +58,7 @@
   border-radius: var(--border-radius-sm);
   overflow: hidden;
 }
-.boss-plate img { width: 18px; height: 18px; flex: none; object-fit: contain; }
+.boss-plate img { width: 18px; height: 18px; }
 
 app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content: center; }
 .portrait {
@@ -68,8 +69,7 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
 .player-section .portrait { border-color: var(--primary-light); }
 /* fu-256: while the art loads (or swaps to the next monster) show a styled skull placeholder, not a blank grey square. */
 .monster-portrait {
-  background: radial-gradient(circle at 50% 40%, var(--bg-hover, #374151) 0%, var(--bg-tertiary) 75%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239ca3af'%3E%3Cpath d='M12 2a9 9 0 0 0-9 9c0 3.1 1.6 5.8 4 7.4V21h3v-2h4v2h3v-2.6c2.4-1.6 4-4.3 4-7.4a9 9 0 0 0-9-9zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E") center / 50% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23999'%3E%3Cpath d='M12 2a9 9 0 0 0-9 9c0 3 2 6 4 7v3h10v-3c2-1 4-4 4-7a9 9 0 0 0-9-9zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E") center / 50% no-repeat var(--bg-tertiary);
 }
 .monster-portrait.loaded { background: var(--bg-tertiary); } /* loaded art: no skull behind transparent pixels */
 /* fu-221: floats start under the portrait frame and drift down; fu-231: only the newest float per portrait shows. */
@@ -87,7 +87,7 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
 .red-bar { background: var(--danger); }
 .blue-bar { background: var(--primary-light); }
 .status-row { height: 16px; display: flex; gap: 2px; overflow: hidden; margin-top: 2px; flex: none; }
-.status-icon { width: 16px; height: 16px; flex: none; object-fit: contain; }
+.status-icon { width: 16px; height: 16px; }
 .bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; }
 .level-text { height: 18px; line-height: 18px; font-size: 13px; color: var(--text-secondary); }
 
@@ -123,7 +123,7 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
   animation: loot-pop 0.45s ease-out; pointer-events: none;
 }
 .loot-label { color: var(--text-muted); font-size: 12px; }
-.loot-name { max-width: 100%; font-size: 13px; line-height: 1.25; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+.loot-name { font-size: 13px; font-weight: 800; }
 @keyframes loot-pop { 0% { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
 
 /* fu-255: item-filter rules live in combat-display.filter.css */
@@ -163,15 +163,13 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
   @media (max-width: 1100px) { .combat-display-container:has(.gate-banner) { grid-template-rows: auto auto; } }
   /* fu-141: log top gap under a banner (margin, not padding: scrolled lines draw inside padding). Zone/boss banners may wrap to two lines. */
   .combat-display-container:has(.fx-banner .banner) .combat-log { margin-top: 36px; }
-  .combat-display-container:has(.fx-banner .banner-zone) .combat-log,
-  .combat-display-container:has(.fx-banner .banner-boss) .combat-log { margin-top: 56px; }
+  .combat-display-container:has(.fx-banner :is(.banner-zone, .banner-boss)) .combat-log { margin-top: 56px; }
 }
 /* fu-141 r3: at 769-1440px zone/boss banners get up to 220px so they wrap to at most two lines. */
 @media (min-width: 769px) and (max-width: 1440px) {
-  .fx-banner:has(.banner-zone), .fx-banner:has(.banner-boss) { max-width: 220px; }
+  .fx-banner:has(:is(.banner-zone, .banner-boss)) { max-width: 220px; }
 }
 @media (min-width: 1441px) and (min-height: 801px) {
   .combat-display-container:has(.fx-banner .banner) .combat-log { margin-top: 46px; }
-  .combat-display-container:has(.fx-banner .banner-zone) .combat-log,
-  .combat-display-container:has(.fx-banner .banner-boss) .combat-log { margin-top: 58px; }
+  .combat-display-container:has(.fx-banner :is(.banner-zone, .banner-boss)) .combat-log { margin-top: 58px; }
 }
