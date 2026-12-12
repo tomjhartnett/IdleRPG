@@ -56,6 +56,17 @@ describe('AudioService', () => {
     expect(svc.played).toEqual(['playerDeath', 'levelUp', 'boss', 'loot', 'reforge', 'achievement']);
   });
 
+  it('logs a dev-mode debug line and does not throw when synth fails', () => {
+    const debug = spyOn(console, 'debug');
+    (svc as any).gestureSeen = true;
+    (svc as any).ctx = {};
+    (svc as any).master = {};
+    (svc as any).synth = () => { throw new Error('boom'); };
+    expect(() => svc.abilitySound('cleave')).not.toThrow();
+    expect(debug).toHaveBeenCalledTimes(1);
+    expect(debug.calls.mostRecent().args[0]).toBe('audio: playback failed');
+  });
+
   it('picks ability flavours by id', () => {
     svc.abilitySound('fireball'); svc.abilitySound('frost_nova');
     svc.abilitySound('healing_touch'); svc.abilitySound('cleave');
