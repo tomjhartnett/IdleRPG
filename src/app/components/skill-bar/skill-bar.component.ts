@@ -92,7 +92,8 @@ export class SkillBarComponent implements OnInit, OnDestroy, DoCheck {
   private idleSpecs(): AbilitySpec[] {
     try {
       return this.players.fightAbilitySetup().abilities;
-    } catch {
+    } catch (e) {
+      console.error('skill-bar: fightAbilitySetup failed', e);
       return [];
     }
   }
