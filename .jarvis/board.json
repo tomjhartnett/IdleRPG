@@ -568,6 +568,12 @@
       "id": "w63",
       "goalId": "g-backlog-dec",
       "index": 64,
+      "status": "running"
+    },
+    {
+      "id": "w64",
+      "goalId": "g-backlog-dec",
+      "index": 65,
       "status": "planned"
     }
   ],
@@ -5927,6 +5933,13 @@
       "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-fx/combat-log.ts", "docs/handoffs/fu-266.md", "docs/audit/2026-12/shots/fu-266-*"],
       "status": "dropped", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_d7e2aed4, folded into fu-265 (host; lane w63/fu-265). From the w61 walk (w61/fu-256-walk 11fbe7c)."
+    },
+    {
+      "id": "fu-268", "waveId": "w64", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w62 walk (3 MEDs): 1366 skill rings clipped at the card edge; 1366 float overlaps the monster HP bar; 2560 dead space beside the 1300 px column",
+      "owns": ["src/app/components/skill-bar/skill-bar.component.css", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-268.md", "docs/audit/2026-12/shots/fu-268-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-265"],
+      "notes": "Approved dec_2fcbe131 (w64, after w63). From the w62 walk (w62/fu-263-walk 853d2ff). Shots 1366/1920/2560, walk + critique; new combat-display rules in the inline styles split, no budget raise."
     },
     {
       "id": "fu-267", "waveId": "w62", "goalId": "g-backlog-dec",
