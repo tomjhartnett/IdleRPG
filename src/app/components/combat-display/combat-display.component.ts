@@ -17,9 +17,7 @@ const RARITY_VAR: Record<string, string> = {
 @Component({
     selector: 'app-combat-display',
     templateUrl: './combat-display.component.html',
-    styleUrls: ['./combat-display.component.css', './combat-display.filter.css'],
-    // fu-266: kept out of the .css file, which sits at its 8 kB budget
-    styles: ['.combat-log li.div { text-align: center; color: var(--text-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-block: 1px solid var(--border-color); margin: 2px 0; }'],
+    styleUrls: ['./combat-display.component.css', './combat-display.filter.css', './combat-display.log.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
