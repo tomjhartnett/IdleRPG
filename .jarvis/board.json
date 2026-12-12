@@ -5826,8 +5826,8 @@
       "id": "fu-253", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Production build fails: prestige-page CSS is over the 8 kB style budget",
       "owns": ["src/app/components/prestige-page/prestige-page.component.css", "angular.json", "docs/handoffs/fu-253.md", "docs/audit/2026-12/shots/fu-253-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_a32dbe34 (w58). w58/fu-253 dd02a7b: prestige budget error gone in ng build; shots/lint/spec pending. Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_a32dbe34 (w58). Merged d44ee41: prestige css 10,187 -> 8,532 B raw (about 7.4 kB min), ng build has no prestige budget line; lint clean, 29 SUCCESS; before/after shots 1920+1366, all 90 boxes match. No budget raise. combat-display css budget -> fu-255 (w59)."
     },
     {
       "id": "fu-255", "waveId": "w59", "goalId": "g-backlog-dec",
