@@ -5861,10 +5861,17 @@
     },
     {
       "id": "fu-258", "waveId": "w59", "goalId": "g-backlog-dec",
-      "title": "Gate smoke step: serve the already-built dist/ instead of a second ng serve compile (flaky under load)",
+      "title": "Gate smoke step: one dev build into dist/smoke served statically, instead of ng serve (flaky under load)",
       "owns": ["tools/smoke/run.mjs", "tools/smoke/README.md", "docs/handoffs/fu-258.md"],
       "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_27295c77. Merged fb26024. Prod dist/ lacks window.ng (smoke seeds level/unlocks via ng.getComponent), so round 2 builds one dev bundle (no watch, 8 min limit) into dist/smoke and serves it statically; nav label 'Sets & Vault' fixed. Smoke 2 passes (~3 min, 229 s), nothing left running, lint ok. Approach kept (dec_bb2e41e2)."
+    },
+    {
+      "id": "fu-260", "waveId": "w60", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w59 review (rev_c1af1d2fa0b9): audio dev-debug spec (fu-250) and narrow skill slots at 1366 (fu-241)",
+      "owns": ["src/app/services/audio.service.spec.ts", "src/app/components/skill-bar/skill-bar.component.css", "src/app/components/skill-bar/skill-bar.component.spec.ts", "docs/handoffs/fu-260.md", "docs/audit/2026-12/shots/fu-260-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_949647f6 (w60). Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
     },
     {
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
