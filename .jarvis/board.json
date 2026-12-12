@@ -5923,9 +5923,16 @@
     {
       "id": "fu-265", "waveId": "w63", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w61 review (rev_ada292fd2b62 -2, -3): portrait load/fallback into component methods with a spec; header chip rule off ::ng-deep (+ fu-266 folded: divider style, kill tag)",
-      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/header/header.component.css", "src/app/components/next-goal/next-goal.component.ts", "docs/handoffs/fu-265.md", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-fx/combat-log.ts", "docs/handoffs/fu-266.md", "docs/audit/2026-12/shots/fu-266-*", "docs/audit/2026-12/shots/fu-265-*", "src/app/engine/fight-engine.ts", "src/app/services/combat-manager.service.ts"],
+      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/header/header.component.css", "src/app/components/next-goal/next-goal.component.ts", "docs/handoffs/fu-265.md", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-fx/combat-log.ts", "docs/handoffs/fu-266.md", "docs/audit/2026-12/shots/fu-266-*", "docs/audit/2026-12/shots/fu-265-*", "src/app/engine/fight-engine.ts", "src/app/services/combat-manager.service.ts", "src/app/components/combat-display/combat-display.log.css"],
       "status": "done", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false, "after": ["fu-263"],
-      "notes": "Approved dec_c3809cd3; host for fu-266 (dec_d7e2aed4). Merged 9412e7f: portrait load/error methods; chip width in next-goal styles, no ::ng-deep (dec_7c011559); divider class (inline styles split); (kill) tag from the engine killed flag via combat-manager (dec_e08bc4fb, dec_28ffcb1c). Lint, 146 SUCCESS x2, bites bit, build 1.18 MB, shots."
+      "notes": "Approved dec_c3809cd3; host for fu-266 (dec_d7e2aed4) and fu-269 (dec_a1129843). Merged 9412e7f: portrait methods; chip width in next-goal styles (dec_7c011559); divider; (kill) tag (dec_e08bc4fb, dec_28ffcb1c). r4 845bd33 (fu-269): split joined CSS line, divider rule into combat-display.log.css; spec 36 SUCCESS, build ok."
+    },
+    {
+      "id": "fu-269", "waveId": "w63", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w63 review (rev_fda4ddc0748d -1, -2): split the joined CSS line; divider rule out of inline styles into combat-display.log.css",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.log.css"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 15, "gated": false,
+      "notes": "Approved dec_a1129843, folded into fu-265 (host; lane w63/fu-265-r4) before the w63 gate."
     },
     {
       "id": "fu-266", "waveId": "w63", "goalId": "g-backlog-dec",
@@ -5937,7 +5944,7 @@
     {
       "id": "fu-268", "waveId": "w64", "goalId": "g-backlog-dec",
       "title": "UI polish from the w62 walk (3 MEDs): 1366 skill rings clipped at the card edge; 1366 float overlaps the monster HP bar; 2560 dead space beside the 1300 px column",
-      "owns": ["src/app/components/skill-bar/skill-bar.component.css", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-268.md", "docs/audit/2026-12/shots/fu-268-*"],
+      "owns": ["src/app/components/skill-bar/skill-bar.component.css", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-268.md", "docs/audit/2026-12/shots/fu-268-*", "src/app/components/combat-display/combat-display.log.css"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-265"],
       "notes": "Approved dec_2fcbe131 (w64, after w63). From the w62 walk (w62/fu-263-walk 853d2ff). Shots 1366/1920/2560, walk + critique; new combat-display rules in the inline styles split, no budget raise."
     },

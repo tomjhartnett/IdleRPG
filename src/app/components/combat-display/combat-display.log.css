@@ -1,0 +1,13 @@
+/* Combat log rules split out of combat-display.component.css, which sits at its 8 kB budget (fu-269). */
+
+/* fu-266: "New fight" divider, one muted centred line */
+.combat-log li.div {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-block: 1px solid var(--border-color);
+  margin: 2px 0;
+}
