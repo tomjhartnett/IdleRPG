@@ -1,5 +1,5 @@
-import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { TestBed, ComponentFixture, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Router } from '@angular/router';
 import { Subject, of } from 'rxjs';
@@ -11,6 +11,11 @@ import { SaveSlotManagerService } from './services/save-slot-manager.service';
 import { TutorialService } from './services/tutorial.service';
 import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
 import { OfflineProgressService } from './services/offline-progress.service';
+
+// The app shell is OnPush. The stale-value specs wrap it in an
+// Eager host: only the shell's own markForCheck calls, ngDoCheck signature and 250 ms timer can redraw it.
+@Component({ selector: 'app-root-host', standalone: false, changeDetection: ChangeDetectionStrategy.Eager, template: '<app-root></app-root>' })
+class AppHostComponent {}
 
 describe('AppComponent banners and saves', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -34,7 +39,7 @@ describe('AppComponent banners and saves', () => {
     combat = { setSpeed: jasmine.createSpy('speed'), onKillCallback: undefined, showPercents: false };
     TestBed.configureTestingModule({
       imports: [RouterTestingModule],
-      declarations: [AppComponent],
+      declarations: [AppComponent, AppHostComponent],
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
         { provide: PlayerManagementService, useValue: { setVault: { mastery: {} } } },
@@ -52,6 +57,12 @@ describe('AppComponent banners and saves', () => {
 
   afterEach(() => fixture.destroy());
 
+  // OnPush root: a field set straight on the component needs the view marked before the redraw (spec-only).
+  const redraw = () => {
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
+    fixture.detectChanges();
+  };
+
   it('shows a banner when saveError$ emits, and dismisses it', () => {
     expect(fixture.nativeElement.querySelector('[data-test="save-error-banner"]')).toBeNull();
     saveError$.next('storage full');
@@ -60,7 +71,7 @@ describe('AppComponent banners and saves', () => {
     expect(el).not.toBeNull();
     expect(el.textContent).toContain('storage full');
     comp.dismissSaveError();
-    fixture.detectChanges();
+    redraw();
     expect(fixture.nativeElement.querySelector('[data-test="save-error-banner"]')).toBeNull();
   });
 
@@ -69,27 +80,27 @@ describe('AppComponent banners and saves', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('[data-test="conflict-banner"]')).not.toBeNull();
     comp.overwriteOtherTab();
-    fixture.detectChanges();
+    redraw();
     expect(fixture.nativeElement.querySelector('[data-test="conflict-banner"]')).toBeNull();
   });
 
   it('shows the welcome-back modal with a Continue button', () => {
     comp.welcomeBack = { awaySec: 7200, fights: 10, xp: 100, levels: 1, gold: 50, credits: 2, gated: true, bossName: 'Gnarlfang the Gnoll Chieftain' };
-    fixture.detectChanges();
+    redraw();
     const text = fixture.nativeElement.querySelector('[data-test="welcome-back"]').textContent;
     expect(text).toContain('2h 0m');
     expect(text).toContain('Gnarlfang');
     comp.closeWelcomeBack();
-    fixture.detectChanges();
+    redraw();
     expect(fixture.nativeElement.querySelector('[data-test="welcome-back"]')).toBeNull();
   });
 
   it('shows rested XP gained in the welcome-back modal only when present', () => {
     comp.welcomeBack = { awaySec: 7200, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null };
-    fixture.detectChanges();
+    redraw();
     expect(fixture.nativeElement.querySelector('[data-test="wb-rested"]')).toBeNull();
     comp.welcomeBack = { awaySec: 7200, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null, restedGained: 1234 };
-    fixture.detectChanges();
+    redraw();
     expect(fixture.nativeElement.querySelector('[data-test="wb-rested"]').textContent).toContain('1,234');
   });
 
@@ -142,6 +153,64 @@ describe('AppComponent banners and saves', () => {
     arm(); document.body.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.documentElement }));
     expect(pm.showTooltip).toBeTrue();
   });
+
+  describe('OnPush refresh (Eager host)', () => {
+    let host: ComponentFixture<AppHostComponent>;
+    let app: AppComponent;
+    let pm: any;
+    const enterGame = () => {
+      app.inGame = true;
+      host.debugElement.children[0].injector.get(ChangeDetectorRef).markForCheck();
+      host.detectChanges();
+    };
+    beforeEach(() => {
+      host = TestBed.createComponent(AppHostComponent);
+      host.detectChanges();
+      app = host.debugElement.children[0].componentInstance;
+      pm = TestBed.inject(PlayerManagementService);
+    });
+    afterEach(() => host.destroy());
+
+    it('shows the save-error banner when saveError$ emits', () => {
+      saveError$.next('disk full');
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('[data-test="save-error-banner"]')).not.toBeNull();
+    });
+
+    it('shows the conflict banner when conflict$ emits', () => {
+      conflict$.next('other tab');
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('[data-test="conflict-banner"]')).not.toBeNull();
+    });
+
+    it('shows the welcome-back modal when the offline service reports', () => {
+      TestBed.inject(OfflineProgressService).onWelcomeBack!({ awaySec: 7200, fights: 1, xp: 1, levels: 0, gold: 1, credits: 0, gated: false, bossName: null });
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('[data-test="welcome-back"]')).not.toBeNull();
+    });
+
+    it('shows the item tooltip when the flag flips on a service (ngDoCheck signature)', () => {
+      enterGame();
+      expect(host.nativeElement.querySelector('app-tooltip')).toBeNull();
+      pm.showTooltip = true;
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('app-tooltip')).not.toBeNull();
+    });
+
+    it('shows the item tooltip from its own 250 ms timer when nothing else checks it', fakeAsync(() => {
+      const h = TestBed.createComponent(AppHostComponent);
+      h.detectChanges();
+      h.debugElement.children[0].componentInstance.inGame = true;
+      h.debugElement.children[0].injector.get(ChangeDetectorRef).markForCheck();
+      h.detectChanges();
+      expect(h.nativeElement.querySelector('app-tooltip')).toBeNull();
+      pm.showTooltip = true;
+      tick(250);
+      expect(h.nativeElement.querySelector('app-tooltip')).not.toBeNull();
+      h.destroy();
+      discardPeriodicTasks();
+    }));
+  });
 });
 
 describe('AppComponent skip link', () => {
@@ -171,6 +240,7 @@ describe('AppComponent skip link', () => {
     fixture.detectChanges();
     // ngOnInit routes to the menu (inGame false); enter the game afterwards.
     fixture.componentInstance.inGame = true;
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
   });
 

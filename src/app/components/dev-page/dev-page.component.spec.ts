@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Router } from '@angular/router';
@@ -7,6 +7,11 @@ import { createCombatManagerServiceMock } from '../../testing/mock-services';
 import { DevPageComponent } from './dev-page.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { FormsModule } from '@angular/forms';
+
+// The dev page is OnPush. A root fixture's detectChanges always redraws, so the stale-value specs wrap it in an
+// Eager host: only the page's own markForCheck calls in runTests can redraw it.
+@Component({ selector: 'app-dev-page-host', standalone: false, changeDetection: ChangeDetectionStrategy.Eager, template: '<app-dev-page></app-dev-page>' })
+class DevPageHostComponent {}
 
 describe('DevPageComponent', () => {
   let component: DevPageComponent;
@@ -22,7 +27,7 @@ describe('DevPageComponent', () => {
     mockCombat = createCombatManagerServiceMock(['setSpeed']);
 
     await TestBed.configureTestingModule({
-      declarations: [ DevPageComponent ],
+      declarations: [ DevPageComponent, DevPageHostComponent ],
       imports: [ FormsModule ],
       providers: [
         { provide: Router, useValue: mockRouter },
@@ -123,5 +128,35 @@ describe('DevPageComponent', () => {
     expect(mockCombat.setSpeed).toHaveBeenCalledWith(1000, { dev: true });
     fixture.nativeElement.querySelector('.turbo-off').click();
     expect(mockCombat.setSpeed).toHaveBeenCalledWith(1);
+  });
+
+  describe('OnPush refresh (Eager host)', () => {
+    let host: ComponentFixture<DevPageHostComponent>;
+    let page: DevPageComponent;
+    beforeEach(() => {
+      host = TestBed.createComponent(DevPageHostComponent);
+      host.detectChanges();
+      page = host.debugElement.children[0].componentInstance;
+      page.config.targetLevel = 3;
+      page.config.testRogue = false;
+      page.config.testMage = false;
+    });
+    afterEach(() => host.destroy());
+
+    it('shows the pause button while a run is in progress (markForCheck per class)', async () => {
+      expect(host.nativeElement.querySelector('.btn-warning:not(.turbo-on)')).toBeNull();
+      const run = page.runTests();
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('.btn-warning:not(.turbo-on)')).not.toBeNull();
+      await run;
+    });
+
+    it('shows the results and the Run button again when the run finishes', async () => {
+      await page.runTests();
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('.results-table')).not.toBeNull();
+      expect(host.nativeElement.querySelector('.btn-primary')).not.toBeNull();
+      expect(host.nativeElement.querySelector('.btn-warning:not(.turbo-on)')).toBeNull();
+    });
   });
 });

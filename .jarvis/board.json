@@ -5742,14 +5742,14 @@
       "id": "fu-240", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Walk check: 'You Got an Item!' tutorial and the capped/locked reforge states",
       "owns": ["docs/audit/2026-12/walk-fu-240.md", "docs/audit/2026-12/shots/fu-240-*", "docs/handoffs/fu-240.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 40, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md items 4, 5 not done. Headless walk, docs only; any bug comes back as a proposal."
     },
     {
       "id": "fu-241", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Walk check: skill bar with 3 or more skills (clipping)",
       "owns": ["docs/audit/2026-12/walk-fu-241.md", "docs/audit/2026-12/shots/fu-241-*", "docs/handoffs/fu-241.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 3 (#41). Headless walk at 1366 and 1920, docs only."
     },
     {
@@ -5771,14 +5771,14 @@
       "title": "OnPush batch E: combat-display and combat-page",
       "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-page/combat-page.component.ts", "src/app/components/combat-page/combat-page.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-244.md", "docs/audit/2026-12/shots/fu-244-*"],
       "status": "done", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-232", "fu-233"],
-      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch E. Owns + 2 specs (dec_2d2eb3da). Merged 35437e1: lint clean, 61 SUCCESS x2 (2 old specs markForCheck, spec-only), bites 1 and 2a bit; bite 2b (timer detectChanges) re-run pending. Combat walk pending."
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch E. Owns + 2 specs (dec_2d2eb3da). Merged 35437e1: lint clean, 61 SUCCESS x2 (2 old specs markForCheck, spec-only), bites 1, 2a and 2b all bit (note 92dc13a). Combat walk pending."
     },
     {
       "id": "fu-245", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush last batch: header, dev page and app shell",
-      "owns": ["src/app/components/header/header.component.ts", "src/app/components/dev-page/dev-page.component.ts", "src/app/components/dev-page/dev-page.component.spec.ts", "src/app/app.component.ts", "src/app/app.component.spec.ts", "eslint.config.js", "docs/handoffs/fu-245.md", "docs/audit/2026-12/shots/fu-245-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-243", "fu-244"],
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. ONPUSH-PLAN.md last batch. Walk of header badges and nav."
+      "owns": ["src/app/components/header/header.component.ts", "src/app/components/header/header.component.spec.ts", "src/app/components/dev-page/dev-page.component.ts", "src/app/components/dev-page/dev-page.component.spec.ts", "src/app/app.component.ts", "src/app/app.component.spec.ts", "eslint.config.js", "docs/handoffs/fu-245.md", "docs/audit/2026-12/shots/fu-245-*"],
+      "status": "done", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-243", "fu-244"],
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN last batch; OnPush lint rule now error. Merged f28b7e3: lint clean, 156 SUCCESS x2; header, dev-page, app bites bit (app nav bite B held by lag; header tutorial-nav markForCheck redundant). Owns + header spec (Jarvis). Walk pending."
     },
     {
       "id": "fu-246", "waveId": "w59", "goalId": "g-backlog-dec",
@@ -5819,15 +5819,15 @@
       "id": "fu-251", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Shared display tick: one timer for the timer-driven panels (encounter-panel, player-stats)",
       "owns": ["src/app/services/display-tick.service.ts", "src/app/services/display-tick.service.spec.ts", "src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-251.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
       "notes": "Approved dec_eda897cd (w59, after fu-243). From dec_060d5f65: ONPUSH-PLAN batch D shared tick; fu-243 kept its local interval."
     },
     {
       "id": "fu-253", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Production build fails: prestige-page CSS is over the 8 kB style budget",
       "owns": ["src/app/components/prestige-page/prestige-page.component.css", "angular.json", "docs/handoffs/fu-253.md", "docs/audit/2026-12/shots/fu-253-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_a32dbe34 (w58). w58/fu-253 dd02a7b: prestige budget error gone in ng build; shots/lint/spec pending. Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_a32dbe34 (w58). Merged d44ee41: prestige css 10,187 -> 8,532 B raw (about 7.4 kB min), ng build has no prestige budget line; lint clean, 29 SUCCESS; before/after shots 1920+1366, all 90 boxes match. No budget raise. combat-display css budget -> fu-255 (w59)."
     },
     {
       "id": "fu-255", "waveId": "w59", "goalId": "g-backlog-dec",

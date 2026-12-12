@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck } from '@angular/core';
 import { devLog } from './services/dev-log';
 import { HeaderComponent } from './components/header/header.component';
 import { Router, NavigationEnd, NavigationStart } from '@angular/router';
@@ -12,7 +12,7 @@ import { SaveSlotManagerService } from "./services/save-slot-manager.service";
 import { ClassId } from "./engine/abilities";
 import { TutorialService } from "./services/tutorial.service";
 import { filter, takeUntil } from 'rxjs/operators';
-import { Subject } from 'rxjs';
+import { Subject, interval, Subscription } from 'rxjs';
 import { environment } from '../environments/environment';
 import { OfflineProgressService, WelcomeBackSummary } from './services/offline-progress.service';
 import { SetMasteryService } from './services/set-mastery.service';
@@ -21,10 +21,10 @@ import { SetMasteryService } from './services/set-mastery.service';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class AppComponent implements OnInit, OnDestroy {
+export class AppComponent implements OnInit, OnDestroy, DoCheck {
   title = 'IdleRPG';
   private _currentPage = 'home';
   get currentPage(): string { return this._currentPage; }
@@ -171,13 +171,41 @@ export class AppComponent implements OnInit, OnDestroy {
     private tutorialService: TutorialService,
     private offlineProgress: OfflineProgressService,
     // Created at start so set mastery accrues on every kill, not only while the Sets page is open.
-    private setMastery: SetMasteryService
+    private setMastery: SetMasteryService,
+    private cdr: ChangeDetectorRef
   ) {
+  }
+
+  private refreshSub?: Subscription;
+  private lastSignature = '';
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  /**
+   * The tooltip flags and the settings are plain fields on services that child components and the 100 ms tick
+   * change outside this view, so compare a signature of what the template reads (same pattern as
+   * PlayerStatsComponent). Router, save and tutorial callbacks below mark the view themselves.
+   */
+  private refreshIfChanged(redrawNow: boolean): void {
+    const sig = [
+      this.showTooltip, this.showSkillTooltip, this.hoverItem?.name, this.hoverSkill?.name,
+      this.safeShowPercents(), this.mouseX, this.mouseY
+    ].join('|');
+    if (sig === this.lastSignature) return;
+    this.lastSignature = sig;
+    if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+  }
+
+  private safeShowPercents(): boolean | undefined {
+    try { return this.showPercents; } catch { return undefined; }
   }
 
   ngOnInit(): void {
     document.addEventListener('scroll', this.clearTooltips, true);
     document.addEventListener('toggle', this.clearTooltips, true);
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
     // Set up save callback for kills (to avoid circular dependency)
     this.combatManagerService.onKillCallback = () => {
       // Throttled: the save manager collapses bursts into one write.
@@ -188,11 +216,13 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.gameSaveService.saveError$.pipe(takeUntil(this.destroy$)).subscribe((err: any) => {
       this.saveErrorMessage = typeof err === 'string' ? err : (err?.message ?? 'Saving failed. Export your save to be safe.');
+      this.cdr.markForCheck();
     });
     this.gameSaveService.conflict$.pipe(takeUntil(this.destroy$)).subscribe(() => {
       this.conflictActive = true;
+      this.cdr.markForCheck();
     });
-    this.offlineProgress.onWelcomeBack = s => { this.welcomeBack = s; };
+    this.offlineProgress.onWelcomeBack = s => { this.welcomeBack = s; this.cdr.markForCheck(); };
 
     // Subscribe to tutorial page navigation
     this.tutorialService.getPageNavigation().pipe(
@@ -201,6 +231,7 @@ export class AppComponent implements OnInit, OnDestroy {
       if (!this.inGame) return;
       devLog(`📄 Tutorial requested page change to: ${page}`);
       this.changePage(page);
+      this.cdr.markForCheck();
     });
 
     this.router.events.pipe(
@@ -214,6 +245,7 @@ export class AppComponent implements OnInit, OnDestroy {
       takeUntil(this.destroy$)
     ).subscribe(() => {
       this.handleRouteChange();
+      this.cdr.markForCheck();
     });
 
     // Handle initial route
@@ -250,6 +282,7 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     document.removeEventListener('scroll', this.clearTooltips, true);
     document.removeEventListener('toggle', this.clearTooltips, true);
+    this.refreshSub?.unsubscribe();
     // Complete the destroy subject to unsubscribe from all observables
     this.destroy$.next();
     this.destroy$.complete();
@@ -366,6 +399,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private async loadNewGame(slot: number, classId: string): Promise<void> {
     this.inGame = true;
+    this.cdr.markForCheck();
     this.playerManagerService.selectClass(classId as ClassId);
     this.currentPage = 'home';
     this.offlineProgress.start();

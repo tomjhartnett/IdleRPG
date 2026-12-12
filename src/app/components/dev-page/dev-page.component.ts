@@ -1,6 +1,6 @@
 import { trackByIndex, trackByKey } from '../track-by';
 
-import { Component, Inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Inject, DOCUMENT, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { runSimulation } from '../../simulation/sim-engine';
@@ -57,7 +57,7 @@ export interface ClassTestResult {
     selector: 'app-dev-page',
     templateUrl: './dev-page.component.html',
     styleUrls: ['./dev-page.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class DevPageComponent {
@@ -78,7 +78,7 @@ export class DevPageComponent {
   results: ClassTestResult[] = [];
   startTime: number = 0;
 
-  constructor(private router: Router, private combatService: CombatManagerService, @Inject(DOCUMENT) private doc: Document) {}
+  constructor(private router: Router, private combatService: CombatManagerService, @Inject(DOCUMENT) private doc: Document, private cdr: ChangeDetectorRef) {}
 
   /** Dev tool: 1000x combat speed (ignored outside dev mode) or back to 1x. */
   setTurbo(on: boolean): void {
@@ -116,6 +116,7 @@ export class DevPageComponent {
       this.currentProgress.set(playerClass, 0);
 
       // Yield to the browser so the progress bar can paint between runs.
+      this.cdr.markForCheck();
       await this.nextFrame();
 
       const result = runSimulation({
@@ -128,9 +129,11 @@ export class DevPageComponent {
 
       this.results.push(this.toClassResult(playerClass, result));
       this.currentProgress.set(playerClass, result.highestLevel);
+      this.cdr.markForCheck();
     }
 
     this.isRunning = false;
+    this.cdr.markForCheck();
   }
 
   private toClassResult(playerClass: SimClass, r: SimResult): ClassTestResult {
