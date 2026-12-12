@@ -84,8 +84,6 @@
 /* fu-256: the goal chip lives in a fixed-width slot so Lv, gold and research never shift when its text changes. */
 .goal-slot { flex: 0 1 clamp(150px, 20vw, 360px); width: clamp(150px, 20vw, 360px); min-width: 0; overflow: hidden; }
 .goal-slot app-next-goal { display: block; }
-.goal-slot ::ng-deep .next-goal { width: 100%; height: 36px; max-width: 100%; }
-.goal-slot ::ng-deep .goal-text { -webkit-line-clamp: 2; text-overflow: ellipsis; }
 
 /* RIGHT SECTION */
 .right-section {
