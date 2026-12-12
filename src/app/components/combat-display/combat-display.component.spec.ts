@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, SimpleChange } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, NO_ERRORS_SCHEMA, SimpleChange } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CombatDisplayComponent } from './combat-display.component';
 import { FxEvent } from '../combat-fx/combat-log';
@@ -66,6 +66,7 @@ describe('CombatDisplayComponent', () => {
     fixture.detectChanges();
     expect(el().querySelector('[data-test="hero-title"]')).toBeNull();
     c.title = 'Slayer of Gnolls';
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
     expect(el().querySelector('[data-test="hero-title"]')!.textContent).toContain('Slayer of Gnolls');
   });
@@ -78,6 +79,7 @@ describe('CombatDisplayComponent', () => {
     expect(c.log).toEqual(['You hit Banshee for 118 (crit)']);
     c.playerLevel = 5; c.ngOnChanges({ playerLevel: new SimpleChange(0, 5, true) });
     c.playerLevel = 6; c.ngOnChanges({ playerLevel: new SimpleChange(5, 6, false) });
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
     expect(el().querySelector('app-fx-banner')!.textContent).toContain('Level 6!');
     c.ngOnDestroy();
