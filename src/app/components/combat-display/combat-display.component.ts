@@ -17,7 +17,7 @@ const RARITY_VAR: Record<string, string> = {
 @Component({
     selector: 'app-combat-display',
     templateUrl: './combat-display.component.html',
-    styleUrls: ['./combat-display.component.css'],
+    styleUrls: ['./combat-display.component.css', './combat-display.filter.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
