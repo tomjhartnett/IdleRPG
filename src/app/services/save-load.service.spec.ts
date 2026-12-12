@@ -85,6 +85,43 @@ describe('SaveLoadService', () => {
       expect(svc.isCorrupt(0)).toBe(false);
     });
 
+    it('logs a warning and returns the fallback when storage cannot be read', () => {
+      const boom = new Error('read blocked');
+      const realGet = Storage.prototype.getItem;
+      spyOn(Storage.prototype, 'getItem').and.callFake(function (this: Storage, key: string) {
+        if (key.startsWith('idleRpg_save_')) throw boom;
+        return realGet.call(this, key);
+      });
+      const warn = spyOn(console, 'warn');
+      expect(svc.load(0)).toBeNull();
+      expect(warn).toHaveBeenCalledWith(jasmine.stringMatching(/could not read storage key/), boom);
+    });
+
+    it('logs a warning and returns [] when stored metadata is not valid JSON', () => {
+      localStorage.setItem('idleRpg_metadata', '{nope');
+      const warn = spyOn(console, 'warn');
+      expect(svc.getAllSaveMetadata()).toEqual([]);
+      expect(warn).toHaveBeenCalledWith(jasmine.stringMatching(/not valid JSON/), jasmine.any(Error));
+    });
+
+    it('warns and emits saveError$ when the restored backup cannot be written back', () => {
+      svc.save(0);
+      svc.data = makeSave({ gold: 99 });
+      svc.save(0);
+      localStorage.setItem('idleRpg_save_0', '{broken');
+      const real = Storage.prototype.setItem;
+      spyOn(Storage.prototype, 'setItem').and.callFake(function (this: Storage, k: string, v: string) {
+        if (k === 'idleRpg_save_0') throw new DOMException('full', 'QuotaExceededError');
+        return real.call(this, k, v);
+      });
+      const warn = spyOn(console, 'warn');
+      const errors: string[] = [];
+      svc.saveError$.subscribe(m => errors.push(m));
+      expect(svc.load(0)?.gold).toBe(50);
+      expect(warn).toHaveBeenCalledWith(jasmine.stringMatching(/could not write restored backup/), jasmine.any(DOMException));
+      expect(errors.length).toBe(1);
+    });
+
     it('loads an old save that still carries a loadouts array and keeps the rest intact', () => {
       const old = { ...makeSave({ gold: 321 }), loadouts: [{ id: 0, name: 'old' }] };
       localStorage.setItem('idleRpg_save_0', JSON.stringify(old));

@@ -335,7 +335,9 @@ export class GameSaveService extends SaveLoadService implements OnDestroy {
     try {
       const before = this.prepareSave(this.createSaveData());
       if (typeof before !== 'string') snapshot = before;
-    } catch { /* no snapshot: validation above is the main guard */ }
+    } catch (error) {
+      console.warn('Load: could not snapshot current state before applying', error);
+    }
 
     try {
       this.applyPrepared(prepared);

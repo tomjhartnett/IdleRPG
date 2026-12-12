@@ -210,6 +210,16 @@ describe('GameSaveService', () => {
   });
 
   describe('Load functionality', () => {
+    it('warns and still applies when the pre-apply snapshot cannot be taken', () => {
+      const data = (service as any).createSaveData();
+      const boom = new Error('snapshot failed');
+      spyOn(service as any, 'createSaveData').and.throwError(boom);
+      const warn = spyOn(console, 'warn');
+      const res = service.applySaveData(data);
+      expect(res.ok).toBe(true);
+      expect(warn).toHaveBeenCalledWith(jasmine.stringMatching(/could not snapshot/), boom);
+    });
+
     it('should return null if no save exists', () => {
       const loaded = service.load(0);
       expect(loaded).toBeNull();
