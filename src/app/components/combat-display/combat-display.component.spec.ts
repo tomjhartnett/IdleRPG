@@ -417,6 +417,40 @@ describe('CombatDisplayComponent log: fight divider and overkill clamp (fu-259)'
     expect(c.log[c.log.length - 1]).toBe('You hit Ghoul for 5');
   });
 
+  it('fu-266: the divider line gets the div class, ordinary lines do not', () => {
+    c.events = [{ source: 'monster', damage: 9 }];
+    fixture.detectChanges();
+    c.events = [];
+    fixture.detectChanges();
+    c.events.push({ source: 'monster', damage: 5 });
+    fixture.detectChanges();
+    const lis = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.combat-log li'));
+    const div = lis.filter(li => li.classList.contains('div'));
+    expect(div.length).toBe(1);
+    expect(div[0].textContent).toContain('New fight');
+  });
+
+  it('fu-266: only the killing hit carries the kill tag', () => {
+    c.monsterMaxHP = 20; c.monsterCurrentHP = 0;
+    c.events = [{ source: 'monster', damage: 8 }, { source: 'monster', damage: 12 }, { source: 'player', damage: 3 }];
+    fixture.detectChanges();
+    expect(c.log).toContain('You hit Banshee for 12 (kill)');
+    expect(c.log).toContain('You hit Banshee for 8');
+    expect(c.log.filter(l => l.includes('(kill)')).length).toBe(1);
+  });
+
+  it('fu-265: portrait load adds loaded; error swaps to the fallback once only', () => {
+    const img = document.createElement('img');
+    img.src = 'assets/x.png';
+    c.onPortraitLoad({ target: img } as unknown as Event);
+    expect(img.classList.contains('loaded')).toBeTrue();
+    c.onPortraitError({ target: img } as unknown as Event);
+    expect(img.src).toContain('monster_1.jfif');
+    img.src = 'assets/second.png';
+    c.onPortraitError({ target: img } as unknown as Event);
+    expect(img.src).toContain('second.png');
+  });
+
   it('adds no divider when the events array is only trimmed at the cap', () => {
     c.events = [{ damage: 1, source: 'monster' }, { damage: 2, source: 'monster' }];
     fixture.detectChanges();
