@@ -5856,8 +5856,8 @@
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257", "fu-258"],
-      "notes": "Owner inb_4e2a2ca6. package.json gate unchanged. Round 1 merged f03ab6e: lint ~59 s, build ~163 s ok (1.18 MB), smoke 261 s (1st run timed out under load). Re-verify build, smoke, lint after fu-258 (dec_27295c77). Jarvis sets gate to npm run gate."
+      "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257", "fu-258"],
+      "notes": "Owner inb_4e2a2ca6. package.json gate unchanged. Round 1 merged f03ab6e. Re-verify after fu-258 (c233e40): lint ok, build 1.18 MB ok, smoke PASS x2 (~3 min, 229 s). Jarvis sets gate to npm run gate once w59 is on master."
     },
     {
       "id": "fu-258", "waveId": "w59", "goalId": "g-backlog-dec",
