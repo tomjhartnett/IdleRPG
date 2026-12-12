@@ -1,5 +1,5 @@
-// End-to-end smoke test: serves the built dist/ with a small static server + headless Chrome over the DevTools protocol (no window, no extra deps).
-// Run `ng build` first (the gate does).
+// End-to-end smoke test: builds a development bundle once (no watch, no ng serve), serves it with a small static server + headless Chrome over the DevTools protocol (no window, no extra deps).
+// The assertions use window.ng (Angular debug API), which production builds lack, hence the development bundle.
 // usage: node tools/smoke/run.mjs [--port N] [--keep-shots] [--play-sec N] [--speed 1|5]
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, openSync, closeSync } from 'node:fs';
@@ -16,6 +16,8 @@ const args = process.argv.slice(2);
 const argVal = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 const keepShots = args.includes('--keep-shots');
 const playSec = Number(argVal('--play-sec', 30));
+const BUILD_TIMEOUT_MS = 8 * 60 * 1000; // generous limit for the one development build
+const SMOKE_OUT_PATH = 'dist/smoke'; // smoke-only output folder
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Console errors / exceptions matching these are ignored. Keep this list short and documented in README.md.
@@ -57,11 +59,33 @@ function startStatic(dir, port) {
   return new Promise((res, rej) => { server.on('error', rej); server.listen(port, '127.0.0.1', () => res(server)); });
 }
 
-let server, chrome, ws, cleaned = false;
+// One development build, no watch. Rejects with the last output lines on a non-zero exit or the time limit.
+function buildDev() {
+  const ng = join(root, 'node_modules/@angular/cli/bin/ng.js');
+  console.log(`building development bundle into ${SMOKE_OUT_PATH} (limit ${BUILD_TIMEOUT_MS / 1000}s)`);
+  return new Promise((res, rej) => {
+    const t0 = Date.now(); let tail = '';
+    buildProc = spawn(process.execPath, [ng, 'build', '--configuration', 'development', '--output-path', SMOKE_OUT_PATH],
+      { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const onData = (d) => { tail = (tail + d.toString()).slice(-4000); };
+    buildProc.stdout.on('data', onData); buildProc.stderr.on('data', onData);
+    const lastLines = () => tail.replace(/\x1b\[[0-9;]*m/g, '').trim().split('\n').slice(-25).join('\n');
+    const timer = setTimeout(() => { killTree(buildProc); rej(new Error(`dev build exceeded ${BUILD_TIMEOUT_MS / 1000}s\n` + lastLines())); }, BUILD_TIMEOUT_MS);
+    buildProc.on('error', (e) => { clearTimeout(timer); rej(e); });
+    buildProc.on('exit', (code) => {
+      clearTimeout(timer);
+      if (code === 0) { console.log(`dev build done in ${Math.round((Date.now() - t0) / 1000)}s`); res(); }
+      else rej(new Error(`dev build failed (exit ${code})\n` + lastLines()));
+    });
+  });
+}
+
+let server, chrome, ws, buildProc, cleaned = false;
 function cleanup() {
   if (cleaned) return; cleaned = true;
   try { ws?.close(); } catch {}
   killTree(chrome);
+  killTree(buildProc);
   try { server?.close(); server?.closeAllConnections?.(); } catch {}
 }
 process.on('exit', cleanup);
@@ -71,12 +95,10 @@ async function main() {
   try { rmSync(out, { recursive: true, force: true }); } catch {}
   mkdirSync(out, { recursive: true });
   const port = Number(argVal('--port', 0)) || await freePort();
-  const angularJson = JSON.parse(readFileSync(join(root, 'angular.json'), 'utf8'));
-  const proj = angularJson.projects[angularJson.defaultProject] ?? Object.values(angularJson.projects)[0];
-  const outRel = proj.architect.build.options.outputPath;
-  let dist = join(root, outRel);
+  await buildDev();
+  let dist = join(root, SMOKE_OUT_PATH);
   if (existsSync(join(dist, 'browser', 'index.html'))) dist = join(dist, 'browser');
-  if (!existsSync(join(dist, 'index.html'))) throw new Error(`${join(root, outRel)} has no index.html: run \`npx ng build\` first`);
+  if (!existsSync(join(dist, 'index.html'))) throw new Error(`${dist} has no index.html after the build`);
   server = await startStatic(normalize(dist), port);
   console.log(`serving ${dist} on 127.0.0.1:${port}`);
   const url = `http://127.0.0.1:${port}/`;
@@ -181,7 +203,7 @@ async function main() {
   await ev(`(() => { const c = window.ng.getComponent(document.querySelector('app-next-goal')); c.player.player.level = Math.max(c.player.player.level, 80); c.features.unlockAll(); c.refresh && c.refresh(); })()`);
   check(await waitFor(`[...document.querySelectorAll('.left-section .nav-label')].some(e=>e.textContent.trim()==='Prestige')`, 5000), 'late nav buttons render after unlockAll');
   // Nav pages
-  const pages = [['Combat', 'app-combat-page'], ['Bestiary', 'app-player-bestiary'], ['Sets', 'app-set-conversion'],
+  const pages = [['Combat', 'app-combat-page'], ['Bestiary', 'app-player-bestiary'], ['Sets & Vault', 'app-set-conversion'],
     ['Research', 'app-research-bank'], ['Journal', 'app-journal'], ['Skills', 'app-skills'], ['Smithing', 'app-smithing'], ['Relics', 'app-relic-page'], ['Prestige', 'app-prestige-page']];
   for (const [label, sel] of pages) {
     const present = await ev(`[...document.querySelectorAll('.left-section .nav-label')].some(e=>e.textContent.trim()===${JSON.stringify(label)})`);
