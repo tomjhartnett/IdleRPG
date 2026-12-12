@@ -5748,8 +5748,8 @@
       "id": "fu-240", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Walk check: 'You Got an Item!' tutorial and the capped/locked reforge states",
       "owns": ["docs/audit/2026-12/walk-fu-240.md", "docs/audit/2026-12/shots/fu-240-*", "docs/handoffs/fu-240.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md items 4, 5 not done. Headless walk, docs only; any bug comes back as a proposal."
+      "status": "done", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_88bc317e. BROWSER.md items 4, 5. Merged 131469c: OK. 'You Got an Item!' shows ~6.5 s into a fresh save; Reforge ready/locked/capped render at 1366+1920, capped click inert. LOW: capped hint is hover-only (not filed)."
     },
     {
       "id": "fu-241", "waveId": "w59", "goalId": "g-backlog-dec",
