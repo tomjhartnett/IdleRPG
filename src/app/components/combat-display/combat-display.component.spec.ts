@@ -558,7 +558,7 @@ describe('CombatDisplayComponent log: fight divider and overkill clamp (fu-259)'
   it('fu-265: portrait load adds loaded; error swaps to the fallback once only', () => {
     c.phase = 'fighting';
     fixture.detectChanges();
-    const img = () => el().querySelector('.monster-section img.portrait') as HTMLImageElement;
+    const img = () => (fixture.nativeElement as HTMLElement).querySelector('.monster-section img.portrait') as HTMLImageElement;
     img().dispatchEvent(new Event('load'));
     fixture.detectChanges();
     expect(img().classList.contains('loaded')).toBeTrue();
