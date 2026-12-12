@@ -5763,8 +5763,8 @@
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush batch D: player-stats with a shared tick signal",
       "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-243.md", "docs/audit/2026-12/shots/fu-243-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
-      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch D. Code lane w58/fu-243 fb5e980 (local 250 ms interval, accepted dec_060d5f65; shared tick -> fu-251). Checks + walk of the stats panel pending."
+      "status": "done", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch D. Local 250 ms interval (dec_060d5f65; shared tick -> fu-251). Merged ce5dab4: lint clean, 15 SUCCESS x3, bite 1 (8 FAILED) and bite 2 (3 FAILED) bit. Wave walk of the stats panel pending."
     },
     {
       "id": "fu-244", "waveId": "w58", "goalId": "g-backlog-dec",
