@@ -432,11 +432,39 @@ describe('CombatDisplayComponent log: fight divider and overkill clamp (fu-259)'
 
   it('fu-266: only the killing hit carries the kill tag', () => {
     c.monsterMaxHP = 20; c.monsterCurrentHP = 0;
-    c.events = [{ source: 'monster', damage: 8 }, { source: 'monster', damage: 12 }, { source: 'player', damage: 3 }];
+    c.events = [{ source: 'monster', damage: 8 }, { source: 'monster', damage: 12, killed: true }, { source: 'player', damage: 3 }];
     fixture.detectChanges();
     expect(c.log).toContain('You hit Banshee for 12 (kill)');
     expect(c.log).toContain('You hit Banshee for 8');
     expect(c.log.filter(l => l.includes('(kill)')).length).toBe(1);
+  });
+
+  it('fu-266: the tag follows e.killed, not the monster HP', () => {
+    c.monsterMaxHP = 20; c.monsterCurrentHP = 0;
+    c.events = [{ source: 'monster', damage: 12 }];
+    fixture.detectChanges();
+    expect(c.log.filter(l => l.includes('(kill)')).length).toBe(0);
+    c.monsterCurrentHP = 15;
+    c.events.push({ source: 'monster', damage: 5, killed: true });
+    fixture.detectChanges();
+    expect(c.log).toContain('You hit Banshee for 5 (kill)');
+  });
+
+  it('fu-266: engine: only the killing hit carries killed', () => {
+    const raw = (hp: number) => ({
+      maxHp: hp, currentHp: hp, critChance: 0,
+      takeDamage(d: number) { this.currentHp = Math.max(0, this.currentHp - d); return d; }
+    });
+    const engine = new FightEngine({
+      player: raw(100), monster: raw(30),
+      playerAttacks: [{ minDmg: 10, maxDmg: 10, attSpd: 1 }],
+      monsterAttacks: [{ minDmg: 1, maxDmg: 1, attSpd: 1000 }],
+      affixes: []
+    });
+    const hits = engine.runToEnd().filter(e => e.type === 'attack' && e.source === 'player') as { killed?: boolean }[];
+    expect(hits.length).toBe(3);
+    expect(hits.map(h => h.killed === true)).toEqual([false, false, true]);
+    expect(hits[0].killed).toBeUndefined();
   });
 
   it('fu-265: portrait load adds loaded; error swaps to the fallback once only', () => {

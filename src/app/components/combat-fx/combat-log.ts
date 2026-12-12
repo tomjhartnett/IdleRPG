@@ -13,6 +13,7 @@ export interface FxEvent {
   type?: string;
   name?: string;
   heal?: boolean;
+  killed?: boolean;
   timestamp?: number;
 }
 

@@ -101,7 +101,7 @@ export class CombatManagerService implements OnDestroy {
   isPaused = false;
   _currentMonster: Monster = new Monster(1, "Common");
   _currentMonsterWeapon: Weapon = this.itemGeneratorService.generateItem(1, "Common", "Main Hand") as Weapon;
-  recentAttacks: { damage: number, source: 'player' | 'monster', timestamp: number, wasCrit: boolean }[] = [];
+  recentAttacks: { damage: number, source: 'player' | 'monster', timestamp: number, wasCrit: boolean, killed?: boolean }[] = [];
   /** Ability casts and status changes from recent fights (D7), newest last, for the combat UI. */
   recentAbilityEvents: (Extract<FightEvent, { type: 'ability' | 'status' }> & { timestamp: number })[] = [];
   _rewardItem: Item | undefined;
@@ -383,6 +383,7 @@ export class CombatManagerService implements OnDestroy {
         damage: e.damage,
         source: e.source === 'player' ? 'monster' : 'player',
         wasCrit: e.crit,
+        killed: e.killed,
         timestamp: now
       });
     }

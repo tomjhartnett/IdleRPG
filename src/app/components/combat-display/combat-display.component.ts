@@ -170,10 +170,9 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
     // ngDoCheck runs whenever the parent is checked; mark dirty only when new events arrived (the log and the
     // floating-text children read them).
     this.cdr.markForCheck();
-    // the engine clamps a killing hit to the HP left, so the last hit on a monster at 0 HP is the kill
-    const lastHit = fresh.map(e => e.source === 'monster' && !e.heal && e.type !== 'heal' && !!e.damage).lastIndexOf(true);
-    for (const [i, e] of fresh.entries()) {
-      const line = logLine(e, this.monsterName || 'Monster', i === lastHit && this.monsterMaxHP > 0 && this.monsterCurrentHP <= 0);
+    // the engine flags the killing hit (killed), so the kill tag follows the event, not the monster's HP
+    for (const e of fresh) {
+      const line = logLine(e, this.monsterName || 'Monster', e.killed === true);
       if (line) this.log.push(line);
     }
     if (this.log.length > LOG_CAP) this.log = this.log.slice(-LOG_CAP);
