@@ -475,9 +475,11 @@ export class FightEngine {
         outgoing = 0;
         dodged = true;
       }
+      const monsterHpBefore = monster.currentHp;
       const dealt = monster.takeDamage(Math.max(0, Math.round(outgoing)));
       dodged = dodged || (outgoing > 0 && dealt === 0);
-      events.push({ type: 'attack', time: this.elapsed, source: 'player', damage: dealt, crit: wasCrit, dodged });
+      // Shown damage is what the target actually lost (overkill clamp); the simulation is unchanged.
+      events.push({ type: 'attack', time: this.elapsed, source: 'player', damage: Math.min(dealt, monsterHpBefore), crit: wasCrit, dodged });
 
       // A killing blow wins outright, even if Thorns would have killed the player.
       if (monster.currentHp <= 0) {
@@ -500,6 +502,7 @@ export class FightEngine {
       const ctx = this.ctx(wasCrit, attack);
       const outgoing = damage * affixOutgoingDamageMultiplier(this.affixes, ctx);
       let dealt = 0;
+      const playerHpBefore = player.currentHp;
       const dodgeBuff = this.statusValue('dodge');
       if (!(dodgeBuff > 0 && random() < dodgeBuff)) {
         const before = player.currentHp;
@@ -513,7 +516,7 @@ export class FightEngine {
           if (shield.value <= 0) this.endStatus('shield', events);
         }
       }
-      events.push({ type: 'attack', time: this.elapsed, source: 'monster', damage: dealt, crit: wasCrit, dodged: outgoing > 0 && dealt === 0 });
+      events.push({ type: 'attack', time: this.elapsed, source: 'monster', damage: Math.min(dealt, playerHpBefore), crit: wasCrit, dodged: outgoing > 0 && dealt === 0 });
 
       const healed = Math.round(affixLifesteal(this.affixes, dealt));
       if (healed > 0 && monster.currentHp > 0) {
