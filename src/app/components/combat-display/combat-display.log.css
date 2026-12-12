@@ -1,4 +1,4 @@
-/* Combat log rules split out of combat-display.component.css, which sits at its 8 kB budget (fu-269). */
+/* Combat log and float rules split out of combat-display.component.css, which sits at its 8 kB budget (fu-269). */
 
 /* fu-266: "New fight" divider, one muted centred line */
 .combat-log li.div {
@@ -10,4 +10,9 @@
   text-overflow: ellipsis;
   border-block: 1px solid var(--border-color);
   margin: 2px 0;
+}
+
+/* fu-268: at 1366 the monster float (up to 22px) overran the 24px gap and covered the HP bar text; start it 6px up inside the portrait frame's bottom edge. */
+@media (max-width: 1440px) {
+  :host ::ng-deep .monster-section app-floating-text .fx-wrap .float { top: calc(100% - 6px); }
 }
