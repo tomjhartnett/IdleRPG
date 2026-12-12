@@ -5858,8 +5858,8 @@
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Initial JS bundle 88 B over the 1.20 MB budget: move the dev page out of the initial bundle with @defer",
       "owns": ["src/app/app.component.html", "src/app/app.component.ts", "src/app/app.component.spec.ts", "src/app/app.module.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "src/app/lazy/lazy-pages.ts", "src/app/lazy/tutorial.module.ts", "docs/handoffs/fu-257.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_af21f38f, dec_25089ea3; @defer cannot split from the NgModule shell (NG8001), so lazy-page loader instead (dec_cdd9ccc3): appLazyPage='tutorial', import on idle; owns + lazy-pages.ts, tutorial.module.ts. No budget raise. Fresh-save walk on a parked branch."
+      "status": "done", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "dec_af21f38f, dec_25089ea3, dec_cdd9ccc3: tutorial overlay via the lazy-page loader + idle preload. Merged 5fcf474: initial 1.18 MB (~24.8 kB headroom), overlay chunk 25.67 kB; lint clean; 121 SUCCESS x2; bite bit (eager = 1.51 kB over). Fresh-save walk in the w59 walk."
     },
     {
       "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
