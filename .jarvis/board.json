@@ -5777,7 +5777,7 @@
       "id": "fu-245", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush last batch: header, dev page and app shell",
       "owns": ["src/app/components/header/header.component.ts", "src/app/components/dev-page/dev-page.component.ts", "src/app/components/dev-page/dev-page.component.spec.ts", "src/app/app.component.ts", "src/app/app.component.spec.ts", "eslint.config.js", "docs/handoffs/fu-245.md", "docs/audit/2026-12/shots/fu-245-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-243", "fu-244"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-243", "fu-244"],
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. ONPUSH-PLAN.md last batch. Walk of header badges and nav."
     },
     {
