@@ -106,17 +106,7 @@ app-combat-display { display: block; min-width: 0; }
 @keyframes loot-pop { 0% { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .loot-reveal { animation: none; } }
 
-/* fu-263 (w60 walk MEDs, tall/wide screens only; 1366x768 is untouched). The combat card is capped at 400px so the log is not 300px of blank above its first line,
-   and the portraits start at the top of their panels. */
-@media (min-height: 900px) {
-  app-combat-display ::ng-deep .combat-display-container { --card-h: clamp(280px, calc(100vh - 560px), 400px); }
-  app-combat-display ::ng-deep .player-section, app-combat-display ::ng-deep .monster-section { justify-content: flex-start; }
-}
 /* fu-263: the combat column is capped at 1300px (the card was 1688px wide at 2560). */
 @media (min-width: 1900px) {
   .right-panel { width: 100%; max-width: 1300px; justify-self: center; }
-}
-/* fu-263: the page is capped at 1000px high on very tall screens so the area under Risk Policy does not read as an empty page. */
-@media (min-height: 1100px) {
-  .combat-page-layout { max-height: 1000px; }
 }
