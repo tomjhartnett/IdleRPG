@@ -124,8 +124,9 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
 
 /* Tall screens (1080p). fu-183, fu-216, fu-233. */
 @media (min-height: 900px) {
-  .combat-display-container { grid-template-rows: 280px auto; }
-  .combat-container { height: 280px; }
+  /* fu-252: the card grows with the viewport (340px at 900px high, 520px at 1080px); the log takes the extra height. */
+  .combat-display-container { --card-h: clamp(280px, calc(100vh - 560px), 520px); grid-template-rows: var(--card-h) auto; }
+  .combat-container { height: var(--card-h); }
   .combat-log { font-size: 15px; line-height: 1.5; }
   .combat-log li { padding: 2px 0; }
 }
@@ -152,7 +153,7 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
   .combat-display-container:has(.gate-banner) .fx-banner { top: 42px; }
   .combat-display-container:has(.gate-banner) { grid-template-rows: 280px minmax(112px, auto); }
   .combat-display-container:has(.gate-banner) .combat-container { margin-top: 38px; }
-  @media (min-height: 900px) { .combat-display-container:has(.gate-banner) { grid-template-rows: 318px minmax(150px, auto); } }
+  @media (min-height: 900px) { .combat-display-container:has(.gate-banner) { grid-template-rows: calc(var(--card-h) + 38px) minmax(150px, auto); } }
   @media (max-width: 1100px) { .combat-display-container:has(.gate-banner) { grid-template-rows: auto auto; } }
   /* fu-141: log top gap under a banner (margin, not padding: scrolled lines draw inside padding). Zone/boss banners may wrap to two lines. */
   .combat-display-container:has(.fx-banner .banner) .combat-log { margin-top: 36px; }

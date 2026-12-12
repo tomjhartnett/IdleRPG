@@ -132,8 +132,16 @@ describe('CombatDisplayComponent', () => {
 
     it('gate banner: the tall (min-height 900px) rows are 318px 150px and the narrow (max-width 1100px) rows are auto auto (stylesheet, fu-147)', () => {
       const rowsUnder = (media: string) => rules(gateRows).filter(r => r.media === media).map(r => r.style.getPropertyValue('grid-template-rows')).pop();
-      expect(rowsUnder('(min-width: 769px) (min-height: 900px)')).toBe('318px minmax(150px, auto)');
+      expect(rowsUnder('(min-width: 769px) (min-height: 900px)')).toBe('calc(var(--card-h) + 38px) minmax(150px, auto)');
       expect(rowsUnder('(min-width: 769px) (max-width: 1100px)')).toBe('auto auto');
+    });
+
+    it('tall screens (min-height 900px): the card height follows --card-h (280px to 520px) and the rows use it (stylesheet, fu-252)', () => {
+      const tall = (sel: string, prop: string) =>
+        rules(sel).filter(r => r.media === '(min-height: 900px)').map(r => r.style.getPropertyValue(prop)).pop();
+      expect(tall('.combat-display-container', '--card-h').trim()).toBe('clamp(280px, calc(100vh - 560px), 520px)');
+      expect(tall('.combat-display-container', 'grid-template-rows')).toBe('var(--card-h) auto');
+      expect(tall('.combat-container', 'height')).toBe('var(--card-h)');
     });
 
     it('gate banner: computed margin 38px, and rows 280px 112px where the base band applies', () => {
