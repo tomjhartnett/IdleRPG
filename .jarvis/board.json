@@ -5858,8 +5858,8 @@
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Initial JS bundle 88 B over the 1.20 MB budget: move the dev page out of the initial bundle with @defer",
       "owns": ["src/app/app.component.html", "src/app/app.component.ts", "src/app/app.component.spec.ts", "docs/handoffs/fu-257.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_af21f38f. @defer only views players rarely or never open (dev page first); no budget raise, no player-visible change. Checks: ng build no budget error (initial before/after), app specs, dev page own chunk (bite), dev page opens from menu."
+      "status": "parked", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_af21f38f. Parked: dev page already lazy (dev-loader.ts); other eager views are NgModule components. Question to Jarvis: defer tutorial overlay (owns + app.module.ts, tutorial-overlay). Branch w59/fu-257 has the handoff only."
     },
     {
       "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
