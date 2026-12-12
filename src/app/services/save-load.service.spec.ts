@@ -87,7 +87,11 @@ describe('SaveLoadService', () => {
 
     it('logs a warning and returns the fallback when storage cannot be read', () => {
       const boom = new Error('read blocked');
-      spyOn(Storage.prototype, 'getItem').and.throwError(boom);
+      const realGet = Storage.prototype.getItem;
+      spyOn(Storage.prototype, 'getItem').and.callFake(function (this: Storage, key: string) {
+        if (key.startsWith('idleRpg_save_')) throw boom;
+        return realGet.call(this, key);
+      });
       const warn = spyOn(console, 'warn');
       expect(svc.load(0)).toBeNull();
       expect(warn).toHaveBeenCalledWith(jasmine.stringMatching(/could not read storage key/), boom);
