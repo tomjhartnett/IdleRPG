@@ -1,5 +1,6 @@
 import { trackByIndex } from '../track-by';
-import { Component, DoCheck, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DoCheck, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {compactNumber} from "../../pipes/compact-number.pipe";
@@ -14,10 +15,10 @@ export const REFORGE_BAR_LEVEL = 25;
     selector: 'app-player-stats',
     templateUrl: './player-stats.component.html',
     styleUrls: ['./player-stats.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class PlayerStatsComponent implements DoCheck, OnDestroy {
+export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;
   @ViewChild('rebirthPreview') rebirthPreview?: RebirthPreviewComponent;
 
@@ -139,19 +140,56 @@ export class PlayerStatsComponent implements DoCheck, OnDestroy {
   private lastSkillPoints: number | null = null;
   private noteTimer: ReturnType<typeof setTimeout> | undefined;
 
+  private lastSignature = '';
+  private refreshSub?: Subscription;
+
+  /**
+   * Every value shown is a read of player state with no stream behind it, and the 100 ms game tick runs
+   * outside the zone. Under OnPush a short timer (and ngDoCheck, which runs whenever the parent is checked)
+   * compares a signature of what the template shows and redraws only when it moved. Same pattern as
+   * EncounterPanelComponent.
+   */
+  ngOnInit(): void {
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
   ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
     const sp = this.skillPoints;
     if (this.lastSkillPoints !== null && sp > this.lastSkillPoints) {
       const d = sp - this.lastSkillPoints;
       this.skillNote = '+' + d + ' skill point' + (d === 1 ? '' : 's');
       clearTimeout(this.noteTimer);
-      this.noteTimer = setTimeout(() => { this.skillNote = ''; }, 2500);
+      this.noteTimer = setTimeout(() => { this.skillNote = ''; this.cdr.markForCheck(); }, 2500);
     }
     this.lastSkillPoints = sp;
+
+    const sig = this.signature();
+    if (sig !== this.lastSignature) {
+      this.lastSignature = sig;
+      if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+    }
+  }
+
+  /** Everything the template reads, joined; a change in any of it means the view is stale. */
+  private signature(): string {
+    return [
+      this.level, this.currentXP, this.xpToNextLevel, this.restedXp, this.skillPoints, this.skillNote, this.goldValue,
+      this.strength, this.agility, this.intellect, this.spirit, this.critChance,
+      (this.attacks ?? []).map(a => a.minDmg + '-' + a.maxDmg + '@' + a.attSpd).join(','),
+      this.currentHp, this.maxHp, this.currentMana, this.maxMana, this.stamina, this.armor, this.dodgeChance, this.avgDR, this.EHP,
+      this.canUndoEquip, this.undoLabel,
+      this.showReforge, this.canUpgradeWeapon, this.reforgeCapped, this.nextWeaponTier, this.isMythicWeapon,
+      this.reforgeRankCap, this.weaponStars, this.weaponLevel, this.reforgeRequiredLevel, this.levelsUntilReforge,
+    ].join('|');
   }
 
   ngOnDestroy(): void {
     clearTimeout(this.noteTimer);
+    this.refreshSub?.unsubscribe();
   }
 
   get level(): number {
@@ -222,7 +260,8 @@ export class PlayerStatsComponent implements DoCheck, OnDestroy {
   constructor(
     private playerManagementService: PlayerManagementService,
     private combatManagerService: CombatManagerService,
-    private offlineProgress: OfflineProgressService
+    private offlineProgress: OfflineProgressService,
+    private cdr: ChangeDetectorRef
   ) { }
 
 
