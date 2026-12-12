@@ -5890,9 +5890,9 @@
     {
       "id": "fu-259", "waveId": "w61", "goalId": "g-backlog-dec",
       "title": "Combat log: mark where each fight starts and clamp shown damage to the HP actually lost",
-      "owns": ["src/app/engine/fight-engine.ts", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-259.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-256"],
-      "notes": "Proposed. w59 walk MED 2 (w59/fu-255-walk): log keeps the previous fight's overkill hit (15.8M on 70.2K HP). Owns path corrected: src/app/engine/fight-engine.ts (the proposal said src/app/simulation/)."
+      "owns": ["src/app/engine/fight-engine.ts", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-259.md", "docs/audit/2026-12/shots/fu-259-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-252"],
+      "notes": "Approved dec_58e6139a. w59 walk MED 2: log keeps the previous fight's overkill hit (15.8M on 70.2K HP). Divider + clamp specs with bites; walk of a death and the next fight + critique. Owns path: src/app/engine/fight-engine.ts (proposal said src/app/simulation/)."
     },
     {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
