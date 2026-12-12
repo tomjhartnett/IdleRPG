@@ -5819,7 +5819,7 @@
       "id": "fu-251", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Shared display tick: one timer for the timer-driven panels (encounter-panel, player-stats)",
       "owns": ["src/app/services/display-tick.service.ts", "src/app/services/display-tick.service.spec.ts", "src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-251.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
       "notes": "Approved dec_eda897cd (w59, after fu-243). From dec_060d5f65: ONPUSH-PLAN batch D shared tick; fu-243 kept its local interval."
     },
     {
