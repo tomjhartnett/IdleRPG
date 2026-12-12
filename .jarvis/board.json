@@ -526,6 +526,12 @@
       "goalId": "g-backlog-dec",
       "index": 61,
       "status": "planned"
+    },
+    {
+      "id": "w61",
+      "goalId": "g-backlog-dec",
+      "index": 62,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5746,11 +5752,11 @@
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md items 4, 5 not done. Headless walk, docs only; any bug comes back as a proposal."
     },
     {
-      "id": "fu-241", "waveId": "w58", "goalId": "g-backlog-dec",
+      "id": "fu-241", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Walk check: skill bar with 3 or more skills (clipping)",
       "owns": ["docs/audit/2026-12/walk-fu-241.md", "docs/audit/2026-12/shots/fu-241-*", "docs/handoffs/fu-241.md"],
       "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 3 (#41). Headless walk at 1366 and 1920, docs only."
+      "notes": "Approved dec_88bc317e. BROWSER.md item 3 (#41). Headless walk at 1366 and 1920, docs only. Moved w58 -> w59: two lanes held by the heavy queue before the server started; source notes in its handoff (9f90a8a on w58/fu-240)."
     },
     {
       "id": "fu-242", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5849,6 +5855,13 @@
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
       "notes": "Approved dec_0ab4f4e1 (w59). Owner inb_7be64feb (w56 MED 1). Tall screens only; 1366 unchanged. Walk 1920+1366 + UI/UX critique on a parked branch; record float positions, no jump mid-fight; checks in handoff before w59 gate."
+    },
+    {
+      "id": "fu-256", "waveId": "w61", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w58 walk (3 MEDs): header centre chip width shifts Lv/gold/research; blank grey enemy portrait; stats panel clips at 1366 with no scroll cue",
+      "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "src/app/components/player-stats/player-stats.component.css", "docs/handoffs/fu-256.md", "docs/audit/2026-12/shots/fu-256-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 60, "gated": false, "after": ["fu-252"],
+      "notes": "Approved dec_834d5626. From the w58 walk critique (w58/fu-244-walk). Lane first confirms enemy art missing vs slow load and fixes the cause. Before/after shots 1920+1366, flow walk + UI/UX critique; checks in handoff. No game-rule change."
     },
     {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
