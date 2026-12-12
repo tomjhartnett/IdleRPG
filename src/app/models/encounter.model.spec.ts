@@ -46,10 +46,17 @@ describe('Encounter tiers', () => {
   });
 
   it('describes enemy strength relative to the player, not the outcome', () => {
+    const expected: Record<string, string> = {
+      Weak: 'Well below your level.',
+      Standard: 'About your level.',
+      Strong: 'Above your level.',
+      Elite: 'Well above your level.',
+      Nemesis: 'Far above your level.'
+    };
     for (const t of TIER_ORDER) {
       const text = ENCOUNTER_TIERS[t].description;
-      expect(text).toContain('your level');
-      expect(text).not.toMatch(/win|loss|lose|danger|risk/i);
+      expect(text).toBe(expected[t]);
+      expect(text).not.toMatch(/win|loss|lose|die|death|danger|risk|always|safe/i);
     }
   });
 
