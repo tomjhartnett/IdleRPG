@@ -5960,6 +5960,13 @@
       "notes": "Approved dec_2fcbe131. From the w62 walk (853d2ff). Merged 6aae479: 1366 float 6px clear; 1366 short card fits (24px skill slot, 86px portraits); 2560 column starts by the prize column (cap 1360). Rules in combat-display.log.css. 63 SUCCESS, build ok, shots before/after."
     },
     {
+      "id": "fu-271", "waveId": "w64", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w64 review (rev_ed639ca01b8b -1, -2): undo fu-268's skill-ring inset; add a spec for the short-card layout rules",
+      "owns": ["src/app/components/skill-bar/skill-bar.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-268.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 20, "gated": false, "after": ["fu-268"],
+      "notes": "From the w64 review minors. Recommended as a fold into fu-268 (fix round) before the w64 gate."
+    },
+    {
       "id": "fu-270", "waveId": "w65", "goalId": "g-backlog-dec",
       "title": "Combat portrait polish from the w63 walk (2 MEDs): visible loading state on the monster portrait at a new fight; remove the NG0956 console spam",
       "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-270.md", "docs/audit/2026-12/shots/fu-270-*"],
