@@ -24,6 +24,7 @@ describe('DisplayTickService', () => {
   }));
 
   it('stops the timer when the last subscriber leaves', fakeAsync(() => {
+    const clearSpy = spyOn(window, 'clearInterval').and.callThrough();
     let a = 0;
     const sa = service.tick$.subscribe(() => a++);
     const sb = service.tick$.subscribe();
@@ -31,8 +32,10 @@ describe('DisplayTickService', () => {
     sa.unsubscribe();
     tick(DISPLAY_TICK_MS);
     expect(a).toBe(1);
+    expect(clearSpy).not.toHaveBeenCalled();
     sb.unsubscribe();
-    // fakeAsync fails on a leftover periodic timer, so a leaked interval fails here
+    // the last unsubscribe must clear the interval (fakeAsync alone silently flushes a leaked one)
+    expect(clearSpy).toHaveBeenCalledTimes(1);
   }));
 
   it('starts again for a later subscriber', fakeAsync(() => {

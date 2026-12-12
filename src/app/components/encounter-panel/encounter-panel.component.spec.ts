@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, discardPeriodicTasks } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { EncounterPanelComponent } from './encounter-panel.component';
@@ -108,6 +108,19 @@ describe('EncounterPanelComponent', () => {
     host.detectChanges();
     expect(hostText('.monster-name')).toBe('Wraith');
     expect(hostText('.danger-chip')).toBe('Dangerous');
+    host.destroy();
+    discardPeriodicTasks();
+  }));
+
+  it('redraws on the shared display tick with no host check (timer path)', fakeAsync(() => {
+    const host = TestBed.createComponent(EncounterPanelHostComponent);
+    const hostText = (sel: string) => (host.nativeElement.querySelector(sel)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    host.detectChanges();
+    expect(hostText('.monster-name')).toBe('Banshee');
+    combat._currentMonster = { name: 'Wraith', level: 20, rarity: 'Epic' };
+    // No host.detectChanges(): only the panel's own subscription to the tick can refresh the view.
+    tick(250);
+    expect(hostText('.monster-name')).toBe('Wraith');
     host.destroy();
     discardPeriodicTasks();
   }));

@@ -111,6 +111,11 @@ describe('PlayerStatsComponent', () => {
   });
 
   describe('OnPush stale values (fu-243)', () => {
+    // The outer beforeEach drew a root fixture outside fakeAsync, which started the shared display tick
+    // on a real timer. Destroy it so the last unsubscribe stops that timer and each fakeAsync spec
+    // starts its own under the fake clock.
+    beforeEach(() => fixture.destroy());
+
     const text = (host: ComponentFixture<unknown>, sel: string) =>
       (host.nativeElement.querySelector(sel)?.textContent ?? '').replace(/\s+/g, ' ').trim();
     const rows = (host: ComponentFixture<unknown>) =>
