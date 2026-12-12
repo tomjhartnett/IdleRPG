@@ -442,3 +442,39 @@ describe('CombatDisplayComponent log: fight divider and overkill clamp (fu-259)'
     expect(kill.damage).toBe(30);
   });
 });
+
+describe('CombatDisplayComponent visible log lines (fu-263 r3)', () => {
+  let listener: ((e: { matches: boolean }) => void) | null;
+  function make(matches: boolean): CombatDisplayComponent {
+    listener = null;
+    spyOn(window, 'matchMedia').and.returnValue({
+      matches,
+      addEventListener: (_: string, l: (e: { matches: boolean }) => void) => { listener = l; },
+      removeEventListener: () => { listener = null; }
+    } as unknown as MediaQueryList);
+    TestBed.configureTestingModule({
+      imports: [CommonModule],
+      declarations: [CombatDisplayComponent, FloatingTextComponent, FxBannerComponent, CompactNumberPipe],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    const c = TestBed.createComponent(CombatDisplayComponent).componentInstance;
+    c.log = Array.from({ length: 20 }, (_, i) => 'line ' + i);
+    return c;
+  }
+
+  it('shows 8 lines when the screen is not tall', () => {
+    expect(make(false).visibleLog.length).toBe(8);
+  });
+
+  it('shows 18 lines on a tall screen', () => {
+    expect(make(true).visibleLog.length).toBe(18);
+  });
+
+  it('switches when the media query changes', () => {
+    const c = make(false);
+    listener!({ matches: true });
+    expect(c.visibleLog.length).toBe(18);
+    listener!({ matches: false });
+    expect(c.visibleLog.length).toBe(8);
+  });
+});
