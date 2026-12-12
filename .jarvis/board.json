@@ -5771,7 +5771,7 @@
       "title": "OnPush batch E: combat-display and combat-page",
       "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-page/combat-page.component.ts", "src/app/components/combat-page/combat-page.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-244.md", "docs/audit/2026-12/shots/fu-244-*"],
       "status": "done", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false, "after": ["fu-232", "fu-233"],
-      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch E. Owns + 2 specs (dec_2d2eb3da). Merged 35437e1: lint clean, 61 SUCCESS x2 (2 old specs markForCheck, spec-only), bites 1 and 2a bit; bite 2b (timer detectChanges) re-run pending. Combat walk pending."
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch E. Owns + 2 specs (dec_2d2eb3da). Merged 35437e1: lint clean, 61 SUCCESS x2 (2 old specs markForCheck, spec-only), bites 1, 2a and 2b all bit (note 92dc13a). Combat walk pending."
     },
     {
       "id": "fu-245", "waveId": "w58", "goalId": "g-backlog-dec",
