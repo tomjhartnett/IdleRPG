@@ -12,7 +12,8 @@ import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 @Component({
   selector: 'app-portrait-host',
   template: '<app-combat-display [monsterName]="name" phase="fighting"></app-combat-display>',
-  standalone: false
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 class PortraitHostComponent { name = 'Banshee'; }
 
@@ -555,15 +556,23 @@ describe('CombatDisplayComponent log: fight divider and overkill clamp (fu-259)'
   });
 
   it('fu-265: portrait load adds loaded; error swaps to the fallback once only', () => {
-    const img = document.createElement('img');
-    img.src = 'assets/x.png';
-    c.onPortraitLoad({ target: img } as unknown as Event);
-    expect(img.classList.contains('loaded')).toBeTrue();
-    c.onPortraitError({ target: img } as unknown as Event);
-    expect(img.src).toContain('monster_1.jfif');
-    img.src = 'assets/second.png';
-    c.onPortraitError({ target: img } as unknown as Event);
-    expect(img.src).toContain('second.png');
+    c.phase = 'fighting';
+    fixture.detectChanges();
+    const img = () => el().querySelector('.monster-section img.portrait') as HTMLImageElement;
+    img().dispatchEvent(new Event('load'));
+    fixture.detectChanges();
+    expect(img().classList.contains('loaded')).toBeTrue();
+    // a fresh src (new monster) starts over; its first error swaps to the fallback, a second one does not loop
+    c.monsterName = 'Timber Wolf';
+    fixture.detectChanges();
+    expect(img().classList.contains('loaded')).withContext('fresh src is not loaded yet').toBeFalse();
+    img().dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(img().getAttribute('src')).toContain('monster_1.jfif');
+    img().dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(img().getAttribute('src')).withContext('second error does not loop').not.toContain('monster_1.jfif');
+    expect(img().classList.contains('failed')).toBeTrue();
   });
 
   it('adds no divider when the events array is only trimmed at the cap', () => {
