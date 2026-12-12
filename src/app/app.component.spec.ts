@@ -1,4 +1,4 @@
-import { TestBed, ComponentFixture, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
+import { TestBed, ComponentFixture, fakeAsync, tick, discardPeriodicTasks, DeferBlockBehavior, DeferBlockState } from '@angular/core/testing';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Router } from '@angular/router';
@@ -217,10 +217,11 @@ describe('AppComponent skip link', () => {
   let fixture: ComponentFixture<AppComponent>;
   let tutorial: TutorialService;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule],
-      declarations: [AppComponent, TutorialOverlayComponent],
+      imports: [RouterTestingModule, TutorialOverlayComponent],
+      declarations: [AppComponent],
+      deferBlockBehavior: DeferBlockBehavior.Manual,
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
         { provide: PlayerManagementService, useValue: { setVault: { mastery: {} } } },
@@ -241,6 +242,9 @@ describe('AppComponent skip link', () => {
     // ngOnInit routes to the menu (inGame false); enter the game afterwards.
     fixture.componentInstance.inGame = true;
     fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
+    fixture.detectChanges();
+    // fu-257: the overlay sits in a @defer block; render it for real.
+    await Promise.all(fixture.getDeferBlocks().map(b => b.render(DeferBlockState.Complete)));
     fixture.detectChanges();
   });
 

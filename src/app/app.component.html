@@ -12,7 +12,7 @@
 }
 
 <!-- Tutorial Overlay (shows on top of everything) -->
-@if (inGame) {
+@defer (when inGame; prefetch on idle) {
   <app-tutorial-overlay></app-tutorial-overlay>
 }
 

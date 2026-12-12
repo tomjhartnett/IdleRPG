@@ -29,7 +29,6 @@ import { RarityColorPipe, RarityLabelPipe } from './pipes/rarity.pipes';
 import { CombatDisplayComponent } from './components/combat-display/combat-display.component';
 import { SkillBarComponent } from './components/skill-bar/skill-bar.component';
 import { PlayerInfoPanelComponent } from './components/player-info-panel/player-info-panel.component';
-import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
 import { FeatureUnlockNotificationComponent } from './components/feature-unlock-notification/feature-unlock-notification.component';
 
 import { SharedModule } from './lazy/shared.module';
@@ -55,7 +54,6 @@ import { LazyPageDirective } from './lazy/lazy-page.directive';
     CombatDisplayComponent,
     SkillBarComponent,
     PlayerInfoPanelComponent,
-    TutorialOverlayComponent,
     FeatureUnlockNotificationComponent,
     NextGoalComponent,
     AchievementToastComponent
