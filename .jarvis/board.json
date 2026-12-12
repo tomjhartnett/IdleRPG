@@ -71,6 +71,11 @@
       "name": "w63/fu-265-walk",
       "status": "parked",
       "reason": "w63 flow walk + expert UI/UX critique (987bfbd; section in docs/handoffs/fu-265.md, shots fu-265-walk-*). Nothing frozen, HIGH none, 2 MEDs -> fu-270 (w65, dec_dc2f5f0c). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w64/fu-268-walk",
+      "status": "parked",
+      "reason": "w64 flow walk + expert UI/UX critique (dece86b; section in docs/handoffs/fu-268.md, shots fu-268-walk-*). 1366 card fits, HIGH none; MED float gap at 1920/2560 -> fu-272; critique MEDs (tall empty cards, 2560 space) -> fu-273. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
