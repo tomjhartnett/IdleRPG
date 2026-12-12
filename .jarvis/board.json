@@ -5760,8 +5760,8 @@
       "id": "fu-241", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Walk check: skill bar with 3 or more skills (clipping)",
       "owns": ["docs/audit/2026-12/walk-fu-241.md", "docs/audit/2026-12/shots/fu-241-*", "docs/handoffs/fu-241.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_88bc317e. BROWSER.md item 3 (#41). Headless walk at 1366 and 1920, docs only. Moved w58 -> w59: two lanes held by the heavy queue before the server started; source notes in its handoff (9f90a8a on w58/fu-240)."
+      "status": "done", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. BROWSER.md item 3 (#41). Moved w58 -> w59 (heavy queue). Merged ba30389: OK, nothing clipped or overlapping at 1366/1920 with 3 and 6 skills. LOW: 6 mage skills at 1366 shrink to 17.8x28 px (fix proposal in walk-fu-241.md)."
     },
     {
       "id": "fu-242", "waveId": "w58", "goalId": "g-backlog-dec",
