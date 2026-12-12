@@ -61,6 +61,11 @@
       "name": "w61/fu-256-walk",
       "status": "parked",
       "reason": "w61 flow walk + expert UI/UX critique (11fbe7c; section in docs/handoffs/fu-256.md, shots fu-256-walk-*). Nothing frozen, HIGH none, 2 MEDs -> fu-266 (folded into fu-265, w63). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w62/fu-263-walk",
+      "status": "parked",
+      "reason": "w62 flow walk + expert UI/UX critique (853d2ff; section in docs/handoffs/fu-263.md, shots fu-263-walk-*). Nothing frozen, HIGH none, 3 MEDs -> fu-268 (proposed). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
