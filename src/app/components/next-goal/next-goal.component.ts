@@ -62,7 +62,9 @@ export function pickNextGoal(c: GoalContext, rotation = 0): NextGoal | null {
     .next-goal:hover { background: var(--bg-hover); }
     .next-goal mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .next-goal mat-icon { flex: 0 0 16px; }
-    .goal-text { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; text-align: left; }`],
+    .goal-text { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; text-align: left; }
+    :host-context(.goal-slot) .next-goal { width: 100%; height: 36px; max-width: 100%; }
+    :host-context(.goal-slot) .goal-text { -webkit-line-clamp: 2; text-overflow: ellipsis; }`],
     standalone: false
 })
 export class NextGoalComponent implements OnInit, OnDestroy {

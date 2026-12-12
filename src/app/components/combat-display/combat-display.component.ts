@@ -18,6 +18,8 @@ const RARITY_VAR: Record<string, string> = {
     selector: 'app-combat-display',
     templateUrl: './combat-display.component.html',
     styleUrls: ['./combat-display.component.css', './combat-display.filter.css'],
+    // fu-266: kept out of the .css file, which sits at its 8 kB budget
+    styles: ['.combat-log li.div { text-align: center; color: var(--text-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-block: 1px solid var(--border-color); margin: 2px 0; }'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
@@ -107,6 +109,18 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   private prevClear: object | null = null;
 
   get heroImage(): string { return heroImageUrl(this.heroClassId); }
+  onPortraitLoad(ev: Event): void { (ev.target as HTMLImageElement).classList.add('loaded'); }
+
+  /** One-shot fallback art: a second error leaves the fallback in place. */
+  onPortraitError(ev: Event): void {
+    const img = ev.target as HTMLImageElement;
+    if (img.dataset['fb']) return;
+    img.dataset['fb'] = '1';
+    img.src = 'assets/images/monster_1.jfif';
+  }
+
+  isDivider(line: string): boolean { return line.startsWith('— '); }
+
   get monsterPortrait(): string { return creatureImageUrl(this.monsterName); }
   get isBoss(): boolean { return this.monsterRarity === 'Boss'; }
   get frameColor(): string { return RARITY_VAR[this.monsterRarity] ?? this.monsterBorderColor; }
@@ -156,8 +170,9 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
     // ngDoCheck runs whenever the parent is checked; mark dirty only when new events arrived (the log and the
     // floating-text children read them).
     this.cdr.markForCheck();
+    // the engine flags the killing hit (killed), so the kill tag follows the event, not the monster's HP
     for (const e of fresh) {
-      const line = logLine(e, this.monsterName || 'Monster');
+      const line = logLine(e, this.monsterName || 'Monster', e.killed === true);
       if (line) this.log.push(line);
     }
     if (this.log.length > LOG_CAP) this.log = this.log.slice(-LOG_CAP);

@@ -13,6 +13,7 @@ export interface FxEvent {
   type?: string;
   name?: string;
   heal?: boolean;
+  killed?: boolean;
   timestamp?: number;
 }
 
@@ -41,13 +42,13 @@ export function floatText(e: FxEvent | null | undefined): FxText | null {
 }
 
 /** One readable combat log line, or null for an event with nothing to say. */
-export function logLine(e: FxEvent | null | undefined, monsterName: string): string | null {
+export function logLine(e: FxEvent | null | undefined, monsterName: string, killed = false): string | null {
   const t = floatText(e);
   if (!e || !t) return null;
   const value = typeof e.damage === 'number' ? e.damage : e.amount;
   const num = compactNumber(value as number);
   const monsterHit = e.source === 'monster'; // the monster was hit, so the player acted
-  const crit = e.wasCrit ? ' (crit)' : '';
+  const crit = (e.wasCrit ? ' (crit)' : '') + (killed && monsterHit ? ' (kill)' : '');
   switch (t.kind) {
     case 'heal': return monsterHit ? `${monsterName} heals ${num}` : `You heal ${num}`;
     case 'dodge': return monsterHit ? `${monsterName} dodges your attack` : `You dodge ${monsterName}'s attack`;

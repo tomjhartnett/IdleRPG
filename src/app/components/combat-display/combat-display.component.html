@@ -43,7 +43,7 @@
       }
       <ol class="combat-log" aria-label="Combat log">
         @for (line of visibleLogNewestFirst; track trackByIndex(i, line); let i = $index) {
-          <li [class.old]="i >= 4">{{ line }}</li>
+          <li [class.old]="i >= 4" [class.div]="isDivider(line)">{{ line }}</li>
         }
         @if (!visibleLog.length) {
           <li class="empty">Waiting for the first blow…</li>
@@ -62,7 +62,7 @@
       </div>
       <app-floating-text side="monster" [events]="events">
         @for (src of [monsterPortrait]; track src) {
-          <img class="portrait monster-portrait" [src]="src" [style.border-color]="frameColor" [alt]="monsterName" width="100" height="100" decoding="async" (load)="$any($event.target).classList.add('loaded')" (error)="$any($event.target).dataset['fb'] || ($any($event.target).dataset['fb'] = '1') && ($any($event.target).src = 'assets/images/monster_1.jfif')">
+          <img class="portrait monster-portrait" [src]="src" [style.border-color]="frameColor" [alt]="monsterName" width="100" height="100" decoding="async" (load)="onPortraitLoad($event)" (error)="onPortraitError($event)">
         }
       </app-floating-text>
       <div class="bar-wrap">
