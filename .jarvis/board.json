@@ -5742,14 +5742,14 @@
       "id": "fu-240", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Walk check: 'You Got an Item!' tutorial and the capped/locked reforge states",
       "owns": ["docs/audit/2026-12/walk-fu-240.md", "docs/audit/2026-12/shots/fu-240-*", "docs/handoffs/fu-240.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 40, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md items 4, 5 not done. Headless walk, docs only; any bug comes back as a proposal."
     },
     {
       "id": "fu-241", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Walk check: skill bar with 3 or more skills (clipping)",
       "owns": ["docs/audit/2026-12/walk-fu-241.md", "docs/audit/2026-12/shots/fu-241-*", "docs/handoffs/fu-241.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 3 (#41). Headless walk at 1366 and 1920, docs only."
     },
     {
