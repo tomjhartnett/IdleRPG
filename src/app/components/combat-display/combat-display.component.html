@@ -61,7 +61,7 @@
         }
       </div>
       <app-floating-text side="monster" [events]="events">
-        <img class="portrait" [src]="monsterPortrait" [style.border-color]="frameColor" [alt]="monsterName">
+        <img class="portrait monster-portrait" [src]="monsterPortrait" [style.border-color]="frameColor" [alt]="monsterName" width="100" height="100" decoding="async" (error)="$any($event.target).src = 'assets/images/monster_1.jfif'">
       </app-floating-text>
       <div class="bar-wrap">
         <div class="health-bar" role="progressbar" aria-label="Monster HP" aria-valuemin="0" [attr.aria-valuemax]="monsterMaxHP" [attr.aria-valuenow]="monsterCurrentHP"><div class="red-bar" [style.transform]="barScale(monsterHpPct)"></div>

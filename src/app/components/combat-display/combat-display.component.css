@@ -66,6 +66,11 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
   background: var(--bg-tertiary);
 }
 .player-section .portrait { border-color: var(--primary-light); }
+/* fu-256: while the art loads (or swaps to the next monster) show a styled skull placeholder, not a blank grey square. */
+.monster-portrait {
+  background: radial-gradient(circle at 50% 40%, var(--bg-hover, #374151) 0%, var(--bg-tertiary) 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239ca3af'%3E%3Cpath d='M12 2a9 9 0 0 0-9 9c0 3.1 1.6 5.8 4 7.4V21h3v-2h4v2h3v-2.6c2.4-1.6 4-4.3 4-7.4a9 9 0 0 0-9-9zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E") center / 50% no-repeat;
+}
 /* fu-221: floats start under the portrait frame and drift down; fu-231: only the newest float per portrait shows. */
 :host ::ng-deep app-floating-text .fx-wrap .float { top: 100%; margin-top: 0; line-height: 1; font-size: 18px; animation-name: fu221-float-down; animation-duration: 0.3s; }
 :host ::ng-deep app-floating-text .fx-wrap .float.float-crit { font-size: 22px; }
