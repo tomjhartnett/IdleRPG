@@ -5851,8 +5851,15 @@
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255"],
-      "notes": "Approved (w58, after fu-253). Owner inb_4e2a2ca6: ng build in the gate. npm script gate = ng lint && ng test --watch=false && ng build. Jarvis sets gate command to npm run gate once w58 is on master: say so in wave-done."
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257"],
+      "notes": "Owner inb_4e2a2ca6: ng build in the gate. package.json gate already = lint, Karma, ng build, smoke (kept: headless, ~2 min). ng build on w59 tip ac44958: initial bundle 88 B over 1.20 MB error budget -> fu-257 first (dec_af21f38f). Then verify build, smoke, lint."
+    },
+    {
+      "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Initial JS bundle 88 B over the 1.20 MB budget: move the dev page out of the initial bundle with @defer",
+      "owns": ["src/app/app.component.html", "src/app/app.component.ts", "src/app/app.component.spec.ts", "docs/handoffs/fu-257.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_af21f38f. @defer only views players rarely or never open (dev page first); no budget raise, no player-visible change. Checks: ng build no budget error (initial before/after), app specs, dev page own chunk (bite), dev page opens from menu."
     },
     {
       "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
