@@ -1,10 +1,14 @@
-// End-to-end smoke test: ng serve + headless Chrome over the DevTools protocol (no window, no extra deps).
+// End-to-end smoke test: builds a development bundle once (no watch, no ng serve), serves it with a small static server + headless Chrome over the DevTools protocol (no window, no extra deps).
+// The assertions use window.ng (Angular debug API), which production builds lack, hence the development bundle.
 // usage: node tools/smoke/run.mjs [--port N] [--keep-shots] [--play-sec N] [--speed 1|5]
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, openSync, closeSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import net from 'node:net';
+import http from 'node:http';
+import { extname, normalize, sep } from 'node:path';
+import { statSync } from 'node:fs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const out = join(root, 'tools/smoke/out');
@@ -12,6 +16,8 @@ const args = process.argv.slice(2);
 const argVal = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 const keepShots = args.includes('--keep-shots');
 const playSec = Number(argVal('--play-sec', 30));
+const BUILD_TIMEOUT_MS = 8 * 60 * 1000; // generous limit for the one development build
+const SMOKE_OUT_PATH = 'dist/smoke'; // smoke-only output folder
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Console errors / exceptions matching these are ignored. Keep this list short and documented in README.md.
@@ -28,11 +34,59 @@ const killTree = (p) => { if (p?.pid) { try { spawnSync('taskkill', ['/pid', Str
 const failures = []; const problems = []; const steps = [];
 const check = (ok, msg) => { steps.push(`${ok ? 'PASS' : 'FAIL'} ${msg}`);  console.log(steps[steps.length-1]); if (!ok) failures.push(msg); };
 
-let ng, chrome, ws, cleaned = false;
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
+  '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ico': 'image/x-icon',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8', '.map': 'application/json',
+};
+// Static server for the built app; unknown paths fall back to index.html (SPA).
+function startStatic(dir, port) {
+  const server = http.createServer((req, res) => {
+    let p;
+    try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
+    let file = normalize(join(dir, p));
+    if (file !== dir && !file.startsWith(dir + sep)) { res.writeHead(403).end(); return; }
+    let ok = false;
+    try { ok = statSync(file).isFile(); } catch {}
+    if (!ok) { if (extname(p)) { res.writeHead(404).end(); return; } file = join(dir, 'index.html'); }
+    try {
+      const body = readFileSync(file);
+      res.writeHead(200, { 'Content-Type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+      res.end(body);
+    } catch { res.writeHead(500).end(); }
+  });
+  return new Promise((res, rej) => { server.on('error', rej); server.listen(port, '127.0.0.1', () => res(server)); });
+}
+
+// One development build, no watch. Rejects with the last output lines on a non-zero exit or the time limit.
+function buildDev() {
+  const ng = join(root, 'node_modules/@angular/cli/bin/ng.js');
+  console.log(`building development bundle into ${SMOKE_OUT_PATH} (limit ${BUILD_TIMEOUT_MS / 1000}s)`);
+  return new Promise((res, rej) => {
+    const t0 = Date.now(); let tail = '';
+    buildProc = spawn(process.execPath, [ng, 'build', '--configuration', 'development', '--output-path', SMOKE_OUT_PATH],
+      { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const onData = (d) => { tail = (tail + d.toString()).slice(-4000); };
+    buildProc.stdout.on('data', onData); buildProc.stderr.on('data', onData);
+    const lastLines = () => tail.replace(/\x1b\[[0-9;]*m/g, '').trim().split('\n').slice(-25).join('\n');
+    const timer = setTimeout(() => { killTree(buildProc); rej(new Error(`dev build exceeded ${BUILD_TIMEOUT_MS / 1000}s\n` + lastLines())); }, BUILD_TIMEOUT_MS);
+    buildProc.on('error', (e) => { clearTimeout(timer); rej(e); });
+    buildProc.on('exit', (code) => {
+      clearTimeout(timer);
+      if (code === 0) { console.log(`dev build done in ${Math.round((Date.now() - t0) / 1000)}s`); res(); }
+      else rej(new Error(`dev build failed (exit ${code})\n` + lastLines()));
+    });
+  });
+}
+
+let server, chrome, ws, buildProc, cleaned = false;
 function cleanup() {
   if (cleaned) return; cleaned = true;
   try { ws?.close(); } catch {}
-  killTree(chrome); killTree(ng);
+  killTree(chrome);
+  killTree(buildProc);
+  try { server?.close(); server?.closeAllConnections?.(); } catch {}
 }
 process.on('exit', cleanup);
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGBREAK']) process.on(sig, () => { cleanup(); process.exit(130); });
@@ -41,21 +95,12 @@ async function main() {
   try { rmSync(out, { recursive: true, force: true }); } catch {}
   mkdirSync(out, { recursive: true });
   const port = Number(argVal('--port', 0)) || await freePort();
-  const logPath = join(out, 'ng-serve.log');
-  const logFd = openSync(logPath, 'w');
-  ng = spawn(process.execPath, [join(root, 'node_modules/@angular/cli/bin/ng.js'), 'serve', '--port', String(port), '--host', '127.0.0.1'],
-    { cwd: root, stdio: ['ignore', logFd, logFd], windowsHide: true });
-  closeSync(logFd);
-  const t0 = Date.now();
-  for (;;) {
-    const log = existsSync(logPath) ? readFileSync(logPath, 'utf8') : '';
-    if (/Compiled successfully/i.test(log)) break;
-    if (/Failed to compile/.test(log)) throw new Error('ng serve failed to compile; see ' + logPath);
-    if (ng.exitCode !== null) throw new Error('ng serve exited early; see ' + logPath);
-    if (Date.now() - t0 > 180000) throw new Error('ng serve did not compile within 3 minutes');
-    await sleep(1000);
-  }
-  console.log(`ng serve ready on :${port} after ${Math.round((Date.now() - t0) / 1000)}s`);
+  await buildDev();
+  let dist = join(root, SMOKE_OUT_PATH);
+  if (existsSync(join(dist, 'browser', 'index.html'))) dist = join(dist, 'browser');
+  if (!existsSync(join(dist, 'index.html'))) throw new Error(`${dist} has no index.html after the build`);
+  server = await startStatic(normalize(dist), port);
+  console.log(`serving ${dist} on 127.0.0.1:${port}`);
   const url = `http://127.0.0.1:${port}/`;
 
   const dbgPort = await freePort();
@@ -158,7 +203,7 @@ async function main() {
   await ev(`(() => { const c = window.ng.getComponent(document.querySelector('app-next-goal')); c.player.player.level = Math.max(c.player.player.level, 80); c.features.unlockAll(); c.refresh && c.refresh(); })()`);
   check(await waitFor(`[...document.querySelectorAll('.left-section .nav-label')].some(e=>e.textContent.trim()==='Prestige')`, 5000), 'late nav buttons render after unlockAll');
   // Nav pages
-  const pages = [['Combat', 'app-combat-page'], ['Bestiary', 'app-player-bestiary'], ['Sets', 'app-set-conversion'],
+  const pages = [['Combat', 'app-combat-page'], ['Bestiary', 'app-player-bestiary'], ['Sets & Vault', 'app-set-conversion'],
     ['Research', 'app-research-bank'], ['Journal', 'app-journal'], ['Skills', 'app-skills'], ['Smithing', 'app-smithing'], ['Relics', 'app-relic-page'], ['Prestige', 'app-prestige-page']];
   for (const [label, sel] of pages) {
     const present = await ev(`[...document.querySelectorAll('.left-section .nav-label')].some(e=>e.textContent.trim()===${JSON.stringify(label)})`);

@@ -13,7 +13,7 @@
 
 <!-- Tutorial Overlay (shows on top of everything) -->
 @if (inGame) {
-  <app-tutorial-overlay></app-tutorial-overlay>
+  <ng-container appLazyPage="tutorial"></ng-container>
 }
 
 <!-- Feature Unlock Notification (shows on top of game) -->

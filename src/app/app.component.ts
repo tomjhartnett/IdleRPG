@@ -16,6 +16,7 @@ import { Subject, interval, Subscription } from 'rxjs';
 import { environment } from '../environments/environment';
 import { OfflineProgressService, WelcomeBackSummary } from './services/offline-progress.service';
 import { SetMasteryService } from './services/set-mastery.service';
+import { LAZY_PAGES } from './lazy/lazy-pages';
 
 @Component({
     selector: 'app-root',
@@ -202,7 +203,15 @@ export class AppComponent implements OnInit, OnDestroy, DoCheck {
     try { return this.showPercents; } catch { return undefined; }
   }
 
+  /** fu-257: fetch the lazy tutorial chunk on idle so it is ready before the first tutorial step. */
+  preloadTutorial = (): void => {
+    const load = () => { void LAZY_PAGES['tutorial']?.(); };
+    const ric = (window as any).requestIdleCallback as ((cb: () => void) => void) | undefined;
+    if (ric) ric(load); else setTimeout(load, 1);
+  };
+
   ngOnInit(): void {
+    this.preloadTutorial();
     document.addEventListener('scroll', this.clearTooltips, true);
     document.addEventListener('toggle', this.clearTooltips, true);
     this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));

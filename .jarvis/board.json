@@ -46,6 +46,11 @@
       "name": "w58/fu-244-walk",
       "status": "parked",
       "reason": "w58 flow walk + expert UI/UX critique (f1b0e7e; section in docs/handoffs/fu-244.md, shots fu-244-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w59/fu-255-walk",
+      "status": "parked",
+      "reason": "w59 flow walk + expert UI/UX critique + fu-257 tutorial timing w58 vs w59 (bd94bdc, fdec35d; sections in docs/handoffs/fu-255.md, shots fu-255-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -5760,8 +5765,8 @@
       "id": "fu-241", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Walk check: skill bar with 3 or more skills (clipping)",
       "owns": ["docs/audit/2026-12/walk-fu-241.md", "docs/audit/2026-12/shots/fu-241-*", "docs/handoffs/fu-241.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_88bc317e. BROWSER.md item 3 (#41). Headless walk at 1366 and 1920, docs only. Moved w58 -> w59: two lanes held by the heavy queue before the server started; source notes in its handoff (9f90a8a on w58/fu-240)."
+      "status": "done", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. BROWSER.md item 3 (#41). Moved w58 -> w59 (heavy queue). Merged ba30389: OK, nothing clipped or overlapping at 1366/1920 with 3 and 6 skills. LOW: 6 mage skills at 1366 shrink to 17.8x28 px (fix proposal in walk-fu-241.md)."
     },
     {
       "id": "fu-242", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5792,11 +5797,11 @@
       "notes": "Approved dec_88bc317e. ONPUSH-PLAN last batch; OnPush lint rule now error. Merged f28b7e3: lint clean, 156 SUCCESS x2; header, dev-page, app bites bit (app nav bite B held by lag; header tutorial-nav markForCheck redundant). Owns + header spec (Jarvis). Walk pending."
     },
     {
-      "id": "fu-246", "waveId": "w59", "goalId": "g-backlog-dec",
+      "id": "fu-246", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Re-measure the 5x main-thread load after the OnPush batches",
       "owns": ["docs/perf/PERF-5X-2026-12.md", "docs/handoffs/fu-246.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245", "fu-251"],
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
+      "notes": "Approved dec_88bc317e; moved to w60 (dec_fe7aff7d), waits for the quiet window. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
@@ -5851,11 +5856,39 @@
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255"],
-      "notes": "Approved (w58, after fu-253). Owner inb_4e2a2ca6: ng build in the gate. npm script gate = ng lint && ng test --watch=false && ng build. Jarvis sets gate command to npm run gate once w58 is on master: say so in wave-done."
+      "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257", "fu-258"],
+      "notes": "Owner inb_4e2a2ca6. package.json gate unchanged. Round 1 merged f03ab6e. Re-verify after fu-258 (c233e40): lint ok, build 1.18 MB ok, smoke PASS x2 (~3 min, 229 s). Jarvis sets gate to npm run gate once w59 is on master."
     },
     {
-      "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
+      "id": "fu-258", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Gate smoke step: one dev build into dist/smoke served statically, instead of ng serve (flaky under load)",
+      "owns": ["tools/smoke/run.mjs", "tools/smoke/README.md", "docs/handoffs/fu-258.md"],
+      "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_27295c77. Merged fb26024. Prod dist/ lacks window.ng (smoke seeds level/unlocks via ng.getComponent), so round 2 builds one dev bundle (no watch, 8 min limit) into dist/smoke and serves it statically; nav label 'Sets & Vault' fixed. Smoke 2 passes (~3 min, 229 s), nothing left running, lint ok. Approach kept (dec_bb2e41e2)."
+    },
+    {
+      "id": "fu-261", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Review finding rev_c1af1d2fa0b9-1: fu-246 not delivered in w59, resolved by moving it to w60",
+      "owns": [".jarvis/board.json"],
+      "status": "done", "proposedBy": "pm", "tags": ["fix"], "estimateMin": 1, "gated": false,
+      "notes": "review finding rev_c1af1d2fa0b9-1 (major): fixed by board commit 2322772 moving fu-246 to w60 per dec_fe7aff7d. No code."
+    },
+    {
+      "id": "fu-260", "waveId": "w60", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w59 review (rev_c1af1d2fa0b9): audio dev-debug spec (fu-250) and narrow skill slots at 1366 (fu-241)",
+      "owns": ["src/app/services/audio.service.spec.ts", "src/app/components/skill-bar/skill-bar.component.css", "src/app/components/skill-bar/skill-bar.component.spec.ts", "docs/handoffs/fu-260.md", "docs/audit/2026-12/shots/fu-260-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_949647f6 (w60). Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
+    },
+    {
+      "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Initial JS bundle 88 B over the 1.20 MB budget: move the dev page out of the initial bundle with @defer",
+      "owns": ["src/app/app.component.html", "src/app/app.component.ts", "src/app/app.component.spec.ts", "src/app/app.module.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "src/app/lazy/lazy-pages.ts", "src/app/lazy/tutorial.module.ts", "docs/handoffs/fu-257.md"],
+      "status": "done", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "dec_af21f38f, dec_25089ea3, dec_cdd9ccc3: tutorial overlay via the lazy-page loader + idle preload. Merged 5fcf474: initial 1.18 MB (~24.8 kB headroom), overlay chunk 25.67 kB; lint clean; 121 SUCCESS x2; bite bit (eager = 1.51 kB over). Fresh-save walk in the w59 walk."
+    },
+    {
+      "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
       "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
@@ -5867,6 +5900,13 @@
       "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "src/app/components/player-stats/player-stats.component.css", "docs/handoffs/fu-256.md", "docs/audit/2026-12/shots/fu-256-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 60, "gated": false, "after": ["fu-252"],
       "notes": "Approved dec_834d5626. From the w58 walk critique (w58/fu-244-walk). Lane first confirms enemy art missing vs slow load and fixes the cause. Before/after shots 1920+1366, flow walk + UI/UX critique; checks in handoff. No game-rule change."
+    },
+    {
+      "id": "fu-259", "waveId": "w61", "goalId": "g-backlog-dec",
+      "title": "Combat log: mark where each fight starts and clamp shown damage to the HP actually lost",
+      "owns": ["src/app/engine/fight-engine.ts", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-259.md", "docs/audit/2026-12/shots/fu-259-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-252"],
+      "notes": "Approved dec_58e6139a. w59 walk MED 2: log keeps the previous fight's overkill hit (15.8M on 70.2K HP). Divider + clamp specs with bites; walk of a death and the next fight + critique. Owns path: src/app/engine/fight-engine.ts (proposal said src/app/simulation/)."
     },
     {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
