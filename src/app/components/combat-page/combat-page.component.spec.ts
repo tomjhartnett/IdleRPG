@@ -1,5 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
+import { ChangeDetectionStrategy, Component, DoCheck, Input, NO_ERRORS_SCHEMA } from '@angular/core';
+import { By } from '@angular/platform-browser';
 import { CombatPageComponent } from './combat-page.component';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { PlayerManagementService } from '../../services/player-management.service';
@@ -238,5 +239,88 @@ describe('CombatPageComponent stylesheet rules (fu-220)', () => {
     expect(st.flexBasis).toBe('auto');
     expect(st.getPropertyPriority('flex-grow')).withContext('beats the host rule flex !important').toBe('important');
     expect(st.height).toBe('auto');
+  });
+});
+
+// The page is OnPush and every value is read from a service with no stream behind it. A root fixture's
+// detectChanges always redraws, so it is wrapped in an Eager (Default CD) host: only the page's own
+// ngDoCheck (markForCheck) or its 250 ms timer (detectChanges) can redraw it here.
+@Component({ selector: 'app-page-host', standalone: false, changeDetection: ChangeDetectionStrategy.Eager, template: '<app-combat-page></app-combat-page>' })
+class PageHostComponent {}
+
+/** Counts how often the page's template refresh reaches it (its ngDoCheck runs only when the page is re-checked). */
+@Component({ selector: 'app-combat-display', standalone: false, template: '' })
+class StubCombatDisplayComponent implements DoCheck {
+  @Input() playerCurrentHP = 0;
+  @Input() events: unknown[] = [];
+  checks = 0;
+  ngDoCheck(): void { this.checks++; }
+}
+
+describe('CombatPageComponent OnPush refresh (fu-244)', () => {
+  let fixture: ComponentFixture<PageHostComponent>;
+  let mockCombat: any;
+  let player: Player;
+  const el = () => fixture.nativeElement as HTMLElement;
+  const axe = () => new Weapon('Axe', 'Main Hand', 'img', 10, 20, 1.5, 15, 25, 1.2, 'Axe', 1, [], [], 'Common');
+
+  beforeEach(async () => {
+    player = new Player(new InventorySet(), 1);
+    mockCombat = createCombatManagerServiceMock(['nextMonster'], {
+      _currentMonster: new Monster(1, 'Common', 0, 1),
+      combatActive: true,
+      recentAttacks: []
+    });
+    const mockPlayers = createPlayerManagementServiceMock([], { player });
+    await TestBed.configureTestingModule({
+      declarations: [CombatPageComponent, PageHostComponent, StubCombatDisplayComponent],
+      providers: [
+        { provide: CombatManagerService, useValue: mockCombat },
+        { provide: PlayerManagementService, useValue: mockPlayers }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+  });
+
+  it('redraws service state changes when the app next checks the page (ngDoCheck)', () => {
+    fixture = TestBed.createComponent(PageHostComponent);
+    fixture.detectChanges();
+    expect(el().querySelector('.loot-reveal')).toBeNull();
+    const display = fixture.debugElement.query(By.directive(StubCombatDisplayComponent)).componentInstance as StubCombatDisplayComponent;
+    const hp0 = display.playerCurrentHP;
+    mockCombat._rewardItem = axe();
+    player.currentHp = hp0 - 1;
+    fixture.detectChanges();
+    expect(el().querySelector('.loot-reveal .loot-name')!.textContent).toContain('Axe');
+    expect(display.playerCurrentHP).toBe(hp0 - 1);
+    mockCombat._rewardItem = undefined;
+    fixture.detectChanges();
+    expect(el().querySelector('.loot-reveal')).toBeNull();
+  });
+
+  it('redraws on its own 250 ms timer when nothing else checks the page', fakeAsync(() => {
+    fixture = TestBed.createComponent(PageHostComponent);
+    fixture.detectChanges();
+    expect(el().querySelector('.loot-reveal')).toBeNull();
+    mockCombat._rewardItem = axe();
+    tick(250);
+    expect(el().querySelector('.loot-reveal .loot-name')!.textContent).toContain('Axe');
+    fixture.destroy();
+    flush();
+  }));
+
+  it('re-checks the combat display when a combat event is pushed in place onto recentAttacks, and not otherwise', () => {
+    fixture = TestBed.createComponent(PageHostComponent);
+    fixture.detectChanges();
+    const display = fixture.debugElement.query(By.directive(StubCombatDisplayComponent)).componentInstance as StubCombatDisplayComponent;
+    const list = mockCombat.recentAttacks;
+    const checks = display.checks;
+    fixture.detectChanges();
+    expect(display.checks).withContext('nothing changed: the OnPush page is skipped').toBe(checks);
+    list.push({ damage: 5, source: 'monster', timestamp: 1, wasCrit: false });
+    expect(mockCombat.recentAttacks).toBe(list);
+    fixture.detectChanges();
+    expect(display.checks).withContext('same array reference, one more entry').toBe(checks + 1);
+    expect(display.events.length).toBe(1);
   });
 });
