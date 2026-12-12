@@ -109,6 +109,18 @@
 .rows { flex: 0 0 auto; position: relative; z-index: 0; }
 .undo-equip { flex: 0 0 auto; margin-top: 6px; }
 /* Scroll affordance: the stat list scrolls inside its box (ITEM-5). */
-.stat-container { scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
+.stat-container { scrollbar-width: thin; scrollbar-color: var(--text-muted) var(--bg-tertiary); }
+/* fu-256: scroll cue. Edge shadows show only on the side that still has content (local covers hide them at the ends). */
+.stat-container {
+  background:
+    linear-gradient(var(--bg-card) 30%, transparent) top / 100% 28px no-repeat local,
+    linear-gradient(transparent, var(--bg-card) 70%) bottom / 100% 28px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.55), transparent) top / 100% 12px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.55), transparent) bottom / 100% 12px no-repeat scroll,
+    var(--bg-card);
+}
+.stat-container::-webkit-scrollbar { width: 8px; }
+.stat-container::-webkit-scrollbar-track { background: var(--bg-tertiary); }
+.stat-container::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 4px; }
 
 .skill-note { color: gold; margin-left: 4px; }
