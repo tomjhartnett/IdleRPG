@@ -132,6 +132,7 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
   .combat-container { height: var(--card-h); }
   .combat-log { font-size: 15px; line-height: 1.5; }
   .combat-log li { padding: 2px 0; }
+  .combat-log { justify-content: flex-end; }
   /* fu-263: portraits start at the top of their panels in the tall card. */
   .player-section, .monster-section { justify-content: flex-start; }
 }
