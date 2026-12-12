@@ -139,7 +139,7 @@ describe('CombatDisplayComponent', () => {
     it('tall screens (min-height 900px): the card height follows --card-h (280px to 520px) and the rows use it (stylesheet, fu-252)', () => {
       const tall = (sel: string, prop: string) =>
         rules(sel).filter(r => r.media === '(min-height: 900px)').map(r => r.style.getPropertyValue(prop)).pop();
-      expect(tall('.combat-display-container', '--card-h').trim()).toBe('clamp(280px, calc(100vh - 560px), 520px)');
+      expect((tall('.combat-display-container', '--card-h') ?? '').trim()).toBe('clamp(280px, calc(100vh - 560px), 520px)');
       expect(tall('.combat-display-container', 'grid-template-rows')).toBe('var(--card-h) auto');
       expect(tall('.combat-container', 'height')).toBe('var(--card-h)');
     });
