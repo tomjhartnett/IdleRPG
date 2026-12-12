@@ -24,6 +24,21 @@ const RARITY_VAR: Record<string, string> = {
 export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   readonly trackByIndex = trackByIndex;
   private cdr = inject(ChangeDetectorRef);
+  /** Log lines shown: 8 normally, more on tall screens (same 900px breakpoint as the tall card css). */
+  visibleLines = 8;
+  private static readonly TALL_LINES = Math.min(18, LOG_CAP);
+  private tallQuery: MediaQueryList | null = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia('(min-height: 900px)') : null;
+  private onTallChange = (e: { matches: boolean }): void => {
+    this.visibleLines = e.matches ? CombatDisplayComponent.TALL_LINES : 8;
+    this.cdr.markForCheck();
+  };
+  constructor() {
+    if (this.tallQuery) {
+      this.onTallChange(this.tallQuery);
+      this.tallQuery.addEventListener?.('change', this.onTallChange);
+    }
+  }
   @Input() playerName: string = '';
   /** Selected achievement title, shown under the name. */
   @Input() title: string | null = null;
@@ -96,7 +111,7 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   get isBoss(): boolean { return this.monsterRarity === 'Boss'; }
   get frameColor(): string { return RARITY_VAR[this.monsterRarity] ?? this.monsterBorderColor; }
   get recovering(): boolean { return this.phase === 'recovering'; }
-  get visibleLog(): string[] { return this.log.slice(-8); }
+  get visibleLog(): string[] { return this.log.slice(-this.visibleLines); }
   /** Newest line first: the log renders column-reverse so it stays pinned to the newest line. */
   get visibleLogNewestFirst(): string[] { return this.visibleLog.slice().reverse(); }
   get rewardColor(): string { return this.rewardItem ? rarityColor(this.rewardItem) : 'transparent'; }
@@ -156,6 +171,7 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
 
   ngOnDestroy(): void {
     clearTimeout(this.bannerTimer);
+    this.tallQuery?.removeEventListener?.('change', this.onTallChange);
   }
 
   equip(): void {
