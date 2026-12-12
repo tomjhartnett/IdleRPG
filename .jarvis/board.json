@@ -5981,8 +5981,8 @@
       "id": "fu-270", "waveId": "w65", "goalId": "g-backlog-dec",
       "title": "Combat portrait polish from the w63 walk (2 MEDs): visible loading state on the monster portrait at a new fight; remove the NG0956 console spam",
       "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-270.md", "docs/audit/2026-12/shots/fu-270-*", "docs/handoffs/fu-272.md", "docs/audit/2026-12/shots/fu-272-*"],
-      "status": "parked", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false, "after": ["fu-268"],
-      "notes": "Approved dec_dc2f5f0c (w65); host for fu-272 (dec_150ce5d0). Parked by redeploy 7daf67e: lane w65/fu-270 16a444b (slot-4, clean), spec 41 SUCCESS once; bites, lint, build, shots pending (docs/resume.md)."
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false, "after": ["fu-268"],
+      "notes": "Approved dec_dc2f5f0c (w65); host for fu-272 (dec_150ce5d0). Resumed after redeploy 7daf67e: lane w65/fu-270 16a444b (slot-4); check lane runs spec x2, 3 bites, lint, build, shots."
     },
     {
       "id": "fu-272", "waveId": "w65", "goalId": "g-backlog-dec",
