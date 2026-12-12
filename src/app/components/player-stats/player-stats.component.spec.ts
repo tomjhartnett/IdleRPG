@@ -28,6 +28,7 @@ describe('PlayerStatsComponent', () => {
   let mockCombatService: jasmine.SpyObj<CombatManagerService>;
   let mockPlayer: Player;
   let rested = 0;
+  let gold = 100;
 
   beforeEach(async () => {
     mockPlayer = new Player(new InventorySet(), 1);
@@ -35,10 +36,13 @@ describe('PlayerStatsComponent', () => {
     mockPlayerService = createPlayerManagementServiceMock(
       [],
       {
-        player: mockPlayer,
-        gold: 100
+        player: mockPlayer
       }
     );
+    // A createSpyObj property getter keeps returning its first value after an assignment, so gold is a
+    // plain read/write accessor over a local the specs can change.
+    gold = 100;
+    Object.defineProperty(mockPlayerService, 'gold', { get: () => gold, set: (v: number) => { gold = v; }, configurable: true });
 
     mockCombatService = createCombatManagerServiceMock(
       [],
