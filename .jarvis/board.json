@@ -5797,11 +5797,11 @@
       "notes": "Approved dec_88bc317e. ONPUSH-PLAN last batch; OnPush lint rule now error. Merged f28b7e3: lint clean, 156 SUCCESS x2; header, dev-page, app bites bit (app nav bite B held by lag; header tutorial-nav markForCheck redundant). Owns + header spec (Jarvis). Walk pending."
     },
     {
-      "id": "fu-246", "waveId": "w59", "goalId": "g-backlog-dec",
+      "id": "fu-246", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Re-measure the 5x main-thread load after the OnPush batches",
       "owns": ["docs/perf/PERF-5X-2026-12.md", "docs/handoffs/fu-246.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245", "fu-251"],
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
+      "notes": "Approved dec_88bc317e; moved to w60 (dec_fe7aff7d), waits for the quiet window. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
@@ -5864,7 +5864,7 @@
       "title": "Gate smoke step: serve the already-built dist/ instead of a second ng serve compile (flaky under load)",
       "owns": ["tools/smoke/run.mjs", "tools/smoke/README.md", "docs/handoffs/fu-258.md"],
       "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_27295c77. Merged fb26024. Prod dist/ lacks window.ng (smoke seeds level/unlocks via ng.getComponent), so round 2 builds one dev bundle (no watch, 8 min limit) into dist/smoke and serves it statically; nav label 'Sets & Vault' fixed. Smoke 2 passes (~3 min, 229 s), nothing left running, lint ok. Approach change reported to Jarvis."
+      "notes": "Approved dec_27295c77. Merged fb26024. Prod dist/ lacks window.ng (smoke seeds level/unlocks via ng.getComponent), so round 2 builds one dev bundle (no watch, 8 min limit) into dist/smoke and serves it statically; nav label 'Sets & Vault' fixed. Smoke 2 passes (~3 min, 229 s), nothing left running, lint ok. Approach kept (dec_bb2e41e2)."
     },
     {
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
