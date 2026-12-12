@@ -107,6 +107,21 @@ describe('SkillBarComponent OnPush', () => {
     expect(cd()).toBe('3');
   });
 
+  it('keeps slots square and wraps instead of shrinking them in a narrow bar', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    host.style.display = 'block';
+    host.style.width = '40px';
+    const bar = getComputedStyle(host.querySelector('.skill-bar') as HTMLElement);
+    const skill = host.querySelector('.skill') as HTMLElement;
+    const cs = getComputedStyle(skill);
+    expect(bar.flexWrap).toBe('wrap');
+    expect(cs.flexShrink).toBe('0');
+    expect(cs.aspectRatio.replace(/\s/g, '')).toBe('1/1');
+    const r = skill.getBoundingClientRect();
+    expect(r.width).toBe(28);
+    expect(r.height).toBe(28);
+  });
+
   it('shows the dim state when mana runs short', () => {
     const skill = () => fixture.nativeElement.querySelector('.skill') as HTMLElement;
     expect(skill().classList.contains('no-mana')).toBeFalse();

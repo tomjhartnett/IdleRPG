@@ -2,7 +2,8 @@
   display: flex;
   justify-content: center;
   gap: 4px;
-  height: 30px;
+  flex-wrap: wrap;
+  min-height: 30px;
   margin-top: 4px;
 }
 
@@ -10,8 +11,9 @@
   position: relative;
   width: 28px;
   height: 28px;
-  flex: 0 1 28px;
-  min-width: 16px;
+  flex: 0 0 28px;
+  min-width: 28px;
+  aspect-ratio: 1;
   border-radius: 6px;
   border: 1px solid var(--border-color);
   background: #0b1018;
