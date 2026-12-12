@@ -5923,15 +5923,15 @@
       "id": "fu-256", "waveId": "w61", "goalId": "g-backlog-dec",
       "title": "UI polish from the w58 walk (3 MEDs): header centre chip width shifts Lv/gold/research; blank grey enemy portrait; stats panel clips at 1366 with no scroll cue",
       "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "src/app/components/player-stats/player-stats.component.css", "docs/handoffs/fu-256.md", "docs/audit/2026-12/shots/fu-256-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 60, "gated": false, "after": ["fu-252"],
-      "notes": "Approved dec_834d5626. From the w58 walk critique (w58/fu-244-walk). Lane first confirms enemy art missing vs slow load and fixes the cause. Before/after shots 1920+1366, flow walk + UI/UX critique; checks in handoff. No game-rule change."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 60, "gated": false, "after": ["fu-252"],
+      "notes": "Approved dec_834d5626. Merged 1449373: fixed-width header chip; portrait art was slow, not missing: gradient placeholder only while loading, one-shot fallback; stats scroll shadows. Lint, 66 SUCCESS, build 1.18 MB (css trim undone, skull svg dropped for budget), shots."
     },
     {
       "id": "fu-259", "waveId": "w61", "goalId": "g-backlog-dec",
       "title": "Combat log: mark where each fight starts and clamp shown damage to the HP actually lost",
       "owns": ["src/app/engine/fight-engine.ts", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-259.md", "docs/audit/2026-12/shots/fu-259-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-252"],
-      "notes": "Approved dec_58e6139a. w59 walk MED 2: log keeps the previous fight's overkill hit (15.8M on 70.2K HP). Divider + clamp specs with bites; walk of a death and the next fight + critique. Owns path: src/app/engine/fight-engine.ts (proposal said src/app/simulation/)."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-252"],
+      "notes": "Approved dec_58e6139a. Merged ce90d2b: '— New fight: X —' divider; killing-hit text clamped to HP left (event damage feeds only log/floats/audio). Lint, 82 SUCCESS x2, bites A+B bit, walk shots. Critique (divider looks like a hit line, kill untagged) -> w61 walk."
     },
     {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
