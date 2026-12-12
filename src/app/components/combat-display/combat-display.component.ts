@@ -85,6 +85,8 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   lootKey = 0;
   private tracker = new NewEventTracker();
   private bannerTimer: any = null;
+  private lastEvents: FxEvent[] | null = null;
+  private lastEventsLen = 0;
   private prevLevel = 0;
   private prevZone = '';
   private prevClear: object | null = null;
@@ -122,6 +124,17 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   }
 
   ngDoCheck(): void {
+    // The manager swaps in a fresh, shorter events array at each fight start: mark it in the log.
+    const list = this.events;
+    if (list !== this.lastEvents) {
+      const reset = this.lastEvents !== null && list.length < this.lastEventsLen;
+      this.lastEvents = list;
+      if (reset) {
+        this.log.push(`— New fight: ${this.monsterName || 'Monster'} —`);
+        this.cdr.markForCheck();
+      }
+    }
+    this.lastEventsLen = list.length;
     const fresh = this.tracker.take(this.events);
     if (!fresh.length) return;
     // OnPush: the parent mutates `events` in place (same array reference), so no input change marks this view.

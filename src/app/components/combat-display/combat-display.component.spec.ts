@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, NO_ERRORS_SCHEMA
 import { CommonModule } from '@angular/common';
 import { CombatDisplayComponent } from './combat-display.component';
 import { FxEvent } from '../combat-fx/combat-log';
+import { FightEngine } from '../../engine/fight-engine';
 import { FloatingTextComponent } from '../combat-fx/floating-text/floating-text.component';
 import { FxBannerComponent } from '../combat-fx/fx-banner/fx-banner.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
@@ -384,4 +385,60 @@ describe('CombatDisplayComponent OnPush refresh (fu-244)', () => {
     expect(el().querySelector('app-fx-banner')!.textContent).not.toContain('Level 2!');
     flush();
   }));
+});
+
+describe('CombatDisplayComponent log: fight divider and overkill clamp (fu-259)', () => {
+  let fixture: ComponentFixture<CombatDisplayComponent>;
+  let c: CombatDisplayComponent;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CommonModule],
+      declarations: [CombatDisplayComponent, FloatingTextComponent, FxBannerComponent, CompactNumberPipe],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+    fixture = TestBed.createComponent(CombatDisplayComponent);
+    c = fixture.componentInstance;
+    c.monsterName = 'Banshee';
+    c.events = [];
+    fixture.detectChanges();
+  });
+
+  it('marks each new fight (a fresh, shorter events array) with a divider line', () => {
+    c.events = [{ source: 'player', damage: 30, wasCrit: false }, { source: 'monster', damage: 9, wasCrit: false }];
+    fixture.detectChanges();
+    c.monsterName = 'Ghoul';
+    c.events = [];
+    fixture.detectChanges();
+    c.events.push({ source: 'monster', damage: 5, wasCrit: false });
+    fixture.detectChanges();
+    expect(c.log.filter(l => l.includes('New fight')).length).toBe(1);
+    expect(c.log[c.log.length - 2]).toContain('New fight: Ghoul');
+    expect(c.log[c.log.length - 1]).toBe('You hit Ghoul for 5');
+  });
+
+  it('adds no divider when the events array is only trimmed at the cap', () => {
+    c.events = [{ damage: 1, source: 'monster' }, { damage: 2, source: 'monster' }];
+    fixture.detectChanges();
+    c.events = [...c.events.slice(1), { damage: 3, source: 'monster' }];
+    fixture.detectChanges();
+    expect(c.log.filter(l => l.includes('New fight')).length).toBe(0);
+  });
+
+  it('engine: a killing blow reports only the HP the target had left', () => {
+    // takeDamage reports the full roll even when it overkills (like the real Player).
+    const raw = (hp: number) => ({
+      maxHp: hp, currentHp: hp, critChance: 0,
+      takeDamage(d: number) { this.currentHp = Math.max(0, this.currentHp - d); return d; }
+    });
+    const engine = new FightEngine({
+      player: raw(100), monster: raw(30),
+      playerAttacks: [{ minDmg: 15_800_000, maxDmg: 15_800_000, attSpd: 1 }],
+      monsterAttacks: [{ minDmg: 1, maxDmg: 1, attSpd: 0.01 }],
+      affixes: []
+    });
+    const events = engine.runToEnd();
+    const kill = events.filter(e => e.type === 'attack' && e.source === 'player').pop() as { damage: number };
+    expect(kill.damage).toBe(30);
+  });
 });
