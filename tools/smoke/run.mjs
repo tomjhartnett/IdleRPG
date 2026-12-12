@@ -1,10 +1,14 @@
-// End-to-end smoke test: ng serve + headless Chrome over the DevTools protocol (no window, no extra deps).
+// End-to-end smoke test: serves the built dist/ with a small static server + headless Chrome over the DevTools protocol (no window, no extra deps).
+// Run `ng build` first (the gate does).
 // usage: node tools/smoke/run.mjs [--port N] [--keep-shots] [--play-sec N] [--speed 1|5]
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, openSync, closeSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import net from 'node:net';
+import http from 'node:http';
+import { extname, normalize, sep } from 'node:path';
+import { statSync } from 'node:fs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const out = join(root, 'tools/smoke/out');
@@ -28,11 +32,37 @@ const killTree = (p) => { if (p?.pid) { try { spawnSync('taskkill', ['/pid', Str
 const failures = []; const problems = []; const steps = [];
 const check = (ok, msg) => { steps.push(`${ok ? 'PASS' : 'FAIL'} ${msg}`);  console.log(steps[steps.length-1]); if (!ok) failures.push(msg); };
 
-let ng, chrome, ws, cleaned = false;
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
+  '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ico': 'image/x-icon',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8', '.map': 'application/json',
+};
+// Static server for the built app; unknown paths fall back to index.html (SPA).
+function startStatic(dir, port) {
+  const server = http.createServer((req, res) => {
+    let p;
+    try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
+    let file = normalize(join(dir, p));
+    if (file !== dir && !file.startsWith(dir + sep)) { res.writeHead(403).end(); return; }
+    let ok = false;
+    try { ok = statSync(file).isFile(); } catch {}
+    if (!ok) { if (extname(p)) { res.writeHead(404).end(); return; } file = join(dir, 'index.html'); }
+    try {
+      const body = readFileSync(file);
+      res.writeHead(200, { 'Content-Type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+      res.end(body);
+    } catch { res.writeHead(500).end(); }
+  });
+  return new Promise((res, rej) => { server.on('error', rej); server.listen(port, '127.0.0.1', () => res(server)); });
+}
+
+let server, chrome, ws, cleaned = false;
 function cleanup() {
   if (cleaned) return; cleaned = true;
   try { ws?.close(); } catch {}
-  killTree(chrome); killTree(ng);
+  killTree(chrome);
+  try { server?.close(); server?.closeAllConnections?.(); } catch {}
 }
 process.on('exit', cleanup);
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGBREAK']) process.on(sig, () => { cleanup(); process.exit(130); });
@@ -41,21 +71,14 @@ async function main() {
   try { rmSync(out, { recursive: true, force: true }); } catch {}
   mkdirSync(out, { recursive: true });
   const port = Number(argVal('--port', 0)) || await freePort();
-  const logPath = join(out, 'ng-serve.log');
-  const logFd = openSync(logPath, 'w');
-  ng = spawn(process.execPath, [join(root, 'node_modules/@angular/cli/bin/ng.js'), 'serve', '--port', String(port), '--host', '127.0.0.1'],
-    { cwd: root, stdio: ['ignore', logFd, logFd], windowsHide: true });
-  closeSync(logFd);
-  const t0 = Date.now();
-  for (;;) {
-    const log = existsSync(logPath) ? readFileSync(logPath, 'utf8') : '';
-    if (/Compiled successfully/i.test(log)) break;
-    if (/Failed to compile/.test(log)) throw new Error('ng serve failed to compile; see ' + logPath);
-    if (ng.exitCode !== null) throw new Error('ng serve exited early; see ' + logPath);
-    if (Date.now() - t0 > 180000) throw new Error('ng serve did not compile within 3 minutes');
-    await sleep(1000);
-  }
-  console.log(`ng serve ready on :${port} after ${Math.round((Date.now() - t0) / 1000)}s`);
+  const angularJson = JSON.parse(readFileSync(join(root, 'angular.json'), 'utf8'));
+  const proj = angularJson.projects[angularJson.defaultProject] ?? Object.values(angularJson.projects)[0];
+  const outRel = proj.architect.build.options.outputPath;
+  let dist = join(root, outRel);
+  if (existsSync(join(dist, 'browser', 'index.html'))) dist = join(dist, 'browser');
+  if (!existsSync(join(dist, 'index.html'))) throw new Error(`${join(root, outRel)} has no index.html: run \`npx ng build\` first`);
+  server = await startStatic(normalize(dist), port);
+  console.log(`serving ${dist} on 127.0.0.1:${port}`);
   const url = `http://127.0.0.1:${port}/`;
 
   const dbgPort = await freePort();
