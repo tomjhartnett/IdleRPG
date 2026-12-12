@@ -62,7 +62,7 @@
       </div>
       <app-floating-text side="monster" [events]="events">
         @for (src of [monsterPortrait]; track src) {
-          <img class="portrait monster-portrait" [src]="src" [style.border-color]="frameColor" [alt]="monsterName" width="100" height="100" decoding="async" (load)="$any($event.target).classList.add('loaded')" (error)="$any($event.target).dataset['fb'] ? null : ($any($event.target).dataset['fb'] = '1', $any($event.target).src = 'assets/images/monster_1.jfif')">
+          <img class="portrait monster-portrait" [src]="src" [style.border-color]="frameColor" [alt]="monsterName" width="100" height="100" decoding="async" (load)="$any($event.target).classList.add('loaded')" (error)="$any($event.target).dataset['fb'] || ($any($event.target).dataset['fb'] = '1') && ($any($event.target).src = 'assets/images/monster_1.jfif')">
         }
       </app-floating-text>
       <div class="bar-wrap">
