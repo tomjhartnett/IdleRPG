@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w63 gated (21342030 EXIT 0 at 96b0336), walked; ready-to-merge after w60, w61, w62. 2026-12-12. (older)
+
+- **wave/w63, tip df447cd.** Cut from wave/w62 a659edc. Gate 2134203036a0d9209306558f12d3087a EXIT 0 at 96b03369cf; board + resume only on top. Review rev_fda4ddc0748d pass, score 87; both minors folded into fu-265 r4 (fu-269, dec_a1129843). Ready-to-merge reported; no commits on wave/w63.
+- **w63 merged:** fu-265 (9412e7f + r4 845bd33; fu-266 and fu-269 folded): portrait load/error in component methods; next-goal chip width without ::ng-deep; "New fight" divider one muted centred line; "(kill)" tag from the engine `killed` flag via combat-manager; divider rule in combat-display.log.css.
+- **Walk:** parked branch **w63/fu-265-walk** (987bfbd). Nothing frozen, HIGH none; 2 MEDs → fu-270 (w65, dec_dc2f5f0c).
+
 ## wave/w62 gated (af6be59f EXIT 0 at e4626a7); walk next. master = 3b7456d (w59). 2026-12-12. (older)
 
 - **Main: master = 3b7456d** (w59, pushed). w60 merge card filed (inb_7ff616e9, tip 0621bb6, gate c2acd016 EXIT 0 at 4725df2), waits on the owner. w61 ready-to-merge reported (tip 5855984, gate ea3b7625 EXIT 0 at 646b61f); its card follows w60. No commits on wave/w60 or wave/w61.
