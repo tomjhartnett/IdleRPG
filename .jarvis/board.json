@@ -56,6 +56,11 @@
       "name": "w60/fu-252-walk",
       "status": "parked",
       "reason": "w60 flow walk + expert UI/UX critique (5803863; section in docs/handoffs/fu-252.md, shots fu-252-walk-*). Nothing frozen, HIGH none, 4 MEDs -> fu-263 (w62). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w61/fu-256-walk",
+      "status": "parked",
+      "reason": "w61 flow walk + expert UI/UX critique (11fbe7c; section in docs/handoffs/fu-256.md, shots fu-256-walk-*). Nothing frozen, HIGH none, 2 MEDs -> fu-266 (folded into fu-265, w63). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -5906,10 +5911,17 @@
     },
     {
       "id": "fu-265", "waveId": "w63", "goalId": "g-backlog-dec",
-      "title": "Tech debt from the w61 review (rev_ada292fd2b62 -2, -3): portrait load/fallback into component methods with a spec; header chip rule off ::ng-deep",
-      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/header/header.component.css", "src/app/components/next-goal/next-goal.component.css", "docs/handoffs/fu-265.md"],
+      "title": "Tech debt from the w61 review (rev_ada292fd2b62 -2, -3): portrait load/fallback into component methods with a spec; header chip rule off ::ng-deep (+ fu-266 folded: divider style, kill tag)",
+      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/header/header.component.css", "src/app/components/next-goal/next-goal.component.css", "docs/handoffs/fu-265.md", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-fx/combat-log.ts", "docs/handoffs/fu-266.md", "docs/audit/2026-12/shots/fu-266-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false, "after": ["fu-263"],
-      "notes": "Approved dec_c3809cd3 (w63, after w62). Specs plus shots at 1366/1920; no visible or rule change."
+      "notes": "Approved dec_c3809cd3 (w63, after w62). Specs plus shots at 1366/1920; no visible or rule change. Host for fu-266 (dec_d7e2aed4): lane w63/fu-265; no css budget raise."
+    },
+    {
+      "id": "fu-266", "waveId": "w63", "goalId": "g-backlog-dec",
+      "title": "Combat log polish from the w61 walk (2 MEDs): New fight divider as a divider (one line, muted, centred); tag the killing hit",
+      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-fx/combat-log.ts", "docs/handoffs/fu-266.md", "docs/audit/2026-12/shots/fu-266-*"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_d7e2aed4, folded into fu-265 (host; lane w63/fu-265). From the w61 walk (w61/fu-256-walk 11fbe7c)."
     },
     {
       "id": "fu-263", "waveId": "w62", "goalId": "g-backlog-dec",
