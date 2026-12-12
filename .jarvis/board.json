@@ -5851,15 +5851,15 @@
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
-      "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257"],
-      "notes": "Owner inb_4e2a2ca6. package.json gate unchanged (lint, Karma, ng build, smoke). Merged f03ab6e: lint ~59 s, ng build ~163 s no budget error (1.18 MB), smoke ~261 s (1st run timed out on ng serve compile under load -> fu-258). Jarvis sets gate to npm run gate."
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257", "fu-258"],
+      "notes": "Owner inb_4e2a2ca6. package.json gate unchanged. Round 1 merged f03ab6e: lint ~59 s, build ~163 s ok (1.18 MB), smoke 261 s (1st run timed out under load). Re-verify build, smoke, lint after fu-258 (dec_27295c77). Jarvis sets gate to npm run gate."
     },
     {
-      "id": "fu-258", "waveId": "w60", "goalId": "g-backlog-dec",
+      "id": "fu-258", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate smoke step: serve the already-built dist/ instead of a second ng serve compile (flaky under load)",
       "owns": ["tools/smoke/run.mjs", "tools/smoke/README.md", "docs/handoffs/fu-258.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 40, "gated": false, "after": ["fu-254"],
-      "notes": "Proposed. fu-254 check: smoke's own ng serve took >3 min under load and hit its limit (run.mjs:55); 2nd run passed in 261 s. Serve dist/ with a small Node static server, no new dependency."
+      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_27295c77. fu-254 check: smoke's ng serve took >3 min under load (run.mjs:55). Serve dist/ with a small Node static server (no new dependency) that stops with the script; before/after times and two passes in the handoff."
     },
     {
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
