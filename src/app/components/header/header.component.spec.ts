@@ -1,5 +1,6 @@
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from './header.component';
@@ -18,6 +19,11 @@ import {
   createRelicManagerServiceMock,
   createSaveSlotManagerServiceMock
 } from '../../testing/mock-services';
+
+// The header is OnPush. A root fixture's detectChanges always redraws, so the stale-value specs wrap it in an
+// Eager host: only the header's own ngDoCheck (markForCheck), its 250 ms timer (detectChanges) or its subscriptions can redraw it.
+@Component({ selector: 'app-header-host', standalone: false, changeDetection: ChangeDetectionStrategy.Eager, template: '<app-header></app-header>' })
+class HeaderHostComponent {}
 
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
@@ -61,7 +67,7 @@ describe('HeaderComponent', () => {
     saveSpy.getSettingsValue.and.returnValue({ fastModeOn: false });
 
     await TestBed.configureTestingModule({
-      declarations: [ HeaderComponent, CompactNumberPipe ],
+      declarations: [ HeaderComponent, HeaderHostComponent, CompactNumberPipe ],
       imports: [ RouterTestingModule, MatIconModule ],
       providers: [
         { provide: SaveSlotManagerService, useValue: saveSpy },
@@ -114,6 +120,57 @@ describe('HeaderComponent', () => {
       fixture.detectChanges();
       expect(component.currentPage).toBe('home');
       expect(activeLabel()).toBe('Combat');
+    });
+  });
+
+  describe('OnPush refresh (Eager host)', () => {
+    let host: ComponentFixture<HeaderHostComponent>;
+    const setGold = (g: number) => Object.defineProperty(playerService, 'gold', { get: () => g, configurable: true });
+    beforeEach(() => {
+      host = TestBed.createComponent(HeaderHostComponent);
+      host.detectChanges();
+    });
+    afterEach(() => host.destroy());
+
+    it('shows a gold change when the app next checks the header (ngDoCheck)', () => {
+      expect(host.nativeElement.querySelector('.summary-item.gold').textContent).toContain('12.3K');
+      setGold(777);
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('.summary-item.gold').textContent).toContain('777');
+    });
+
+    it('redraws on its own 250 ms timer when nothing else checks the header', fakeAsync(() => {
+      const h = TestBed.createComponent(HeaderHostComponent);
+      h.detectChanges();
+      setGold(888);
+      tick(250);
+      expect(h.nativeElement.querySelector('.summary-item.gold').textContent).toContain('888');
+      h.destroy();
+      discardPeriodicTasks();
+    }));
+
+    it('flashes Smithing when unlock$ emits, with no service value changed', () => {
+      const btn = () => host.nativeElement.querySelector('button[aria-label="Smithing"]');
+      expect(btn().classList).not.toContain('flash');
+      (playerService as any).unlock$.next('smithing');
+      host.detectChanges();
+      expect(btn().classList).toContain('flash');
+    });
+
+    it('flashes Relics on ascension', () => {
+      const btn = () => host.nativeElement.querySelector('button[aria-label="Relics"]');
+      expect(btn().classList).not.toContain('flash');
+      (relicService as any).ascended$.next();
+      host.detectChanges();
+      expect(btn().classList).toContain('flash');
+    });
+
+    it('follows tutorial navigation to a new active button', () => {
+      Object.defineProperty(playerService, 'researchUnlocked', { get: () => true, configurable: true });
+      host.detectChanges();
+      tutorialNav$.next('research');
+      host.detectChanges();
+      expect(host.nativeElement.querySelector('button.icon-buttons.active')?.getAttribute('aria-label')).toBe('Research Bank');
     });
   });
 

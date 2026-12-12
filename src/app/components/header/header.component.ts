@@ -1,8 +1,8 @@
-import {Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
+import {Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck} from '@angular/core';
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {ItemFilterService} from "../../services/item-filter.service";
 import {RelicManagerService} from "../../services/relic-manager.service";
-import {Subscription} from "rxjs";
+import {interval, Subscription} from "rxjs";
 import {PlayerManagementService} from "../../services/player-management.service";
 import {SaveSlotManagerService} from "../../services/save-slot-manager.service";
 import {BountyService} from "../../services/bounty.service";
@@ -16,10 +16,10 @@ import {TutorialService} from "../../services/tutorial.service";
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent implements OnInit, OnDestroy, DoCheck {
   @Output() pageChange: EventEmitter<string> = new EventEmitter<string>();
   @Output() returnToMenu: EventEmitter<void> = new EventEmitter<void>();
   smithingAlert = false;
@@ -129,6 +129,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         if (page === 'smithing') this.smithingAlert = true;
         if (page === 'relics')   this.relicAlert    = true;
         if (page === 'prestige') this.prestigeAlert = true;
+        this.cdr.markForCheck();
       })
     );
 
@@ -138,16 +139,49 @@ export class HeaderComponent implements OnInit, OnDestroy {
       this.tutorialService.getPageNavigation().subscribe(page => {
         if (!page) return;
         this.showPage(page);
+        this.cdr.markForCheck();
       })
     );
 
     // also flash relics on ascension as before
     this.subs.add(
-      this.relicService.ascended$.subscribe(() => this.relicAlert = true)
+      this.relicService.ascended$.subscribe(() => { this.relicAlert = true; this.cdr.markForCheck(); })
     );
+
+    // Everything else is a direct read of service state with no stream: compare a signature (same pattern as
+    // PlayerStatsComponent). ngDoCheck covers app frames, the timer covers frames nothing else triggers.
+    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+  }
+
+  private refreshSub?: Subscription;
+  private lastSignature = '';
+
+  ngDoCheck(): void {
+    this.refreshIfChanged(false);
+  }
+
+  private refreshIfChanged(redrawNow: boolean): void {
+    const sig = this.signature();
+    if (sig === this.lastSignature) return;
+    this.lastSignature = sig;
+    if (redrawNow) this.cdr.detectChanges(); else this.cdr.markForCheck();
+  }
+
+  /**
+   * Everything the template reads from services (no stream behind it), joined; a change in any of it means the view
+   * is stale. Alerts, new dots and the page come from the subscriptions and click handlers, which mark the view.
+   */
+  private signature(): string {
+    return [
+      this.smithingUnlocked, this.relicsUnlocked, this.skillsUnlocked, this.bestiaryUnlocked, this.researchUnlocked,
+      this.prestigeUnlocked, this.level, this.gold, this.researchCredits, this.researchAlert, this.lootWaiting,
+      this.skillPointsReady, this.journalClaimable, this.isShowingPercents, this.fastModeOn,
+      this.currentPage
+    ].join('|');
   }
 
   ngOnDestroy() {
+    this.refreshSub?.unsubscribe();
     this.subs.unsubscribe();
   }
 
@@ -162,7 +196,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private achievementService: AchievementService,
     private tutorialService: TutorialService,
     public audio: AudioService,
-    private host: ElementRef<HTMLElement>
+    private host: ElementRef<HTMLElement>,
+    private cdr: ChangeDetectorRef
   ) {
   }
 
