@@ -1,4 +1,4 @@
-import { Injectable, NgZone, OnDestroy } from '@angular/core';
+import { Injectable, NgZone, OnDestroy, isDevMode } from '@angular/core';
 import { BehaviorSubject, Subscription } from 'rxjs';
 import { GameEvent, GameEventsService } from './game-events.service';
 import { AchievementService } from './achievement.service';
@@ -170,7 +170,7 @@ export class AudioService implements OnDestroy {
     if (!this.enabled || !this.gestureSeen) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.master) return;
-    try { this.synth(ctx, this.master, kind); } catch { /* never surface audio errors */ }
+    try { this.synth(ctx, this.master, kind); } catch (e) { if (isDevMode()) console.debug('audio: playback failed', e); }
   }
 
   private ensureContext(): AudioContext | null {
