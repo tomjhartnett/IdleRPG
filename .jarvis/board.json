@@ -541,7 +541,7 @@
       "id": "w61",
       "goalId": "g-backlog-dec",
       "index": 62,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5891,21 +5891,21 @@
       "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
-      "notes": "Approved dec_0ab4f4e1 (w59). Owner inb_7be64feb (w56 MED 1). Tall screens only; 1366 unchanged. Walk 1920+1366 + UI/UX critique on a parked branch; record float positions, no jump mid-fight; checks in handoff before w59 gate."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
+      "notes": "Approved dec_0ab4f4e1 (w59), w60 (dec_c735f55c). Merged e1d34ef: 1920 card 280->520, log 262->502; 1366 unchanged; spec x2 green, bite bit, build 1.18 MB. Walk + critique in the w60 walk."
     },
     {
       "id": "fu-256", "waveId": "w61", "goalId": "g-backlog-dec",
       "title": "UI polish from the w58 walk (3 MEDs): header centre chip width shifts Lv/gold/research; blank grey enemy portrait; stats panel clips at 1366 with no scroll cue",
       "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.html", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.css", "src/app/components/player-stats/player-stats.component.css", "docs/handoffs/fu-256.md", "docs/audit/2026-12/shots/fu-256-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 60, "gated": false, "after": ["fu-252"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 60, "gated": false, "after": ["fu-252"],
       "notes": "Approved dec_834d5626. From the w58 walk critique (w58/fu-244-walk). Lane first confirms enemy art missing vs slow load and fixes the cause. Before/after shots 1920+1366, flow walk + UI/UX critique; checks in handoff. No game-rule change."
     },
     {
       "id": "fu-259", "waveId": "w61", "goalId": "g-backlog-dec",
       "title": "Combat log: mark where each fight starts and clamp shown damage to the HP actually lost",
       "owns": ["src/app/engine/fight-engine.ts", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-259.md", "docs/audit/2026-12/shots/fu-259-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-252"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-252"],
       "notes": "Approved dec_58e6139a. w59 walk MED 2: log keeps the previous fight's overkill hit (15.8M on 70.2K HP). Divider + clamp specs with bites; walk of a death and the next fight + critique. Owns path: src/app/engine/fight-engine.ts (proposal said src/app/simulation/)."
     },
     {
