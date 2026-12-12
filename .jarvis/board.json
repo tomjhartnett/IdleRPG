@@ -5707,8 +5707,8 @@
       "id": "fu-235", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Research Bank title: replace the emoji with the image icon the other pages use",
       "owns": ["src/app/components/research-bank/research-bank.component.html", "src/app/components/research-bank/research-bank.component.css", "src/app/components/research-bank/research-bank.component.spec.ts", "docs/handoffs/fu-235.md", "docs/audit/2026-12/shots/fu-235-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_88bc317e. Backlog breakdown 2026-12-11. VERIFY.md #126. Existing icon asset only, no new art. Walk."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_88bc317e. VERIFY.md #126. Merged 7a56a4f: existing cur_research.webp icon via .cur-icon; lint clean, 9 SUCCESS, bite bit. Wave walk pending."
     },
     {
       "id": "fu-236", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5791,7 +5791,7 @@
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Save pipeline: log the errors the save and load code swallows today",
       "owns": ["src/app/services/save-load.service.ts", "src/app/services/save-load.service.spec.ts", "src/app/services/game-save.service.ts", "src/app/services/game-save.service.spec.ts", "docs/handoffs/fu-247.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 45, "gated": false, "after": ["fu-239"],
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 45, "gated": false, "after": ["fu-239"],
       "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 1). After fu-239 (it owns game-save spec in w58)."
     },
     {
@@ -5805,14 +5805,14 @@
       "id": "fu-249", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Skill bar and next-goal: stop hiding errors from their getters",
       "owns": ["src/app/components/skill-bar/skill-bar.component.ts", "src/app/components/next-goal/next-goal.component.ts", "src/app/components/next-goal/next-goal.component.spec.ts", "docs/handoffs/fu-249.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_bca21f14 (w58). From the fu-242 audit (CATCH.md proposal 3): skill-bar:95, next-goal:117. No skill-bar spec change (that file is fu-239's)."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_bca21f14 (w58). CATCH.md proposal 3. Merged 3f51daf: next-goal error surfaces, skill-bar logs; lint clean, 16 SUCCESS, bite bit."
     },
     {
       "id": "fu-250", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Audio: log broken sound playback in dev builds (optional)",
       "owns": ["src/app/services/audio.service.ts", "docs/handoffs/fu-250.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
       "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 4, optional): audio.service.ts:173. After fu-237 (same file)."
     },
     {
@@ -5826,15 +5826,15 @@
       "id": "fu-253", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "Production build fails: prestige-page CSS is over the 8 kB style budget",
       "owns": ["src/app/components/prestige-page/prestige-page.component.css", "angular.json", "docs/handoffs/fu-253.md", "docs/audit/2026-12/shots/fu-253-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_a32dbe34 (w58). Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_a32dbe34 (w58). w58/fu-253 dd02a7b: prestige budget error gone in ng build; shots/lint/spec pending. Found by the fu-238 check: 10,187 B vs 8 kB error budget since w51. Trim under 8 kB, no visual change, before/after shots 1920+1366, ng build passes. No angular.json budget raise without Jarvis."
     },
     {
       "id": "fu-255", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Production build: combat-display CSS is also over the 8 kB style budget (by about 609 bytes)",
-      "owns": ["src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-255.md", "docs/audit/2026-12/shots/fu-255-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false,
-      "notes": "Approved (w59; code now, merge into wave/w59). Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.filter.css", "src/app/components/combat-display/combat-display.component.ts", "docs/handoffs/fu-255.md", "docs/audit/2026-12/shots/fu-255-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false, "after": ["fu-244"],
+      "notes": "Approved (w59). Jarvis: split filter rules into combat-display.filter.css (.ts styleUrls line only, after fu-244); no budget raise. Round 1 trim w59/fu-255 4fd4bc7 (~8.4 kB). Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
     },
     {
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
