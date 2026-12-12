@@ -5877,8 +5877,8 @@
       "id": "fu-260", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w59 review (rev_c1af1d2fa0b9): audio dev-debug spec (fu-250) and narrow skill slots at 1366 (fu-241)",
       "owns": ["src/app/services/audio.service.spec.ts", "src/app/components/skill-bar/skill-bar.component.css", "src/app/components/skill-bar/skill-bar.component.spec.ts", "docs/handoffs/fu-260.md", "docs/audit/2026-12/shots/fu-260-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_949647f6 (w60). Fix round w60/fu-260-r2: 1366 cooldown-digit shot (fu-262 folded, dec_f9b26cd4). Merged 2d4561e: audio dev-debug spec; one row of square skill slots (1366: 6 x 17.8px, 1920: 28px; round-1 wrap clipped 2 icons, redone). Lint, 23 SUCCESS x2, bites bit. Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_949647f6 (w60). r2 merged d4fdd27: 1366 cooldown digits readable (9px in 17.8px), fu-262 folded (dec_f9b26cd4). Merged 2d4561e: audio dev-debug spec; one row of square skill slots (1366: 6 x 17.8px, 1920: 28px; round-1 wrap clipped 2 icons, redone). Lint, 23 SUCCESS x2, bites bit. Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
     },
     {
       "id": "fu-262", "waveId": "w60", "goalId": "g-backlog-dec",
@@ -5898,8 +5898,8 @@
       "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
-      "notes": "Approved dec_0ab4f4e1 (w59), w60 (dec_c735f55c). Fix round w60/fu-252-r2: mark early NOT RUN handoff section superseded (fu-262 folded, dec_f9b26cd4). Merged e1d34ef: 1920 card 280->520, log 262->502; 1366 unchanged; spec x2 green, bite bit, build 1.18 MB. Walk + critique in the w60 walk."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
+      "notes": "Approved dec_0ab4f4e1 (w59), w60 (dec_c735f55c). r2 merged dcaf687: early NOT RUN handoff section marked superseded (fu-262 folded, dec_f9b26cd4). Merged e1d34ef: 1920 card 280->520, log 262->502; 1366 unchanged; spec x2 green, bite bit, build 1.18 MB. Walk + critique in the w60 walk."
     },
     {
       "id": "fu-256", "waveId": "w61", "goalId": "g-backlog-dec",
