@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w64 gated (98a00e35 EXIT 0 at 82f8d3d), walked; merged to master 10013bc. 2026-12-12. (older)
+
+- **wave/w64, tip 10013bc** (now master). Cut from wave/w63 df447cd. Gate 98a00e352b58e973d97e6862778f481e EXIT 0 at 82f8d3d824; resume + board on top. Review rev_ed639ca01b8b pass, score 80; minors folded into fu-268 r2 (fu-271, dec_81d053ff).
+- **w64 merged:** fu-268 (6aae479 + r2 d858c81): 1366 short card fits (24px skill slot, 86px portraits under 1440x899), monster float 6px clear of the HP bar at ≤1440, 2560 combat column starts by the prize column (cap 1360); rules in combat-display.log.css, two stylesheet specs.
+- **Walk:** parked branch **w64/fu-268-walk** (dece86b): HIGH none; MED float gap at 1920/2560 → fu-272 (folded into fu-270, dec_150ce5d0); critique MEDs → fu-273 (w66 mock-ups, dec_aab7a658).
+
 ## wave/w63 gated (21342030 EXIT 0 at 96b0336), walked; ready-to-merge after w60, w61, w62. 2026-12-12. (older)
 
 - **wave/w63, tip df447cd.** Cut from wave/w62 a659edc. Gate 2134203036a0d9209306558f12d3087a EXIT 0 at 96b03369cf; board + resume only on top. Review rev_fda4ddc0748d pass, score 87; both minors folded into fu-265 r4 (fu-269, dec_a1129843). Ready-to-merge reported; no commits on wave/w63.
