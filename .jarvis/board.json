@@ -5888,6 +5888,13 @@
       "notes": "Approved dec_834d5626. From the w58 walk critique (w58/fu-244-walk). Lane first confirms enemy art missing vs slow load and fixes the cause. Before/after shots 1920+1366, flow walk + UI/UX critique; checks in handoff. No game-rule change."
     },
     {
+      "id": "fu-259", "waveId": "w61", "goalId": "g-backlog-dec",
+      "title": "Combat log: mark where each fight starts and clamp shown damage to the HP actually lost",
+      "owns": ["src/app/engine/fight-engine.ts", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-259.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false, "after": ["fu-256"],
+      "notes": "Proposed. w59 walk MED 2 (w59/fu-255-walk): log keeps the previous fight's overkill hit (15.8M on 70.2K HP). Owns path corrected: src/app/engine/fight-engine.ts (the proposal said src/app/simulation/)."
+    },
+    {
       "id": "fu-233", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "UI polish from the w56 walk (2 MEDs): large empty area under the Risk panel at 1920; combat log older lines low contrast and bottom-anchored with a blank top",
       "owns": ["src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.css", "docs/handoffs/fu-233.md", "docs/audit/2026-12/shots/fu-233-*"],
