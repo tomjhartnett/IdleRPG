@@ -16,3 +16,9 @@
 @media (max-width: 1440px) {
   :host ::ng-deep .monster-section app-floating-text .fx-wrap .float { margin-top: -6px; } /* margin, not top: the fu-221 spec reads the one float rule that sets top */
 }
+
+/* fu-268 r2: under 900px tall the cards are short (242px at 1366x768); the player card's centred content was 264px, so the name and the skill slots were clipped about 11px at each edge. A 24px slot (skill bar 22px; at 1440px wide and under the slots are at most about 20px) and 86px portraits make it 240px. */
+@media (max-width: 1440px) and (max-height: 899px) {
+  .player-section .skill-slot { height: 24px; }
+  .player-section .portrait, .monster-section .portrait { width: 86px; height: 86px; }
+}
