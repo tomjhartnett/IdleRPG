@@ -61,9 +61,8 @@
         }
       </div>
       <app-floating-text side="monster" [events]="events">
-        @for (src of [monsterPortrait]; track src) {
-          <img class="portrait monster-portrait" [src]="src" [style.border-color]="frameColor" [alt]="monsterName" width="100" height="100" decoding="async" (load)="onPortraitLoad($event)" (error)="onPortraitError($event)">
-        }
+        <!-- fu-270: one img whose load state is keyed to the src (component portraitState); no per-src @for, which logged NG0956 -->
+        <img class="portrait monster-portrait" [class.loading]="portraitState === 'loading'" [class.loaded]="portraitState === 'loaded'" [class.failed]="portraitState === 'error'" [src]="monsterPortrait" [style.border-color]="frameColor" [alt]="monsterName" width="100" height="100" decoding="async" (load)="onPortraitLoad($event)" (error)="onPortraitError($event)">
       </app-floating-text>
       <div class="bar-wrap">
         <div class="health-bar" role="progressbar" aria-label="Monster HP" aria-valuemin="0" [attr.aria-valuemax]="monsterMaxHP" [attr.aria-valuenow]="monsterCurrentHP"><div class="red-bar" [style.transform]="barScale(monsterHpPct)"></div>

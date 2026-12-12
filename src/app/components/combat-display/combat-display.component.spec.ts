@@ -8,6 +8,14 @@ import { FloatingTextComponent } from '../combat-fx/floating-text/floating-text.
 import { FxBannerComponent } from '../combat-fx/fx-banner/fx-banner.component';
 import { CompactNumberPipe } from '../../pipes/compact-number.pipe';
 
+/** An Eager host: the OnPush card is checked only through its inputs and its own events, as in the app (a root fixture redraws always). */
+@Component({
+  selector: 'app-portrait-host',
+  template: '<app-combat-display [monsterName]="name" phase="fighting"></app-combat-display>',
+  standalone: false
+})
+class PortraitHostComponent { name = 'Banshee'; }
+
 describe('CombatDisplayComponent', () => {
   let fixture: ComponentFixture<CombatDisplayComponent>;
   let c: CombatDisplayComponent;
@@ -16,7 +24,7 @@ describe('CombatDisplayComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CommonModule],
-      declarations: [CombatDisplayComponent, FloatingTextComponent, FxBannerComponent, CompactNumberPipe],
+      declarations: [CombatDisplayComponent, PortraitHostComponent, FloatingTextComponent, FxBannerComponent, CompactNumberPipe],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
     fixture = TestBed.createComponent(CombatDisplayComponent);
@@ -101,6 +109,63 @@ describe('CombatDisplayComponent', () => {
     fixture.detectChanges();
     expect(el().querySelector('.monster-section .section-head .boss-plate')).not.toBeNull();
     expect(el().querySelector('.player-section .section-head .name')).not.toBeNull();
+  });
+
+  describe('monster portrait load state (fu-270)', () => {
+    const mount = () => {
+      const host = TestBed.createComponent(PortraitHostComponent);
+      host.detectChanges();
+      const img = () => (host.nativeElement as HTMLElement).querySelector('.monster-section img.portrait') as HTMLImageElement;
+      return { host, img };
+    };
+
+    it('shows the loading state, then .loaded after the load event, and starts over for a fresh src (OnPush)', () => {
+      const { host, img } = mount();
+      expect(img().classList.contains('loading')).withContext('loading at first').toBeTrue();
+      expect(img().classList.contains('loaded')).toBeFalse();
+      img().dispatchEvent(new Event('load'));
+      host.detectChanges();
+      expect(img().classList.contains('loaded')).withContext('loaded after the event').toBeTrue();
+      expect(img().classList.contains('loading')).toBeFalse();
+      host.componentInstance.name = 'Timber Wolf';
+      host.detectChanges();
+      expect(img().getAttribute('src')).toContain('crt_timber_wolf');
+      expect(img().classList.contains('loading')).withContext('loading again for the fresh src').toBeTrue();
+      expect(img().classList.contains('loaded')).toBeFalse();
+      img().dispatchEvent(new Event('load'));
+      host.detectChanges();
+      expect(img().classList.contains('loaded')).withContext('loaded for the fresh src').toBeTrue();
+    });
+
+    it('falls back once on error: old art first, then the failed mark, and no loop after that', () => {
+      const { host, img } = mount();
+      img().dispatchEvent(new Event('error'));
+      host.detectChanges();
+      expect(img().getAttribute('src')).toContain('monster_1.jfif');
+      expect(img().classList.contains('loading')).withContext('the fallback art is loading').toBeTrue();
+      img().dispatchEvent(new Event('error'));
+      host.detectChanges();
+      expect(img().classList.contains('failed')).withContext('second error shows the mark').toBeTrue();
+      const blank = img().getAttribute('src');
+      expect(blank).toContain('data:image/gif');
+      img().dispatchEvent(new Event('error'));
+      img().dispatchEvent(new Event('load'));
+      host.detectChanges();
+      expect(img().getAttribute('src')).withContext('src unchanged by further events').toBe(blank);
+      expect(img().classList.contains('failed')).toBeTrue();
+      expect(img().classList.contains('loaded')).toBeFalse();
+    });
+
+    it('logs no NG0956 across two new fights (no per-src @for)', () => {
+      const warn = spyOn(console, 'warn');
+      const { host } = mount();
+      host.componentInstance.name = 'Timber Wolf';
+      host.detectChanges();
+      host.componentInstance.name = 'Treasure Goblin';
+      host.detectChanges();
+      const text = warn.calls.allArgs().map(a => a.join(' ')).join('\n');
+      expect(text).not.toContain('NG0956');
+    });
   });
 
   describe('gated layout and per-banner log gaps (fu-144)', () => {

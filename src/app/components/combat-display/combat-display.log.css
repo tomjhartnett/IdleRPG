@@ -12,6 +12,20 @@
   margin: 2px 0;
 }
 
+/* fu-270: the monster portrait while its art loads: a soft shimmer sweeps the placeholder frame (a few passes, then still); a failed portrait shows a muted "?" mark. */
+.monster-portrait.loading {
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.09) 50%, transparent 65%) 150% 0 / 250% 100% no-repeat,
+    radial-gradient(circle at 50% 40%, var(--bg-hover, #374151), var(--bg-tertiary) 70%);
+  animation: fu270-shimmer 1.4s ease-in-out 6;
+}
+@keyframes fu270-shimmer { to { background-position: -50% 0, 0 0; } }
+.monster-portrait.failed {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext x='12' y='18' font-size='18' font-family='sans-serif' text-anchor='middle' fill='%239ca3af'%3E%3F%3C/text%3E%3C/svg%3E") center / 45% no-repeat, var(--bg-tertiary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .monster-portrait.loading { animation: none; }
+}
+
 /* fu-268: at 1366 the monster float (up to 22px) overran the 24px gap and covered the HP bar text; pull it 6px up inside the portrait frame's bottom edge. */
 @media (max-width: 1440px) {
   :host ::ng-deep .monster-section app-floating-text .fx-wrap .float { margin-top: -6px; } /* margin, not top: the fu-221 spec reads the one float rule that sets top */

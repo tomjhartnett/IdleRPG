@@ -6,6 +6,10 @@ import { FxEvent, LOG_CAP, NewEventTracker, logLine } from '../combat-fx/combat-
 import { BOSS_ATTEMPT_EVERY } from '../../engine/rewards';
 import { rarityColor } from '../../pipes/rarity';
 
+const FALLBACK_PORTRAIT = 'assets/images/monster_1.jfif';
+/** A 1x1 transparent gif: the src of a failed portrait, so the css mark shows and no further request is made. */
+const BLANK_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
 interface Banner { text: string; icon: string; kind: 'levelup' | 'zone' | 'boss'; }
 
 const RARITY_VAR: Record<string, string> = {
@@ -107,19 +111,41 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   private prevClear: object | null = null;
 
   get heroImage(): string { return heroImageUrl(this.heroClassId); }
-  onPortraitLoad(ev: Event): void { (ev.target as HTMLImageElement).classList.add('loaded'); }
+  /**
+   * fu-270: the monster portrait's load state, keyed to the src it was set for. It resets to 'loading' when the
+   * creature art changes (a new fight against another monster) and is drawn with class bindings, so it does not
+   * depend on a hand-edited classList or on the img being re-created per src (the @for that logged NG0956).
+   */
+  portraitState: 'loading' | 'loaded' | 'error' = 'loading';
+  private portraitKey = '';
+  private portraitFellBack = false;
 
-  /** One-shot fallback art: a second error leaves the fallback in place. */
+  /** A load or error event counts only for the src currently shown (a late event of the previous art is ignored). */
+  private currentPortraitEvent(ev: Event): boolean {
+    return (ev.target as HTMLImageElement).getAttribute('src') === this.monsterPortrait;
+  }
+
+  onPortraitLoad(ev: Event): void {
+    if (this.portraitState === 'error' || !this.currentPortraitEvent(ev)) return;
+    this.portraitState = 'loaded';
+    this.cdr.markForCheck();
+  }
+
+  /** One-shot: the first error swaps in the old monster art; a second one shows the failed mark and stops. */
   onPortraitError(ev: Event): void {
-    const img = ev.target as HTMLImageElement;
-    if (img.dataset['fb']) return;
-    img.dataset['fb'] = '1';
-    img.src = 'assets/images/monster_1.jfif';
+    if (this.portraitState === 'error' || !this.currentPortraitEvent(ev)) return;
+    if (this.portraitFellBack) this.portraitState = 'error';
+    else { this.portraitFellBack = true; this.portraitState = 'loading'; }
+    this.cdr.markForCheck();
   }
 
   isDivider(line: string): boolean { return line.startsWith('— '); }
 
-  get monsterPortrait(): string { return creatureImageUrl(this.monsterName); }
+  /** The src shown: the creature art, then the old monster art after one error, then an empty pixel behind the failed mark. */
+  get monsterPortrait(): string {
+    if (this.portraitState === 'error') return BLANK_PIXEL;
+    return this.portraitFellBack ? FALLBACK_PORTRAIT : creatureImageUrl(this.monsterName);
+  }
   get isBoss(): boolean { return this.monsterRarity === 'Boss'; }
   get frameColor(): string { return RARITY_VAR[this.monsterRarity] ?? this.monsterBorderColor; }
   get recovering(): boolean { return this.phase === 'recovering'; }
@@ -151,6 +177,14 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   }
 
   ngDoCheck(): void {
+    // fu-270: new creature art restarts the portrait's load state (replaces the per-src @for that logged NG0956).
+    const art = creatureImageUrl(this.monsterName);
+    if (art !== this.portraitKey) {
+      this.portraitKey = art;
+      this.portraitFellBack = false;
+      this.portraitState = 'loading';
+      this.cdr.markForCheck();
+    }
     // The manager swaps in a fresh, shorter events array at each fight start: mark it in the log.
     const list = this.events;
     if (list !== this.lastEvents) {
