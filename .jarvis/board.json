@@ -5924,8 +5924,8 @@
       "id": "fu-265", "waveId": "w63", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w61 review (rev_ada292fd2b62 -2, -3): portrait load/fallback into component methods with a spec; header chip rule off ::ng-deep (+ fu-266 folded: divider style, kill tag)",
       "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/header/header.component.css", "src/app/components/next-goal/next-goal.component.ts", "docs/handoffs/fu-265.md", "src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-fx/combat-log.ts", "docs/handoffs/fu-266.md", "docs/audit/2026-12/shots/fu-266-*", "docs/audit/2026-12/shots/fu-265-*", "src/app/engine/fight-engine.ts", "src/app/services/combat-manager.service.ts", "src/app/components/combat-display/combat-display.log.css"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false, "after": ["fu-263"],
-      "notes": "Approved dec_c3809cd3; host for fu-266 (dec_d7e2aed4) and fu-269 (dec_a1129843). Merged 9412e7f: portrait methods; chip width in next-goal styles (dec_7c011559); divider; (kill) tag (dec_e08bc4fb, dec_28ffcb1c). r4 (fu-269): split joined CSS line, divider rule into combat-display.log.css."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false, "after": ["fu-263"],
+      "notes": "Approved dec_c3809cd3; host for fu-266 (dec_d7e2aed4) and fu-269 (dec_a1129843). Merged 9412e7f: portrait methods; chip width in next-goal styles (dec_7c011559); divider; (kill) tag (dec_e08bc4fb, dec_28ffcb1c). r4 845bd33 (fu-269): split joined CSS line, divider rule into combat-display.log.css; spec 36 SUCCESS, build ok."
     },
     {
       "id": "fu-269", "waveId": "w63", "goalId": "g-backlog-dec",
