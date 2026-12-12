@@ -129,9 +129,8 @@ app-floating-text { flex: none; margin-top: 4px; display: flex; justify-content:
   /* fu-252: the card grows with the viewport (340px at 900px high, 520px at 1080px); the log takes the extra height. */
   .combat-display-container { --card-h: clamp(280px, calc(100vh - 560px), 520px); grid-template-rows: var(--card-h) auto; }
   .combat-container { height: var(--card-h); }
-  .combat-log { font-size: 15px; line-height: 1.5; }
+  .combat-log { font-size: 15px; line-height: 1.5; justify-content: flex-end; } /* fu-263: lines start at the top (column-reverse) */
   .combat-log li { padding: 2px 0; }
-  .combat-log { justify-content: flex-end; }
   /* fu-263: portraits start at the top of their panels in the tall card. */
   .player-section, .monster-section { justify-content: flex-start; }
 }
