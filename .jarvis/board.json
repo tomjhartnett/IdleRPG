@@ -51,6 +51,11 @@
       "name": "w59/fu-255-walk",
       "status": "parked",
       "reason": "w59 flow walk + expert UI/UX critique + fu-257 tutorial timing w58 vs w59 (bd94bdc, fdec35d; sections in docs/handoffs/fu-255.md, shots fu-255-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w60/fu-252-walk",
+      "status": "parked",
+      "reason": "w60 flow walk + expert UI/UX critique (5803863; section in docs/handoffs/fu-252.md, shots fu-252-walk-*). Nothing frozen, HIGH none, 4 MEDs -> fu-263 (w62). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -542,6 +547,12 @@
       "goalId": "g-backlog-dec",
       "index": 62,
       "status": "running"
+    },
+    {
+      "id": "w62",
+      "goalId": "g-backlog-dec",
+      "index": 63,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5879,6 +5890,13 @@
       "owns": ["src/app/services/audio.service.spec.ts", "src/app/components/skill-bar/skill-bar.component.css", "src/app/components/skill-bar/skill-bar.component.spec.ts", "docs/handoffs/fu-260.md", "docs/audit/2026-12/shots/fu-260-*"],
       "status": "done", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_949647f6 (w60). r2 merged d4fdd27: 1366 cooldown digits readable (9px in 17.8px), fu-262 folded (dec_f9b26cd4). Merged 2d4561e: audio dev-debug spec; one row of square skill slots (1366: 6 x 17.8px, 1920: 28px; round-1 wrap clipped 2 icons, redone). Lint, 23 SUCCESS x2, bites bit. Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
+    },
+    {
+      "id": "fu-263", "waveId": "w62", "goalId": "g-backlog-dec",
+      "title": "UI polish from the w60 walk (4 MEDs): tall-screen combat card reads empty, empty space below Risk Policy, 1366 skill icons tell apart by colour only",
+      "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-page/combat-page.component.css", "src/app/components/skill-bar/skill-bar.component.css", "docs/handoffs/fu-263.md", "docs/audit/2026-12/shots/fu-263-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-256"],
+      "notes": "Approved dec_8336d7c9 (w62, after w61). From the w60 walk (w60/fu-252-walk 5803863). Shots 1366/1920/2560, walk + critique off the gated tip; 1366 combat layout unchanged except skill icons; no rule change."
     },
     {
       "id": "fu-262", "waveId": "w60", "goalId": "g-backlog-dec",
