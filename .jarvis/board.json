@@ -5856,15 +5856,15 @@
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate script: lint + Karma + production build (ng build)",
       "owns": ["package.json", "docs/handoffs/fu-254.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257", "fu-258"],
+      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-253", "fu-255", "fu-257", "fu-258"],
       "notes": "Owner inb_4e2a2ca6. package.json gate unchanged. Round 1 merged f03ab6e: lint ~59 s, build ~163 s ok (1.18 MB), smoke 261 s (1st run timed out under load). Re-verify build, smoke, lint after fu-258 (dec_27295c77). Jarvis sets gate to npm run gate."
     },
     {
       "id": "fu-258", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Gate smoke step: serve the already-built dist/ instead of a second ng serve compile (flaky under load)",
       "owns": ["tools/smoke/run.mjs", "tools/smoke/README.md", "docs/handoffs/fu-258.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_27295c77. fu-254 check: smoke's ng serve took >3 min under load (run.mjs:55). Serve dist/ with a small Node static server (no new dependency) that stops with the script; before/after times and two passes in the handoff."
+      "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_27295c77. Merged fb26024. Prod dist/ lacks window.ng (smoke seeds level/unlocks via ng.getComponent), so round 2 builds one dev bundle (no watch, 8 min limit) into dist/smoke and serves it statically; nav label 'Sets & Vault' fixed. Smoke 2 passes (~3 min, 229 s), nothing left running, lint ok. Approach change reported to Jarvis."
     },
     {
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
