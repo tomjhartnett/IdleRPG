@@ -5956,8 +5956,8 @@
       "id": "fu-268", "waveId": "w64", "goalId": "g-backlog-dec",
       "title": "UI polish from the w62 walk (3 MEDs): 1366 skill rings clipped at the card edge; 1366 float overlaps the monster HP bar; 2560 dead space beside the 1300 px column",
       "owns": ["src/app/components/skill-bar/skill-bar.component.css", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-268.md", "docs/audit/2026-12/shots/fu-268-*", "src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-display/combat-display.component.spec.ts"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-265"],
-      "notes": "Approved dec_2fcbe131; host for fu-271 (dec_81d053ff, r2 lane w64/fu-268-r2). From the w62 walk (853d2ff). Merged 6aae479: 1366 float 6px clear; 1366 short card fits (24px skill slot, 86px portraits); 2560 column starts by the prize column (cap 1360). Rules in combat-display.log.css. 63 SUCCESS, build ok, shots before/after."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-265"],
+      "notes": "Approved dec_2fcbe131; host for fu-271 (dec_81d053ff, r2 d858c81: ring back, 2 specs, 49 SUCCESS). From the w62 walk (853d2ff). Merged 6aae479: 1366 float 6px clear; 1366 short card fits (24px skill slot, 86px portraits); 2560 column starts by the prize column (cap 1360). Rules in combat-display.log.css. 63 SUCCESS, build ok, shots before/after."
     },
     {
       "id": "fu-271", "waveId": "w64", "goalId": "g-backlog-dec",
