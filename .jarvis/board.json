@@ -71,6 +71,11 @@
       "name": "w63/fu-265-walk",
       "status": "parked",
       "reason": "w63 flow walk + expert UI/UX critique (987bfbd; section in docs/handoffs/fu-265.md, shots fu-265-walk-*). Nothing frozen, HIGH none, 2 MEDs -> fu-270 (w65, dec_dc2f5f0c). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w64/fu-268-walk",
+      "status": "parked",
+      "reason": "w64 flow walk + expert UI/UX critique (dece86b; section in docs/handoffs/fu-268.md, shots fu-268-walk-*). 1366 card fits, HIGH none; MED float gap at 1920/2560 -> fu-272; critique MEDs (tall empty cards, 2560 space) -> fu-273. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -585,6 +590,12 @@
       "id": "w65",
       "goalId": "g-backlog-dec",
       "index": 66,
+      "status": "running"
+    },
+    {
+      "id": "w66",
+      "goalId": "g-backlog-dec",
+      "index": 67,
       "status": "planned"
     }
   ],
@@ -5969,9 +5980,23 @@
     {
       "id": "fu-270", "waveId": "w65", "goalId": "g-backlog-dec",
       "title": "Combat portrait polish from the w63 walk (2 MEDs): visible loading state on the monster portrait at a new fight; remove the NG0956 console spam",
-      "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-270.md", "docs/audit/2026-12/shots/fu-270-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false, "after": ["fu-268"],
-      "notes": "Approved dec_dc2f5f0c (w65, after w64). From the w63 walk (w63/fu-265-walk 987bfbd). Shots before/after, walk before the gate or on a parked branch, critique on the card; no rule change, no budget raise."
+      "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-270.md", "docs/audit/2026-12/shots/fu-270-*", "docs/handoffs/fu-272.md", "docs/audit/2026-12/shots/fu-272-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false, "after": ["fu-268"],
+      "notes": "Approved dec_dc2f5f0c (w65); host for fu-272 (dec_150ce5d0, r2). From the w63 walk (987bfbd). Lane w65/fu-270 439da5e (slot-4): one img + portraitState, shimmer, one-shot fallback, no per-src @for; spec fix round in; spec runs, bites, build, shots pending."
+    },
+    {
+      "id": "fu-272", "waveId": "w65", "goalId": "g-backlog-dec",
+      "title": "Monster damage float clears the HP bar at every width (w64 walk MED): extend fu-268's 6px lift beyond 1440px wide",
+      "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-272.md", "docs/audit/2026-12/shots/fu-272-*"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 15, "gated": false, "after": ["fu-268"],
+      "notes": "Approved dec_150ce5d0, folded into fu-270 (host; lane w65/fu-270-r2) before the w65 gate. From the w64 walk (w64/fu-268-walk dece86b)."
+    },
+    {
+      "id": "fu-273", "waveId": "w66", "goalId": "g-backlog-dec",
+      "title": "Wide screens (1080p and up): fill or shrink the tall player and monster cards, and use the 2560 space (w64 walk critique, 2 MEDs; design call)",
+      "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-273.md", "docs/audit/2026-12/shots/fu-273-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-270"],
+      "notes": "Approved dec_aab7a658 as mock-ups only (w66): 2-3 mock-up shots at 1920/2560 (shrink cards, fill with resistances/abilities/buffs, keep), sent to Jarvis as a question; owner picks; no build code before. From the w64 walk critique (dece86b)."
     },
     {
       "id": "fu-267", "waveId": "w62", "goalId": "g-backlog-dec",
