@@ -5867,6 +5867,13 @@
       "notes": "Approved dec_27295c77. Merged fb26024. Prod dist/ lacks window.ng (smoke seeds level/unlocks via ng.getComponent), so round 2 builds one dev bundle (no watch, 8 min limit) into dist/smoke and serves it statically; nav label 'Sets & Vault' fixed. Smoke 2 passes (~3 min, 229 s), nothing left running, lint ok. Approach kept (dec_bb2e41e2)."
     },
     {
+      "id": "fu-261", "waveId": "w59", "goalId": "g-backlog-dec",
+      "title": "Review finding rev_c1af1d2fa0b9-1: fu-246 not delivered in w59, resolved by moving it to w60",
+      "owns": [".jarvis/board.json"],
+      "status": "done", "proposedBy": "pm", "tags": ["fix"], "estimateMin": 1, "gated": false,
+      "notes": "review finding rev_c1af1d2fa0b9-1 (major): fixed by board commit 2322772 moving fu-246 to w60 per dec_fe7aff7d. No code."
+    },
+    {
       "id": "fu-260", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w59 review (rev_c1af1d2fa0b9): audio dev-debug spec (fu-250) and narrow skill slots at 1366 (fu-241)",
       "owns": ["src/app/services/audio.service.spec.ts", "src/app/components/skill-bar/skill-bar.component.css", "src/app/components/skill-bar/skill-bar.component.spec.ts", "docs/handoffs/fu-260.md", "docs/audit/2026-12/shots/fu-260-*"],
