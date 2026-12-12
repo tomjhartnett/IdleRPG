@@ -5999,6 +5999,13 @@
       "notes": "Approved dec_aab7a658 as mock-ups only (w66): 2-3 mock-up shots at 1920/2560 (shrink cards, fill with resistances/abilities/buffs, keep), sent to Jarvis as a question; owner picks; no build code before. From the w64 walk critique (dece86b)."
     },
     {
+      "id": "fu-274", "waveId": "w66", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w65 review: 2 minor findings in fu-270 (loading shimmer never seen on screen; redundant markForCheck in onPortraitLoad)",
+      "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-274.md", "docs/audit/2026-12/shots/fu-274-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 20, "gated": false, "after": ["fu-270"],
+      "notes": "Approved dec_75585dfe (w66, after fu-270 merges). Review findings rev_5e003f702187-2/-3 (again rev_86a47a012fd1-1/-2): one shot of the shimmer with the image request slowed; drop the redundant markForCheck in onPortraitLoad."
+    },
+    {
       "id": "fu-267", "waveId": "w62", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w62 review (rev_d3e46affafcc): stale fu-263 handoff header; two .combat-log rules in one media block",
       "owns": ["docs/handoffs/fu-263.md", "src/app/components/combat-display/combat-display.component.css"],
