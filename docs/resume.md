@@ -3,7 +3,9 @@
 Read this first. Project: IdleRPG (Angular 22 on master since w23). Main branch: `master`; the main checkout stays on it (owner, 21 Oct).
 Gate: `npm test -- --watch=false` (Karma, ChromeHeadless, singleRun; since dc-9 its `pretest` runs `ng lint` first), run only via run_gate (projectId 5f728de4-0d87-4abc-b49f-7c83d5d8ddc2) in a slot worktree whose node_modules match the commit (gate does not install). When fu-254 lands Jarvis sets it to `npm run gate`.
 
-## Wave w58: all tasks merged on wave/w58; review and gate next. 2026-12-12. START HERE
+## Wave w58 gated (8dd93927 EXIT 0 at 6b06469), ready-to-merge filed; w59 next. 2026-12-12. START HERE
+
+- **w58 gate: 8dd93927ac514ef3c3f43b46783be6bd EXIT 0 at 6b064699d3** (slot-6 detached). Review rev_66668bb1ca48 pass, score 89, no findings. Waiting for "merge approved for w58", then fast_forward; this resume commit is docs-only on top of the gated commit.
 
 - **Main: master = 68908fa** (w57, pushed). Gate 125ae0733bb8c9e4522eadedb3c056b6 EXIT 0 at 0875605.
 - **wave/w58 (slot-5, board slot)**, cut from 68908fa. Merged, checks in each handoff: fu-242, fu-239, fu-248, fu-233, fu-236, fu-237, fu-238, fu-234, fu-249, fu-235, fu-243 (ce5dab4), fu-244 (35437e1, bite note 92dc13a), fu-245 (f28b7e3), fu-253 (d44ee41), fu-240 (131469c). Next: request_review w58, fix blocking findings, gate in a clean slot, ready-to-merge.
