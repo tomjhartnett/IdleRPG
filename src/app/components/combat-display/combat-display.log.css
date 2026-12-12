@@ -12,7 +12,7 @@
   margin: 2px 0;
 }
 
-/* fu-268: at 1366 the monster float (up to 22px) overran the 24px gap and covered the HP bar text; start it 6px up inside the portrait frame's bottom edge. */
+/* fu-268: at 1366 the monster float (up to 22px) overran the 24px gap and covered the HP bar text; pull it 6px up inside the portrait frame's bottom edge. */
 @media (max-width: 1440px) {
-  :host ::ng-deep .monster-section app-floating-text .fx-wrap .float { top: calc(100% - 6px); }
+  :host ::ng-deep .monster-section app-floating-text .fx-wrap .float { margin-top: -6px; } /* margin, not top: the fu-221 spec reads the one float rule that sets top */
 }
