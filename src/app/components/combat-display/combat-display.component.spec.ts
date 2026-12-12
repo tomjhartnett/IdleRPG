@@ -366,11 +366,11 @@ describe('CombatDisplayComponent', () => {
       expect(pic[pic.length - 1].style.height).toBe('86px');
     });
 
-    it('lifts the monster float 6px clear of the HP bar at 1440px wide and under', () => {
+    it('lifts the monster float 6px clear of the HP bar at every width (fu-272)', () => {
       c.phase = 'fighting';
       fixture.detectChanges();
-      const r = find(s => s.endsWith('.monster-section app-floating-text .fx-wrap .float'), '(max-width: 1440px)');
-      expect(r.length).withContext('monster float rule in the media block').toBeGreaterThan(0);
+      const r = find(s => s.endsWith('.monster-section app-floating-text .fx-wrap .float'), null);
+      expect(r.length).withContext('top-level monster float rule').toBeGreaterThan(0);
       expect(r[r.length - 1].style.marginTop).toBe('-6px');
     });
   });
