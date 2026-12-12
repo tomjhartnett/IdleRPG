@@ -5763,8 +5763,8 @@
       "id": "fu-243", "waveId": "w58", "goalId": "g-backlog-dec",
       "title": "OnPush batch D: player-stats with a shared tick signal",
       "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-243.md", "docs/audit/2026-12/shots/fu-243-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
-      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch D. Code lane w58/fu-243 fb5e980 (local 250 ms interval, accepted dec_060d5f65; shared tick -> fu-251). Checks + walk of the stats panel pending."
+      "status": "done", "proposedBy": "pm", "tags": ["perf"], "estimateMin": 90, "gated": false,
+      "notes": "Approved dec_88bc317e. ONPUSH-PLAN.md batch D. Local 250 ms interval (dec_060d5f65; shared tick -> fu-251). Merged ce5dab4: lint clean, 15 SUCCESS x3, bite 1 (8 FAILED) and bite 2 (3 FAILED) bit. Wave walk of the stats panel pending."
     },
     {
       "id": "fu-244", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5791,7 +5791,7 @@
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Save pipeline: log the errors the save and load code swallows today",
       "owns": ["src/app/services/save-load.service.ts", "src/app/services/save-load.service.spec.ts", "src/app/services/game-save.service.ts", "src/app/services/game-save.service.spec.ts", "docs/handoffs/fu-247.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 45, "gated": false, "after": ["fu-239"],
+      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 45, "gated": false, "after": ["fu-239"],
       "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 1). After fu-239 (it owns game-save spec in w58)."
     },
     {
@@ -5812,7 +5812,7 @@
       "id": "fu-250", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Audio: log broken sound playback in dev builds (optional)",
       "owns": ["src/app/services/audio.service.ts", "docs/handoffs/fu-250.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
       "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 4, optional): audio.service.ts:173. After fu-237 (same file)."
     },
     {
