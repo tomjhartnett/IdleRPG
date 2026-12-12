@@ -529,13 +529,13 @@
       "id": "w59",
       "goalId": "g-backlog-dec",
       "index": 60,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w60",
       "goalId": "g-backlog-dec",
       "index": 61,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w61",
@@ -5871,14 +5871,14 @@
       "title": "Review finding rev_c1af1d2fa0b9-1: fu-246 not delivered in w59, resolved by moving it to w60",
       "owns": [".jarvis/board.json"],
       "status": "done", "proposedBy": "pm", "tags": ["fix"], "estimateMin": 1, "gated": false,
-      "notes": "review finding rev_c1af1d2fa0b9-1 (major): fixed by board commit 2322772 moving fu-246 to w60 per dec_fe7aff7d. No code."
+      "notes": "review finding rev_c1af1d2fa0b9-1 (major): fixed by board commit 2322772 moving fu-246 to w60 per dec_fe7aff7d. Approved dec_825dfc32. No code."
     },
     {
       "id": "fu-260", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w59 review (rev_c1af1d2fa0b9): audio dev-debug spec (fu-250) and narrow skill slots at 1366 (fu-241)",
       "owns": ["src/app/services/audio.service.spec.ts", "src/app/components/skill-bar/skill-bar.component.css", "src/app/components/skill-bar/skill-bar.component.spec.ts", "docs/handoffs/fu-260.md", "docs/audit/2026-12/shots/fu-260-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_949647f6 (w60). Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
+      "status": "running", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_949647f6 (w60). Code on w60/fu-260 (fb15cdb, slot-5): 23 SUCCESS, 2 bites bit; shots, lint, 2nd run pending (lag hold). Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
     },
     {
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
