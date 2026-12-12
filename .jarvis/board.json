@@ -46,6 +46,11 @@
       "name": "w58/fu-244-walk",
       "status": "parked",
       "reason": "w58 flow walk + expert UI/UX critique (f1b0e7e; section in docs/handoffs/fu-244.md, shots fu-244-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w59/fu-255-walk",
+      "status": "parked",
+      "reason": "w59 flow walk + expert UI/UX critique + fu-257 tutorial timing w58 vs w59 (bd94bdc, fdec35d; sections in docs/handoffs/fu-255.md, shots fu-255-walk-*). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
