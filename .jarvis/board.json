@@ -5857,9 +5857,9 @@
     {
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Initial JS bundle 88 B over the 1.20 MB budget: move the dev page out of the initial bundle with @defer",
-      "owns": ["src/app/app.component.html", "src/app/app.component.ts", "src/app/app.component.spec.ts", "docs/handoffs/fu-257.md"],
-      "status": "parked", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_af21f38f. Parked: dev page already lazy (dev-loader.ts); other eager views are NgModule components. Question to Jarvis: defer tutorial overlay (owns + app.module.ts, tutorial-overlay). Branch w59/fu-257 has the handoff only."
+      "owns": ["src/app/app.component.html", "src/app/app.component.ts", "src/app/app.component.spec.ts", "src/app/app.module.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.ts", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "docs/handoffs/fu-257.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["perf", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_af21f38f; owns + app.module.ts, tutorial-overlay .ts/spec (dec_25089ea3). Dev page already lazy; tutorial overlay standalone + @defer (when show; prefetch on idle). No budget raise. Fresh-save walk on a parked branch."
     },
     {
       "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
