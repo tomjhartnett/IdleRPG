@@ -108,5 +108,7 @@ app-combat-display { display: block; min-width: 0; }
 
 /* fu-263: the combat column is capped at 1300px (the card was 1688px wide at 2560). */
 @media (min-width: 1900px) {
-  .right-panel { width: 100%; max-width: 1300px; justify-self: center; }
+  /* fu-268: the whole page is centred at a 1700px cap (prize column 320 + combat column up to 1360), so 2560 has even margins instead of dead space beside the column. */
+  .combat-page-layout { max-width: 1700px; margin-inline: auto; width: 100%; }
+  .right-panel { width: 100%; max-width: 1360px; justify-self: center; }
 }
