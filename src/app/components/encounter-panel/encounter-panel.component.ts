@@ -1,6 +1,7 @@
 import { trackByIndex } from '../track-by';
 import { Component, ChangeDetectionStrategy, ChangeDetectorRef, DoCheck, OnDestroy, OnInit } from '@angular/core';
-import { interval, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
+import { DisplayTickService } from '../../services/display-tick.service';
 import { CombatManagerService } from '../../services/combat-manager.service';
 import { EncounterService } from '../../services/encounter.service';
 import {
@@ -34,7 +35,8 @@ export class EncounterPanelComponent implements OnInit, OnDestroy, DoCheck {
   constructor(
     private combatService: CombatManagerService,
     private encounterService: EncounterService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private displayTick: DisplayTickService
   ) {}
 
   private lastSignature = '';
@@ -45,7 +47,7 @@ export class EncounterPanelComponent implements OnInit, OnDestroy, DoCheck {
    * ngDoCheck) compares a signature of what the template shows and redraws only when it moves.
    */
   ngOnInit(): void {
-    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+    this.refreshSub = this.displayTick.tick$.subscribe(() => this.refreshIfChanged(true));
   }
 
   ngOnDestroy(): void {

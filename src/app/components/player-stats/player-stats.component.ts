@@ -1,6 +1,7 @@
 import { trackByIndex } from '../track-by';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DoCheck, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { interval, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
+import { DisplayTickService } from '../../services/display-tick.service';
 import {PlayerManagementService} from "../../services/player-management.service";
 import {CombatManagerService} from "../../services/combat-manager.service";
 import {compactNumber} from "../../pipes/compact-number.pipe";
@@ -150,7 +151,7 @@ export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
    * EncounterPanelComponent.
    */
   ngOnInit(): void {
-    this.refreshSub = interval(250).subscribe(() => this.refreshIfChanged(true));
+    this.refreshSub = this.displayTick.tick$.subscribe(() => this.refreshIfChanged(true));
   }
 
   ngDoCheck(): void {
@@ -261,7 +262,8 @@ export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
     private playerManagementService: PlayerManagementService,
     private combatManagerService: CombatManagerService,
     private offlineProgress: OfflineProgressService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private displayTick: DisplayTickService
   ) { }
 
 
