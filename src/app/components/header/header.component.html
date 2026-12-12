@@ -130,7 +130,7 @@
   </nav>
 
   <div class="right-section">
-    <app-next-goal (navigate)="setPage($event)"></app-next-goal>
+    <div class="goal-slot"><app-next-goal (navigate)="setPage($event)"></app-next-goal></div>
     <app-achievement-toast></app-achievement-toast>
     <span class="player-summary" aria-label="Player summary">
       <span class="summary-item">Lv {{ level | compactNumber }}</span>
