@@ -1,5 +1,12 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w62 gated (af6be59f EXIT 0 at e4626a7); walk next. master = 3b7456d (w59). 2026-12-12. (older)
+
+- **Main: master = 3b7456d** (w59, pushed). w60 merge card filed (inb_7ff616e9, tip 0621bb6, gate c2acd016 EXIT 0 at 4725df2), waits on the owner. w61 ready-to-merge reported (tip 5855984, gate ea3b7625 EXIT 0 at 646b61f); its card follows w60. No commits on wave/w60 or wave/w61.
+- **wave/w62 (slot-6, board slot), tip = a659edc.** Cut from wave/w61 5855984. Gate af6be59fcadd83a0feedfe2a3a77be96 EXIT 0 at e4626a7043; board + resume only on top. Review rev_d3e46affafcc pass, score 82; both minors folded into fu-263 r4 before the gate (fu-267).
+- **w62 merged:** fu-263 (e3004a1 + r4 122fd55: portraits top-aligned on tall cards, 2560 column capped at 1300 px, skill-slot rings at 1366, log lines start at the top and 18 lines on tall screens via matchMedia (dec_094592ac), 1366 stays 8; MED 3 left as is). fu-246 moved to w63 (no quiet window).
+- **Walk:** parked branch **w62/fu-263-walk** (853d2ff). Nothing frozen, HIGH none; 3 MEDs → fu-268 (w64, dec_2fcbe131).
+
 ## wave/w61 gated (ea3b7625 EXIT 0 at 646b61f), ready-to-merge after w60; master = 3b7456d (w59). 2026-12-12. (older)
 
 - **Main: master = 3b7456d** (w59, pushed). w60 merge card filed (inb_7ff616e9, tip 0621bb6, gate c2acd016 EXIT 0 at 4725df2); waits on the owner. No commits on wave/w60 or master until then.

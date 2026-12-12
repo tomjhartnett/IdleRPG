@@ -66,6 +66,11 @@
       "name": "w62/fu-263-walk",
       "status": "parked",
       "reason": "w62 flow walk + expert UI/UX critique (853d2ff; section in docs/handoffs/fu-263.md, shots fu-263-walk-*). Nothing frozen, HIGH none, 3 MEDs -> fu-268 (proposed). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w63/fu-265-walk",
+      "status": "parked",
+      "reason": "w63 flow walk + expert UI/UX critique (987bfbd; section in docs/handoffs/fu-265.md, shots fu-265-walk-*). Nothing frozen, HIGH none, 2 MEDs -> fu-270 (w65, dec_dc2f5f0c). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -574,6 +579,12 @@
       "id": "w64",
       "goalId": "g-backlog-dec",
       "index": 65,
+      "status": "running"
+    },
+    {
+      "id": "w65",
+      "goalId": "g-backlog-dec",
+      "index": 66,
       "status": "planned"
     }
   ],
@@ -5945,8 +5956,15 @@
       "id": "fu-268", "waveId": "w64", "goalId": "g-backlog-dec",
       "title": "UI polish from the w62 walk (3 MEDs): 1366 skill rings clipped at the card edge; 1366 float overlaps the monster HP bar; 2560 dead space beside the 1300 px column",
       "owns": ["src/app/components/skill-bar/skill-bar.component.css", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-268.md", "docs/audit/2026-12/shots/fu-268-*", "src/app/components/combat-display/combat-display.log.css"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-265"],
-      "notes": "Approved dec_2fcbe131 (w64, after w63). From the w62 walk (w62/fu-263-walk 853d2ff). Shots 1366/1920/2560, walk + critique; new combat-display rules in the inline styles split, no budget raise."
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-265"],
+      "notes": "Approved dec_2fcbe131 (w64, after w63). From the w62 walk (w62/fu-263-walk 853d2ff). Lane w64/fu-268 b888c90 (slot-1): float rule in combat-display.log.css (dec_a1129843), 63 SUCCESS, build ok; shots next."
+    },
+    {
+      "id": "fu-270", "waveId": "w65", "goalId": "g-backlog-dec",
+      "title": "Combat portrait polish from the w63 walk (2 MEDs): visible loading state on the monster portrait at a new fight; remove the NG0956 console spam",
+      "owns": ["src/app/components/combat-display/combat-display.component.html", "src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-270.md", "docs/audit/2026-12/shots/fu-270-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 40, "gated": false, "after": ["fu-268"],
+      "notes": "Approved dec_dc2f5f0c (w65, after w64). From the w63 walk (w63/fu-265-walk 987bfbd). Shots before/after, walk before the gate or on a parked branch, critique on the card; no rule change, no budget raise."
     },
     {
       "id": "fu-267", "waveId": "w62", "goalId": "g-backlog-dec",
