@@ -17,5 +17,6 @@ export const LAZY_PAGES: Record<string, LazyPageLoader | null> = {
   skills: () => load(import('./skills.module'), import('../components/skills/skills.component'), m => m.SkillsModule, c => c.SkillsComponent),
   bestiary: () => load(import('./bestiary.module'), import('../components/player-bestiary/player-bestiary.component'), m => m.BestiaryModule, c => c.PlayerBestiaryComponent),
   sets: () => load(import('./sets.module'), import('../components/set-conversion/set-conversion.component'), m => m.SetsModule, c => c.SetConversionComponent),
-  loadouts: () => load(import('./sets.module'), import('../components/loadout-manager/loadout-manager.component'), m => m.SetsModule, c => c.LoadoutManagerComponent)
+  loadouts: () => load(import('./sets.module'), import('../components/loadout-manager/loadout-manager.component'), m => m.SetsModule, c => c.LoadoutManagerComponent),
+  tutorial: () => load(import('./tutorial.module'), import('../components/tutorial-overlay/tutorial-overlay.component'), m => m.TutorialModule, c => c.TutorialOverlayComponent)
 };

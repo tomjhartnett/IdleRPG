@@ -1,4 +1,4 @@
-import { TestBed, ComponentFixture, fakeAsync, tick, discardPeriodicTasks, DeferBlockBehavior, DeferBlockState } from '@angular/core/testing';
+import { TestBed, ComponentFixture, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Router } from '@angular/router';
@@ -9,7 +9,8 @@ import { CombatManagerService } from './services/combat-manager.service';
 import { GameSaveService } from './services/game-save.service';
 import { SaveSlotManagerService } from './services/save-slot-manager.service';
 import { TutorialService } from './services/tutorial.service';
-import { TutorialOverlayComponent } from './components/tutorial-overlay/tutorial-overlay.component';
+import { LazyPageDirective } from './lazy/lazy-page.directive';
+import { LAZY_PAGES } from './lazy/lazy-pages';
 import { OfflineProgressService } from './services/offline-progress.service';
 
 // The app shell is OnPush. The stale-value specs wrap it in an
@@ -219,9 +220,8 @@ describe('AppComponent skip link', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule, TutorialOverlayComponent],
+      imports: [RouterTestingModule, LazyPageDirective],
       declarations: [AppComponent],
-      deferBlockBehavior: DeferBlockBehavior.Manual,
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
         { provide: PlayerManagementService, useValue: { setVault: { mastery: {} } } },
@@ -243,12 +243,33 @@ describe('AppComponent skip link', () => {
     fixture.componentInstance.inGame = true;
     fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
-    // fu-257: the overlay sits in a @defer block; render it for real.
-    await Promise.all(fixture.getDeferBlocks().map(b => b.render(DeferBlockState.Complete)));
+    // fu-257: the overlay is a lazy page; wait for its chunk to render into the anchor.
+    await LAZY_PAGES['tutorial']!();
+    await new Promise<void>(r => setTimeout(r)); // not whenStable: the 250 ms refresh interval keeps the zone busy
     fixture.detectChanges();
   });
 
   afterEach(() => { tutorial.stopActiveTutorial(); fixture.nativeElement.remove(); fixture.destroy(); });
+
+  it('renders the tutorial overlay through the lazy anchor while in game', () => {
+    expect(fixture.nativeElement.querySelector('app-tutorial-overlay')).not.toBeNull();
+    fixture.componentInstance.inGame = false;
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-tutorial-overlay')).toBeNull();
+  });
+
+  it('starts the tutorial chunk import on idle at start-up', async () => {
+    const real = LAZY_PAGES['tutorial'];
+    const spy = jasmine.createSpy('tutorialLoader').and.callFake(real!);
+    LAZY_PAGES['tutorial'] = spy;
+    try {
+      const ric = spyOn(window as any, 'requestIdleCallback').and.callFake((cb: () => void) => cb());
+      fixture.componentInstance.preloadTutorial();
+      expect(ric).toHaveBeenCalledTimes(1);
+      expect(spy).toHaveBeenCalledTimes(1);
+    } finally { LAZY_PAGES['tutorial'] = real!; }
+  });
 
   it('is the first focusable element', () => {
     const first = fixture.nativeElement.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])');

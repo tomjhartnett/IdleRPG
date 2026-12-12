@@ -12,8 +12,8 @@
 }
 
 <!-- Tutorial Overlay (shows on top of everything) -->
-@defer (when inGame; prefetch on idle) {
-  <app-tutorial-overlay></app-tutorial-overlay>
+@if (inGame) {
+  <ng-container appLazyPage="tutorial"></ng-container>
 }
 
 <!-- Feature Unlock Notification (shows on top of game) -->

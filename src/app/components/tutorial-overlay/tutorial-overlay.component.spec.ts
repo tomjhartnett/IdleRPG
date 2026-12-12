@@ -704,7 +704,7 @@ describe('TutorialOverlayComponent OnPush refresh (fu-187)', () => {
       warnMissingTarget: () => {}
     };
     TestBed.configureTestingModule({
-      imports: [TutorialOverlayComponent],
+      declarations: [TutorialOverlayComponent],
       providers: [{ provide: TutorialService, useValue: service }],
       schemas: [NO_ERRORS_SCHEMA]
     });
@@ -743,7 +743,7 @@ describe('TutorialOverlayComponent skip-all confirming class', () => {
       warnMissingTarget: () => {}
     };
     TestBed.configureTestingModule({
-      imports: [TutorialOverlayComponent],
+      declarations: [TutorialOverlayComponent],
       providers: [{ provide: TutorialService, useValue: service }],
       schemas: [NO_ERRORS_SCHEMA]
     });
@@ -820,7 +820,7 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     document.body.insertBefore(skip, document.body.firstChild);
     document.body.appendChild(main);
     TestBed.configureTestingModule({
-      imports: [TutorialOverlayComponent],
+      declarations: [TutorialOverlayComponent],
       providers: [{ provide: TutorialService, useValue: service }],
       schemas: [NO_ERRORS_SCHEMA]
     });

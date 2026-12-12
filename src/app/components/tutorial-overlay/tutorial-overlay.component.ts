@@ -8,8 +8,7 @@ import { Subject, takeUntil, combineLatest } from 'rxjs';
     templateUrl: './tutorial-overlay.component.html',
     styleUrls: ['./tutorial-overlay.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: []
+    standalone: false
 })
 export class TutorialOverlayComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
