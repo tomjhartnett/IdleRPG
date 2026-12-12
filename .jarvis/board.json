@@ -524,7 +524,7 @@
       "id": "w59",
       "goalId": "g-backlog-dec",
       "index": 60,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w60",
@@ -5802,8 +5802,8 @@
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Save pipeline: log the errors the save and load code swallows today",
       "owns": ["src/app/services/save-load.service.ts", "src/app/services/save-load.service.spec.ts", "src/app/services/game-save.service.ts", "src/app/services/game-save.service.spec.ts", "docs/handoffs/fu-247.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 45, "gated": false, "after": ["fu-239"],
-      "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 1). After fu-239 (it owns game-save spec in w58)."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "tech-debt"], "estimateMin": 45, "gated": false, "after": ["fu-239"],
+      "notes": "Approved dec_bca21f14 (w59). CATCH.md proposal 1. Merged 3727295: lint clean, 54 SUCCESS x2 (spy throws only for save keys), bite bit."
     },
     {
       "id": "fu-248", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5823,15 +5823,15 @@
       "id": "fu-250", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Audio: log broken sound playback in dev builds (optional)",
       "owns": ["src/app/services/audio.service.ts", "docs/handoffs/fu-250.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
-      "notes": "Approved dec_bca21f14 (w59). From the fu-242 audit (CATCH.md proposal 4, optional): audio.service.ts:173. After fu-237 (same file)."
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 15, "gated": false, "after": ["fu-237"],
+      "notes": "Approved dec_bca21f14 (w59). CATCH.md proposal 4: audio.service.ts:173. Merged 1c28e19: lint clean, audio spec 11 SUCCESS (dev-only log)."
     },
     {
       "id": "fu-251", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Shared display tick: one timer for the timer-driven panels (encounter-panel, player-stats)",
       "owns": ["src/app/services/display-tick.service.ts", "src/app/services/display-tick.service.spec.ts", "src/app/components/encounter-panel/encounter-panel.component.ts", "src/app/components/encounter-panel/encounter-panel.component.spec.ts", "src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-251.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
-      "notes": "Approved dec_eda897cd (w59, after fu-243). From dec_060d5f65: ONPUSH-PLAN batch D shared tick; fu-243 kept its local interval."
+      "status": "done", "proposedBy": "pm", "tags": ["perf", "tech-debt"], "estimateMin": 60, "gated": false, "after": ["fu-243"],
+      "notes": "Approved dec_eda897cd. DisplayTickService: one 250 ms interval outside the zone, lazy start/stop, replaces encounter-panel and player-stats intervals. Merged 6a683e4: lint clean, 25 SUCCESS x2, 3 bites bit."
     },
     {
       "id": "fu-253", "waveId": "w58", "goalId": "g-backlog-dec",
@@ -5844,8 +5844,8 @@
       "id": "fu-255", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Production build: combat-display CSS is also over the 8 kB style budget (by about 609 bytes)",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-display/combat-display.filter.css", "src/app/components/combat-display/combat-display.component.ts", "docs/handoffs/fu-255.md", "docs/audit/2026-12/shots/fu-255-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false, "after": ["fu-244"],
-      "notes": "Approved (w59). Jarvis: split filter rules into combat-display.filter.css (.ts styleUrls line only, after fu-244); no budget raise. Round 1 trim w59/fu-255 4fd4bc7 (~8.4 kB). Found by the fu-253 check build: 8.61 kB vs 8 kB. Trim, no visual change, fu-231/232 stylesheet specs green, before/after combat shots 1920+1366. No budget raise. fu-254 needs it."
+      "status": "done", "proposedBy": "pm", "tags": ["fix", "ui"], "estimateMin": 45, "gated": false, "after": ["fu-244"],
+      "notes": "Approved (w59). Jarvis: split filter rules into combat-display.filter.css (.ts styleUrls line only, after fu-244); no budget raise. Round 1 trim w59/fu-255 4fd4bc7 (~8.4 kB). Merged a86dc85: lint clean, ng build no budget error, 66 SUCCESS, before/after fight shots 1920+1366 boxes match. No budget raise."
     },
     {
       "id": "fu-254", "waveId": "w59", "goalId": "g-backlog-dec",
@@ -5855,10 +5855,10 @@
       "notes": "Approved (w58, after fu-253). Owner inb_4e2a2ca6: ng build in the gate. npm script gate = ng lint && ng test --watch=false && ng build. Jarvis sets gate command to npm run gate once w58 is on master: say so in wave-done."
     },
     {
-      "id": "fu-252", "waveId": "w60", "goalId": "g-backlog-dec",
+      "id": "fu-252", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Combat card grows on tall screens (about 280 -> 520 px at 1920), log takes the extra height",
       "owns": ["src/app/components/combat-display/combat-display.component.css", "src/app/components/combat-page/combat-page.component.css", "src/app/components/combat-display/combat-display.component.spec.ts", "src/app/components/combat-page/combat-page.component.spec.ts", "docs/handoffs/fu-252.md", "docs/audit/2026-12/shots/fu-252-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-255", "fu-244"],
       "notes": "Approved dec_0ab4f4e1 (w59). Owner inb_7be64feb (w56 MED 1). Tall screens only; 1366 unchanged. Walk 1920+1366 + UI/UX critique on a parked branch; record float positions, no jump mid-fight; checks in handoff before w59 gate."
     },
     {
