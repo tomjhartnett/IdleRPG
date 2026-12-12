@@ -19,7 +19,9 @@ const RARITY_VAR: Record<string, string> = {
     templateUrl: './combat-display.component.html',
     styleUrls: ['./combat-display.component.css', './combat-display.filter.css'],
     // fu-266: kept out of the .css file, which sits at its 8 kB budget
-    styles: ['.combat-log li.div { text-align: center; color: var(--text-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-block: 1px solid var(--border-color); margin: 2px 0; }'],
+    styles: ['.combat-log li.div { text-align: center; color: var(--text-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-block: 1px solid var(--border-color); margin: 2px 0; }',
+      /* fu-268: at 1366 the monster float (up to 22px) overran the 24px gap and covered the HP bar text; start it 6px up inside the portrait frame's bottom edge. */
+      '@media (max-width: 1440px) { :host ::ng-deep .monster-section app-floating-text .fx-wrap .float { top: calc(100% - 6px); } }'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
