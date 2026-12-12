@@ -5797,11 +5797,11 @@
       "notes": "Approved dec_88bc317e. ONPUSH-PLAN last batch; OnPush lint rule now error. Merged f28b7e3: lint clean, 156 SUCCESS x2; header, dev-page, app bites bit (app nav bite B held by lag; header tutorial-nav markForCheck redundant). Owns + header spec (Jarvis). Walk pending."
     },
     {
-      "id": "fu-246", "waveId": "w60", "goalId": "g-backlog-dec",
+      "id": "fu-246", "waveId": "w61", "goalId": "g-backlog-dec",
       "title": "Re-measure the 5x main-thread load after the OnPush batches",
       "owns": ["docs/perf/PERF-5X-2026-12.md", "docs/handoffs/fu-246.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["perf", "docs"], "estimateMin": 30, "gated": false, "after": ["fu-243", "fu-244", "fu-245", "fu-251"],
-      "notes": "Approved dec_88bc317e; moved to w60 (dec_fe7aff7d), waits for the quiet window. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
+      "notes": "Approved dec_88bc317e; moved to w60 (dec_fe7aff7d), then w61 (no quiet window by the w60 review, Jarvis ack 2026-12-12); waits for the quiet window. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
@@ -5877,8 +5877,8 @@
       "id": "fu-260", "waveId": "w60", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w59 review (rev_c1af1d2fa0b9): audio dev-debug spec (fu-250) and narrow skill slots at 1366 (fu-241)",
       "owns": ["src/app/services/audio.service.spec.ts", "src/app/components/skill-bar/skill-bar.component.css", "src/app/components/skill-bar/skill-bar.component.spec.ts", "docs/handoffs/fu-260.md", "docs/audit/2026-12/shots/fu-260-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_949647f6 (w60). Code on w60/fu-260 (fb15cdb, slot-5): 23 SUCCESS, 2 bites bit; shots, lint, 2nd run pending (lag hold). Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "ui"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_949647f6 (w60). Merged 2d4561e: audio dev-debug spec; one row of square skill slots (1366: 6 x 17.8px, 1920: 28px; round-1 wrap clipped 2 icons, redone). Lint, 23 SUCCESS x2, bites bit. Minor findings rev_c1af1d2fa0b9-4 and -5. -2/-3 settled by dec_bb2e41e2 (fu-258 retitled)."
     },
     {
       "id": "fu-257", "waveId": "w59", "goalId": "g-backlog-dec",
