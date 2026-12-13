@@ -46,3 +46,15 @@
   .recovering-overlay .countdown { font-size: 44px; }
   .recovering-overlay .skip-btn { font-size: 18px; padding: 6px 24px; }
 }
+
+/* fu-280 M1: 1400-1599 the 1.3fr log was 199-262px wide (entries wrapped 2-3 rows, 6 of 18 lines showed). Fixed 140px cards, the log takes the rest, and a 13px log font. */
+@media (min-width: 1400px) and (max-width: 1599px) {
+  .combat-container { grid-template-columns: 140px minmax(0, 1fr) 140px; }
+  .log-section .combat-log { font-size: 13px; line-height: 1.35; }
+  .log-section .combat-log li { padding: 1px 0; }
+}
+
+/* fu-280 M2: from 1000px tall the combat card also takes the height the risk panel leaves free (reserve 500px, not 560; cap 900px, not 520), so 1920x1080 and 2560x1440 have no empty strip under the risk panel. */
+@media (min-height: 1000px) {
+  .combat-display-container.combat-display-container { --card-h: clamp(280px, calc(100vh - 500px), 900px); }
+}
