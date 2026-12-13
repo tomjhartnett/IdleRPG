@@ -128,7 +128,6 @@ export class CombatDisplayComponent implements OnChanges, DoCheck, OnDestroy {
   onPortraitLoad(ev: Event): void {
     if (this.portraitState === 'error' || !this.currentPortraitEvent(ev)) return;
     this.portraitState = 'loaded';
-    this.cdr.markForCheck();
   }
 
   /** One-shot: the first error swaps in the old monster art; a second one shows the failed mark and stops. */
