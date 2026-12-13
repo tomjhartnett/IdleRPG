@@ -601,7 +601,7 @@
       "id": "w66",
       "goalId": "g-backlog-dec",
       "index": 67,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -6000,14 +6000,14 @@
       "id": "fu-273", "waveId": "w66", "goalId": "g-backlog-dec",
       "title": "Wide screens (1080p and up): fill or shrink the tall player and monster cards, and use the 2560 space (w64 walk critique, 2 MEDs; design call)",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-273.md", "docs/audit/2026-12/shots/fu-273-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-270"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-270"],
       "notes": "Approved dec_aab7a658 as mock-ups only (w66): 2-3 mock-up shots at 1920/2560 (shrink cards, fill with resistances/abilities/buffs, keep), sent to Jarvis as a question; owner picks; no build code before. From the w64 walk critique (dece86b)."
     },
     {
       "id": "fu-274", "waveId": "w66", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w65 review: 2 minor findings in fu-270 (loading shimmer never seen on screen; redundant markForCheck in onPortraitLoad)",
       "owns": ["src/app/components/combat-display/combat-display.component.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-274.md", "docs/audit/2026-12/shots/fu-274-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 20, "gated": false, "after": ["fu-270"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 20, "gated": false, "after": ["fu-270"],
       "notes": "Approved dec_75585dfe (w66, after fu-270 merges). Review findings rev_5e003f702187-2/-3 (again rev_86a47a012fd1-1/-2): one shot of the shimmer with the image request slowed; drop the redundant markForCheck in onPortraitLoad."
     },
     {
