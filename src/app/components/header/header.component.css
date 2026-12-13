@@ -182,14 +182,14 @@
 .header-container .loot-badge { top: -7px; right: -6px; font-size: 11px; padding: 1px 6px; line-height: 1.2; }
 .settings-popover { top: 52px; }
 /* Q-17: labels stay visible down to laptop widths (compact padding); icon-only only below 1100px. */
-/* fu-282: the compact nav and label-free counters now last to 1840 px (fu-284: was 1760, the chip lost 140 px at the 1761 step), so the goal slot keeps >= ~180 px at 1600-1840. */
+/* Compact nav (tighter padding, 12px labels) up to 1840 px so the goal chip keeps room. */
 @media (max-width: 1840px) {
   .header-container .left-section .icon-buttons { padding: 0 6px; gap: 3px; }
   .header-container .nav-label { font-size: 12px; }
 }
 @media (max-width: 1399px) { .header-container .player-summary .summary-item:first-child { display: none; } }
 
-/* fu-82 (AUD-C1): up to 1840 px (was 1600, moved by fu-282 and fu-284) the counters give up their word labels (icons stay) so the goal pill keeps room. */
+/* Up to 1840 px the counters drop their word labels (icons stay) so the goal chip keeps room. */
 @media (max-width: 1840px) {
   .header-container .player-summary .cur-word { display: none; }
   .header-container .player-summary { gap: 8px; }
