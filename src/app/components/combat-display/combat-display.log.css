@@ -58,7 +58,8 @@
   .log-section .combat-log li { padding: 1px 0; }
 }
 
-/* fu-280 M2 / r2: from 1000px tall and 1600px wide the combat card also takes the height the risk panel leaves free (reserve 500px), capped at 640px (900px left a dead row at 2560x1440). Under 1600 wide the base height applies. */
+/* fu-280 M2 / r2: from 1000px tall and 1600px wide the combat card also takes the height the risk panel leaves free (reserve 500px), capped at 480px (fu-284: was 640, a 560-620px log box held 18 lines; the cards are anchored to the top) (900px left a dead row at 2560x1440). Under 1600 wide the base height applies. */
 @media (min-width: 1600px) and (min-height: 1000px) {
-  .combat-display-container.combat-display-container { --card-h: clamp(280px, calc(100vh - 500px), 640px); }
+  .combat-display-container.combat-display-container { --card-h: clamp(280px, calc(100vh - 500px), 480px); }
+  .combat-container > .player-section, .combat-container > .monster-section { align-self: start; } /* fu-284: cards sit at the top of the row, no 300-400px void around them at 1920x1080 and 2560x1440 */
 }

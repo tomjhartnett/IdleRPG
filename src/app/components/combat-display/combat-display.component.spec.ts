@@ -246,13 +246,22 @@ describe('CombatDisplayComponent', () => {
       expect(Number(m![5])).toBe(15);
     });
 
-    it('the tall-row --card-h rule needs min-width 1600px AND min-height 1000px and caps at 640px', () => {
+    it('the tall-row --card-h rule needs min-width 1600px AND min-height 1000px and caps at 480px', () => {
       const tall = cardH().filter(x => has(x.media, /min-height:\s*1000px/));
       expect(tall.length).toBeGreaterThan(0);
       for (const r of tall) {
         expect(has(r.media, /min-width:\s*1600px/)).toBeTrue();
-        expect(r.style.getPropertyValue('--card-h')).toContain('640px');
+        expect(r.style.getPropertyValue('--card-h')).toContain('480px');
       }
+    });
+
+    // fu-284: at 1920x1080 and 2560x1440 the cards sit at the top of the row (not centred in a tall one).
+    it('from 1600px wide and 1000px tall the player and monster cards are top-anchored', () => {
+      const r = rules('.combat-container > .player-section').filter(x => has(x.media, /min-height:\s*1000px/) && has(x.media, /min-width:\s*1600px/)).pop();
+      expect(r).toBeDefined();
+      expect(r!.style.getPropertyValue('align-self')).toBe('start');
+      const m = rules('.combat-container > .monster-section').filter(x => has(x.media, /min-height:\s*1000px/) && has(x.media, /min-width:\s*1600px/)).pop();
+      expect(m!.style.getPropertyValue('align-self')).toBe('start');
     });
 
     it('no rule sets --card-h under a condition without min-width 1600px', () => {

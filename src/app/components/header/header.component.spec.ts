@@ -346,7 +346,7 @@ describe('HeaderComponent', () => {
   });
 
   // fu-284: the compact header (12px nav labels, counter words hidden) lasts up to this width (stylesheet check).
-  it('compact header rules sit under (max-width: 1760px)', () => {
+  it('compact header rules sit under (max-width: 1840px)', () => {
     const norm = (t: string) => t.replace(/\[_ng[a-z]+-[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
     const found = (sel: string, prop: string, value: string): number[] => {
       const out: number[] = [];
@@ -362,7 +362,7 @@ describe('HeaderComponent', () => {
       for (const sheet of Array.from(document.styleSheets)) { try { walk(sheet.cssRules, ''); } catch { /* cross-origin sheet */ } }
       return out;
     };
-    expect(found('.header-container .nav-label', 'font-size', '12px')).toContain(1760);
-    expect(found('.header-container .player-summary .cur-word', 'display', 'none')).toContain(1760);
+    expect(found('.header-container .nav-label', 'font-size', '12px')).toContain(1840);
+    expect(found('.header-container .player-summary .cur-word', 'display', 'none')).toContain(1840);
   });
 });
