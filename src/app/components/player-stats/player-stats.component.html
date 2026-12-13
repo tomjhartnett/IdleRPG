@@ -67,6 +67,9 @@
         : ('Reach level ' + reforgeRequiredLevel + ' to reforge (' + levelsUntilReforge + ' to go)')"
             (click)="openRebirthPreview()">
             {{ reforgeCapped ? cappedLabel : (canUpgradeWeapon ? 'Reforge' : 'Reforge at level ' + reforgeRequiredLevel) }}
+            @if (reforgeCapped) {
+              <span class="capped-hint">{{ cappedHint }}</span>
+            }
             @if (canUpgradeWeapon && nextWeaponTier) {
               <span class="next-tier">→ {{ nextWeaponTier }}@if (isMythicWeapon) {
                 (max {{ reforgeRankCap }})
