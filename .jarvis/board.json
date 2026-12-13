@@ -668,7 +668,7 @@
       "id": "w73",
       "goalId": "g-backlog-dec",
       "index": 74,
-      "status": "planned"
+      "status": "running"
     },
     {
       "id": "w74",
@@ -6010,21 +6010,21 @@
       "id": "fu-287", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Reforge button at the star cap: show the 'equip a level N+ weapon' hint as a visible second line, not only on hover",
       "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.css", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-287.md", "docs/audit/2026-12/shots/fu-287-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
       "notes": "From the w58 walk LOW (docs/audit/2026-12/walk-fu-240.md): capped hint is hover-only (player-stats.component.ts:79). Before/after shots 1366 and 1920; walk before the gate."
     },
     {
       "id": "fu-288", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Sets page copy: say the Ancient roll needs Set Mastery (level 300), not just 'once you own every piece'",
       "owns": ["src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-288.md", "docs/audit/2026-12/shots/fu-288-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
       "notes": "BALANCE.md owner decision 7, recommended answer (copy fix only; rule unchanged). set-conversion.component.html:35."
     },
     {
       "id": "fu-289", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Nav flash when Sets and Bestiary unlock, as Smithing, Relics and Research already do",
       "owns": ["src/app/components/header/header.component.ts", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-289.md", "docs/audit/2026-12/shots/fu-289-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "BROWSER.md item 8, VERIFY #109. Reuse the existing flash (header.component.ts:125); ts only, header.component.css is at its budget. Drop if the toast is judged enough."
     },
     {
