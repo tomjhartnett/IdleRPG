@@ -344,4 +344,25 @@ describe('HeaderComponent', () => {
     // Mobile guard: the badge is still the absolutely positioned pill, so it takes no room in the label row.
     expect(getComputedStyle(badge).position).toBe('absolute');
   });
+
+  // fu-284: the compact header (12px nav labels, counter words hidden) lasts up to this width (stylesheet check).
+  it('compact header rules sit under (max-width: 1760px)', () => {
+    const norm = (t: string) => t.replace(/\[_ng[a-z]+-[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    const found = (sel: string, prop: string, value: string): number[] => {
+      const out: number[] = [];
+      const walk = (list: CSSRuleList, media: string) => {
+        for (const r of Array.from(list)) {
+          if (r instanceof CSSMediaRule) walk(r.cssRules, (media + ' ' + r.conditionText).trim());
+          else if (r instanceof CSSStyleRule && r.selectorText.split(',').map(norm).includes(sel) && r.style.getPropertyValue(prop) === value) {
+            const m = /^\(max-width:\s*(\d+)px\)$/.exec(media);
+            if (m) { out.push(Number(m[1])); }
+          }
+        }
+      };
+      for (const sheet of Array.from(document.styleSheets)) { try { walk(sheet.cssRules, ''); } catch { /* cross-origin sheet */ } }
+      return out;
+    };
+    expect(found('.header-container .nav-label', 'font-size', '12px')).toContain(1760);
+    expect(found('.header-container .player-summary .cur-word', 'display', 'none')).toContain(1760);
+  });
 });

@@ -237,6 +237,13 @@ describe('CombatDisplayComponent', () => {
       expect(fs).toContain('clamp');
       expect(fs).toContain('13px');
       expect(fs).toContain('15px');
+      // fu-284: pin the anchors: min 13px, max 15px, and the 1760px anchor inside the calc (serialisation-tolerant).
+      const m = /clamp\(\s*(\d+)px\s*,\s*calc\(\s*(\d+)px\s*\+\s*\(\s*100vw\s*-\s*(\d+)px\s*\)\s*\*\s*([\d.]+)\s*\)\s*,\s*(\d+)px\s*\)/.exec(fs);
+      expect(m).withContext('clamp shape: ' + fs).not.toBeNull();
+      expect(Number(m![1])).toBe(13);
+      expect(Number(m![2])).toBe(13);
+      expect(Number(m![3])).toBe(1760);
+      expect(Number(m![5])).toBe(15);
     });
 
     it('the tall-row --card-h rule needs min-width 1600px AND min-height 1000px and caps at 640px', () => {
