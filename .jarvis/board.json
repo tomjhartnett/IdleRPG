@@ -651,7 +651,7 @@
       "id": "w71",
       "goalId": "g-backlog-dec",
       "index": 72,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5966,7 +5966,7 @@
       "id": "fu-284", "waveId": "w71", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w70 review (rev_d90b2a4f6d94): 4 minor findings (header 1760 breakpoint has no spec; stale \"below 1600 px\" comment; 21 unused fu-282-probe shots; log line-height change and clamp anchors not pinned) + host for fu-285",
       "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.spec.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-283.md", "docs/handoffs/fu-284.md", "docs/audit/2026-12/shots/fu-282-probe-*", "src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-285.md", "docs/audit/2026-12/shots/fu-285-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt", "ui"], "estimateMin": 60, "gated": false, "after": ["fu-281", "fu-282", "fu-283"],
+      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt", "ui"], "estimateMin": 60, "gated": false, "after": ["fu-281", "fu-282", "fu-283"],
       "notes": "Approved dec_6af06a68 (w71); fu-285 folded in (dec_6f4305ce), owns = union. Delete exactly the 21 docs/audit/2026-12/shots/fu-282-probe-* files by path (git rm, no force). Last wide-screen polish round: walk MED/LOW go on the critique, not new follow-ups."
     },
     {
