@@ -6000,8 +6000,8 @@
       "id": "fu-273", "waveId": "w66", "goalId": "g-backlog-dec",
       "title": "Wide screens (1080p and up): fill or shrink the tall player and monster cards, and use the 2560 space (w64 walk critique, 2 MEDs; design call)",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-273.md", "docs/audit/2026-12/shots/fu-273-*"],
-      "status": "parked", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-270"],
-      "notes": "Approved dec_aab7a658 as mock-ups only (w66). Mock-ups A shrink / B fill / C keep merged into wave/w66 (ff02ebf; docs/handoffs/fu-273.md, shots fu-273-*). Parked: question to Jarvis/owner for the pick (PM recommends A); no build code before."
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-270"],
+      "notes": "Approved dec_aab7a658 (mock-ups, ff02ebf). Owner picked A (inb_730f2ef6): shrink the cards to their content (~300 px) and give the combat log the space. Build lane w66/fu-273-r2 (slot-5); rules in combat-display.log.css (component css at its 8 kB budget)."
     },
     {
       "id": "fu-274", "waveId": "w66", "goalId": "g-backlog-dec",
