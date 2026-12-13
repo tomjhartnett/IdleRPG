@@ -662,7 +662,7 @@
       "id": "w72",
       "goalId": "g-backlog-dec",
       "index": 73,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5991,7 +5991,7 @@
       "id": "fu-286", "waveId": "w72", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w71 review (rev_1ae3b96890c8): 1 minor finding (header.component.css compact-header comments repeat the 1600 -> 1760 -> 1840 history; shorten to one line each)",
       "owns": ["src/app/components/header/header.component.css", "docs/handoffs/fu-286.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 10, "gated": false, "after": ["fu-284"],
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 10, "gated": false, "after": ["fu-284"],
       "notes": "Approved dec_6d0b356e: new wave w72 after w71 (w71 review passed). Comments only; no CSS rule changes."
     },
     {
