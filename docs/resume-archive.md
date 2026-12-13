@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w69 gated, ready-to-merge (after w67, w68); wave/w70 cut from it. master = 537befe (w65). 2026-12-13. (older)
+
+- **wave/w69** tip 89f3ac7, gate 461808d643912b504f0e12dc579dd449 EXIT 0 at d4a0260 (ca6292ba stopped: superseded by the fu-280 r2 fix round, dec_3d387eeb), review rev_08784eb05fcf pass 82. Checklist passed (old pids gone).
+- **w69 merged:** fu-279 (4733f00), fu-280 r1 (30901c6) + r2 (74fb932).
+- **Walk:** parked w69/fu-280-walk (0810e52): walk + re-walk; 2 MED -> fu-282, fu-283 (w70).
+
 ## wave/w68 gated, ready-to-merge (after wave/w67); wave/w69 cut from it. master = 537befe (w65). 2026-12-13. (older)
 
 - **wave/w68** tip 1bb4217, gate ad6898cc1fb9d2064482276254b11be5 EXIT 0 at 67b0746, review rev_b968892588be pass 90 (2 minors -> fu-279, w69). Checklist passed; card after w67 on master.

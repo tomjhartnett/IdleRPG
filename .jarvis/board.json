@@ -96,6 +96,11 @@
       "name": "w69/fu-280-walk",
       "status": "parked",
       "reason": "w69 walk (caad839) + re-walk after fu-280 r2 (0810e52): sections in docs/handoffs/fu-280.md, shots fu-280-walk-*, fu-280-rewalk-*. Re-walk: HIGH 0, 2 MED (header chip -> fu-282, log font step at 1761 -> fu-283, w70), nothing worse than w68. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w70/fu-283-walk",
+      "status": "parked",
+      "reason": "w70 flow walk + expert UI/UX critique (41205c8; section in docs/handoffs/fu-283.md, shots fu-283-walk-*). HIGH 0, 2 MED (sparse 1920/2560, header jump at 1761) -> fu-285 folded into fu-284 (w71); nothing worse than w69. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -641,6 +646,12 @@
       "goalId": "g-backlog-dec",
       "index": 71,
       "status": "running"
+    },
+    {
+      "id": "w71",
+      "goalId": "g-backlog-dec",
+      "index": 72,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5950,6 +5961,20 @@
       "owns": ["src/app/components/header/header.component.css", "docs/handoffs/fu-282.md", "docs/audit/2026-12/shots/fu-282-*"],
       "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "Merged 586b4fd: compact header blocks to 1760 (chip readable at 1600-1760, no h-scroll); header spec 26, lint, build (PM). Approved dec_c7c810fe (w70; dec_3d387eeb item 5). w69 walk: h-scroll at 1599 (page 1620 px) with a long bounty chip; w68 walk: \"R a.\" at 1600."
+    },
+    {
+      "id": "fu-284", "waveId": "w71", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w70 review (rev_d90b2a4f6d94): 4 minor findings (header 1760 breakpoint has no spec; stale \"below 1600 px\" comment; 21 unused fu-282-probe shots; log line-height change and clamp anchors not pinned) + host for fu-285",
+      "owns": ["src/app/components/header/header.component.css", "src/app/components/header/header.component.spec.ts", "src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-283.md", "docs/handoffs/fu-284.md", "docs/audit/2026-12/shots/fu-282-probe-*", "src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-285.md", "docs/audit/2026-12/shots/fu-285-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt", "ui"], "estimateMin": 60, "gated": false, "after": ["fu-281", "fu-282", "fu-283"],
+      "notes": "Approved dec_6af06a68 (w71); fu-285 folded in (dec_6f4305ce), owns = union. Delete exactly the 21 docs/audit/2026-12/shots/fu-282-probe-* files by path (git rm, no force). Last wide-screen polish round: walk MED/LOW go on the critique, not new follow-ups."
+    },
+    {
+      "id": "fu-285", "waveId": "w71", "goalId": "g-backlog-dec",
+      "title": "Wide-screen polish from the w70 walk (2 MEDs): sparse combat area at 1920/2560, header jump at 1761",
+      "owns": ["src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-285.md", "docs/audit/2026-12/shots/fu-285-*"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_6f4305ce and folded into fu-284 (host; lane w71/fu-284). w70 walk 41205c8: log box taller than its 18 lines with cards floating at 1920/2560; header jump at 1761 (chip 352 -> 210 px)."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
