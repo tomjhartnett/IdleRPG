@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w67 (w66+w67 one batch) gated, ready-to-merge; wave/w68 cut from it. master = 537befe (w65). 2026-12-13. (older)
+
+- **wave/w67** gate 2dcc3bebffa382a4bc4859d9b1caec40 EXIT 0 at afdb0f5; tip ef01470 (= afdb0f5 + resume/board 934b206 + walk park ef01470). Review rev_d6574652af44 pass 77 (1 minor -> fu-277). Merge card inb_1d5f55f1 (owner).
+- **w66+w67 merged:** fu-273 mock-ups (ff02ebf; owner picked A), fu-274 (c7cf004), fu-275 r1 (79cc298) + r2 with fu-276 folded (f008a2a).
+- **Walk:** parked w67/fu-275-walk (3c658b3): 0 HIGH, 3 MED -> fu-278 (w68), 4 LOW.
+
 ## STOPPED for redeploy 3c24d3d (graceful). w66+w67 one batch in progress, nothing gated. master = 537befe (w65). 2026-12-13. (older)
 
 - **Main: master = 537befe** (w65, pushed; gate c2174422 EXIT 0 at 750bc05). Nothing waiting for merge.

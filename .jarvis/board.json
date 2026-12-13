@@ -86,6 +86,11 @@
       "name": "w67/fu-275-walk",
       "status": "parked",
       "reason": "w66+w67 flow walk + expert UI/UX critique (3c658b3; section in docs/handoffs/fu-275.md, shots fu-275-walk-*). 1366/1440/1920/2560 + resize, no h-scroll, HIGH none; 3 MEDs -> fu-278 (w68). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w68/fu-278-walk",
+      "status": "parked",
+      "reason": "w68 flow walk + expert UI/UX critique (5ea5ff4; section in docs/handoffs/fu-278.md, shots fu-278-walk-*). 1366..2560 + 1599/1600 edge + resize, no h-scroll, no console errors, HIGH none; 2 MEDs -> fu-280 (w69). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -619,6 +624,12 @@
       "goalId": "g-backlog-dec",
       "index": 69,
       "status": "running"
+    },
+    {
+      "id": "w69",
+      "goalId": "g-backlog-dec",
+      "index": 70,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5893,6 +5904,20 @@
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-277.md"],
       "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-278"],
       "notes": "Merged e65b967: 3 stylesheet tests, spec 44 SUCCESS, bite 3 FAILED, lint clean (PM). Approved dec_f9762066 (w68). Finding rev_d6574652af44-1 (combat-display.log.css:39). After fu-278 so the spec pins the final values (Jarvis). Spec + bite proof; no style change."
+    },
+    {
+      "id": "fu-279", "waveId": "w69", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w68 review (rev_b968892588be): 2 minor findings (weak before-defeat shot in fu-278; browser-serialised grid string pinned in the fu-277 spec)",
+      "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-278.md", "docs/audit/2026-12/shots/fu-278-before-defeat-2560.png", "docs/handoffs/fu-279.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-277", "fu-278"],
+      "notes": "Approved dec_72e38eab (w69). Findings rev_b968892588be-1 (retake before-defeat shot from pre-fu-278 CSS) and -2 (check the 1fr/2fr/1fr ratio, not Chrome's exact text; bite proof)."
+    },
+    {
+      "id": "fu-280", "waveId": "w69", "goalId": "g-backlog-dec",
+      "title": "Combat page at 1440-1599 and the empty lower page at 1920+ (w68 walk, 2 MEDs)",
+      "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-280.md", "docs/audit/2026-12/shots/fu-280-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-278"],
+      "notes": "Approved dec_791c2b3d (w69). CSS only. w68 walk M1 (log 199-262 px at 1440-1599, 4-7/18 lines) and M2 (empty area under the risk panel at 1920+). Before/after shots 1366/1440/1599/1600/1920/2560 + expert critique."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
