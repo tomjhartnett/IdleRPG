@@ -36,7 +36,7 @@
   .player-section .portrait, .monster-section .portrait { width: 86px; height: 86px; }
 }
 
-/* fu-275 (owner pick A): from 1440px the player and monster cards shrink to their content, top-aligned, and the log column takes the freed width; the log keeps the full row height. */
+/* fu-275 (owner pick A), fu-278: from 1600px the player and monster cards shrink to their content, centred in the row, and the log column takes the freed width; the log keeps the full row height. */
 @media (min-width: 1600px) { /* fu-278: 1440 left 138px cards and a 258px log (the area is ~568px wide there); from 1600 the cards are 178px+ */
   .combat-container { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
   .combat-container > .player-section, .combat-container > .monster-section { align-self: center; justify-content: flex-start; } /* fu-278: centred in the row so a tall log leaves no void under the cards */
