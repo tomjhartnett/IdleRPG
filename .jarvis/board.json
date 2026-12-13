@@ -6019,8 +6019,8 @@
       "id": "fu-275", "waveId": "w67", "goalId": "g-backlog-dec",
       "title": "Wide screens: build option A, the owner's pick (inb_730f2ef6): combat cards shrink to their content (~300 px) and the combat log takes the freed space",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-275.md", "docs/audit/2026-12/shots/fu-275-*", "docs/handoffs/fu-276.md", "docs/audit/2026-12/shots/fu-276-*"],
-      "status": "parked", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-273"],
-      "notes": "Parked by redeploy 3c24d3d: r2 lane w67/fu-275-r2 f3ed09b (slot-4, clean), spec 41 SUCCESS; lint, build, fu-276 shots pending (docs/resume.md). Approved dec_22d307ef (w67). r1 merged 79cc298: cards 313x520 -> 258x282/248 at 1920, log 407 -> 516 px, 18/18 lines; 1366 unchanged; specs 41+16, lint, build clean. Host for fu-276 (dec_5da67f39): r2 on w67/fu-275-r2 makes the loading shimmer visible."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-273"],
+      "notes": "r2 (fu-276 fold) merged f008a2a: band 0.25, lighter tile; spec 41, lint, build clean; fu-276 shots: shimmer partly visible in stills. Approved dec_22d307ef (w67). r1 merged 79cc298: cards 313x520 -> 258x282/248 at 1920, log 407 -> 516 px, 18/18 lines; 1366 unchanged; specs 41+16, lint, build clean. Host for fu-276 (dec_5da67f39): r2 on w67/fu-275-r2 makes the loading shimmer visible."
     },
     {
       "id": "fu-276", "waveId": "w67", "goalId": "g-backlog-dec",
