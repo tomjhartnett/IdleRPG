@@ -81,6 +81,11 @@
       "name": "w65/fu-270-walk",
       "status": "parked",
       "reason": "w65 flow walk + expert UI/UX critique (904ca2c; section in docs/handoffs/fu-270.md, shots fu-270-walk-*). NG0956 0/0/0, float gap 6 px at all sizes, HIGH none; critique MEDs (tall empty cards, 2560 space) still stand -> fu-273 (w66). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w67/fu-275-walk",
+      "status": "parked",
+      "reason": "w66+w67 flow walk + expert UI/UX critique (3c658b3; section in docs/handoffs/fu-275.md, shots fu-275-walk-*). 1366/1440/1920/2560 + resize, no h-scroll, HIGH none; 3 MEDs -> fu-278 (w68). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
