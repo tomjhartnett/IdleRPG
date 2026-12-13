@@ -54,7 +54,13 @@
   .log-section .combat-log li { padding: 1px 0; }
 }
 
-/* fu-280 M2: from 1000px tall the combat card also takes the height the risk panel leaves free (reserve 500px, not 560; cap 900px, not 520), so 1920x1080 and 2560x1440 have no empty strip under the risk panel. */
-@media (min-height: 1000px) {
-  .combat-display-container.combat-display-container { --card-h: clamp(280px, calc(100vh - 500px), 900px); }
+/* fu-280 r2: keep the 13px log through 1760px so crossing 1600 is not a step down in visible lines. */
+@media (min-width: 1600px) and (max-width: 1760px) {
+  .log-section .combat-log { font-size: 13px; line-height: 1.35; }
+  .log-section .combat-log li { padding: 1px 0; }
+}
+
+/* fu-280 M2 / r2: from 1000px tall and 1600px wide the combat card also takes the height the risk panel leaves free (reserve 500px), capped at 640px (900px left a dead row at 2560x1440). Under 1600 wide the base height applies. */
+@media (min-width: 1600px) and (min-height: 1000px) {
+  .combat-display-container.combat-display-container { --card-h: clamp(280px, calc(100vh - 500px), 640px); }
 }
