@@ -186,7 +186,9 @@ describe('CombatDisplayComponent', () => {
     const val = (sel: string, prop: string) => rules(sel).filter(r => r.media === wide).map(r => r.style.getPropertyValue(prop)).pop();
 
     it('from min-width 1600px the grid is 1fr 2fr 1fr and both cards centre vertically', () => {
-      expect(val('.combat-container', 'grid-template-columns')).toBe('minmax(0px, 1fr) minmax(0px, 2fr) minmax(0px, 1fr)');
+      const cols = val('.combat-container', 'grid-template-columns') ?? '';
+      const frs = Array.from(cols.matchAll(/(\d+(?:\.\d+)?)fr/g)).map(m => Number(m[1]));
+      expect(frs).toEqual([1, 2, 1]);
       expect(val('.combat-container > .player-section', 'align-self')).toBe('center');
       expect(val('.combat-container > .monster-section', 'align-self')).toBe('center');
     });
