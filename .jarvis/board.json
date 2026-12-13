@@ -652,6 +652,12 @@
       "goalId": "g-backlog-dec",
       "index": 72,
       "status": "running"
+    },
+    {
+      "id": "w72",
+      "goalId": "g-backlog-dec",
+      "index": 73,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5975,6 +5981,13 @@
       "owns": ["src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-285.md", "docs/audit/2026-12/shots/fu-285-*"],
       "status": "dropped", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_6f4305ce and folded into fu-284 (host; lane w71/fu-284). w70 walk 41205c8: log box taller than its 18 lines with cards floating at 1920/2560; header jump at 1761 (chip 352 -> 210 px)."
+    },
+    {
+      "id": "fu-286", "waveId": "w72", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w71 review (rev_1ae3b96890c8): 1 minor finding (header.component.css compact-header comments repeat the 1600 -> 1760 -> 1840 history; shorten to one line each)",
+      "owns": ["src/app/components/header/header.component.css", "docs/handoffs/fu-286.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 10, "gated": false, "after": ["fu-284"],
+      "notes": "Approved dec_6d0b356e: new wave w72 after w71 (w71 review passed). Comments only; no CSS rule changes."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
