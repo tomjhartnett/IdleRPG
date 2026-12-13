@@ -663,6 +663,18 @@
       "goalId": "g-backlog-dec",
       "index": 73,
       "status": "done"
+    },
+    {
+      "id": "w73",
+      "goalId": "g-backlog-dec",
+      "index": 74,
+      "status": "planned"
+    },
+    {
+      "id": "w74",
+      "goalId": "g-backlog-dec",
+      "index": 75,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5993,6 +6005,62 @@
       "owns": ["src/app/components/header/header.component.css", "docs/handoffs/fu-286.md"],
       "status": "done", "proposedBy": "pm", "tags": ["tech-debt"], "estimateMin": 10, "gated": false, "after": ["fu-284"],
       "notes": "Approved dec_6d0b356e (w72). Merged c5d06be: the two compact-header comments cut to one line each; no rule changed. PM checks: lint, build. See docs/handoffs/fu-286.md."
+    },
+    {
+      "id": "fu-287", "waveId": "w73", "goalId": "g-backlog-dec",
+      "title": "Reforge button at the star cap: show the 'equip a level N+ weapon' hint as a visible second line, not only on hover",
+      "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.css", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-287.md", "docs/audit/2026-12/shots/fu-287-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
+      "notes": "From the w58 walk LOW (docs/audit/2026-12/walk-fu-240.md): capped hint is hover-only (player-stats.component.ts:79). Before/after shots 1366 and 1920; walk before the gate."
+    },
+    {
+      "id": "fu-288", "waveId": "w73", "goalId": "g-backlog-dec",
+      "title": "Sets page copy: say the Ancient roll needs Set Mastery (level 300), not just 'once you own every piece'",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-288.md", "docs/audit/2026-12/shots/fu-288-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "notes": "BALANCE.md owner decision 7, recommended answer (copy fix only; rule unchanged). set-conversion.component.html:35."
+    },
+    {
+      "id": "fu-289", "waveId": "w73", "goalId": "g-backlog-dec",
+      "title": "Nav flash when Sets and Bestiary unlock, as Smithing, Relics and Research already do",
+      "owns": ["src/app/components/header/header.component.ts", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-289.md", "docs/audit/2026-12/shots/fu-289-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "BROWSER.md item 8, VERIFY #109. Reuse the existing flash (header.component.ts:125); ts only, header.component.css is at its budget. Drop if the toast is judged enough."
+    },
+    {
+      "id": "fu-290", "waveId": "w74", "goalId": "g-backlog-dec",
+      "title": "Set rolls: apply the owner's pick for roll cost (15 now) and roll targeting (random now)",
+      "owns": ["src/app/models/set-vault.model.ts", "src/app/models/set-vault.model.spec.ts", "src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/balance/2026-12/set-tokens.md", "docs/handoffs/fu-290.md", "docs/audit/2026-12/shots/fu-290-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 60, "gated": true, "after": ["fu-288"],
+      "notes": "BALANCE.md decisions 5 (recommended 15 -> 8) and 6 (recommended pity pick). Waits on the owner's two picks; builds only what they pick."
+    },
+    {
+      "id": "fu-291", "waveId": "w74", "goalId": "g-backlog-dec",
+      "title": "Research unlock: apply the owner's pick (level 150 -> 100, or keep 150 and grant about 1,500 credits)",
+      "owns": ["src/app/services/feature-unlock.service.ts", "src/app/services/feature-unlock.service.spec.ts", "docs/handoffs/fu-291.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
+      "notes": "BALANCE.md decision 3, DEV_REVIEW 3.3. Waits on the owner's pick. feature-unlock.service.ts:50."
+    },
+    {
+      "id": "fu-292", "waveId": "w74", "goalId": "g-backlog-dec",
+      "title": "Warrior early wall: apply the owner's pick (+10% base damage before Skills unlock, or boss HP 2.8 -> 2.6 for all classes)",
+      "owns": ["src/app/models/class.model.ts", "src/app/models/class.model.spec.ts", "src/app/models/entity.model.ts", "docs/handoffs/fu-292.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 45, "gated": true,
+      "notes": "BALANCE.md section (e), decision 9. Waits on the owner's pick. entity.model.ts (bossHp:25) only for the alternative."
+    },
+    {
+      "id": "fu-293", "waveId": "w74", "goalId": "g-backlog-dec",
+      "title": "Smithing panel: apply the owner's pick on a stop-line hint ('weapon to about +25, set pieces to about +15, nothing else')",
+      "owns": ["src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.css", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-293.md", "docs/audit/2026-12/shots/fu-293-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": true,
+      "notes": "BALANCE.md decision 2. Waits on the owner's pick; drop on 'no UI change'."
+    },
+    {
+      "id": "fu-294", "waveId": "w74", "goalId": "g-backlog-dec",
+      "title": "Balance re-sim after the set, research and Warrior picks land; record the new numbers in BALANCE.md",
+      "owns": ["docs/balance/2026-12/BALANCE.md", "docs/balance/2026-12/resim-2026-12.log", "docs/handoffs/fu-294.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292"],
+      "notes": "One sim run on a quiet machine after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md's predictions. Docs only."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
