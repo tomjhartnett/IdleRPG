@@ -602,6 +602,12 @@
       "goalId": "g-backlog-dec",
       "index": 67,
       "status": "running"
+    },
+    {
+      "id": "w67",
+      "goalId": "g-backlog-dec",
+      "index": 68,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -6004,11 +6010,11 @@
       "notes": "Approved dec_aab7a658 as mock-ups only; mock-ups A/B/C merged into wave/w66 (ff02ebf). Owner picked A (inb_730f2ef6); the build is fu-275 (Jarvis: new work, its own task)."
     },
     {
-      "id": "fu-275", "waveId": "w66", "goalId": "g-backlog-dec",
+      "id": "fu-275", "waveId": "w67", "goalId": "g-backlog-dec",
       "title": "Wide screens: build option A, the owner's pick (inb_730f2ef6): combat cards shrink to their content (~300 px) and the combat log takes the freed space",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-275.md", "docs/audit/2026-12/shots/fu-275-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-273"],
-      "notes": "From fu-273 mock-up A (docs/handoffs/fu-273.md). CSS only, >=1440 wide; log keeps its height (18 lines at 1920); before/after shots 1366/1920/2560, walk + critique before the gate. Branch w66/fu-275."
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-273"],
+      "notes": "Approved dec_22d307ef (w67, batched with w66). From fu-273 mock-up A (docs/handoffs/fu-273.md). CSS only, >=1440 wide; log keeps its height (18 lines at 1920); before/after shots 1366/1920/2560, walk + critique before the gate. Branch w67/fu-275."
     },
     {
       "id": "fu-274", "waveId": "w66", "goalId": "g-backlog-dec",
