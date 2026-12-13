@@ -101,6 +101,11 @@
       "name": "w70/fu-283-walk",
       "status": "parked",
       "reason": "w70 flow walk + expert UI/UX critique (41205c8; section in docs/handoffs/fu-283.md, shots fu-283-walk-*). HIGH 0, 2 MED (sparse 1920/2560, header jump at 1761) -> fu-285 folded into fu-284 (w71); nothing worse than w69. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w71/fu-284-walk",
+      "status": "parked",
+      "reason": "w71 flow walk + expert UI/UX critique (90f1ab7; section in docs/handoffs/fu-284.md, shots fu-285-walk-*). HIGH 0, 1 MED (520 px empty under the risk panel at 2560), 6 LOW, all on the critique (last wide-screen polish round); nothing worse than w70. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
