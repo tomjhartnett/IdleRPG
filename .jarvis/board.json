@@ -5891,8 +5891,8 @@
       "id": "fu-277", "waveId": "w68", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w67 review (rev_d6574652af44): 1 minor finding: the new >=1440px combat grid and align rules in fu-275 have no stylesheet spec",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-277.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-278"],
-      "notes": "Approved dec_f9762066 (w68). Finding rev_d6574652af44-1 (combat-display.log.css:39). After fu-278 so the spec pins the final values (Jarvis). Spec + bite proof; no style change."
+      "status": "done", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-278"],
+      "notes": "Merged e65b967: 3 stylesheet tests, spec 44 SUCCESS, bite 3 FAILED, lint clean (PM). Approved dec_f9762066 (w68). Finding rev_d6574652af44-1 (combat-display.log.css:39). After fu-278 so the spec pins the final values (Jarvis). Spec + bite proof; no style change."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
