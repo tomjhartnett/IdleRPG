@@ -640,7 +640,7 @@
       "id": "w70",
       "goalId": "g-backlog-dec",
       "index": 71,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5934,21 +5934,21 @@
       "id": "fu-281", "waveId": "w70", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w69 review (rev_990cadc1491d): stylesheet spec for the 1400-1599 and tall-row rules (width guard moved into fu-280 r2)",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-281.md", "docs/audit/2026-12/shots/fu-281-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-279", "fu-280", "fu-283"],
+      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-279", "fu-280", "fu-283"],
       "notes": "Approved dec_bd293378 (w70); owns shrunk by dec_3d387eeb (finding -1's width guard is in fu-280 r2). Findings rev_990cadc1491d-1/-2, rev_08784eb05fcf-1. After fu-283 so specs pin the final log rules (dec_34cec517). Spec + bite proof."
     },
     {
       "id": "fu-283", "waveId": "w70", "goalId": "g-backlog-dec",
       "title": "Combat log font steps from 13 to 15 px at 1761 px wide, so visible lines drop from 16 to 12 (w69 re-walk MED)",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-283.md", "docs/audit/2026-12/shots/fu-283-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-280"],
-      "notes": "Approved dec_34cec517 (w70). w69 re-walk (0810e52): 13px log to 1760, 15px from 1761: 16 -> 12 lines. CSS only; shots 1600/1760/1761/1920/2560."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-280"],
+      "notes": "Merged 32e89d3: one >=1400 log font clamp(13px, 13px + (100vw - 1760px) * 0.0025, 15px); 1761: 12 -> 15 lines. Lint, spec 44, build (PM). Approved dec_34cec517 (w70). w69 re-walk (0810e52): 13px log to 1760, 15px from 1761: 16 -> 12 lines. CSS only; shots 1600/1760/1761/1920/2560."
     },
     {
       "id": "fu-282", "waveId": "w70", "goalId": "g-backlog-dec",
       "title": "Header: the info chip (bounty / reforge text) overflows at 1400-1599 and squeezes to \"R a.\" at 1600 (w68 + w69 walks)",
       "owns": ["src/app/components/header/header.component.css", "docs/handoffs/fu-282.md", "docs/audit/2026-12/shots/fu-282-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_c7c810fe (w70; dec_3d387eeb item 5). w69 walk: h-scroll at 1599 (page 1620 px) with a long bounty chip; w68 walk: \"R a.\" at 1600."
     },
     {
