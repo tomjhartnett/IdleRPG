@@ -91,6 +91,11 @@
       "name": "w68/fu-278-walk",
       "status": "parked",
       "reason": "w68 flow walk + expert UI/UX critique (5ea5ff4; section in docs/handoffs/fu-278.md, shots fu-278-walk-*). 1366..2560 + 1599/1600 edge + resize, no h-scroll, no console errors, HIGH none; 2 MEDs -> fu-280 (w69). Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
+    },
+    {
+      "name": "w69/fu-280-walk",
+      "status": "parked",
+      "reason": "w69 walk (caad839) + re-walk after fu-280 r2 (0810e52): sections in docs/handoffs/fu-280.md, shots fu-280-walk-*, fu-280-rewalk-*. Re-walk: HIGH 0, 2 MED (header chip -> fu-282, log font step at 1761 -> fu-283, w70), nothing worse than w68. Walk docs stay off the gated tip: kept, never merged. Deleting it needs the owner."
     }
   ],
   "goals": [
@@ -5929,8 +5934,15 @@
       "id": "fu-281", "waveId": "w70", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w69 review (rev_990cadc1491d): stylesheet spec for the 1400-1599 and tall-row rules (width guard moved into fu-280 r2)",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-281.md", "docs/audit/2026-12/shots/fu-281-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-279", "fu-280"],
-      "notes": "Approved dec_bd293378 (w70); owns shrunk by dec_3d387eeb (finding -1's width guard is in fu-280 r2). Findings rev_990cadc1491d-1/-2. Spec + bite proof."
+      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-279", "fu-280", "fu-283"],
+      "notes": "Approved dec_bd293378 (w70); owns shrunk by dec_3d387eeb (finding -1's width guard is in fu-280 r2). Findings rev_990cadc1491d-1/-2, rev_08784eb05fcf-1. After fu-283 so specs pin the final log rules (dec_34cec517). Spec + bite proof."
+    },
+    {
+      "id": "fu-283", "waveId": "w70", "goalId": "g-backlog-dec",
+      "title": "Combat log font steps from 13 to 15 px at 1761 px wide, so visible lines drop from 16 to 12 (w69 re-walk MED)",
+      "owns": ["src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-283.md", "docs/audit/2026-12/shots/fu-283-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false, "after": ["fu-280"],
+      "notes": "Approved dec_34cec517 (w70). w69 re-walk (0810e52): 13px log to 1760, 15px from 1761: 16 -> 12 lines. CSS only; shots 1600/1760/1761/1920/2560."
     },
     {
       "id": "fu-282", "waveId": "w70", "goalId": "g-backlog-dec",

@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w68 gated, ready-to-merge (after wave/w67); wave/w69 cut from it. master = 537befe (w65). 2026-12-13. (older)
+
+- **wave/w68** tip 1bb4217, gate ad6898cc1fb9d2064482276254b11be5 EXIT 0 at 67b0746, review rev_b968892588be pass 90 (2 minors -> fu-279, w69). Checklist passed; card after w67 on master.
+- **w68 merged:** fu-278 (745d7a0: option A from 1600, cards centred, defeat overlay scaled), fu-277 (e65b967: >=1600 stylesheet spec). fu-246 parked (dec_7d047d03).
+- **Walk:** parked w68/fu-278-walk (5ea5ff4): 0 HIGH, 2 MED -> fu-280 (w69), 5 LOW.
+
 ## wave/w67 (w66+w67 one batch) gated, ready-to-merge; wave/w68 cut from it. master = 537befe (w65). 2026-12-13. (older)
 
 - **wave/w67** gate 2dcc3bebffa382a4bc4859d9b1caec40 EXIT 0 at afdb0f5; tip ef01470 (= afdb0f5 + resume/board 934b206 + walk park ef01470). Review rev_d6574652af44 pass 77 (1 minor -> fu-277). Merge card inb_1d5f55f1 (owner).
