@@ -618,7 +618,7 @@
       "id": "w68",
       "goalId": "g-backlog-dec",
       "index": 69,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5884,14 +5884,14 @@
       "id": "fu-278", "waveId": "w68", "goalId": "g-backlog-dec",
       "title": "Wide-screen polish from the w66+w67 walk (3 MEDs): option A cramped at 1440, cards float at the top of a tall row at 2560, defeat overlay lost in the big log area at 2560",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-278.md", "docs/audit/2026-12/shots/fu-278-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-275"],
-      "notes": "Approved dec_046b0911 (w68). From the w66+w67 walk critique (docs/handoffs/fu-275.md on w67/fu-275-walk, 3c658b3). Styles only; before/after shots at 1366/1440/1600/1920/2560."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-275"],
+      "notes": "Approved dec_046b0911 (w68). Merged 745d7a0: option A from 1600 (1440 back to base: 167 px cards), cards centred at 2560, defeat overlay scaled from 1600. Lint clean, spec 41 SUCCESS (PM). Shots fu-278-{before,after}-*."
     },
     {
       "id": "fu-277", "waveId": "w68", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w67 review (rev_d6574652af44): 1 minor finding: the new >=1440px combat grid and align rules in fu-275 have no stylesheet spec",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-277.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-278"],
+      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-278"],
       "notes": "Approved dec_f9762066 (w68). Finding rev_d6574652af44-1 (combat-display.log.css:39). After fu-278 so the spec pins the final values (Jarvis). Spec + bite proof; no style change."
     },
     {
