@@ -595,7 +595,7 @@
       "id": "w65",
       "goalId": "g-backlog-dec",
       "index": 66,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w66",
@@ -6000,8 +6000,8 @@
       "id": "fu-273", "waveId": "w66", "goalId": "g-backlog-dec",
       "title": "Wide screens (1080p and up): fill or shrink the tall player and monster cards, and use the 2560 space (w64 walk critique, 2 MEDs; design call)",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-273.md", "docs/audit/2026-12/shots/fu-273-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-270"],
-      "notes": "Approved dec_aab7a658 as mock-ups only (w66): 2-3 mock-up shots at 1920/2560 (shrink cards, fill with resistances/abilities/buffs, keep), sent to Jarvis as a question; owner picks; no build code before. From the w64 walk critique (dece86b)."
+      "status": "parked", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-270"],
+      "notes": "Approved dec_aab7a658 as mock-ups only (w66). Mock-ups A shrink / B fill / C keep merged into wave/w66 (ff02ebf; docs/handoffs/fu-273.md, shots fu-273-*). Parked: question to Jarvis/owner for the pick (PM recommends A); no build code before."
     },
     {
       "id": "fu-274", "waveId": "w66", "goalId": "g-backlog-dec",
