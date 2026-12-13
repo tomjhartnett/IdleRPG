@@ -35,3 +35,9 @@
   .player-section .skill-slot { height: 24px; }
   .player-section .portrait, .monster-section .portrait { width: 86px; height: 86px; }
 }
+
+/* fu-275 (owner pick A): from 1440px the player and monster cards shrink to their content, top-aligned, and the log column takes the freed width; the log keeps the full row height. */
+@media (min-width: 1440px) {
+  .combat-container { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+  .combat-container > .player-section, .combat-container > .monster-section { align-self: start; justify-content: flex-start; }
+}
