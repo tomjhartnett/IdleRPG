@@ -204,6 +204,56 @@ describe('CombatDisplayComponent', () => {
     });
   });
 
+  describe('1400-1599 grid, >=1400 log font and tall-row rules (fu-281; stylesheet)', () => {
+    const norm = (t: string) => t.replace(/\[_ng[a-z]+-[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    const rules = (sel: string): { media: string; style: CSSStyleDeclaration }[] => {
+      const out: { media: string; style: CSSStyleDeclaration }[] = [];
+      const walk = (list: CSSRuleList, media: string) => {
+        for (const r of Array.from(list)) {
+          if (r instanceof CSSMediaRule) walk(r.cssRules, (media + ' ' + r.conditionText).trim());
+          else if (r instanceof CSSStyleRule && r.selectorText.split(',').map(norm).includes(sel)) out.push({ media, style: r.style });
+        }
+      };
+      for (const sheet of Array.from(document.styleSheets)) { try { walk(sheet.cssRules, ''); } catch { /* cross-origin sheet */ } }
+      return out;
+    };
+    const has = (media: string, re: RegExp) => re.test(media);
+    const cardH = () => rules('.combat-display-container.combat-display-container').filter(r => r.style.getPropertyValue('--card-h').trim() !== '');
+
+    it('1400-1599: cards are 140px and the log column is 1fr', () => {
+      const r = rules('.combat-container').filter(x => has(x.media, /min-width:\s*1400px/) && has(x.media, /max-width:\s*1599px/)).pop();
+      expect(r).toBeDefined();
+      const cols = (r!.style.getPropertyValue('grid-template-columns') ?? '').trim().split(/\s+(?![^(]*\))/);
+      expect(cols.length).toBe(3);
+      expect(cols[0]).toBe('140px');
+      expect(cols[2]).toBe('140px');
+      expect(cols[1]).toMatch(/1fr/);
+    });
+
+    it('from 1400px the log font is a clamp from 13px to 15px', () => {
+      const r = rules('.log-section .combat-log').filter(x => has(x.media, /min-width:\s*1400px/)).pop();
+      expect(r).toBeDefined();
+      const fs = r!.style.getPropertyValue('font-size');
+      expect(fs).toContain('clamp');
+      expect(fs).toContain('13px');
+      expect(fs).toContain('15px');
+    });
+
+    it('the tall-row --card-h rule needs min-width 1600px AND min-height 1000px and caps at 640px', () => {
+      const tall = cardH().filter(x => has(x.media, /min-height:\s*1000px/));
+      expect(tall.length).toBeGreaterThan(0);
+      for (const r of tall) {
+        expect(has(r.media, /min-width:\s*1600px/)).toBeTrue();
+        expect(r.style.getPropertyValue('--card-h')).toContain('640px');
+      }
+    });
+
+    it('no rule sets --card-h under a condition without min-width 1600px', () => {
+      const bad = cardH().filter(x => x.media !== '' && !has(x.media, /min-width:\s*1600px/));
+      expect(bad.map(x => x.media)).toEqual([]);
+    });
+  });
+
   describe('gated layout and per-banner log gaps (fu-144)', () => {
     const norm = (t: string) => t.replace(/\[_ng[a-z]+-[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
     /** Rules whose normalised selector equals sel, with their enclosing @media conditions, read from the live stylesheets. */
