@@ -237,13 +237,18 @@ describe('CombatDisplayComponent', () => {
       expect(fs).toContain('clamp');
       expect(fs).toContain('13px');
       expect(fs).toContain('15px');
-      // fu-284: pin the anchors: min 13px, max 15px, and the 1760px anchor inside the calc (serialisation-tolerant).
-      const m = /clamp\(\s*(\d+)px\s*,\s*calc\(\s*(\d+)px\s*\+\s*\(\s*100vw\s*-\s*(\d+)px\s*\)\s*\*\s*([\d.]+)\s*\)\s*,\s*(\d+)px\s*\)/.exec(fs);
-      expect(m).withContext('clamp shape: ' + fs).not.toBeNull();
-      expect(Number(m![1])).toBe(13);
-      expect(Number(m![2])).toBe(13);
-      expect(Number(m![3])).toBe(1760);
-      expect(Number(m![5])).toBe(15);
+      // fu-284: pin the anchors: min 13px, max 15px, the slope leaves 13px at 1760px wide and reaches 15px by 2560px.
+      // Serialisation-tolerant: Chrome simplifies calc(13px + (100vw - 1760px) * 0.0025) to "8.6px + 0.25vw".
+      let a = NaN, b = NaN, lo = NaN, hi = NaN;
+      const simple = /clamp\(\s*([\d.]+)px\s*,\s*(?:calc\()?\s*(-?[\d.]+)px\s*\+\s*([\d.]+)vw\s*\)?\s*,\s*([\d.]+)px\s*\)/.exec(fs);
+      const full = /clamp\(\s*([\d.]+)px\s*,\s*calc\(\s*([\d.]+)px\s*\+\s*\(\s*100vw\s*-\s*([\d.]+)px\s*\)\s*\*\s*([\d.]+)\s*\)\s*,\s*([\d.]+)px\s*\)/.exec(fs);
+      if (simple) { lo = +simple[1]; a = +simple[2]; b = +simple[3] / 100; hi = +simple[4]; }
+      else if (full) { lo = +full[1]; b = +full[4]; a = +full[2] - +full[3] * b; hi = +full[5]; }
+      expect(Number.isNaN(a)).withContext('clamp shape: ' + fs).toBeFalse();
+      expect(lo).toBe(13);
+      expect(hi).toBe(15);
+      expect((13 - a) / b).withContext('width where the slope leaves 13px').toBeCloseTo(1760, 0);
+      expect((15 - a) / b).withContext('width where the slope reaches 15px').toBeCloseTo(2560, 0);
     });
 
     it('the tall-row --card-h rule needs min-width 1600px AND min-height 1000px and caps at 480px', () => {
