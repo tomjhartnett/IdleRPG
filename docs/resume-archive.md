@@ -1,5 +1,15 @@
 # Resume archive (older PM handoffs, newest first)
 
+## STOPPED for redeploy 3c24d3d (graceful). w66+w67 one batch in progress, nothing gated. master = 537befe (w65). 2026-12-13. (older)
+
+- **Main: master = 537befe** (w65, pushed; gate c2174422 EXIT 0 at 750bc05). Nothing waiting for merge.
+- **wave/w67 (slot-6), tip = this commit.** Holds w66 + w67 (Jarvis: one batch, one gate, one card; wave/w66 itself is not used further). Merged: fu-273 mock-ups (ff02ebf; owner picked A, inb_730f2ef6), fu-275 r1 (79cc298: cards shrink to content at >=1440, log 1fr/2fr/1fr, 18/18 lines), fu-274 (c7cf004: redundant markForCheck dropped; shimmer shots show the band too faint). Review rev_29b7bff9dde3 pass 85, no findings, at c03a871 (before the fold: review again after r2).
+- **Paused lane (not merged): fu-275 r2 (fu-276 folded, dec_5da67f39) on w67/fu-275-r2 at f3ed09b, slot-4, clean.** bf064d9: `.monster-portrait.loading` band 0.09 -> 0.25 (stops 30/50/70%), base tile lighter (#4b5563 -> var(--bg-hover)); selectors, keyframes, reduced-motion unchanged. combat-display spec `TOTAL: 41 SUCCESS` (PM). Next on it: lint, build, fu-276 shots, merge_lane.
+- **Then:** the w66+w67 walk on w67/fu-275-walk (slot-5), request_review w67, run_gate on wave/w67, ready-to-merge with the critique.
+- **Board:** fu-273 done, fu-274 done, fu-275 parked by redeploy (r2 pending), fu-276 folded (dropped), fu-246 moved to w68 (quiet window), w68 planned.
+- **Slots:** slot-1 w64/fu-268-r2 (merged; 1 untracked path `.claude/`); slot-2 frozen (wave/w32); slot-3 dirty by design (w28/fu-108); slot-4 w67/fu-275-r2 (paused lane, clean); slot-5 w67/fu-275-walk (clean); slot-6 wave/w67.
+- **Leftovers check (stop point):** 7 registered worktrees (main + slot-1..6), no prunable or locked entries, no orphan folders; stray file `.claude/worktrees/handoff-hv-1.md` (left as is).
+
 ## w65 on master (537befe, pushed); wave/w66 running. 2026-12-12. (older)
 
 - **Main: master = 537befe** (w65 fast-forwarded, pushed). Gate for master: c2174422a23f0ecc8753a376c5817b43 EXIT 0 at 750bc0553b (station); 537befe = 750bc05 + resume 61beadb + board 537befe (docs/board only). Board: w65 done (on wave/w66).

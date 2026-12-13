@@ -5876,6 +5876,20 @@
       "notes": "Approved dec_88bc317e; moved to w60 (dec_fe7aff7d), then w61, then w62 (dec_3981a3e3), then w63, then w64, then w65, then w66 (rev_5e003f702187-1), then w68 before the w66+w67 review (still no quiet window; Jarvis rule 2026-12-12); waits for the quiet window. BROWSER.md item 2 (#39): 43% main-thread at 5x, DOM 904 to 1469 in 15 s. Measurement only, runs when nothing else heavy runs."
     },
     {
+      "id": "fu-278", "waveId": "w68", "goalId": "g-backlog-dec",
+      "title": "Wide-screen polish from the w66+w67 walk (3 MEDs): option A cramped at 1440, cards float at the top of a tall row at 2560, defeat overlay lost in the big log area at 2560",
+      "owns": ["src/app/components/combat-display/combat-display.log.css", "docs/handoffs/fu-278.md", "docs/audit/2026-12/shots/fu-278-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 45, "gated": false, "after": ["fu-275"],
+      "notes": "Approved dec_046b0911 (w68). From the w66+w67 walk critique (docs/handoffs/fu-275.md on w67/fu-275-walk, 3c658b3). Styles only; before/after shots at 1366/1440/1600/1920/2560."
+    },
+    {
+      "id": "fu-277", "waveId": "w68", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w67 review (rev_d6574652af44): 1 minor finding: the new >=1440px combat grid and align rules in fu-275 have no stylesheet spec",
+      "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-277.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false, "after": ["fu-278"],
+      "notes": "Approved dec_f9762066 (w68). Finding rev_d6574652af44-1 (combat-display.log.css:39). After fu-278 so the spec pins the final values (Jarvis). Spec + bite proof; no style change."
+    },
+    {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Save pipeline: log the errors the save and load code swallows today",
       "owns": ["src/app/services/save-load.service.ts", "src/app/services/save-load.service.spec.ts", "src/app/services/game-save.service.ts", "src/app/services/game-save.service.spec.ts", "docs/handoffs/fu-247.md"],
