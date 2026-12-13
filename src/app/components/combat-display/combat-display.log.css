@@ -50,13 +50,11 @@
 /* fu-280 M1: 1400-1599 the 1.3fr log was 199-262px wide (entries wrapped 2-3 rows, 6 of 18 lines showed). Fixed 140px cards, the log takes the rest, and a 13px log font. */
 @media (min-width: 1400px) and (max-width: 1599px) {
   .combat-container { grid-template-columns: 140px minmax(0, 1fr) 140px; }
-  .log-section .combat-log { font-size: 13px; line-height: 1.35; }
-  .log-section .combat-log li { padding: 1px 0; }
 }
 
-/* fu-280 r2: keep the 13px log through 1760px so crossing 1600 is not a step down in visible lines. */
-@media (min-width: 1600px) and (max-width: 1760px) {
-  .log-section .combat-log { font-size: 13px; line-height: 1.35; }
+/* fu-283: one smooth log font from 1400px up (was 13px to 1760, then a jump to 15px that cut 16 lines to 12 at 1761). 13px to 1760, then +2px per 800px, 15px from 2560. */
+@media (min-width: 1400px) {
+  .log-section .combat-log { font-size: clamp(13px, calc(13px + (100vw - 1760px) * 0.0025), 15px); line-height: 1.4; }
   .log-section .combat-log li { padding: 1px 0; }
 }
 
