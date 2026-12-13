@@ -629,7 +629,7 @@
       "id": "w69",
       "goalId": "g-backlog-dec",
       "index": 70,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -5909,15 +5909,15 @@
       "id": "fu-279", "waveId": "w69", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w68 review (rev_b968892588be): 2 minor findings (weak before-defeat shot in fu-278; browser-serialised grid string pinned in the fu-277 spec)",
       "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-278.md", "docs/audit/2026-12/shots/fu-278-before-defeat-2560.png", "docs/handoffs/fu-279.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-277", "fu-278"],
-      "notes": "Approved dec_72e38eab (w69). Findings rev_b968892588be-1 (retake before-defeat shot from pre-fu-278 CSS) and -2 (check the 1fr/2fr/1fr ratio, not Chrome's exact text; bite proof)."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-277", "fu-278"],
+      "notes": "Merged 4733f00: fr-ratio check, spec 44, bite 2 FAILED, lint (PM); before-defeat shot retaken (countdown 28px). Approved dec_72e38eab (w69). Findings rev_b968892588be-1 (retake before-defeat shot from pre-fu-278 CSS) and -2 (check the 1fr/2fr/1fr ratio, not Chrome's exact text; bite proof)."
     },
     {
       "id": "fu-280", "waveId": "w69", "goalId": "g-backlog-dec",
       "title": "Combat page at 1440-1599 and the empty lower page at 1920+ (w68 walk, 2 MEDs)",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-280.md", "docs/audit/2026-12/shots/fu-280-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-278"],
-      "notes": "Approved dec_791c2b3d (w69). CSS only. w68 walk M1 (log 199-262 px at 1440-1599, 4-7/18 lines) and M2 (empty area under the risk panel at 1920+). Before/after shots 1366/1440/1599/1600/1920/2560 + expert critique."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-278"],
+      "notes": "Merged 30901c6: 1400-1599 140px cards + 13px log (1440: 6 -> 9 lines); --card-h from min-height 1000 (taller row at 1920/2560). Lint, spec 44, build (PM). Approved dec_791c2b3d (w69). CSS only. w68 walk M1 (log 199-262 px at 1440-1599, 4-7/18 lines) and M2 (empty area under the risk panel at 1920+). Before/after shots 1366/1440/1599/1600/1920/2560 + expert critique."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
