@@ -169,6 +169,39 @@ describe('CombatDisplayComponent', () => {
     });
   });
 
+  describe('wide-screen combat rules (fu-275, fu-278; stylesheet)', () => {
+    const norm = (t: string) => t.replace(/\[_ng[a-z]+-[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    const rules = (sel: string): { media: string; style: CSSStyleDeclaration }[] => {
+      const out: { media: string; style: CSSStyleDeclaration }[] = [];
+      const walk = (list: CSSRuleList, media: string) => {
+        for (const r of Array.from(list)) {
+          if (r instanceof CSSMediaRule) walk(r.cssRules, (media + ' ' + r.conditionText).trim());
+          else if (r instanceof CSSStyleRule && r.selectorText.split(',').map(norm).includes(sel)) out.push({ media, style: r.style });
+        }
+      };
+      for (const sheet of Array.from(document.styleSheets)) { try { walk(sheet.cssRules, ''); } catch { /* cross-origin sheet */ } }
+      return out;
+    };
+    const wide = '(min-width: 1600px)';
+    const val = (sel: string, prop: string) => rules(sel).filter(r => r.media === wide).map(r => r.style.getPropertyValue(prop)).pop();
+
+    it('from min-width 1600px the grid is 1fr 2fr 1fr and both cards centre vertically', () => {
+      expect(val('.combat-container', 'grid-template-columns')).toBe('minmax(0px, 1fr) minmax(0px, 2fr) minmax(0px, 1fr)');
+      expect(val('.combat-container > .player-section', 'align-self')).toBe('center');
+      expect(val('.combat-container > .monster-section', 'align-self')).toBe('center');
+    });
+
+    it('from min-width 1600px the recovery overlay countdown is 44px', () => {
+      expect(val('.recovering-overlay .countdown', 'font-size')).toBe('44px');
+    });
+
+    it('below 1600px (e.g. 1440) no rule sets the 1fr 2fr 1fr grid: it only exists under min-width 1600px', () => {
+      const withGrid = rules('.combat-container').filter(r => r.style.getPropertyValue('grid-template-columns').includes('2fr'));
+      expect(withGrid.length).toBeGreaterThan(0);
+      expect(withGrid.every(r => r.media === wide)).toBeTrue();
+    });
+  });
+
   describe('gated layout and per-banner log gaps (fu-144)', () => {
     const norm = (t: string) => t.replace(/\[_ng[a-z]+-[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
     /** Rules whose normalised selector equals sel, with their enclosing @media conditions, read from the live stylesheets. */
