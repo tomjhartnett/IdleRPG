@@ -5922,8 +5922,8 @@
       "id": "fu-280", "waveId": "w69", "goalId": "g-backlog-dec",
       "title": "Combat page at 1440-1599 and the empty lower page at 1920+ (w68 walk, 2 MEDs)",
       "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-280.md", "docs/audit/2026-12/shots/fu-280-*", "docs/audit/2026-12/shots/fu-280-r2-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-278"],
-      "notes": "Fix round r2 (dec_3d387eeb, w69 walk caad839: 2560 row worse than w68): cap tall row ~640 px from min-width 1600 only; 13px log font up to ~1760. r1 merged 30901c6: 1400-1599 140px cards + 13px log (1440: 6 -> 9 lines); --card-h from min-height 1000 (taller row at 1920/2560). Lint, spec 44, build (PM). Approved dec_791c2b3d (w69). CSS only."
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-278"],
+      "notes": "r2 merged 74fb932 (dec_3d387eeb): tall row only from 1600 wide, capped 640 px (2560 row 900 -> 640; 1366x1080 back to 520); 13px log to 1760 (1600: 7 -> 16 lines). Lint, spec 44, build. r1 merged 30901c6: 1400-1599 140px cards + 13px log (1440: 6 -> 9 lines); --card-h from min-height 1000 (taller row at 1920/2560). Lint, spec 44, build (PM). Approved dec_791c2b3d (w69). CSS only."
     },
     {
       "id": "fu-281", "waveId": "w70", "goalId": "g-backlog-dec",
@@ -5936,8 +5936,8 @@
       "id": "fu-282", "waveId": "w70", "goalId": "g-backlog-dec",
       "title": "Header: the info chip (bounty / reforge text) overflows at 1400-1599 and squeezes to \"R a.\" at 1600 (w68 + w69 walks)",
       "owns": ["src/app/components/header/header.component.css", "docs/handoffs/fu-282.md", "docs/audit/2026-12/shots/fu-282-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "Proposed for w70 (dec_3d387eeb item 5). w69 walk: h-scroll at 1599 (page 1620 px) with a long bounty chip; w68 walk: \"R a.\" at 1600."
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_c7c810fe (w70; dec_3d387eeb item 5). w69 walk: h-scroll at 1599 (page 1620 px) with a long bounty chip; w68 walk: \"R a.\" at 1600."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
