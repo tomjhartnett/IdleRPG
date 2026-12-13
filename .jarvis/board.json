@@ -630,6 +630,12 @@
       "goalId": "g-backlog-dec",
       "index": 70,
       "status": "running"
+    },
+    {
+      "id": "w70",
+      "goalId": "g-backlog-dec",
+      "index": 71,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -5915,9 +5921,23 @@
     {
       "id": "fu-280", "waveId": "w69", "goalId": "g-backlog-dec",
       "title": "Combat page at 1440-1599 and the empty lower page at 1920+ (w68 walk, 2 MEDs)",
-      "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-280.md", "docs/audit/2026-12/shots/fu-280-*"],
-      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-278"],
-      "notes": "Merged 30901c6: 1400-1599 140px cards + 13px log (1440: 6 -> 9 lines); --card-h from min-height 1000 (taller row at 1920/2560). Lint, spec 44, build (PM). Approved dec_791c2b3d (w69). CSS only. w68 walk M1 (log 199-262 px at 1440-1599, 4-7/18 lines) and M2 (empty area under the risk panel at 1920+). Before/after shots 1366/1440/1599/1600/1920/2560 + expert critique."
+      "owns": ["src/app/components/combat-display/combat-display.log.css", "src/app/components/combat-page/combat-page.component.css", "docs/handoffs/fu-280.md", "docs/audit/2026-12/shots/fu-280-*", "docs/audit/2026-12/shots/fu-280-r2-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 60, "gated": false, "after": ["fu-278"],
+      "notes": "Fix round r2 (dec_3d387eeb, w69 walk caad839: 2560 row worse than w68): cap tall row ~640 px from min-width 1600 only; 13px log font up to ~1760. r1 merged 30901c6: 1400-1599 140px cards + 13px log (1440: 6 -> 9 lines); --card-h from min-height 1000 (taller row at 1920/2560). Lint, spec 44, build (PM). Approved dec_791c2b3d (w69). CSS only."
+    },
+    {
+      "id": "fu-281", "waveId": "w70", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w69 review (rev_990cadc1491d): stylesheet spec for the 1400-1599 and tall-row rules (width guard moved into fu-280 r2)",
+      "owns": ["src/app/components/combat-display/combat-display.component.spec.ts", "docs/handoffs/fu-281.md", "docs/audit/2026-12/shots/fu-281-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false, "after": ["fu-279", "fu-280"],
+      "notes": "Approved dec_bd293378 (w70); owns shrunk by dec_3d387eeb (finding -1's width guard is in fu-280 r2). Findings rev_990cadc1491d-1/-2. Spec + bite proof."
+    },
+    {
+      "id": "fu-282", "waveId": "w70", "goalId": "g-backlog-dec",
+      "title": "Header: the info chip (bounty / reforge text) overflows at 1400-1599 and squeezes to \"R a.\" at 1600 (w68 + w69 walks)",
+      "owns": ["src/app/components/header/header.component.css", "docs/handoffs/fu-282.md", "docs/audit/2026-12/shots/fu-282-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "notes": "Proposed for w70 (dec_3d387eeb item 5). w69 walk: h-scroll at 1599 (page 1620 px) with a long bounty chip; w68 walk: \"R a.\" at 1600."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
