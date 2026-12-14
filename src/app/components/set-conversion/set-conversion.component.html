@@ -40,6 +40,7 @@
           </ul>
         </details>
       </div>
+      <div class="roll-line">
       @if (lastRoll) {
         <div class="roll-result mb-sm" data-testid="roll-result">
           <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
@@ -52,6 +53,8 @@
             <button class="btn btn-sm ml-sm" (click)="jumpToSet(lastRoll.setId)">Show in set</button>
           </div>
         }
+        <button class="btn btn-sm btn-warning roll-again" data-testid="roll-again" [disabled]="!canRoll()" (click)="rollPiece()">🎲 Roll again ({{rollCost}} tokens)</button>
+      </div>
       </div>
         <!-- All Sets Collected Message -->
         @if (hasAllSets()) {
