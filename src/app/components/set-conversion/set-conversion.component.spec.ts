@@ -175,10 +175,11 @@ describe('SetConversionComponent', () => {
     });
 
     it('highlights the jumped set card for 1.5 s then clears it', fakeAsync(() => {
-      component.jumpToSet('basic_warrior');
+      component.jumpToSet('berserker_rage');
       fixture.detectChanges();
-      const card = (fixture.nativeElement as HTMLElement).querySelector('#set-basic_warrior')!;
-      expect(component.highlightedSetId).toBe('basic_warrior');
+      const card = (fixture.nativeElement as HTMLElement).querySelector('#set-berserker_rage')!;
+      expect(card).not.toBeNull();
+      expect(component.highlightedSetId).toBe('berserker_rage');
       expect(card.classList).toContain('set-highlight');
       tick(1500);
       fixture.detectChanges();
