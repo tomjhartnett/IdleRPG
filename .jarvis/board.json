@@ -675,6 +675,12 @@
       "goalId": "g-backlog-dec",
       "index": 75,
       "status": "planned"
+    },
+    {
+      "id": "w75",
+      "goalId": "g-backlog-dec",
+      "index": 76,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -6031,36 +6037,36 @@
       "id": "fu-290", "waveId": "w74", "goalId": "g-backlog-dec",
       "title": "Set rolls: apply the owner's pick for roll cost (15 now) and roll targeting (random now)",
       "owns": ["src/app/models/set-vault.model.ts", "src/app/models/set-vault.model.spec.ts", "src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/balance/2026-12/set-tokens.md", "docs/handoffs/fu-290.md", "docs/audit/2026-12/shots/fu-290-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 60, "gated": true, "after": ["fu-288"],
-      "notes": "BALANCE.md decisions 5 (recommended 15 -> 8) and 6 (recommended pity pick). Waits on the owner's two picks; builds only what they pick."
+      "status": "approved", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 60, "gated": true, "after": ["fu-288"],
+      "notes": "Approved dec_07bf4a51 (w74, after w73). Owner: cost 15 -> 8 (inb_962a2a8a); pity pick favouring the set with most pieces owned (inb_196ea4f5). BALANCE.md decisions 5, 6."
     },
     {
-      "id": "fu-291", "waveId": "w74", "goalId": "g-backlog-dec",
+      "id": "fu-291", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Research unlock: apply the owner's pick (level 150 -> 100, or keep 150 and grant about 1,500 credits)",
       "owns": ["src/app/services/feature-unlock.service.ts", "src/app/services/feature-unlock.service.spec.ts", "docs/handoffs/fu-291.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
-      "notes": "BALANCE.md decision 3, DEV_REVIEW 3.3. Waits on the owner's pick. feature-unlock.service.ts:50."
+      "status": "approved", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
+      "notes": "Approved dec_dfad024d (w73). Owner inb_42bdffc8: unlock Research at level 100. BALANCE.md decision 3, DEV_REVIEW 3.3. feature-unlock.service.ts:50."
     },
     {
-      "id": "fu-292", "waveId": "w74", "goalId": "g-backlog-dec",
+      "id": "fu-292", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Warrior early wall: apply the owner's pick (+10% base damage before Skills unlock, or boss HP 2.8 -> 2.6 for all classes)",
-      "owns": ["src/app/models/class.model.ts", "src/app/models/class.model.spec.ts", "src/app/models/entity.model.ts", "docs/handoffs/fu-292.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 45, "gated": true,
-      "notes": "BALANCE.md section (e), decision 9. Waits on the owner's pick. entity.model.ts (bossHp:25) only for the alternative."
+      "owns": ["src/app/models/class.model.ts", "src/app/models/class.model.spec.ts", "docs/handoffs/fu-292.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 45, "gated": true,
+      "notes": "Approved dec_4c0d6e5b (w73). Owner inb_2d77f3de: +10% Warrior base damage until Skills unlock. BALANCE.md section (e), decision 9."
     },
     {
-      "id": "fu-293", "waveId": "w74", "goalId": "g-backlog-dec",
+      "id": "fu-293", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Smithing panel: apply the owner's pick on a stop-line hint ('weapon to about +25, set pieces to about +15, nothing else')",
       "owns": ["src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.css", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-293.md", "docs/audit/2026-12/shots/fu-293-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": true,
-      "notes": "BALANCE.md decision 2. Waits on the owner's pick; drop on 'no UI change'."
+      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": true,
+      "notes": "Approved dec_c26c3485 (w73). Owner inb_463fd0e8: one short advice line (weapon to about +25, set pieces to about +15, nothing else). BALANCE.md decision 2."
     },
     {
-      "id": "fu-294", "waveId": "w74", "goalId": "g-backlog-dec",
+      "id": "fu-294", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Balance re-sim after the set, research and Warrior picks land; record the new numbers in BALANCE.md",
       "owns": ["docs/balance/2026-12/BALANCE.md", "docs/balance/2026-12/resim-2026-12.log", "docs/handoffs/fu-294.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292"],
-      "notes": "One sim run on a quiet machine after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md's predictions. Docs only."
+      "status": "approved", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292"],
+      "notes": "Approved dec_c26c3485 (w75, after w74). One sim run when Jarvis opens a quiet window, after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md. Docs only."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
