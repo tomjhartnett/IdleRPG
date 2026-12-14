@@ -6058,7 +6058,7 @@
       "id": "fu-293", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Smithing panel: apply the owner's pick on a stop-line hint ('weapon to about +25, set pieces to about +15, nothing else')",
       "owns": ["src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.css", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-293.md", "docs/audit/2026-12/shots/fu-293-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": true,
+      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": true,
       "notes": "Approved dec_c26c3485 (w73). Owner inb_463fd0e8: one short advice line (weapon to about +25, set pieces to about +15, nothing else). BALANCE.md decision 2."
     },
     {
