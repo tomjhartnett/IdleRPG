@@ -1,5 +1,20 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w74 gated, ready-to-merge after w73 (w75 running). 2026-12-14. (older)
+
+- **Main: master = 9607258.** Merges stay in order: w73 first (merge card inb_25a9c608 waits on the owner; reviewed tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), then w74.
+- **wave/w73** (slot-1, frozen: no commits after its card): tip b0164fa. See the archive block for its tasks.
+- **wave/w74** (slot-6): based on wave/w73 b0164fa. Gate ca3fca3b8131a1ffa1e4caa106fa6087 EXIT 0 at 647ba05; review rev_97b870de9959 pass 88 (minor 2 fixed in-wave 45c4178; minor 1 = fu-298). After the gate only board + resume commits.
+- **w74 merged:** fu-290 (set roll cost 15 -> 8, pity pick toward the set with most pieces owned), fu-295 (Sets help in page flow, no clipping at 1366), fu-296 (Smithing tiles grow so '+N' labels show). Combined specs 75 SUCCESS, lint clean, fu-290 two bites bit, fu-295/296 CSS checked by shots. Shots docs/audit/2026-12/shots/fu-290-*, fu-295-*, fu-296-*.
+- **Walk:** parked branch w74/fu-290-walk 5c23807 (never merge): 4 steps pass, pity rolls landed 3/3 in one set at both widths, no console errors beyond NG0956; 0 HIGH / 2 MED (both new: open help pushes cards below the fold at 1366; roll result does not point at the card) -> fu-299 + fu-300 folded (dec_98c834de, w75, branch w75/fu-299).
+- **w75 (running; cut wave/w75 from this commit):** fu-298 on w75/fu-298 fa95aa9 (set-tokens.spec COSTS = [15, SET_ROLL_COST]; lint + spec NOT run yet, queued); fu-299 (+fu-300 folded) approved, not started; fu-294 re-sim after fu-290, fu-291, fu-292, fu-298 (ask Jarvis for a quiet window); fu-297 proposed (owner inb_6dfd53ea). After fu-294: Jarvis extra job og_7c84af12 (Prestige 200 fastest-time floor vs docs/SIMULATION.md): breakdown only, report "breakdown ready".
+- **Board fixes on w74:** fu-291 set done (it was left running on wave/w73 by the fix round).
+- **Parked (carry, unchanged):** fu-246 (quiet window), fu-160 (owner OK on majors); scratch/walk branches check/w16-fix-check, check/fu-97-a22-wip, check/combined-dc10-fu117, check/dc10-old-templates, w29/walk, w32/fu-138-fix3, check/w48-all, w48/fu-183-walk, check/w49-all, check/w49-all2, w49/fu-203-walk, check/w50-all(+2), w50/fu-207-walk, walk branches w51..w71, w73/fu-287-walk, w74/fu-290-walk; scratch check/w73-all, check/w73-shots: kept, never merged. Superseded lane heads kept: w73/fu-289, w73/fu-289-r2, w73/fu-291, w73/fu-292.
+- **Slots:** slot-1 wave/w73 (frozen); slot-6 wave/w74; slot-4 w74/fu-290-walk; slot-5 w75/fu-298; slot-2 frozen (wave/w32); slot-3 dirty by design (w28/fu-108).
+- **Leftovers:** none new; stray file `.claude/worktrees/handoff-hv-1.md` (old, left as is).
+- **Lessons:** under lag holds lanes stop at the first heavy refusal; the PM queuing builds/spec runs itself and briefing lanes with ready bundles (no build) is what moved w74. The station's owns guard reads master's board; tasks added on a wave branch are unenforced (check diffs by hand). The station's milestone nag triggers on words like "ready"/"merged"/"exit"; answer it in plain words without them.
+- **Push:** the station pushes master after fast_forward; no wave branches pushed.
+
 ## wave/w73 gated, ready-to-merge (w74 running). 2026-12-14. (older)
 
 - **Main: master = 9607258** (gated code 78ea5f8, gate 8bb0abd98135254e32a525c457c74f48 EXIT 0). Waits for the w73 fast-forward.
