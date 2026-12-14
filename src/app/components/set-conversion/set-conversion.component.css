@@ -18,6 +18,7 @@
 .sets-sticky .roll-line .roll-result { flex: 1 1 auto; margin: 0; }
 .sets-sticky .roll-line .roll-again { display: none; margin-left: auto; white-space: nowrap; }
 .sets-sticky:has(.help-box[open]) .roll-line .roll-again { display: inline-block; }
+.sets-sticky .roll-line .roll-again:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(1); }
 .sets-sticky .roll-line:not(:has(.roll-result)) { display: none; }
 .sets-sticky:has(.help-box[open]) .roll-line:not(:has(.roll-result)) { display: flex; border-radius: var(--border-radius); }
 .sets-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 8px; margin-bottom: var(--spacing-sm); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--border-radius); }
@@ -288,8 +289,9 @@
 
 /* fu-304: DOM order stays put (no dense packing); at laptop widths the open card uses compact tiles so it fits 1366x768 */
 .sets-container { grid-auto-flow: row; }
-/* fu-308: also at 1800px+ (3 columns, cards about as wide as at 1366): a tall open card was leaving blank grid row beside it; compact tiles halve its height and keep DOM/row order */
-@media all {
+/* fu-308 r3 (w78 walk HIGH): compact tiles only below 1800px again; at 1920 they were too small to read (about 9 px labels).
+   The blank beside a tall open card at 1800px+ stays: no order-safe layout removes it. */
+@media (max-width: 1799px) {
   .pieces-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 4px; margin-bottom: 4px; }
   .set-header p { margin-bottom: 2px; }
   .mastery-row { gap: 6px; font-size: 0.75rem; margin-bottom: 2px; }
