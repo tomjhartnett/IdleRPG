@@ -22,7 +22,7 @@ import { ITEM_SETS } from '../models/item-set.model';
 const SET_TARGET = 250;
 const SAMPLE_EVERY = 5;
 const MAX_FIGHTS = 600_000;
-const COSTS = [SET_ROLL_COST, 8];
+const COSTS = [15, SET_ROLL_COST]; // old price (before fu-290) vs live price
 const ALL_SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 const args: string[] = (window as any).__karma__?.config?.args ?? [];
