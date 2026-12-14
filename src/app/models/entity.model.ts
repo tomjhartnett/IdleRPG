@@ -192,7 +192,9 @@ export class Player extends Entity {
    * weapon hit built from it (player-management attacks, the sim and the live fight) gets it.
    */
   override get percentDmgUp(): number {
-    return ((1 + super.percentDmgUp / 100) * (1 + this.classPassives.physicalDamagePercent) - 1) * 100;
+    const base = super.percentDmgUp;
+    const p = this.classPassives.physicalDamagePercent;
+    return p > 0 ? base + (100 + base) * p : base;
   }
 
   get totalArmor(): number {
