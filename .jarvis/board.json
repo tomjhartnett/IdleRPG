@@ -718,7 +718,7 @@
       "id": "w80",
       "goalId": "g-backlog-dec",
       "index": 81,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -6124,7 +6124,7 @@
       "id": "fu-297", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*", "src/app/app.component.html"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
       "notes": "From the w73 walk MED. Owner inb_6dfd53ea: Open button on every unlock toast. Placed w80 (dec_23ce81d0; w79 brief): starts only with w80. Owns + app.component.html for one (navigate)=\"goToPage($event)\" binding (dec_564fd93b). WIP kept on w80/fu-297 0c26164 (renamed from w79/fu-297), not merged."
     },
     {
@@ -6530,7 +6530,7 @@
       "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Sets roll line polish from the w79 walk: no wrapping with long piece names at 1366, say why Roll again is disabled, smoother crossfade",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-313.md", "docs/audit/2026-12/shots/fu-313-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_005f8520 (w80). w79 walk (w79/fu-310-walk 90db132) MED-1 long name wraps at 1366, MED-2 disabled Roll again gives no reason, LOW-1 crossfade overlap. Keep CSS under 8 kB; before/after shots 1366 + 1920."
     },
     {
