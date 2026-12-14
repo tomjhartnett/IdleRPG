@@ -288,7 +288,8 @@ describe('PlayerManagementService - progression (D6, D8-D12)', () => {
       service.player.level = 120;
       service.checkUnlocks();
       expect(unlocks.isUnlocked('relics')).toBeTrue();
-      expect(seen).toEqual(['bestiary', 'relics', 'skills', 'smithing']);
+      expect(seen).toEqual(['bestiary', 'relics', 'skills', 'smithing', 'research']);
+      expect(unlocks.isUnlocked('research')).toBeTrue();
       expect(service.prestigeUnlocked).toBeFalse();
     });
   });
