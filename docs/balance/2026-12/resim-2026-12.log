@@ -1,12 +1,133 @@
-## (e) balance-report batch 0 (seeds 1-5, PARTIAL: only the tail of the output was captured; the class-parity and reforge tables were lost)
-PROGRESSION - target level 60, auto mode on
-seed 1  peak L60 fights 192  win 87.0% rebirths 0 gold 16739  dps 2592
-seed 2  peak L60 fights 248  win 88.7% rebirths 0 gold 20803  dps 1175
-seed 3  peak L60 fights 228  win 86.0% rebirths 0 gold 19864  dps 1515
-seed 4  peak L60 fights 2794 win 75.4% rebirths 0 gold 116645 dps 1952
-seed 5  peak L60 fights 2244 win 74.6% rebirths 0 gold 97925  dps 1860
-reached target: 5/5, median peak level 60, median rebirths 0, median fights 248
-(spec run 7 of 7 SUCCESS, about 3 min wall)
+Re-sim 2026-12-14 (wave w75, lane fu-294). Commit b56eb91 (wave/w75 after fu-290 roll 8 + pity, fu-291 Research at 100, fu-292 Warrior +10% physical below 50, fu-298 COSTS = [15, SET_ROLL_COST]).
+Commands (one Karma run each, foreground, one Chrome worker; karma prints every line twice, duplicates removed, "LOG: '" prefix and trailing quote stripped):
+  BALANCE_REPORT=1 npx ng test --watch=false --browsers=ChromeHeadless --include=src/app/simulation/balance-report.spec.ts
+  BALANCE_REPORT=1 LATE_SEEDS=1,2,3 npx ng test --watch=false --browsers=ChromeHeadless --include=src/app/simulation/set-tokens.spec.ts   (and LATE_SEEDS=6,7,8,9,10; seeds 4,5 ran in the first batch c1)
+  BALANCE_REPORT=1 LATE_SEEDS=... npx ng test --watch=false --browsers=ChromeHeadless --include=src/app/simulation/late-game-250.spec.ts
+Lines inside a section are in completion order (the spec runs seeds in parallel), not seed order. Some table cells in the e section are run together as printed by Karma (for example "25 288" is wall list ending 25 then median fights 288).
 
-## Not run: (b) late-game-250 (seeds 1-10), (c) set-tokens (seeds 1-10), (e) re-run capturing the full [BALANCE] output.
-Reason: heavy queue hold (desktop lag) on the re-run of (e).
+## (e) balance-report.spec.ts, tag [BALANCE], TOTAL 7 SUCCESS
+[BALANCE]
+[BALANCE] ====================================================================================================
+[BALANCE] REFORGE LOOP - Balanced, reforge after 250 fights without a level, median of seeds 1-5
+[BALANCE] fights-to-wall: fights the run took to first reach its own wall.
+[BALANCE] to-old-wall: fights this run took to reach the previous wall, as a share of the fights
+[BALANCE] the previous run needed for it (50% = twice as fast).
+[BALANCE] rank   wall   per seed                 fights-to-wall(median)  to-old-wall
+[BALANCE] 0      75     100 / 125 / 75 / 25 / 25 288                     -
+[BALANCE] 1      150    150 / 150 / 175 / 50 / 125354                     47.0%
+[BALANCE] 2      175    175 / 175 / 175 / 150 / 150359                     43.0%
+[BALANCE] 3      175    200 / 175 / 200 / 175 / 175354                     81.0%
+[BALANCE] 4      200    225 / 200 / 225 / 200 / 200434                     96.0%
+[BALANCE] 5      225    250 / 225 / 250 / 225 / 225464                     84.0%
+[BALANCE] SYSTEM CONTRIBUTION - seed 42, target level 60
+[BALANCE] everything on          peak L60   fights 1494   win 75.0%   rebirths 1     gold 64221    dps 1757     973ms
+[BALANCE] no research            peak L60   fights 1494   win 75.0%   rebirths 1     gold 64221    dps 1757     993ms
+[BALANCE] no smithing            peak L60   fights 1510   win 75.1%   rebirths 1     gold 65431    dps 1188     1034ms
+[BALANCE] no auto-equip          peak L25   fights 40000  win 68.5%   rebirths 1     gold 1270962  dps 38       35322ms
+[BALANCE] no auto mode           peak L7    fights 13     win 92.3%   rebirths 0     gold 137      dps 16       8ms
+[BALANCE] EARLY ECONOMY - seed 7, first 40 samples
+[BALANCE] fight   time(s)  level  gold     dps       rebirths
+[BALANCE] 25      162      13     361      36        0
+[BALANCE] 50      343      21     998      93        0
+[BALANCE] 75      516      25     1906     157       0
+[BALANCE] 100     728      25     2594     148       0
+[BALANCE] 125     919      25     3207     163       0
+[BALANCE] 150     1084     25     4003     163       0
+[BALANCE] 175     1267     25     4808     170       0
+[BALANCE] 200     1469     25     5496     174       0
+[BALANCE] 225     1642     25     6287     175       0
+[BALANCE] 250     1834     25     7226     173       0
+[BALANCE] 275     2036     25     7969     173       0
+[BALANCE] 300     2218     25     8794     174       0
+[BALANCE] 325     2390     25     9537     174       0
+[BALANCE] 350     2590     25     10519    240       0
+[BALANCE] 375     2747     25     11457    240       0
+[BALANCE] 400     2927     25     12572    245       0
+[BALANCE] 425     3077     25     13480    250       0
+[BALANCE] 450     3230     25     14372    245       0
+[BALANCE] 475     3398     25     15478    245       0
+[BALANCE] 500     3562     25     16350    249       0
+[BALANCE] 525     3711     25     17392    243       0
+[BALANCE] 550     3870     25     18260    255       0
+[BALANCE] 575     4024     25     19235    251       0
+[BALANCE] 600     4185     25     19996    232       0
+[BALANCE] 625     4344     25     20913    232       0
+[BALANCE] 650     4496     25     21844    232       0
+[BALANCE] 675     4661     25     22744    238       0
+[BALANCE] 700     4853     25     23727    238       0
+[BALANCE] 725     5023     25     24608    238       0
+[BALANCE] 750     5208     25     25756    239       0
+[BALANCE] 775     5393     25     26677    239       0
+[BALANCE] 800     5560     25     27569    239       0
+[BALANCE] 825     5736     25     28582    239       0
+[BALANCE] 850     5886     25     29545    240       0
+[BALANCE] 875     6068     25     30336    240       0
+[BALANCE] 900     6258     25     31606    235       0
+[BALANCE] 925     6443     25     32432    235       0
+[BALANCE] 950     6614     25     33245    235       0
+[BALANCE] 975     6804     25     34271    235       0
+[BALANCE] 1000    6961     25     35080    235       0
+[BALANCE] first reinforce at level (seeds 1-5): - / - / - / - / -
+[BALANCE] first research at level (seeds 1-5):  - / - / - / - / -
+[BALANCE] RISK POLICY - target level 60, mean of seeds 1-5
+[BALANCE] policy       lootRate   peak   fights  win%    deaths  tiers
+[BALANCE] Safe         0.1582     60     466     89.7    83      W45% S50% S5% E0% N0%
+[BALANCE] Balanced     0.1440     60     1141    82.3    268     W29% S46% S17% E6% N2%
+[BALANCE] Aggressive   0.1888     60     765     76.7    190     W13% S39% S32% E14% N3%
+[BALANCE] Reckless     0.1939     60     430     74.8    129     W5% S23% S37% E24% N10%
+[BALANCE] WARNINGS
+[BALANCE] none
+[BALANCE] PROGRESSION - target level 60, auto mode on
+[BALANCE] seed 1                 peak L60   fights 192    win 87.0%   rebirths 0     gold 16739    dps 2592     115ms
+[BALANCE] seed 2                 peak L60   fights 248    win 88.7%   rebirths 0     gold 20803    dps 1175     186ms
+[BALANCE] seed 3                 peak L60   fights 228    win 86.0%   rebirths 0     gold 19864    dps 1515     169ms
+[BALANCE] seed 4                 peak L60   fights 2794   win 75.4%   rebirths 0     gold 116645   dps 1952     1867ms
+[BALANCE] seed 5                 peak L60   fights 2244   win 74.6%   rebirths 0     gold 97925    dps 1860     1410ms
+[BALANCE] reached target: 5/5
+[BALANCE] median peak level: 60
+[BALANCE] median rebirths:   0
+[BALANCE] median fights:     248
+[BALANCE] CLASS PARITY - Balanced, rank 0, median of seeds 1-5
+[BALANCE] class    wall(median)  per seed        fights-to-60(median)  per seed
+[BALANCE] warrior  75            100 / 125 / 75 / 25 / 25248                   192 / 248 / 228 / 2794 / 2244
+[BALANCE] rogue    75            75 / 125 / 50 / 50 / 125319                   188 / 150 / 475 / 779 / 319
+[BALANCE] mage     75            100 / 75 / 75 / 25 / 75222                   2328 / 222 / 189 / 661 / 176
+TOTAL: 7 SUCCESS
+
+## (c) set-tokens.spec.ts, tag [SETTOK], seeds 1-5 (c1) and 6-10 (c2), costs 15 vs 8; "(extrap)" = extrapolated from the token rate past the end of the run, -1 = could not be extrapolated; TOTAL 9 SUCCESS each
+[SETTOK] target L250, seeds 1,2,3,4,5, costs 15,8, 7 sets
+[SETTOK] seed 4   reached=true peak=250 fights=11005 rebirths=0 tokens=94 (sim 84) bossClears=10 tokens/1000f=8.5 | cost15: firstRollFight=2685 randRolls=26 setFight=51727(extrap) pityRolls=6 setFight=11005 | cost8: firstRollFight=2685 randRolls=26 setFight=26689(extrap) pityRolls=6 setFight=5095 MISMATCH(replay 94 vs sim 84)
+[SETTOK] seed 5   reached=true peak=250 fights=11743 rebirths=0 tokens=84 (sim 84) bossClears=9 tokens/1000f=7.2 | cost15: firstRollFight=2140 randRolls=24 setFight=44142(extrap) pityRolls=6 setFight=12444(extrap) | cost8: firstRollFight=2140 randRolls=24 setFight=24419(extrap) pityRolls=6 setFight=6080
+[SETTOK] seed 2   reached=true peak=250 fights=21168 rebirths=0 tokens=84 (sim 84) bossClears=9 tokens/1000f=4.0 | cost15: firstRollFight=190 randRolls=28 setFight=-1(extrap) pityRolls=6 setFight=-1(extrap) | cost8: firstRollFight=190 randRolls=28 setFight=-1(extrap) pityRolls=6 setFight=1980
+[SETTOK] seed 3   reached=true peak=250 fights=11887 rebirths=0 tokens=84 (sim 84) bossClears=9 tokens/1000f=7.1 | cost15: firstRollFight=175 randRolls=22 setFight=60618(extrap) pityRolls=6 setFight=13074(extrap) | cost8: firstRollFight=175 randRolls=22 setFight=30110(extrap) pityRolls=6 setFight=2820
+[SETTOK] seed 1   reached=true peak=250 fights=22274 rebirths=0 tokens=84 (sim 84) bossClears=9 tokens/1000f=3.8 | cost15: firstRollFight=175 randRolls=28 setFight=-1(extrap) pityRolls=6 setFight=-1(extrap) | cost8: firstRollFight=175 randRolls=28 setFight=-1(extrap) pityRolls=6 setFight=1960
+[SETTOK] target L250, seeds 6,7,8,9,10, costs 15,8, 7 sets
+[SETTOK] seed 8   reached=true peak=250 fights=16683 rebirths=0 tokens=84 (sim 84) bossClears=9 tokens/1000f=5.0 | cost15: firstRollFight=110 randRolls=26 setFight=271884(extrap) pityRolls=6 setFight=21684(extrap) | cost8: firstRollFight=110 randRolls=26 setFight=120096(extrap) pityRolls=6 setFight=3740
+[SETTOK] seed 6   reached=true peak=250 fights=17573 rebirths=0 tokens=84 (sim 84) bossClears=9 tokens/1000f=4.8 | cost15: firstRollFight=1910 randRolls=28 setFight=312746(extrap) pityRolls=6 setFight=22841(extrap) | cost8: firstRollFight=1910 randRolls=28 setFight=140560(extrap) pityRolls=6 setFight=3775
+[SETTOK] seed 9   reached=true peak=250 fights=13804 rebirths=0 tokens=84 (sim 84) bossClears=9 tokens/1000f=6.1 | cost15: firstRollFight=280 randRolls=29 setFight=255990(extrap) pityRolls=6 setFight=17940(extrap) | cost8: firstRollFight=280 randRolls=29 setFight=115920(extrap) pityRolls=6 setFight=2100
+[SETTOK] seed 10  reached=true peak=250 fights=12400 rebirths=0 tokens=94 (sim 84) bossClears=10 tokens/1000f=7.6 | cost15: firstRollFight=1755 randRolls=29 setFight=54684(extrap) pityRolls=6 setFight=12400 | cost8: firstRollFight=1755 randRolls=29 setFight=29512(extrap) pityRolls=6 setFight=6320 MISMATCH(replay 94 vs sim 84)
+[SETTOK] seed 7   reached=true peak=250 fights=22485 rebirths=0 tokens=94 (sim 84) bossClears=10 tokens/1000f=4.2 | cost15: firstRollFight=2785 randRolls=32 setFight=239475(extrap) pityRolls=6 setFight=22485 | cost8: firstRollFight=2785 randRolls=32 setFight=113553(extrap) pityRolls=6 setFight=4010 MISMATCH(replay 94 vs sim 84)
+
+## (b) late-game-250.spec.ts, tag [LATE250], seeds 1-3 (b1) and 4-10 (b2); TOTAL 6 SUCCESS and 14 SUCCESS
+[LATE250] target L250, seeds 1,2,3, maxFights 600000
+[LATE250] no research  seed 3   reached=true peak=250 fights=7915 rebirths=0 gold=3476408 dps=692206 research=- ms=4245
+[LATE250] no research  seed 1   reached=true peak=250 fights=15532 rebirths=0 gold=5885729 dps=462627 research=- ms=3860
+[LATE250] no research  seed 2   reached=true peak=250 fights=34841 rebirths=0 gold=16607317 dps=860063 research=- ms=12231
+[LATE250] research on  seed 1   reached=true peak=250 fights=22274 rebirths=0 gold=18236509 dps=669456 research=100 ms=8496
+[LATE250] research on  seed 2   reached=true peak=250 fights=21168 rebirths=0 gold=16952854 dps=604794 research=100 ms=5294
+[LATE250] research on  seed 3   reached=true peak=250 fights=11887 rebirths=0 gold=6085390 dps=767594 research=100 ms=2892
+[LATE250] target L250, seeds 4,5,6,7,8,9,10, maxFights 600000
+[LATE250] no research  seed 7   reached=true peak=250 fights=14514 rebirths=0 gold=5610800 dps=697949 research=- ms=9756
+[LATE250] no research  seed 8   reached=true peak=250 fights=24633 rebirths=0 gold=10454572 dps=1019373 research=- ms=8818
+[LATE250] research on  seed 5   reached=true peak=250 fights=11743 rebirths=0 gold=5863234 dps=773124 research=100 ms=5943
+[LATE250] no research  seed 9   reached=true peak=250 fights=38890 rebirths=0 gold=17514645 dps=487009 research=- ms=19253
+[LATE250] no research  seed 10  reached=true peak=250 fights=13408 rebirths=0 gold=4981475 dps=759767 research=- ms=2625
+[LATE250] research on  seed 4   reached=true peak=250 fights=11005 rebirths=0 gold=4916976 dps=303044 research=100 ms=3381
+[LATE250] no research  seed 4   reached=true peak=250 fights=30714 rebirths=0 gold=12453514 dps=694098 research=- ms=13165
+[LATE250] research on  seed 10  reached=true peak=250 fights=12400 rebirths=0 gold=6656376 dps=991551 research=100 ms=7060
+[LATE250] research on  seed 7   reached=true peak=250 fights=22485 rebirths=0 gold=14736481 dps=593083 research=100 ms=13661
+[LATE250] research on  seed 6   reached=true peak=250 fights=17573 rebirths=0 gold=11525059 dps=795637 research=100 ms=8096
+[LATE250] no research  seed 6   reached=true peak=250 fights=13715 rebirths=0 gold=4932532 dps=822380 research=- ms=4492
+[LATE250] research on  seed 9   reached=true peak=250 fights=13804 rebirths=0 gold=9032988 dps=1161424 research=100 ms=5334
+[LATE250] research on  seed 8   reached=true peak=250 fights=16683 rebirths=0 gold=11530788 dps=750738 research=100 ms=7157
+[LATE250] no research  seed 5   reached=true peak=250 fights=27511 rebirths=0 gold=12398936 dps=630393 research=- ms=11514

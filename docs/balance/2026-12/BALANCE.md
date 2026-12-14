@@ -119,6 +119,11 @@ Reaching L150 takes median 3,431 fights in the sim (per run, rebirths add more),
 
 **Sim 2026-12 (partial, 16 of 40).** At target 150 research cannot change fights (it unlocks at 150): "both on" and "no research" have identical fights and gold on seeds 1-4 (2,584; 1,488; 5,533; 1,267). Final DPS "both on" vs "no research": seed 1 40,431 vs 39,091 (+3.4%); seed 2 72,022 vs 70,770 (+1.8%); seed 3 78,089 vs 73,483 (+6.3%); seed 4 17,146 vs 16,152 (+6.2%). So research adds a few percent of DPS at the moment it unlocks, which weakens "research does nothing" but only the target-250 run (run 2, fu-110) can say whether it pays back; 4 seeds are too few for a firm figure.
 
+**Re-sim 2026-12-14 (w75, after fu-290/291/292; late-game-250, seeds 1-10, rebirths 0 everywhere; log `resim-2026-12.log`).** Research now unlocks at 100 and spends from there. Before: no L250 data, only +1.8% to +6.3% final DPS at L150 (4 seeds). After, median of 10 seeds, research on vs no research:
+- Fights from a new character to L250: 15,244 vs 20,083 (24% fewer with research). Final DPS: 759,166 vs 696,024 (+9%).
+- By seed it is not uniform. Fights are lower with research on 6 of 10 seeds (2, 4, 5, 8, 9, 10; seed 9 went 38,890 -> 13,804) and higher on 4 (1, 3, 6, 7; seed 7 14,514 -> 22,485). Final DPS is higher with research on only 5 of 10 seeds (1, 3, 5, 9, 10); seed 4 is 303k vs 694k. The two runs part ways at level 100, so single seeds are noisy; only the medians are a signal.
+- Did the pick work? Partly. At the median research now pays (a quarter fewer fights, 9% more DPS) where at L150 it paid almost nothing, and no seed stalls. But the gain is a median effect, not a guarantee: 4 seeds are slower with it.
+
 ---
 
 ## (c) Set tokens: how many fights to afford a roll, and the pre-300 roll
@@ -153,6 +158,12 @@ Completing the first set by random rolls alone takes a median of 29 rolls (p10 2
 3. For the Ancient branch: do nothing before 300 (it cannot trigger). If the owner wants the branch to be reachable, allow Ancient rolls per completed set instead of requiring all 42 pieces; that is a rule change in `chooseSetRoll` and would make completed sets pay something after 300. Alternative at lower risk: leave as is and fix the copy in the sets page so it does not promise something visible before 300.
 
 **Sim must confirm.** The sim does not model set tokens or rolls (grep `sim-engine.ts` for `setTokens` finds nothing relevant). A new tiny spec (rolls over fights, seeds 1-10) is a later lane; until then the table above is the deliverable.
+
+**Re-sim 2026-12-14 (w75, after fu-290 roll 8 + pity; set-tokens spec, seeds 1-10, target L250; log `resim-2026-12.log`).** Before: calc only (random rolls median 29 to a full set; "pity turns 29 into 6-10"). After, medians over 10 seeds, fights to the first complete set ("extrap" = the run ended first, so the value is extrapolated from the token rate; two seeds, 1 and 2, could not be extrapolated at cost 15 and are counted as the slowest):
+- Random rolls: 22-32 rolls per run (about 28, matches the calc of 29). Cost 15: about 247,700 fights (extrap); cost 8: about 114,700 fights (extrap). So 8 halves the wait, but random rolls stay out of reach either way.
+- Pity (6 rolls, one set): cost 15: about 19,800 fights (7 of 10 seeds past the end of the run, extrap); cost 8: 3,758 fights (all 10 measured, range 1,960-6,320, none extrapolated). Cost 8 with pity is about 5 times faster than 15 with pity and about 30 times faster than 15 random.
+- Tokens come in at a median of 5.6 per 1,000 fights (3.8-8.5); a full run to L250 earns 84 tokens (94 on seeds 4, 7, 10, where the replay counted one more boss clear than the sim: flagged MISMATCH, does not change the cost 8 results). 6 pity rolls need 90 tokens at cost 15, so cost 15 only just completes a set by L250, while cost 8 needs 48.
+- Did the pick work? Yes. Pity is what fixes the roll route (6 rolls instead of 28), and cost 8 brings the first set to roughly the first quarter of a L250 run (about 3,800 of about 15,000 fights) instead of the very end. The earlier calc guess "first set at about L300-350" was too pessimistic once pity is in.
 
 ---
 
@@ -202,6 +213,12 @@ Class parity (`SIMULATION.md:296-302`, after the 2026-10-14 retune) walls: warri
 - Risk policy: Balanced is fastest (272 fights, 87% win); Safe 680, Reckless 760.
 - Note: the log was hand-transcribed from the Karma console (the shell guard refuses file redirection in lanes). Medians and seed lists are as printed.
 
+**Re-sim 2026-12-14 (w75, after fu-290/291/292; balance report, seeds 1-5; full output in `resim-2026-12.log`).** Run 3 above is the "before".
+- Class walls (median, Balanced, rank 0), run 3 -> now: warrior 100 -> 75 (per seed 100/125/75/25/25), rogue 75 -> 75, mage 75 -> 75. Fights to L60: warrior 306 -> 248, rogue 319 -> 319, mage 222 -> 222. So the Warrior +10% below 50 made the warrior faster to L60 (-19%), but its wall did not rise; it fell to the same 75 as the others. The warrior is no longer the odd class: all three are at 75, and the warrior is mid-range on fights to L60 (mage 222 < warrior 248 < rogue 319).
+- Outliers: seeds 4 and 5 are slow for the warrior (2,794 and 2,244 fights to L60 against about 200 on seeds 1-3, wall 25 on both). Mage seed 1 (2,328) and rogue seed 4 (779) are slow too, so it is a seed effect, not a class one. The medians hide it.
+- Reforge walls by rank, run 3 -> now: rank 0 100 -> 75; rank 1 100 -> 150; rank 2 175 -> 175; rank 3 175 -> 175; rank 4 175 -> 200; rank 5 200 -> 225. To-old-wall (target 60%): rank 1 54% -> 47%, rank 2 67% -> 43%, rank 3 87% -> 81%, rank 4 59% -> 96%, rank 5 93% -> 84%. Ranks 1-2 are now under target (faster than asked), ranks 3-5 are over; rank 4 got worse (96%), which is the reverse of the earlier read that only rank 5 was a problem. Walls climb higher at every rank above 0.
+- Did the pick work? The warrior boost removed the "warrior walls first" gap and sped the warrior up, as predicted. It did not touch the reforge ranks 3-5, which stay over 60% (81-96%): that part of owner decision 10 is still open.
+
 ---
 
 ## Sim runs still to do
@@ -219,6 +236,8 @@ All run by the PM in the main session (background job writing to a file, not in 
 **Run 1 2026-12-07 (partial, 16 of 40; log `late-game-2026-12.log`).** 16 results: seeds 1, 2 all 4 variants; seeds 3, 4 "both on" and "no research". Not run: seed 3 "neither" (did not finish, disconnected at about 3.5 min twice), seed 4 "neither", seeds 3 and 4 "no smithing", seeds 5-10 all variants (24 in total). Findings are in the "Sim 2026-12 (partial)" lines under (a), (b), (d). The spec needs a seed/variant hook or a longer timeout.
 
 **Status 2026-12-07 (lane dc-3).** Run 1 partial (16 of 40), run 3 done (see (e), log `balance-2026-12.log`). The remaining 24 of run 1 are fu-109 (w26); runs 2, 4, 5 are board tasks fu-110, fu-109, fu-111 in w26. Run 2 needs a `LATE_TARGET = 250` spec copy in `src/app/simulation/`; run 4 is the weapon-first policy edit at `sim-engine.ts:576-590`, then runs 1 and 3 again; run 5 is the set-token spec. Items 2, 4, 5 are not done.
+
+**Status 2026-12-14 (lane fu-294).** Runs 2 (late-game to 250, under (b)), 3 (balance report, under (e)) and 5 (set tokens, under (c)) re-run on wave/w75 at b56eb91: done, results in the "Re-sim 2026-12-14" paragraphs and `resim-2026-12.log`. Runs 1 (late-game to 150) and 4 (weapon-first policy) are not part of this re-sim.
 
 ## Owner decisions
 
