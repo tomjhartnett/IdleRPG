@@ -216,6 +216,11 @@
       "id": "g-backlog-dec",
       "title": "Owner goal og_7beb7e9d: next work from the IdleRPG backlog (Dec 2026 breakdown: open docs items, audit leftovers, tech debt)",
       "status": "open"
+    },
+    {
+      "id": "g-prestige-floor",
+      "title": "Owner goal og_7c84af12: fastest-possible-time floor for the Prestige 200 unlock from the engine numbers, compared with the docs/SIMULATION.md sim",
+      "status": "open"
     }
   ],
   "waves": [
@@ -6065,7 +6070,7 @@
       "id": "fu-294", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Balance re-sim after the set, research and Warrior picks land; record the new numbers in BALANCE.md",
       "owns": ["docs/balance/2026-12/BALANCE.md", "docs/balance/2026-12/resim-2026-12.log", "docs/handoffs/fu-294.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292", "fu-298"],
+      "status": "done", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292", "fu-298"],
       "notes": "Approved dec_c26c3485 (w75, after w74). No quiet window (dec_f45a9ab2): normal heavy lane, foreground batches per section b, c, e. One sim run after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md. Docs only."
     },
     {
@@ -6382,6 +6387,20 @@
       "owns": ["(none)"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_98c834de, folded into fu-299 (host; its owns carry this task's files, handoff and shots). From the w74 walk MED (fu-290-walk-sets-roll-1366.png): 'Show in set' opens and briefly highlights the card."
+    },
+    {
+      "id": "fu-301", "waveId": "w75", "goalId": "g-prestige-floor",
+      "title": "Prestige 200 floor: compute the fastest possible fights and play time to reach level 200 from the engine's own numbers",
+      "owns": ["src/app/simulation/prestige-floor.spec.ts", "docs/balance/2026-12/prestige-200-floor.md", "docs/handoffs/fu-301.md"],
+      "status": "running", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_07fe26be (w75). og_7c84af12 part 1. Off-by-default report spec (BALANCE_REPORT=1, tag [FLOOR]) importing engine constants (XP curve, zone XP per fight, shortest fight, rested): perfect play, no losses, best zone. Doc lists every assumption. No game code change."
+    },
+    {
+      "id": "fu-302", "waveId": "w75", "goalId": "g-prestige-floor",
+      "title": "Prestige 200 floor vs the balance sim: compare the floor with the sim's actual time to level 200 and explain the gap",
+      "owns": ["docs/balance/2026-12/prestige-200-compare.md", "docs/SIMULATION.md", "docs/handoffs/fu-302.md"],
+      "status": "approved", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-301", "fu-294"],
+      "notes": "Approved dec_07fe26be (w75). og_7c84af12 part 2. One run of the existing late-game sim (seeds 1-10, fights/time to L200), no code change; compare with fu-301's floor, explain the gap; one pointer line in SIMULATION.md. Tuning ideas come back as proposals."
     }
   ]
 }
