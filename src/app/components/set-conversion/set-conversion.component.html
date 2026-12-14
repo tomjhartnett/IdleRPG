@@ -63,7 +63,7 @@
         <div class="sets-container">
           @for (set of getSets(); track trackById($index, set)) {
             @let collected = getCollectedPiecesCount(set.id);
-            <div class="set-section" [id]="'set-' + set.id">
+            <div class="set-section" [class.set-highlight]="highlightedSetId === set.id" [id]="'set-' + set.id">
               <!-- Set Header -->
               <div class="set-header set-toggle" [class.complete]="isSetComplete(set.id)" (click)="toggleSet(set.id)" (keydown.enter)="$event.target === $event.currentTarget && toggleSet(set.id)" (keydown.space)="$event.target === $event.currentTarget && $event.preventDefault(); $event.target === $event.currentTarget && toggleSet(set.id)" tabindex="0" role="button" [attr.aria-expanded]="isExpanded(set.id)">
                 <div class="set-title-row">

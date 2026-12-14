@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { SetConversionComponent } from './set-conversion.component';
 import { PlayerManagementService } from '../../services/player-management.service';
 import { ItemGeneratorService } from '../../services/item-generator.service';
@@ -173,6 +173,19 @@ describe('SetConversionComponent', () => {
       component.jumpToSet('basic_warrior');
       expect(component.isExpanded('basic_warrior')).toBeTrue();
     });
+
+    it('highlights the jumped set card for 1.5 s then clears it', fakeAsync(() => {
+      component.jumpToSet('berserker_rage');
+      fixture.detectChanges();
+      const card = (fixture.nativeElement as HTMLElement).querySelector('#set-berserker_rage')!;
+      expect(card).not.toBeNull();
+      expect(component.highlightedSetId).toBe('berserker_rage');
+      expect(card.classList).toContain('set-highlight');
+      tick(1500);
+      fixture.detectChanges();
+      expect(component.highlightedSetId).toBeNull();
+      expect(card.classList).not.toContain('set-highlight');
+    }));
   });
 
   describe('OnPush refresh', () => {
