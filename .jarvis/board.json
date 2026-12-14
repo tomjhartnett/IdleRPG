@@ -6485,15 +6485,15 @@
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Sets page sticky bar: show only one Roll button at a time, and no cut-off toolbar sliver when scrolled at 1920 (w78 walk MEDs)",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/audit/2026-12/shots/fu-310-*", "docs/audit/2026-12/shots/fu-311-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_214d893f (w79). Host for fu-311 (dec_17efbaf6), branch w79/fu-310. Before/after shots 1366 + 1920; flow walk + critique. Keep set-conversion CSS under the 8 kB budget (prod ng build)."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_214d893f (w79). Host for fu-311 (dec_17efbaf6), branch w79/fu-310, merged c8858e6. Scroll-driven Roll again + toolbar fade. Prod build EXIT 0 no budget line; set-conversion 22/22; lint pass."
     },
     {
       "id": "fu-311", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w78 review: test that Roll again rolls and is disabled when tokens are short; simplify the roll-line :has() rules (rev_ff55445bcc24-1, -2)",
       "owns": ["docs/handoffs/fu-311.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_17efbaf6, folded into fu-310 (host owns the spec, CSS and this handoff). Same look and behaviour after the CSS rewrite; before/after shots prove it."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_17efbaf6, folded into fu-310 (host owns the spec, CSS and this handoff); merged c8858e6. Two Roll again specs (bites proven); plainer roll-line CSS, same look per before/after shots."
     },
     {
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",
