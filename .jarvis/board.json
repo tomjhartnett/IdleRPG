@@ -6471,9 +6471,9 @@
     {
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",
       "title": "Sets page polish from the w76/w77 walks: keep a Roll button in reach while How it works is open, and fill the empty space beside a tall open card at 1920",
-      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "docs/handoffs/fu-308.md", "docs/audit/2026-12/shots/fu-308-*"],
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-308.md", "docs/audit/2026-12/shots/fu-308-*"],
       "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_bfbb1b56 (w78). From w77 walk MED (fu-307-walk-helpopen-scroll-1366.png) and w76 walk MED (fu-304-walk-roll3-05s-1920.png). Card order must not change. Shots 1366 + 1920; walk + UI/UX critique, walk docs off the gated tip."
+      "notes": "Approved dec_bfbb1b56 (w78). From w77 walk MED (fu-307-walk-helpopen-scroll-1366.png) and w76 walk MED (fu-304-walk-roll3-05s-1920.png). Card order must not change. Shots 1366 + 1920; walk + UI/UX critique, walk docs off the gated tip. Spec added to owns dec_36a567fe (sticky assertion to .roll-line + Roll again check)."
     },
     {
       "id": "fu-309", "waveId": "w78", "goalId": "g-backlog-dec",
