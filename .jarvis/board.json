@@ -694,6 +694,12 @@
       "status": "running"
     },
     {
+      "id": "w77",
+      "goalId": "g-backlog-dec",
+      "index": 78,
+      "status": "running"
+    },
+    {
       "id": "w78",
       "goalId": "g-backlog-dec",
       "index": 79,
@@ -6448,6 +6454,20 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
       "notes": "Branch w76/fu-304-walk (f68b145) is parked, kept and not merged. It holds the w76 flow walk + UI/UX critique (docs/handoffs/fu-304.md \"## w76 walk\") and shots fu-304-walk-*. HIGH (help covers opened card) -> fu-307 in w77. Deleting it needs the owner."
+    },
+    {
+      "id": "fu-306", "waveId": "w77", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w76 review: a test for the Sets page card order and the 1366 fit (rev_43ada010f3f1-3)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-306.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_f075ed90 (w77). Review finding rev_43ada010f3f1-3 / rev_165f8bfc92ad-1: card order and 1366 fit proved only by shots."
+    },
+    {
+      "id": "fu-307", "waveId": "w77", "goalId": "g-backlog-dec",
+      "title": "Sets page: keep the open How it works panel from covering the set cards (stick only the one-line toolbar), keep the roll result in view, shorter missing-tile label",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "docs/handoffs/fu-307.md", "docs/audit/2026-12/shots/fu-307-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_03891fe1 (w77). From the w76 walk HIGH + MED 1, MED 3 (fu-304-walk-roll1-05s-1366.png). Before/after shots 1366 + 1920; walk + UI/UX critique on the merge card."
     }
   ]
 }
