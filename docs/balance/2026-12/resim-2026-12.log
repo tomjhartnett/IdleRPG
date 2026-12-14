@@ -1,0 +1,12 @@
+## (e) balance-report batch 0 (seeds 1-5, PARTIAL: only the tail of the output was captured; the class-parity and reforge tables were lost)
+PROGRESSION - target level 60, auto mode on
+seed 1  peak L60 fights 192  win 87.0% rebirths 0 gold 16739  dps 2592
+seed 2  peak L60 fights 248  win 88.7% rebirths 0 gold 20803  dps 1175
+seed 3  peak L60 fights 228  win 86.0% rebirths 0 gold 19864  dps 1515
+seed 4  peak L60 fights 2794 win 75.4% rebirths 0 gold 116645 dps 1952
+seed 5  peak L60 fights 2244 win 74.6% rebirths 0 gold 97925  dps 1860
+reached target: 5/5, median peak level 60, median rebirths 0, median fights 248
+(spec run 7 of 7 SUCCESS, about 3 min wall)
+
+## Not run: (b) late-game-250 (seeds 1-10), (c) set-tokens (seeds 1-10), (e) re-run capturing the full [BALANCE] output.
+Reason: heavy queue hold (desktop lag) on the re-run of (e).
