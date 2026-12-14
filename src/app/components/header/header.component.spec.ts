@@ -157,6 +157,22 @@ describe('HeaderComponent', () => {
       expect(btn().classList).toContain('flash');
     });
 
+    it('sets the Bestiary flash on its first unlock and clears it on visit', () => {
+      expect(component.bestiaryAlert).toBeFalse();
+      (playerService as any).unlock$.next('bestiary');
+      expect(component.bestiaryAlert).toBeTrue();
+      // the game sets the unlock flag with the unlock$ event; a locked page falls back to home
+      Object.defineProperty(playerService, 'bestiaryUnlocked', { get: () => true, configurable: true });
+      component.setPage('bestiary');
+      expect(component.bestiaryAlert).toBeFalse();
+    });
+
+    it('does not flash Bestiary for a save that already had it unlocked', () => {
+      Object.defineProperty(playerService, 'bestiaryUnlocked', { get: () => true, configurable: true });
+      host.detectChanges();
+      expect(component.bestiaryAlert).toBeFalse();
+    });
+
     it('flashes Relics on ascension', () => {
       const btn = () => host.nativeElement.querySelector('button[aria-label="Relics"]');
       expect(btn().classList).not.toContain('flash');

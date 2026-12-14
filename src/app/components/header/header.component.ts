@@ -25,6 +25,7 @@ export class HeaderComponent implements OnInit, OnDestroy, DoCheck {
   smithingAlert = false;
   relicAlert    = false;
   prestigeAlert = false;
+  bestiaryAlert = false;
   currentPage: string = 'home';
   private subs = new Subscription();
 
@@ -129,6 +130,7 @@ export class HeaderComponent implements OnInit, OnDestroy, DoCheck {
         if (page === 'smithing') this.smithingAlert = true;
         if (page === 'relics')   this.relicAlert    = true;
         if (page === 'prestige') this.prestigeAlert = true;
+        if (page === 'bestiary') this.bestiaryAlert = true;
         this.cdr.markForCheck();
       })
     );
@@ -213,6 +215,7 @@ export class HeaderComponent implements OnInit, OnDestroy, DoCheck {
     if (page === 'smithing') this.smithingAlert = false;
     if (page === 'relics')   this.relicAlert    = false;
     if (page === 'prestige') this.prestigeAlert = false;
+    if (page === 'bestiary') this.bestiaryAlert = false;
     return page;
   }
 
