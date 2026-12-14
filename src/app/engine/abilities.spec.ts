@@ -4,6 +4,7 @@ import { abilitiesForClass, abilityRank, buildAbilitySpecs, CLASS_ABILITY_IDS, p
 import { Player } from '../models/entity.model';
 import { InventorySet } from '../models/inventory-set.model';
 import { PlayerManagementService } from '../services/player-management.service';
+import { FeatureUnlockService } from '../services/feature-unlock.service';
 import { GameEvent, GameEventsService } from '../services/game-events.service';
 import { withSeededRandom } from '../utils/combat-math';
 
@@ -176,6 +177,11 @@ describe('Class abilities (D7)', () => {
     it('leaves the Rogue and the Mage without a physical damage bonus', () => {
       expect(passiveBonuses('rogue', noRank, SKILLS_UNLOCK_LEVEL - 1).physicalDamagePercent).toBe(0);
       expect(passiveBonuses('mage', noRank, SKILLS_UNLOCK_LEVEL - 1).physicalDamagePercent).toBe(0);
+    });
+
+    // Review rev_6a0c79668a74-1: the engine copy of the Skills unlock level must not drift from the service.
+    it('keeps SKILLS_UNLOCK_LEVEL equal to the Skills unlock level in FeatureUnlockService', () => {
+      expect(SKILLS_UNLOCK_LEVEL).toBe(TestBed.inject(FeatureUnlockService).getUnlockLevel('skills'));
     });
   });
 
