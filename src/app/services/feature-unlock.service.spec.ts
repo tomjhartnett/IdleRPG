@@ -79,7 +79,7 @@ describe('FeatureUnlockService', () => {
   });
 
   it('round-trips save data', () => {
-    service.checkAndUnlock(100);
+    service.checkAndUnlock(99);
     const saveData = service.getSaveData();
     const other = new FeatureUnlockService();
     other.loadSaveData(saveData);
