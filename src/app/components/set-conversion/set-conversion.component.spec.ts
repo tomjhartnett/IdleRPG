@@ -227,6 +227,48 @@ describe('SetConversionComponent', () => {
     });
   });
 
+  describe('sets page layout', () => {
+    const order = (el: HTMLElement) => Array.from(el.querySelectorAll('.set-section')).map(s => s.id);
+
+    it('keeps the card order when a card is opened, jumped to, or all are expanded', fakeAsync(() => {
+      const el: HTMLElement = fixture.nativeElement;
+      const ids = component.getSets().map(s => 'set-' + s.id);
+      expect(ids.length).toBeGreaterThan(2);
+      expect(ids).toContain('set-berserker_rage');
+      expect(order(el)).toEqual(ids);
+      component.toggleSet('berserker_rage');
+      fixture.detectChanges();
+      expect(order(el)).toEqual(ids);
+      component.jumpToSet('basic_warrior');
+      fixture.detectChanges();
+      expect(order(el)).toEqual(ids);
+      component.expandAll();
+      fixture.detectChanges();
+      expect(order(el)).toEqual(ids);
+      tick(1500);
+    }));
+
+    it('an open card fits a 1366x768 laptop: 6 piece columns and under 700 px tall', () => {
+      const w = window.innerWidth;
+      if (w >= 1800) { pending('Karma window is 1800 or wider, so the max-width 1799px rules do not apply'); return; }
+      const hostFixture = TestBed.createComponent(StaleCheckHostComponent);
+      const host: HTMLElement = hostFixture.nativeElement;
+      document.body.appendChild(host);
+      // 1366 sets column is about 790 px wide (2 cards of about 385 px); below 1100 the window gives one column.
+      host.style.width = (w >= 1100 ? 790 : 385) + 'px';
+      hostFixture.detectChanges();
+      const comp = hostFixture.debugElement.children[0].componentInstance as SetConversionComponent;
+      comp.toggleSet('berserker_rage');
+      hostFixture.detectChanges();
+      const card = host.querySelector('#set-berserker_rage') as HTMLElement;
+      const grid = card.querySelector('.pieces-grid') as HTMLElement;
+      expect(grid).not.toBeNull();
+      expect(getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length).toBe(6);
+      expect(card.getBoundingClientRect().height).toBeLessThan(700);
+      host.remove();
+    });
+  });
+
   describe('keyboard on set headers', () => {
     ['Enter', ' '].forEach(key => {
       it((key === ' ' ? 'Space' : key) + ' on a set header toggles it', () => {
