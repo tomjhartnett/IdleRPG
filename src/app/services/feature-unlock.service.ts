@@ -47,7 +47,7 @@ export class FeatureUnlockService implements OnDestroy {
     { feature: 'relics', level: 25, name: 'Relics', description: 'Powerful passive bonuses', icon: 'auto_awesome', location: 'new icon in the header' },
     { feature: 'skills', level: 50, name: 'Skills', description: 'Your class abilities awaken', icon: 'psychology', location: 'new icon in the header' },
     { feature: 'smithing', level: 50, name: 'Smithing', description: 'Upgrade your gear!', icon: 'construction', location: 'new icon in the header' },
-    { feature: 'research', level: 150, name: 'Research', description: 'Permanent upgrades', icon: 'science', location: 'new icon in the header' },
+    { feature: 'research', level: 100, name: 'Research', description: 'Permanent upgrades', icon: 'science', location: 'new icon in the header' },
     { feature: 'prestige', level: 200, name: 'Prestige', description: 'Ultimate power awaits!', icon: 'stars', location: 'new icon in the header' },
     { feature: 'setMastery', level: 300, name: 'Set Mastery', description: 'Master your sets and find Ancient pieces', icon: 'diamond', location: 'Sets page' },
     { feature: 'awakening', level: 350, name: 'Relic Awakening', description: 'Awaken your relics', icon: 'wb_twilight', location: 'Relics page' },

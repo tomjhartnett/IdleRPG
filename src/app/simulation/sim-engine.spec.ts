@@ -225,7 +225,7 @@ describe('SimulationEngine', () => {
       });
     });
 
-    it('banks research credits until research unlocks at 150 (nothing to spend in a short run)', () => {
+    it('banks research credits until research unlocks at 100 (nothing to spend in a short run)', () => {
       runAll({ spendResearch: true }).forEach(r => {
         const bought = Object.values(r.researchLevels).reduce((a, b) => a + b, 0);
         expect(r.researchCreditsEarned).toBeGreaterThan(0);
