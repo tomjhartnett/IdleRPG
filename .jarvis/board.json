@@ -6333,6 +6333,27 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
       "notes": "Branch w50/fu-207-walk is parked, kept and not merged (walk docs stay off the gated tip). It holds only the w50 flow walk + expert UI/UX critique (docs/handoffs/fu-207-walk.md) and shots docs/audit/2026-12/shots/fu-207-walk-*. Deleting it needs the owner."
+    },
+    {
+      "id": "w73-all-check", "waveId": "w73", "goalId": "g-backlog-dec",
+      "title": "Scratch check branch check/w73-all (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 1, "gated": false,
+      "notes": "Branch check/w73-all (a442bb7) is parked, kept and not merged: scratch merge of wave/w73 + the six w73 lanes, used for the combined spec run (416 SUCCESS), lint and the six bites. Deleting it needs the owner."
+    },
+    {
+      "id": "w73-shots-check", "waveId": "w73", "goalId": "g-backlog-dec",
+      "title": "Scratch shots branch check/w73-shots (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 1, "gated": false,
+      "notes": "Branch check/w73-shots (826b3a2) is parked, kept and not merged: wave/w73 + fu-287, fu-288, fu-289-r3, fu-293, used only to build the after bundle for the w73 before/after shots. Deleting it needs the owner."
+    },
+    {
+      "id": "w73-walk", "waveId": "w73", "goalId": "g-backlog-dec",
+      "title": "Walk branch w73/fu-287-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w73/fu-287-walk (9a6b635) is parked, kept and not merged (walk docs stay off the gated tip). It holds only the w73 flow walk + expert UI/UX critique (docs/handoffs/fu-287.md \"## w73 walk\") and shots docs/audit/2026-12/shots/fu-287-walk-*. Deleting it needs the owner."
     }
   ]
 }
