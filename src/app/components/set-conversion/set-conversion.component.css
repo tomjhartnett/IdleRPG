@@ -288,7 +288,8 @@
 
 /* fu-304: DOM order stays put (no dense packing); at laptop widths the open card uses compact tiles so it fits 1366x768 */
 .sets-container { grid-auto-flow: row; }
-@media (max-width: 1799px) {
+/* fu-308: also at 1800px+ (3 columns, cards about as wide as at 1366): a tall open card was leaving blank grid row beside it; compact tiles halve its height and keep DOM/row order */
+@media all {
   .pieces-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 4px; margin-bottom: 4px; }
   .set-header p { margin-bottom: 2px; }
   .mastery-row { gap: 6px; font-size: 0.75rem; margin-bottom: 2px; }
