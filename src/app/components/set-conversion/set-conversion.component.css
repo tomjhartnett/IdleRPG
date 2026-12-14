@@ -10,7 +10,10 @@
 
 .sets-sticky { position: sticky; top: 0; z-index: 5; }
 .sets-sticky:has(.help-box[open]) { display: contents; }
-.sets-sticky:has(.help-box[open]) .roll-result { position: sticky; top: 0; z-index: 5; background: var(--bg-secondary); }
+.sets-sticky:has(.help-box[open]) .roll-result { position: sticky; top: 0; z-index: 5; }
+/* w77 walk HIGH: the roll line is opaque and joins the toolbar as one bar, so cards never show through it */
+.sets-sticky .sets-toolbar:has(+ .roll-result) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.sets-sticky .roll-result { padding: 4px 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 0 0 var(--border-radius) var(--border-radius); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); }
 .sets-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 8px; margin-bottom: var(--spacing-sm); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--border-radius); }
 .sets-toolbar .tb-spacer { flex: 1 1 0; }
 .sets-toolbar .help-box { position: relative; background: none; border: 0; padding: 0; margin: 0; }
