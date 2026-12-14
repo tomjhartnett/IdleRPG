@@ -6503,6 +6503,13 @@
       "notes": "Approved dec_4b81cf42, folded into fu-310 round 2 (w79/fu-310-r2, merged 7549d4c; host owns spec + fu-310.md + this handoff). Review rev_44d9eaa6dd20-1 (no spec for view-timeline Roll again/fade), -2 (stale NOT RUN notes in fu-310.md)."
     },
     {
+      "id": "fu-314", "waveId": "w80", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w79 review: make the scrolled Roll again spec fail without the animation, and drop stale NOT RUN notes from the fu-311 handoff (2 minor findings)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-311.md", "docs/handoffs/fu-314.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 20, "gated": false,
+      "notes": "Review rev_ea61dd927985-1 (fu-311.md stale NOT RUN notes) and -2 (scrolled spec passes without the animation). Overlaps fu-313 owns (spec): fold or order after it."
+    },
+    {
       "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Sets roll line polish from the w79 walk: no wrapping with long piece names at 1366, say why Roll again is disabled, smoother crossfade",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-313.md", "docs/audit/2026-12/shots/fu-313-*"],
