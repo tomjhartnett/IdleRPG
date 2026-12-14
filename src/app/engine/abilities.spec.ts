@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { AbilitySpec, FightEngine, FightEvent } from './fight-engine';
-import { abilitiesForClass, abilityRank, buildAbilitySpecs, CLASS_ABILITY_IDS } from './abilities';
+import { abilitiesForClass, abilityRank, buildAbilitySpecs, CLASS_ABILITY_IDS, passiveBonuses, SKILLS_UNLOCK_LEVEL } from './abilities';
 import { Player } from '../models/entity.model';
 import { InventorySet } from '../models/inventory-set.model';
 import { PlayerManagementService } from '../services/player-management.service';
@@ -160,6 +160,22 @@ describe('Class abilities (D7)', () => {
         return JSON.stringify(e.runToEnd());
       });
       expect(run()).toBe(run());
+    });
+  });
+
+  describe('Warrior early wall (fu-292)', () => {
+    const noRank = () => 0;
+
+    it('gives the Warrior +10% physical damage below the Skills unlock level only', () => {
+      expect(passiveBonuses('warrior', noRank, SKILLS_UNLOCK_LEVEL - 1).physicalDamagePercent).toBeCloseTo(0.10, 10);
+      expect(passiveBonuses('warrior', noRank, 1).physicalDamagePercent).toBeCloseTo(0.10, 10);
+      expect(passiveBonuses('warrior', noRank, SKILLS_UNLOCK_LEVEL).physicalDamagePercent).toBe(0);
+      expect(passiveBonuses('warrior', noRank, 300).physicalDamagePercent).toBe(0);
+    });
+
+    it('leaves the Rogue and the Mage without a physical damage bonus', () => {
+      expect(passiveBonuses('rogue', noRank, SKILLS_UNLOCK_LEVEL - 1).physicalDamagePercent).toBe(0);
+      expect(passiveBonuses('mage', noRank, SKILLS_UNLOCK_LEVEL - 1).physicalDamagePercent).toBe(0);
     });
   });
 

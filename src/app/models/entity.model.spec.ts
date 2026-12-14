@@ -91,6 +91,14 @@ describe('Entity (via Player)', () => {
   });
 
   describe('percentDmgUp', () => {
+    // The fu-292 Warrior early bonus is exercised in its own spec below; pin it off here so these
+    // keep covering the strength maths alone.
+    beforeEach(() => {
+      spyOnProperty(player, 'classPassives', 'get').and.returnValue({
+        stats: {}, critChance: 0, dodgeChance: 0, critDamage: 0, maxManaPercent: 0, spellDamagePercent: 0, physicalDamagePercent: 0
+      });
+    });
+
     it('should be 10% per point of strength', () => {
       // Level 1 = 5 strength base = 0.5% dmg
       expect(player.percentDmgUp).toBe(0.5);
@@ -98,6 +106,7 @@ describe('Entity (via Player)', () => {
 
     it('should scale with strength', () => {
       const p10 = new Player(inventorySet, 10);
+      spyOnProperty(p10, 'classPassives', 'get').and.returnValue(player.classPassives);
       // 10 levels x the class Strength spread, 10 strength = 1% dmg
       expect(p10.strength).toBeGreaterThanOrEqual(p10.classSpread.strength * 10);
       expect(p10.percentDmgUp).toBe(p10.strength / 10);
@@ -109,6 +118,29 @@ describe('Entity (via Player)', () => {
       };
       // (5 + 100) / 10 = 10.5
       expect(player.percentDmgUp).toBe(10.5);
+    });
+
+    describe('Warrior early wall (fu-292)', () => {
+      const build = (level: number, classId: 'warrior' | 'rogue') => {
+        const p = new Player(new InventorySet([]), level);
+        p.classId = classId;
+        return p;
+      };
+
+      it('a level-49 Warrior hits 1.10x harder than its strength alone gives', () => {
+        const w = build(49, 'warrior');
+        const strengthOnly = w.strength / 10;
+        expect(w.percentDmgUp).toBeCloseTo(((1 + strengthOnly / 100) * 1.10 - 1) * 100, 8);
+        // Same weapon hit: the multiplier is 1.10x the strength-only multiplier.
+        expect((1 + w.percentDmgUp / 100) / (1 + strengthOnly / 100)).toBeCloseTo(1.10, 8);
+      });
+
+      it('a level-50 Warrior and a level-49 Rogue get no bonus', () => {
+        const w50 = build(50, 'warrior');
+        expect(w50.percentDmgUp).toBeCloseTo(w50.strength / 10, 8);
+        const r49 = build(49, 'rogue');
+        expect(r49.percentDmgUp).toBeCloseTo(r49.strength / 10, 8);
+      });
     });
   });
 

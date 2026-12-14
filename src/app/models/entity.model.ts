@@ -184,7 +184,17 @@ export class Player extends Entity {
 
   /** Class passives plus passive skills, as bonus channels. */
   get classPassives(): ClassPassiveBonuses {
-    return passiveBonuses(this.classId, id => this.skillRank(id));
+    return passiveBonuses(this.classId, id => this.skillRank(id), this.level);
+  }
+
+  /**
+   * Strength damage bonus (percent) with the class physical-damage passive folded in, so every
+   * weapon hit built from it (player-management attacks, the sim and the live fight) gets it.
+   */
+  override get percentDmgUp(): number {
+    const base = super.percentDmgUp;
+    const p = this.classPassives.physicalDamagePercent;
+    return p > 0 ? base + (100 + base) * p : base;
   }
 
   get totalArmor(): number {
