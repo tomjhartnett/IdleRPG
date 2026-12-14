@@ -6093,7 +6093,7 @@
       "id": "fu-298", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w74 review: set-token sim spec compares the new roll cost with itself (COSTS = [8, 8])",
       "owns": ["src/app/simulation/set-tokens.spec.ts", "docs/handoffs/fu-298.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 15, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 15, "gated": false,
       "notes": "Approved dec_95015882 (w75, before fu-294). Review rev_97b870de9959-1 (minor). Suggested: COSTS = [15, SET_ROLL_COST] so the sim keeps the old-vs-live pair; useful before fu-294's re-sim."
     },
     {
