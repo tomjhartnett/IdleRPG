@@ -71,6 +71,12 @@ describe('SetConversionComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('help line says the Ancient roll needs Set Mastery at its unlock level', () => {
+    const help: HTMLElement = fixture.nativeElement.querySelector('[data-testid="sets-help"]');
+    const text = help.textContent ?? '';
+    expect(text).toContain('Set Mastery (level ' + component.masteryUnlockLevel + ')');
+  });
+
   it('should list available sets', () => {
     const sets = component.getSets();
     expect(sets.length).toBeGreaterThan(0);
