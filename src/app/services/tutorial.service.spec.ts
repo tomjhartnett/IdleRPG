@@ -143,12 +143,12 @@ describe('TutorialService', () => {
     expect(seen()).toContain('boss-gate');
   });
 
-  it('research-unlock triggers from level 150 and navigates to research', () => {
+  it('research-unlock triggers from level 100 and navigates to research', () => {
     const pages: string[] = [];
     service.getPageNavigation().subscribe(p => pages.push(p));
-    service.checkAndTriggerTutorial(149);
+    service.checkAndTriggerTutorial(99);
     expect(seen()).not.toContain('research-unlock');
-    service.checkAndTriggerTutorial(150);
+    service.checkAndTriggerTutorial(100);
     expect(seen()).toContain('research-unlock');
     expect(pages).toContain('research');
     const t = service.getTutorialList().find(x => x.id === 'research-unlock')!;
@@ -157,7 +157,7 @@ describe('TutorialService', () => {
   });
 
   it('awakening-unlock triggers from level 350 and navigates to relics', () => {
-    // research-unlock (150) would otherwise be the active tutorial at 349
+    // research-unlock (100) would otherwise be the active tutorial at 349
     service.importProgress({ completedTutorials: ['research-unlock'] });
     const pages: string[] = [];
     service.getPageNavigation().subscribe(p => pages.push(p));

@@ -276,7 +276,7 @@ export class TutorialService implements OnDestroy {
     {
       id: 'research-unlock',
       name: 'Research Bank',
-      triggerLevel: 150,
+      triggerLevel: 100,
       skippable: true,
       steps: [
         {
