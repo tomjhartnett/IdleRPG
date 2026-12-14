@@ -10,13 +10,27 @@ console.log('Jasmine random seed: ' + jasmineSeed + ' (replay with JASMINE_SEED=
 const balanceReport = !!process.env.BALANCE_REPORT;
 const BALANCE_TIMEOUT_MS = 700000;
 
+// fu-309: every headless Chrome gets a fixed 1366x768 window and muted audio, so layout specs
+// never depend on the machine. The built-in ChromeHeadless launcher is wrapped to add the flags.
+const FIXED_WINDOW_FLAGS = ['--window-size=1366,768', '--mute-audio'];
+const chromeLauncher = require('karma-chrome-launcher');
+const BuiltInChromeHeadless = chromeLauncher['launcher:ChromeHeadless'][1];
+function FixedChromeHeadless(baseBrowserDecorator, args) {
+  const flags = [...(args.flags || [])];
+  FIXED_WINDOW_FLAGS.forEach((f) => { if (!flags.includes(f)) flags.push(f); });
+  BuiltInChromeHeadless.call(this, baseBrowserDecorator, { ...args, flags });
+}
+FixedChromeHeadless.prototype = BuiltInChromeHeadless.prototype;
+FixedChromeHeadless.$inject = ['baseBrowserDecorator', 'args'];
+
 module.exports = function (config) {
   config.set({
     basePath: '',
     frameworks: ['jasmine', '@angular-devkit/build-angular'],
     plugins: [
       require('karma-jasmine'),
-      require('karma-chrome-launcher'),
+      chromeLauncher,
+      { 'launcher:ChromeHeadless': ['type', FixedChromeHeadless] },
       require('karma-jasmine-html-reporter'),
       require('karma-coverage'),
       require('@angular-devkit/build-angular/plugins/karma')
@@ -55,9 +69,18 @@ module.exports = function (config) {
     reporters: ['progress', 'kjhtml'],
     port: 9876,
     colors: true,
-    logLevel: config.LOG_INFO,
+    logLevel: process.env.KARMA_DEBUG ? config.LOG_DEBUG : config.LOG_INFO,
     autoWatch: false,
-    browsers: ['ChromeHeadless'],
+    // fu-309: fixed 1366x768 window, audio muted. A custom launcher cannot reuse the name
+    // ChromeHeadless (its base lookup recurses), so the plugin above wraps the built-in one:
+    // the gate's `--browsers=ChromeHeadless` gets the same flags as ChromeHeadless1366.
+    customLaunchers: {
+      ChromeHeadless1366: {
+        base: 'ChromeHeadless',
+        flags: FIXED_WINDOW_FLAGS
+      }
+    },
+    browsers: ['ChromeHeadless1366'],
     singleRun: true,
     // Instrumented (--code-coverage) runs block the browser for long stretches (TEST-1)
     // fu-118: BALANCE_REPORT runs block the browser for one seed batch (up to ~560 s, inside the
