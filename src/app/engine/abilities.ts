@@ -67,6 +67,8 @@ export const TUNING = {
    * fights to 60); now its fights-to-60 spread matches the warrior's (median 271 vs 293, q75 387 vs 384).
    */
   rogueCrit: 5, rogueDodge: 16, warriorArmorPct: 0.05, mageManaPct: 0.25, mageSpellPct: 0.1,
+  /** fu-292 (owner pick inb_2d77f3de): Warrior early wall, +10% physical damage while below the Skills unlock level. */
+  warriorEarlyPhysicalPct: 0.10,
   /** Multiplies every manaCostPct (so a full pool affords about four casts). */
   costScale: 2.5,
   /** Mana regen per game second: spirit x this + level x regenPerLevel. */
@@ -155,6 +157,13 @@ export function manaRegenPerSecond(level: number, spirit: number): number {
   return Math.max(0, spirit) * TUNING.regenPerSpirit + Math.max(1, level) * TUNING.regenPerLevel;
 }
 
+/**
+ * The level the Skills feature unlocks at. Keep in step with the 'skills' entry in
+ * src/app/services/feature-unlock.service.ts:48 and BALANCE.md decision 9. Duplicated here because the
+ * engine cannot import an Angular service.
+ */
+export const SKILLS_UNLOCK_LEVEL = 50;
+
 export interface ClassPassiveBonuses {
   stats: Partial<Record<'Strength' | 'Intellect' | 'Armor', { flat: number; percent: number }>>;
   /** Percentage points added to crit and dodge chance. */
@@ -164,13 +173,16 @@ export interface ClassPassiveBonuses {
   critDamage: number;
   maxManaPercent: number;
   spellDamagePercent: number;
+  /** Multiplier on the player's weapon (physical) damage (0.10 = +10%). */
+  physicalDamagePercent: number;
 }
 
 /** Class passives (class.model) plus passive skills, as bonus channels. */
-export function passiveBonuses(classId: ClassId, rank: (id: string) => number): ClassPassiveBonuses {
-  const out: ClassPassiveBonuses = { stats: {}, critChance: 0, dodgeChance: 0, critDamage: 0, maxManaPercent: 0, spellDamagePercent: 0 };
+export function passiveBonuses(classId: ClassId, rank: (id: string) => number, level: number): ClassPassiveBonuses {
+  const out: ClassPassiveBonuses = { stats: {}, critChance: 0, dodgeChance: 0, critDamage: 0, maxManaPercent: 0, spellDamagePercent: 0, physicalDamagePercent: 0 };
   if (classId === 'warrior') {
     out.stats.Armor = { flat: 0, percent: TUNING.warriorArmorPct };
+    if (level < SKILLS_UNLOCK_LEVEL) out.physicalDamagePercent += TUNING.warriorEarlyPhysicalPct;
     const r = rank('masterful_strikes');
     if (r > 0) out.stats.Strength = { flat: 0, percent: at(TUNING.masterful_strikes.strPct, r) };
   } else if (classId === 'rogue') {

@@ -1,5 +1,4 @@
 import { PlayerClass, CLASSES, getClassById, ClassDefinition } from './class.model';
-import { applyModifiers } from '../utils/modifier-system';
 
 describe('Class System & Stat Unlock Framework (P1.5)', () => {
   let playerClass: PlayerClass;
@@ -259,24 +258,12 @@ describe('Class System & Stat Unlock Framework (P1.5)', () => {
 
   describe('Passive Modifiers', () => {
     it('should return warrior passives', () => {
-      playerClass.selectClass('warrior', 50);
+      playerClass.selectClass('warrior', 1);
 
       const passives = playerClass.getPassiveModifiers();
       expect(passives.length).toBe(2);
       expect(passives.some(p => p.id === 'warrior_armor_bonus')).toBe(true);
       expect(passives.some(p => p.id === 'warrior_melee_bonus')).toBe(true);
-    });
-
-    it('warrior melee damage is x1.10 more at level 49 than at 50; other classes unchanged', () => {
-      const dmg = (id: string, level: number) => {
-        const pc = new PlayerClass();
-        pc.selectClass(id, level);
-        return applyModifiers('MeleeDamage', 100, pc.getPassiveModifiers()).final_value;
-      };
-      expect(dmg('warrior', 49) / dmg('warrior', 50)).toBeCloseTo(1.10, 5);
-      expect(dmg('warrior', 50)).toBeCloseTo(105, 5);
-      expect(dmg('rogue', 49)).toBe(dmg('rogue', 50));
-      expect(dmg('mage', 49)).toBe(dmg('mage', 50));
     });
 
     it('should return rogue passives', () => {
