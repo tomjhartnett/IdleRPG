@@ -6472,15 +6472,15 @@
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",
       "title": "Sets page polish from the w76/w77 walks: keep a Roll button in reach while How it works is open, and fill the empty space beside a tall open card at 1920",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-308.md", "docs/audit/2026-12/shots/fu-308-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_bfbb1b56 (w78). From w77 walk MED (fu-307-walk-helpopen-scroll-1366.png) and w76 walk MED (fu-304-walk-roll3-05s-1920.png). Card order must not change. Shots 1366 + 1920; walk + UI/UX critique, walk docs off the gated tip. Spec added to owns dec_36a567fe (sticky assertion to .roll-line + Roll again check)."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_bfbb1b56 (w78); spec owns dec_36a567fe. Merged 57921e0: Roll again in the sticky roll line while help is open; compact tiles at all widths (open card at 1920 387 px, was 676); order unchanged. Lint pass, 20/20, bite 1F."
     },
     {
       "id": "fu-309", "waveId": "w78", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w77 review: give the headless test browser a fixed 1366x768 window so the Sets layout tests never depend on the machine",
       "owns": ["karma.conf.js", "docs/handoffs/fu-309.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_ac991076 (w78). Review rev_30a21c560b79-1. Full spec suite on the new launcher in foreground batches; any spec needing a wider window goes to Jarvis, never widen the window."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_ac991076 (w78). Merged 22a6b27: built-in ChromeHeadless wrapped with --window-size=1366,768 --mute-audio (reaches the gate command). Full suite 1,796 SUCCESS in 6 batches; no window-dependent spec; lint pass."
     },
     {
       "id": "fu-306", "waveId": "w77", "goalId": "g-backlog-dec",
