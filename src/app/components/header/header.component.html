@@ -34,7 +34,7 @@
     </button>
 
     <!-- Character/Bestiary -->
-    <button  class="icon-buttons" [class.active]="currentPage === 'bestiary'" [class.locked]="!bestiaryUnlocked" [attr.aria-disabled]="!bestiaryUnlocked ? true : null" (click)="bestiaryUnlocked && setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
+    <button  class="icon-buttons" [class.active]="currentPage === 'bestiary'" [class.flash]="bestiaryAlert" [class.locked]="!bestiaryUnlocked" [attr.aria-disabled]="!bestiaryUnlocked ? true : null" (click)="bestiaryUnlocked && setPage('bestiary')" aria-label="Bestiary" title="Bestiary">
       <mat-icon>menu_book</mat-icon>
       <span class="nav-label">Bestiary</span>
       @if (!bestiaryUnlocked) {
