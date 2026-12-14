@@ -157,6 +157,20 @@ describe('HeaderComponent', () => {
       expect(btn().classList).toContain('flash');
     });
 
+    it('sets the Bestiary flash on its first unlock and clears it on visit', () => {
+      expect(component.bestiaryAlert).toBeFalse();
+      (playerService as any).unlock$.next('bestiary');
+      expect(component.bestiaryAlert).toBeTrue();
+      component.setPage('bestiary');
+      expect(component.bestiaryAlert).toBeFalse();
+    });
+
+    it('does not flash Bestiary for a save that already had it unlocked', () => {
+      (playerService as any).bestiaryUnlocked = true;
+      host.detectChanges();
+      expect(component.bestiaryAlert).toBeFalse();
+    });
+
     it('flashes Relics on ascension', () => {
       const btn = () => host.nativeElement.querySelector('button[aria-label="Relics"]');
       expect(btn().classList).not.toContain('flash');
