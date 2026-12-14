@@ -161,6 +161,8 @@ describe('HeaderComponent', () => {
       expect(component.bestiaryAlert).toBeFalse();
       (playerService as any).unlock$.next('bestiary');
       expect(component.bestiaryAlert).toBeTrue();
+      // the game sets the unlock flag with the unlock$ event; a locked page falls back to home
+      (playerService as any).bestiaryUnlocked = true;
       component.setPage('bestiary');
       expect(component.bestiaryAlert).toBeFalse();
     });
