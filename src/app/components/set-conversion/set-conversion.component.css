@@ -277,11 +277,17 @@
 /* fu-304: DOM order stays put (no dense packing); at laptop widths the open card uses compact tiles so it fits 1366x768 */
 .sets-container { grid-auto-flow: row; }
 @media (max-width: 1799px) {
-  .pieces-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; margin-top: 4px; }
+  .pieces-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 4px; margin-bottom: 4px; }
+  .set-header p { margin-bottom: 2px; }
+  .mastery-row { gap: 6px; font-size: 0.75rem; margin-bottom: 2px; }
+  .mastery-bar { flex-basis: 100px; }
+  .set-section { padding: 8px; }
+  .piece-slot { min-width: 0; }
+  .placeholder-icon { padding: 0 2px; font-size: 0.65rem; letter-spacing: 0; overflow: hidden; }
   .set-body-gap { margin-top: 6px; }
   .item-container { min-height: 0; padding: 2px; border-width: 2px; }
   .item-placeholder { padding: 2px; }
-  .placeholder-icon { height: 40px; min-width: 40px; font-size: 0.7rem; margin-bottom: 2px; }
+  .placeholder-icon { height: 32px; min-width: 0; font-size: 0.65rem; margin-bottom: 2px; }
   .item-placeholder .text-sm { font-size: 0.65rem; }
   .item-name { margin-top: 2px; font-size: 0.7rem; }
   .action-button, .action-button.mt-sm { margin-top: 2px; }
