@@ -28,6 +28,24 @@ export interface ClassDefinition {
 }
 
 /**
+ * Level at which the Skills feature unlocks. Keep equal to the 'skills' entry in
+ * feature-unlock.service.ts:48 (not imported: that service does not export it).
+ */
+export const SKILLS_UNLOCK_LEVEL = 50;
+
+/**
+ * Warrior early wall (balance 2026-12 decision 9, inb_2d77f3de): +10% base damage
+ * while the player is below SKILLS_UNLOCK_LEVEL; gone from that level on.
+ */
+export const WARRIOR_EARLY_DAMAGE: Modifier = {
+  id: 'warrior_early_damage',
+  source: 'Class:warrior',
+  tags: ['Passive', 'Melee', 'Physical'],
+  stat: 'MeleeDamage',
+  multiplicative: 1.10 // +10% melee damage until Skills unlock
+};
+
+/**
  * Available classes
  */
 export const CLASSES: ClassDefinition[] = [
@@ -148,6 +166,7 @@ export class PlayerClass {
   private selectedClass: ClassDefinition | null = null;
   private allocatedPoints: Map<string, number> = new Map();
   private unlockedStats: Set<string> = new Set();
+  private playerLevel = 1;
 
   /**
    * Select a class (only allowed at level 1)
@@ -195,6 +214,7 @@ export class PlayerClass {
    * Update unlocked stats based on level
    */
   updateUnlockedStats(playerLevel: number): void {
+    this.playerLevel = playerLevel;
     if (!this.selectedClass) return;
 
     this.unlockedStats.clear();
@@ -252,7 +272,11 @@ export class PlayerClass {
    */
   getPassiveModifiers(): Modifier[] {
     if (!this.selectedClass) return [];
-    return [...this.selectedClass.passives];
+    const mods = [...this.selectedClass.passives];
+    if (this.selectedClass.id === 'warrior' && this.playerLevel < SKILLS_UNLOCK_LEVEL) {
+      mods.push({ ...WARRIOR_EARLY_DAMAGE });
+    }
+    return mods;
   }
 
   /**
