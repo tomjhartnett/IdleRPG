@@ -6503,6 +6503,13 @@
       "notes": "Approved dec_4b81cf42, folded into fu-310 round 2 (branch w79/fu-310-r2; host owns spec + fu-310.md + this handoff). Review rev_44d9eaa6dd20-1 (no spec for view-timeline Roll again/fade), -2 (stale NOT RUN notes in fu-310.md)."
     },
     {
+      "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
+      "title": "Sets roll line polish from the w79 walk: no wrapping with long piece names at 1366, say why Roll again is disabled, smoother crossfade",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-313.md", "docs/audit/2026-12/shots/fu-313-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "notes": "w79 walk (w79/fu-310-walk 90db132) MED-1 long name wraps at 1366, MED-2 disabled Roll again gives no reason, LOW-1 crossfade overlap. Keep CSS under 8 kB; before/after shots 1366 + 1920."
+    },
+    {
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",
       "title": "Sets page polish from the w76/w77 walks: keep a Roll button in reach while How it works is open, and fill the empty space beside a tall open card at 1920",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-308.md", "docs/audit/2026-12/shots/fu-308-*"],
