@@ -160,6 +160,15 @@ describe('Prestige 200 floor sanity', () => {
     expect(r.bossFights).toBe(7); // 25, 50, ... 175
   });
 
+  it('pins hand-worked engine values the floor is built on', () => {
+    // rewards.ts:23-24: xpToNextLevelFor(L) = round(10 * L^1.4). L1: 10 * 1 = 10. L2: 10 * 2^1.4 = 26.39 -> 26.
+    expect(xpToNextLevelFor(1)).toBe(10);
+    expect(xpToNextLevelFor(2)).toBe(26);
+    // entity.model.ts:380-390: xpAwarded = level * rarityScale * 5. L10 Legendary: 10 * 16 * 5 = 800. L7 Common: 7 * 1 * 5 = 35.
+    expect(killXp(10, 'Legendary')).toBe(800);
+    expect(killXp(7, 'Common')).toBe(35);
+  });
+
   it('uses the real XP curve', () => {
     expect(xpToNextLevelFor(1)).toBeGreaterThan(0);
     expect(xpToNextLevelFor(100)).toBeGreaterThan(xpToNextLevelFor(50));
