@@ -17,6 +17,7 @@ The December balance study is in `docs/balance/2026-12/` (`BALANCE.md`; logs `la
 It found that the 0.3 in the 2026-10-14 reforge notes below is stale (the code has 0.6), that smithing cost is linear per rank
 (not exponential), and that the Research "no effect" reading came from a target of 150, the level where Research unlocks.
 Run 1 (late-game, 4 variants x seeds 1-10) has 16 of 40 results; the rest are task fu-109.
+Prestige 200 floor: `docs/balance/2026-12/prestige-200-floor.md`; compared with the sim: `docs/balance/2026-12/prestige-200-compare.md`.
 
 `src/app/simulation/late-game.spec.ts` takes two optional env options, passed through `karma.conf.js` as `--late-seeds` and
 `--late-variants`. Unset means all seeds and all variants:
