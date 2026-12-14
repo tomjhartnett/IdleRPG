@@ -6392,14 +6392,14 @@
       "id": "fu-301", "waveId": "w75", "goalId": "g-prestige-floor",
       "title": "Prestige 200 floor: compute the fastest possible fights and play time to reach level 200 from the engine's own numbers",
       "owns": ["src/app/simulation/prestige-floor.spec.ts", "docs/balance/2026-12/prestige-200-floor.md", "docs/handoffs/fu-301.md"],
-      "status": "running", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 45, "gated": false,
+      "status": "done", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_07fe26be (w75). og_7c84af12 part 1. Off-by-default report spec (BALANCE_REPORT=1, tag [FLOOR]) importing engine constants (XP curve, zone XP per fight, shortest fight, rested): perfect play, no losses, best zone. Doc lists every assumption. No game code change."
     },
     {
       "id": "fu-302", "waveId": "w75", "goalId": "g-prestige-floor",
       "title": "Prestige 200 floor vs the balance sim: compare the floor with the sim's actual time to level 200 and explain the gap",
       "owns": ["docs/balance/2026-12/prestige-200-compare.md", "docs/SIMULATION.md", "docs/handoffs/fu-302.md"],
-      "status": "approved", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-301", "fu-294"],
+      "status": "running", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-301", "fu-294"],
       "notes": "Approved dec_07fe26be (w75). og_7c84af12 part 2. One run of the existing late-game sim (seeds 1-10, fights/time to L200), no code change; compare with fu-301's floor, explain the gap; one pointer line in SIMULATION.md. Tuning ideas come back as proposals."
     }
   ]
