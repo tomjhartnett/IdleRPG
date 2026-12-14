@@ -6090,6 +6090,13 @@
       "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start."
     },
     {
+      "id": "fu-298", "waveId": "w75", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w74 review: set-token sim spec compares the new roll cost with itself (COSTS = [8, 8])",
+      "owns": ["src/app/simulation/set-tokens.spec.ts", "docs/handoffs/fu-298.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 15, "gated": false,
+      "notes": "Review rev_97b870de9959-1 (minor). Suggested: COSTS = [15, SET_ROLL_COST] so the sim keeps the old-vs-live pair; useful before fu-294's re-sim."
+    },
+    {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
       "title": "Save pipeline: log the errors the save and load code swallows today",
       "owns": ["src/app/services/save-load.service.ts", "src/app/services/save-load.service.spec.ts", "src/app/services/game-save.service.ts", "src/app/services/game-save.service.spec.ts", "docs/handoffs/fu-247.md"],
