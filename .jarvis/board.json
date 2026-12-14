@@ -6485,8 +6485,8 @@
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Sets page sticky bar: show only one Roll button at a time, and no cut-off toolbar sliver when scrolled at 1920 (w78 walk MEDs)",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/handoffs/fu-312.md", "docs/audit/2026-12/shots/fu-310-*", "docs/audit/2026-12/shots/fu-311-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_214d893f (w79). Host for fu-311 (dec_17efbaf6), merged c8858e6 (prod build no budget line, 22/22, lint pass). Round 2 hosts fu-312 (dec_4b81cf42): branch w79/fu-310-r2."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_214d893f (w79). Host for fu-311 (dec_17efbaf6), merged c8858e6 (prod build no budget line, 22/22, lint pass). Round 2 hosts fu-312 (dec_4b81cf42), merged 7549d4c (24/24, bite). Walk parked w79/fu-310-walk 90db132."
     },
     {
       "id": "fu-311", "waveId": "w79", "goalId": "g-backlog-dec",
@@ -6499,8 +6499,8 @@
       "id": "fu-312", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w79 review: a spec for the scroll-driven Roll again / toolbar fade, and tidy the fu-310 handoff (2 minor findings)",
       "owns": ["docs/handoffs/fu-312.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_4b81cf42, folded into fu-310 round 2 (branch w79/fu-310-r2; host owns spec + fu-310.md + this handoff). Review rev_44d9eaa6dd20-1 (no spec for view-timeline Roll again/fade), -2 (stale NOT RUN notes in fu-310.md)."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_4b81cf42, folded into fu-310 round 2 (w79/fu-310-r2, merged 7549d4c; host owns spec + fu-310.md + this handoff). Review rev_44d9eaa6dd20-1 (no spec for view-timeline Roll again/fade), -2 (stale NOT RUN notes in fu-310.md)."
     },
     {
       "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
