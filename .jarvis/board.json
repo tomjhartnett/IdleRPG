@@ -6101,6 +6101,13 @@
       "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start. Moved w75 -> w76 (planned) after review rev_035344f8e508-1 read it as w75 work."
     },
     {
+      "id": "fu-303", "waveId": "w76", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w75 review: late-game sim samples on every run; Sets two-column help has no spec",
+      "owns": ["src/app/simulation/late-game-250.spec.ts", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-303.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 20, "gated": false,
+      "notes": "Review rev_035344f8e508-2 (sampleEveryFights 25 on every run; only the report needs it) and -3 (two-column help proved only by shots)."
+    },
+    {
       "id": "fu-298", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w74 review: set-token sim spec compares the new roll cost with itself (COSTS = [8, 8])",
       "owns": ["src/app/simulation/set-tokens.spec.ts", "docs/handoffs/fu-298.md"],
