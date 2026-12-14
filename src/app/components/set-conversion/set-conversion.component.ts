@@ -45,6 +45,7 @@ export class SetConversionComponent implements OnInit, OnDestroy, DoCheck {
 
   ngOnDestroy(): void {
     this.refreshSub?.unsubscribe();
+    if (this.highlightTimer) clearTimeout(this.highlightTimer);
   }
 
   ngDoCheck(): void {
