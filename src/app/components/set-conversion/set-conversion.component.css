@@ -283,11 +283,10 @@
   .mastery-bar { flex-basis: 100px; }
   .set-section { padding: 8px; }
   .piece-slot { min-width: 0; }
-  .placeholder-icon { padding: 0 2px; font-size: 0.65rem; letter-spacing: 0; overflow: hidden; }
+  .placeholder-icon { height: 32px; min-width: 0; padding: 0 2px; margin-bottom: 2px; font-size: 0.65rem; letter-spacing: 0; overflow: hidden; }
   .set-body-gap { margin-top: 6px; }
   .item-container { min-height: 0; padding: 2px; border-width: 2px; }
   .item-placeholder { padding: 2px; }
-  .placeholder-icon { height: 32px; min-width: 0; font-size: 0.65rem; margin-bottom: 2px; }
   .item-placeholder .text-sm { font-size: 0.65rem; }
   .item-name { margin-top: 2px; font-size: 0.7rem; }
   .action-button, .action-button.mt-sm { margin-top: 2px; }
