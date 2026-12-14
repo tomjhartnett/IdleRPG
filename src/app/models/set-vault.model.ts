@@ -328,11 +328,11 @@ export function chooseSetRoll(
       list.push(u);
       missingBySet.set(u.setId, list);
     }
+    const slotCount = new Map(sets.map(s => [s.id, s.slots.length]));
     let best = 0;
     let bestIds: string[] = [];
     for (const [id, list] of missingBySet) {
-      const set = sets.find(x => x.id === id)!;
-      const ownedCount = set.slots.length - list.length;
+      const ownedCount = slotCount.get(id)! - list.length;
       if (ownedCount > best) { best = ownedCount; bestIds = [id]; }
       else if (ownedCount === best) bestIds.push(id);
     }
