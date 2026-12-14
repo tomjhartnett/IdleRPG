@@ -46,12 +46,20 @@ const lv = (v: number | null) => (v === null ? '-' : String(v));
     for (const seed of LATE_SEEDS) {
       it(`${label} seed ${seed} to L${LATE_TARGET}`, () => {
         const r: SimResult = runSimulation({
-          targetLevel: LATE_TARGET, maxFights: LATE_MAX_FIGHTS, sampleEveryFights: 0, seed, ...overrides
+          targetLevel: LATE_TARGET, maxFights: LATE_MAX_FIGHTS, sampleEveryFights: 25, seed, ...overrides
         });
         line(
           `${label.padEnd(12)} seed ${String(seed).padEnd(3)} reached=${r.reachedTarget} peak=${r.highestLevel} ` +
           `fights=${r.totalFights} rebirths=${r.rebirths} gold=${r.goldEarned} dps=${Math.round(r.finalStats.dps)} ` +
           `research=${lv(r.firstResearchLevel)} ms=${Math.round(r.computeMs)}`
+        );
+        const band = (a: number, b: number) =>
+          Object.entries(r.fightsAtLevel).reduce((n, [k, v]) => (+k >= a && +k <= b ? n + v : n), 0);
+        const at200 = r.samples.find(x => x.level >= 200);
+        line(
+          `${label.padEnd(12)} seed ${String(seed).padEnd(3)} L200 bands 1-49=${band(1, 49)} 50-99=${band(50, 99)} ` +
+          `100-149=${band(100, 149)} 150-199=${band(150, 199)} total=${band(1, 199)} ` +
+          `sec@L200=${at200 ? at200.timeSeconds : '-'} fight@L200=${at200 ? at200.fight : '-'}`
         );
         expect(r.highestLevel).toBeGreaterThan(0);
       }, 600_000);
