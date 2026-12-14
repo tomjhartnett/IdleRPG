@@ -709,6 +709,12 @@
       "id": "w79",
       "goalId": "g-backlog-dec",
       "index": 80,
+      "status": "running"
+    },
+    {
+      "id": "w80",
+      "goalId": "g-backlog-dec",
+      "index": 81,
       "status": "planned"
     }
   ],
@@ -6112,11 +6118,11 @@
       "notes": "Approved dec_0b06057e (w74). From the w73 walk MED (fu-287-walk-smithing-1366.png, fu-293 before shots), pre-existing. CSS only."
     },
     {
-      "id": "fu-297", "waveId": "w79", "goalId": "g-backlog-dec",
+      "id": "fu-297", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*"],
       "status": "proposed", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
-      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start. Kept out of running waves: moved to w79 (planned, owner hold; w78 now runs) after reviews rev_035344f8e508-1 and rev_43ada010f3f1-1 read it as wave work."
+      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start. Kept out of running waves: moved to w80 (planned, owner hold; w79 now runs) after reviews rev_035344f8e508-1 and rev_43ada010f3f1-1 read it as wave work."
     },
     {
       "id": "fu-303", "waveId": "w76", "goalId": "g-backlog-dec",
@@ -6474,6 +6480,20 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
       "notes": "Branch w78/fu-308-walk (5bf5811) is parked, kept and not merged. It holds the w78 flow walk + UI/UX critique (docs/handoffs/fu-308.md \"## w78 walk\") and shots fu-308-walk-*. HIGH (1920 tiles unreadable) fixed in-wave bbb4264. Deleting it needs the owner."
+    },
+    {
+      "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Sets page sticky bar: show only one Roll button at a time, and no cut-off toolbar sliver when scrolled at 1920 (w78 walk MEDs)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/audit/2026-12/shots/fu-310-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_214d893f (w79). Host for fu-311 (dec_17efbaf6), branch w79/fu-310. Before/after shots 1366 + 1920; flow walk + critique. Keep set-conversion CSS under the 8 kB budget (prod ng build)."
+    },
+    {
+      "id": "fu-311", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w78 review: test that Roll again rolls and is disabled when tokens are short; simplify the roll-line :has() rules (rev_ff55445bcc24-1, -2)",
+      "owns": ["docs/handoffs/fu-311.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_17efbaf6, folded into fu-310 (host owns the spec, CSS and this handoff). Same look and behaviour after the CSS rewrite; before/after shots prove it."
     },
     {
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",
