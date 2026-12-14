@@ -97,9 +97,16 @@ export class SetConversionComponent implements OnInit, OnDestroy, DoCheck {
   /** Tokens still needed for a roll (0 when affordable). */
   get rollShortfall(): number { return Math.max(0, this.rollCost - this.setTokens); }
 
-  /** Open the rolled set and scroll to it. */
+  /** Set card briefly highlighted after Show in set. */
+  highlightedSetId: string | null = null;
+  private highlightTimer: ReturnType<typeof setTimeout> | null = null;
+
+  /** Open the rolled set, scroll to it and highlight it for about 1.5 s. */
   jumpToSet(setId: string): void {
     this.expanded.add(setId);
+    this.highlightedSetId = setId;
+    if (this.highlightTimer) clearTimeout(this.highlightTimer);
+    this.highlightTimer = setTimeout(() => { this.highlightedSetId = null; this.highlightTimer = null; this.cdr.markForCheck(); }, 1500);
     this.cdr.markForCheck();
     setTimeout(() => document.getElementById('set-' + setId)?.scrollIntoView({ block: 'start' }));
   }
