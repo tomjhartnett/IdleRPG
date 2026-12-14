@@ -9,7 +9,9 @@ import {
   upgradeVaultSetItemLevel,
   serializeVault,
   deserializeVault,
-  SetVault
+  SetVault,
+  SET_ROLL_COST,
+  chooseSetRoll
 } from './set-vault.model';
 import { Item, Weapon } from './item.model';
 import { ItemGeneratorService } from '../services/item-generator.service';
@@ -44,6 +46,52 @@ describe('SetVault Model', () => {
   });
 
   afterEach(() => fixedClock.uninstall());
+
+  describe('set roll cost and pity pick', () => {
+    const slots = ['a', 'b', 'c'];
+    const sets = [
+      { id: 's1', slots }, { id: 's2', slots }, { id: 's3', slots }
+    ];
+    const own = (v: SetVault, setId: string, slot: string) => {
+      v.sets[setId] = v.sets[setId] ?? {};
+      v.sets[setId][slot] = { setId, slot, level: 1 } as any;
+    };
+
+    it('costs 8', () => expect(SET_ROLL_COST).toBe(8));
+
+    it('with nothing owned, any missing piece can roll', () => {
+      const v = createEmptyVault();
+      const first = chooseSetRoll(v, undefined, sets, () => 0)!;
+      const last = chooseSetRoll(v, undefined, sets, () => 0.999)!;
+      expect(first).toEqual({ kind: 'new', setId: 's1', slot: 'a' });
+      expect(last).toEqual({ kind: 'new', setId: 's3', slot: 'c' });
+    });
+
+    it('picks from the set with the most pieces owned', () => {
+      const v = createEmptyVault();
+      own(v, 's1', 'a');
+      own(v, 's2', 'a'); own(v, 's2', 'b');
+      for (const r of [0, 0.5, 0.999]) {
+        const roll = chooseSetRoll(v, undefined, sets, () => r)!;
+        expect(roll.setId).toBe('s2');
+        expect(roll.slot).toBe('c');
+      }
+    });
+
+    it('breaks a tie randomly among the tied sets only', () => {
+      const v = createEmptyVault();
+      own(v, 's1', 'a'); own(v, 's3', 'a');
+      expect(chooseSetRoll(v, undefined, sets, () => 0)!.setId).toBe('s1');
+      expect(chooseSetRoll(v, undefined, sets, () => 0.999)!.setId).toBe('s3');
+    });
+
+    it('Ancient path is unchanged once every piece is owned', () => {
+      const v = createEmptyVault();
+      for (const s of sets) for (const sl of slots) own(v, s.id, sl);
+      expect(chooseSetRoll(v, undefined, sets, () => 0)!.kind).toBe('ancient');
+      expect(chooseSetRoll(v, undefined, sets, () => 0, false)).toBeNull();
+    });
+  });
 
   describe('createEmptyVault', () => {
     it('should create an empty vault', () => {
