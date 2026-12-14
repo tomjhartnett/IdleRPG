@@ -6485,8 +6485,8 @@
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Sets page sticky bar: show only one Roll button at a time, and no cut-off toolbar sliver when scrolled at 1920 (w78 walk MEDs)",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/handoffs/fu-312.md", "docs/handoffs/fu-314.md", "docs/audit/2026-12/shots/fu-310-*", "docs/audit/2026-12/shots/fu-311-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_214d893f. Hosts fu-311 (c8858e6), fu-312 round 2 (7549d4c), fu-314 round 3 (dec_4ac2e116, w79/fu-310-r3: spec bite + every w79 handoff check section from real results). Walk parked w79/fu-310-walk 90db132."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_214d893f. Hosts fu-311 (c8858e6), fu-312 round 2 (7549d4c), fu-314 round 3 (dec_4ac2e116, 9a600f7: 24/24, bites 2 + 1 FAILED, build no budget line, lint pass). Walk parked w79/fu-310-walk 90db132."
     },
     {
       "id": "fu-311", "waveId": "w79", "goalId": "g-backlog-dec",
@@ -6506,8 +6506,8 @@
       "id": "fu-314", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w79 review: make the scrolled Roll again spec fail without the animation, and drop stale NOT RUN notes from the fu-311 handoff (2 minor findings)",
       "owns": ["docs/handoffs/fu-314.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 20, "gated": false,
-      "notes": "Approved dec_4ac2e116, folded into fu-310 round 3 (w79/fu-310-r3; host owns spec + handoffs). Review rev_ea61dd927985-1 (fu-311.md stale NOT RUN notes), -2 (scrolled spec passes without the animation)."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_4ac2e116, folded into fu-310 round 3 (w79/fu-310-r3, merged 9a600f7; host owns spec + handoffs). Review rev_ea61dd927985-1 (fu-311.md stale NOT RUN notes), -2 (scrolled spec passes without the animation)."
     },
     {
       "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
