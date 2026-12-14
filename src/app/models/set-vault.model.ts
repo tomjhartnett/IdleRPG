@@ -265,7 +265,7 @@ function toSerialized(d: any): SerializedItem {
 }
 
 /** Set tokens spent on one random set piece roll. */
-export const SET_ROLL_COST = 15;
+export const SET_ROLL_COST = 8;
 
 export interface UnownedSetPiece { setId: string; slot: string; }
 
@@ -320,7 +320,28 @@ export function chooseSetRoll(
 ): SetRoll | null {
   const unowned = listUnownedSetPieces(vault, equipped, sets);
   if (unowned.length > 0) {
-    const p = unowned[Math.floor(rng() * unowned.length)];
+    // Pity pick: favour the incomplete set with the most pieces already owned (ties random).
+    // With nothing owned in any set, every missing piece is equally likely.
+    const missingBySet = new Map<string, UnownedSetPiece[]>();
+    for (const u of unowned) {
+      const list = missingBySet.get(u.setId) ?? [];
+      list.push(u);
+      missingBySet.set(u.setId, list);
+    }
+    let best = 0;
+    let bestIds: string[] = [];
+    for (const [id, list] of missingBySet) {
+      const set = sets.find(x => x.id === id)!;
+      const ownedCount = set.slots.length - list.length;
+      if (ownedCount > best) { best = ownedCount; bestIds = [id]; }
+      else if (ownedCount === best) bestIds.push(id);
+    }
+    let pool = unowned;
+    if (best > 0) {
+      const id = bestIds[Math.floor(rng() * bestIds.length)];
+      pool = missingBySet.get(id)!;
+    }
+    const p = pool[Math.floor(rng() * pool.length)];
     return { kind: 'new', setId: p.setId, slot: p.slot };
   }
   // Ancient upgrades are locked until Set Mastery unlocks: with every piece owned there is nothing to roll.

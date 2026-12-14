@@ -107,11 +107,11 @@ describe('SetConversionComponent', () => {
       ) as any;
     });
 
-    it('costs exactly 15 and adds one unowned piece to the vault', () => {
+    it('costs exactly 8 and adds one unowned piece to the vault', () => {
       const total = component.piecesLeft;
       const item = component.rollPiece();
       expect(item).not.toBeNull();
-      expect(tokens).toBe(85);
+      expect(tokens).toBe(92);
       expect(component.piecesLeft).toBe(total - 1);
       expect(vault.sets[item!.setId!][item!.slot]).toBeTruthy();
       expect(component.lastRoll?.name).toBe(item!.name);
@@ -120,7 +120,7 @@ describe('SetConversionComponent', () => {
 
     it('never rolls a piece it already owns; with everything owned it makes an Ancient piece', () => {
       const total = component.piecesLeft;
-      tokens = 15 * total;
+      tokens = 8 * total;
       const seen = new Set<string>();
       for (let i = 0; i < total; i++) {
         const item = component.rollPiece()!;
@@ -135,16 +135,23 @@ describe('SetConversionComponent', () => {
       const ancient = component.rollPiece()!;
       expect(ancient.ancient).toBeTrue();
       expect(component.lastRoll!.ancient).toBeTrue();
-      expect(tokens).toBe(85);
+      expect(tokens).toBe(92);
     });
 
     it('is disabled with too few tokens', () => {
-      tokens = 14;
+      tokens = 7;
       expect(component.canRoll()).toBeFalse();
       expect(component.rollPiece()).toBeNull();
-      expect(tokens).toBe(14);
-      tokens = 15;
+      expect(tokens).toBe(7);
+      tokens = 8;
       expect(component.canRoll()).toBeTrue();
+    });
+
+    it('help line states the cost and the pity rule', () => {
+      fixture.detectChanges();
+      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+      expect(text).toContain('Spend 8 Set Tokens to roll a piece you do not own yet');
+      expect(text).toContain('favours the set you are closest to completing');
     });
   });
   describe('vault tab and roll result actions', () => {
