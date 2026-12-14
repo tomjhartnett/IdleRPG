@@ -6378,14 +6378,14 @@
       "id": "fu-299", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Sets page: open 'How it works' help should not push every set card below the fold at 1366",
       "owns": ["src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-299.md", "docs/handoffs/fu-300.md", "docs/audit/2026-12/shots/fu-299-*", "docs/audit/2026-12/shots/fu-300-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_98c834de (w75), host of fu-300 (folded), branch w75/fu-299. From the w74 walk MED (fu-290-walk-sets-help-1366.png): compact help so the first card row stays visible at 1366; no new remembered state."
     },
     {
       "id": "fu-300", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Sets roll result: show which set card gained the piece",
       "owns": ["(none)"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 40, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_98c834de, folded into fu-299 (host; its owns carry this task's files, handoff and shots). From the w74 walk MED (fu-290-walk-sets-roll-1366.png): 'Show in set' opens and briefly highlights the card."
     },
     {
