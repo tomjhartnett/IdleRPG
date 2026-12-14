@@ -251,7 +251,8 @@ describe('SetConversionComponent', () => {
 
     it('an open card fits a 1366x768 laptop: 6 piece columns and under 700 px tall', () => {
       const w = window.innerWidth;
-      if (w >= 1800) { pending('Karma window is 1800 or wider, so the max-width 1799px rules do not apply'); return; }
+      // Fails (never skips) if the Karma window ever grows past the max-width 1799px rules (review rev_c07e2c15c2ef-2).
+      expect(w).withContext('Karma window must be under 1800 px for the 1366 layout rules').toBeLessThan(1800);
       const hostFixture = TestBed.createComponent(StaleCheckHostComponent);
       const host: HTMLElement = hostFixture.nativeElement;
       document.body.appendChild(host);
@@ -267,6 +268,35 @@ describe('SetConversionComponent', () => {
       expect(getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length).toBe(6);
       expect(card.getBoundingClientRect().height).toBeLessThan(700);
       host.remove();
+    });
+
+    // review rev_c07e2c15c2ef-1: the fu-307 sticky layout and the Missing label
+    it('keeps the bar and roll line sticky; with How it works open only the roll line sticks', () => {
+      component.lastRoll = { setId: 'berserker_rage', name: 'X', setName: 'Y', slot: 'Chest', imagePath: '', ancient: false };
+      fixture.detectChanges();
+      const el: HTMLElement = fixture.nativeElement;
+      const sticky = el.querySelector('.sets-sticky') as HTMLElement;
+      const roll = el.querySelector('[data-testid=roll-result]') as HTMLElement;
+      expect(sticky.contains(roll)).toBeTrue();
+      expect(getComputedStyle(sticky).position).toBe('sticky');
+      const box: HTMLDetailsElement = el.querySelector('details.help-box')!;
+      box.open = true;
+      fixture.detectChanges();
+      expect(getComputedStyle(sticky).display).toBe('contents');
+      expect(getComputedStyle(roll).position).toBe('sticky');
+      box.open = false;
+      fixture.detectChanges();
+      expect(getComputedStyle(sticky).position).toBe('sticky');
+      expect(getComputedStyle(sticky).display).not.toBe('contents');
+    });
+
+    it('shows a missing piece as a one-line Missing tag', () => {
+      component.toggleSet('berserker_rage');
+      fixture.detectChanges();
+      const tag = fixture.nativeElement.querySelector('#set-berserker_rage .item-placeholder .missing-tag') as HTMLElement;
+      expect(tag).not.toBeNull();
+      expect(tag.textContent!.trim()).toBe('Missing');
+      expect(getComputedStyle(tag).whiteSpace).toBe('nowrap');
     });
   });
 
