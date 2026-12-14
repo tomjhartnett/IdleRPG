@@ -162,13 +162,13 @@ describe('HeaderComponent', () => {
       (playerService as any).unlock$.next('bestiary');
       expect(component.bestiaryAlert).toBeTrue();
       // the game sets the unlock flag with the unlock$ event; a locked page falls back to home
-      (playerService as any).bestiaryUnlocked = true;
+      Object.defineProperty(playerService, 'bestiaryUnlocked', { get: () => true, configurable: true });
       component.setPage('bestiary');
       expect(component.bestiaryAlert).toBeFalse();
     });
 
     it('does not flash Bestiary for a save that already had it unlocked', () => {
-      (playerService as any).bestiaryUnlocked = true;
+      Object.defineProperty(playerService, 'bestiaryUnlocked', { get: () => true, configurable: true });
       host.detectChanges();
       expect(component.bestiaryAlert).toBeFalse();
     });
