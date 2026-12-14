@@ -6028,10 +6028,10 @@
     },
     {
       "id": "fu-289", "waveId": "w73", "goalId": "g-backlog-dec",
-      "title": "Nav flash when Sets and Bestiary unlock, as Smithing, Relics and Research already do",
-      "owns": ["src/app/components/header/header.component.ts", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-289.md", "docs/audit/2026-12/shots/fu-289-*"],
+      "title": "Nav flash when Bestiary unlocks, as Smithing, Relics and Research already do (Sets never unlocks: dropped)",
+      "owns": ["src/app/components/header/header.component.ts", "src/app/components/header/header.component.html", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-289.md", "docs/audit/2026-12/shots/fu-289-*"],
       "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
-      "notes": "BROWSER.md item 8, VERIFY #109. Reuse the existing flash (header.component.ts:125); ts only, header.component.css is at its budget. Drop if the toast is judged enough."
+      "notes": "Approved dec_db2ed75d (w73). Jarvis: owns + header.component.html for one [class.flash]=\"bestiaryAlert\" binding, no CSS; Sets half dropped (retired unlock key). BROWSER.md item 8, VERIFY #109."
     },
     {
       "id": "fu-290", "waveId": "w74", "goalId": "g-backlog-dec",
