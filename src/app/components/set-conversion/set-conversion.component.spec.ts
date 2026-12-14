@@ -239,7 +239,8 @@ describe('SetConversionComponent', () => {
       component.toggleSet('berserker_rage');
       fixture.detectChanges();
       expect(order(el)).toEqual(ids);
-      component.jumpToSet('basic_warrior');
+      expect(ids).toContain('set-shadow_dance');
+      component.jumpToSet('shadow_dance');
       fixture.detectChanges();
       expect(order(el)).toEqual(ids);
       component.expandAll();
