@@ -6459,8 +6459,8 @@
       "id": "fu-306", "waveId": "w77", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w76 review: a test for the Sets page card order and the 1366 fit (rev_43ada010f3f1-3)",
       "owns": ["src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-306.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_f075ed90 (w77). Review finding rev_43ada010f3f1-3 / rev_165f8bfc92ad-1: card order and 1366 fit proved only by shots."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_f075ed90 (w77). Merged e4b309a: specs for card order (open, jump, expand all) and open-card fit (6 columns, under 700 px; 348 measured). Bites 2F/16S; lint pass, 18/18."
     },
     {
       "id": "fu-307", "waveId": "w77", "goalId": "g-backlog-dec",
