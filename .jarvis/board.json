@@ -220,7 +220,10 @@
     {
       "id": "g-prestige-floor",
       "title": "Owner goal og_7c84af12: fastest-possible-time floor for the Prestige 200 unlock from the engine numbers, compared with the docs/SIMULATION.md sim",
-      "status": "open"
+      "status": "done",
+      "doneCommit": "3cf82cd",
+      "changed": "Two balance docs now give the fastest possible fights and play time to reach Prestige 200 from the game's own numbers, and how far the balance sim is from that floor and why.",
+      "tryIt": "Read docs/balance/2026-12/prestige-200-floor.md and prestige-200-compare.md; to recompute, run the prestige-floor spec with BALANCE_REPORT=1 and read the [FLOOR] lines."
     }
   ],
   "waves": [
@@ -679,31 +682,31 @@
       "id": "w74",
       "goalId": "g-backlog-dec",
       "index": 75,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w75",
       "goalId": "g-backlog-dec",
       "index": 76,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w76",
       "goalId": "g-backlog-dec",
       "index": 77,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w77",
       "goalId": "g-backlog-dec",
       "index": 78,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w78",
       "goalId": "g-backlog-dec",
       "index": 79,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w79",
@@ -715,7 +718,7 @@
       "id": "w80",
       "goalId": "g-backlog-dec",
       "index": 81,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -6118,11 +6121,11 @@
       "notes": "Approved dec_0b06057e (w74). From the w73 walk MED (fu-287-walk-smithing-1366.png, fu-293 before shots), pre-existing. CSS only."
     },
     {
-      "id": "fu-297", "waveId": "w79", "goalId": "g-backlog-dec",
+      "id": "fu-297", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
-      "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
-      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner answered inb_6dfd53ea: 'Yes, on every unlock toast' (an Open button on every feature-unlock toast). Moved w80 -> w79 (no owns shared with fu-310). Lane branch w79/fu-297; before/after shots; flow walk + critique."
+      "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*", "src/app/app.component.html"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
+      "notes": "From the w73 walk MED. Owner inb_6dfd53ea: Open button on every unlock toast. Placed w80 (dec_23ce81d0; w79 brief): starts only with w80. Owns + app.component.html for one (navigate)=\"goToPage($event)\" binding (dec_564fd93b). WIP kept on w80/fu-297 0c26164 (renamed from w79/fu-297), not merged."
     },
     {
       "id": "fu-303", "waveId": "w76", "goalId": "g-backlog-dec",
@@ -6482,18 +6485,53 @@
       "notes": "Branch w78/fu-308-walk (5bf5811) is parked, kept and not merged. It holds the w78 flow walk + UI/UX critique (docs/handoffs/fu-308.md \"## w78 walk\") and shots fu-308-walk-*. HIGH (1920 tiles unreadable) fixed in-wave bbb4264. Deleting it needs the owner."
     },
     {
+      "id": "w79-walk", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Walk branch w79/fu-310-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w79/fu-310-walk (90db132) is parked, kept and not merged. It holds the w79 flow walk + UI/UX critique (docs/handoffs/fu-310.md \"## w79 walk\") and shots fu-310-walk-*. HIGH 0, MED 2 + LOW-1 -> fu-313 (w80). Deleting it needs the owner."
+    },
+    {
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Sets page sticky bar: show only one Roll button at a time, and no cut-off toolbar sliver when scrolled at 1920 (w78 walk MEDs)",
-      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/audit/2026-12/shots/fu-310-*", "docs/audit/2026-12/shots/fu-311-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_214d893f (w79). Host for fu-311 (dec_17efbaf6), branch w79/fu-310. Before/after shots 1366 + 1920; flow walk + critique. Keep set-conversion CSS under the 8 kB budget (prod ng build)."
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/handoffs/fu-312.md", "docs/handoffs/fu-314.md", "docs/audit/2026-12/shots/fu-310-*", "docs/audit/2026-12/shots/fu-311-*"],
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_214d893f. Hosts fu-311 (c8858e6), fu-312 round 2 (7549d4c), fu-314 round 3 (dec_4ac2e116, 9a600f7: 24/24, bites 2 + 1 FAILED, build no budget line, lint pass). Walk parked w79/fu-310-walk 90db132."
     },
     {
       "id": "fu-311", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w78 review: test that Roll again rolls and is disabled when tokens are short; simplify the roll-line :has() rules (rev_ff55445bcc24-1, -2)",
       "owns": ["docs/handoffs/fu-311.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
-      "notes": "Approved dec_17efbaf6, folded into fu-310 (host owns the spec, CSS and this handoff). Same look and behaviour after the CSS rewrite; before/after shots prove it."
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_17efbaf6, folded into fu-310 (host owns the spec, CSS and this handoff); merged c8858e6. Two Roll again specs (bites proven); plainer roll-line CSS, same look per before/after shots."
+    },
+    {
+      "id": "fu-312", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w79 review: a spec for the scroll-driven Roll again / toolbar fade, and tidy the fu-310 handoff (2 minor findings)",
+      "owns": ["docs/handoffs/fu-312.md"],
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
+      "notes": "Approved dec_4b81cf42, folded into fu-310 round 2 (w79/fu-310-r2, merged 7549d4c; host owns spec + fu-310.md + this handoff). Review rev_44d9eaa6dd20-1 (no spec for view-timeline Roll again/fade), -2 (stale NOT RUN notes in fu-310.md)."
+    },
+    {
+      "id": "fu-315", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w79 review: fix the out-of-date first line of the fu-310 handoff (1 minor finding; the board.json finding needs no change)",
+      "owns": ["docs/handoffs/fu-310.md"],
+      "status": "done", "proposedBy": "pm", "tags": ["docs", "tech-debt"], "estimateMin": 5, "gated": false,
+      "notes": "Approved dec_6b75adcd, folded into fu-310 (PM fix 12f996e before the w79 gate): every w79 handoff reread against what merged. Review rev_3d4b2fcd637e-1; -2 (board.json) no change."
+    },
+    {
+      "id": "fu-314", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w79 review: make the scrolled Roll again spec fail without the animation, and drop stale NOT RUN notes from the fu-311 handoff (2 minor findings)",
+      "owns": ["docs/handoffs/fu-314.md"],
+      "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_4ac2e116, folded into fu-310 round 3 (w79/fu-310-r3, merged 9a600f7; host owns spec + handoffs). Review rev_ea61dd927985-1 (fu-311.md stale NOT RUN notes), -2 (scrolled spec passes without the animation)."
+    },
+    {
+      "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
+      "title": "Sets roll line polish from the w79 walk: no wrapping with long piece names at 1366, say why Roll again is disabled, smoother crossfade",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-313.md", "docs/audit/2026-12/shots/fu-313-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_005f8520 (w80). w79 walk (w79/fu-310-walk 90db132) MED-1 long name wraps at 1366, MED-2 disabled Roll again gives no reason, LOW-1 crossfade overlap. Keep CSS under 8 kB; before/after shots 1366 + 1920."
     },
     {
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",

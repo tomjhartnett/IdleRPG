@@ -9,18 +9,26 @@
 @media (min-width: 2400px) { :host { font-size: 1.2rem; } }
 
 .sets-sticky { position: sticky; top: 0; z-index: 5; }
+/* With How it works open the bar stops sticking (display: contents) and only the roll line sticks */
 .sets-sticky:has(.help-box[open]) { display: contents; }
-.sets-sticky:has(.help-box[open]) .roll-line { position: sticky; top: 0; z-index: 5; }
-/* w77 walk HIGH: the roll line is opaque and joins the toolbar as one bar, so cards never show through it */
-.sets-sticky .sets-toolbar:has(+ .roll-line .roll-result) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.sets-sticky .roll-line { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 0 0 var(--border-radius) var(--border-radius); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); }
-/* fu-308: Roll again shows only while How it works is open (the toolbar Roll button scrolls away then); an empty roll line stays hidden otherwise */
-.sets-sticky .roll-line .roll-result { flex: 1 1 auto; margin: 0; }
-.sets-sticky .roll-line .roll-again { display: none; margin-left: auto; white-space: nowrap; }
-.sets-sticky:has(.help-box[open]) .roll-line .roll-again { display: inline-block; }
-.sets-sticky .roll-line .roll-again:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(1); }
-.sets-sticky .roll-line:not(:has(.roll-result)) { display: none; }
-.sets-sticky:has(.help-box[open]) .roll-line:not(:has(.roll-result)) { display: flex; border-radius: var(--border-radius); }
+/* Roll line: opaque, joined to the toolbar as one bar; hidden until there is a roll, or the help is open */
+.roll-line { position: sticky; top: 0; z-index: 5; display: none; align-items: center; gap: 8px; padding: 4px 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 0 0 var(--border-radius) var(--border-radius); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); }
+.roll-line:has(.roll-result), .sets-sticky:has(.help-box[open]) .roll-line { display: flex; }
+.roll-line:not(:has(.roll-result)) { border-radius: var(--border-radius); }
+.sets-toolbar:has(+ .roll-line .roll-result) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.roll-line .roll-result { flex: 1 1 auto; margin: 0; }
+.roll-line .roll-again { display: none; margin-left: auto; white-space: nowrap; }
+.sets-sticky:has(.help-box[open]) .roll-again { display: inline-block; }
+.roll-line .roll-again:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(1); }
+/* fu-310: with help open the toolbar scrolls away: it fades out as it leaves (no cut-off strip above the roll line) and Roll again appears once its Roll button has left */
+:host { timeline-scope: --tb; }
+.sets-toolbar { view-timeline: --tb; }
+@keyframes roll-again-in { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes toolbar-out { to { opacity: 0; } }
+@supports (animation-timeline: view()) {
+  .sets-sticky:has(.help-box[open]) .roll-again { animation: roll-again-in linear both; animation-timeline: --tb; animation-range: exit 25% exit 100%; }
+  .sets-sticky:has(.help-box[open]) .sets-toolbar { animation: toolbar-out linear both; animation-timeline: --tb; animation-range: exit 0% exit 40%; }
+}
 .sets-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 8px; margin-bottom: var(--spacing-sm); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--border-radius); }
 .sets-toolbar .tb-spacer { flex: 1 1 0; }
 .sets-toolbar .help-box { position: relative; background: none; border: 0; padding: 0; margin: 0; }
@@ -220,17 +228,6 @@
   border-radius: 4px;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .pieces-grid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: var(--spacing-xs);
-  }
-
-  .item-container {
-    min-height: 120px;
-  }
-}
 
 
 .cur-icon {
@@ -258,11 +255,10 @@
 .set-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .help-box { background: rgba(59, 130, 246, 0.1); border-radius: var(--border-radius); border: 1px solid var(--primary); }
 .help-box summary { cursor: pointer; font-weight: bold; }
-.help-box ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-secondary); }
 .set-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
 .set-body-gap { margin-top: var(--spacing-md, 12px); }
 .set-section .set-header { margin-bottom: 0; }
-.item-placeholder { min-height: 0; border: 2px dashed var(--border-color, #555); }
+.item-placeholder { border: 2px dashed var(--border-color, #555); }
 
 .all-sets-box { background: rgba(34, 197, 94, 0.2); border-radius: var(--border-radius); border: 2px solid #22c55e; }
 .help-list { margin: 0; padding-left: 20px; color: var(--text-secondary); }

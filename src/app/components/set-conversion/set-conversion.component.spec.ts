@@ -270,6 +270,67 @@ describe('SetConversionComponent', () => {
       host.remove();
     });
 
+    // fu-312 (review rev_44d9eaa6dd20-1): scroll-driven Roll again (view-timeline --tb in the component CSS)
+    describe('scroll-driven Roll again (help open)', () => {
+      const raf2 = () => new Promise<void>(r => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+      let scroller: HTMLElement;
+      let host: HTMLElement;
+      let again: HTMLElement;
+      let toolbarRoll: HTMLElement;
+      let supported = true;
+
+      beforeEach(async () => {
+        supported = CSS.supports('animation-timeline: view()');
+        if (!supported) {
+          return;
+        }
+        const hostFixture = TestBed.createComponent(StaleCheckHostComponent);
+        host = hostFixture.nativeElement;
+        // The real scroll container is .card-body (the component CSS bounds the host height).
+        host.style.height = '300px';
+        host.style.width = '790px';
+        document.body.appendChild(host);
+        hostFixture.detectChanges();
+        const comp = hostFixture.debugElement.children[0].componentInstance as SetConversionComponent;
+        comp.lastRoll = { setId: 'berserker_rage', name: 'X', setName: 'Y', slot: 'Chest', imagePath: '', ancient: false };
+        comp.expandAll();
+        hostFixture.detectChanges();
+        const box = host.querySelector('details.help-box') as HTMLDetailsElement;
+        box.open = true;
+        hostFixture.detectChanges();
+        again = host.querySelector('[data-testid=roll-again]') as HTMLElement;
+        toolbarRoll = host.querySelector('.sets-toolbar button.btn') as HTMLElement;
+        scroller = host.querySelector('.card-body') as HTMLElement;
+        const spacer = document.createElement('div');
+        spacer.style.height = '1500px';
+        scroller.appendChild(spacer);
+        await raf2();
+      });
+
+      afterEach(() => host?.remove());
+
+      it('at scroll top only the toolbar Roll button shows (Roll again hidden)', async () => {
+        if (!supported) { pending('animation-timeline: view() is not supported in this browser'); return; }
+        expect(scroller.scrollTop).toBe(0);
+        expect(getComputedStyle(again).visibility).toBe('hidden');
+        expect(getComputedStyle(toolbarRoll).visibility).toBe('visible');
+      });
+
+      it('once the toolbar has scrolled out, Roll again becomes visible', async () => {
+        if (!supported) { pending('animation-timeline: view() is not supported in this browser'); return; }
+        expect(scroller.scrollHeight).withContext('content must overflow the 300 px scroller').toBeGreaterThan(scroller.clientHeight + 1000);
+        // Only the scroll-driven animations change these: hidden at the top, visible after scrolling.
+        expect(scroller.scrollTop).toBe(0);
+        expect(getComputedStyle(again).visibility).toBe('hidden');
+        scroller.scrollTop = scroller.scrollHeight;
+        await raf2();
+        await raf2();
+        expect(scroller.scrollTop).toBeGreaterThan(500);
+        expect(getComputedStyle(again).visibility).toBe('visible');
+        expect(parseFloat(getComputedStyle(toolbarRoll.closest('.sets-toolbar') as HTMLElement).opacity)).toBeLessThan(0.5);
+      });
+    });
+
     // review rev_c07e2c15c2ef-1: the fu-307 sticky layout and the Missing label
     it('keeps the bar and roll line sticky; with How it works open only the roll line sticks', () => {
       component.lastRoll = { setId: 'berserker_rage', name: 'X', setName: 'Y', slot: 'Chest', imagePath: '', ancient: false };
@@ -293,6 +354,22 @@ describe('SetConversionComponent', () => {
       expect(getComputedStyle(again).display).toBe('none');
       expect(getComputedStyle(sticky).position).toBe('sticky');
       expect(getComputedStyle(sticky).display).not.toBe('contents');
+    });
+
+    it('Roll again calls rollPiece when clicked', () => {
+      const spy = spyOn(component, 'rollPiece').and.callThrough();
+      const again = fixture.nativeElement.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
+      expect(again.disabled).toBeFalse();
+      again.click();
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it('Roll again is disabled when tokens are short', () => {
+      Object.defineProperty(component.playerService, 'setTokens', { get: () => 0, configurable: true });
+      fixture.detectChanges();
+      expect(component.canRoll()).toBeFalse();
+      const again = fixture.nativeElement.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
+      expect(again.disabled).toBeTrue();
     });
 
     it('shows a missing piece as a one-line Missing tag', () => {

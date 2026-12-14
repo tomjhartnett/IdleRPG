@@ -1,5 +1,13 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w78 gated, ready-to-merge after w73..w77 (w79 next). 2026-12-14. (older)
+
+- **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), w74 (tip c0d67bb, gate ca3fca3b at 647ba05), w75 (tip d2d1252, gate d9ce78f5 at 2046b72), w76 (tip b36859d, gate d3d0a232 at 3cf82cd), w77 (tip 8bbbad3, gate 9a12f596 at 33ba190), then w78. Jarvis files each card after the one before is on master. After each fast-forward, merge master into the next wave only if needed.
+- **wave/w73..w77** (frozen, no commits): see the archive blocks.
+- **wave/w78** (slot-1): cut from wave/w77 8bbbad3. Gate 422049a6246d6351552e833f13d7b0c7 EXIT 0 at 4a13ba7; review rev_ff55445bcc24 pass 88 (earlier rev_c5bfa322a0d8 pass 81; its doc minors fixed ad42e48; review minors -> fu-311 folded into fu-310 in w79). First gate 2639a4bb EXIT 1 at bbb4264: real failure, set-conversion CSS over the 8 kB style budget (8.37 kB); trimmed in-wave 4a13ba7 (unused .summary-section/.roll-box rules dropped, duplicates merged; Jarvis OK, angular.json untouched). After the gate only board + resume commits.
+- **w78 merged:** fu-309 (22a6b27: built-in ChromeHeadless wrapped with --window-size=1366,768 --mute-audio, reaches the gate command; full suite 1,796 SUCCESS in 6 batches, no window-dependent spec), fu-308 (57921e0, bbb4264, 4a13ba7: Roll again in the sticky roll line while help is open, greyed when tokens are short; compact tiles only below 1800px; spec owns dec_36a567fe). Lint pass, set-conversion 20/20.
+- **Walk:** parked w78/fu-308-walk 5bf5811 (slot-4): HIGH (1920 compact tiles unreadable, caused by w78) fixed in-wave bbb4264 (shots fu-308-r3-*); MED disabled Roll again looked enabled, fixed; MED two Roll buttons at once + 1920 toolbar sliver -> fu-310 (w79); 3 LOW.
+
 ## wave/w77 gated, ready-to-merge after w73..w76 (w78 next). 2026-12-14. (older)
 
 - **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), w74 (tip c0d67bb, gate ca3fca3b EXIT 0 at 647ba05), w75 (tip d2d1252, gate d9ce78f5 EXIT 0 at 2046b72), w76 (tip b36859d, gate d3d0a232 EXIT 0 at 3cf82cd), then w77. Jarvis files each card after the one before is on master. After each fast-forward, merge master into the next wave only if needed.
