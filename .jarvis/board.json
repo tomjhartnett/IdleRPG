@@ -6043,9 +6043,9 @@
     {
       "id": "fu-291", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Research unlock: apply the owner's pick (level 150 -> 100, or keep 150 and grant about 1,500 credits)",
-      "owns": ["src/app/services/feature-unlock.service.ts", "src/app/services/feature-unlock.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "src/app/simulation/sim-engine.spec.ts", "docs/handoffs/fu-291.md"],
-      "status": "done", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
-      "notes": "Approved dec_dfad024d (w73); owns + tutorial service/spec, sim-engine spec (Jarvis): research tutorial triggers at 100. Owner inb_42bdffc8: unlock Research at level 100. BALANCE.md decision 3, DEV_REVIEW 3.3. feature-unlock.service.ts:50."
+      "owns": ["src/app/services/feature-unlock.service.ts", "src/app/services/feature-unlock.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "src/app/simulation/sim-engine.spec.ts", "src/app/services/player-management-progression.service.spec.ts", "docs/handoffs/fu-291.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
+      "notes": "Approved dec_dfad024d (w73); owns + tutorial service/spec, sim-engine spec (Jarvis): research tutorial triggers at 100. Owner inb_42bdffc8: unlock Research at level 100. BALANCE.md decision 3, DEV_REVIEW 3.3. Gate 4e1b27d6 EXIT 1: progression spec expects 4 unlocks at 120; owns + that spec (dec_5c8496ea), fix round w73/fu-291-r3."
     },
     {
       "id": "fu-292", "waveId": "w73", "goalId": "g-backlog-dec",
@@ -6067,6 +6067,27 @@
       "owns": ["docs/balance/2026-12/BALANCE.md", "docs/balance/2026-12/resim-2026-12.log", "docs/handoffs/fu-294.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292"],
       "notes": "Approved dec_c26c3485 (w75, after w74). One sim run when Jarvis opens a quiet window, after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md. Docs only."
+    },
+    {
+      "id": "fu-295", "waveId": "w74", "goalId": "g-backlog-dec",
+      "title": "Sets page: keep the 'How it works' help inside the panel at narrow widths (it is cut off on the left at 1366)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "docs/handoffs/fu-295.md", "docs/audit/2026-12/shots/fu-295-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_0b06057e (w74). From the w73 walk MED (fu-287-walk-sets-help-1366.png), pre-existing. CSS only; set-conversion.component.css:14 .help-list position absolute right 0."
+    },
+    {
+      "id": "fu-296", "waveId": "w74", "goalId": "g-backlog-dec",
+      "title": "Smithing page: stop the second tile row covering the top row's '+0' upgrade labels",
+      "owns": ["src/app/components/smithing/smithing.component.css", "docs/handoffs/fu-296.md", "docs/audit/2026-12/shots/fu-296-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_0b06057e (w74). From the w73 walk MED (fu-287-walk-smithing-1366.png, fu-293 before shots), pre-existing. CSS only."
+    },
+    {
+      "id": "fu-297", "waveId": "w75", "goalId": "g-backlog-dec",
+      "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
+      "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
+      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
