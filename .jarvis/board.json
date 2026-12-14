@@ -6032,7 +6032,7 @@
       "title": "Set rolls: apply the owner's pick for roll cost (15 now) and roll targeting (random now)",
       "owns": ["src/app/models/set-vault.model.ts", "src/app/models/set-vault.model.spec.ts", "src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/balance/2026-12/set-tokens.md", "docs/handoffs/fu-290.md", "docs/audit/2026-12/shots/fu-290-*"],
       "status": "proposed", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 60, "gated": true, "after": ["fu-288"],
-      "notes": "BALANCE.md decisions 5 (recommended 15 -> 8) and 6 (recommended pity pick). Waits on the owner's two picks; builds only what they pick."
+      "notes": "BALANCE.md decisions 5 (recommended 15 -> 8) and 6 (recommended pity pick). Owner inb_962a2a8a: cost 15 -> 8. Waits on the targeting pick (inb_196ea4f5); builds only what they pick."
     },
     {
       "id": "fu-291", "waveId": "w74", "goalId": "g-backlog-dec",
