@@ -1,5 +1,20 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w76 gated, ready-to-merge after w73, w74, w75 (w77 next). 2026-12-14. (older)
+
+- **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), w74 (tip c0d67bb, gate ca3fca3b EXIT 0 at 647ba05), w75 (tip d2d1252, gate d9ce78f5 EXIT 0 at 2046b72), then w76. Jarvis files each card after the one before is on master. After each fast-forward, merge master into the next wave only if needed.
+- **wave/w73, wave/w74, wave/w75** (frozen, no commits): see the archive blocks.
+- **wave/w76** (slot-1): cut from wave/w75 2046b72, wave/w75 d2d1252 merged in (06a85ec). Gate d3d0a232fe3302fbb2a9ca8dbcc64b15 EXIT 0 at 3cf82cd; review rev_165f8bfc92ad pass 88 (first review rev_43ada010f3f1 blocked: major = fu-297 read as w76 work, moved to planned wave w78; minor duplicate CSS rule fixed 9d9af29; minor "no automated test" -> fu-306). After the gate only board + resume commits.
+- **w76 merged:** fu-303 + fu-305 (8a4f831; late-game samples only with --balance-report, help column-count spec, floor spec pins XP values), fu-304 (f3383fc + 3cf82cd: card order was stable, the "jump" was the scroll; open card at 1366 now 387 px, was 807, six-tile row under 1800 px). Lint pass, set-conversion 16/16.
+- **Walk:** parked w76/fu-304-walk f68b145 (slot-4): 1 HIGH (open "How it works" help in the sticky toolbar covers the opened card at 1366; not new in w76) -> fu-307 in w77 (dec_03891fe1); MED roll line scrolls away + "Not collected" wraps -> fu-307; MED dead space at 1920 beside the tall card (open); 3 LOW.
+- **Next: w77** (cut from this tip after the resume commit): fu-306 (spec for card order + 1366 fit, dec_f075ed90) and fu-307 (sticky toolbar / roll line / tile label, dec_03891fe1; before/after shots 1366 + 1920, walk + UI/UX critique on the card). Board entries for both go on wave/w77. fu-297 planned in w78 (owner inb_6dfd53ea).
+- **Owner goals:** og_7beb7e9d (g-backlog-dec) open; og_7c84af12 (g-prestige-floor) done in w75 (fu-301, fu-302) + fu-305 in w76; goal goes done when w76 reaches master.
+- **Parked (carry, unchanged):** fu-246 (quiet window), fu-160 (owner OK on majors); scratch/walk branches check/w16-fix-check, check/fu-97-a22-wip, check/combined-dc10-fu117, check/dc10-old-templates, w29/walk, w32/fu-138-fix3, check/w48-all, w48/fu-183-walk, check/w49-all, check/w49-all2, w49/fu-203-walk, check/w50-all(+2), w50/fu-207-walk, walk branches w51..w71, w73/fu-287-walk, w74/fu-290-walk, w75/fu-299-walk, w76/fu-304-walk; scratch check/w73-all, check/w73-shots: kept, never merged. Superseded lane heads kept: w73/fu-289, w73/fu-289-r2, w73/fu-291, w73/fu-292, w76/fu-304-r3 (merged).
+- **Slots:** slot-1 wave/w76; slot-6 wave/w75; slot-4 w76/fu-304-walk; slot-5 w76/fu-303; slot-2 frozen (wave/w32); slot-3 dirty by design (w28/fu-108).
+- **Leftovers:** none new; stray file `.claude/worktrees/handoff-hv-1.md` (old, left as is).
+- **Lessons:** under lag holds the PM queues heavy commands itself and gives lanes ready bundles. A proposed task in any reviewed wave (running or the one after) makes the blind review block: park owner-hold tasks in their own planned wave. A walk script's after-shot of a highlighted card must locate it by id (the highlight clears after 1.5 s).
+- **Push:** the station pushes master after fast_forward; no wave branches pushed.
+
 ## wave/w75 gated, ready-to-merge after w73, w74 (w76 running). 2026-12-14. (older)
 
 - **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), then w74 (tip c0d67bb, gate ca3fca3b EXIT 0 at 647ba05; Jarvis files its card after w73 is on master), then w75. After each fast-forward, merge master into the next wave only if needed.

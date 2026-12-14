@@ -6456,6 +6456,13 @@
       "notes": "Branch w76/fu-304-walk (f68b145) is parked, kept and not merged. It holds the w76 flow walk + UI/UX critique (docs/handoffs/fu-304.md \"## w76 walk\") and shots fu-304-walk-*. HIGH (help covers opened card) -> fu-307 in w77. Deleting it needs the owner."
     },
     {
+      "id": "w77-walk", "waveId": "w77", "goalId": "g-backlog-dec",
+      "title": "Walk branch w77/fu-307-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w77/fu-307-walk (fbab074) is parked, kept and not merged. It holds the w77 flow walk + UI/UX critique (docs/handoffs/fu-307.md \"## w77 walk\") and shots fu-307-walk-*. HIGH (see-through roll line) fixed in-wave 33ba190. Deleting it needs the owner."
+    },
+    {
       "id": "fu-306", "waveId": "w77", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w76 review: a test for the Sets page card order and the 1366 fit (rev_43ada010f3f1-3)",
       "owns": ["src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-306.md"],
