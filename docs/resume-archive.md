@@ -1,5 +1,20 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w75 gated, ready-to-merge after w73, w74 (w76 running). 2026-12-14. (older)
+
+- **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), then w74 (tip c0d67bb, gate ca3fca3b EXIT 0 at 647ba05; Jarvis files its card after w73 is on master), then w75. After each fast-forward, merge master into the next wave only if needed.
+- **wave/w73** (frozen, no checkout), **wave/w74** (frozen, no checkout): see the archive blocks.
+- **wave/w75** (slot-6): based on wave/w74 c0d67bb. Gate d9ce78f5a7cc33f70a072be6a385efc3 EXIT 0 at 2046b72; review rev_42a10444731a pass 88 (first review rev_035344f8e508 blocked on fu-297, a proposed task the reviewer read as wave work: moved to w76). After the gate only board + resume commits.
+- **w75 merged:** fu-298 (set-token sim old 15 vs live cost), fu-294 (balance re-sim in BALANCE.md (b), (c), (e): research from 100 = 24% fewer fights to L250, +9% DPS; cost 8 + pity = first set in about 3,758 fights; Warrior wall 100 -> 75; reforge rank 4 at 96% of old wall vs 60% target, decision 10 still open), fu-299 + fu-300 folded (compact two-column Sets help; Show in set opens, scrolls clear of the toolbar and gold-outlines the card), fu-301 (Prestige 200 floor: degenerate 26 fights; expected-rarity S4 303 fights / 242 s), fu-302 (sim median to L200 7,258 fights / 32,601 s = about 24x S4 fights; main gap: stalls at single levels). Combined specs 22 SUCCESS, lint clean; per-task checks in handoffs.
+- **Walk:** parked w75/fu-299-walk 02c1991: 0 HIGH, 2 MED (cards reshuffle on open; open card taller than 1366) -> fu-304 (w76), 5 LOW.
+- **wave/w76** (slot-1, running): cut from 2046b72 (merge wave/w75 a later tip in before its gate). fu-303 + fu-305 merged (8a4f831; tech debt from the w75 reviews; 20 SUCCESS, bites bit); fu-304 approved, lane queued for the lag hold (slot-4, branch w76/fu-304 from 7cf24a3); fu-297 proposed (owner inb_6dfd53ea).
+- **Owner goals:** og_7beb7e9d (g-backlog-dec) open; og_7c84af12 (g-prestige-floor) work done in w75 (fu-301, fu-302) + fu-305 in w76; goal goes done when those reach master.
+- **Parked (carry, unchanged):** fu-246 (quiet window), fu-160 (owner OK on majors); scratch/walk branches check/w16-fix-check, check/fu-97-a22-wip, check/combined-dc10-fu117, check/dc10-old-templates, w29/walk, w32/fu-138-fix3, check/w48-all, w48/fu-183-walk, check/w49-all, check/w49-all2, w49/fu-203-walk, check/w50-all(+2), w50/fu-207-walk, walk branches w51..w71, w73/fu-287-walk, w74/fu-290-walk, w75/fu-299-walk; scratch check/w73-all, check/w73-shots: kept, never merged. Superseded lane heads kept: w73/fu-289, w73/fu-289-r2, w73/fu-291, w73/fu-292.
+- **Slots:** slot-1 wave/w76; slot-6 wave/w75; slot-4 w75/fu-299-walk (fu-304 lane next); slot-5 w76/fu-303; slot-2 frozen (wave/w32); slot-3 dirty by design (w28/fu-108).
+- **Leftovers:** none new; stray file `.claude/worktrees/handoff-hv-1.md` (old, left as is).
+- **Lessons:** under lag holds the PM queues heavy commands itself and gives lanes ready bundles; the PM may redirect output to git-ignored scratch files (lanes may not). A spec outside a task's owns can pin an old number: grep specs for a changed constant before the gate. A proposed task left in a running wave makes the blind review block: keep proposed tasks in a planned wave.
+- **Push:** the station pushes master after fast_forward; no wave branches pushed.
+
 ## wave/w74 gated, ready-to-merge after w73 (w75 running). 2026-12-14. (older)
 
 - **Main: master = 9607258.** Merges stay in order: w73 first (merge card inb_25a9c608 waits on the owner; reviewed tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), then w74.

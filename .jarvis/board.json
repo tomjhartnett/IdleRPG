@@ -6441,6 +6441,13 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
       "notes": "Branch w75/fu-299-walk (02c1991) is parked, kept and not merged (walk docs stay off the gated tip). It holds only the w75 flow walk + expert UI/UX critique (docs/handoffs/fu-299.md \"## w75 walk\") and shots docs/audit/2026-12/shots/fu-299-walk-*. Deleting it needs the owner."
+    },
+    {
+      "id": "w76-walk", "waveId": "w76", "goalId": "g-backlog-dec",
+      "title": "Walk branch w76/fu-304-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w76/fu-304-walk (f68b145) is parked, kept and not merged. It holds the w76 flow walk + UI/UX critique (docs/handoffs/fu-304.md \"## w76 walk\") and shots fu-304-walk-*. HIGH (help covers opened card) -> fu-307 in w77. Deleting it needs the owner."
     }
   ]
 }
