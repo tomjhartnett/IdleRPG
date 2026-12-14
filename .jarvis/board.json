@@ -6484,7 +6484,7 @@
     {
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Sets page sticky bar: show only one Roll button at a time, and no cut-off toolbar sliver when scrolled at 1920 (w78 walk MEDs)",
-      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/audit/2026-12/shots/fu-310-*"],
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/audit/2026-12/shots/fu-310-*", "docs/audit/2026-12/shots/fu-311-*"],
       "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_214d893f (w79). Host for fu-311 (dec_17efbaf6), branch w79/fu-310. Before/after shots 1366 + 1920; flow walk + critique. Keep set-conversion CSS under the 8 kB budget (prod ng build)."
     },
