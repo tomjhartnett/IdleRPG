@@ -24,7 +24,7 @@ describe('FeatureUnlockService', () => {
 
   it('exposes the confirmed ladder levels', () => {
     const expected: Record<string, number> = {
-      bestiary: 10, relics: 25, skills: 50, smithing: 50, research: 150,
+      bestiary: 10, relics: 25, skills: 50, smithing: 50, research: 100,
       prestige: 200, setMastery: 300, awakening: 350, paragon: 800
     };
     for (const k of ALL) expect(service.getUnlockLevel(k)).toBe(expected[k]);
@@ -45,6 +45,14 @@ describe('FeatureUnlockService', () => {
     expect(service.isUnlocked('skills')).toBe(true);
     expect(service.isUnlocked('smithing')).toBe(true);
     expect(service.isUnlocked('research')).toBe(false);
+  });
+
+  it('unlocks research at level 100 and not at 99', () => {
+    service.checkAndUnlock(99);
+    expect(service.isUnlocked('research')).toBe(false);
+    service.checkAndUnlock(100);
+    expect(service.isUnlocked('research')).toBe(true);
+    expect(service.isUnlocked('prestige')).toBe(false);
   });
 
   it('unlocks everything at level 800', () => {
