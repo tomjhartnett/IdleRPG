@@ -6065,8 +6065,8 @@
       "id": "fu-294", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Balance re-sim after the set, research and Warrior picks land; record the new numbers in BALANCE.md",
       "owns": ["docs/balance/2026-12/BALANCE.md", "docs/balance/2026-12/resim-2026-12.log", "docs/handoffs/fu-294.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292", "fu-298"],
-      "notes": "Approved dec_c26c3485 (w75, after w74). One sim run when Jarvis opens a quiet window, after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md. Docs only."
+      "status": "running", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292", "fu-298"],
+      "notes": "Approved dec_c26c3485 (w75, after w74). No quiet window (dec_f45a9ab2): normal heavy lane, foreground batches per section b, c, e. One sim run after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md. Docs only."
     },
     {
       "id": "fu-295", "waveId": "w74", "goalId": "g-backlog-dec",
