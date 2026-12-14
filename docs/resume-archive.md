@@ -1,5 +1,19 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w73 gated, ready-to-merge (w74 running). 2026-12-14. (older)
+
+- **Main: master = 9607258** (gated code 78ea5f8, gate 8bb0abd98135254e32a525c457c74f48 EXIT 0). Waits for the w73 fast-forward.
+- **wave/w73** (slot-1): gate 3a6f171cc4057cf9795b02f51c04d8cb EXIT 0 at 4def36b (1st gate 4e1b27d6 EXIT 1 at 8c43805: progression spec expected 4 unlocks at L120; fix round w73/fu-291-r3 365fb9e, owns + that spec dec_5c8496ea). Review rev_6a0c79668a74 pass 91 (minor 1 fixed in-wave 60eb1a7, minor 2 closed by the check results). Tip after this resume commit: docs only, keeps the gate.
+- **w73 merged:** fu-287 (reforge cap hint), fu-288 (Sets Ancient copy), fu-289 (Bestiary nav flash), fu-291 (Research at 100), fu-292 (Warrior +10% physical below 50), fu-293 (smithing advice). Combined specs 416 SUCCESS, lint clean, six bites bit; results in each handoff. Shots docs/audit/2026-12/shots/fu-28{7,8,9}-*, fu-293-*.
+- **Walk:** parked branch w73/fu-287-walk 9a6b635 (never merge): 6 steps pass, 0 HIGH / 3 MED / 4 LOW; MEDs became fu-295, fu-296 (approved w74, dec_0b06057e) and fu-297 (proposed, owner inb_6dfd53ea). fu-292 check: L30 vs L50 damage near equal is the expected result (str 244 x1.10 ~ str 371).
+- **w74 (running):** cut wave/w74 from this commit. fu-290 on w74/fu-290 f469bab (checks done: lint, 59 SUCCESS, two bites; shots NOT taken). fu-295 + fu-296 on w74/fu-295 a8043db (CSS only; checks + shots NOT run: heavy queue). Next: shots/checks for all three, merge_lane into wave/w74, review, walk, gate.
+- **w75:** fu-294 (re-sim, ask Jarvis for a quiet window; note set-tokens.spec COSTS now [8, 8]); fu-297 if the owner approves. After fu-294: Jarvis extra job og_7c84af12 (Prestige 200 fastest-time floor vs docs/SIMULATION.md): breakdown only, report "breakdown ready".
+- **Parked (carry, unchanged):** fu-246 (quiet window), fu-160 (owner OK on majors); scratch/walk branches check/w16-fix-check, check/fu-97-a22-wip, check/combined-dc10-fu117, check/dc10-old-templates, w29/walk, w32/fu-138-fix3, check/w48-all, w48/fu-183-walk, check/w49-all, check/w49-all2, w49/fu-203-walk, check/w50-all(+2), w50/fu-207-walk, walk branches w51..w71 and w73/fu-287-walk: kept, never merged. Scratch check/w73-all, check/w73-shots (never merge). Superseded lane heads kept: w73/fu-289, w73/fu-289-r2, w73/fu-291, w73/fu-292.
+- **Slots:** slot-1 wave/w73; slot-4 w74/fu-295; slot-5 w74/fu-290; slot-6 w73/fu-291-r3 (merged); slot-2 frozen (wave/w32); slot-3 dirty by design (w28/fu-108).
+- **Leftovers:** none new; stray file `.claude/worktrees/handoff-hv-1.md` (old, left as is).
+- **Lessons:** the station owns guard reads master's board, so tasks added on a wave branch are not enforced (check lane diffs by hand). Lanes cannot redirect shell output to files. A spec outside a task's owns can still pin an old number: grep every spec for the changed constant before the gate (fu-291 missed player-management-progression.service.spec.ts).
+- **Push:** the station pushes master after fast_forward; no wave branches pushed.
+
 ## stopped: wave/w73 in progress (redeploy 39da5155, graceful). 2026-12-14. (older)
 
 - **Main: master = 9607258** (board breakdown commit on d72ac93; gated code 78ea5f8, gate 8bb0abd98135254e32a525c457c74f48 EXIT 0). Nothing waits for a fast-forward.
