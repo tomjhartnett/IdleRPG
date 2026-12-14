@@ -319,11 +319,15 @@ describe('SetConversionComponent', () => {
       it('once the toolbar has scrolled out, Roll again becomes visible', async () => {
         if (!supported) { pending('animation-timeline: view() is not supported in this browser'); return; }
         expect(scroller.scrollHeight).withContext('content must overflow the 300 px scroller').toBeGreaterThan(scroller.clientHeight + 1000);
+        // Only the scroll-driven animations change these: hidden at the top, visible after scrolling.
+        expect(scroller.scrollTop).toBe(0);
+        expect(getComputedStyle(again).visibility).toBe('hidden');
         scroller.scrollTop = scroller.scrollHeight;
         await raf2();
         await raf2();
         expect(scroller.scrollTop).toBeGreaterThan(500);
         expect(getComputedStyle(again).visibility).toBe('visible');
+        expect(parseFloat(getComputedStyle(toolbarRoll.closest('.sets-toolbar') as HTMLElement).opacity)).toBeLessThan(0.5);
       });
     });
 
