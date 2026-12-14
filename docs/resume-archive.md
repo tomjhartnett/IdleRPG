@@ -1,5 +1,16 @@
 # Resume archive (older PM handoffs, newest first)
 
+## stopped: wave/w79 merged + reviewed, gate queued (not yet run); w73..w78 on master. 2026-12-14. (older)
+
+- **Main: master = 87bf925** (= wave/w78 tip). Fast-forwards this session, each pushed by the station: w75 d2d1252 (gate d9ce78f5 EXIT 0 at 2046b72), w76 b36859d (gate d3d0a232 EXIT 0 at 3cf82cd), w77 8bbbad3 (gate 9a12f596 EXIT 0 at 33ba190), w78 87bf925 (gate 422049a6 EXIT 0 at 4a13ba7). Master is an ancestor of wave/w79: no merge needed.
+- **wave/w79** (slot-5): cut from wave/w78 87bf925. Tip = this resume commit (board + resume only after ad45f81). Gate: queued, not run (the PM stopped for Jarvis).
+- **Reviews:** rev_44d9eaa6dd20 pass 85 (minors -> fu-312), rev_ea61dd927985 pass 86 (minors -> fu-314), rev_3d4b2fcd637e pass 89 at 2189627 (minor 1 -> fu-315 fixed 12f996e; minor 2 board.json bookkeeping: no change, Jarvis). Review score for the card: 89.
+- **w79 merged:** fu-310 (c8858e6: with How it works open, Roll again shows only once the toolbar Roll button has scrolled out; toolbar fades as it leaves, no sliver at 1920; scroll-driven CSS) hosting fu-311 (Roll again click + disabled specs, plainer roll-line CSS), round 2 fu-312 (7549d4c: 2 scroll-driven specs), round 3 fu-314 (9a600f7: scrolled spec bites; every w79 handoff check section from real results), fu-315 (12f996e: handoffs reread against what merged). Checks (round 3 tree b8f9155): set-conversion 24/24; bites 2 FAILED (Roll again animation) and 1 FAILED (toolbar fade); prod build exit 0, no budget line (8 kB style budget kept); lint pass.
+- **Walk:** parked w79/fu-310-walk 90db132 (board w79-walk): HIGH 0; MED-1 long name wraps at 1366, MED-2 disabled Roll again gives no reason (both not caused by w79), LOW-1 crossfade overlap (w79) -> fu-313; LOW-2 caption gap, LOW-3 card text under the line: notes only. Shots fu-310-walk-*; before/after fu-310-before-/after-*.
+- **Next was w80:** fu-297 (WIP w80/fu-297 0c26164) and fu-313 (dec_005f8520).
+- **Owner goals:** og_7beb7e9d (g-backlog-dec) open; og_7c84af12 (g-prestige-floor) done on the w79 board (doneCommit 3cf82cd).
+- **Lessons:** lanes cannot redirect shell output to files (hook): briefs pipe to tail/grep. Handoffs: a check section is rewritten from real results, never left with NOT RUN lines beside later results (Jarvis). Under lag holds the PM runs queued heavy commands on "run it now".
+
 ## wave/w78 gated, ready-to-merge after w73..w77 (w79 next). 2026-12-14. (older)
 
 - **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), w74 (tip c0d67bb, gate ca3fca3b at 647ba05), w75 (tip d2d1252, gate d9ce78f5 at 2046b72), w76 (tip b36859d, gate d3d0a232 at 3cf82cd), w77 (tip 8bbbad3, gate 9a12f596 at 33ba190), then w78. Jarvis files each card after the one before is on master. After each fast-forward, merge master into the next wave only if needed.
