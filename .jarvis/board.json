@@ -220,7 +220,10 @@
     {
       "id": "g-prestige-floor",
       "title": "Owner goal og_7c84af12: fastest-possible-time floor for the Prestige 200 unlock from the engine numbers, compared with the docs/SIMULATION.md sim",
-      "status": "open"
+      "status": "done",
+      "doneCommit": "3cf82cd",
+      "changed": "Two balance docs now give the fastest possible fights and play time to reach Prestige 200 from the game's own numbers, and how far the balance sim is from that floor and why.",
+      "tryIt": "Read docs/balance/2026-12/prestige-200-floor.md and prestige-200-compare.md; to recompute, run the prestige-floor spec with BALANCE_REPORT=1 and read the [FLOOR] lines."
     }
   ],
   "waves": [
@@ -679,19 +682,19 @@
       "id": "w74",
       "goalId": "g-backlog-dec",
       "index": 75,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w75",
       "goalId": "g-backlog-dec",
       "index": 76,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w76",
       "goalId": "g-backlog-dec",
       "index": 77,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w77",
@@ -6501,6 +6504,13 @@
       "owns": ["docs/handoffs/fu-312.md"],
       "status": "done", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_4b81cf42, folded into fu-310 round 2 (w79/fu-310-r2, merged 7549d4c; host owns spec + fu-310.md + this handoff). Review rev_44d9eaa6dd20-1 (no spec for view-timeline Roll again/fade), -2 (stale NOT RUN notes in fu-310.md)."
+    },
+    {
+      "id": "fu-315", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Tech debt from the w79 review: fix the out-of-date first line of the fu-310 handoff (1 minor finding; the board.json finding needs no change)",
+      "owns": ["docs/handoffs/fu-310.md"],
+      "status": "done", "proposedBy": "pm", "tags": ["docs", "tech-debt"], "estimateMin": 5, "gated": false,
+      "notes": "Approved dec_6b75adcd, folded into fu-310 (PM fix 12f996e before the w79 gate): every w79 handoff reread against what merged. Review rev_3d4b2fcd637e-1; -2 (board.json) no change."
     },
     {
       "id": "fu-314", "waveId": "w79", "goalId": "g-backlog-dec",
