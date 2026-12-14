@@ -295,6 +295,22 @@ describe('SetConversionComponent', () => {
       expect(getComputedStyle(sticky).display).not.toBe('contents');
     });
 
+    it('Roll again calls rollPiece when clicked', () => {
+      const spy = spyOn(component, 'rollPiece').and.callThrough();
+      const again = fixture.nativeElement.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
+      expect(again.disabled).toBeFalse();
+      again.click();
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it('Roll again is disabled when tokens are short', () => {
+      Object.defineProperty(component.playerService, 'setTokens', { get: () => 0, configurable: true });
+      fixture.detectChanges();
+      expect(component.canRoll()).toBeFalse();
+      const again = fixture.nativeElement.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
+      expect(again.disabled).toBeTrue();
+    });
+
     it('shows a missing piece as a one-line Missing tag', () => {
       component.toggleSet('berserker_rage');
       fixture.detectChanges();
