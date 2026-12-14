@@ -11,7 +11,8 @@
       <app-loadout-manager></app-loadout-manager>
     }
     @if (tab==='collection') {
-      <!-- Toolbar: one sticky line -->
+      <!-- fu-307: bar + roll result stick together; while How it works is open the bar scrolls and only the roll result sticks -->
+      <div class="sets-sticky">
       <div class="sets-toolbar" data-testid="roll-box">
         <span class="tb-item" title="Earned from defeating milestone bosses (every 25 levels)"><img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token" width="20" height="20"> Tokens <span class="text-warning font-mono">{{setTokens}}</span></span>
         <span class="tb-item" title="Collect every piece of a set to count as complete">Sets <span class="font-mono" [class.text-success]="hasAllSets()">{{getCompleteSetsCount()}} / {{getSets().length}}</span></span>
@@ -51,6 +52,7 @@
             <button class="btn btn-sm ml-sm" (click)="jumpToSet(lastRoll.setId)">Show in set</button>
           </div>
         }
+      </div>
         <!-- All Sets Collected Message -->
         @if (hasAllSets()) {
           <div class="mb-lg p-md all-sets-box">
@@ -129,7 +131,7 @@
                         @if (!hasSetPiece(set.id, slot)) {
                           <div class="item-placeholder" [attr.title]="dropHint">
                             <div class="placeholder-icon">{{slot}}</div>
-                            <div class="text-sm text-muted">Not collected</div>
+                            <div class="text-sm text-muted missing-tag">Missing</div>
                           </div>
                         }
                       </div>
