@@ -6399,7 +6399,7 @@
       "id": "fu-302", "waveId": "w75", "goalId": "g-prestige-floor",
       "title": "Prestige 200 floor vs the balance sim: compare the floor with the sim's actual time to level 200 and explain the gap",
       "owns": ["docs/balance/2026-12/prestige-200-compare.md", "docs/SIMULATION.md", "src/app/simulation/late-game-250.spec.ts", "docs/handoffs/fu-302.md"],
-      "status": "running", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-301", "fu-294"],
+      "status": "done", "proposedBy": "owner", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-301", "fu-294"],
       "notes": "Owns + late-game-250.spec.ts (dec_60a9ddbc): report lines only behind BALANCE_REPORT. Draft on w75/fu-302 9309d2a. Approved dec_07fe26be (w75). og_7c84af12 part 2. One run of the existing late-game sim (seeds 1-10, fights/time to L200), no code change; compare with fu-301's floor, explain the gap; one pointer line in SIMULATION.md. Tuning ideas come back as proposals."
     }
   ]
