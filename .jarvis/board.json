@@ -6050,9 +6050,9 @@
     {
       "id": "fu-292", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Warrior early wall: apply the owner's pick (+10% base damage before Skills unlock, or boss HP 2.8 -> 2.6 for all classes)",
-      "owns": ["src/app/models/class.model.ts", "src/app/models/class.model.spec.ts", "docs/handoffs/fu-292.md"],
+      "owns": ["src/app/engine/abilities.ts", "src/app/engine/abilities.spec.ts", "src/app/models/entity.model.ts", "src/app/models/entity.model.spec.ts", "src/app/models/class.model.ts", "src/app/models/class.model.spec.ts", "docs/handoffs/fu-292.md"],
       "status": "running", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 45, "gated": true,
-      "notes": "Approved dec_4c0d6e5b (w73). Owner inb_2d77f3de: +10% Warrior base damage until Skills unlock. BALANCE.md section (e), decision 9."
+      "notes": "Jarvis: owns moved to engine/abilities.ts + entity.model.ts (+specs); class.model only to remove the unused change; passiveBonuses gets level + physicalDamagePercent. Approved dec_4c0d6e5b (w73). Owner inb_2d77f3de: +10% Warrior base damage until Skills unlock. BALANCE.md section (e), decision 9."
     },
     {
       "id": "fu-293", "waveId": "w73", "goalId": "g-backlog-dec",
