@@ -6065,7 +6065,7 @@
       "id": "fu-294", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Balance re-sim after the set, research and Warrior picks land; record the new numbers in BALANCE.md",
       "owns": ["docs/balance/2026-12/BALANCE.md", "docs/balance/2026-12/resim-2026-12.log", "docs/handoffs/fu-294.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292"],
+      "status": "approved", "proposedBy": "pm", "tags": ["docs", "perf"], "estimateMin": 40, "gated": false, "after": ["fu-290", "fu-291", "fu-292", "fu-298"],
       "notes": "Approved dec_c26c3485 (w75, after w74). One sim run when Jarvis opens a quiet window, after fu-290..fu-292 merge; checks sections (b), (c), (e) against BALANCE.md. Docs only."
     },
     {
@@ -6093,8 +6093,8 @@
       "id": "fu-298", "waveId": "w75", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w74 review: set-token sim spec compares the new roll cost with itself (COSTS = [8, 8])",
       "owns": ["src/app/simulation/set-tokens.spec.ts", "docs/handoffs/fu-298.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 15, "gated": false,
-      "notes": "Review rev_97b870de9959-1 (minor). Suggested: COSTS = [15, SET_ROLL_COST] so the sim keeps the old-vs-live pair; useful before fu-294's re-sim."
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 15, "gated": false,
+      "notes": "Approved dec_95015882 (w75, before fu-294). Review rev_97b870de9959-1 (minor). Suggested: COSTS = [15, SET_ROLL_COST] so the sim keeps the old-vs-live pair; useful before fu-294's re-sim."
     },
     {
       "id": "fu-247", "waveId": "w59", "goalId": "g-backlog-dec",
