@@ -6016,21 +6016,21 @@
       "id": "fu-287", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Reforge button at the star cap: show the 'equip a level N+ weapon' hint as a visible second line, not only on hover",
       "owns": ["src/app/components/player-stats/player-stats.component.ts", "src/app/components/player-stats/player-stats.component.html", "src/app/components/player-stats/player-stats.component.css", "src/app/components/player-stats/player-stats.component.spec.ts", "docs/handoffs/fu-287.md", "docs/audit/2026-12/shots/fu-287-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
       "notes": "From the w58 walk LOW (docs/audit/2026-12/walk-fu-240.md): capped hint is hover-only (player-stats.component.ts:79). Before/after shots 1366 and 1920; walk before the gate."
     },
     {
       "id": "fu-288", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Sets page copy: say the Ancient roll needs Set Mastery (level 300), not just 'once you own every piece'",
       "owns": ["src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-288.md", "docs/audit/2026-12/shots/fu-288-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
       "notes": "BALANCE.md owner decision 7, recommended answer (copy fix only; rule unchanged). set-conversion.component.html:35."
     },
     {
       "id": "fu-289", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Nav flash when Bestiary unlocks, as Smithing, Relics and Research already do (Sets never unlocks: dropped)",
       "owns": ["src/app/components/header/header.component.ts", "src/app/components/header/header.component.html", "src/app/components/header/header.component.spec.ts", "docs/handoffs/fu-289.md", "docs/audit/2026-12/shots/fu-289-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": false,
       "notes": "Approved dec_db2ed75d (w73). Jarvis: owns + header.component.html for one [class.flash]=\"bestiaryAlert\" binding, no CSS; Sets half dropped (retired unlock key). BROWSER.md item 8, VERIFY #109."
     },
     {
@@ -6044,21 +6044,21 @@
       "id": "fu-291", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Research unlock: apply the owner's pick (level 150 -> 100, or keep 150 and grant about 1,500 credits)",
       "owns": ["src/app/services/feature-unlock.service.ts", "src/app/services/feature-unlock.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "src/app/simulation/sim-engine.spec.ts", "docs/handoffs/fu-291.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
+      "status": "done", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
       "notes": "Approved dec_dfad024d (w73); owns + tutorial service/spec, sim-engine spec (Jarvis): research tutorial triggers at 100. Owner inb_42bdffc8: unlock Research at level 100. BALANCE.md decision 3, DEV_REVIEW 3.3. feature-unlock.service.ts:50."
     },
     {
       "id": "fu-292", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Warrior early wall: apply the owner's pick (+10% base damage before Skills unlock, or boss HP 2.8 -> 2.6 for all classes)",
       "owns": ["src/app/engine/abilities.ts", "src/app/engine/abilities.spec.ts", "src/app/models/entity.model.ts", "src/app/models/entity.model.spec.ts", "src/app/models/class.model.ts", "src/app/models/class.model.spec.ts", "docs/handoffs/fu-292.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 45, "gated": true,
+      "status": "done", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 45, "gated": true,
       "notes": "Jarvis: owns moved to engine/abilities.ts + entity.model.ts (+specs); class.model only to remove the unused change; passiveBonuses gets level + physicalDamagePercent. Approved dec_4c0d6e5b (w73). Owner inb_2d77f3de: +10% Warrior base damage until Skills unlock. BALANCE.md section (e), decision 9."
     },
     {
       "id": "fu-293", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Smithing panel: apply the owner's pick on a stop-line hint ('weapon to about +25, set pieces to about +15, nothing else')",
       "owns": ["src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.css", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-293.md", "docs/audit/2026-12/shots/fu-293-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": true,
+      "status": "done", "proposedBy": "pm", "tags": ["ui"], "estimateMin": 30, "gated": true,
       "notes": "Approved dec_c26c3485 (w73). Owner inb_463fd0e8: one short advice line (weapon to about +25, set pieces to about +15, nothing else). BALANCE.md decision 2."
     },
     {
