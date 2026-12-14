@@ -691,7 +691,7 @@
       "id": "w76",
       "goalId": "g-backlog-dec",
       "index": 77,
-      "status": "planned"
+      "status": "running"
     }
   ],
   "tasks": [
@@ -6104,8 +6104,22 @@
       "id": "fu-303", "waveId": "w76", "goalId": "g-backlog-dec",
       "title": "Tech debt from the w75 review: late-game sim samples on every run; Sets two-column help has no spec",
       "owns": ["src/app/simulation/late-game-250.spec.ts", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-303.md"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 20, "gated": false,
-      "notes": "Review rev_035344f8e508-2 (sampleEveryFights 25 on every run; only the report needs it) and -3 (two-column help proved only by shots)."
+      "status": "running", "proposedBy": "pm", "tags": ["tech-debt", "tests"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_00c7bef4 (w76). Review rev_035344f8e508-2 and rev_42a10444731a-1 (sampleEveryFights 25 on every run; only the report needs it) and rev_035344f8e508-3 (two-column help proved only by shots)."
+    },
+    {
+      "id": "fu-304", "waveId": "w76", "goalId": "g-backlog-dec",
+      "title": "Sets page: opening a set card (or Show in set) should not reshuffle the other cards, and an open card should fit a 1366 screen",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "docs/handoffs/fu-304.md", "docs/audit/2026-12/shots/fu-304-*"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_fb278f53 (w76). From the w75 walk MEDs (fu-299-walk-roll1-show-0.5s-1366.png, roll3-show-0.5s-1366.png). Before/after shots at 1366; walk + UI/UX critique on the merge card."
+    },
+    {
+      "id": "fu-305", "waveId": "w76", "goalId": "g-prestige-floor",
+      "title": "Prestige 200 floor spec: pin one known value so a wrong XP model fails the test",
+      "owns": ["src/app/simulation/prestige-floor.spec.ts", "docs/handoffs/fu-305.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["tests", "tech-debt"], "estimateMin": 20, "gated": false,
+      "notes": "Approved dec_fb278f53 (w76). Review rev_42a10444731a-2 (sanity checks only test ordering; helper exported from a spec file)."
     },
     {
       "id": "fu-298", "waveId": "w75", "goalId": "g-backlog-dec",
