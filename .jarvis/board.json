@@ -6466,8 +6466,8 @@
       "id": "fu-307", "waveId": "w77", "goalId": "g-backlog-dec",
       "title": "Sets page: keep the open How it works panel from covering the set cards (stick only the one-line toolbar), keep the roll result in view, shorter missing-tile label",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "docs/handoffs/fu-307.md", "docs/audit/2026-12/shots/fu-307-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
-      "notes": "Approved dec_03891fe1 (w77). From the w76 walk HIGH + MED 1, MED 3 (fu-304-walk-roll1-05s-1366.png). Before/after shots 1366 + 1920; walk + UI/UX critique on the merge card."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "Approved dec_03891fe1 (w77). Merged e3a4057: help panel scrolls away, bar + roll line sticky (help open: roll line only); card top 269 below roll line 181 at 1366; Missing label 0.7rem. Lint pass, 16/16. Shots fu-307-*."
     }
   ]
 }
