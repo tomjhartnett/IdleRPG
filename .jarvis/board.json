@@ -6111,8 +6111,8 @@
       "id": "fu-304", "waveId": "w76", "goalId": "g-backlog-dec",
       "title": "Sets page: opening a set card (or Show in set) should not reshuffle the other cards, and an open card should fit a 1366 screen",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "docs/handoffs/fu-304.md", "docs/audit/2026-12/shots/fu-304-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_fb278f53 (w76). From the w75 walk MEDs (fu-299-walk-roll1-show-0.5s-1366.png, roll3-show-0.5s-1366.png). Before/after shots at 1366; walk + UI/UX critique on the merge card."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_fb278f53 (w76). Merged f3383fc (2 rounds): order was stable (only scroll); open card at 1366 now 387 px (was 807), six-tile row. Lint pass, 16/16 specs. Shots fu-304-*."
     },
     {
       "id": "fu-305", "waveId": "w76", "goalId": "g-prestige-floor",
