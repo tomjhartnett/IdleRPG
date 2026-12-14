@@ -6469,6 +6469,13 @@
       "notes": "Branch w77/fu-307-walk (fbab074) is parked, kept and not merged. It holds the w77 flow walk + UI/UX critique (docs/handoffs/fu-307.md \"## w77 walk\") and shots fu-307-walk-*. HIGH (see-through roll line) fixed in-wave 33ba190. Deleting it needs the owner."
     },
     {
+      "id": "w78-walk", "waveId": "w78", "goalId": "g-backlog-dec",
+      "title": "Walk branch w78/fu-308-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w78/fu-308-walk (5bf5811) is parked, kept and not merged. It holds the w78 flow walk + UI/UX critique (docs/handoffs/fu-308.md \"## w78 walk\") and shots fu-308-walk-*. HIGH (1920 tiles unreadable) fixed in-wave bbb4264. Deleting it needs the owner."
+    },
+    {
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",
       "title": "Sets page polish from the w76/w77 walks: keep a Roll button in reach while How it works is open, and fill the empty space beside a tall open card at 1920",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-308.md", "docs/audit/2026-12/shots/fu-308-*"],

@@ -1,5 +1,20 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w77 gated, ready-to-merge after w73..w76 (w78 next). 2026-12-14. (older)
+
+- **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), w74 (tip c0d67bb, gate ca3fca3b EXIT 0 at 647ba05), w75 (tip d2d1252, gate d9ce78f5 EXIT 0 at 2046b72), w76 (tip b36859d, gate d3d0a232 EXIT 0 at 3cf82cd), then w77. Jarvis files each card after the one before is on master. After each fast-forward, merge master into the next wave only if needed.
+- **wave/w73..w76** (frozen, no commits): see the archive blocks.
+- **wave/w77** (slot-5): cut from wave/w76 b36859d. Gate 9a12f5965244ea9896c7440631b189b8 EXIT 0 at 33ba190; review rev_30a21c560b79 pass 88 (first review rev_c07e2c15c2ef pass 84, minors fixed in-wave a9c11f3; second-review minors -> fu-308, fu-309 in w78). After the gate only board + resume commits.
+- **w77 merged:** fu-307 (e3a4057 + 33ba190: only the one-line toolbar and roll line stick; with How it works open the help scrolls away and only the roll line sticks; roll line opaque, joined to the toolbar; missing tiles read "Missing" at 0.7rem), fu-306 (663f77e, e4b309a, a9c11f3: specs for card order, 1366 fit, sticky layout, Missing tag; bites 2F each). Lint pass, set-conversion 20/20.
+- **Walk:** parked w77/fu-307-walk fbab074 (slot-4): 1 HIGH (see-through sticky roll line) fixed in-wave 33ba190 (shots fu-307-r2-*); MED Roll button scrolls away with help open -> fu-308; MED roll line as a second bar fixed by the same join; 3 LOW.
+- **Next: w78** (cut from this tip after the resume commit): fu-308 (Roll in reach while help open; fill space beside a tall open card at 1920; card order must not change; dec_bfbb1b56; shots 1366 + 1920, walk + critique) and fu-309 (karma ChromeHeadless window 1366x768, dec_ac991076; full spec suite in foreground batches; any spec needing a wider window goes to Jarvis, never widen). fu-297 stays proposed (owner inb_6dfd53ea): move it to a planned w79 before w78's review.
+- **Owner goals:** og_7beb7e9d (g-backlog-dec) open; og_7c84af12 (g-prestige-floor) done in w75 + fu-305 in w76; goal goes done when w76 reaches master.
+- **Parked (carry, unchanged):** fu-246 (quiet window), fu-160 (owner OK on majors); scratch/walk branches check/w16-fix-check, check/fu-97-a22-wip, check/combined-dc10-fu117, check/dc10-old-templates, w29/walk, w32/fu-138-fix3, check/w48-all, w48/fu-183-walk, check/w49-all, check/w49-all2, w49/fu-203-walk, check/w50-all(+2), w50/fu-207-walk, walk branches w51..w71, w73/fu-287-walk, w74/fu-290-walk, w75/fu-299-walk, w76/fu-304-walk, w77/fu-307-walk; scratch check/w73-all, check/w73-shots: kept, never merged. Superseded or merged lane heads kept: w73/fu-289, w73/fu-289-r2, w73/fu-291, w73/fu-292, w76/fu-304-r3, w77/fu-306-r2, w77/fu-307-r2.
+- **Slots:** slot-5 wave/w77; slot-1 wave/w76; slot-6 wave/w75 (the guard refuses a lane moving a slot off a wave branch: brief lanes into slot-4 or a slot on a lane branch); slot-4 w77/fu-307-walk; slot-2 frozen (wave/w32); slot-3 dirty by design (w28/fu-108).
+- **Leftovers:** none new; stray file `.claude/worktrees/handoff-hv-1.md` (old, left as is).
+- **Lessons:** under lag holds the PM queues heavy commands itself and gives lanes ready bundles. Owner-hold tasks sit in their own planned wave, never the wave under review. A walk HIGH caused by the wave's own change is fixed in-wave before the gate; earlier-wave HIGHs become follow-ups.
+- **Push:** the station pushes master after fast_forward; no wave branches pushed.
+
 ## wave/w76 gated, ready-to-merge after w73, w74, w75 (w77 next). 2026-12-14. (older)
 
 - **Main: master = 9607258.** Merges stay in order, one card at a time: w73 (card inb_25a9c608 waits on the owner; tip b0164fa, gate 3a6f171c EXIT 0 at 4def36b), w74 (tip c0d67bb, gate ca3fca3b EXIT 0 at 647ba05), w75 (tip d2d1252, gate d9ce78f5 EXIT 0 at 2046b72), then w76. Jarvis files each card after the one before is on master. After each fast-forward, merge master into the next wave only if needed.
