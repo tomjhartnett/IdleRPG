@@ -686,6 +686,12 @@
       "goalId": "g-backlog-dec",
       "index": 76,
       "status": "running"
+    },
+    {
+      "id": "w76",
+      "goalId": "g-backlog-dec",
+      "index": 77,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -6088,11 +6094,11 @@
       "notes": "Approved dec_0b06057e (w74). From the w73 walk MED (fu-287-walk-smithing-1366.png, fu-293 before shots), pre-existing. CSS only."
     },
     {
-      "id": "fu-297", "waveId": "w75", "goalId": "g-backlog-dec",
+      "id": "fu-297", "waveId": "w76", "goalId": "g-backlog-dec",
       "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*"],
       "status": "proposed", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
-      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start."
+      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start. Moved w75 -> w76 (planned) after review rev_035344f8e508-1 read it as w75 work."
     },
     {
       "id": "fu-298", "waveId": "w75", "goalId": "g-backlog-dec",
