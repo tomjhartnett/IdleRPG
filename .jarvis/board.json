@@ -673,7 +673,7 @@
       "id": "w73",
       "goalId": "g-backlog-dec",
       "index": 74,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w74",
@@ -6118,11 +6118,11 @@
       "notes": "Approved dec_0b06057e (w74). From the w73 walk MED (fu-287-walk-smithing-1366.png, fu-293 before shots), pre-existing. CSS only."
     },
     {
-      "id": "fu-297", "waveId": "w80", "goalId": "g-backlog-dec",
+      "id": "fu-297", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*"],
-      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
-      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner decides (inb_6dfd53ea); do not start. Kept out of running waves: moved to w80 (planned, owner hold; w79 now runs) after reviews rev_035344f8e508-1 and rev_43ada010f3f1-1 read it as wave work."
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
+      "notes": "From the w73 walk MED (fu-287-walk-research-100-1366.png). Owner answered inb_6dfd53ea: 'Yes, on every unlock toast' (an Open button on every feature-unlock toast). Moved w80 -> w79 (no owns shared with fu-310). Lane branch w79/fu-297; before/after shots; flow walk + critique."
     },
     {
       "id": "fu-303", "waveId": "w76", "goalId": "g-backlog-dec",
