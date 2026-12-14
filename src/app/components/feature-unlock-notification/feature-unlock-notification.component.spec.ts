@@ -96,7 +96,37 @@ describe('FeatureUnlockNotificationComponent', () => {
     flush();
   }));
 
-  it('should show correct icon and description', fakeAsync(() => {
+  const make = (feature: any) => ({ feature, level: 1, name: 'X', description: 'd', icon: 'star' });
+  const cases: [string, string][] = [['bestiary', 'bestiary'], ['relics', 'relics'], ['skills', 'skills'], ['smithing', 'smithing'],
+    ['research', 'research'], ['prestige', 'prestige'], ['setMastery', 'sets'], ['awakening', 'relics'], ['paragon', 'prestige']];
+  cases.forEach(([feature, page]) => {
+    it('Open on ' + feature + ' emits ' + page + ' and dismisses', fakeAsync(() => {
+      const emitted: string[] = [];
+      component.navigate.subscribe((p: string) => emitted.push(p));
+      unlockSubject.next(make(feature));
+      tick();
+      fixture.detectChanges();
+      const btn: HTMLButtonElement = fixture.nativeElement.querySelector('.open-button');
+      expect(btn).toBeTruthy();
+      btn.click();
+      fixture.detectChanges();
+      expect(emitted).toEqual([page]);
+      expect(component.recentlyUnlocked).toBeNull();
+      expect(featureUnlockServiceSpy.markDismissed).toHaveBeenCalled();
+      flush();
+    }));
+  });
+
+  it('shows no Open button for a feature without a page', fakeAsync(() => {
+    unlockSubject.next(make('unknownThing'));
+    tick();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.unlock-notification')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.open-button')).toBeNull();
+    flush();
+  }));
+
+  it('should show correct icon and description',fakeAsync(() => {
     unlockSubject.next({
       feature: 'relics',
       level: 10,

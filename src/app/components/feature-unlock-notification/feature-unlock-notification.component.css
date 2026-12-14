@@ -94,6 +94,30 @@
   outline-offset: 2px;
 }
 
+/* fu-297: Open action, same white square look as the dismiss button */
+.open-button {
+  pointer-events: auto;
+  margin-top: 6px;
+  padding: 4px 14px;
+  background: #fff;
+  color: #111827;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.open-button:hover {
+  background: #e5e7eb;
+}
+
+.open-button:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
 @keyframes slideInRight {
   from {
     transform: translateX(100%);
