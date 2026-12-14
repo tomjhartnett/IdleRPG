@@ -50,6 +50,12 @@ describe('SmithingComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows the smithing advice line naming +25 and +15', () => {
+    const t = (fixture.nativeElement.querySelector('.smithing-advice')?.textContent ?? '') as string;
+    expect(t).toContain('+25');
+    expect(t).toContain('+15');
+  });
+
   it('should get gold from player service', () => {
     expect(component.gold).toBe(100);
   });

@@ -19,8 +19,10 @@
   color: var(--text-secondary);
 }
 
+.smithing-advice { margin: 0 0 var(--spacing-lg); font-size: 0.85rem; color: var(--text-secondary); }
+
 .gold-count {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
   font-weight: bold;
   color: var(--accent);
   font-size: 1.2rem;
