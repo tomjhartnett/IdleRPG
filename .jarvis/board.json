@@ -700,13 +700,13 @@
       "id": "w77",
       "goalId": "g-backlog-dec",
       "index": 78,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w78",
       "goalId": "g-backlog-dec",
       "index": 79,
-      "status": "running"
+      "status": "done"
     },
     {
       "id": "w79",
@@ -6125,7 +6125,7 @@
       "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*", "src/app/app.component.html"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
-      "notes": "From the w73 walk MED. Owner inb_6dfd53ea: Open button on every unlock toast. Placed w80 (dec_23ce81d0; w79 brief): starts only with w80. Owns + app.component.html for one (navigate)=\"goToPage($event)\" binding (dec_564fd93b). WIP kept on w79/fu-297 0c26164 (slot-6), not merged."
+      "notes": "From the w73 walk MED. Owner inb_6dfd53ea: Open button on every unlock toast. Placed w80 (dec_23ce81d0; w79 brief): starts only with w80. Owns + app.component.html for one (navigate)=\"goToPage($event)\" binding (dec_564fd93b). WIP kept on w80/fu-297 0c26164 (renamed from w79/fu-297), not merged."
     },
     {
       "id": "fu-303", "waveId": "w76", "goalId": "g-backlog-dec",
@@ -6483,6 +6483,13 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
       "notes": "Branch w78/fu-308-walk (5bf5811) is parked, kept and not merged. It holds the w78 flow walk + UI/UX critique (docs/handoffs/fu-308.md \"## w78 walk\") and shots fu-308-walk-*. HIGH (1920 tiles unreadable) fixed in-wave bbb4264. Deleting it needs the owner."
+    },
+    {
+      "id": "w79-walk", "waveId": "w79", "goalId": "g-backlog-dec",
+      "title": "Walk branch w79/fu-310-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w79/fu-310-walk (90db132) is parked, kept and not merged. It holds the w79 flow walk + UI/UX critique (docs/handoffs/fu-310.md \"## w79 walk\") and shots fu-310-walk-*. HIGH 0, MED 2 + LOW-1 -> fu-313 (w80). Deleting it needs the owner."
     },
     {
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
