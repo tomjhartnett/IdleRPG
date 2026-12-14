@@ -250,6 +250,22 @@ describe('PlayerStatsComponent', () => {
       expect(btn.title).toBe('Item level 35 allows at most 3 stars; equip a level 40+ weapon to reforge further');
     });
 
+    it('shows a visible second line at the cap, and not when ready or locked', () => {
+      equip(35, 3);
+      setCap(true, 3);
+      fixture.detectChanges();
+      const hint = fixture.nativeElement.querySelector('.capped-hint') as HTMLElement;
+      expect(hint.textContent).toContain('Equip a level 40+ weapon to go further');
+
+      setCap(false, 3);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.capped-hint')).toBeNull();
+
+      mockPlayer.level = 1;
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.capped-hint')).toBeNull();
+    });
+
     it('uses the actual stars for a grandfathered over-cap weapon', () => {
       equip(35, 5);
       setCap(true, 3);

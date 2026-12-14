@@ -74,6 +74,11 @@ export class PlayerStatsComponent implements OnInit, DoCheck, OnDestroy {
     return `Star cap reached (Mythic ${Math.max(this.weaponStars, this.reforgeRankCap)} stars)`;
   }
 
+  /** Visible second line at the star cap (the title alone is hover-only, invisible on touch). */
+  get cappedHint(): string {
+    return `Equip a level ${(this.reforgeRankCap + 1) * 10}+ weapon to go further`;
+  }
+
   get cappedTitle(): string {
     const n = this.reforgeRankCap;
     return `Item level ${this.weaponLevel} allows at most ${n} stars; equip a level ${(n + 1) * 10}+ weapon to reforge further`;
