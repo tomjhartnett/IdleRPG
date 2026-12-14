@@ -77,6 +77,15 @@ describe('SetConversionComponent', () => {
     expect(text).toContain('Set Mastery (level ' + component.masteryUnlockLevel + ')');
   });
 
+  it('How it works opens as a compact two-column help list', () => {
+    const box: HTMLDetailsElement = fixture.nativeElement.querySelector('details.help-box');
+    box.open = true;
+    fixture.detectChanges();
+    const list: HTMLElement = box.querySelector('.help-list')!;
+    expect(box.matches('.sets-toolbar .help-box[open]')).toBeTrue();
+    expect(getComputedStyle(list).columnCount).toBe('2');
+  });
+
   it('should list available sets', () => {
     const sets = component.getSets();
     expect(sets.length).toBeGreaterThan(0);
