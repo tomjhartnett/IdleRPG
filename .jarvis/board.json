@@ -6043,9 +6043,9 @@
     {
       "id": "fu-291", "waveId": "w73", "goalId": "g-backlog-dec",
       "title": "Research unlock: apply the owner's pick (level 150 -> 100, or keep 150 and grant about 1,500 credits)",
-      "owns": ["src/app/services/feature-unlock.service.ts", "src/app/services/feature-unlock.service.spec.ts", "docs/handoffs/fu-291.md"],
+      "owns": ["src/app/services/feature-unlock.service.ts", "src/app/services/feature-unlock.service.spec.ts", "src/app/services/tutorial.service.ts", "src/app/services/tutorial.service.spec.ts", "src/app/simulation/sim-engine.spec.ts", "docs/handoffs/fu-291.md"],
       "status": "approved", "proposedBy": "pm", "tags": ["feature"], "estimateMin": 30, "gated": true,
-      "notes": "Approved dec_dfad024d (w73). Owner inb_42bdffc8: unlock Research at level 100. BALANCE.md decision 3, DEV_REVIEW 3.3. feature-unlock.service.ts:50."
+      "notes": "Approved dec_dfad024d (w73); owns + tutorial service/spec, sim-engine spec (Jarvis): research tutorial triggers at 100. Owner inb_42bdffc8: unlock Research at level 100. BALANCE.md decision 3, DEV_REVIEW 3.3. feature-unlock.service.ts:50."
     },
     {
       "id": "fu-292", "waveId": "w73", "goalId": "g-backlog-dec",
