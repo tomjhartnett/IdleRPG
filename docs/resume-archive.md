@@ -1,5 +1,12 @@
 # Resume archive (older PM handoffs, newest first)
 
+## w80 on master; wave/w81 running (fu-317, fu-318). 2026-12-15. (older)
+
+- **Main then: master = 53ddd707** (= wave/w80), gate e045170e EXIT 0 at 4ba7899; fast-forwarded on inb_a235f424.
+- **w80 done:** fu-297, fu-313 (hosts fu-316). Review rev_9dd620346a7a pass 87. Walk parked w80/fu-313-walk 437da91 (HIGH 0, MED 5 -> fu-317, fu-318; LOW 8).
+- **wave/w81** cut from 53ddd707; fu-317 (da4fbd33) and fu-318 (8f6a19f2) had code done and checks open, held by the lag hold.
+- **Lessons:** try a ready launch once straight away; per-step record-and-commit lets a refused lane resume; lanes cannot redirect shell output to files; board.json and resume-archive.md only through the Edit tool; briefs need a `Slot: <full path>` line.
+
 ## wave/w80 gated and ready to merge; w81 (fu-317, fu-318) next. 2026-12-15. (older)
 
 - **Main then: master = 9df54d4** (= wave/w79), gate 7876bcdd EXIT 0.

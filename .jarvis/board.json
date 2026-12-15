@@ -737,6 +737,12 @@
       "goalId": "g-backlog-dec",
       "index": 84,
       "status": "planned"
+    },
+    {
+      "id": "w84",
+      "goalId": "g-backlog-dec",
+      "index": 85,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -6521,7 +6527,7 @@
       "title": "Walk branch w81/fu-317-walk (parked, kept, not merged)",
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
-      "notes": "Branch w81/fu-317-walk is not cut yet: it will hold the w81 flow walk + UI/UX critique (docs/handoffs/fu-317.md \"## w81 walk\") and shots fu-317-walk-*, parked, kept and never merged. Deleting it needs the owner."
+      "notes": "Branch w81/fu-317-walk (5076b379) is parked, kept and not merged. It holds the w81 flow walk + UI/UX critique (docs/handoffs/fu-317.md \"## w81 walk\") and shots fu-317-walk-*. HIGH 1 (older than w81) -> fu-326; MED 3 -> fu-327, fu-328; LOW 4 noted. Deleting it needs the owner."
     },
     {
       "id": "fu-317", "waveId": "w81", "goalId": "g-backlog-dec",
@@ -6559,7 +6565,7 @@
       "notes": "Approved dec_a22cab07. Merged bcfc3881: about 50 numbers checked against the code; fixed Research 100, roll cost 8 with pity, 14 tutorials, Warrior early bonus, 5 of 7 set bonus rows, DEV_REVIEW status rows. Old sim results kept and labelled."
     },
     {
-      "id": "fu-322", "waveId": "w82", "goalId": "g-backlog-dec",
+      "id": "fu-322", "waveId": "w82", "goalId": "g-backlog-dec", "after": ["fu-329"],
       "title": "Browser tests: run the whole e2e suite once and repair tests the recent UI changes broke",
       "owns": ["e2e", "docs/handoffs/fu-322.md"],
       "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 75, "gated": false,
@@ -6585,6 +6591,34 @@
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.cards.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-325.md", "docs/audit/2026-12/shots/fu-325-*"],
       "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
       "notes": "Approved dec_a22cab07. LOWs from the w75, w79 and w80 walks: keep '(set, slot)' visible when a long name is cut at 1366; dashed neutral frame on missing tiles instead of red; gap above the 'Drops from set bosses' line; room above the card on Show in set."
+    },
+    {
+      "id": "fu-327", "waveId": "w83", "goalId": "g-backlog-dec",
+      "title": "Bestiary: closing a detail returns keyboard focus to its card, and the missing space in 'Timber WolfCreature'",
+      "owns": ["src/app/components/player-bestiary/player-bestiary.component.html", "src/app/components/player-bestiary/player-bestiary.component.ts", "src/app/components/player-bestiary/player-bestiary.component.css", "src/app/components/player-bestiary/player-bestiary.component.spec.ts", "docs/handoffs/fu-327.md", "docs/audit/2026-12/shots/fu-327-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
+      "notes": "Approved by Jarvis. w81 walk MEDs, both older than w81. Focus goes back to the opened card on Close and also when the detail is closed with Escape. Nothing else on the page changes."
+    },
+    {
+      "id": "fu-329", "waveId": "w83", "goalId": "g-backlog-dec",
+      "title": "Browser test: the tutorial highlight is steady with reduced motion (minor from the w81 review)",
+      "owns": ["e2e/reduced-motion.spec.ts", "docs/handoffs/fu-329.md"],
+      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 20, "gated": false,
+      "notes": "Approved by Jarvis. Review rev_d6e2fd744004-2. One new browser test, written before fu-322's full browser suite runs so the suite covers it. Not in the gate."
+    },
+    {
+      "id": "fu-326", "waveId": "w84", "goalId": "g-backlog-dec", "after": ["fu-325"],
+      "title": "Sets page: the item tooltip stays on the screen (w81 walk HIGH, older than w81), and larger text on the two roll buttons (fu-328)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.ts", "src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.cards.css", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-326.md", "docs/handoffs/fu-328.md", "docs/audit/2026-12/shots/fu-326-*", "docs/audit/2026-12/shots/fu-328-*"],
+      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 60, "gated": false,
+      "notes": "Approved by Jarvis; hosts fu-328 (one lane, one branch). Reuse the inventory tooltip's placement code; a change to tooltip.component.ts needs Jarvis first. Check at 1366x768, 1920x1080 and 390 wide, with the tallest item box and pieces near each screen edge. Roll buttons: text at least 12 px, at least 28 px high, one row at 1366. No item, price or bonus change."
+    },
+    {
+      "id": "fu-328", "waveId": "w84", "goalId": "g-backlog-dec",
+      "title": "Sets page: larger text on the two roll buttons when tokens are short",
+      "owns": ["(none)"],
+      "status": "dropped", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 15, "gated": false,
+      "notes": "Approved by Jarvis, folded into fu-326 (host), which owns its handoff and shot paths. The work is done there."
     },
     {
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
