@@ -8,6 +8,9 @@
         <div class="unlock-title">NEW FEATURE UNLOCKED</div>
         <div class="unlock-name">{{ recentlyUnlocked.name }}</div>
         <div class="unlock-description">{{ recentlyUnlocked.description }}</div>
+        @if (openPage) {
+          <button class="open-button" type="button" (click)="open()">Open</button>
+        }
         @if (recentlyUnlocked.location) {
           <div class="unlock-location">Find it: {{ recentlyUnlocked.location }}</div>
         }

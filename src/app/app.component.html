@@ -18,7 +18,7 @@
 
 <!-- Feature Unlock Notification (shows on top of game) -->
 @if (inGame) {
-  <app-feature-unlock-notification></app-feature-unlock-notification>
+  <app-feature-unlock-notification (navigate)="goToPage($event)"></app-feature-unlock-notification>
 }
 
 <!-- fu-83: below 900 px the game is hidden (styles.css); this gives a way back to the menu. -->
