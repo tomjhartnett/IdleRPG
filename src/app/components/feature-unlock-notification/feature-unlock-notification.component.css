@@ -80,8 +80,8 @@
   border-radius: 6px;
 }
 
-/* fu-318: 44 px target; the compound selector outranks Material's .mat-mdc-icon-button sizing and padding */
-button.dismiss-button.mat-mdc-icon-button {
+/* fu-318: 44 px target. No Material class here: the app does not import MatButtonModule, so mat-icon-button adds none */
+button.dismiss-button {
   width: 44px;
   height: 44px;
   min-width: 44px;

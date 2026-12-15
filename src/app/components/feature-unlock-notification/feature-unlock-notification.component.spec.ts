@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed, fakeAsync, tick, flush } from '@angular/core
 import { FeatureUnlockNotificationComponent } from './feature-unlock-notification.component';
 import { FeatureUnlockService, FeatureUnlockLevel } from '../../services/feature-unlock.service';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 import { Subject } from 'rxjs';
 
 describe('FeatureUnlockNotificationComponent', () => {
@@ -24,7 +23,7 @@ describe('FeatureUnlockNotificationComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [ FeatureUnlockNotificationComponent ],
-      imports: [ MatIconModule, MatButtonModule ],
+      imports: [ MatIconModule ], // as app.module.ts: no MatButtonModule, or the button sizes differ from the game
       providers: [
         { provide: FeatureUnlockService, useValue: featureUnlockServiceSpy }
       ]
