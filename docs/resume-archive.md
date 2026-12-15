@@ -1,5 +1,12 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w80 gated and ready to merge; w81 (fu-317, fu-318) next. 2026-12-15. (older)
+
+- **Main then: master = 9df54d4** (= wave/w79), gate 7876bcdd EXIT 0.
+- **wave/w80:** gate e045170e EXIT 0 at 4ba7899 (station), tip 53ddd707 (docs and board on top). Review rev_9dd620346a7a pass 87 at 4939633; later src commits were tests only (fu-316).
+- **Merged into w80:** fu-297 adfda3e; fu-313 3c5b732 (CSS trim 12f6b53); fu-313 round 2 f8fa7f1 (hosts fu-316; 43 SUCCESS, bite 3 FAILED / 40 SUCCESS, lint pass).
+- **Walk:** w80/fu-313-walk 437da91. Sets page matches the shots from before the CSS trim by eye; two 1920 pairs (help-scrolled, disabled) have an unscrolled older shot, so the sticky bar has no pair there.
+
 ## stopped (redeploy e6a7e7b5, graceful): wave/w80 lanes code-done, checks held by lag; nothing merged into wave/w80. 2026-12-14. (older)
 
 - **Main: master = 9df54d4** (= wave/w79), gate 7876bcdd EXIT 0 at 9df54d4 (station). w79 done (wave-done reported).
