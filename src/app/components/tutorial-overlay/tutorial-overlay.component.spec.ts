@@ -1254,6 +1254,32 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
     expect(service.nextStep).not.toHaveBeenCalled();
   });
 
+  it('fu-320: a reduced-motion rule makes .tutorial-highlight steady and wins over its infinite pulse', () => {
+    // The fixture from beforeEach has put the component's styles in the page. Rules with the same selector and the same
+    // weight: the last one wins, so the reduced-motion rule must come after the infinite pulse.
+    const found: { reduced: boolean; text: string; important: boolean }[] = [];
+    const walk = (rules: CSSRuleList, reduced: boolean) => {
+      for (const r of Array.from(rules)) {
+        if (r instanceof CSSMediaRule) {
+          walk(r.cssRules, reduced || /prefers-reduced-motion:\s*reduce/.test(r.conditionText));
+        } else if (r instanceof CSSStyleRule && r.selectorText === '.tutorial-highlight' && r.style.animationName) {
+          found.push({
+            reduced, text: r.style.animationName + ' ' + r.style.animationIterationCount,
+            important: r.style.getPropertyPriority('animation-name') === 'important'
+          });
+        }
+      }
+    };
+    for (const sheet of Array.from(document.styleSheets)) {
+      try { walk(sheet.cssRules, false); } catch { /* cross-origin sheet */ }
+    }
+    expect(found.some((f) => !f.reduced && f.important && /infinite/.test(f.text))).withContext('the pulse for everyone else').toBeTrue();
+    const last = found[found.length - 1];
+    expect(last.reduced).withContext('the reduced-motion rule comes last').toBeTrue();
+    expect(last.text).toContain('none');
+    expect(last.important).toBeTrue();
+  });
+
   it('the step counter has a data-testid="tutorial-step" hook that follows the step', () => {
     open(3);
     const label = () => (fx.nativeElement.querySelector('[data-testid="tutorial-step"]') as HTMLElement).textContent!.trim();
