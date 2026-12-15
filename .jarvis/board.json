@@ -6527,7 +6527,7 @@
       "id": "fu-317", "waveId": "w81", "goalId": "g-backlog-dec",
       "title": "Sets page polish from the w80 walk (3 MEDs): owned tile pokes out of its frame at 1366, header Roll button looks clickable when tokens are short, 'need 2 more' too faint to read",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/audit/2026-12/shots/fu-317-*", "docs/handoffs/fu-317.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
       "notes": "Approved by Jarvis (w81). w80 walk (w80/fu-313-walk 437da91) MED 1, 4, 5. Limits: do not raise the 8 kB CSS budget (about 60 bytes left; trim or move styles first); the disabled Roll button's reason stays readable by screen readers as well as by eye."
     },
     {
@@ -6576,7 +6576,7 @@
       "id": "fu-324", "waveId": "w82", "goalId": "g-backlog-dec", "after": ["fu-317"],
       "title": "Sets page: split its stylesheet in two so it has room again (no visual change)",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.cards.css", "src/app/components/set-conversion/set-conversion.component.ts", "docs/handoffs/fu-324.md", "docs/audit/2026-12/shots/fu-324-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "tech-debt"], "estimateMin": 40, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "tech-debt"], "estimateMin": 40, "gated": false,
       "notes": "Approved dec_a22cab07. The file is at 7,948 of 8,000 bytes and failed a build in w78 and w80. Move the set-card rules to a second file (styleUrls, as combat-display does); keep the cascade order. The 8 kB limit per file stays. Prove with rects, computed styles and shots."
     },
     {
