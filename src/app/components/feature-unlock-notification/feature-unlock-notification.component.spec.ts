@@ -126,6 +126,37 @@ describe('FeatureUnlockNotificationComponent', () => {
     flush();
   }));
 
+  it('Open and close buttons are at least 44 px in both directions', fakeAsync(() => {
+    unlockSubject.next(make('bestiary'));
+    tick();
+    fixture.detectChanges();
+    const open: HTMLElement = fixture.nativeElement.querySelector('.open-button');
+    const close: HTMLElement = fixture.nativeElement.querySelector('.dismiss-button');
+    expect(open).toBeTruthy();
+    expect(close).toBeTruthy();
+    [open, close].forEach(el => {
+      const r = el.getBoundingClientRect();
+      expect(r.width).toBeGreaterThanOrEqual(44);
+      expect(r.height).toBeGreaterThanOrEqual(44);
+    });
+    flush();
+  }));
+
+  it('no element of the toast has an infinite animation', fakeAsync(() => {
+    unlockSubject.next(make('bestiary'));
+    tick();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement.querySelector('.unlock-notification');
+    expect(root).toBeTruthy();
+    const all: Element[] = [root, ...Array.from(root.querySelectorAll('*'))];
+    expect(all.length).toBeGreaterThan(5);
+    all.forEach(el => {
+      const counts = getComputedStyle(el).animationIterationCount.split(',').map(c => c.trim());
+      counts.forEach(c => expect(c).not.toBe('infinite'));
+    });
+    flush();
+  }));
+
   it('should show correct icon and description', fakeAsync(() => {
     unlockSubject.next({
       feature: 'relics',
