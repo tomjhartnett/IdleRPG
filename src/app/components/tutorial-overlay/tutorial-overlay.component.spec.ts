@@ -1255,26 +1255,29 @@ describe('TutorialOverlayComponent keyboard trap and step hook (fu-147)', () => 
   });
 
   it('fu-320: a reduced-motion rule makes .tutorial-highlight steady and wins over its infinite pulse', () => {
-    const found: { text: string; important: boolean }[] = [];
-    const walk = (rules: CSSRuleList, inReduced: boolean) => {
+    // The fixture from beforeEach has put the component's styles in the page. Rules with the same selector and the same
+    // weight: the last one wins, so the reduced-motion rule must come after the infinite pulse.
+    const found: { reduced: boolean; text: string; important: boolean }[] = [];
+    const walk = (rules: CSSRuleList, reduced: boolean) => {
       for (const r of Array.from(rules)) {
         if (r instanceof CSSMediaRule) {
-          walk(r.cssRules, inReduced || /prefers-reduced-motion:\s*reduce/.test(r.conditionText));
-        } else if (r instanceof CSSStyleRule && inReduced && /\.tutorial-highlight\b/.test(r.selectorText)) {
+          walk(r.cssRules, reduced || /prefers-reduced-motion:\s*reduce/.test(r.conditionText));
+        } else if (r instanceof CSSStyleRule && r.selectorText === '.tutorial-highlight' && r.style.animationName) {
           found.push({
-            text: r.style.getPropertyValue('animation') || r.style.getPropertyValue('animation-name'),
-            important: r.style.getPropertyPriority('animation') === 'important' || r.style.getPropertyPriority('animation-name') === 'important'
+            reduced, text: r.style.animationName + ' ' + r.style.animationIterationCount,
+            important: r.style.getPropertyPriority('animation-name') === 'important'
           });
         }
       }
     };
-    TestBed.configureTestingModule({ imports: [TutorialOverlayComponent], schemas: [NO_ERRORS_SCHEMA] });
-    TestBed.createComponent(TutorialOverlayComponent);
     for (const sheet of Array.from(document.styleSheets)) {
       try { walk(sheet.cssRules, false); } catch { /* cross-origin sheet */ }
     }
-    expect(found.length).toBeGreaterThan(0);
-    expect(found.some((f) => /none/.test(f.text) && f.important)).toBeTrue();
+    expect(found.some((f) => !f.reduced && f.important && /infinite/.test(f.text))).withContext('the pulse for everyone else').toBeTrue();
+    const last = found[found.length - 1];
+    expect(last.reduced).withContext('the reduced-motion rule comes last').toBeTrue();
+    expect(last.text).toContain('none');
+    expect(last.important).toBeTrue();
   });
 
   it('the step counter has a data-testid="tutorial-step" hook that follows the step', () => {
