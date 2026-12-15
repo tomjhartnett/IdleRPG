@@ -8,15 +8,17 @@ questions in milliseconds instead of by playing for an hour.
 > gave rank 0 to 5 walls of about 50 / 50 / 75 / 75 / 125 / 125. The 2026-10-14 numbers in "Reforge loop and balance levers"
 > and "Balance pass 2" (walls 75 to 250) predate the skill retune and are no longer what the code produces. Balance retunes are in
 > flight (rogue tuning, risk policy, research curve, prestige XP), so re-run the sim before quoting any number. The unlock ladder
-> is Smithing 50, Research 150, Prestige 200 (`feature-unlock.service.ts`): a 60-level run never reaches Smithing or Research, so
+> is Smithing 50, Research 100 (150 until December 2026), Prestige 200 (`feature-unlock.service.ts`): a 60-level run never reaches Smithing or Research, so
 > use the late-game run in `tools/sim/README.md` for those. The sim does not model prestige, mastery, awakening or Paragon.
 
 ## 2026-12 runs
 
 The December balance study is in `docs/balance/2026-12/` (`BALANCE.md`; logs `late-game-2026-12.log`, `balance-2026-12.log`).
 It found that the 0.3 in the 2026-10-14 reforge notes below is stale (the code has 0.6), that smithing cost is linear per rank
-(not exponential), and that the Research "no effect" reading came from a target of 150, the level where Research unlocks.
-Run 1 (late-game, 4 variants x seeds 1-10) has 16 of 40 results; the rest are task fu-109.
+(not exponential), and that the Research "no effect" reading came from a target of 150, the level where Research unlocked at the time (it now unlocks at 100, so a run to 150 does buy Research).
+Run 1 (late-game, 4 variants x seeds 1-10) was run under the old rules (Research at 150, a set roll at 15 tokens, no Warrior early
+damage bonus) and has 16 of 40 results; the weapon-first smithing run (fu-109) is in `sim-weapon-first.md`. The 2026-12-14
+re-sim (`resim-2026-12.log`, in BALANCE.md) is under the new rules.
 Prestige 200 floor: `docs/balance/2026-12/prestige-200-floor.md`; compared with the sim: `docs/balance/2026-12/prestige-200-compare.md`.
 
 `src/app/simulation/late-game.spec.ts` takes two optional env options, passed through `karma.conf.js` as `--late-seeds` and

@@ -5,8 +5,9 @@ overhaul design decisions (D1 to D15) are in `docs/overhaul/PLAN.md`; per-lane d
 `docs/overhaul/handoffs/`. The pre-overhaul version of this document described a game with a
 rebirth-after-every-kill loop and inert classes; that is gone (see `docs/DEV_REVIEW.md` for the history).
 
-> **Balance status (as of 2026-10-18).** Mechanisms below match the code; exact tuning numbers are being
-> retuned (rogue tuning, risk policy, research curve, prestige XP) and may change, so read constants from
+> **Balance status (as of 2026-12-15).** Mechanisms below match the code. The December picks have landed: Research unlocks at
+> level 100, a set roll costs 8 tokens with a pity pick, and the Warrior has +10% physical damage below level 50. Other tuning
+> may still change (rogue tuning, risk policy, prestige XP), so read constants from
 > `src/app/engine/` and `src/app/models/entity.model.ts`. Feature unlock levels are in section 1a. See section 21
 > and `docs/SIMULATION.md`. The December 2026 balance study (constants, owner decisions) is
 > `docs/balance/2026-12/BALANCE.md`; note smithing cost is linear per rank (`engine/economy.ts`), not exponential.
@@ -30,7 +31,7 @@ current level, so after a reforge the features stay unlocked (saved flags).
 | Relics | 25 |
 | Skills (the Skills page; skills only cast from here) | 50 |
 | Smithing | 50 |
-| Research | 150 |
+| Research | 100 |
 | Prestige | 200 |
 | Set Mastery (Ancient pieces) | 300 |
 | Relic Awakening | 350 |
@@ -57,7 +58,7 @@ Death pays nothing: the hero waits a short recovery delay (3 s) and the next fig
 
 Three classes (Warrior, Rogue, Mage). Class stats grow about 22 points per level in the class's own spread,
 and each class has a passive set (Warrior armour and Masterful Strikes, Rogue crit and dodge, Mage mana and
-spell damage). Class, skill levels and unspent points are saved and survive reforging. Set bonuses can add skill levels (section 11).
+spell damage). The Warrior also has +10% physical damage while below level 50 (the Skills unlock), to ease its early wall. Class, skill levels and unspent points are saved and survive reforging. Set bonuses can add skill levels (section 11).
 
 Skills are auto-cast in combat from level 50 (the Skills unlock; abilities unlock at the levels below but do not cast before it) using mana and cooldowns (`src/app/engine/abilities.ts`, 17 skills):
 
@@ -154,26 +155,26 @@ using relic materials) adds stars to relics. Phoenix levels on reforge are cappe
 Zone-by-zone page: creature cards (silhouette until discovered), boss cards, a per-creature "N kills" label and discovery from recorded kill counts (boss kills too). Affix kills
 still give small permanent bonuses. Saves from before per-creature counts show creatures as undiscovered until re-killed. The Bestiary lists the six base zones only, not the Corrupted rosters.
 
-## 10. Research (level 150)
+## 10. Research (level 100)
 
 Spend kill credits on four permanent upgrades (Combat Mastery: Strength and Intellect; Defensive Training:
 Armor and Stamina; Treasure Hunter: gold, applied to all gold; Quick Learner: XP). **Cap is level 10** and the
-page shows MAX. Cost grows exponentially with level (`researchCost`, base and curve in `engine/economy.ts`, under review). Because Research unlocks at 150, the first purchase comes late in a first run.
+page shows MAX. Cost grows exponentially with level (`researchCost`, base and curve in `engine/economy.ts`, under review). Research unlocks at 100, after Smithing (50) and before the Corrupted zones (150), and credits earned before then are kept.
 
 ## 11. Item sets and tokens (no level gate)
 
 Seven sets of six pieces, kept in a permanent vault and re-equipped after a reforge (biggest set first, then
-best piece per remaining slot). Set pieces get painted icons. Missing pieces cost set tokens (15 per piece). Every bonus is a live stat:
+best piece per remaining slot). Set pieces get painted icons. A set roll costs 8 set tokens and gives a missing piece, favouring the incomplete set with the most pieces owned (ties random). Every bonus is a live stat:
 
 | Set | 2 pieces | 4 pieces | 6 pieces |
 |---|---|---|---|
-| Berserker | +20 Strength | +15% Strength | +25% crit damage |
-| Guardian | +50 Armor | +15% Stamina | +25% Armor |
-| Shadow Dance | +20 Agility | +10% crit rating | +50% crit damage |
+| Berserker | +50 Strength | +40% Strength | +100% crit damage |
+| Guardian | +150 Armor | +40% Stamina | +70% Armor |
+| Shadow Dance | +40 Agility | +60% crit rating | +100% crit damage |
 | Assassin | +10% dodge rating | +1 skill level | +1 more skill level, +10% XP |
 | Arcane | +20 Intellect | +15% Intellect | +1 skill level, +20% Spirit |
-| Elementalist | +15% Spirit | +25% Intellect | +2 skill levels |
-| Eternal | +10% Strength and Agility | +20% gold, +20% XP, +10% Int/Spirit/Stamina | +1 skill level, +10% Stamina |
+| Elementalist | +10% Spirit | +18% Intellect | +2 skill levels |
+| Eternal | +8% Strength and Agility | +6% gold, +6% XP, +5% Int/Spirit/Stamina | +1 skill level, +5% Stamina |
 
 Skill-level bonuses add to every unlocked skill in combat (capped at max); the Skills page shows unboosted ranks.
 
@@ -214,7 +215,7 @@ throttled (one per 5 s, flushed on unload) and a multi-tab conflict banner offer
 
 ## 16. Onboarding
 
-Twelve scripted tutorials: combat basics, items, smithing, relics, set items, prestige, class and skills, risk policy and speed, bestiary, boss gate, reforge and journal. Skip All uses an in-page two-step confirm (click twice), not a native dialog.
+Fourteen scripted tutorials: combat basics, items, smithing, relics, set items, prestige, class and skills, risk policy and speed, bestiary, research, relic awakening, boss gate, reforge and journal. Skip All uses an in-page two-step confirm (click twice), not a native dialog.
 
 ## 17. Art pipeline
 
@@ -258,8 +259,8 @@ The loop is: hit a wall at a boss gate, reforge (+60% primary stats and armor pe
 level per reforge rank is a sim output, not a design constant, and it moves with every balance pass. The last audit run
 (2026-10, Balanced policy, seeds 1-5) gave walls of about 50, 50, 75, 75, 125, 125 for ranks 0 to 5, below the earlier
 passes' 75/125/175/200/225/250 (the latter is kept as history in `docs/SIMULATION.md`). Treat both as "as of 2026-10-18";
-regenerate with the commands in `docs/SIMULATION.md`. Smithing unlocks at 50 and Research at 150, so the 60-level sim
-runs do not reach them (see `tools/sim/README.md` for the 150+ late-game run). Class parity is noisy because of boss luck.
+regenerate with the commands in `docs/SIMULATION.md`. Smithing unlocks at 50 and Research at 100 (it was 150 when those walls were measured), so the 60-level sim
+runs do not reach Research (see `tools/sim/README.md` for the 150+ late-game run). Class parity is noisy because of boss luck.
 
 ## 22. Where to look in the code
 

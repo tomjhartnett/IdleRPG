@@ -18,15 +18,15 @@
 | 2.3 Prestige is a shell | Fixed. 45 options with typed effects, respec refunds 75% | progression handoff (D8) |
 | 2.4 Duplicate unlock systems | Fixed. One `FeatureUnlockService` | progression handoff (D12) |
 | 2.5 `require()` in modules | Fixed | progression handoff |
-| 3.1 Gold curve | Changed: gold per kill is `round((2 + 1.5*L) * rarity * tierLoot)`, then relic, research, set and prestige multipliers. Still open for tuning: the owner has not picked from the BALANCE.md decisions list, and the late-game sim has 16 of 40 results. The other 24 (fu-109) would settle the numbers | progression, engine handoffs; BALANCE.md "Constants used", "Owner decisions" |
+| 3.1 Gold curve | Changed: gold per kill is `round((2 + 1.5*L) * rarity * tierLoot)`, then relic, research, set and prestige multipliers. The owner has since picked decisions 3, 5, 6 and 9 from the BALANCE.md list (Research at 100, roll cost 8, pity pick, Warrior early damage; all in code, see 3.3, 3.4 and `feature-unlock.service.ts`, `set-vault.model.ts`, `abilities.ts`). The late-game sim run 1 still has 16 of 40 results under the old rules; fu-109 ran the weapon-first policy instead (`sim-weapon-first.md`) | progression, engine handoffs; BALANCE.md "Constants used", "Owner decisions" |
 | 3.2 Smithing cost curve | Analysed, owner decision pending. The curve is linear per rank (`20 * itemLevel * (r+1)`), so cumulative cost is quadratic, not exponential, and a rank costs the same number of kills at any item level. BALANCE.md recommends no change to the curve and a weapon-first sim policy. x10 / Max and the prestige discount were added earlier | BALANCE.md (a), "Constants used" |
-| 3.3 Research / smithing payoff | Open, partly measured. "Research has no effect" was an artefact: Research unlocks at 150, the late-game target. In 16 of 40 sim results research adds 1.8% to 6.3% final DPS at its unlock; smithing decides whether a seed reaches 150 (seed 1: 2,584 fights with it, 101,093 without). Needs the other 24 results (fu-109) and a target-250 run (fu-110) | BALANCE.md (b), run 1 partial |
-| 3.4 Set tokens out of reach | Open, confirmed by calculation (no sim). By level 150 a player has about 3 rolls (15 tokens each) against 42 set pieces; a first complete set takes a median 29 rolls. The pre-300 Ancient roll is moot. Options are owner decisions 5-7 in BALANCE.md. Needs a token sim spec to measure | BALANCE.md (c); progression handoff |
+| 3.3 Research / smithing payoff | Measured, mostly settled. "Research has no effect" was an artefact: Research unlocked at 150, the late-game target. Under those old rules (Research at 150), 16 of 40 sim results gave research +1.8% to 6.3% final DPS at its unlock; smithing decides whether a seed reaches 150 (seed 1: 2,584 fights with it, 101,093 without; the weapon-first run, fu-109, confirms smithing pays by a large margin). The target-250 run (fu-110, `research-250.md`) found research mildly helps (about 8% fewer fights at the median, about 30% more gold). Research now unlocks at 100, and the 2026-12-14 re-sim (BALANCE.md) measures that | BALANCE.md (b), "Re-sim 2026-12-14"; `research-250.md`; `sim-weapon-first.md`; `feature-unlock.service.ts` UNLOCK_LEVELS |
+| 3.4 Set tokens out of reach | Addressed in code, reach still to judge. Found by calculation when a roll cost 15 tokens: by level 150 about 3 rolls against 42 set pieces, a first complete set a median 29 rolls. Since then a roll costs 8 (`SET_ROLL_COST`) and picks from the set with most pieces owned (owner decisions 5 and 6; fu-290), and the pre-300 Ancient roll stays moot (decision 7, copy only). The token sim spec exists (fu-111, `set-tokens.md`; re-run 2026-12-14 in BALANCE.md) | BALANCE.md (c), "Re-sim 2026-12-14"; `set-vault.model.ts:268`; `set-tokens.md` |
 | 4.1 Loot prompt details | Fixed. Name, rarity, ilvl, stat deltas | ui-hygiene handoff |
 | 4.2 Research / Bestiary introduction | Fixed in code (w25 dc-2): tutorials for Research Bank, a Bestiary page step and Relic Awakening. Seen working at 1920 wide; the 1366 rerun was not run (browser launch refused), so placement at 1366 is unconfirmed. The Bestiary tutorial also fired at 29.9 s on a fresh save | bestiary handoff; docs/handoffs/w25-ui-walk.md; BROWSER.md item 4 |
 | 4.3 Filter weight panel | Fixed. Presets, weights under Advanced | ui-hygiene handoff |
 | 4.4 Smaller items | Mostly fixed (slot labels, bulk smithing, dark menu, Dev Tools hidden in production, Fast Mode gone, Bestiary header). Combat log legend and the 0 s attack-speed display not confirmed | ui-hygiene, persistence, header handoffs |
-| 5 Code health | Mostly fixed: single combat loop; dead code and unused services deleted and re-verified gone. Residue open: `any` in save typing (save-load.service.ts 15 hits, game-save.service.ts 4), five `@deprecated` shims, combat-manager.service.ts 750 and player-management.service.ts 832 lines. Silent-catch audit still not confirmed (no December source covers it) | engine, persistence handoffs; VERIFY.md rows 79, 89, 92, 94, 96 |
+| 5 Code health | Mostly fixed: single combat loop; dead code and unused services deleted and re-verified gone. Residue, re-counted 2026-12-15 on the code: `: any` / `as any` / `<any` in save typing 0 hits in save-load.service.ts and game-save.service.ts (was 15 and 4), two `@deprecated` shims left (both in combat-manager.service.ts; was five), combat-manager.service.ts 737 and player-management.service.ts 833 lines (was 750 and 832). The silent-catch audit is done (fu-242, `docs/audit/2026-12/CATCH.md`: 33 sites, 7 hid errors) and its fixes have landed (fu-247 to fu-250) | engine, persistence handoffs; VERIFY.md rows 79, 89, 92, 94, 96; CATCH.md |
 
 ### December 2026 rows (round-2 audit, w25)
 
@@ -255,8 +255,8 @@ tutorial/combat cycle in §6).
 
 > **Status (2026-10-18).** 3.1 to 3.4 describe the pre-overhaul game. Gold now scales with monster level (`baseGold`), smithing
 > cost is linear in reinforcement level (`ceil(itemLevel x 20 x (n+1) x prestige multiplier)`, `engine/economy.ts`), reinforcement
-> carries over on auto-equip replacement, and Smithing unlocks at level 50 (Research 150, Prestige 200; `feature-unlock.service.ts`).
-> Whether smithing and research pay for themselves (3.3) is still unmeasured: use the late-game sim run described under 3.3.
+> carries over on auto-equip replacement, and Smithing unlocks at level 50 (Research 100 since December 2026, 150 before; Prestige 200; `feature-unlock.service.ts`).
+> Whether smithing and research pay for themselves (3.3) has since been measured: see the 3.3 row in the table above.
 > The unlock ladder and costs are under review, so check the code before quoting numbers.
 
 Measured via the simulation harness — see [SIMULATION.md](./SIMULATION.md) for full tables
@@ -308,6 +308,7 @@ mastery, awakening or Paragon.
 
 ### 3.4 🟡 Set tokens are far out of reach
 
+*(Dated finding: a roll cost 15 tokens when this was written; it now costs 8, with a pity pick. See the 3.4 row above.)*
 Each missing piece costs **15 tokens**. Tokens come from milestone bosses — which, per §2.1,
 appear every 50 levels rather than the advertised 25. With 7 sets × 6 pieces, buying a
 meaningful number of pieces is a very long horizon.
