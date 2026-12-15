@@ -6562,7 +6562,7 @@
       "id": "fu-322", "waveId": "w82", "goalId": "g-backlog-dec",
       "title": "Browser tests: run the whole e2e suite once and repair tests the recent UI changes broke",
       "owns": ["e2e", "docs/handoffs/fu-322.md"],
-      "status": "approved", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 75, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 75, "gated": false,
       "notes": "Approved dec_a22cab07. About 35 Playwright tests, files last changed 2026-12-10, not in the gate. Fix only out-of-date tests; a real bug becomes its own follow-up. No gate change. Heavy: one worker, resumable per spec file."
     },
     {
