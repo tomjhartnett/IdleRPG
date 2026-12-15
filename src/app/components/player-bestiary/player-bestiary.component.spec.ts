@@ -119,4 +119,27 @@ describe('PlayerBestiaryComponent', () => {
     expect(root().querySelector('[data-creature="Timber Wolf"] img')!.getAttribute('alt')).toBe('Timber Wolf');
     expect(root().querySelector('[data-creature="Highway Bandit"] img')!.getAttribute('alt')).toBe('Undiscovered creature');
   });
+
+  function press(name: string, key: string): KeyboardEvent {
+    const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+    root().querySelector(`[data-creature="${name}"]`)!.dispatchEvent(ev);
+    fixture.detectChanges();
+    return ev;
+  }
+
+  for (const [kind, name] of [['creature', 'Timber Wolf'], ['boss', 'Gnarlfang the Gnoll Chieftain']]) {
+    it(`Space opens the ${kind} card detail and does not scroll`, () => {
+      setup(30);
+      expect(root().querySelector('[data-test="detail"]')).toBeNull();
+      const ev = press(name, ' ');
+      expect(ev.defaultPrevented).toBe(true);
+      expect(root().querySelector('[data-test="detail"]')!.textContent).toContain(name);
+    });
+
+    it(`Enter still opens the ${kind} card detail`, () => {
+      setup(30);
+      press(name, 'Enter');
+      expect(root().querySelector('[data-test="detail"]')!.textContent).toContain(name);
+    });
+  }
 });
