@@ -17,6 +17,8 @@ const contrast = (a: string, b: string): number => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
+// .btn has `transition: all 0.2s`: jump to the end, or the computed colours are still the enabled ones.
+const settle = (...els: HTMLElement[]): void => els.forEach(e => e.getAnimations({ subtree: true }).forEach(a => a.finish()));
 
 @Component({
   template: `<app-set-conversion></app-set-conversion>`,
@@ -456,6 +458,7 @@ describe('SetConversionComponent', () => {
       fixture.detectChanges();
       expect(header.disabled).toBeTrue();
       expect(again.disabled).toBeTrue();
+      settle(header, again);
       const h = getComputedStyle(header);
       const a = getComputedStyle(again);
       expect(h.backgroundColor).not.toBe(enabledBg);
@@ -473,6 +476,7 @@ describe('SetConversionComponent', () => {
       const el: HTMLElement = fixture.nativeElement;
       const again = el.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
       const why = el.querySelector('[data-testid=roll-again-why]') as HTMLElement;
+      settle(again);
       const cs = getComputedStyle(why);
       expect(parseFloat(cs.fontSize)).toBeGreaterThanOrEqual(11);
       expect(parseFloat(cs.opacity)).toBe(1);
