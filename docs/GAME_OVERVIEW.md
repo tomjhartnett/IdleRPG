@@ -159,7 +159,7 @@ still give small permanent bonuses. Saves from before per-creature counts show c
 
 Spend kill credits on four permanent upgrades (Combat Mastery: Strength and Intellect; Defensive Training:
 Armor and Stamina; Treasure Hunter: gold, applied to all gold; Quick Learner: XP). **Cap is level 10** and the
-page shows MAX. Cost grows exponentially with level (`researchCost`, base and curve in `engine/economy.ts`, under review). Research unlocks at 100, after Smithing (50) and before the Corrupted zones (150), so spending starts mid-run and the credits banked from earlier kills are spent at once.
+page shows MAX. Cost grows exponentially with level (`researchCost`, base and curve in `engine/economy.ts`, under review). Research unlocks at 100, after Smithing (50) and before the Corrupted zones (150), and credits earned before then are kept.
 
 ## 11. Item sets and tokens (no level gate)
 
@@ -168,13 +168,13 @@ best piece per remaining slot). Set pieces get painted icons. A set roll costs 8
 
 | Set | 2 pieces | 4 pieces | 6 pieces |
 |---|---|---|---|
-| Berserker | +20 Strength | +15% Strength | +25% crit damage |
-| Guardian | +50 Armor | +15% Stamina | +25% Armor |
-| Shadow Dance | +20 Agility | +10% crit rating | +50% crit damage |
+| Berserker | +50 Strength | +40% Strength | +100% crit damage |
+| Guardian | +150 Armor | +40% Stamina | +70% Armor |
+| Shadow Dance | +40 Agility | +60% crit rating | +100% crit damage |
 | Assassin | +10% dodge rating | +1 skill level | +1 more skill level, +10% XP |
 | Arcane | +20 Intellect | +15% Intellect | +1 skill level, +20% Spirit |
-| Elementalist | +15% Spirit | +25% Intellect | +2 skill levels |
-| Eternal | +10% Strength and Agility | +20% gold, +20% XP, +10% Int/Spirit/Stamina | +1 skill level, +10% Stamina |
+| Elementalist | +10% Spirit | +18% Intellect | +2 skill levels |
+| Eternal | +8% Strength and Agility | +6% gold, +6% XP, +5% Int/Spirit/Stamina | +1 skill level, +5% Stamina |
 
 Skill-level bonuses add to every unlocked skill in combat (capped at max); the Skills page shows unboosted ranks.
 
