@@ -44,7 +44,7 @@
       @if (lastRoll) {
         <div class="roll-result mb-sm" data-testid="roll-result">
           <img [src]="lastRoll.imagePath" alt="" width="32" height="32">
-          <span>@if (lastRoll.ancient) {
+          <span class="roll-text" [title]="'Rolled ' + lastRoll.name + ' (' + lastRoll.setName + ', ' + lastRoll.slot + ')'">@if (lastRoll.ancient) {
             <strong class="ancient-text">Ancient!</strong>
             } Rolled <strong>{{lastRoll.name}}</strong> ({{lastRoll.setName}}, {{lastRoll.slot}})</span>
             @if (!isEquipped(lastRoll.setId, lastRoll.slot)) {
@@ -53,7 +53,7 @@
             <button class="btn btn-sm ml-sm" (click)="jumpToSet(lastRoll.setId)">Show in set</button>
           </div>
         }
-        <button class="btn btn-sm btn-warning roll-again" data-testid="roll-again" [disabled]="!canRoll()" (click)="rollPiece()">🎲 Roll again ({{rollCost}} tokens)</button>
+        <button class="btn btn-sm btn-warning roll-again" data-testid="roll-again" [disabled]="!canRoll()" [attr.title]="canRoll() ? null : (rollShortfall > 0 ? 'Need ' + rollCost + ' tokens, have ' + setTokens : 'Nothing left to roll')" (click)="rollPiece()">🎲 Roll again ({{rollCost}} tokens)@if (!canRoll()) { <span class="roll-why" data-testid="roll-again-why">{{rollShortfall > 0 ? 'need ' + rollShortfall + ' more' : 'none left'}}</span> }</button>
       </div>
       </div>
         <!-- All Sets Collected Message -->

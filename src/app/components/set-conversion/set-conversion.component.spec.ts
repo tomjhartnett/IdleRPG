@@ -372,6 +372,23 @@ describe('SetConversionComponent', () => {
       expect(again.disabled).toBeTrue();
     });
 
+    it('a disabled Roll again says why (visible text and title)', () => {
+      Object.defineProperty(component.playerService, 'setTokens', { get: () => 6, configurable: true });
+      fixture.detectChanges();
+      const again = fixture.nativeElement.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
+      expect(again.title).toBe('Need ' + component.rollCost + ' tokens, have 6');
+      expect(again.querySelector('[data-testid=roll-again-why]')?.textContent).toContain('need ' + (component.rollCost - 6) + ' more');
+    });
+
+    it('a long piece name stays on one line inside the roll line (ellipsis, title keeps the full text)', () => {
+      component.lastRoll = { ...component.lastRoll!, name: 'Greater Dragonbone Guardian of the Eternal Frostbound Citadel Vanguard' };
+      fixture.detectChanges();
+      const text = fixture.nativeElement.querySelector('.roll-text') as HTMLElement;
+      expect(getComputedStyle(text).whiteSpace).toBe('nowrap');
+      expect(getComputedStyle(text).textOverflow).toBe('ellipsis');
+      expect(text.title).toContain('Eternal Frostbound Citadel Vanguard');
+    });
+
     it('shows a missing piece as a one-line Missing tag', () => {
       component.toggleSet('berserker_rage');
       fixture.detectChanges();

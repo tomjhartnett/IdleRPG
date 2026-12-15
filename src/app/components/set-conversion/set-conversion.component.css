@@ -16,7 +16,10 @@
 .roll-line:has(.roll-result), .sets-sticky:has(.help-box[open]) .roll-line { display: flex; }
 .roll-line:not(:has(.roll-result)) { border-radius: var(--border-radius); }
 .sets-toolbar:has(+ .roll-line .roll-result) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.roll-line .roll-result { flex: 1 1 auto; margin: 0; }
+.roll-line .roll-result { flex: 1 1 auto; min-width: 0; margin: 0; }
+.roll-result img, .roll-result .btn { flex: none; white-space: nowrap; }
+.roll-result .roll-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roll-again .roll-why { font-size: 0.8em; opacity: 0.85; margin-left: 4px; }
 .roll-line .roll-again { display: none; margin-left: auto; white-space: nowrap; }
 .sets-sticky:has(.help-box[open]) .roll-again { display: inline-block; }
 .roll-line .roll-again:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(1); }
@@ -26,17 +29,17 @@
 @keyframes roll-again-in { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes toolbar-out { to { opacity: 0; } }
 @supports (animation-timeline: view()) {
-  .sets-sticky:has(.help-box[open]) .roll-again { animation: roll-again-in linear both; animation-timeline: --tb; animation-range: exit 25% exit 100%; }
+  .sets-sticky:has(.help-box[open]) .roll-again { animation: roll-again-in linear both; animation-timeline: --tb; animation-range: exit 40% exit 100%; }
   .sets-sticky:has(.help-box[open]) .sets-toolbar { animation: toolbar-out linear both; animation-timeline: --tb; animation-range: exit 0% exit 40%; }
 }
 .sets-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 8px; margin-bottom: var(--spacing-sm); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--border-radius); }
 .sets-toolbar .tb-spacer { flex: 1 1 0; }
 .sets-toolbar .help-box { position: relative; background: none; border: 0; padding: 0; margin: 0; }
 .sets-toolbar .help-box[open] { flex: 1 1 100%; }
-.sets-toolbar .help-box[open] .help-list { position: static; width: auto; max-width: none; box-sizing: border-box; margin: 4px 0 0; padding: 6px 10px 6px 28px; background: var(--bg-card, #1f2937); border: 1px solid var(--primary); border-radius: var(--border-radius); z-index: 6; columns: 2; column-gap: 24px; font-size: 0.9rem; }
+.sets-toolbar .help-box[open] .help-list { box-sizing: border-box; margin: 4px 0 0; padding: 6px 10px 6px 28px; background: var(--bg-card, #1f2937); border: 1px solid var(--primary); border-radius: var(--border-radius); columns: 2; column-gap: 24px; font-size: 0.9rem; }
 .sets-toolbar .help-box[open] .help-list li { break-inside: avoid; margin-bottom: 2px; }
 .set-section { scroll-margin-top: 120px; }
-.set-section.set-highlight { outline: 3px solid var(--accent, #f59e0b); outline-offset: 2px; border-radius: var(--border-radius); }
+.set-section.set-highlight { outline: 3px solid var(--accent, #f59e0b); outline-offset: 2px; }
 .roll-result { display: flex; align-items: center; gap: 8px; }
 .set-title-row { display: flex; align-items: center; gap: 8px; }
 .set-title-row h3 { margin: 0; }
@@ -59,11 +62,7 @@
   position: relative;
 }
 
-.set-header h3 {
-  margin-bottom: 4px;
-}
-
-.set-header p {
+.set-header h3, .set-header p {
   margin-bottom: 4px;
 }
 
@@ -88,7 +87,7 @@
   margin-top: var(--spacing-sm);
 }
 
-.piece-slot {
+.piece-slot, .item-container, .item-display, .item-placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -99,9 +98,6 @@
   min-height: 140px;
   border-radius: var(--border-radius);
   padding: var(--spacing-xs);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
   position: relative;
 }
@@ -117,9 +113,6 @@
 }
 
 .item-display {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   width: 100%;
 }
 
@@ -143,9 +136,6 @@
 }
 
 .item-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
   width: 100%;
   padding: var(--spacing-sm);
@@ -160,7 +150,6 @@
   text-align: center;
   box-sizing: border-box;
   height: 56px;
-  width: auto;
   max-width: 100%;
   border-radius: 8px;
   background: var(--bg-tertiary);
@@ -257,14 +246,12 @@
 .help-box summary { cursor: pointer; font-weight: bold; }
 .set-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
 .set-body-gap { margin-top: var(--spacing-md, 12px); }
-.set-section .set-header { margin-bottom: 0; }
 .item-placeholder { border: 2px dashed var(--border-color, #555); }
 
 .all-sets-box { background: rgba(34, 197, 94, 0.2); border-radius: var(--border-radius); border: 2px solid #22c55e; }
 .help-list { margin: 0; padding-left: 20px; color: var(--text-secondary); }
 
-/* fu-304: DOM order stays put (no dense packing); at laptop widths the open card uses compact tiles so it fits 1366x768 */
-.sets-container { grid-auto-flow: row; }
+/* fu-304: DOM order stays put (default grid-auto-flow, never dense); at laptop widths the open card uses compact tiles so it fits 1366x768 */
 /* fu-308 r3 (w78 walk HIGH): compact tiles only below 1800px again; at 1920 they were too small to read (about 9 px labels).
    The blank beside a tall open card at 1800px+ stays: no order-safe layout removes it. */
 @media (max-width: 1799px) {
