@@ -54,6 +54,11 @@
   }
 }
 
+/* fu-320: reduced motion keeps the glow and border but holds the highlight steady (beats the infinite pulse above). */
+@media (prefers-reduced-motion: reduce) {
+  ::ng-deep .tutorial-highlight { animation: none !important; }
+}
+
 /* fu-162: ring on the header nav button of the step's page while the card is off-page (class set from the overlay). */
 ::ng-deep .tutorial-nav-hint {
   outline: 3px solid rgba(59, 130, 246, 0.95) !important;
