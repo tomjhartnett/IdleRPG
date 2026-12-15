@@ -719,6 +719,12 @@
       "goalId": "g-backlog-dec",
       "index": 81,
       "status": "running"
+    },
+    {
+      "id": "w81",
+      "goalId": "g-backlog-dec",
+      "index": 82,
+      "status": "running"
     }
   ],
   "tasks": [
@@ -6497,6 +6503,27 @@
       "owns": ["(none)"],
       "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
       "notes": "Branch w80/fu-313-walk (437da91) is parked, kept and not merged. It holds the w80 flow walk + UI/UX critique (docs/handoffs/fu-313.md \"## w80 walk\") and shots fu-313-walk-*. HIGH 0, MED 5 -> fu-317, fu-318 (w81), LOW 8. Deleting it needs the owner."
+    },
+    {
+      "id": "w81-walk", "waveId": "w81", "goalId": "g-backlog-dec",
+      "title": "Walk branch w81/fu-317-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w81/fu-317-walk is not cut yet: it will hold the w81 flow walk + UI/UX critique (docs/handoffs/fu-317.md \"## w81 walk\") and shots fu-317-walk-*, parked, kept and never merged. Deleting it needs the owner."
+    },
+    {
+      "id": "fu-317", "waveId": "w81", "goalId": "g-backlog-dec",
+      "title": "Sets page polish from the w80 walk (3 MEDs): owned tile pokes out of its frame at 1366, header Roll button looks clickable when tokens are short, 'need 2 more' too faint to read",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/audit/2026-12/shots/fu-317-*", "docs/handoffs/fu-317.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "notes": "Approved by Jarvis (w81). w80 walk (w80/fu-313-walk 437da91) MED 1, 4, 5. Limits: do not raise the 8 kB CSS budget (about 60 bytes left; trim or move styles first); the disabled Roll button's reason stays readable by screen readers as well as by eye."
+    },
+    {
+      "id": "fu-318", "waveId": "w81", "goalId": "g-backlog-dec",
+      "title": "Unlock toast polish from the w80 walk (2 MEDs): larger Open and close buttons, and stop the endless pulsing",
+      "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/audit/2026-12/shots/fu-318-*", "docs/handoffs/fu-318.md"],
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
+      "notes": "Approved by Jarvis (w81). w80 walk (w80/fu-313-walk 437da91) MED 2, 3. Limits: no change to when toasts appear or where Open leads."
     },
     {
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
