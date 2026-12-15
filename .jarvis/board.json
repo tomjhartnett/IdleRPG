@@ -6530,8 +6530,8 @@
       "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Sets roll line polish from the w79 walk: no wrapping with long piece names at 1366, say why Roll again is disabled, smoother crossfade",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-313.md", "docs/audit/2026-12/shots/fu-313-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_005f8520 (w80). w79 walk (w79/fu-310-walk 90db132) MED-1 long name wraps at 1366, MED-2 disabled Roll again gives no reason, LOW-1 crossfade overlap. Keep CSS under 8 kB; before/after shots 1366 + 1920."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_005f8520 (w80). w79 walk MED-1 long name wraps at 1366, MED-2 disabled Roll again gives no reason, LOW-1 crossfade overlap. Merged 3c5b732 (lane head b8a8e10): specs 26/26 and prod build pass after the CSS trim 12f6b53 (about 60 bytes left of 8 kB); bite 2 FAILED and lint ran before the trim, not rerun (Jarvis OK). The w80 walk re-checks the Sets page."
     },
     {
       "id": "fu-308", "waveId": "w78", "goalId": "g-backlog-dec",
