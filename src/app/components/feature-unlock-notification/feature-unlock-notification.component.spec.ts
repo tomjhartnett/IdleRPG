@@ -126,7 +126,7 @@ describe('FeatureUnlockNotificationComponent', () => {
     flush();
   }));
 
-  it('should show correct icon and description',fakeAsync(() => {
+  it('should show correct icon and description', fakeAsync(() => {
     unlockSubject.next({
       feature: 'relics',
       level: 10,

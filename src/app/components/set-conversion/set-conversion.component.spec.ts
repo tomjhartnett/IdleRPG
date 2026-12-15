@@ -329,6 +329,32 @@ describe('SetConversionComponent', () => {
         expect(getComputedStyle(again).visibility).toBe('visible');
         expect(parseFloat(getComputedStyle(toolbarRoll.closest('.sets-toolbar') as HTMLElement).opacity)).toBeLessThan(0.5);
       });
+
+      it('Roll again stays hidden until the toolbar has fully faded (no two-button overlap)', async () => {
+        if (!supported) { pending('animation-timeline: view() is not supported in this browser'); return; }
+        const toolbar = toolbarRoll.closest('.sets-toolbar') as HTMLElement;
+        const samples: { top: number; opacity: number; visible: boolean }[] = [];
+        for (let i = 0; i < 400; i++) {
+          scroller.scrollTop = i * 5;
+          await raf2();
+          const s = {
+            top: scroller.scrollTop,
+            opacity: parseFloat(getComputedStyle(toolbar).opacity),
+            visible: getComputedStyle(again).visibility === 'visible',
+          };
+          samples.push(s);
+          if (s.visible && s.opacity <= 0.01) { break; }
+        }
+        for (const s of samples) {
+          if (s.opacity > 0.01) {
+            expect(s.visible).withContext(`scrollTop ${s.top}, opacity ${s.opacity}`).toBeFalse();
+          }
+        }
+        expect(samples.some(s => s.opacity > 0.01 && s.opacity < 0.99)).withContext('the fade was never sampled').toBeTrue();
+        const last = samples[samples.length - 1];
+        expect(last.visible).withContext(`scrollTop ${last.top}`).toBeTrue();
+        expect(last.opacity).withContext(`scrollTop ${last.top}`).toBeLessThanOrEqual(0.01);
+      });
     });
 
     // review rev_c07e2c15c2ef-1: the fu-307 sticky layout and the Missing label
