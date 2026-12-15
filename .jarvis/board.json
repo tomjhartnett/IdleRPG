@@ -6492,6 +6492,13 @@
       "notes": "Branch w79/fu-310-walk (90db132) is parked, kept and not merged. It holds the w79 flow walk + UI/UX critique (docs/handoffs/fu-310.md \"## w79 walk\") and shots fu-310-walk-*. HIGH 0, MED 2 + LOW-1 -> fu-313 (w80). Deleting it needs the owner."
     },
     {
+      "id": "w80-walk", "waveId": "w80", "goalId": "g-backlog-dec",
+      "title": "Walk branch w80/fu-313-walk (parked, kept, not merged)",
+      "owns": ["(none)"],
+      "status": "parked", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 1, "gated": false,
+      "notes": "Branch w80/fu-313-walk (437da91) is parked, kept and not merged. It holds the w80 flow walk + UI/UX critique (docs/handoffs/fu-313.md \"## w80 walk\") and shots fu-313-walk-*. HIGH 0, MED 5 -> fu-317, fu-318 (w81), LOW 8. Deleting it needs the owner."
+    },
+    {
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
       "title": "Sets page sticky bar: show only one Roll button at a time, and no cut-off toolbar sliver when scrolled at 1920 (w78 walk MEDs)",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-310.md", "docs/handoffs/fu-311.md", "docs/handoffs/fu-312.md", "docs/handoffs/fu-314.md", "docs/audit/2026-12/shots/fu-310-*", "docs/audit/2026-12/shots/fu-311-*"],

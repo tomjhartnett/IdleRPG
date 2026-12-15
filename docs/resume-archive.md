@@ -1,5 +1,12 @@
 # Resume archive (older PM handoffs, newest first)
 
+## stopped (redeploy e6a7e7b5, graceful): wave/w80 lanes code-done, checks held by lag; nothing merged into wave/w80. 2026-12-14. (older)
+
+- **Main: master = 9df54d4** (= wave/w79), gate 7876bcdd EXIT 0 at 9df54d4 (station). w79 done (wave-done reported).
+- **wave/w80** (slot-1): cut from 9df54d4; only board + resume commits on it (26927c8, 8c874a2, d69e057).
+- **Paused lanes:** fu-297 (slot-6, w80/fu-297 7b6754e; shots left) and fu-313 (slot-4, w80/fu-313 793beed; all checks left). Both finished and merged after the restart.
+- **Jarvis order then:** no launch on a bare "lag hold cleared" while a jarvis gate runs. Replaced on 2026-12-15: try a ready lane once straight away, then wait on the queue.
+
 ## wave/w80 running (fu-297, fu-313); w79 on master. 2026-12-14. (older)
 
 - **Main: master = 9df54d4** (= wave/w79 tip), fast-forwarded on merge approval inb_16816e38 and pushed by the station. Gate for master: 7876bcdd EXIT 0 at 9df54d4 (station).
