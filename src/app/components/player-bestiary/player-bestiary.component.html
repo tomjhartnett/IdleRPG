@@ -79,7 +79,7 @@
           </header>
           <div class="card-grid">
             @for (c of z.creatures; track trackCreature($index, c)) {
-              <div class="card creature" role="button" tabindex="0" (click)="open(creatureDetail(z, c))" (keydown.enter)="open(creatureDetail(z, c))" [class.undiscovered]="!c.discovered || z.locked"
+              <div class="card creature" role="button" tabindex="0" (click)="open(creatureDetail(z, c))" (keydown.enter)="open(creatureDetail(z, c))" (keydown.space)="$event.preventDefault(); open(creatureDetail(z, c))" [class.undiscovered]="!c.discovered || z.locked"
                 [attr.data-creature]="c.name">
                 <img class="portrait" [class.silhouette]="!c.discovered || z.locked" [src]="c.image" [alt]="(c.discovered && !z.locked) ? c.name : 'Undiscovered creature'">
                 <div class="card-name">{{ (c.discovered && !z.locked) ? c.name : '???' }}</div>
@@ -92,7 +92,7 @@
               </div>
             }
             @if (!z.bossHidden) {
-              <div class="card boss" role="button" tabindex="0" (click)="open(bossDetail(z))" (keydown.enter)="open(bossDetail(z))" [class.defeated]="z.bossDefeated" [class.undiscovered]="!z.bossSeen || z.locked"
+              <div class="card boss" role="button" tabindex="0" (click)="open(bossDetail(z))" (keydown.enter)="open(bossDetail(z))" (keydown.space)="$event.preventDefault(); open(bossDetail(z))" [class.defeated]="z.bossDefeated" [class.undiscovered]="!z.bossSeen || z.locked"
                 [attr.data-creature]="z.zone.boss">
                 <img class="portrait" [class.silhouette]="!z.bossSeen || z.locked" [src]="z.bossImage" [alt]="(z.bossSeen && !z.locked) ? z.zone.boss : 'Undiscovered boss'">
                 <div class="card-name">{{ (z.bossSeen && !z.locked) ? z.zone.boss : '???' }}</div>
