@@ -6569,7 +6569,7 @@
       "id": "fu-323", "waveId": "w82", "goalId": "g-backlog-dec",
       "title": "Smithing: show the suggested target on the tiles it applies to (+25 weapon, +15 set pieces)",
       "owns": ["src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.css", "src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-323.md", "docs/audit/2026-12/shots/fu-323-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 45, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 45, "gated": false,
       "notes": "Approved by the owner (inb_5fae288b: Add the marker). w74 walk LOW: the tip is not tied to any tile. Hint only: no price, limit or effect changes. Small design addition."
     },
     {
