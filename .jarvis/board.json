@@ -6124,8 +6124,8 @@
       "id": "fu-297", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Research unlock toast: add an 'Open Research' action so new players find the page",
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.ts", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.html", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/handoffs/fu-297.md", "docs/audit/2026-12/shots/fu-297-*", "src/app/app.component.html"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
-      "notes": "From the w73 walk MED. Owner inb_6dfd53ea: Open button on every unlock toast. Placed w80 (dec_23ce81d0; w79 brief): starts only with w80. Owns + app.component.html for one (navigate)=\"goToPage($event)\" binding (dec_564fd93b). WIP kept on w80/fu-297 0c26164 (renamed from w79/fu-297), not merged."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 30, "gated": false,
+      "notes": "From the w73 walk MED. Owner inb_6dfd53ea: Open button on every unlock toast. Placed w80 (dec_23ce81d0). Owns + app.component.html for one (navigate)=\"goToPage($event)\" binding (dec_564fd93b). Merged adfda3e (lane head 630e43e): specs 16/16, bite 9 FAILED, lint and prod build pass; shots fu-297-* at 1366 and 1920."
     },
     {
       "id": "fu-303", "waveId": "w76", "goalId": "g-backlog-dec",
