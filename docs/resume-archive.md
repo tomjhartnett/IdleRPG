@@ -1,5 +1,11 @@
 # Resume archive (older PM handoffs, newest first)
 
+## wave/w80 running (fu-297, fu-313); w79 on master. 2026-12-14. (older)
+
+- **Main: master = 9df54d4** (= wave/w79 tip), fast-forwarded on merge approval inb_16816e38 and pushed by the station. Gate for master: 7876bcdd EXIT 0 at 9df54d4 (station).
+- **w79 done:** fu-310 with fu-311, fu-312, fu-314, fu-315 folded. Review rev_3d4b2fcd637e pass 89. Walk parked w79/fu-310-walk 90db132.
+- **wave/w80** (slot-1): cut from wave/w79 9df54d4; board 26927c8, resume 8c874a2. Lanes fu-297 (slot-6) and fu-313 (slot-4) launched; checks then held by the lag hold.
+
 ## stopped: wave/w79 merged + reviewed, gate queued (not yet run); w73..w78 on master. 2026-12-14. (older)
 
 - **Main: master = 87bf925** (= wave/w78 tip). Fast-forwards this session, each pushed by the station: w75 d2d1252 (gate d9ce78f5 EXIT 0 at 2046b72), w76 b36859d (gate d3d0a232 EXIT 0 at 3cf82cd), w77 8bbbad3 (gate 9a12f596 EXIT 0 at 33ba190), w78 87bf925 (gate 422049a6 EXIT 0 at 4a13ba7). Master is an ancestor of wave/w79: no merge needed.
