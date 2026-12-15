@@ -6534,21 +6534,21 @@
       "id": "fu-318", "waveId": "w81", "goalId": "g-backlog-dec",
       "title": "Unlock toast polish from the w80 walk (2 MEDs): larger Open and close buttons, and stop the endless pulsing",
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/audit/2026-12/shots/fu-318-*", "docs/handoffs/fu-318.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
       "notes": "Approved by Jarvis (w81). w80 walk (w80/fu-313-walk 437da91) MED 2, 3. Limits: no change to when toasts appear or where Open leads."
     },
     {
       "id": "fu-319", "waveId": "w81", "goalId": "g-backlog-dec",
       "title": "Bestiary: creature and boss cards open with the Space key, not only Enter",
       "owns": ["src/app/components/player-bestiary/player-bestiary.component.html", "src/app/components/player-bestiary/player-bestiary.component.spec.ts", "docs/handoffs/fu-319.md", "docs/audit/2026-12/shots/fu-319-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
       "notes": "Approved dec_a22cab07. Both card kinds (html lines 82, 95) are role=button with keydown.enter only. Add keydown.space with preventDefault, as Sets and Prestige do, plus a spec with a bite."
     },
     {
       "id": "fu-320", "waveId": "w81", "goalId": "g-backlog-dec",
       "title": "Tutorial: the pulsing highlight stops for players who ask for less motion",
       "owns": ["src/app/components/tutorial-overlay/tutorial-overlay.component.css", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "docs/handoffs/fu-320.md", "docs/audit/2026-12/shots/fu-320-*"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 25, "gated": false,
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 25, "gated": false,
       "notes": "Approved dec_a22cab07. css: ::ng-deep .tutorial-highlight sets animation with !important, which outranks the global reduced-motion rule in styles.css. Confirm first in a browser with reducedMotion emulated; then a steady highlight for those players only."
     },
     {
