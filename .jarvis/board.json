@@ -6530,8 +6530,8 @@
       "id": "fu-313", "waveId": "w80", "goalId": "g-backlog-dec",
       "title": "Sets roll line polish from the w79 walk: no wrapping with long piece names at 1366, say why Roll again is disabled, smoother crossfade",
       "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-313.md", "docs/audit/2026-12/shots/fu-313-*", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts"],
-      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
-      "notes": "Approved dec_005f8520 (w80). w79 walk MED-1, MED-2, LOW-1. Round 1 merged 3c5b732 (lane head b8a8e10): specs 26/26 and prod build pass after the CSS trim 12f6b53 (about 60 bytes left of 8 kB); bite 2 FAILED and lint ran before the trim. Round 2 (w80/fu-313-r2) hosts fu-316: crossfade spec, bite on the trimmed CSS, spacing nit in the toast spec. Tests and handoff only."
+      "status": "done", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 40, "gated": false,
+      "notes": "Approved dec_005f8520 (w80). w79 walk MED-1, MED-2, LOW-1. Round 1 merged 3c5b732: CSS trimmed under 8 kB (12f6b53, about 60 bytes left), prod build passes. Round 2 merged f8fa7f1 (hosts fu-316): crossfade spec, 43 SUCCESS, bite on the trimmed CSS 3 FAILED / 40 SUCCESS, lint pass. Walk: Sets page unchanged by the trim."
     },
     {
       "id": "fu-316", "waveId": "w80", "goalId": "g-backlog-dec",
