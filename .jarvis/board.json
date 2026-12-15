@@ -6541,7 +6541,7 @@
       "id": "fu-319", "waveId": "w81", "goalId": "g-backlog-dec",
       "title": "Bestiary: creature and boss cards open with the Space key, not only Enter",
       "owns": ["src/app/components/player-bestiary/player-bestiary.component.html", "src/app/components/player-bestiary/player-bestiary.component.spec.ts", "docs/handoffs/fu-319.md", "docs/audit/2026-12/shots/fu-319-*"],
-      "status": "approved", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
       "notes": "Approved dec_a22cab07. Both card kinds (html lines 82, 95) are role=button with keydown.enter only. Add keydown.space with preventDefault, as Sets and Prestige do, plus a spec with a bite."
     },
     {
@@ -6555,8 +6555,8 @@
       "id": "fu-321", "waveId": "w81", "goalId": "g-backlog-dec",
       "title": "Docs: bring the game docs up to date with the live numbers (Research at level 100, set rolls at 8 tokens)",
       "owns": ["docs/GAME_OVERVIEW.md", "docs/SIMULATION.md", "docs/DEV_REVIEW.md", "docs/handoffs/fu-321.md"],
-      "status": "running", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 30, "gated": false,
-      "notes": "Approved dec_a22cab07. Code: research level 100 (feature-unlock.service.ts:50), SET_ROLL_COST = 8 (set-vault.model.ts:268); the docs say 150 and 15. Check the other unlock levels and prices too. Old sim results stay, marked with their rules. No heavy slot."
+      "status": "done", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 30, "gated": false,
+      "notes": "Approved dec_a22cab07. Merged bcfc3881: about 50 numbers checked against the code; fixed Research 100, roll cost 8 with pity, 14 tutorials, Warrior early bonus, 5 of 7 set bonus rows, DEV_REVIEW status rows. Old sim results kept and labelled."
     },
     {
       "id": "fu-322", "waveId": "w82", "goalId": "g-backlog-dec",
