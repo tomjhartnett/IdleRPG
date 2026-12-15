@@ -725,6 +725,18 @@
       "goalId": "g-backlog-dec",
       "index": 82,
       "status": "running"
+    },
+    {
+      "id": "w82",
+      "goalId": "g-backlog-dec",
+      "index": 83,
+      "status": "planned"
+    },
+    {
+      "id": "w83",
+      "goalId": "g-backlog-dec",
+      "index": 84,
+      "status": "planned"
     }
   ],
   "tasks": [
@@ -6524,6 +6536,55 @@
       "owns": ["src/app/components/feature-unlock-notification/feature-unlock-notification.component.css", "src/app/components/feature-unlock-notification/feature-unlock-notification.component.spec.ts", "docs/audit/2026-12/shots/fu-318-*", "docs/handoffs/fu-318.md"],
       "status": "running", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 30, "gated": false,
       "notes": "Approved by Jarvis (w81). w80 walk (w80/fu-313-walk 437da91) MED 2, 3. Limits: no change to when toasts appear or where Open leads."
+    },
+    {
+      "id": "fu-319", "waveId": "w82", "goalId": "g-backlog-dec",
+      "title": "Bestiary: creature and boss cards open with the Space key, not only Enter",
+      "owns": ["src/app/components/player-bestiary/player-bestiary.component.html", "src/app/components/player-bestiary/player-bestiary.component.spec.ts", "docs/handoffs/fu-319.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 20, "gated": false,
+      "notes": "Both card kinds (html lines 82, 95) are role=button with keydown.enter only. Add keydown.space with preventDefault, as Sets and Prestige do, plus a spec with a bite."
+    },
+    {
+      "id": "fu-320", "waveId": "w82", "goalId": "g-backlog-dec",
+      "title": "Tutorial: the pulsing highlight stops for players who ask for less motion",
+      "owns": ["src/app/components/tutorial-overlay/tutorial-overlay.component.css", "src/app/components/tutorial-overlay/tutorial-overlay.component.spec.ts", "docs/handoffs/fu-320.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 25, "gated": false,
+      "notes": "css: ::ng-deep .tutorial-highlight sets animation with !important, which outranks the global reduced-motion rule in styles.css. Confirm first in a browser with reducedMotion emulated; then a steady highlight for those players only."
+    },
+    {
+      "id": "fu-321", "waveId": "w82", "goalId": "g-backlog-dec",
+      "title": "Docs: bring the game docs up to date with the live numbers (Research at level 100, set rolls at 8 tokens)",
+      "owns": ["docs/GAME_OVERVIEW.md", "docs/SIMULATION.md", "docs/DEV_REVIEW.md", "docs/handoffs/fu-321.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["docs"], "estimateMin": 30, "gated": false,
+      "notes": "Code: research level 100 (feature-unlock.service.ts:50), SET_ROLL_COST = 8 (set-vault.model.ts:268); the docs say 150 and 15. Check the other unlock levels and prices too. Old sim results stay, marked with their rules. No heavy slot."
+    },
+    {
+      "id": "fu-322", "waveId": "w82", "goalId": "g-backlog-dec",
+      "title": "Browser tests: run the whole e2e suite once and repair tests the recent UI changes broke",
+      "owns": ["e2e", "docs/handoffs/fu-322.md"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["tests"], "estimateMin": 75, "gated": false,
+      "notes": "About 35 Playwright tests, files last changed 2026-12-10, not in the gate. Fix only out-of-date tests; a real bug becomes its own follow-up. No gate change. Heavy: one worker, resumable per spec file."
+    },
+    {
+      "id": "fu-323", "waveId": "w82", "goalId": "g-backlog-dec",
+      "title": "Smithing: show the suggested target on the tiles it applies to (+25 weapon, +15 set pieces)",
+      "owns": ["src/app/components/smithing/smithing.component.html", "src/app/components/smithing/smithing.component.css", "src/app/components/smithing/smithing.component.ts", "src/app/components/smithing/smithing.component.spec.ts", "docs/handoffs/fu-323.md", "docs/audit/2026-12/shots/fu-323-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "feature"], "estimateMin": 45, "gated": false,
+      "notes": "w74 walk LOW: the tip is not tied to any tile. Hint only: no price, limit or effect changes. Small design addition."
+    },
+    {
+      "id": "fu-324", "waveId": "w82", "goalId": "g-backlog-dec", "after": ["fu-317"],
+      "title": "Sets page: split its stylesheet in two so it has room again (no visual change)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.cards.css", "src/app/components/set-conversion/set-conversion.component.ts", "docs/handoffs/fu-324.md", "docs/audit/2026-12/shots/fu-324-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "tech-debt"], "estimateMin": 40, "gated": false,
+      "notes": "The file is at 7,948 of 8,000 bytes and failed a build in w78 and w80. Move the set-card rules to a second file (styleUrls, as combat-display does); keep the cascade order. The 8 kB limit per file stays. Prove with rects, computed styles and shots."
+    },
+    {
+      "id": "fu-325", "waveId": "w83", "goalId": "g-backlog-dec", "after": ["fu-324"],
+      "title": "Sets page: small fixes left from the w79 and w80 walks (which set was rolled, calmer 'missing' tiles, spacing)",
+      "owns": ["src/app/components/set-conversion/set-conversion.component.css", "src/app/components/set-conversion/set-conversion.cards.css", "src/app/components/set-conversion/set-conversion.component.html", "src/app/components/set-conversion/set-conversion.component.spec.ts", "docs/handoffs/fu-325.md", "docs/audit/2026-12/shots/fu-325-*"],
+      "status": "proposed", "proposedBy": "pm", "tags": ["ui", "fix"], "estimateMin": 45, "gated": false,
+      "notes": "LOWs from the w75, w79 and w80 walks: keep '(set, slot)' visible when a long name is cut at 1366; dashed neutral frame on missing tiles instead of red; gap above the 'Drops from set bosses' line; room above the card on Show in set."
     },
     {
       "id": "fu-310", "waveId": "w79", "goalId": "g-backlog-dec",
