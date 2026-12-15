@@ -19,10 +19,10 @@
 .roll-line .roll-result { flex: 1 1 auto; min-width: 0; margin: 0; }
 .roll-result img, .roll-result .btn { flex: none; white-space: nowrap; }
 .roll-result .roll-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.roll-again .roll-why { font-size: 0.8em; opacity: 0.85; margin-left: 4px; }
+.roll-again .roll-why { font-size: 11px; margin-left: 4px; }
 .roll-line .roll-again { display: none; margin-left: auto; white-space: nowrap; }
 .sets-sticky:has(.help-box[open]) .roll-again { display: inline-block; }
-.roll-line .roll-again:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(1); }
+.btn-warning:disabled { background: #374151; color: #d1d5db; cursor: not-allowed; }
 /* fu-310: with help open the toolbar scrolls away: it fades out as it leaves (no cut-off strip above the roll line) and Roll again appears once its Roll button has left */
 :host { timeline-scope: --tb; }
 .sets-toolbar { view-timeline: --tb; }
@@ -264,6 +264,7 @@
   .placeholder-icon { height: 32px; min-width: 0; padding: 0 2px; margin-bottom: 2px; font-size: 0.65rem; letter-spacing: 0; overflow: hidden; }
   .set-body-gap { margin-top: 6px; }
   .item-container { min-height: 0; padding: 2px; border-width: 2px; }
+  app-inventory-slot { zoom: 0.65; }
   .item-placeholder { padding: 2px; }
   .item-placeholder .text-sm { font-size: 0.7rem; white-space: nowrap; }
   .item-name { margin-top: 2px; font-size: 0.7rem; }

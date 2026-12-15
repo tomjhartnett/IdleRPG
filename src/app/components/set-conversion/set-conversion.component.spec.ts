@@ -5,6 +5,18 @@ import { PlayerManagementService } from '../../services/player-management.servic
 import { ItemGeneratorService } from '../../services/item-generator.service';
 import { InventorySet } from '../../models/inventory-set.model';
 import { createPlayerManagementServiceMock } from '../../testing/mock-services';
+import { InventorySlotComponent } from '../inventory-slot/inventory-slot.component';
+
+// fu-317: WCAG relative luminance and contrast from computed "rgb(r, g, b)" colours.
+const rgbOf = (c: string): number[] => (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+const luminance = (c: string): number => {
+  const [r, g, b] = rgbOf(c).map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string): number => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
 
 @Component({
   template: `<app-set-conversion></app-set-conversion>`,
@@ -49,7 +61,7 @@ describe('SetConversionComponent', () => {
     const itemGenSpy = jasmine.createSpyObj('ItemGeneratorService', ['generateItem', 'generateSetItem']);
 
     await TestBed.configureTestingModule({
-      declarations: [ SetConversionComponent, StaleCheckHostComponent ],
+      declarations: [ SetConversionComponent, StaleCheckHostComponent, InventorySlotComponent ],
       providers: [
         { provide: PlayerManagementService, useValue: playerSpy },
         { provide: ItemGeneratorService, useValue: itemGenSpy }
@@ -270,6 +282,34 @@ describe('SetConversionComponent', () => {
       host.remove();
     });
 
+    // fu-317: at 1366 the owned piece's 70 px picture stuck out of its 57 px tile and over the green frame
+    it('an owned piece picture sits inside its tile at 1366 (compact layout)', () => {
+      expect(window.innerWidth).withContext('Karma window must be under 1800 px').toBeLessThan(1800);
+      const hostFixture = TestBed.createComponent(StaleCheckHostComponent);
+      const host: HTMLElement = hostFixture.nativeElement;
+      document.body.appendChild(host);
+      host.style.width = (window.innerWidth >= 1100 ? 790 : 385) + 'px';
+      const comp = hostFixture.debugElement.children[0].componentInstance as SetConversionComponent;
+      const slot = comp.getSets().find(s => s.id === 'berserker_rage')!.slots[0];
+      const item = { name: 'Test piece', slot, setId: 'berserker_rage', rarity: 'Rare', level: 10, imagePath: 'x.webp' };
+      const ps: any = comp.playerService;
+      Object.defineProperty(ps, 'setVault', { get: () => ({ sets: { berserker_rage: { [slot]: item } }, lastModified: 0 }), configurable: true });
+      hostFixture.detectChanges();
+      comp.toggleSet('berserker_rage');
+      hostFixture.detectChanges();
+      const tile = host.querySelector('#set-berserker_rage .item-container.owned') as HTMLElement;
+      expect(tile).not.toBeNull();
+      const pic = tile.querySelector('.item-picture') as HTMLElement;
+      expect(pic).not.toBeNull();
+      const t = tile.getBoundingClientRect();
+      const p = pic.getBoundingClientRect();
+      expect(p.left).withContext('picture left vs tile left').toBeGreaterThanOrEqual(t.left);
+      expect(p.right).withContext('picture right vs tile right').toBeLessThanOrEqual(t.right);
+      expect(p.top).withContext('picture top vs tile top').toBeGreaterThanOrEqual(t.top);
+      expect(p.bottom).withContext('picture bottom vs tile bottom').toBeLessThanOrEqual(t.bottom);
+      host.remove();
+    });
+
     // fu-312 (review rev_44d9eaa6dd20-1): scroll-driven Roll again (view-timeline --tb in the component CSS)
     describe('scroll-driven Roll again (help open)', () => {
       const raf2 = () => new Promise<void>(r => requestAnimationFrame(() => requestAnimationFrame(() => r())));
@@ -404,6 +444,43 @@ describe('SetConversionComponent', () => {
       const again = fixture.nativeElement.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
       expect(again.title).toBe('Need ' + component.rollCost + ' tokens, have 6');
       expect(again.querySelector('[data-testid=roll-again-why]')?.textContent).toContain('need ' + (component.rollCost - 6) + ' more');
+    });
+
+    // fu-317: both roll buttons read as disabled by a solid look (not whole-button opacity), and the reason is readable
+    it('both roll buttons share the disabled look when tokens are short', () => {
+      const el: HTMLElement = fixture.nativeElement;
+      const header = el.querySelector('[data-testid=roll-header]') as HTMLButtonElement;
+      const again = el.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
+      const enabledBg = getComputedStyle(header).backgroundColor;
+      Object.defineProperty(component.playerService, 'setTokens', { get: () => 6, configurable: true });
+      fixture.detectChanges();
+      expect(header.disabled).toBeTrue();
+      expect(again.disabled).toBeTrue();
+      const h = getComputedStyle(header);
+      const a = getComputedStyle(again);
+      expect(h.backgroundColor).not.toBe(enabledBg);
+      expect(a.backgroundColor).toBe(h.backgroundColor);
+      expect(a.color).toBe(h.color);
+      expect(h.opacity).toBe('1');
+      expect(a.opacity).toBe('1');
+      expect(h.cursor).toBe('not-allowed');
+      expect(a.cursor).toBe('not-allowed');
+    });
+
+    it('the disabled reason is at least 11 px with contrast of at least 4.5:1, and the header is tied to its reason', () => {
+      Object.defineProperty(component.playerService, 'setTokens', { get: () => 6, configurable: true });
+      fixture.detectChanges();
+      const el: HTMLElement = fixture.nativeElement;
+      const again = el.querySelector('[data-testid=roll-again]') as HTMLButtonElement;
+      const why = el.querySelector('[data-testid=roll-again-why]') as HTMLElement;
+      const cs = getComputedStyle(why);
+      expect(parseFloat(cs.fontSize)).toBeGreaterThanOrEqual(11);
+      expect(parseFloat(cs.opacity)).toBe(1);
+      expect(contrast(cs.color, getComputedStyle(again).backgroundColor)).toBeGreaterThanOrEqual(4.5);
+      const header = el.querySelector('[data-testid=roll-header]') as HTMLButtonElement;
+      const id = header.getAttribute('aria-describedby');
+      expect(id).toBe('roll-shortfall');
+      expect(el.querySelector('#' + id)?.textContent).toContain('2 more');
     });
 
     it('a long piece name stays on one line inside the roll line (ellipsis, title keeps the full text)', () => {
