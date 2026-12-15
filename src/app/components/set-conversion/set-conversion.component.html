@@ -16,12 +16,12 @@
       <div class="sets-toolbar" data-testid="roll-box">
         <span class="tb-item" title="Earned from defeating milestone bosses (every 25 levels)"><img class="cur-icon" src="/assets/gen/relics/cur_set_token.webp" alt="Set token" width="20" height="20"> Tokens <span class="text-warning font-mono">{{setTokens}}</span></span>
         <span class="tb-item" title="Collect every piece of a set to count as complete">Sets <span class="font-mono" [class.text-success]="hasAllSets()">{{getCompleteSetsCount()}} / {{getSets().length}}</span></span>
-        <button class="btn btn-sm btn-warning" [disabled]="!canRoll()" (click)="rollPiece()">
+        <button class="btn btn-sm btn-warning" data-testid="roll-header" [disabled]="!canRoll()" [attr.aria-describedby]="rollShortfall > 0 ? 'roll-shortfall' : null" (click)="rollPiece()">
           🎲 Roll a set piece ({{rollCost}} tokens)
         </button>
         <span class="text-secondary text-sm">{{piecesLeft}} pieces left to find</span>
         @if (rollShortfall > 0) {
-          <span class="text-danger text-sm" data-testid="roll-shortfall">Need {{rollCost}} tokens, have {{setTokens}} ({{rollShortfall}} more)</span>
+          <span class="text-danger text-sm" id="roll-shortfall" data-testid="roll-shortfall">Need {{rollCost}} tokens, have {{setTokens}} ({{rollShortfall}} more)</span>
         }
         @if (rollShortfall === 0 && piecesLeft === 0 && !canRoll()) {
           <span class="text-secondary text-sm">Nothing left to roll.</span>
